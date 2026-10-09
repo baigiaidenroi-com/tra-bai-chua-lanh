@@ -1791,7 +1791,7 @@ function syncAllDataFromServer() {
 }
 
 // ================= MODULE ADMIN CHỈ ĐỊNH SỐ VÀNG =================
-async function adminSetGold() {
+function adminSetGold() {
     let studentId = document.getElementById('adminSetGoldId').value.trim().toUpperCase();
     let amountStr = document.getElementById('adminSetGoldAmount').value.trim();
     if(!studentId) { showToast("Lỗi: Vui lòng nhập Mã Học Sinh!"); return; }
@@ -1799,28 +1799,25 @@ async function adminSetGold() {
     let amount = parseFloat(amountStr);
     let isConfirm = confirm(`⚠️ THÁNH CHỈ CẢNH BÁO!\n\nBạn có CHẮC CHẮN muốn thay đổi toàn bộ gia sản của Sĩ tử mang mã [ ${studentId} ] thành ĐÚNG ${amount} VÀNG không?`);
     if(!isConfirm) return;
-    let scriptUrl = getScriptUrl();
-    if(!scriptUrl) { showToast("Lỗi: Không tìm thấy kết nối!"); return; }
+
     let btnIdInput = document.getElementById('adminSetGoldId');
     let btnAmountInput = document.getElementById('adminSetGoldAmount');
     let originalId = btnIdInput.value;
     btnIdInput.value = "ĐANG XỬ LÝ..."; btnIdInput.setAttribute('disabled', 'true'); btnAmountInput.setAttribute('disabled', 'true');
-    try {
-        let response = await fetch(scriptUrl, {
-            keepalive: true, method: 'POST', body: JSON.stringify({ type: 'adminSetGold', targetId: studentId, amount: amount, reason: "Admin thiết lập vàng thủ công" })
-        });
-        let data = await response.json();
-        if(data.result === 'success') {
-            showToast(`Thành công! Đã thiết lập [ ${studentId} ] thành ${amount} Vàng.`);
+
+    google.script.run.withSuccessHandler(function(res) {
+        showToast(res);
+        if (!res.includes("❌ Lỗi")) {
             btnIdInput.value = ""; btnAmountInput.value = "";
         } else {
-            showToast(`Thất bại: ${data.message}`); btnIdInput.value = originalId;
+            btnIdInput.value = originalId;
         }
-    } catch (e) {
-        showToast("Lỗi kết nối tới Server."); btnIdInput.value = originalId;
-    } finally {
         btnIdInput.removeAttribute('disabled'); btnAmountInput.removeAttribute('disabled');
-    }
+    }).withFailureHandler(function(err) {
+        showToast("Lỗi kết nối tới Server: " + err.message);
+        btnIdInput.value = originalId;
+        btnIdInput.removeAttribute('disabled'); btnAmountInput.removeAttribute('disabled');
+    }).adminSetGoldFromSheet(studentId, amount);
 }
 // --- BẮT ĐẦU CHÈN CODE: ĐỒNG BỘ
 function syncCloudData(actionType, syncData) {
@@ -2622,33 +2619,21 @@ function adminGiveGold() {
     let pass = confirm(`Xác nhận thưởng ${amount} Vàng cho: ${targetId === 'ALL' ? 'TOÀN BỘ HỌC SINH' : 'Học sinh ' + targetId}\nLý do: ${reason}?`);
     if (!pass) return;
 
-    let scriptUrl = getScriptUrl();
     showToast("⏳ Đang truyền chỉ dụ ban bổng lộc...");
+    let btnIdInput = document.getElementById('adminBonusId');
+    let btnAmountInput = document.getElementById('adminBonusAmount');
+    let btnReasonInput = document.getElementById('adminBonusReason');
 
-    fetch(scriptUrl, {
-        keepalive: true,
-            method: 'POST',
-        body: JSON.stringify({ 
-            type: 'adminAddGold', 
-            targetId: targetId, 
-            amount: amount, 
-            reason: reason 
-        })
-    })
-    .then(res => res.json())
-    .then(data => {
-        if (data.result === 'success') {
-            showToast(`🎉 HOÀN TẤT! Đã phát Vàng cho ${data.count} sĩ tử!`);
-            document.getElementById('adminBonusId').value = '';
-            document.getElementById('adminBonusAmount').value = '';
-            document.getElementById('adminBonusReason').value = '';
-        } else {
-            showToast("❌ Lỗi: " + (data.message || "Không thể ban phát!"));
+    google.script.run.withSuccessHandler(function(res) {
+        showToast(res);
+        if (!res.includes("❌ Lỗi")) {
+            btnIdInput.value = '';
+            btnAmountInput.value = '';
+            btnReasonInput.value = '';
         }
-    })
-    .catch(err => {
-        showToast("❌ Lỗi mạng, không thể gửi yêu cầu!");
-    });
+    }).withFailureHandler(function(err) {
+        showToast("❌ Lỗi mạng, không thể gửi yêu cầu: " + err.message);
+    }).adminAddGoldFromSheet(targetId, amount, reason);
 }
 
 // ==============================================================================
@@ -9676,8 +9661,8 @@ function checkGhostWord() {
             localStorage.setItem(getIsoKey('ghost_words'), JSON.stringify(ghosts));
 
             if (isAllCorrect) {
-                showToast("✨ Tốt lắm! Đã gỡ án 1 từ, thưởng +50 Vàng!");
-                if (typeof addEconomyLog === 'function') addEconomyLog("✨ Trả bài đột xuất thành công", 50); 
+                showToast("✨ Tốt lắm! Đã gỡ án 1 từ, thưởng +100 Vàng!");
+                if (typeof addEconomyLog === 'function') addEconomyLog("✨ Trả bài đột xuất thành công", 100); 
                 
                 // 🚀 ĐẠI PHẪU: Đưa từ đã gỡ vào Redeemed để tăng hạng Bậc Thầy Chữa Lành!
                 let rd = JSON.parse(localStorage.getItem(getIsoKey('redeemed'))) || [];
