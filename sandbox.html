@@ -253,7 +253,7 @@ body.lite-mode .ticker-inner { animation: none; padding-left: 0; white-space: no
 <div id="s16DialogOv" class="modal-ov" style="z-index:9950;"><div class="modal-box" style="max-width:440px;"><div class="modal-head" style="background:#facc15;color:#111;"><b id="s16DlgTitle">Thông báo</b></div><div id="s16DlgBody" class="modal-body" style="font-size:14px;font-weight:700;white-space:pre-line;"></div><div class="modal-foot"><button id="s16DlgCancel" class="btn btn-sm">HỦY</button><button id="s16DlgOk" class="btn btn-sm btn-red">ĐỒNG Ý</button></div></div></div>
 <script>
 // =========================================================================
-// FILE: js_core.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_core.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7.1)
 // MO TA: AppState tap trung (0 bien global rac), escapeHtml chong XSS,
 //        Smart Matcher dong nghia/Anh-My, IndexedDB + SeasonGuard don cache HK1,
 //        ApiClient, Modal Lazy-Render & Clean-Unmount, 1 Heartbeat 60s duy nhat.
@@ -263,7 +263,7 @@ var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
   CLIENT_VERSION: 'V16.0.1',
-  BUILD_ID: 'BLD-20261214-S16-V7'
+  BUILD_ID: 'BLD-20261214-S16-V7.1'
 };
 
 var PETS_S16 = [
@@ -2538,7 +2538,7 @@ function renderPenaltyAiModalBody_() {
   AppUI.openModal('AI GIÁM KHẢO CHẤM ẢNH PHẠT: ' + st.name + ' (U' + PenaltyState.unit + ')', body, '#7c3aed', '#fff', foot);
 }
 
-function addPenaltyImages_(files) {
+async function addPenaltyImages_(files) {
   for (var i = 0; i < files.length; i++) {
     if (PenaltyState.aiImages.length >= 8) { AppUI.toast('Tối đa 8 ảnh mỗi lượt chấm!'); break; }
     if (!files[i] || (files[i].type && files[i].type.indexOf('image') === -1)) continue;
