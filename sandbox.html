@@ -7,7 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 <style>
 /* =========================================================================
-   FILE: css_theme.css | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+   FILE: css_theme.css | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
    CHUAN: Neo-Brutalism cham bi, PC Full-Width 100% Admin, Mobile <768px 0 tran
    ========================================================================= */
 :root {
@@ -253,7 +253,7 @@ body.lite-mode .ticker-inner { animation: none; padding-left: 0; white-space: no
 <div id="s16DialogOv" class="modal-ov" style="z-index:9950;"><div class="modal-box" style="max-width:440px;"><div class="modal-head" style="background:#facc15;color:#111;"><b id="s16DlgTitle">Thông báo</b></div><div id="s16DlgBody" class="modal-body" style="font-size:14px;font-weight:700;white-space:pre-line;"></div><div class="modal-foot"><button id="s16DlgCancel" class="btn btn-sm">HỦY</button><button id="s16DlgOk" class="btn btn-sm btn-red">ĐỒNG Ý</button></div></div></div>
 <script>
 // =========================================================================
-// FILE: js_core.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7.1)
+// FILE: js_core.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: AppState tap trung (0 bien global rac), escapeHtml chong XSS,
 //        Smart Matcher dong nghia/Anh-My, IndexedDB + SeasonGuard don cache HK1,
 //        ApiClient, Modal Lazy-Render & Clean-Unmount, 1 Heartbeat 60s duy nhat.
@@ -263,7 +263,7 @@ var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
   CLIENT_VERSION: 'V16.0.1',
-  BUILD_ID: 'BLD-20261214-S16-V7.1'
+  BUILD_ID: 'BLD-20261214-S16-V8'
 };
 
 var PETS_S16 = [
@@ -640,7 +640,7 @@ function compressPhotoFile(file) {
 
 
 // =========================================================================
-// FILE: js_auth_dash.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_auth_dash.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: Dang nhap Hoang Gia 3 buoc, Binh phong Tu Huyet 5s (Zero Lag),
 //        Sanh Chinh FULL giao dien goc (Bong Loc nhay so + Mua xu vang,
 //        Kho Bac Tong, Top Phu Hao, Tien Do Tri Thuc, 8 nut mau, Ghi chu,
@@ -1004,7 +1004,7 @@ function openPreTestOrFlashcard(unit, part) {
 
 
 // =========================================================================
-// FILE: js_study_exam.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_study_exam.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: Man hinh Flashcard, Phong Thi L1/Farm/Phuc Thu nguyen tu, 4 Bua
 //        phong thi (+45s, Thien Nhan, Lien Tram, Trang Nguyen), Ban phim ao
 //        Neo-Brutalism & Chong gian lan an toan (chi tinh hidden > 2.5s).
@@ -1255,7 +1255,7 @@ document.addEventListener('visibilitychange', function () {
 
 
 // =========================================================================
-// FILE: js_market_pvp.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_market_pvp.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: Hinh Bo (So Den + Quick Flashcard + 0 mat mau), Balo Hanh Trang,
 //        Cho Den 4 Tab (Dan Duoc, 15 Bua Ngu Hanh 5 he + So Muc Tieu khong dau,
 //        Vo Lam Dai Hoi Loi Dai 1v1 / Mua Li Xi / Mat An / SOS, Ruong & Thien Co).
@@ -1515,7 +1515,7 @@ function openGhostQuestModal() {
 
 
 // =========================================================================
-// FILE: js_student_penalty.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_student_penalty.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: Cong Hoc Sinh Tu Nop Anh Viet Phat (AI Vision Tu Cham, Tu Tick &
 //        Thong Bao Ve Hom Thu HS + Hop Hau Kiem Cua Thay):
 //        - Chon Unit dang no phat, xem danh sach tu bat buoc chep & so lan/tu.
@@ -1695,7 +1695,7 @@ async function handleStudentPenaltyClick(act, el) {
 
 
 // =========================================================================
-// FILE: js_parent_portal.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_parent_portal.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: Cong Phu Huynh day du 100% nhu giao dien cu: Tuyen ngon IELTS + Pie,
 //        3 Bieu Do (Bar/Radar/Area 1.25x DPR), So Tay Viet Phat 4 trang thai
 //        + Canh bao thieu bai, Sao ke thoi gian tung ngay, Sa ban 3 canh bao,
@@ -1910,7 +1910,7 @@ function openParentLogDetailModal(idx) {
 
 
 // =========================================================================
-// FILE: js_parent_social.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_parent_social.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: Hop Ky Uc, B2-C Level/Phrasal Verb, 4 Bang Phong Than, Ma Tran Vai
 //        Phu, Bao Bai & Cam Nang Bi Tich, Thi Phi Huyen An & Hom Thu 2 chieu.
 // =========================================================================
@@ -2009,7 +2009,7 @@ function openMailModal() {
 
 
 // =========================================================================
-// FILE: js_admin_suite.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_admin_suite.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: Trung Tam Admin 5 Tab (Phan 1/2): Xac thuc SHA-256 1 lan, Che do
 //        An Si So, Hoa Than Soi HS Chi Doc, Tab 1 Tong Quan 4 Khoi & Radar
 //        Giam Sat + Canh bao sut giam, Tab 2 Cau Dao Tong, Ngan Kho & Xuat Word.
@@ -2258,7 +2258,7 @@ function exitImpersonation() {
 
 
 // =========================================================================
-// FILE: js_admin_penalty.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_admin_penalty.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: Tab 2 Admin "VIET PHAT & AI CHAM ANH" cho 12 Unit (HK1 U1-6, HK2 U7-12):
 //        - Chon Unit dang vien thuoc (0 tran ngang 96 cot).
 //        - Tick Nghiem thu 1-Click dong bo thang Cong Phu Huynh.
@@ -2363,8 +2363,11 @@ function renderAdmTabPenalty_() {
         '<div><b style="font-size:14px;color:var(--blue);">QUY HOẠCH TIẾN ĐỘ &amp; NGHIỆM THU VIẾT PHẠT (12 UNIT — KHỐI ' + escapeHtml(AppState.grade) + ')</b>' +
         '<div style="font-size:11px;color:var(--muted);font-weight:800;">HK2 bắt đầu từ Unit ' + semStart + ' (từ vựng U1-U6 vẫn giữ nguyên) | AI Vision: <b style="color:' + (hasKey ? '#16a34a' : '#dc2626') + ';">' + (hasKey ? 'ĐÃ GẮN GEMINI KEY' : 'CHƯA GẮN GEMINI KEY') + '</b></div></div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-          '<button class="btn btn-sm ' + (hasKey ? 'btn-green' : 'btn-red') + '" data-act="penCfgGemini">' + (hasKey ? 'ĐỔI GEMINI KEY' : 'CÀI GEMINI API KEY') + '</button>' +
-          '<button class="btn btn-sm btn-blue" data-act="penExportSheet">XUẤT SHEET IN U' + curU + '</button>' +
+          '<button class="btn btn-sm ' + (hasKey ? 'btn-green' : 'btn-red') + '" data-act="penCfgGemini">' + (hasKey ? 'API KEY &amp; TEST' : 'CÀI API KEY (AQ/AIza)') + '</button>' +
+          '<button class="btn btn-sm btn-blue" data-act="penOpenImpL1">HÚT LỖI L1 TỪ HK1 CŨ</button>' +
+          '<button class="btn btn-sm btn-yellow" data-act="penOpenSeedDemo">NẠP TỪ TEST AI</button>' +
+          '<button class="btn btn-sm btn-red" data-act="penClearDemo">XÓA LỖI TEST</button>' +
+          '<button class="btn btn-sm" data-act="penExportSheet">XUẤT SHEET U' + curU + '</button>' +
         '</div></div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">' +
         '<span style="font-size:11px;font-weight:900;color:var(--muted);">HK1:</span>' + mkPills(1, 6) +
@@ -2597,15 +2600,6 @@ async function handlePenaltyClick(act, el) {
   if (act === 'penSetReq') { PenaltyState.aiReqCount = parseInt(el.getAttribute('data-n'), 10) || 5; renderPenaltyAiModalBody_(); return true; }
   if (act === 'penPickFiles') { var fi = document.getElementById('s16PenFileInp'); if (fi) fi.click(); return true; }
   if (act === 'penDelImg') { PenaltyState.aiImages.splice(parseInt(el.getAttribute('data-idx'), 10), 1); renderPenaltyAiModalBody_(); return true; }
-  if (act === 'penCfgGemini') {
-    AppUI.openModal('CÀI ĐẶT GEMINI API KEY (AI CHẤM ẢNH)', '<p style="margin-top:0;font-size:13px;font-weight:700;">Lấy khóa miễn phí tại aistudio.google.com/apikey rồi dán vào đây (lưu kín trong ScriptProperties của Master Brain, 0 lộ lên GitHub):</p><input id="s16GemKeyInp" type="password" class="inp" placeholder="Dán Gemini API Key..." autocomplete="new-password">', '#7c3aed', '#fff', '<button class="btn btn-green" data-act="penSaveGemini">LƯU KHÓA GEMINI</button>');
-    return true;
-  }
-  if (act === 'penSaveGemini') {
-    var kVal = String((document.getElementById('s16GemKeyInp') || {}).value || '').trim();
-    var rK = await ApiClient.post({ mode: 'penaltyAction', cmd: 'saveGeminiKey', apiKey: kVal });
-    AppUI.closeModal(); AppUI.toast((rK && rK.message) || 'Xong!'); loadPenaltyMatrix(true, PenaltyState.unit); return true;
-  }
   if (act === 'penExportSheet') {
     var rEx = await ApiClient.post({ mode: 'penaltyAction', cmd: 'exportUnitSheet', unit: PenaltyState.unit });
     if (rEx && rEx.status === 'ok') AppUI.alert('XUẤT BẢNG IN THÀNH CÔNG', rEx.message);
@@ -2636,7 +2630,122 @@ async function handlePenaltyClick(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_rules_sim.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_admin_penalty_tools.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
+// MO TA: Cong cu cai & test API Key dang moi AQ... / AIza... (1-Click tu do
+//        model han muc cao) + Cong cu hut loi L1 that tu file HK1 cu & nap tu
+//        phat mau cho HS that de test upload anh AI cham ngay trong 10 giay.
+// =========================================================================
+
+var DEMO_WORDS_PRESET = 'interesting => mang lại cảm giác thú vị\ninterest => làm quan tâm\ninterested => có cảm giác thú vị\nfast => nhanh\nemployee => nhân viên\nsleepy => buồn ngủ\ntasty => ngon\ntasteless => nhạt nhẽo\npopularity => sự phổ biến\neasily => dễ dàng';
+
+function openGeminiKeyConfigModal() {
+  var ki = (PenaltyState.matrix && PenaltyState.matrix.keyInfo) || {};
+  var stHtml = ki.hasKey
+    ? '<div class="neo-card" style="background:#dcfce7;border-color:#16a34a;color:#166534;font-size:12px;font-weight:800;">ĐANG LƯU KHÓA: <b>' + escapeHtml(ki.maskedKey) + '</b> (' + escapeHtml(ki.keyFormat) + ')<br>Cổng &amp; Model đang dùng: <b>' + escapeHtml(ki.bestRoute || ki.customModel || 'Tự động dò') + '</b></div>'
+    : '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#b91c1c;font-size:12px;font-weight:800;">Chưa gắn API Key! Hãy dán khóa <b>AQ....</b> (dạng mới) hoặc <b>AIza...</b> vào ô bên dưới.</div>';
+
+  var body = stHtml +
+    '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">Hỗ trợ cả khóa dạng mới <b>AQ....</b> (Vertex AI Express / AI Studio mới) lẫn khóa <b>AIza...</b>. Hệ thống tự dò cổng &amp; ưu tiên model Flash-Lite hạn mức 500 lượt/ngày:</div>' +
+    '<input id="s16GemKeyInp" type="password" class="inp" style="margin-bottom:8px;font-size:13px;" placeholder="' + (ki.hasKey ? 'Để trống nếu giữ nguyên khóa cũ, hoặc dán khóa mới...' : 'Dán API Key (AQ... hoặc AIza...)') + '" autocomplete="new-password">' +
+    '<label style="font-size:11px;font-weight:900;display:block;margin-bottom:4px;">Chọn Model AI (khuyên giữ AUTO để tự dò model chạy mượt nhất):</label>' +
+    '<select id="s16GemModelSel" class="inp" style="padding:8px;font-size:13px;margin-bottom:8px;">' +
+      ['AUTO', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-3.1-flash-lite-preview', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview'].map(function (m) {
+        return '<option value="' + m + '" ' + ((ki.customModel || 'AUTO') === m ? 'selected' : '') + '>' + (m === 'AUTO' ? 'AUTO — Tự dò cổng & Model tốt nhất (Khuyên dùng)' : m) + '</option>';
+      }).join('') +
+    '</select><div id="s16GemTestOut"></div>';
+
+  var foot = '<button class="btn btn-sm btn-blue" data-act="penTestGemini">TEST API KEY NGAY</button>' +
+    '<button class="btn btn-sm btn-green" data-act="penSaveAndTestGemini">LƯU &amp; TEST NGAY</button>';
+  AppUI.openModal('CÀI ĐẶT & TEST GEMINI API KEY (HỖ TRỢ AQ...)', body, '#7c3aed', '#fff', foot);
+}
+
+function openImportOldL1Modal() {
+  var curU = PenaltyState.unit || AppState.targetUnit || 7;
+  var body = '<div style="font-size:12px;font-weight:700;margin-bottom:8px;">Hút các bài <b>Thi Lần 1 có lỗi sai thật</b> từ tab Logs của file Google Sheet HK1 cũ sang Khối <b>' + escapeHtml(AppState.grade) + '</b> để test ngay Sổ Viết Phạt &amp; AI Chấm Ảnh với học sinh thật:</div>' +
+    '<label style="font-size:11px;font-weight:900;">1. Dán Link hoặc ID file Sheet HK1 cũ của Khối ' + escapeHtml(AppState.grade) + ':</label>' +
+    '<input id="s16ImpL1Url" class="inp" style="margin:4px 0 8px 0;font-size:12px;" placeholder="https://docs.google.com/spreadsheets/d/...">' +
+    '<div class="grid-2">' +
+      '<div><label style="font-size:11px;font-weight:900;">2. Mã HS cần hút (VD: 61, 62 hoặc ALL5):</label><input id="s16ImpL1Ids" class="inp" style="margin-top:4px;font-size:13px;" value="ALL5"></div>' +
+      '<div><label style="font-size:11px;font-weight:900;">3. Gắn vào Unit (để 0 nếu giữ Unit gốc):</label><input id="s16ImpL1Unit" type="number" class="inp" style="margin-top:4px;font-size:13px;" value="' + curU + '"></div>' +
+    '</div>';
+  AppUI.openModal('HÚT LỖI L1 THẬT TỪ SHEET HK1 CŨ', body, '#2563eb', '#fff', '<button class="btn btn-blue" style="width:100%;" data-act="penDoImpL1">HÚT DỮ LIỆU LỖI L1 NGAY</button>');
+}
+
+function openSeedDemoPenaltyModal() {
+  var stus = (PenaltyState.matrix && PenaltyState.matrix.students) || [];
+  var curU = PenaltyState.unit || AppState.targetUnit || 7;
+  var opts = stus.slice(0, 60).map(function (s) { return '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.id + ' — ' + s.name) + '</option>'; }).join('');
+  var body = '<div style="font-size:12px;font-weight:700;margin-bottom:8px;">Tạo nhanh 1 bài lỗi L1 mẫu cho 1 học sinh để bạn vào đúng tài khoản HS đó bấm <b>NỘP ẢNH VIẾT PHẠT</b> và thử tải bộ ảnh vở thật lên cho AI chấm (có nút Xóa dữ liệu test 1-Click sau khi xong):</div>' +
+    '<div class="grid-2" style="margin-bottom:8px;">' +
+      '<div><label style="font-size:11px;font-weight:900;">Chọn Học Sinh (hoặc gõ Mã HS):</label>' +
+        (opts ? '<select id="s16SeedSid" class="inp" style="padding:8px;font-size:13px;">' + opts + '</select>' : '<input id="s16SeedSid" class="inp" placeholder="VD: 91">') + '</div>' +
+      '<div><label style="font-size:11px;font-weight:900;">Gắn vào Unit:</label><input id="s16SeedUnit" type="number" class="inp" style="padding:8px;font-size:13px;" value="' + curU + '"></div>' +
+    '</div>' +
+    '<label style="font-size:11px;font-weight:900;">Danh sách từ phạt (mỗi dòng 1 từ dạng: english =&gt; nghĩa VN — đã điền sẵn 10 từ khớp bộ ảnh vở bạn vừa gửi!):</label>' +
+    '<textarea id="s16SeedWords" class="inp" style="height:175px;font-size:12px;font-family:Consolas,monospace;margin-top:4px;">' + escapeHtml(DEMO_WORDS_PRESET) + '</textarea>';
+  AppUI.openModal('NẠP TỪ PHẠT MẪU ĐỂ TEST AI (10 GIÂY)', body, '#16a34a', '#fff', '<button class="btn btn-green" style="width:100%;" data-act="penDoSeedDemo">NẠP LỖI TEST CHO HỌC SINH NÀY</button>');
+}
+
+async function runGeminiKeyTestUI_() {
+  var out = document.getElementById('s16GemTestOut');
+  if (out) out.innerHTML = '<div style="background:#fef08a;border:2px solid #b45309;border-radius:8px;padding:8px;font-size:12px;font-weight:900;color:#78350f;">Đang dò cổng (Vertex Express AQ / AI Studio) &amp; gọi thử Gemini API...</div>';
+  var r = await ApiClient.post({ mode: 'penaltyAction', cmd: 'testGeminiKey' }, 45000);
+  if (r && r.status === 'ok') {
+    if (out) out.innerHTML = '<div style="background:#dcfce7;border:2px solid #16a34a;border-radius:8px;padding:9px;font-size:12px;font-weight:900;color:#166534;">' + escapeHtml(r.message) + '</div>';
+    AppUI.toast('API Key hoạt động 100% (' + r.model + ')!');
+    loadPenaltyMatrix(true, PenaltyState.unit);
+  } else {
+    if (out) out.innerHTML = '<div style="background:#fef2f2;border:2px solid #dc2626;border-radius:8px;padding:9px;font-size:12px;font-weight:800;color:#b91c1c;">' + escapeHtml((r && r.message) || 'Lỗi kết nối API Key!') + '</div>';
+  }
+}
+
+async function handlePenaltyToolsClick(act, el) {
+  if (act === 'penCfgGemini') { openGeminiKeyConfigModal(); return true; }
+  if (act === 'penTestGemini') { await runGeminiKeyTestUI_(); return true; }
+  if (act === 'penSaveAndTestGemini') {
+    var kVal = String((document.getElementById('s16GemKeyInp') || {}).value || '').trim();
+    var mVal = String((document.getElementById('s16GemModelSel') || {}).value || 'AUTO').trim();
+    var hasOld = !!(PenaltyState.matrix && PenaltyState.matrix.hasGeminiKey);
+    var sendKey = (!kVal && hasOld) ? '__KEEP__' : kVal;
+    var rK = await ApiClient.post({ mode: 'penaltyAction', cmd: 'saveGeminiKey', apiKey: sendKey, customModel: mVal });
+    if (!rK || rK.status !== 'ok') { AppUI.toast((rK && rK.message) || 'Lỗi lưu khóa!'); return true; }
+    AppUI.toast(rK.message);
+    if (sendKey) await runGeminiKeyTestUI_();
+    else { AppUI.closeModal(); loadPenaltyMatrix(true, PenaltyState.unit); }
+    return true;
+  }
+  if (act === 'penOpenImpL1') { openImportOldL1Modal(); return true; }
+  if (act === 'penDoImpL1') {
+    var uOld = String((document.getElementById('s16ImpL1Url') || {}).value || '').trim();
+    var ids = String((document.getElementById('s16ImpL1Ids') || {}).value || 'ALL5').trim();
+    var mpU = parseInt((document.getElementById('s16ImpL1Unit') || {}).value, 10) || 0;
+    AppUI.toast('Đang hút lỗi L1 từ file Sheet cũ...');
+    var rI = await ApiClient.post({ mode: 'penaltyAction', cmd: 'importOldL1Errors', oldSheetUrl: uOld, studentIds: ids, mapToUnit: mpU }, 45000);
+    if (rI && rI.status === 'ok') { AppUI.closeModal(); AppUI.alert('HÚT LỖI L1 THÀNH CÔNG', rI.message); loadPenaltyMatrix(true, mpU || PenaltyState.unit); }
+    else AppUI.alert('THÔNG BÁO', (rI && rI.message) || 'Không hút được dữ liệu!');
+    return true;
+  }
+  if (act === 'penOpenSeedDemo') { openSeedDemoPenaltyModal(); return true; }
+  if (act === 'penDoSeedDemo') {
+    var sid = String((document.getElementById('s16SeedSid') || {}).value || '').trim().toUpperCase();
+    var uS = parseInt((document.getElementById('s16SeedUnit') || {}).value, 10) || 7;
+    var wTxt = String((document.getElementById('s16SeedWords') || {}).value || '').trim();
+    var rS = await ApiClient.post({ mode: 'penaltyAction', cmd: 'seedDemoPenalty', studentId: sid, unit: uS, wordsText: wTxt }, 25000);
+    if (rS && rS.status === 'ok') { AppUI.closeModal(); AppUI.alert('NẠP DỮ LIỆU TEST THÀNH CÔNG', rS.message); loadPenaltyMatrix(true, uS); }
+    else AppUI.toast((rS && rS.message) || 'Lỗi nạp từ mẫu!');
+    return true;
+  }
+  if (act === 'penClearDemo') {
+    if (!(await AppUI.confirm('XÓA DỮ LIỆU TEST PHẠT', 'Xóa sạch toàn bộ dòng lỗi test (IMP_TEST / DEMO_PEN) khỏi Khối ' + AppState.grade + '?'))) return true;
+    var rC = await ApiClient.post({ mode: 'penaltyAction', cmd: 'clearDemoPenalty' }, 25000);
+    AppUI.toast((rC && rC.message) || 'Đã dọn sạch!'); loadPenaltyMatrix(true, PenaltyState.unit); return true;
+  }
+  return false;
+}
+
+
+// =========================================================================
+// FILE: js_admin_rules_sim.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: Trung Tam Admin 5 Tab (Phan 2/2): Tab 3 Luat 7 Ngan Accordion + EV
 //        Realtime + Quay Thien Co, Tab 4 Phong Thi Nghiem 6 Si Tu Mau E2E,
 //        Tab 5 Cong 1-Click GitHub + Rollback 10s + Chuyen giao HK2 & Su kien.
@@ -3020,7 +3129,7 @@ async function handleAdminClick(act, el) {
 
 
 // =========================================================================
-// FILE: js_router_events.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V7)
+// FILE: js_router_events.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8)
 // MO TA: Bo dinh tuyen su kien tap trung (100% Event Delegation bang data-act,
 //        0 inline onclick chong XSS & loi nhay don) + Khoi dong ung dung.
 // =========================================================================
@@ -3031,6 +3140,7 @@ document.addEventListener('click', async function (ev) {
   var act = el.getAttribute('data-act');
   try {
   if (typeof handleStudentPenaltyClick === 'function' && (await handleStudentPenaltyClick(act, el))) return;
+  if (typeof handlePenaltyToolsClick === 'function' && (await handlePenaltyToolsClick(act, el))) return;
   if (typeof handlePenaltyClick === 'function' && (await handlePenaltyClick(act, el))) return;
   if (typeof handleAdminClick === 'function' && (await handleAdminClick(act, el))) return;
   var WRITE_ACTS = { buyBasic: 1, useBasic: 1, useBaloSpell: 1, castSpell: 1, sendShout: 1, execTargetSpell: 1, rescueFriend: 1, accDuel: 1, decDuel: 1, launchRain: 1, claimRain: 1, postSos: 1, spinChest: 1, buyLotto: 1, startAmnesty: 1, claimAmnesty: 1, sendMail: 1, delMem: 1, startRevenge: 1 };
