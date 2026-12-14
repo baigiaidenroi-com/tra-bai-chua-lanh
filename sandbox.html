@@ -7,7 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 <style>
 /* =========================================================================
-   FILE: css_theme.css | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V2)
+   FILE: css_theme.css | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V4)
    CHUAN: Neo-Brutalism cham bi, PC Full-Width 100% Admin, Mobile <768px 0 tran
    ========================================================================= */
 :root {
@@ -217,7 +217,7 @@ body.lite-mode .ticker-inner { animation: none; padding-left: 0; white-space: no
 <div id="s16DialogOv" class="modal-ov" style="z-index:9950;"><div class="modal-box" style="max-width:440px;"><div class="modal-head" style="background:#facc15;color:#111;"><b id="s16DlgTitle">Thông báo</b></div><div id="s16DlgBody" class="modal-body" style="font-size:14px;font-weight:700;white-space:pre-line;"></div><div class="modal-foot"><button id="s16DlgCancel" class="btn btn-sm">HỦY</button><button id="s16DlgOk" class="btn btn-sm btn-red">ĐỒNG Ý</button></div></div></div>
 <script>
 // =========================================================================
-// FILE: js_core.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V3)
+// FILE: js_core.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V4)
 // MO TA: AppState tap trung (0 bien global rac), escapeHtml chong XSS,
 //        Smart Matcher dong nghia/Anh-My, IndexedDB + SeasonGuard don cache HK1,
 //        ApiClient, Modal Lazy-Render & Clean-Unmount, 1 Heartbeat 60s duy nhat.
@@ -227,7 +227,7 @@ var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
   CLIENT_VERSION: 'V16.0.1',
-  BUILD_ID: 'BLD-20261214-S16-V3'
+  BUILD_ID: 'BLD-20261214-S16-V4'
 };
 
 var PETS_S16 = [
@@ -516,7 +516,7 @@ var DraftExamStore = {
 var HeartbeatMgr = (function () {
   var tid = null;
   function tick() {
-    if (document.hidden || !AppState.studentId || AppState.studentId === 'T11') return;
+    if (document.hidden || AppState.impersonating || !AppState.studentId || AppState.studentId === 'T11') return;
     ApiClient.get('heartbeat', { studentId: AppState.studentId, token: AppState.sessionToken }, 10000).then(function (res) {
       if (!res) return;
       if (res.status === 'kicked') {
@@ -548,7 +548,7 @@ function copyPlainText(text, doneMsg) {
 
 
 // =========================================================================
-// FILE: js_auth_dash.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-FINAL)
+// FILE: js_auth_dash.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V4)
 // MO TA: Dang nhap 3 buoc + Goi y Zalo WebView + Binh phong Tu Huyet 15s,
 //        Sanh Chinh sieu nhe (<30KB payload), Sa Truong Vo Lam & Chon che do thi.
 // =========================================================================
@@ -869,7 +869,7 @@ function openPreTestOrFlashcard(unit, part) {
 
 
 // =========================================================================
-// FILE: js_study_exam.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-FINAL)
+// FILE: js_study_exam.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V4)
 // MO TA: Man hinh Flashcard, Phong Thi L1/Farm/Phuc Thu nguyen tu, 4 Bua
 //        phong thi (+45s, Thien Nhan, Lien Tram, Trang Nguyen), Ban phim ao
 //        Neo-Brutalism & Chong gian lan an toan (chi tinh hidden > 2.5s).
@@ -1120,7 +1120,7 @@ document.addEventListener('visibilitychange', function () {
 
 
 // =========================================================================
-// FILE: js_market_pvp.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-FINAL)
+// FILE: js_market_pvp.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V4)
 // MO TA: Hinh Bo (So Den + Quick Flashcard + 0 mat mau), Balo Hanh Trang,
 //        Cho Den 4 Tab (Dan Duoc, 15 Bua Ngu Hanh 5 he + So Muc Tieu khong dau,
 //        Vo Lam Dai Hoi Loi Dai 1v1 / Mua Li Xi / Mat An / SOS, Ruong & Thien Co).
@@ -1380,7 +1380,7 @@ function openGhostQuestModal() {
 
 
 // =========================================================================
-// FILE: js_parent_social.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-FINAL)
+// FILE: js_parent_social.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V4)
 // MO TA: Cong Phu Huynh (4 Bieu Do ve le tung cai o ty le 1.25x + So sanh
 //        2 Unit + Phan trang Logs), Hop Ky Uc, B2-C Level/Phrasal, Phong Than,
 //        Vai Phu, Bao Bai, Bi Tich, Hom Thu & Bo dinh tuyen su kien data-act.
@@ -1556,7 +1556,7 @@ function openMailModal() {
 
 
 // =========================================================================
-// FILE: js_admin_suite.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-FINAL)
+// FILE: js_admin_suite.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V4)
 // MO TA: Trung Tam Admin 5 Tab (Phan 1/2): Xac thuc SHA-256 1 lan, Che do
 //        An Si So, Hoa Than Soi HS Chi Doc, Tab 1 Tong Quan 4 Khoi & Radar
 //        Giam Sat + Canh bao sut giam, Tab 2 Cau Dao Tong, Ngan Kho & Xuat Word.
@@ -1577,6 +1577,9 @@ var AdminState = {
   rulesSearch: '',
   simResult: null,
   simRunning: false,
+  simStatusText: '',
+  wsRunning: false,
+  wsStatusText: '',
   simExists: false,
   p1Result: null,
   p1Running: false,
@@ -1766,6 +1769,7 @@ async function impersonateStudentReadOnly(grade, sid) {
     ? await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'getSimSnapshot', studentId: sid })
     : await ApiClient.get('adminAction', { grade: grade, cmd: 'getStudentDossier', studentId: sid });
   if (!res || res.status !== 'ok') { AppUI.toast((res && res.message) || 'Không tải được hồ sơ!'); return; }
+  HeartbeatMgr.stop();
   AppState.impersonating = true;
   AppState.savedAdminGrade = AppState.grade;
   AppState.grade = res.grade || grade;
@@ -1793,7 +1797,7 @@ function exitImpersonation() {
 
 
 // =========================================================================
-// FILE: js_admin_rules_sim.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-FINAL)
+// FILE: js_admin_rules_sim.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V4)
 // MO TA: Trung Tam Admin 5 Tab (Phan 2/2): Tab 3 Luat 7 Ngan Accordion + EV
 //        Realtime + Quay Thien Co, Tab 4 Phong Thi Nghiem 6 Si Tu Mau E2E,
 //        Tab 5 Cong 1-Click GitHub + Rollback 10s + Chuyen giao HK2 & Su kien.
@@ -1872,7 +1876,7 @@ function renderAdmTabSim_() {
     }).join('') + '</div></div>';
 
   var loadingCard = (AdminState.simRunning || AdminState.p1Running)
-    ? '<div class="neo-card" style="background:#fef08a;border-color:#b45309;text-align:center;font-size:14px;font-weight:900;color:#78350f;padding:18px;">ĐANG CHẠY THẬT TRÊN MÁY CHỦ GOOGLE SHEETS... VUI LÒNG ĐỢI 15-25 GIÂY (KHÔNG TẮT TRANG)!</div>'
+    ? '<div class="neo-card" style="background:#fef08a;border-color:#b45309;text-align:center;font-size:14px;font-weight:900;color:#78350f;padding:14px;">' + escapeHtml(AdminState.simStatusText || 'ĐANG CHẠY THẬT TRÊN MÁY CHỦ GOOGLE SHEETS... VUI LÒNG ĐỢI!') + '</div>'
     : '';
 
   var stepRows = (sim && sim.steps) ? sim.steps.map(function (s, i) {
@@ -1912,7 +1916,11 @@ function renderAdmTabDeploy_() {
         '<input id="admWsL8" class="inp" style="padding:8px;font-size:12px;" placeholder="Link/ID Sheet HK1 cũ Khối 8 (bỏ trống nếu tạo trắng)">' +
         '<input id="admWsL9" class="inp" style="padding:8px;font-size:12px;" placeholder="Link/ID Sheet HK1 cũ Khối 9 (bỏ trống nếu tạo trắng)">' +
       '</div>' +
-      '<button class="btn btn-green" style="width:100%;" data-act="admOrgWs">1-CLICK TỔ CHỨC CÂY THƯ MỤC [app TRA BAI NEW 2k7] &amp; KHỞI TẠO ĐỦ 5 KHO</button>' +
+      (AdminState.wsRunning ? '<div style="background:#fef08a;border:2px dashed #b45309;border-radius:8px;padding:9px;margin-bottom:8px;font-weight:900;color:#78350f;text-align:center;">' + escapeHtml(AdminState.wsStatusText || 'Đang xử lý...') + '</div>' : '') +
+      '<div class="grid-2">' +
+        '<button class="btn btn-green" ' + (AdminState.wsRunning ? 'disabled' : '') + ' data-act="admOrgWs">1-CLICK TỔ CHỨC THƯ MỤC &amp; ĐỦ 5 KHO (CHẠY TỪNG KHỐI)</button>' +
+        '<button class="btn btn-yellow" ' + (AdminState.wsRunning ? 'disabled' : '') + ' data-act="admDedupeDrive">DỌN SẠCH FILE TRÙNG TRONG DRIVE (1-CLICK)</button>' +
+      '</div>' +
     '</div>' + wsHtml +
     '<div class="neo-card">' +
       '<div style="font-weight:900;font-size:14px;color:var(--blue);margin-bottom:8px;">1-CLICK PHÁT HÀNH SANDBOX =&gt; LIVE GITHUB (KHÔNG KÉO THẢ TAY)</div>' +
@@ -2042,13 +2050,26 @@ async function handleAdminClick(act, el) {
     AppUI.alert('KẾT QUẢ THIÊN CƠ BẢNG', (rDr && rDr.message) || 'Lỗi!'); return true;
   }
   if (act === 'admRunSim') {
-    AdminState.simRunning = true; renderCurrentScreen();
+    AdminState.simRunning = true;
+    AdminState.simResult = { total: 0, passed: 0, failed: 0, durationMs: 0, keptForInspect: false, steps: [] };
+    var stamp = Date.now(), tAll = Date.now(), labels = ['', 'Chặng 1/5: SIM_01 Phú Hào...', 'Chặng 2/5: SIM_02 Cao Thủ Lôi Đài...', 'Chặng 3/5: SIM_03 Ẩn Danh & SIM_04 Song Tu...', 'Chặng 4/5: SIM_05 Âm Vàng & SIM_06 Bảo Hộ...', 'Chặng 5/5: Admin & Kiểm Toán 6/6...'];
     try {
-      var rSim = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'runFull28Sim', autoClean: false }, 120000);
-      if (rSim && rSim.authRequired) { AppState.adminToken = ''; localStorage.removeItem('s16_adm_tk'); enterAdminSuite(); return true; }
-      if (rSim && rSim.status === 'ok') { AdminState.simResult = rSim; AdminState.simExists = true; AppUI.toast('HOÀN TẤT ' + rSim.passed + '/' + rSim.total + ' ĐẠT! Hãy bấm 6 nút tím SIM bên trên để Hóa Thân xem!'); }
-      else AppUI.alert('LỖI CHẠY 28 KỊCH BẢN', (rSim && rSim.message) || JSON.stringify(rSim));
-    } finally { AdminState.simRunning = false; renderCurrentScreen(); }
+      for (var ch = 1; ch <= 5; ch++) {
+        AdminState.simStatusText = 'Đang chạy ' + labels[ch]; renderCurrentScreen();
+        var rc = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'runSimChunk', chunk: ch, stamp: stamp, autoClean: false }, 45000);
+        if (rc && rc.authRequired) { AppState.adminToken = ''; localStorage.removeItem('s16_adm_tk'); enterAdminSuite(); return true; }
+        if (!rc || rc.status !== 'ok') { AppUI.alert('LỖI CHẶNG ' + ch, (rc && rc.message) || 'Không nhận được phản hồi'); break; }
+        AdminState.simResult.steps = AdminState.simResult.steps.concat(rc.steps || []);
+        AdminState.simResult.total = AdminState.simResult.steps.length;
+        AdminState.simResult.passed = AdminState.simResult.steps.filter(function (x) { return x.ok; }).length;
+        AdminState.simResult.failed = AdminState.simResult.total - AdminState.simResult.passed;
+        AdminState.simResult.durationMs = Date.now() - tAll;
+        AdminState.simResult.keptForInspect = true;
+        AdminState.simExists = true;
+        renderCurrentScreen();
+      }
+      AppUI.toast('HOÀN TẤT ' + AdminState.simResult.passed + '/' + AdminState.simResult.total + ' ĐẠT! Bấm 6 nút tím SIM để Hóa Thân xem!');
+    } finally { AdminState.simRunning = false; AdminState.simStatusText = ''; renderCurrentScreen(); }
     return true;
   }
   if (act === 'admRunP1') {
@@ -2080,18 +2101,48 @@ async function handleAdminClick(act, el) {
     return true;
   }
   if (act === 'admOrgWs') {
-    if (!(await AppUI.confirm('TỔ CHỨC CÂY THƯ MỤC & 5 KHO', 'Tạo thư mục [app TRA BAI NEW 2k7] chia 5 ngăn, gom Master Brain + Sandbox vào đúng chỗ và khởi tạo đủ 4 file Live Khối 6-9?'))) return true;
-    AppUI.toast('Đang tổ chức cây thư mục Drive & khởi tạo đủ 5 kho (khoảng 15-25 giây)...');
+    if (!(await AppUI.confirm('TỔ CHỨC CÂY THƯ MỤC & 5 KHO', 'Chạy tuần tự từng kho (SANDBOX -> L6 -> L7 -> L8 -> L9) để tổ chức thư mục [app TRA BAI NEW 2k7] không bao giờ bị timeout?'))) return true;
+    AdminState.wsRunning = true;
+    var season = (document.getElementById('admWsSeason') || {}).value || 'HK2_2026_2027';
     var oldLinks = { '6': (document.getElementById('admWsL6') || {}).value || '', '7': (document.getElementById('admWsL7') || {}).value || '', '8': (document.getElementById('admWsL8') || {}).value || '', '9': (document.getElementById('admWsL9') || {}).value || '' };
-    var rWs = await ApiClient.post({ mode: 'deployAction', cmd: 'organizeWorkspace', seasonId: (document.getElementById('admWsSeason') || {}).value || 'HK2_2026_2027', oldLinks: oldLinks }, 120000);
-    if (rWs && rWs.status === 'ok') { AdminState.wsResult = rWs; AppUI.toast(rWs.message); loadAdminTabData(true); }
-    else AppUI.alert('THÔNG BÁO', (rWs && rWs.message) || 'Có lỗi xảy ra!');
+    var order = ['SANDBOX', '6', '7', '8', '9'], doneMsgs = [], fUrl = '';
+    try {
+      for (var i = 0; i < order.length; i++) {
+        var gCode = order[i];
+        AdminState.wsStatusText = 'Đang tổ chức kho ' + gCode + ' (' + (i + 1) + '/5)...'; renderCurrentScreen();
+        var rw = await ApiClient.post({ mode: 'deployAction', cmd: 'organizeSingleGrade', targetGrade: gCode, oldSheetUrl: oldLinks[gCode] || '', seasonId: season }, 60000);
+        if (!rw || rw.status !== 'ok') { AppUI.alert('LỖI KHO ' + gCode, (rw && rw.message) || 'Lỗi xử lý'); break; }
+        fUrl = rw.folderUrl || fUrl; doneMsgs.push(rw.message);
+      }
+      AdminState.wsResult = { folderUrl: fUrl, message: 'ĐÃ TỔ CHỨC XONG CÂY THƯ MỤC [app TRA BAI NEW 2k7]!', summary: doneMsgs.join(' | ') };
+      AppUI.toast('Đã hoàn tất cả 5 kho trong [app TRA BAI NEW 2k7]!'); loadAdminTabData(true);
+    } finally { AdminState.wsRunning = false; AdminState.wsStatusText = ''; renderCurrentScreen(); }
+    return true;
+  }
+  if (act === 'admDedupeDrive') {
+    if (!(await AppUI.confirm('DỌN SẠCH FILE TRÙNG TRONG DRIVE', 'Tự động đưa vào Thùng rác các file trùng thừa trong 02_DATA_LIVE_HK2 và 03_ARCHIVE (giữ nguyên 100% 4 file đang nối trên Fleet_Registry)?'))) return true;
+    AdminState.wsRunning = true; AdminState.wsStatusText = 'Đang quét & dọn file trùng trên Drive...'; renderCurrentScreen();
+    try {
+      var rDd = await ApiClient.post({ mode: 'deployAction', cmd: 'dedupeDrive' }, 45000);
+      if (rDd && rDd.status === 'ok') { AdminState.wsResult = { folderUrl: rDd.folderUrl, message: rDd.message, summary: 'Thư mục 02_DATA_LIVE_HK2 giờ chỉ còn đúng 4 file chuẩn!' }; AppUI.toast(rDd.message); }
+      else AppUI.alert('THÔNG BÁO', (rDd && rDd.message) || 'Lỗi dọn trùng!');
+    } finally { AdminState.wsRunning = false; AdminState.wsStatusText = ''; renderCurrentScreen(); }
     return true;
   }
   if (act === 'admPreflight') {
-    AppUI.toast('Đang chạy Pre-Flight Gate (Phase 1 + Phase 2 + 6 Sĩ Tử + EV)...');
-    var rPf = await ApiClient.post({ mode: 'deployAction', cmd: 'preflightGate' }, 120000);
-    if (rPf && rPf.status === 'ok') { AdminState.preflight = rPf; renderCurrentScreen(); }
+    AdminState.wsRunning = true; AdminState.wsStatusText = 'Pre-Flight: Kiểm tra Smoke Test Lõi (1/2)...'; renderCurrentScreen();
+    try {
+      var rp1 = await ApiClient.get('runPhase1SmokeTest', { grade: 'SANDBOX' }, 45000);
+      var ev = calcEvLocal_(AdminState.rulesOrig && Object.keys(AdminState.rulesOrig).length ? AdminState.rulesOrig : AppState.rules);
+      AdminState.wsStatusText = 'Pre-Flight: Chạy kiểm định 28 kịch bản (2/2)...'; renderCurrentScreen();
+      var stampP = Date.now(), simPass = 0, simTot = 0;
+      for (var c = 1; c <= 5; c++) {
+        var rsc = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'runSimChunk', chunk: c, stamp: stampP, autoClean: (c === 5) }, 45000);
+        if (rsc && rsc.status === 'ok') { simPass += rsc.passed; simTot += rsc.total; }
+      }
+      var okAll = (rp1 && rp1.failed === 0) && ev.safe && (simTot >= 28 && simPass === simTot);
+      AdminState.preflight = { readyForLive: okAll, summary: 'SmokeTest: ' + (rp1 ? (rp1.passed + '/' + rp1.total) : 'ERR') + ' | Lab 6 HS: ' + simPass + '/' + simTot + ' | EV: ' + ev.pct + '%' };
+    } finally { AdminState.wsRunning = false; AdminState.wsStatusText = ''; renderCurrentScreen(); }
     return true;
   }
   if (act === 'admPromoteLive' || act === 'admRollbackLive') {
@@ -2108,7 +2159,7 @@ async function handleAdminClick(act, el) {
 
 
 // =========================================================================
-// FILE: js_router_events.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-FINAL)
+// FILE: js_router_events.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V4)
 // MO TA: Bo dinh tuyen su kien tap trung (100% Event Delegation bang data-act,
 //        0 inline onclick chong XSS & loi nhay don) + Khoi dong ung dung.
 // =========================================================================
