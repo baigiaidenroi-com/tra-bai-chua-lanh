@@ -217,7 +217,7 @@ body.lite-mode .ticker-inner { animation: none; padding-left: 0; white-space: no
 <div id="s16DialogOv" class="modal-ov" style="z-index:9950;"><div class="modal-box" style="max-width:440px;"><div class="modal-head" style="background:#facc15;color:#111;"><b id="s16DlgTitle">Thông báo</b></div><div id="s16DlgBody" class="modal-body" style="font-size:14px;font-weight:700;white-space:pre-line;"></div><div class="modal-foot"><button id="s16DlgCancel" class="btn btn-sm">HỦY</button><button id="s16DlgOk" class="btn btn-sm btn-red">ĐỒNG Ý</button></div></div></div>
 <script>
 // =========================================================================
-// FILE: js_core.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-FINAL)
+// FILE: js_core.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V3)
 // MO TA: AppState tap trung (0 bien global rac), escapeHtml chong XSS,
 //        Smart Matcher dong nghia/Anh-My, IndexedDB + SeasonGuard don cache HK1,
 //        ApiClient, Modal Lazy-Render & Clean-Unmount, 1 Heartbeat 60s duy nhat.
@@ -227,7 +227,7 @@ var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
   CLIENT_VERSION: 'V16.0.1',
-  BUILD_ID: 'BLD-20261214-S16-FINAL'
+  BUILD_ID: 'BLD-20261214-S16-V3'
 };
 
 var PETS_S16 = [
@@ -1663,7 +1663,8 @@ function renderAdmTabCockpit_() {
   var priv = AdminState.privacy, ck = AdminState.cockpit, rd = AdminState.radar;
   var ckRows = (ck && ck.grades) ? ck.grades.map(function (g) {
     var stBg = g.status === 'LIVE' ? '#dcfce7;color:#166534;' : (g.status === 'EXAM_LOCK' ? '#fef3c7;color:#92400e;' : '#fee2e2;color:#b91c1c;');
-    var info = g.connected ? ('<td><span class="pill" style="background:' + stBg + '">' + escapeHtml(g.status) + '</span></td><td>' + escapeHtml(g.seasonId) + '</td><td>' + (priv ? '•••' : g.students) + '</td><td>U' + g.maxUnit + '/U' + g.targetUnit + '</td><td>' + g.logs + '</td><td>' + g.unreadMail + '</td>') : '<td colspan="6" style="color:var(--muted);">Chưa gắn Sheet_ID trong Fleet_Registry</td>';
+    var openLink = g.sheetUrl ? (' <a href="' + escapeHtml(g.sheetUrl) + '" target="_blank" class="btn btn-sm btn-blue" style="text-decoration:none;">MỞ SHEET</a>') : '';
+    var info = g.connected ? ('<td><span class="pill" style="background:' + stBg + '">' + escapeHtml(g.status) + '</span></td><td>' + escapeHtml(g.seasonId) + '</td><td>' + (priv ? '•••' : g.students) + '</td><td>U' + g.maxUnit + '/U' + g.targetUnit + '</td><td>' + g.logs + '</td><td>' + g.unreadMail + openLink + '</td>') : '<td colspan="6" style="color:var(--muted);">Chưa tạo — Vào Tab 5 bấm nút 1-Click Tạo Cây Thư Mục &amp; 5 Kho!</td>';
     return '<tr style="' + (AppState.grade === g.grade ? 'background:#fef9c3;' : '') + '"><td><button class="btn btn-sm ' + (AppState.grade === g.grade ? 'btn-red' : '') + '" data-act="admGrade" data-val="' + g.grade + '">' + (g.grade === 'SANDBOX' ? 'SANDBOX' : ('KHỐI ' + g.grade)) + '</button></td>' + info + '</tr>';
   }).join('') : '<tr><td colspan="7">Đang tải tổng quan 4 khối...</td></tr>';
 
@@ -1883,40 +1884,44 @@ function renderAdmTabSim_() {
 
   return '<div class="neo-card">' +
       '<div style="font-weight:900;font-size:14px;margin-bottom:8px;">PHÒNG THÍ NGHIỆM TRỰC QUAN E2E (6 SĨ TỬ MẪU — 28 KỊCH BẢN THẬT)</div>' +
-      '<div class="grid-3">' +
-        '<button class="btn btn-green" ' + (AdminState.simRunning ? 'disabled' : '') + ' data-act="admRunSim">' + (AdminState.simRunning ? 'ĐANG CHẠY 28 KỊCH BẢN...' : '1. CHẠY 28 KỊCH BẢN (GIỮ ĐỂ XEM)') + '</button>' +
-        '<button class="btn btn-blue" ' + (AdminState.p1Running ? 'disabled' : '') + ' data-act="admRunP1">' + (AdminState.p1Running ? 'ĐANG CHẠY SMOKE TEST...' : '2. SMOKE TEST LÕI (8 MỤC)') + '</button>' +
-        '<button class="btn btn-red" data-act="admCleanSim">3. DỌN SẠCH 6 SĨ TỬ MẪU</button>' +
+      '<div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px;">Lưu ý: 6 Sĩ Tử Mẫu (SIM_01..SIM_06) được ẩn khỏi danh sách lớp thật ở Tab 1 để không làm bẩn báo cáo, và nằm riêng tại khung 6 nút tím bên dưới.</div>' +
+      '<div class="grid-4">' +
+        '<button class="btn btn-green" ' + (AdminState.simRunning ? 'disabled' : '') + ' data-act="admRunSim">' + (AdminState.simRunning ? 'ĐANG CHẠY 28 KỊCH BẢN...' : '1. CHẠY 28 KỊCH BẢN') + '</button>' +
+        '<button class="btn btn-blue" ' + (AdminState.p1Running ? 'disabled' : '') + ' data-act="admRunP1">' + (AdminState.p1Running ? 'ĐANG CHẠY SMOKE...' : '2. SMOKE TEST (8 MỤC)') + '</button>' +
+        '<button class="btn btn-yellow" data-act="admCopySimLog">3. COPY FULL LOG GỬI AI</button>' +
+        '<button class="btn btn-red" data-act="admCleanSim">4. DỌN SẠCH 6 SIM</button>' +
       '</div></div>' + loadingCard + impPanel + p1Box +
     '<div class="neo-card">' +
       '<div style="font-weight:900;font-size:13px;margin-bottom:8px;">BẢNG ĐỐI CHIẾU BIẾN ĐỘNG TRƯỚC / SAU' + (sim ? (' (' + sim.passed + '/' + sim.total + ' ĐẠT — ' + sim.durationMs + 'ms)') : '') + '</div>' +
       '<div class="tbl-wrap" style="max-height:60vh;overflow-y:auto;"><table class="s16-tbl"><thead><tr><th>#</th><th>Nhân Vật</th><th>Kịch Bản</th><th>Kết Quả Thực Tế Trên Sheet</th><th>Trạng Thái</th></tr></thead><tbody>' + stepRows + '</tbody></table></div></div>';
 }
 
-// TAB 5: CONG 1-CLICK GITHUB AUTO-DEPLOY + ROLLBACK 10S + CHUYEN GIAO HK2
+// TAB 5: CONG 1-CLICK GITHUB + TO CHUC CAY THU MUC [app TRA BAI NEW 2k7] & HK2
 function renderAdmTabDeploy_() {
-  var pf = AdminState.preflight, ready = !!(pf && pf.readyForLive);
+  var pf = AdminState.preflight, ready = !!(pf && pf.readyForLive), ws = AdminState.wsResult;
   var pfHtml = pf ? '<div class="neo-card" style="background:' + (ready ? '#dcfce7;border-color:#16a34a;color:#166534;' : '#fef2f2;border-color:#dc2626;color:#b91c1c;') + 'font-weight:900;font-size:13px;">' + (ready ? 'ĐẠT CHUẨN 100% — ĐÃ MỞ KHÓA NÚT PHÁT HÀNH LÊN LIVE!' : 'CHƯA ĐẠT PRE-FLIGHT! Kiểm tra lại lỗi bên dưới.') + '<div style="font-size:12px;margin-top:4px;">' + escapeHtml(pf.summary) + '</div></div>' : '';
+  var wsHtml = ws ? '<div class="neo-card" style="background:#dcfce7;border-color:#16a34a;color:#166534;font-weight:800;font-size:13px;">' + escapeHtml(ws.message) + '<div style="margin-top:4px;font-size:12px;">' + escapeHtml(ws.summary) + '</div>' + (ws.folderUrl ? '<div style="margin-top:8px;"><a href="' + escapeHtml(ws.folderUrl) + '" target="_blank" class="btn btn-sm btn-green" style="text-decoration:none;">MỞ THƯ MỤC [app TRA BAI NEW 2k7] TRÊN DRIVE</a></div>' : '') + '</div>' : '';
 
-  return '<div class="neo-card">' +
-      '<div style="font-weight:900;font-size:14px;color:var(--blue);margin-bottom:8px;">1-CLICK PHÁT HÀNH SANDBOX => LIVE GITHUB (KHÔNG KÉO THẢ TAY)</div>' +
-      '<div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px;">Yêu cầu: Đã lưu GitHub Fine-Grained Token ở Menu TRẢ BÀI S16 -> Mục 3 trên Google Sheets Master Brain.</div>' +
-      '<div class="grid-2" style="margin-bottom:10px;"><input id="admGhRepo" class="inp" style="padding:8px;font-size:13px;" value="' + escapeHtml(AdminState.ghRepo) + '" placeholder="Kho GitHub (VD: erjokoi-tech/app-tra-bai)"><input id="admGhNote" class="inp" style="padding:8px;font-size:13px;" placeholder="Ghi chú bản phát hành (VD: Chốt HK2 S16)"></div>' +
+  return '<div class="neo-card" style="border-color:#16a34a;">' +
+      '<div style="font-weight:900;font-size:14px;color:#166534;margin-bottom:6px;">1-CLICK TẠO CÂY THƯ MỤC [app TRA BAI NEW 2k7] &amp; ĐỦ 5 KHO DỮ LIỆU (SANDBOX + LIVE 6-9)</div>' +
+      '<div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:10px;">Tự động tạo thư mục gốc <b>app TRA BAI NEW 2k7</b> chia 5 ngăn khoa học (00_MASTER_BRAIN, 01_SANDBOX_THU_NGHIEM, 02_DATA_LIVE_HK2, 03_ARCHIVE, 04_JSON_VAULT), gom Master Brain &amp; Sandbox vào đúng chỗ và tạo đủ 4 file Live Khối 6-9. Nếu dán link Sheet HK1 cũ vào các ô bên dưới, máy tự hút danh sách HS, giữ Vàng &gt;= 0 (âm về 0) và xóa sạch Balo!</div>' +
+      '<div class="grid-2" style="margin-bottom:8px;">' +
+        '<input id="admWsSeason" class="inp" style="padding:8px;font-size:13px;" value="HK2_2026_2027" placeholder="Mã Học Kỳ (VD: HK2_2026_2027)">' +
+        '<input id="admWsL6" class="inp" style="padding:8px;font-size:12px;" placeholder="Link/ID Sheet HK1 cũ Khối 6 (bỏ trống nếu tạo trắng)">' +
+        '<input id="admWsL7" class="inp" style="padding:8px;font-size:12px;" placeholder="Link/ID Sheet HK1 cũ Khối 7 (bỏ trống nếu tạo trắng)">' +
+        '<input id="admWsL8" class="inp" style="padding:8px;font-size:12px;" placeholder="Link/ID Sheet HK1 cũ Khối 8 (bỏ trống nếu tạo trắng)">' +
+        '<input id="admWsL9" class="inp" style="padding:8px;font-size:12px;" placeholder="Link/ID Sheet HK1 cũ Khối 9 (bỏ trống nếu tạo trắng)">' +
+      '</div>' +
+      '<button class="btn btn-green" style="width:100%;" data-act="admOrgWs">1-CLICK TỔ CHỨC CÂY THƯ MỤC [app TRA BAI NEW 2k7] &amp; KHỞI TẠO ĐỦ 5 KHO</button>' +
+    '</div>' + wsHtml +
+    '<div class="neo-card">' +
+      '<div style="font-weight:900;font-size:14px;color:var(--blue);margin-bottom:8px;">1-CLICK PHÁT HÀNH SANDBOX =&gt; LIVE GITHUB (KHÔNG KÉO THẢ TAY)</div>' +
+      '<div class="grid-2" style="margin-bottom:10px;"><input id="admGhRepo" class="inp" style="padding:8px;font-size:13px;" value="' + escapeHtml(AdminState.ghRepo) + '" placeholder="Kho GitHub (VD: baigiaidenroi-com/tra-bai-chua-lanh)"><input id="admGhNote" class="inp" style="padding:8px;font-size:13px;" placeholder="Ghi chú bản phát hành"></div>' +
       '<div class="grid-3">' +
         '<button class="btn btn-blue" data-act="admPreflight">BƯỚC 1: KIỂM ĐỊNH PRE-FLIGHT</button>' +
         '<button class="btn ' + (ready ? 'btn-green' : 'btn-disabled') + '" ' + (ready ? '' : 'disabled') + ' data-act="admPromoteLive">BƯỚC 2: 1-CLICK LÊN LIVE</button>' +
         '<button class="btn btn-red" data-act="admRollbackLive">QUAY LÙI BẢN CŨ (10S)</button>' +
-      '</div></div>' + pfHtml +
-    '<div class="neo-card" style="border-color:#d97706;">' +
-      '<div style="font-weight:900;font-size:14px;color:#b45309;margin-bottom:8px;">CHUYỂN GIAO HỌC KỲ 2 — CLEAN SLATE 1-CLICK (GIỮ TÊN/PIN/ZALO/VÀNG &gt;= 0, XÓA SẠCH BALO)</div>' +
-      '<div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:10px;">Tự động sao lưu lạnh file HK1 sang Drive, tạo kho HK2 mới đúng 6 Tab sạch tinh, kéo học sinh âm Vàng về 0, ghi dòng OPENING_HK2 khớp sổ cái 100% và tự gắn vào Fleet_Registry!</div>' +
-      '<div class="grid-3" style="margin-bottom:8px;">' +
-        '<select id="admHk2Grade" class="inp" style="padding:8px;font-size:13px;"><option value="6">Khối 6</option><option value="7">Khối 7</option><option value="8">Khối 8</option><option value="9">Khối 9</option></select>' +
-        '<input id="admHk2Season" class="inp" style="padding:8px;font-size:13px;" value="HK2_2026_2027" placeholder="SEASON_ID mới">' +
-        '<input id="admHk2Url" class="inp" style="padding:8px;font-size:13px;" placeholder="Dán Link/ID Sheet HK1 cũ...">' +
-      '</div>' +
-      '<button class="btn btn-yellow" style="width:100%;" data-act="admRunHk2">KHỞI TẠO KHO HK2 CLEAN SLATE CHO KHỐI ĐÃ CHỌN</button>' +
-    '</div>';
+      '</div></div>' + pfHtml;
 }
 
 // BO XU LY SU KIEN TAP TRUNG CHO ADMIN (DUOC GOI TU js_router_events.js)
@@ -2060,6 +2065,29 @@ async function handleAdminClick(act, el) {
     var rCl = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'cleanupSims' }, 30000);
     AdminState.simResult = null; AdminState.simExists = false; AppUI.toast((rCl && rCl.message) || 'Đã dọn sạch!'); renderCurrentScreen(); return true;
   }
+  if (act === 'admCopySimLog') {
+    var lines = ['=== S16 DIAGNOSTIC LOG (' + S16_CONFIG.BUILD_ID + ' | ' + new Date().toLocaleString('vi-VN') + ') ==='];
+    if (AdminState.p1Result) {
+      lines.push('--- SMOKE TEST LOI: ' + AdminState.p1Result.passed + '/' + AdminState.p1Result.total + ' DAT (' + AdminState.p1Result.durationMs + 'ms) ---');
+      (AdminState.p1Result.checks || []).forEach(function (c) { lines.push('[' + (c.ok ? 'DAT' : 'LOI') + '] ' + c.name + ' => ' + c.detail); });
+    }
+    if (AdminState.simResult) {
+      lines.push('--- LAB 6 SI TU (28 KICH BAN): ' + AdminState.simResult.passed + '/' + AdminState.simResult.total + ' DAT (' + AdminState.simResult.durationMs + 'ms) ---');
+      (AdminState.simResult.steps || []).forEach(function (s, i) { lines.push((i + 1) + '. [' + (s.ok ? 'DAT' : 'LOI') + '] [' + s.actor + '] ' + s.name + ' => ' + s.result); });
+    }
+    if (lines.length === 1) { AppUI.toast('Chưa có log nào! Hãy bấm chạy nút 1 hoặc nút 2 trước.'); return true; }
+    copyPlainText(lines.join('\n'), 'Đã copy toàn bộ Log (Plain Text) vào bộ nhớ tạm! Dán thẳng cho Gemini.');
+    return true;
+  }
+  if (act === 'admOrgWs') {
+    if (!(await AppUI.confirm('TỔ CHỨC CÂY THƯ MỤC & 5 KHO', 'Tạo thư mục [app TRA BAI NEW 2k7] chia 5 ngăn, gom Master Brain + Sandbox vào đúng chỗ và khởi tạo đủ 4 file Live Khối 6-9?'))) return true;
+    AppUI.toast('Đang tổ chức cây thư mục Drive & khởi tạo đủ 5 kho (khoảng 15-25 giây)...');
+    var oldLinks = { '6': (document.getElementById('admWsL6') || {}).value || '', '7': (document.getElementById('admWsL7') || {}).value || '', '8': (document.getElementById('admWsL8') || {}).value || '', '9': (document.getElementById('admWsL9') || {}).value || '' };
+    var rWs = await ApiClient.post({ mode: 'deployAction', cmd: 'organizeWorkspace', seasonId: (document.getElementById('admWsSeason') || {}).value || 'HK2_2026_2027', oldLinks: oldLinks }, 120000);
+    if (rWs && rWs.status === 'ok') { AdminState.wsResult = rWs; AppUI.toast(rWs.message); loadAdminTabData(true); }
+    else AppUI.alert('THÔNG BÁO', (rWs && rWs.message) || 'Có lỗi xảy ra!');
+    return true;
+  }
   if (act === 'admPreflight') {
     AppUI.toast('Đang chạy Pre-Flight Gate (Phase 1 + Phase 2 + 6 Sĩ Tử + EV)...');
     var rPf = await ApiClient.post({ mode: 'deployAction', cmd: 'preflightGate' }, 120000);
@@ -2074,13 +2102,6 @@ async function handleAdminClick(act, el) {
     if (!(await AppUI.confirm(isProm ? '1-CLICK PHÁT HÀNH LÊN LIVE' : 'QUAY LÙI BẢN CŨ (10S)', isProm ? ('Chép sandbox.html đè lên index.html trên ' + repo + ' (tự lưu backup)?') : ('Khôi phục bản backup index.html gần nhất trên ' + repo + '?')))) return true;
     var rGh = await ApiClient.post({ mode: 'deployAction', cmd: isProm ? 'promoteLive' : 'rollbackLive', repo: repo, note: (document.getElementById('admGhNote') || {}).value || '' }, 30000);
     AppUI.alert('KẾT QUẢ GITHUB', (rGh && rGh.message) || 'Lỗi!'); return true;
-  }
-  if (act === 'admRunHk2') {
-    var hg = (document.getElementById('admHk2Grade') || {}).value, hs = (document.getElementById('admHk2Season') || {}).value, hu = (document.getElementById('admHk2Url') || {}).value;
-    if (!hu) { AppUI.toast('Dán Link hoặc ID file Sheet HK1 cũ!'); return true; }
-    if (!(await AppUI.confirm('CHUYỂN GIAO HK2 CLEAN SLATE', 'Sao lưu lạnh HK1 Khối ' + hg + ', tạo file HK2 mới 6 Tab, kéo âm Vàng về 0 và xóa sạch Balo?'))) return true;
-    var rHk = await ApiClient.post({ mode: 'deployAction', grade: hg, cmd: 'hk2CleanSlate', oldSheetUrl: hu, seasonId: hs }, 55000);
-    AppUI.alert('KẾT QUẢ CHUYỂN GIAO HK2', (rHk && rHk.message) || 'Lỗi!'); loadAdminTabData(true); return true;
   }
   return false;
 }
