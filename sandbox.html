@@ -292,8 +292,8 @@ var S16FlightLog = (function () {
   var MAX_MEM = 450, MAX_PERSIST = 120;
   var entries = [];
   try {
-    var curV = 'V16.10.4-FINAL', oldV = sessionStorage.getItem('s16_flight_ver');
-    if (oldV && oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
+    var curV = 'V16.10.5-SCALE', oldV = sessionStorage.getItem('s16_flight_ver');
+    if (oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
     sessionStorage.setItem('s16_flight_ver', curV);
     var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -479,8 +479,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.10.4-FINAL',
-  BUILD_ID: 'BLD-20261224-S16-V10.4-FINAL'
+  CLIENT_VERSION: 'V16.10.5-SCALE',
+  BUILD_ID: 'BLD-20261224-S16-V10.5-SCALE'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
