@@ -292,6 +292,9 @@ var S16FlightLog = (function () {
   var MAX_MEM = 450, MAX_PERSIST = 120;
   var entries = [];
   try {
+    var curV = 'V16.10.4-FINAL', oldV = sessionStorage.getItem('s16_flight_ver');
+    if (oldV && oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
+    sessionStorage.setItem('s16_flight_ver', curV);
     var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
   } catch (e) {}
@@ -476,8 +479,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.10.3-FINAL',
-  BUILD_ID: 'BLD-20261224-S16-V10.3-FINAL'
+  CLIENT_VERSION: 'V16.10.4-FINAL',
+  BUILD_ID: 'BLD-20261224-S16-V10.4-FINAL'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -3109,8 +3112,9 @@ function enterAdminSuite() {
 
 async function loadAdminTabData(force) {
   try {
-    if (!AdminState.cockpit || force) {
-      var ck = await ApiClient.get('adminAction', { cmd: 'getCockpit' });
+    if ((!AdminState.cockpit || force) && !AdminState.cockpitLoading) {
+      AdminState.cockpitLoading = true;
+      var ck = await ApiClient.get('adminAction', { cmd: 'getCockpit' }).finally(function () { AdminState.cockpitLoading = false; });
       if (ck && ck.authRequired) { AppState.adminToken = ''; localStorage.removeItem('s16_adm_tk'); enterAdminSuite(); return; }
       if (ck && ck.status === 'ok') AdminState.cockpit = ck;
     }
@@ -3916,7 +3920,8 @@ function renderAdmTabSim_() {
   var doneCnt = (sim && sim.steps) ? sim.steps.length : 0, pctVal = Math.min(100, Math.round((doneCnt / 48) * 100));
   var progPanel = AdminState.simRunning ? ('<div class="neo-card" style="background:#fef08a;border-color:#b45309;">' +
     '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:900;color:#78350f;"><span>⏳ ' + escapeHtml(AdminState.simStatusText || 'Đang khởi chạy...') + '</span><span>Đã xong: <b>' + doneCnt + '/48</b> • <b id="s16SimClock">Đang chạy...</b></span></div>' +
-    '<div class="prog-track"><div class="prog-fill" style="width:' + pctVal + '%;"></div></div></div>') : '';
+    '<div class="prog-track"><div class="prog-fill" style="width:' + pctVal + '%;"></div></div></div>')
+    : ((sim && sim.total) ? ('<div class="neo-card" style="background:' + (sim.failed === 0 ? '#dcfce7;border-color:#16a34a;color:#166534;' : '#fef2f2;border-color:#dc2626;color:#991b1b;') + 'font-size:13px;font-weight:900;">' + (sim.failed === 0 ? '✅ LAB ĐÃ CHẠY XONG HOÀN TẤT 100%: ' : '⚠️ LAB ĐÃ CHẠY XONG: ') + sim.passed + '/' + sim.total + ' ĐẠT (' + Math.round((sim.durationMs || 0) / 1000) + 's) — Xem chi tiết ngay bảng bên dưới hoặc bấm [📥 TẢI ALL LOG] góc trên!</div>') : '');
 
   var stepRows = (sim && sim.steps && sim.steps.length) ? sim.steps.map(function (s, i) {
     return '<tr style="background:' + (s.ok ? '#f0fdf4' : '#fef2f2') + ';"><td>' + (i + 1) + '</td><td><b>' + escapeHtml(s.actor) + '</b></td><td style="text-align:left;"><b>' + escapeHtml(s.name) + '</b></td><td style="text-align:left;font-size:12px;">' + escapeHtml(s.result) + '</td><td><span class="pill" style="background:' + (s.ok ? '#16a34a;color:#fff;' : '#dc2626;color:#fff;') + '">' + (s.ok ? 'ĐẠT' : 'LỖI') + '</span></td></tr>';
@@ -4237,7 +4242,8 @@ var MigState = {
 };
 
 async function loadMigrationState_(force) {
-  if (MigState.loaded && !force) return;
+  if (MigState.loading || (MigState.loaded && !force)) return;
+  MigState.loading = true;
   try {
     var r1 = await ApiClient.post({ mode: 'deployAction', cmd: 'getOldLinks' }, 15000);
     if (r1 && r1.status === 'ok') {
@@ -4249,6 +4255,7 @@ async function loadMigrationState_(force) {
     MigState.loaded = true;
     if (AppState.screen === 'admin') renderCurrentScreen();
   } catch (e) {}
+  finally { MigState.loading = false; }
 }
 
 function renderRealPersonasPanelHtml() {
@@ -4411,7 +4418,8 @@ var BetaState = {
 };
 
 async function loadBetaAndCheckpoints_(force) {
-  if (BetaState.loaded && !force) return;
+  if (BetaState.busy || (BetaState.loaded && !force)) return;
+  BetaState.busy = true;
   try {
     var r1 = await ApiClient.get('betaAction', { cmd: 'getBetaCoverage' }, 20000);
     if (r1 && r1.status === 'ok') BetaState.coverage = r1;
@@ -4420,6 +4428,7 @@ async function loadBetaAndCheckpoints_(force) {
     BetaState.loaded = true;
     if (AppState.screen === 'admin') renderCurrentScreen();
   } catch (e) {}
+  finally { BetaState.busy = false; }
 }
 
 function openBugReportModal() {
@@ -4479,7 +4488,7 @@ function renderBetaCoverageHtml() {
       '<b style="font-size:13px;color:#0f766e;">✅ CHECKLIST ĐỘ PHỦ BETA 16 TÍNH NĂNG (TỰ CẬP NHẬT SAU KHI TEST — KHỐI ' + escapeHtml(c.grade) + '): ' + c.coveredCount + '/' + c.total + ' (' + c.pct + '%)</b>' +
       '<button class="btn btn-sm btn-green" data-act="betaReloadCov">SOI LẠI</button>' +
     '</div>' +
-    '<div class="prog-track"><div class="prog-fill" style="width:' + c.pct + '%;"></div></div>' +
+    '<div style="font-size:11px;font-weight:800;color:#475569;margin-bottom:8px;">📌 Đây là <b>Bảng Điểm Danh 16 Tính Năng</b> (không phải thanh đang chạy). Mục B13 (AI chấm ảnh viết phạt) chỉ xanh sau khi thầy thử nộp ảnh vở hoặc tự tick tay ở ô vuông bên phải.</div>' +
     '<div class="grid-2">' + cards + '</div></div>';
 }
 
