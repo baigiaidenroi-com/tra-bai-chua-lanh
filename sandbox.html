@@ -278,6 +278,193 @@ body.lite-mode .ticker-inner { animation: none; padding-left: 0; white-space: no
 <div id="s16DialogOv" class="modal-ov" style="z-index:9950;"><div class="modal-box" style="max-width:440px;"><div class="modal-head" style="background:#facc15;color:#111;"><b id="s16DlgTitle">Thông báo</b></div><div id="s16DlgBody" class="modal-body" style="font-size:14px;font-weight:700;white-space:pre-line;"></div><div class="modal-foot"><button id="s16DlgCancel" class="btn btn-sm">HỦY</button><button id="s16DlgOk" class="btn btn-sm btn-red">ĐỒNG Ý</button></div></div></div>
 <script>
 // =========================================================================
+// FILE: js_flight_log.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261224-S16-V10.1-FINAL)
+// MO TA: Hop Den Ghi Nhat Ky Toan He Thong (Black-Box Flight Recorder):
+//        - Thu thap 100% su kien click/man hinh, goi API chay ngam (+thoi gian ms),
+//          loi JS runtime (window.onerror), Promise bi tu choi, console.error/warn,
+//          thong bao Toast/Modal/Alert, ket qua Lab 48 & Smoke 8 + Độ phủ Beta 16.
+//        - Tu dong che kin mat khau/PIN/Token/API Key/Base64 anh.
+//        - 1-Click tai file .TXT day du de gui phan tich va sua loi chinh xac 100%.
+// =========================================================================
+
+var S16FlightLog = (function () {
+  var STORE_KEY = 's16_flight_log_v1';
+  var MAX_MEM = 450, MAX_PERSIST = 120;
+  var entries = [];
+  try {
+    var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
+    if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
+  } catch (e) {}
+
+  function nowTs_() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' +
+      String(d.getSeconds()).padStart(2, '0') + '.' + String(d.getMilliseconds()).padStart(3, '0');
+  }
+
+  function scrub_(val) {
+    if (val === null || val === undefined) return '';
+    var s = '';
+    if (typeof val === 'string') { s = val; }
+    else {
+      try {
+        s = JSON.stringify(val, function (k, v) {
+          if (/pass|pin|token|apikey|secret|auth/i.test(k)) return '[MASKED]';
+          if (k === 'imageBase64' || k === 'data' || k === 'preview') return typeof v === 'string' && v.length > 80 ? ('[BASE64:' + v.length + 'ch]') : v;
+          if (k === 'images' && Array.isArray(v)) return '[IMAGES:' + v.length + ']';
+          if (k === 'html' && typeof v === 'string' && v.length > 120) return '[HTML:' + v.length + 'ch]';
+          return v;
+        });
+      } catch (e) { s = String(val); }
+    }
+    s = s.replace(/AIza[0-9A-Za-z_\-]{18,}/g, '[MASKED_KEY]').replace(/AQ\.[0-9A-Za-z_\-\.]{15,}/g, '[MASKED_AQ]').replace(/gh[pousr]_[0-9A-Za-z]{12,}/g, '[MASKED_GH]');
+    return s.length > 360 ? (s.substring(0, 360) + '...') : s;
+  }
+
+  function persist_() {
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(entries.slice(-MAX_PERSIST))); } catch (e) {}
+  }
+
+  function record(cat, msg, detail) {
+    var item = {
+      t: nowTs_(),
+      c: String(cat || 'INFO').toUpperCase(),
+      m: scrub_(msg),
+      d: detail !== undefined ? scrub_(detail) : ''
+    };
+    entries.push(item);
+    if (entries.length > MAX_MEM) entries.shift();
+    if (item.c.indexOf('ERR') > -1 || item.c === 'WARN' || entries.length % 5 === 0) persist_();
+  }
+
+  // Bat loi JS runtime, loi tai tai nguyen, loi Promise & console.error/warn
+  window.addEventListener('error', function (ev) {
+    if (ev && ev.target && ev.target !== window && (ev.target.src || ev.target.href)) {
+      record('RES_ERR', 'Lỗi tải tài nguyên: ' + (ev.target.tagName || '') + ' ' + (ev.target.src || ev.target.href));
+      return;
+    }
+    record('JS_ERR', (ev && ev.message) || 'Unknown JS error', {
+      file: (ev && ev.filename) || '', line: (ev && ev.lineno) || 0, col: (ev && ev.colno) || 0,
+      stack: (ev && ev.error && ev.error.stack) ? String(ev.error.stack).substring(0, 300) : ''
+    });
+  }, true);
+
+  window.addEventListener('unhandledrejection', function (ev) {
+    var r = ev && ev.reason;
+    record('PROMISE_ERR', (r && r.message) ? r.message : String(r || 'Unhandled rejection'), {
+      stack: (r && r.stack) ? String(r.stack).substring(0, 300) : ''
+    });
+  });
+
+  if (window.console) {
+    var _origErr = console.error, _origWarn = console.warn;
+    console.error = function () {
+      try { record('CONSOLE_ERR', Array.prototype.slice.call(arguments).map(scrub_).join(' ')); } catch (e) {}
+      if (_origErr) return _origErr.apply(console, arguments);
+    };
+    console.warn = function () {
+      try { record('CONSOLE_WARN', Array.prototype.slice.call(arguments).map(scrub_).join(' ')); } catch (e) {}
+      if (_origWarn) return _origWarn.apply(console, arguments);
+    };
+  }
+
+  record('BOOT', 'S16 Flight Recorder khởi động', { url: window.location.href, vp: window.innerWidth + 'x' + window.innerHeight });
+
+  function getErrorCount() {
+    var n = 0;
+    for (var i = 0; i < entries.length; i++) if (entries[i].c.indexOf('ERR') > -1) n++;
+    return n;
+  }
+
+  function buildFullReportText() {
+    var cfg = (typeof S16_CONFIG !== 'undefined') ? S16_CONFIG : {};
+    var st = (typeof AppState !== 'undefined') ? AppState : {};
+    var adm = (typeof AdminState !== 'undefined') ? AdminState : {};
+    var beta = (typeof BetaState !== 'undefined') ? BetaState : {};
+    var lines = [];
+    lines.push('========================================================================');
+    lines.push('S16 FULL DIAGNOSTIC FLIGHT LOG (BLACK-BOX REPORT)');
+    lines.push('========================================================================');
+    lines.push('Thoi gian xuat : ' + new Date().toLocaleString('vi-VN'));
+    lines.push('Build / Ver    : ' + (cfg.BUILD_ID || '?') + ' | ' + (cfg.CLIENT_VERSION || '?') + ' | ENV=' + (cfg.ENV_MODE || '?'));
+    lines.push('URL            : ' + window.location.href);
+    lines.push('Khoi / TK / Tab: Grade=' + (st.grade || '?') + ' | User=' + (st.studentId || '?') + ' | Screen=' + (st.screen || '?') + ' | AdminTab=' + (adm.tab || '-'));
+    lines.push('Thiet bi       : Viewport=' + window.innerWidth + 'x' + window.innerHeight + ' | DPR=' + (window.devicePixelRatio || 1) + ' | Online=' + navigator.onLine + ' | Lite=' + (!!st.liteMode));
+    lines.push('Epoch / Season : Epoch=' + (localStorage.getItem('s16_epoch_boot') || '?') + ' | Season=' + (st.seasonId || '?') + ' | Fleet=' + (st.fleetStatus || '?'));
+    lines.push('UserAgent      : ' + (navigator.userAgent || ''));
+    lines.push('');
+
+    // Phan 2: Tat ca loi phat hien
+    var errs = entries.filter(function (e) { return e.c.indexOf('ERR') > -1 || e.c === 'CONSOLE_WARN'; });
+    lines.push('------------------------------------------------------------------------');
+    lines.push('[1] TONG HOP LOI & CANH BAO PHAT HIEN (' + errs.length + ' MUC)');
+    lines.push('------------------------------------------------------------------------');
+    if (!errs.length) lines.push('Khong ghi nhan loi JS/API/Render nao trong phien nay.');
+    errs.forEach(function (e, i) { lines.push((i + 1) + '. [' + e.t + '] [' + e.c + '] ' + e.m + (e.d ? (' | ' + e.d) : '')); });
+    lines.push('');
+
+    // Phan 3: Ket qua Lab 48 Kich ban
+    if (adm.simResult && adm.simResult.steps && adm.simResult.steps.length) {
+      var sr = adm.simResult, fails = sr.steps.filter(function (x) { return !x.ok; });
+      lines.push('------------------------------------------------------------------------');
+      lines.push('[2] KET QUA LAB 48 KICH BAN: ' + sr.passed + '/' + sr.total + ' DAT | ' + fails.length + ' LOI (' + Math.round((sr.durationMs || 0) / 1000) + 's)');
+      lines.push('------------------------------------------------------------------------');
+      if (fails.length) {
+        lines.push('>>> CAC KICH BAN BI LOI:');
+        fails.forEach(function (s) { lines.push('  [LOI] [' + s.actor + '] ' + s.name + ' => ' + s.result); });
+        lines.push('');
+      }
+      sr.steps.forEach(function (s, idx) { lines.push((idx + 1) + '. [' + (s.ok ? 'DAT' : 'LOI') + '] [' + s.actor + '] ' + s.name + ' => ' + s.result); });
+      lines.push('');
+    }
+
+    // Phan 4: Smoke Test 8 & Do phu Beta 16
+    if (adm.p1Result && adm.p1Result.checks) {
+      lines.push('------------------------------------------------------------------------');
+      lines.push('[3] SMOKE TEST LOI 8 MUC: ' + adm.p1Result.passed + '/' + adm.p1Result.total + ' DAT (' + adm.p1Result.durationMs + 'ms)');
+      lines.push('------------------------------------------------------------------------');
+      adm.p1Result.checks.forEach(function (c) { lines.push('[' + (c.ok ? 'DAT' : 'LOI') + '] ' + c.name + ' => ' + c.detail); });
+      lines.push('');
+    }
+    if (beta.coverage && beta.coverage.items) {
+      lines.push('------------------------------------------------------------------------');
+      lines.push('[4] DO PHU BETA 16 HANG MUC (KHOI ' + beta.coverage.grade + '): ' + beta.coverage.coveredCount + '/' + beta.coverage.total + ' (' + beta.coverage.pct + '%)');
+      lines.push('------------------------------------------------------------------------');
+      beta.coverage.items.forEach(function (it) { lines.push(it.id + '. [' + (it.done ? (it.autoOk ? 'AUTO_PASS' : 'MANUAL_OK') : 'PENDING') + '] ' + it.name); });
+      lines.push('');
+    }
+
+    // Phan 5: Toan bo dong su kien chay ngam & tuong tac
+    lines.push('------------------------------------------------------------------------');
+    lines.push('[5] NHAT KY TOAN BO SU KIEN & API CHAY NGAM (' + entries.length + ' DONG GAN NHAT)');
+    lines.push('------------------------------------------------------------------------');
+    entries.forEach(function (e) { lines.push('[' + e.t + '] [' + e.c + '] ' + e.m + (e.d ? (' | ' + e.d) : '')); });
+    return lines.join('\n');
+  }
+
+  function downloadTxt() {
+    var txt = buildFullReportText();
+    var d = new Date();
+    var stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '_' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + String(d.getSeconds()).padStart(2, '0');
+    var fname = 'S16_FULL_LOG_' + stamp + '.txt';
+    try {
+      var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = fname; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+      if (typeof AppUI !== 'undefined' && AppUI.toast) AppUI.toast('Đã tải tệp ' + fname + ' (' + Math.round(txt.length / 1024) + ' KB)! Gửi tệp này cho AI để soi lỗi chuẩn 100%!');
+    } catch (e) {
+      if (typeof copyPlainText === 'function') copyPlainText(txt, 'Trình duyệt chặn tải file — Đã copy toàn bộ Log vào khay nhớ tạm!');
+    }
+  }
+
+  return { record: record, getErrorCount: getErrorCount, buildFullReportText: buildFullReportText, downloadTxt: downloadTxt };
+})();
+
+
+// =========================================================================
 // FILE: js_core.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8.3)
 // MO TA: AppState tap trung (0 bien global rac), escapeHtml chong XSS,
 //        Smart Matcher dong nghia/Anh-My, IndexedDB + SeasonGuard don cache HK1,
@@ -286,8 +473,8 @@ body.lite-mode .ticker-inner { animation: none; padding-left: 0; white-space: no
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.10.0-FINAL',
-  BUILD_ID: 'BLD-20261223-S16-V10.0-FINAL'
+  CLIENT_VERSION: 'V16.10.2-FINAL',
+  BUILD_ID: 'BLD-20261224-S16-V10.2-FINAL'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -480,32 +667,34 @@ var ApiClient = (function () {
     var url = getApiUrl();
     if (!url) throw new Error('Chưa gắn đường link Master Brain (/exec)! Hãy bấm nút Cài Đặt Link API ở góc trên.');
     var p = Object.assign({ mode: mode, grade: AppState.grade || 'SANDBOX', _t: Date.now() }, params || {});
-    if (AppState.adminToken && (mode === 'adminAction' || mode === 'penaltyAction' || mode === 'betaAction' || mode === 'runPhase1SmokeTest')) p.adminToken = AppState.adminToken;
+    if (AppState.adminToken && (mode === 'adminAction' || mode === 'penaltyAction' || mode === 'betaAction' || mode === 'vaultAction' || mode === 'runPhase1SmokeTest')) p.adminToken = AppState.adminToken;
     var qs = Object.keys(p).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]); }).join('&');
-    var ctrl = new AbortController(), tid = setTimeout(function () { ctrl.abort(); }, timeoutMs || 22000);
+    var ctrl = new AbortController(), t0 = Date.now(), tid = setTimeout(function () { ctrl.abort(); }, timeoutMs || 22000);
     try {
       var resp = await fetch(url + '?' + qs, { method: 'GET', redirect: 'follow', signal: ctrl.signal });
       clearTimeout(tid);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       var data = await resp.json();
+      if (typeof S16FlightLog !== 'undefined') S16FlightLog.record(data && data.status === 'error' ? 'API_ERR' : 'API_GET', mode + (p.cmd ? ':' + p.cmd : '') + ' (' + (Date.now() - t0) + 'ms)', { g: p.grade, st: data && data.status, msg: data && data.message });
       checkVer(data);
       return data;
-    } catch (e) { clearTimeout(tid); throw e; }
+    } catch (e) { clearTimeout(tid); if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('API_ERR', 'GET ' + mode + ' FAIL (' + (Date.now() - t0) + 'ms)', e && e.message); throw e; }
   }
   async function post(payload, timeoutMs) {
     var url = getApiUrl();
     if (!url) throw new Error('Chưa gắn đường link Master Brain (/exec)!');
     var body = Object.assign({ grade: AppState.grade || 'SANDBOX' }, payload || {});
-    if (AppState.adminToken && (body.mode === 'adminAction' || body.mode === 'penaltyAction' || body.mode === 'simAction' || body.mode === 'deployAction' || body.mode === 'betaAction')) body.adminToken = AppState.adminToken;
-    var ctrl = new AbortController(), tid = setTimeout(function () { ctrl.abort(); }, timeoutMs || 25000);
+    if (AppState.adminToken && (body.mode === 'adminAction' || body.mode === 'penaltyAction' || body.mode === 'simAction' || body.mode === 'deployAction' || body.mode === 'betaAction' || body.mode === 'vaultAction')) body.adminToken = AppState.adminToken;
+    var ctrl = new AbortController(), t0 = Date.now(), tid = setTimeout(function () { ctrl.abort(); }, timeoutMs || 25000);
     try {
       var resp = await fetch(url, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctrl.signal });
       clearTimeout(tid);
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       var data = await resp.json();
+      if (typeof S16FlightLog !== 'undefined') S16FlightLog.record(data && data.status === 'error' ? 'API_ERR' : 'API_POST', (body.mode || '') + ':' + (body.cmd || body.action || '') + ' (' + (Date.now() - t0) + 'ms)', { g: body.grade, st: data && data.status, msg: data && data.message });
       checkVer(data);
       return data;
-    } catch (e) { clearTimeout(tid); throw e; }
+    } catch (e) { clearTimeout(tid); if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('API_ERR', 'POST ' + (body.mode || '') + ':' + (body.cmd || body.action || '') + ' FAIL (' + (Date.now() - t0) + 'ms)', e && e.message); throw e; }
   }
   return { get: get, post: post };
 })();
@@ -513,6 +702,7 @@ var ApiClient = (function () {
 var AppUI = (function () {
   var toastTid = null;
   function toast(msg, ms) {
+    if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('TOAST', msg);
     var el = document.getElementById('s16Toast'); if (!el) return;
     el.textContent = String(msg || '');
     el.classList.add('show');
@@ -533,6 +723,7 @@ var AppUI = (function () {
     });
   }
   function openModal(title, bodyHtml, headBg, headColor, footHtml) {
+    if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('MODAL', title);
     destroyActiveChart();
     var ov = document.getElementById('s16ModalOv'), hd = document.getElementById('s16ModalHead');
     hd.style.background = headBg || '#facc15'; hd.style.color = headColor || '#111';
@@ -692,19 +883,24 @@ function compressPhotoFile(file) {
 
 function renderCurrentScreen() {
   var root = document.getElementById('s16MainView'); if (!root) return;
-  if (typeof closeVK === 'function') closeVK();
-  AppUI.destroyActiveChart();
-  document.body.classList.toggle('admin-wide', AppState.screen === 'admin');
-  document.body.classList.toggle('login-mode', AppState.screen === 'login');
-  if (AppState.screen === 'login') renderLoginScreen(root);
-  else if (AppState.screen === 'dashboard') renderDashboardScreen(root);
-  else if (AppState.screen === 'arena') renderArenaScreen(root);
-  else if (AppState.screen === 'flashcard') renderFlashcardScreen(root);
-  else if (AppState.screen === 'exam') renderExamScreen(root);
-  else if (AppState.screen === 'result') renderResultScreen(root);
-  else if (AppState.screen === 'parent' && typeof renderParentScreen === 'function') renderParentScreen(root);
-  else if (AppState.screen === 'admin' && typeof renderAdminSuiteScreen === 'function') renderAdminSuiteScreen(root);
-  else renderDashboardScreen(root);
+  try {
+    if (typeof closeVK === 'function') closeVK();
+    AppUI.destroyActiveChart();
+    document.body.classList.toggle('admin-wide', AppState.screen === 'admin');
+    document.body.classList.toggle('login-mode', AppState.screen === 'login');
+    if (AppState.screen === 'login') renderLoginScreen(root);
+    else if (AppState.screen === 'dashboard') renderDashboardScreen(root);
+    else if (AppState.screen === 'arena') renderArenaScreen(root);
+    else if (AppState.screen === 'flashcard') renderFlashcardScreen(root);
+    else if (AppState.screen === 'exam') renderExamScreen(root);
+    else if (AppState.screen === 'result') renderResultScreen(root);
+    else if (AppState.screen === 'parent' && typeof renderParentScreen === 'function') renderParentScreen(root);
+    else if (AppState.screen === 'admin' && typeof renderAdminSuiteScreen === 'function') renderAdminSuiteScreen(root);
+    else renderDashboardScreen(root);
+  } catch (err) {
+    if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('RENDER_ERR', 'Lỗi hiển thị màn hình ' + AppState.screen, err && (err.stack || err.message));
+    root.innerHTML = '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;"><b>LỖI HIỂN THỊ MÀN HÌNH (' + escapeHtml(AppState.screen) + '):</b> ' + escapeHtml(err && err.message) + '<div style="margin-top:8px;display:flex;gap:6px;"><button class="btn btn-sm btn-blue" data-act="dlFullLog">📥 TẢI LOG LỖI (.TXT)</button><button class="btn btn-sm btn-yellow" data-act="reloadApp">TẢI LẠI TRANG</button></div></div>';
+  }
 }
 
 function goScreen(name) {
@@ -757,6 +953,7 @@ function renderLoginScreen(root) {
         '<div><div style="font-size:18px;font-weight:900;line-height:1.1;">TRẢ BÀI CHỮA LÀNH</div><div style="font-size:11px;font-weight:800;color:#b91c1c;font-style:italic;">Dò từ không quạu, Gia đạo bình an</div></div>' +
         '<div style="display:flex;gap:5px;align-items:center;">' +
           '<button class="btn btn-sm ' + (AppState.liteMode ? 'btn-green' : '') + '" data-act="toggleLite">' + (AppState.liteMode ? 'MÁY YẾU: BẬT' : 'MÁY YẾU') + '</button>' +
+          '<button class="btn btn-sm btn-blue" data-act="dlFullLog">📥 LOG</button>' +
           '<button class="btn btn-sm btn-dark" data-act="cfgApi">LINK API</button>' +
         '</div></div>' +
       '<div class="royal-body">' + zaloTip + apiWarn +
@@ -2935,6 +3132,7 @@ async function loadAdminTabData(force) {
     if (AdminState.tab === 'deploy') {
       if (typeof loadMigrationState_ === 'function') await loadMigrationState_(force);
       if (typeof loadBetaAndCheckpoints_ === 'function') await loadBetaAndCheckpoints_(force);
+      if (typeof loadSecretVault_ === 'function') await loadSecretVault_(force);
     }
     if (AppState.screen === 'admin') renderCurrentScreen();
   } catch (e) { AppUI.toast('Lỗi nạp dữ liệu Admin: ' + e.message); }
@@ -2969,9 +3167,11 @@ function renderAdminSuiteScreen(root) {
       '<div style="font-size:11px;color:var(--muted);font-weight:800;">Build: ' + S16_CONFIG.BUILD_ID + ' | Phiên bản: ' + S16_CONFIG.CLIENT_VERSION + '</div></div>' +
       '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' + gBtns +
         '<button class="btn btn-sm ' + (AdminState.privacy ? 'btn-dark' : 'btn-green') + '" data-act="admPrivacy">' + (AdminState.privacy ? 'ẨN SĨ SỐ: BẬT' : 'HIỆN SĨ SỐ') + '</button>' +
+        '<button class="btn btn-sm btn-blue" data-act="dlFullLog">📥 TẢI LOG (.TXT)' + ((typeof S16FlightLog !== 'undefined' && S16FlightLog.getErrorCount()) ? (' [' + S16FlightLog.getErrorCount() + ' LỖI]') : '') + '</button>' +
         '<button class="btn btn-sm btn-yellow" data-act="admRefresh">LÀM MỚI</button>' +
         '<button class="btn btn-sm" data-act="logout">THOÁT</button>' +
       '</div></div>' +
+    (typeof renderVaultTopAlertBannerHtml === 'function' ? renderVaultTopAlertBannerHtml() : '') +
     '<div class="tab-bar">' + tabs.map(function (t) {
       return '<button class="btn btn-sm ' + (AdminState.tab === t.k ? 'btn-yellow' : 'btn-dark') + '" data-act="admTab" data-val="' + t.k + '">' + t.n + '</button>';
     }).join('') + '</div>' + body;
@@ -3725,10 +3925,11 @@ function renderAdmTabSim_() {
   var pendBox = pendG ? '<div class="pending-banner"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><b>⚠️ CÁC CON SỐ CHƯA CHỐT — CẦN THẦY DUYỆT (' + pendG.items.length + ' MỤC)</b><button class="btn btn-sm btn-red" data-act="admJumpPending">MỞ NGĂN CHƯA CHỐT</button></div><div style="font-size:12px;font-weight:700;margin-top:4px;">Gồm: Lì Xì Khai Xuân Dương Vàng, 3 Chặng Hoàn Lương Âm Vàng, Tỷ giá quy đổi VNĐ dự kiến &amp; Thưởng Báo Lỗi 1 Chạm. Mọi giá vật phẩm / VIP / Đặc Quyền bên dưới sửa xong bấm <b>[LƯU &amp; ÁP DỤNG NGAY]</b> là có hiệu lực tức thì!</div></div>' : '';
   return pendBox + '<div class="neo-card">' +
       '<div style="font-weight:900;font-size:14px;margin-bottom:8px;">PHÒNG THÍ NGHIỆM TRỰC QUAN E2E — LAB 48 KỊCH BẢN TOÀN DIỆN (14 CHẶNG)</div>' +
-      '<div class="grid-3">' +
+      '<div class="grid-4">' +
         '<button class="btn btn-green" ' + (AdminState.simRunning ? 'disabled' : '') + ' data-act="admRunSim">' + (AdminState.simRunning ? 'ĐANG CHẠY 14 CHẶNG (48 KB)...' : '1. CHẠY 48 KỊCH BẢN V10 (AUTO XÓA CŨ)') + '</button>' +
-        '<button class="btn btn-yellow" data-act="admCopy28Log">2. COPY LOG 48 KỊCH BẢN</button>' +
-        '<button class="btn btn-red" data-act="admCleanSim">3. DỌN SẠCH 6 SIM</button>' +
+        '<button class="btn btn-blue" data-act="dlFullLog">2. 📥 TẢI LOG FULL (.TXT)</button>' +
+        '<button class="btn btn-yellow" data-act="admCopy28Log">3. COPY LOG 48 KB</button>' +
+        '<button class="btn btn-red" data-act="admCleanSim">4. DỌN SẠCH 6 SIM</button>' +
       '</div></div>' + progPanel + (typeof renderBetaCoverageHtml === 'function' ? renderBetaCoverageHtml() : '') + (typeof renderRealPersonasPanelHtml === 'function' ? renderRealPersonasPanelHtml() : '') + impPanel +
     '<div class="neo-card">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;"><b>HỘP LOG RIÊNG #2 — 48 KỊCH BẢN TOÀN DIỆN S16 V10.0' + (sim && sim.total ? (' (' + sim.passed + '/' + sim.total + ' ĐẠT — ' + Math.round(sim.durationMs / 1000) + 's)') : '') + '</b></div>' +
@@ -3741,7 +3942,7 @@ function renderAdmTabDeploy_() {
   var pfHtml = pf ? '<div class="neo-card" style="background:' + (ready ? '#dcfce7;border-color:#16a34a;color:#166534;' : '#fef2f2;border-color:#dc2626;color:#b91c1c;') + 'font-weight:900;font-size:13px;">' + (ready ? 'ĐẠT CHUẨN 100% — ĐÃ MỞ KHÓA NÚT PHÁT HÀNH LÊN LIVE!' : 'CHƯA ĐẠT PRE-FLIGHT! Kiểm tra lại lỗi bên dưới.') + '<div style="font-size:12px;margin-top:4px;">' + escapeHtml(pf.summary) + '</div></div>' : '';
   var wsHtml = ws ? '<div class="neo-card" style="background:#dcfce7;border-color:#16a34a;color:#166534;font-weight:800;font-size:13px;">' + escapeHtml(ws.message) + '<div style="margin-top:4px;font-size:12px;">' + escapeHtml(ws.summary) + '</div>' + (ws.folderUrl ? '<div style="margin-top:8px;"><a href="' + escapeHtml(ws.folderUrl) + '" target="_blank" class="btn btn-sm btn-green" style="text-decoration:none;">MỞ THƯ MỤC [app TRA BAI NEW 2k7] TRÊN DRIVE</a></div>' : '') + '</div>' : '';
 
-  return (typeof renderCacheAndCheckpointHtml === 'function' ? renderCacheAndCheckpointHtml() : '') + (typeof renderMigrationCenterHtml === 'function' ? renderMigrationCenterHtml() : '') + '<div class="neo-card" style="border-color:#16a34a;">' +
+  return (typeof renderSecretVaultHtml === 'function' ? renderSecretVaultHtml() : '') + (typeof renderCacheAndCheckpointHtml === 'function' ? renderCacheAndCheckpointHtml() : '') + (typeof renderMigrationCenterHtml === 'function' ? renderMigrationCenterHtml() : '') + '<div class="neo-card" style="border-color:#16a34a;">' +
       '<div style="font-weight:900;font-size:14px;color:#166534;margin-bottom:6px;">1-CLICK TẠO CÂY THƯ MỤC [app TRA BAI NEW 2k7] &amp; ĐỦ 5 KHO DỮ LIỆU (SANDBOX + LIVE 6-9)</div>' +
       '<div style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:10px;">Tự động tạo thư mục gốc <b>app TRA BAI NEW 2k7</b> chia 5 ngăn khoa học (00_MASTER_BRAIN, 01_SANDBOX_THU_NGHIEM, 02_DATA_LIVE_HK2, 03_ARCHIVE, 04_JSON_VAULT), gom Master Brain &amp; Sandbox vào đúng chỗ và tạo đủ 4 file Live Khối 6-9. Nếu dán link Sheet HK1 cũ vào các ô bên dưới, máy tự hút danh sách HS, giữ Vàng &gt;= 0 (âm về 0) và xóa sạch Balo!</div>' +
       '<div class="grid-2" style="margin-bottom:8px;">' +
@@ -3911,7 +4112,8 @@ async function handleAdminClick(act, el) {
         AdminState.simResult.keptForInspect = true; AdminState.simExists = true;
         renderCurrentScreen();
       }
-      AppUI.toast('HOÀN TẤT ' + AdminState.simResult.passed + '/' + AdminState.simResult.total + ' ĐẠT! Bấm 6 nút tím SIM để Test thủ công ngay!');
+      if (typeof loadBetaAndCheckpoints_ === 'function') await loadBetaAndCheckpoints_(true);
+      AppUI.toast('HOÀN TẤT ' + AdminState.simResult.passed + '/' + AdminState.simResult.total + ' ĐẠT! Đã tự cập nhật Bảng Độ Phủ Beta 16 Mục!');
     } finally { AdminState.simRunning = false; AdminState.simStatusText = ''; renderCurrentScreen(); }
     return true;
   }
@@ -3937,7 +4139,7 @@ async function handleAdminClick(act, el) {
   }
   if (act === 'admCopy28Log') {
     if (!AdminState.simResult || !AdminState.simResult.steps.length) { AppUI.toast('Chưa chạy 28 Kịch Bản!'); return true; }
-    var sL = ['=== LOG 28 KICH BAN 6 SI TU MAU (' + S16_CONFIG.BUILD_ID + ' | ' + AdminState.simResult.passed + '/' + AdminState.simResult.total + ' DAT) ==='];
+    var sL = ['=== LOG 48 KICH BAN S16 V10.1 (' + S16_CONFIG.BUILD_ID + ' | ' + AdminState.simResult.passed + '/' + AdminState.simResult.total + ' DAT) ==='];
     AdminState.simResult.steps.forEach(function (s, i) { sL.push((i + 1) + '. [' + (s.ok ? 'DAT' : 'LOI') + '] [' + s.actor + '] ' + s.name + ' => ' + s.result); });
     copyPlainText(sL.join('\n'), 'Đã copy Log 28 Kịch Bản!'); return true;
   }
@@ -4239,7 +4441,7 @@ function openBugReportModal() {
       '<button class="btn btn-sm btn-yellow" data-act="bugPickFile">📷 ĐÍNH KÈM ẢNH CHỤP (TÙY CHỌN)</button>' +
       '<span id="s16BugFileLbl" style="font-size:11px;font-weight:800;color:var(--muted);">Chưa chọn ảnh</span>' +
     '</div>';
-  AppUI.openModal('🐞 BÁO LỖI 1 CHẠM — SĂN THƯỞNG VÀNG', body, '#dc2626', '#fef08a', '<button class="btn btn-green" style="width:100%;" data-act="submitBugReport">GỬI BÁO LỖI CHO THẦY TIẾN</button>');
+  AppUI.openModal('🐞 BÁO LỖI 1 CHẠM — SĂN THƯỞNG VÀNG', body, '#dc2626', '#fef08a', '<button class="btn btn-sm btn-blue" data-act="dlFullLog">📥 TẢI LOG (.TXT)</button><button class="btn btn-green" style="flex:1;" data-act="submitBugReport">GỬI BÁO LỖI CHO THẦY TIẾN</button>');
 }
 
 async function openAdminBugInboxModal() {
@@ -4275,7 +4477,7 @@ function renderBetaCoverageHtml() {
   }).join('');
   return '<div class="neo-card" style="border-color:#0f766e;">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
-      '<b style="font-size:13px;color:#0f766e;">✅ BẢNG ĐỘ PHỦ BETA 16 HẠNG MỤC (KHỐI ' + escapeHtml(c.grade) + '): ' + c.coveredCount + '/' + c.total + ' (' + c.pct + '%)</b>' +
+      '<b style="font-size:13px;color:#0f766e;">✅ CHECKLIST ĐỘ PHỦ BETA 16 TÍNH NĂNG (TỰ CẬP NHẬT SAU KHI TEST — KHỐI ' + escapeHtml(c.grade) + '): ' + c.coveredCount + '/' + c.total + ' (' + c.pct + '%)</b>' +
       '<button class="btn btn-sm btn-green" data-act="betaReloadCov">SOI LẠI</button>' +
     '</div>' +
     '<div class="prog-track"><div class="prog-fill" style="width:' + c.pct + '%;"></div></div>' +
@@ -4383,6 +4585,223 @@ async function handleBetaBugClick(act, el) {
 
 
 // =========================================================================
+// FILE: js_admin_vault.js | DU AN: TRA BAI CHUA LANH S16 (V16.10.2-FINAL)
+// MO TA: Ket Sat Bi Mat Admin ngay trong Tab 6 (6. GITHUB & HK2):
+//        - Luu tru & tra cuu nhanh GitHub Token, Gemini API Key + Key/Token phu.
+//        - Dem nguoc ngay het han (EXP date) & Canh bao som tren moi Tab Admin.
+//        - 1-Click Hien/An (tu an sau 45s), Copy nhanh, Copy kem oauth2: cho .BAT,
+//          nut chon nhanh +90n / +180n / +1 nam & Test truc tiep GitHub/Gemini.
+// =========================================================================
+
+var VaultState = {
+  loaded: false,
+  data: null,
+  revealed: {},
+  hideTimers: {},
+  busy: false
+};
+
+async function loadSecretVault_(force) {
+  if (VaultState.loaded && !force) return;
+  try {
+    var r = await ApiClient.get('vaultAction', { cmd: 'getVault' }, 20000);
+    if (r && r.status === 'ok') {
+      VaultState.data = r;
+      VaultState.loaded = true;
+      if (AppState.screen === 'admin') renderCurrentScreen();
+    }
+  } catch (e) {}
+}
+
+function renderVaultTopAlertBannerHtml() {
+  var alerts = (VaultState.data && VaultState.data.alerts) || (AdminState.cockpit && AdminState.cockpit.vaultAlerts) || [];
+  if (!alerts.length) return '';
+  var hasExp = alerts.some(function (a) { return a.status === 'EXPIRED' || a.status === 'URGENT'; });
+  var bg = hasExp ? '#fef2f2;border-color:#dc2626;color:#991b1b;' : '#fffbeb;border-color:#d97706;color:#92400e;';
+  var lines = alerts.map(function (a) {
+    return '• <b>' + escapeHtml(a.name) + '</b>: <span style="color:#dc2626;font-weight:900;">' + escapeHtml(a.expLabel) + '</span>' + (a.expDate ? (' (Hạn: ' + escapeHtml(a.expDate) + ')') : '');
+  }).join('<br>');
+  return '<div class="neo-card" style="background:' + bg + 'margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+    '<div style="font-size:12px;font-weight:800;">🚨 <b>NHẮC NHỞ GIA HẠN TOKEN / API KEY (TRÁNH CRASH APP):</b><br>' + lines + '</div>' +
+    '<button class="btn btn-sm btn-red" data-act="vaultJumpTab6">🔐 MỞ KÉT SẮT GIA HẠN NGAY</button></div>';
+}
+
+function vaultBadgeHtml_(it) {
+  var st = it.status || 'NO_EXP';
+  if (st === 'EXPIRED') return '<span class="pill" style="background:#dc2626;color:#fff;">⛔ ' + escapeHtml(it.expLabel) + '</span>';
+  if (st === 'URGENT') return '<span class="pill" style="background:#ea580c;color:#fff;">🔥 ' + escapeHtml(it.expLabel) + '</span>';
+  if (st === 'SOON') return '<span class="pill" style="background:#facc15;color:#111;">⏳ ' + escapeHtml(it.expLabel) + '</span>';
+  if (st === 'OK') return '<span class="pill" style="background:#dcfce7;color:#166534;">✅ ' + escapeHtml(it.expLabel) + '</span>';
+  if (st === 'MISSING') return '<span class="pill" style="background:#e2e8f0;color:#475569;">CHƯA LƯU</span>';
+  return '<span class="pill" style="background:#e0f2fe;color:#0369a1;">∞ KHÔNG HẠN</span>';
+}
+
+function renderSecretVaultHtml() {
+  var d = VaultState.data;
+  if (!d) return '<div class="neo-card" style="border-color:#0f172a;text-align:center;font-size:12px;font-weight:800;">🔐 Đang mở Két Sắt Token &amp; API Key (ScriptProperties)...</div>';
+  var items = d.items || [];
+  var rows = items.map(function (it) {
+    var revVal = VaultState.revealed[it.id] || '';
+    var valDisp = !it.hasValue ? '<span style="color:#94a3b8;font-style:italic;">Chưa cấu hình — Bấm SỬA để dán vào</span>'
+      : (revVal ? ('<code style="background:#fef08a;color:#111;padding:2px 6px;border-radius:4px;word-break:break-all;font-size:11px;font-weight:900;">' + escapeHtml(revVal) + '</code>') : ('<code style="background:#f1f5f9;color:#334155;padding:2px 6px;border-radius:4px;font-size:11px;">' + escapeHtml(it.masked) + '</code>'));
+    var rowBg = (it.status === 'EXPIRED' || it.status === 'URGENT') ? '#fef2f2' : (it.status === 'SOON' ? '#fffbeb' : '#fff');
+    var extraBtns = '';
+    if (it.id === 'GITHUB_TOKEN' && it.hasValue) {
+      extraBtns += ' <button class="btn btn-sm btn-dark" data-act="vaultCopyOauth" data-id="' + escapeHtml(it.id) + '" title="Copy kèm oauth2: để dán vào file .BAT">COPY .BAT</button>';
+      extraBtns += ' <button class="btn btn-sm btn-green" data-act="vaultTestGh">TEST GH</button>';
+    }
+    if (it.id === 'GEMINI_API_KEY' && it.hasValue) {
+      extraBtns += ' <button class="btn btn-sm btn-green" data-act="penCfgGemini">TEST AI</button>';
+    }
+    if (!it.isCore) {
+      extraBtns += ' <button class="btn btn-sm btn-red" data-act="vaultDelExtra" data-id="' + escapeHtml(it.id) + '">XÓA</button>';
+    }
+    var renewLnk = it.renewUrl ? (' <a href="' + escapeHtml(it.renewUrl) + '" target="_blank" style="color:#2563eb;font-size:10px;font-weight:900;text-decoration:none;">[Tạo/Gia hạn ↗]</a>') : '';
+    return '<tr style="background:' + rowBg + ';">' +
+      '<td style="text-align:left;"><span class="pill" style="background:' + (it.isCore ? '#0f172a;color:#facc15;' : '#e0f2fe;color:#0369a1;') + 'font-size:9px;">' + escapeHtml(it.group) + '</span> <b>' + escapeHtml(it.name) + '</b>' + renewLnk +
+        '<div style="margin-top:4px;">' + valDisp + '</div>' +
+        '<div style="font-size:10px;color:var(--muted);margin-top:2px;">' + escapeHtml(it.kind) + (it.repo ? (' • Repo: ' + escapeHtml(it.repo)) : '') + (it.note ? (' • ' + escapeHtml(it.note)) : '') + '</div></td>' +
+      '<td>' + vaultBadgeHtml_(it) + (it.expDate ? ('<div style="font-size:10px;font-weight:800;color:#475569;margin-top:3px;">Hạn: ' + escapeHtml(it.expDate) + '</div>') : '') + '</td>' +
+      '<td style="white-space:nowrap;">' +
+        (it.hasValue ? ('<button class="btn btn-sm btn-yellow" data-act="vaultReveal" data-id="' + escapeHtml(it.id) + '">' + (revVal ? 'ẨN' : '👁️ HIỆN') + '</button> <button class="btn btn-sm btn-blue" data-act="vaultCopy" data-id="' + escapeHtml(it.id) + '">📋 COPY</button>') : '') +
+        ' <button class="btn btn-sm" data-act="vaultEdit" data-id="' + escapeHtml(it.id) + '">✏️ SỬA</button>' + extraBtns +
+      '</td></tr>';
+  }).join('');
+
+  return '<div class="neo-card" style="border-color:#0f172a;background:#f8fafc;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+      '<div><b style="font-size:14px;color:#0f172a;">🔐 KÉT SẮT TOKEN &amp; API KEY + ĐẾM NGƯỢC HẠN DÙNG (EXP)</b>' +
+      '<div style="font-size:11px;color:#475569;font-weight:700;">Lưu 100% trong <b>GAS ScriptProperties</b> (0 lộ ra Sheet/HTML • Dung lượng: ' + (d.metaKB || 0) + '/' + (d.metaLimitKB || 8.2) + ' KB) • Tự nhắc đếm ngược trên mọi Tab Admin khi còn &lt;= 14 ngày!</div></div>' +
+      '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+        '<button class="btn btn-sm btn-green" data-act="vaultAddExtra">+ THÊM KEY / TOKEN KHÁC</button>' +
+        '<button class="btn btn-sm" data-act="vaultReload">LÀM MỚI</button>' +
+      '</div></div>' +
+    '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th style="text-align:left;">Tên Khóa / Token &amp; Giá Trị</th><th>Đếm Ngược Hạn Dùng (EXP)</th><th>Lấy Nhanh &amp; Gia Hạn</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+}
+
+function addDaysIso_(days) {
+  var d = new Date(Date.now() + days * 86400000);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function openVaultEditModal_(itemOrNull) {
+  var isCore = !!(itemOrNull && itemOrNull.isCore);
+  var isNew = !itemOrNull;
+  var it = itemOrNull || { id: '', isCore: false, group: 'AI_KEY', name: '', expDate: '', note: '', renewUrl: '', repo: '', model: 'AUTO', hasValue: false };
+  var title = isNew ? '🔐 THÊM KEY / TOKEN MỚI VÀO KÉT SẮT' : ('✏️ CẬP NHẬT & GIA HẠN: ' + it.name);
+
+  var nameField = isCore ? '' : (
+    '<div class="grid-2" style="margin-bottom:8px;">' +
+      '<div><label style="font-size:11px;font-weight:900;">Tên gợi nhớ:</label><input id="s16VkName" class="inp" style="padding:7px;font-size:13px;" value="' + escapeHtml(it.name) + '" placeholder="VD: Groq API Key Gmail 2, Vercel Token..."></div>' +
+      '<div><label style="font-size:11px;font-weight:900;">Nhóm:</label><select id="s16VkGroup" class="inp" style="padding:7px;font-size:13px;">' +
+        ['AI_KEY', 'GITHUB', 'HOSTING', 'TELEGRAM', 'OTHER'].map(function (g) { return '<option value="' + g + '" ' + (it.group === g ? 'selected' : '') + '>' + g + '</option>'; }).join('') +
+      '</select></div></div>'
+  );
+  var repoField = it.id === 'GITHUB_TOKEN'
+    ? '<div style="margin-bottom:8px;"><label style="font-size:11px;font-weight:900;">Tên kho GitHub (owner/repo):</label><input id="s16VkRepo" class="inp" style="padding:7px;font-size:13px;" value="' + escapeHtml(it.repo || AdminState.ghRepo || 'baigiaidenroi-com/tra-bai-chua-lanh') + '"></div>' : '';
+  var renewField = isCore ? ''
+    : '<div style="margin-bottom:8px;"><label style="font-size:11px;font-weight:900;">Link trang tạo/gia hạn nhanh (tùy chọn):</label><input id="s16VkRenew" class="inp" style="padding:7px;font-size:12px;" value="' + escapeHtml(it.renewUrl || '') + '" placeholder="VD: https://console.groq.com/keys"></div>';
+
+  var body = nameField + repoField +
+    '<div style="margin-bottom:8px;"><label style="font-size:11px;font-weight:900;">Chuỗi Token / API Key' + (it.hasValue ? ' (để trống nếu giữ nguyên key cũ, chỉ đổi ngày EXP)' : '') + ':</label>' +
+      '<input id="s16VkVal" type="text" class="inp" style="padding:7px;font-size:12px;font-family:Consolas,monospace;" placeholder="' + (it.hasValue ? 'Để trống nếu giữ khóa đang lưu...' : 'Dán chuỗi Token hoặc API Key vào đây...') + '" autocomplete="off"></div>' +
+    '<div style="margin-bottom:8px;"><label style="font-size:11px;font-weight:900;">Ngày hết hạn (EXP Date — để trống nếu vô thời hạn):</label>' +
+      '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:4px;">' +
+        '<input id="s16VkExp" type="date" class="inp" style="width:170px;padding:6px 8px;font-size:13px;" value="' + escapeHtml(it.expDate || '') + '">' +
+        '<button class="btn btn-sm btn-yellow" data-act="vaultQuickExp" data-days="90">+90 NGÀY</button>' +
+        '<button class="btn btn-sm btn-yellow" data-act="vaultQuickExp" data-days="180">+180 NGÀY</button>' +
+        '<button class="btn btn-sm btn-green" data-act="vaultQuickExp" data-days="365">+1 NĂM</button>' +
+        '<button class="btn btn-sm" data-act="vaultQuickExp" data-days="0">KHÔNG HẠN</button>' +
+      '</div></div>' +
+    renewField +
+    '<div><label style="font-size:11px;font-weight:900;">Ghi chú (Gmail nào, quyền gì...):</label>' +
+      '<input id="s16VkNote" class="inp" style="padding:7px;font-size:12px;" value="' + escapeHtml(it.note || '') + '" placeholder="VD: Fine-grained repo tra-bai-chua-lanh, Gmail chinh..."></div>';
+
+  AppUI.openModal(title, body, '#0f172a', '#facc15', '<button class="btn btn-green" style="width:100%;" data-act="vaultSave" data-id="' + escapeHtml(it.id) + '" data-core="' + (isCore ? '1' : '0') + '">💾 LƯU AN TOÀN VÀO KÉT SẮT</button>');
+}
+
+async function fetchRawVaultValue_(keyId) {
+  if (VaultState.revealed[keyId]) return { ok: true, value: VaultState.revealed[keyId] };
+  var r = await ApiClient.post({ mode: 'vaultAction', cmd: 'revealSecret', keyId: keyId }, 15000);
+  if (r && r.status === 'ok' && r.value) return { ok: true, value: r.value, isFineGrained: !!r.isFineGrained };
+  AppUI.toast((r && r.message) || 'Không lấy được giá trị khóa!');
+  return { ok: false };
+}
+
+async function handleVaultClick(act, el) {
+  if (act === 'vaultJumpTab6') { AdminState.tab = 'deploy'; renderCurrentScreen(); loadAdminTabData(true); return true; }
+  if (act === 'vaultReload') { await loadSecretVault_(true); AppUI.toast('Đã làm mới Két Sắt & đếm ngược EXP!'); return true; }
+  if (act === 'vaultAddExtra') { openVaultEditModal_(null); return true; }
+  if (act === 'vaultEdit') {
+    var eid = el.getAttribute('data-id');
+    var found = ((VaultState.data && VaultState.data.items) || []).find(function (x) { return x.id === eid; });
+    if (found) openVaultEditModal_(found);
+    return true;
+  }
+  if (act === 'vaultQuickExp') {
+    var d = parseInt(el.getAttribute('data-days'), 10) || 0;
+    var inpE = document.getElementById('s16VkExp');
+    if (inpE) inpE.value = d > 0 ? addDaysIso_(d) : '';
+    return true;
+  }
+  if (act === 'vaultReveal') {
+    var rid = el.getAttribute('data-id');
+    if (VaultState.revealed[rid]) { delete VaultState.revealed[rid]; renderCurrentScreen(); return true; }
+    var got = await fetchRawVaultValue_(rid);
+    if (got.ok) {
+      VaultState.revealed[rid] = got.value;
+      clearTimeout(VaultState.hideTimers[rid]);
+      VaultState.hideTimers[rid] = setTimeout(function () { delete VaultState.revealed[rid]; if (AppState.screen === 'admin') renderCurrentScreen(); }, 45000);
+      renderCurrentScreen();
+      AppUI.toast('Đã hiện khóa (sẽ tự ẩn lại sau 45 giây để bảo mật).');
+    }
+    return true;
+  }
+  if (act === 'vaultCopy' || act === 'vaultCopyOauth') {
+    var cid = el.getAttribute('data-id');
+    var gC = await fetchRawVaultValue_(cid);
+    if (gC.ok) {
+      var out = gC.value;
+      if (act === 'vaultCopyOauth' && out.indexOf('github_pat_') === 0) out = 'oauth2:' + out;
+      copyPlainText(out, act === 'vaultCopyOauth' ? 'Đã copy GitHub Token kèm oauth2: (dán thẳng vào file .BAT)!' : 'Đã copy chuỗi Token/Key vào khay nhớ tạm!');
+    }
+    return true;
+  }
+  if (act === 'vaultSave') {
+    var isCore = el.getAttribute('data-core') === '1', id = el.getAttribute('data-id') || '';
+    var rawV = String((document.getElementById('s16VkVal') || {}).value || '').trim();
+    var expV = String((document.getElementById('s16VkExp') || {}).value || '').trim();
+    var noteV = String((document.getElementById('s16VkNote') || {}).value || '').trim();
+    var pay = isCore
+      ? { mode: 'vaultAction', cmd: 'saveCoreSecret', keyId: id, value: rawV || '__KEEP__', expDate: expV, note: noteV, repo: (document.getElementById('s16VkRepo') || {}).value || '' }
+      : { mode: 'vaultAction', cmd: 'saveExtraSecret', id: id, name: (document.getElementById('s16VkName') || {}).value || '', group: (document.getElementById('s16VkGroup') || {}).value || 'AI_KEY', value: rawV || (id ? '__KEEP__' : ''), expDate: expV, note: noteV, renewUrl: (document.getElementById('s16VkRenew') || {}).value || '' };
+    var rSv = await ApiClient.post(pay, 20000);
+    if (rSv && rSv.status === 'ok') {
+      delete VaultState.revealed[id];
+      if (id === 'GITHUB_TOKEN' && pay.repo) { AdminState.ghRepo = pay.repo; localStorage.setItem('s16_gh_repo', pay.repo); }
+      AppUI.closeModal(); AppUI.toast(rSv.message);
+      await loadSecretVault_(true); loadAdminTabData(true);
+    } else AppUI.toast((rSv && rSv.message) || 'Lỗi lưu vào Két Sắt!');
+    return true;
+  }
+  if (act === 'vaultDelExtra') {
+    var did = el.getAttribute('data-id');
+    if (!(await AppUI.confirm('XÓA KHÓA KHỎI KÉT SẮT', 'Xác nhận xóa vĩnh viễn mục này khỏi Két Sắt ScriptProperties?'))) return true;
+    var rD = await ApiClient.post({ mode: 'vaultAction', cmd: 'deleteExtraSecret', id: did }, 15000);
+    AppUI.toast((rD && rD.message) || 'Đã xóa!');
+    await loadSecretVault_(true); return true;
+  }
+  if (act === 'vaultTestGh') {
+    AppUI.toast('Đang kiểm tra kết nối GitHub Token...');
+    var rT = await ApiClient.post({ mode: 'vaultAction', cmd: 'testGitHubToken', repo: (document.getElementById('admGhRepo') || {}).value || '' }, 20000);
+    await AppUI.alert(rT && rT.status === 'ok' ? '✅ GITHUB TOKEN HOẠT ĐỘNG TỐT!' : '⚠️ LỖI GITHUB TOKEN', (rT && rT.message) || 'Không kết nối được GitHub!');
+    return true;
+  }
+  return false;
+}
+
+
+// =========================================================================
 // FILE: js_router_events.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8.3)
 // MO TA: Bo dinh tuyen su kien tap trung (100% Event Delegation bang data-act,
 //        0 inline onclick chong XSS & loi nhay don) + Khoi dong ung dung.
@@ -4392,12 +4811,15 @@ async function handleBetaBugClick(act, el) {
 document.addEventListener('click', async function (ev) {
   var el = ev.target.closest('[data-act]'); if (!el) return;
   var act = el.getAttribute('data-act');
+  if (act === 'dlFullLog' && typeof S16FlightLog !== 'undefined') { S16FlightLog.downloadTxt(); return; }
+  if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('CLICK', act, { val: el.getAttribute('data-val') || el.getAttribute('data-id') || el.getAttribute('data-cmd') || '' });
   try {
   if (typeof handleStudentPenaltyClick === 'function' && (await handleStudentPenaltyClick(act, el))) return;
   if (typeof handlePenaltyToolsClick === 'function' && (await handlePenaltyToolsClick(act, el))) return;
   if (typeof handlePenaltyClick === 'function' && (await handlePenaltyClick(act, el))) return;
   if (typeof handleBossTetClick === 'function' && (await handleBossTetClick(act, el))) return;
   if (typeof handleEconomyClick === 'function' && (await handleEconomyClick(act, el))) return;
+  if (typeof handleVaultClick === 'function' && (await handleVaultClick(act, el))) return;
   if (typeof handleBetaBugClick === 'function' && (await handleBetaBugClick(act, el))) return;
   if (typeof handleMigrationClick === 'function' && (await handleMigrationClick(act, el))) return;
   if (typeof handleAdminClick === 'function' && (await handleAdminClick(act, el))) return;
