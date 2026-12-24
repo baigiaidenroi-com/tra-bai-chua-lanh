@@ -419,13 +419,16 @@ var S16FlightLog = (function () {
     }
 
     // Phan 4: Smoke Test 8 & Do phu Beta 16
+    lines.push('------------------------------------------------------------------------');
     if (adm.p1Result && adm.p1Result.checks) {
-      lines.push('------------------------------------------------------------------------');
-      lines.push('[3] SMOKE TEST LOI 8 MUC: ' + adm.p1Result.passed + '/' + adm.p1Result.total + ' DAT (' + adm.p1Result.durationMs + 'ms)');
+      lines.push('[3] HOP LOG #1 — SMOKE TEST LOI 8 MUC: ' + adm.p1Result.passed + '/' + adm.p1Result.total + ' DAT (' + adm.p1Result.durationMs + 'ms)');
       lines.push('------------------------------------------------------------------------');
       adm.p1Result.checks.forEach(function (c) { lines.push('[' + (c.ok ? 'DAT' : 'LOI') + '] ' + c.name + ' => ' + c.detail); });
-      lines.push('');
+    } else {
+      lines.push('[3] HOP LOG #1 — SMOKE TEST LOI 8 MUC: (Chua chay trong phien nay)');
+      lines.push('------------------------------------------------------------------------');
     }
+    lines.push('');
     if (beta.coverage && beta.coverage.items) {
       lines.push('------------------------------------------------------------------------');
       lines.push('[4] DO PHU BETA 16 HANG MUC (KHOI ' + beta.coverage.grade + '): ' + beta.coverage.coveredCount + '/' + beta.coverage.total + ' (' + beta.coverage.pct + '%)');
@@ -473,8 +476,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.10.2-FINAL',
-  BUILD_ID: 'BLD-20261224-S16-V10.2-FINAL'
+  CLIENT_VERSION: 'V16.10.3-FINAL',
+  BUILD_ID: 'BLD-20261224-S16-V10.3-FINAL'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -612,6 +615,7 @@ var IDBStore = (function () {
   };
 })();
 var EpochGuard = {
+  reloading: false,
   check: function (serverEp) {
     if (!serverEp) return;
     var saved = localStorage.getItem('s16_epoch_boot');
@@ -624,6 +628,7 @@ var EpochGuard = {
       try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (e) {}
       try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }); } catch (e) {}
       if (!isBusyInStudyScreen()) {
+        EpochGuard.reloading = true;
         var base = window.location.href.split('?')[0];
         window.location.replace(base + '?_ep=' + encodeURIComponent(serverEp));
       }
@@ -899,7 +904,7 @@ function renderCurrentScreen() {
     else renderDashboardScreen(root);
   } catch (err) {
     if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('RENDER_ERR', 'Lỗi hiển thị màn hình ' + AppState.screen, err && (err.stack || err.message));
-    root.innerHTML = '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;"><b>LỖI HIỂN THỊ MÀN HÌNH (' + escapeHtml(AppState.screen) + '):</b> ' + escapeHtml(err && err.message) + '<div style="margin-top:8px;display:flex;gap:6px;"><button class="btn btn-sm btn-blue" data-act="dlFullLog">📥 TẢI LOG LỖI (.TXT)</button><button class="btn btn-sm btn-yellow" data-act="reloadApp">TẢI LẠI TRANG</button></div></div>';
+    root.innerHTML = '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;"><b>LỖI HIỂN THỊ MÀN HÌNH (' + escapeHtml(AppState.screen) + '):</b> ' + escapeHtml(err && err.message) + '<div style="margin-top:8px;display:flex;gap:6px;"><button class="btn btn-sm btn-yellow" data-act="reloadApp">TẢI LẠI TRANG</button></div></div>';
   }
 }
 
@@ -953,7 +958,6 @@ function renderLoginScreen(root) {
         '<div><div style="font-size:18px;font-weight:900;line-height:1.1;">TRẢ BÀI CHỮA LÀNH</div><div style="font-size:11px;font-weight:800;color:#b91c1c;font-style:italic;">Dò từ không quạu, Gia đạo bình an</div></div>' +
         '<div style="display:flex;gap:5px;align-items:center;">' +
           '<button class="btn btn-sm ' + (AppState.liteMode ? 'btn-green' : '') + '" data-act="toggleLite">' + (AppState.liteMode ? 'MÁY YẾU: BẬT' : 'MÁY YẾU') + '</button>' +
-          '<button class="btn btn-sm btn-blue" data-act="dlFullLog">📥 LOG</button>' +
           '<button class="btn btn-sm btn-dark" data-act="cfgApi">LINK API</button>' +
         '</div></div>' +
       '<div class="royal-body">' + zaloTip + apiWarn +
@@ -967,6 +971,7 @@ function renderLoginScreen(root) {
         '<div style="border-top:2px dashed #111;padding-top:14px;text-align:center;font-weight:900;font-size:13px;color:var(--red);margin-bottom:8px;">3. CĂN CƯỚC TIẾN CUNG!</div>' +
         '<input id="s16LoginId" class="inp" style="text-align:center;text-transform:uppercase;margin-bottom:12px;" placeholder="Nhập Mã HS (VD: 91, 92...)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
         '<button id="s16BtnLogin" class="btn btn-red" style="width:100%;padding:14px;font-size:15px;" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button>' +
+        '<div style="text-align:center;margin-top:10px;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:0.3px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION + ' • ' + S16_CONFIG.ENV_MODE) + '</div>' +
       '</div></div>';
 }
 
@@ -987,6 +992,7 @@ async function performLogin() {
   if (btn) { btn.disabled = true; btn.textContent = 'ĐANG ĐỒNG BỘ MÁY CHỦ...'; }
   try {
     var init = await ApiClient.get('init', {});
+    if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
     if (init.status === 'maintenance' && id !== 'T11') { AppUI.alert('THÔNG BÁO BẢO TRÌ', init.message); return; }
     if (init.status !== 'ok') { AppUI.toast(init.message || 'Lỗi kết nối khởi tạo!'); return; }
 
@@ -3167,7 +3173,7 @@ function renderAdminSuiteScreen(root) {
       '<div style="font-size:11px;color:var(--muted);font-weight:800;">Build: ' + S16_CONFIG.BUILD_ID + ' | Phiên bản: ' + S16_CONFIG.CLIENT_VERSION + '</div></div>' +
       '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' + gBtns +
         '<button class="btn btn-sm ' + (AdminState.privacy ? 'btn-dark' : 'btn-green') + '" data-act="admPrivacy">' + (AdminState.privacy ? 'ẨN SĨ SỐ: BẬT' : 'HIỆN SĨ SỐ') + '</button>' +
-        '<button class="btn btn-sm btn-blue" data-act="dlFullLog">📥 TẢI LOG (.TXT)' + ((typeof S16FlightLog !== 'undefined' && S16FlightLog.getErrorCount()) ? (' [' + S16FlightLog.getErrorCount() + ' LỖI]') : '') + '</button>' +
+        '<button class="btn btn-sm btn-blue" data-act="dlFullLog">📥 TẢI ALL LOG (.TXT)' + ((typeof S16FlightLog !== 'undefined' && S16FlightLog.getErrorCount()) ? (' [' + S16FlightLog.getErrorCount() + ' LỖI]') : '') + '</button>' +
         '<button class="btn btn-sm btn-yellow" data-act="admRefresh">LÀM MỚI</button>' +
         '<button class="btn btn-sm" data-act="logout">THOÁT</button>' +
       '</div></div>' +
@@ -3909,7 +3915,7 @@ function renderAdmTabSim_() {
 
   var doneCnt = (sim && sim.steps) ? sim.steps.length : 0, pctVal = Math.min(100, Math.round((doneCnt / 48) * 100));
   var progPanel = AdminState.simRunning ? ('<div class="neo-card" style="background:#fef08a;border-color:#b45309;">' +
-    '<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900;color:#78350f;"><span>' + escapeHtml(AdminState.simStatusText || 'Đang khởi chạy...') + '</span><span>Đã xong: ' + doneCnt + '/48 | Còn lại: ' + Math.max(0, 48 - doneCnt) + ' kịch bản</span></div>' +
+    '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:900;color:#78350f;"><span>⏳ ' + escapeHtml(AdminState.simStatusText || 'Đang khởi chạy...') + '</span><span>Đã xong: <b>' + doneCnt + '/48</b> • <b id="s16SimClock">Đang chạy...</b></span></div>' +
     '<div class="prog-track"><div class="prog-fill" style="width:' + pctVal + '%;"></div></div></div>') : '';
 
   var stepRows = (sim && sim.steps && sim.steps.length) ? sim.steps.map(function (s, i) {
@@ -3918,21 +3924,19 @@ function renderAdmTabSim_() {
 
   var p1Box = '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;"><b>HỘP LOG RIÊNG #1 — SMOKE TEST LÕI (8 MỤC)' + (p1 ? (': ' + p1.passed + '/' + p1.total + ' ĐẠT (' + p1.durationMs + 'ms)') : '') + '</b>' +
-    '<div style="display:flex;gap:6px;"><button class="btn btn-sm btn-blue" ' + (AdminState.p1Running ? 'disabled' : '') + ' data-act="admRunP1">' + (AdminState.p1Running ? 'ĐANG CHẠY...' : 'CHẠY 8 SMOKE TEST') + '</button><button class="btn btn-sm btn-yellow" data-act="admCopyP1Log">COPY LOG 8 SMOKE</button></div></div>' +
+    '<div style="display:flex;gap:6px;align-items:center;"><small style="color:var(--muted);font-weight:800;">Gom chung vào nút [📥 TẢI ALL LOG] góc trên</small><button class="btn btn-sm btn-blue" ' + (AdminState.p1Running ? 'disabled' : '') + ' data-act="admRunP1">' + (AdminState.p1Running ? 'ĐANG CHẠY...' : 'CHẠY 8 SMOKE TEST') + '</button></div></div>' +
     (p1 ? (p1.checks || []).map(function (c) { return '<div style="font-size:12px;margin-top:3px;font-weight:700;color:' + (c.ok ? '#166534' : '#b91c1c') + ';">[' + (c.ok ? 'ĐẠT' : 'LỖI') + '] ' + escapeHtml(c.name + ' => ' + c.detail) + '</div>'; }).join('') : '<div style="font-size:12px;color:var(--muted);">Bấm "CHẠY 8 SMOKE TEST" để kiểm tra lõi Schema, Khóa khối, Điểm danh, Thuế &amp; Ledger.</div>') + '</div>';
 
   var pendG = (AdminState.rulesSchema || []).find(function (x) { return x.pending; });
   var pendBox = pendG ? '<div class="pending-banner"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><b>⚠️ CÁC CON SỐ CHƯA CHỐT — CẦN THẦY DUYỆT (' + pendG.items.length + ' MỤC)</b><button class="btn btn-sm btn-red" data-act="admJumpPending">MỞ NGĂN CHƯA CHỐT</button></div><div style="font-size:12px;font-weight:700;margin-top:4px;">Gồm: Lì Xì Khai Xuân Dương Vàng, 3 Chặng Hoàn Lương Âm Vàng, Tỷ giá quy đổi VNĐ dự kiến &amp; Thưởng Báo Lỗi 1 Chạm. Mọi giá vật phẩm / VIP / Đặc Quyền bên dưới sửa xong bấm <b>[LƯU &amp; ÁP DỤNG NGAY]</b> là có hiệu lực tức thì!</div></div>' : '';
   return pendBox + '<div class="neo-card">' +
       '<div style="font-weight:900;font-size:14px;margin-bottom:8px;">PHÒNG THÍ NGHIỆM TRỰC QUAN E2E — LAB 48 KỊCH BẢN TOÀN DIỆN (14 CHẶNG)</div>' +
-      '<div class="grid-4">' +
-        '<button class="btn btn-green" ' + (AdminState.simRunning ? 'disabled' : '') + ' data-act="admRunSim">' + (AdminState.simRunning ? 'ĐANG CHẠY 14 CHẶNG (48 KB)...' : '1. CHẠY 48 KỊCH BẢN V10 (AUTO XÓA CŨ)') + '</button>' +
-        '<button class="btn btn-blue" data-act="dlFullLog">2. 📥 TẢI LOG FULL (.TXT)</button>' +
-        '<button class="btn btn-yellow" data-act="admCopy28Log">3. COPY LOG 48 KB</button>' +
-        '<button class="btn btn-red" data-act="admCleanSim">4. DỌN SẠCH 6 SIM</button>' +
+      '<div class="grid-2">' +
+        '<button class="btn btn-green" ' + (AdminState.simRunning ? 'disabled' : '') + ' data-act="admRunSim">' + (AdminState.simRunning ? '⏳ ĐANG CHẠY 14 CHẶNG (48 KB)...' : '1. CHẠY 48 KỊCH BẢN TOÀN DIỆN (AUTO XÓA CŨ)') + '</button>' +
+        '<button class="btn btn-red" data-act="admCleanSim">2. DỌN SẠCH 6 SIM MẪU</button>' +
       '</div></div>' + progPanel + (typeof renderBetaCoverageHtml === 'function' ? renderBetaCoverageHtml() : '') + (typeof renderRealPersonasPanelHtml === 'function' ? renderRealPersonasPanelHtml() : '') + impPanel +
     '<div class="neo-card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;"><b>HỘP LOG RIÊNG #2 — 48 KỊCH BẢN TOÀN DIỆN S16 V10.0' + (sim && sim.total ? (' (' + sim.passed + '/' + sim.total + ' ĐẠT — ' + Math.round(sim.durationMs / 1000) + 's)') : '') + '</b></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;"><b>HỘP LOG RIÊNG #2 — 48 KỊCH BẢN TOÀN DIỆN (' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + ')' + (sim && sim.total ? (' • ' + sim.passed + '/' + sim.total + ' ĐẠT (' + Math.round(sim.durationMs / 1000) + 's)') : '') + '</b><small style="color:var(--muted);font-weight:800;">Gom chung vào nút [📥 TẢI ALL LOG] góc trên</small></div>' +
       '<div class="tbl-wrap" style="max-height:56vh;overflow-y:auto;"><table class="s16-tbl"><thead><tr><th>#</th><th>Nhân Vật</th><th>Kịch Bản</th><th>Kết Quả Thực Tế Trên Sheet</th><th>Trạng Thái</th></tr></thead><tbody>' + stepRows + '</tbody></table></div></div>' + p1Box;
 }
 
@@ -4095,13 +4099,20 @@ async function handleAdminClick(act, el) {
   if (act === 'admRunSim') {
     AdminState.simRunning = true;
     AdminState.simResult = { total: 0, passed: 0, failed: 0, durationMs: 0, keptForInspect: false, steps: [] };
-    var stamp = Date.now(), tAll = Date.now();
-    var cLabels = ['', 'Chặng 1/10 (KB 1-3): Khởi tạo 6 SIM & SIM_01 Thi L1...', 'Chặng 2/10 (KB 4-6): Vật phẩm, Loa Phường, Phản Phệ...', 'Chặng 3/10 (KB 7-9): Khiên 48h, Lôi Đài 1v1, Rương...', 'Chặng 4/10 (KB 10-12): Thiên Cơ, Trích Lộc Ẩn Danh...', 'Chặng 5/10 (KB 13-15): Thủy Kính, Thánh Chỉ, Song Tu...', 'Chặng 6/10 (KB 16-18): Mưa Lì Xì, Kim Thân, Phanh Sàn...', 'Chặng 7/10 (KB 19-21): SOS, Cứu Viện, Ân Xá Hoàn Lương...', 'Chặng 8/10 (KB 22-24): Ví Bảo Hộ, Điểm Danh 5x, Gian Lận...', 'Chặng 9/10 (KB 25-26): Quay Thiên Cơ, Hòm Thư, 4 BXH...', 'Chặng 10/10 (KB 27-28): Xuất Word & Kiểm Toán 6/6...'];
+    var stamp = Date.now(), tAll = Date.now(), tCh = Date.now();
+    var cLabels = ['', 'Chặng 1/14 (KB 1-3): Khởi tạo 6 SIM & SIM_01 Thi L1...', 'Chặng 2/14 (KB 4-6): Vật phẩm, Loa Phường, Phản Phệ...', 'Chặng 3/14 (KB 7-9): Khiên 48h, Lôi Đài 1v1, Rương...', 'Chặng 4/14 (KB 10-12): Thiên Cơ, Trích Lộc Ẩn Danh...', 'Chặng 5/14 (KB 13-15): Thủy Kính, Thánh Chỉ, Song Tu...', 'Chặng 6/14 (KB 16-18): Mưa Lì Xì, Kim Thân, Phanh Sàn...', 'Chặng 7/14 (KB 19-21): SOS, Cứu Viện, Ân Xá Hoàn Lương...', 'Chặng 8/14 (KB 22-24): Ví Bảo Hộ, Điểm Danh 5x, Gian Lận...', 'Chặng 9/14 (KB 25-26): Quay Thiên Cơ, Hòm Thư, 4 BXH...', 'Chặng 10/14 (KB 27-28): Xuất Word & Kiểm Toán 6/6...', 'Chặng 11/14 (KB 29-33): VIP 2, Kính Lúp, 3 Upsale, Hộp Bí Mật, Đấu Giá...', 'Chặng 12/14 (KB 34-38): Đặc Quyền Đổi Ngang, Boss Tụ Bảo Bồn, Bịt Miệng...', 'Chặng 13/14 (KB 39-43): Bình An HP, Phá Giáp, Phản Chấn 7N, Mật Thám, Tết...', 'Chặng 14/14 (KB 44-48): Hoàn Lương U7, Báo Lỗi, Cache 5 Tầng, Checkpoint...'];
+    var clkTid = setInterval(function () {
+      var ck = document.getElementById('s16SimClock');
+      if (ck) ck.textContent = 'Chặng này: ' + Math.floor((Date.now() - tCh) / 1000) + 's | Tổng: ' + Math.floor((Date.now() - tAll) / 1000) + 's';
+    }, 1000);
     try {
-      cLabels.push('Chặng 11/14 (KB 29-33): VIP 2, Kính Lúp, 3 Upsale Nóng, Hộp Bí Mật, Đấu Giá...', 'Chặng 12/14 (KB 34-38): Đặc Quyền Đổi Ngang, Sổ Quỹ Boss, Đột Kích & Bịt Miệng...', 'Chặng 13/14 (KB 39-43): Bùa Bình An HP, Phá Giáp, Phản Chấn 7N, Mật Thám, Tết...', 'Chặng 14/14 (KB 44-48): Hoàn Lương U7, Báo Lỗi, Cache 5 Tầng, Checkpoint & Kiểm Toán...');
       for (var ch = 1; ch <= 14; ch++) {
-        AdminState.simStatusText = cLabels[ch]; renderCurrentScreen();
-        var rc = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'runSimChunk', chunk: ch, stamp: stamp, autoClean: false }, 45000);
+        tCh = Date.now(); AdminState.simStatusText = cLabels[ch]; renderCurrentScreen();
+        var rc = null;
+        for (var tries = 0; tries < 2; tries++) {
+          try { rc = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'runSimChunk', chunk: ch, stamp: stamp, autoClean: false }, 120000); break; }
+          catch (eTry) { if (tries === 1) throw eTry; }
+        }
         if (rc && rc.authRequired) { AppState.adminToken = ''; localStorage.removeItem('s16_adm_tk'); enterAdminSuite(); return true; }
         if (!rc || rc.status !== 'ok') { AppUI.alert('LỖI ' + cLabels[ch], (rc && rc.message) || 'Không nhận được phản hồi'); break; }
         AdminState.simResult.steps = AdminState.simResult.steps.concat(rc.steps || []);
@@ -4113,8 +4124,8 @@ async function handleAdminClick(act, el) {
         renderCurrentScreen();
       }
       if (typeof loadBetaAndCheckpoints_ === 'function') await loadBetaAndCheckpoints_(true);
-      AppUI.toast('HOÀN TẤT ' + AdminState.simResult.passed + '/' + AdminState.simResult.total + ' ĐẠT! Đã tự cập nhật Bảng Độ Phủ Beta 16 Mục!');
-    } finally { AdminState.simRunning = false; AdminState.simStatusText = ''; renderCurrentScreen(); }
+      AppUI.toast('HOÀN TẤT ' + AdminState.simResult.passed + '/' + AdminState.simResult.total + ' ĐẠT (' + Math.round((Date.now() - tAll) / 1000) + 's)! Bấm [📥 TẢI ALL LOG] góc trên nếu cần gửi AI!');
+    } finally { clearInterval(clkTid); AdminState.simRunning = false; AdminState.simStatusText = ''; renderCurrentScreen(); }
     return true;
   }
   if (act === 'admRunP1') {
@@ -4130,18 +4141,6 @@ async function handleAdminClick(act, el) {
   if (act === 'admCleanSim') {
     var rCl = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'cleanupSims' }, 30000);
     AdminState.simResult = null; AdminState.simExists = false; AppUI.toast((rCl && rCl.message) || 'Đã dọn sạch!'); renderCurrentScreen(); return true;
-  }
-  if (act === 'admCopyP1Log') {
-    if (!AdminState.p1Result) { AppUI.toast('Chưa chạy 8 Smoke Test!'); return true; }
-    var p1L = ['=== LOG 8 SMOKE TEST LOI S16 (' + S16_CONFIG.BUILD_ID + ' | ' + AdminState.p1Result.passed + '/' + AdminState.p1Result.total + ' DAT) ==='];
-    (AdminState.p1Result.checks || []).forEach(function (c) { p1L.push('[' + (c.ok ? 'DAT' : 'LOI') + '] ' + c.name + ' => ' + c.detail); });
-    copyPlainText(p1L.join('\n'), 'Đã copy Log 8 Smoke Test!'); return true;
-  }
-  if (act === 'admCopy28Log') {
-    if (!AdminState.simResult || !AdminState.simResult.steps.length) { AppUI.toast('Chưa chạy 28 Kịch Bản!'); return true; }
-    var sL = ['=== LOG 48 KICH BAN S16 V10.1 (' + S16_CONFIG.BUILD_ID + ' | ' + AdminState.simResult.passed + '/' + AdminState.simResult.total + ' DAT) ==='];
-    AdminState.simResult.steps.forEach(function (s, i) { sL.push((i + 1) + '. [' + (s.ok ? 'DAT' : 'LOI') + '] [' + s.actor + '] ' + s.name + ' => ' + s.result); });
-    copyPlainText(sL.join('\n'), 'Đã copy Log 28 Kịch Bản!'); return true;
   }
   if (act === 'admImpVocab') {
     var oldLinksV = { '6': (document.getElementById('admWsL6') || {}).value || '', '7': (document.getElementById('admWsL7') || {}).value || '', '8': (document.getElementById('admWsL8') || {}).value || '', '9': (document.getElementById('admWsL9') || {}).value || '' };
@@ -4197,7 +4196,7 @@ async function handleAdminClick(act, el) {
       AdminState.wsStatusText = 'Pre-Flight: Chạy kiểm định 28 kịch bản (2/2)...'; renderCurrentScreen();
       var stampP = Date.now(), simPass = 0, simTot = 0;
       for (var c = 1; c <= 14; c++) {
-        var rsc = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'runSimChunk', chunk: c, stamp: stampP, autoClean: (c === 14) }, 45000);
+        var rsc = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'runSimChunk', chunk: c, stamp: stampP, autoClean: (c === 14) }, 120000);
         if (rsc && rsc.status === 'ok') { simPass += rsc.passed; simTot += rsc.total; }
       }
       var okAll = (rp1 && rp1.failed === 0) && ev.safe && (simTot >= 48 && simPass === simTot);
@@ -4441,7 +4440,7 @@ function openBugReportModal() {
       '<button class="btn btn-sm btn-yellow" data-act="bugPickFile">📷 ĐÍNH KÈM ẢNH CHỤP (TÙY CHỌN)</button>' +
       '<span id="s16BugFileLbl" style="font-size:11px;font-weight:800;color:var(--muted);">Chưa chọn ảnh</span>' +
     '</div>';
-  AppUI.openModal('🐞 BÁO LỖI 1 CHẠM — SĂN THƯỞNG VÀNG', body, '#dc2626', '#fef08a', '<button class="btn btn-sm btn-blue" data-act="dlFullLog">📥 TẢI LOG (.TXT)</button><button class="btn btn-green" style="flex:1;" data-act="submitBugReport">GỬI BÁO LỖI CHO THẦY TIẾN</button>');
+  AppUI.openModal('🐞 BÁO LỖI 1 CHẠM — SĂN THƯỞNG VÀNG', body, '#dc2626', '#fef08a', '<button class="btn btn-green" style="width:100%;" data-act="submitBugReport">GỬI BÁO LỖI CHO THẦY TIẾN</button>');
 }
 
 async function openAdminBugInboxModal() {
