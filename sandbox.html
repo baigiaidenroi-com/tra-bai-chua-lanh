@@ -292,7 +292,7 @@ var S16FlightLog = (function () {
   var MAX_MEM = 450, MAX_PERSIST = 120;
   var entries = [];
   try {
-    var curV = 'V16.10.8-DEMO', oldV = sessionStorage.getItem('s16_flight_ver');
+    var curV = 'V16.10.9-SAFE', oldV = sessionStorage.getItem('s16_flight_ver');
     if (oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
     sessionStorage.setItem('s16_flight_ver', curV);
     var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
@@ -479,8 +479,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.10.8-DEMO',
-  BUILD_ID: 'BLD-20261225-S16-V10.8-DEMO'
+  CLIENT_VERSION: 'V16.10.9-SAFE',
+  BUILD_ID: 'BLD-20261225-S16-V10.9-SAFE'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -625,7 +625,7 @@ var EpochGuard = {
     if (saved && saved !== serverEp) {
       localStorage.setItem('s16_epoch_boot', serverEp);
       Object.keys(localStorage).forEach(function (k) {
-        if (k.indexOf('s16_') === 0 && k !== 's16_api_url' && k !== 's16_adm_tk' && k !== 's16_lite_mode' && k !== 's16_epoch_boot') localStorage.removeItem(k);
+        if (k.indexOf('s16_') === 0 && k !== 's16_api_url' && k !== 's16_adm_tk' && k !== 's16_lite_mode' && k !== 's16_dev_id' && k !== 's16_epoch_boot' && k !== 's16_dev_id') localStorage.removeItem(k);
       });
       try { IDBStore.clearAll(); } catch (e) {}
       try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (e) {}
@@ -647,7 +647,7 @@ var SeasonGuard = {
     var key = 's16_season_' + grade, saved = localStorage.getItem(key);
     if (saved && saved !== serverSeasonId) {
       Object.keys(localStorage).forEach(function (k) {
-        if (k.indexOf('s16_') === 0 && k !== 's16_api_url' && k !== 's16_adm_tk' && k !== 's16_lite_mode') localStorage.removeItem(k);
+        if (k.indexOf('s16_') === 0 && k !== 's16_api_url' && k !== 's16_adm_tk' && k !== 's16_lite_mode' && k !== 's16_dev_id') localStorage.removeItem(k);
       });
       await IDBStore.clearAll();
       AppUI.toast('Đã sang học kỳ mới [' + serverSeasonId + '] — Tự động làm sạch bộ nhớ cũ!');
@@ -792,19 +792,17 @@ var DraftExamStore = {
 var HeartbeatMgr = (function () {
   var tid = null;
   function tick() {
-    if (document.hidden || isBusyInStudyScreen() || AppState.impersonating || !AppState.studentId || AppState.studentId === 'T11') return;
+    if (document.hidden || AppState.impersonating || !AppState.studentId || AppState.studentId === 'T11') return;
     ApiClient.get('heartbeat', { studentId: AppState.studentId, deviceId: AppState.deviceId, token: AppState.sessionToken }, 15000).then(function (res) {
       if (!res) return;
       if (res.status === 'kicked') {
-        AppState.kickStrikes = (AppState.kickStrikes || 0) + 1;
-        if (AppState.kickStrikes >= 2) {
-          stop();
-          AppUI.alert('ĐĂNG XUẤT AN NINH', 'Tài khoản của bạn đang được mở đồng thời trên 1 thiết bị khác!', 'ĐĂNG NHẬP LẠI').then(function () { window.location.reload(); });
-        }
+        stop();
+        if (typeof showSkullKickOverlay === 'function') showSkullKickOverlay(AppState.studentId);
+        else { AppState.studentId = ''; AppState.profile = null; goScreen('login'); }
       } else {
         AppState.kickStrikes = 0;
         if (res.alerts && res.alerts.length && typeof queueOrShowPvpAlerts === 'function') queueOrShowPvpAlerts(res.alerts);
-        if (res.seasonId && AppState.seasonId && res.seasonId !== AppState.seasonId) {
+        if (!isBusyInStudyScreen() && res.seasonId && AppState.seasonId && res.seasonId !== AppState.seasonId) {
           SeasonGuard.check(AppState.grade, res.seasonId).then(function () { window.location.reload(); });
         }
       }
@@ -1233,6 +1231,38 @@ function renderDashboardScreen(root) {
   } else if (AppState.pendingAlerts && AppState.pendingAlerts.length && typeof flushPendingPvpAlerts === 'function') {
     setTimeout(flushPendingPvpAlerts, 350);
   }
+}
+function showSkullKickOverlay(sid) {
+  if (typeof clearExamTimer === 'function') clearExamTimer();
+  if (typeof closeVK === 'function') closeVK();
+  AppUI.closeModal();
+  if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('SECURITY', 'KICKED 2 DEVICES: ' + sid);
+  var old = document.getElementById('s16SkullKick'); if (old) old.remove();
+  var ov = document.createElement('div');
+  ov.id = 's16SkullKick';
+  ov.style.cssText = 'position:fixed;inset:0;background:#000;color:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;';
+  var sec = 4;
+  ov.innerHTML =
+    '<div style="font-size:96px;line-height:1;margin-bottom:14px;">☠️</div>' +
+    '<div style="background:#dc2626;color:#fef08a;border:3px solid #fef08a;border-radius:10px;padding:6px 16px;font-size:16px;font-weight:900;letter-spacing:0.6px;margin-bottom:12px;">CẢNH BÁO AN NINH — 2 THIẾT BỊ CÙNG LÚC!</div>' +
+    '<div style="max-width:460px;font-size:15px;font-weight:800;line-height:1.5;color:#f8fafc;margin-bottom:14px;">Tài khoản <b style="color:#facc15;">' + escapeHtml(sid || '') + '</b> vừa được đăng nhập trên một thiết bị khác!<br>Hệ thống tự động đá văng phiên này về màn hình Đăng Nhập để bảo vệ công bằng.</div>' +
+    '<div id="s16SkullSec" style="font-size:13px;font-weight:900;color:#f87171;margin-bottom:18px;">Tự động quay về Đăng Nhập sau ' + sec + ' giây...</div>' +
+    '<button id="s16SkullBtn" class="btn btn-red" style="padding:12px 24px;font-size:14px;border-color:#fff;">VỀ MÀN HÌNH ĐĂNG NHẬP NGAY</button>';
+  document.body.appendChild(ov);
+  var done = false;
+  var finishKick = function () {
+    if (done) return; done = true; clearInterval(tid);
+    if (ov.parentNode) ov.remove();
+    AppState.studentId = ''; AppState.studentName = ''; AppState.profile = null; AppState.exam = null; AppState.pvpState = null;
+    AppState.screen = 'login'; renderCurrentScreen();
+  };
+  var btnK = document.getElementById('s16SkullBtn'); if (btnK) btnK.onclick = finishKick;
+  var tid = setInterval(function () {
+    sec--;
+    var elS = document.getElementById('s16SkullSec');
+    if (sec <= 0) finishKick();
+    else if (elS) elS.textContent = 'Tự động quay về Đăng Nhập sau ' + sec + ' giây...';
+  }, 1000);
 }
 
 
@@ -4211,9 +4241,9 @@ async function handleAdminClick(act, el) {
     return true;
   }
   if (act === 'admSeedDemo') {
-    if (!(await AppUI.confirm('NẠP FULL DATA DEMO ALL 8 CHẶNG', 'Tự động bổ sung đủ Từ Vựng Unit 1–8 (4 môn), đặt chuẩn HK2 = Unit 7 (MAX_UNIT = 8), cấp sẵn 200.000V cho SIM_01 (PIN 1111) & SIM_03 (PIN 3333), nạp sẵn Sổ Viết Phạt Unit 7 và xóa sạch khóa cặp 72h cũ trên SANDBOX?', 'NẠP FULL DEMO NGAY', 'HỦY'))) return true;
-    AppUI.toast('Đang khởi tạo Full Data Demo cho cả 8 Chặng...');
-    var rDm = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'seedFullDemo' }, 45000);
+    if (!(await AppUI.confirm('NẠP AN TOÀN DATA DEMO (KHÔNG XÓA ACC ĐANG CÓ)', 'Bổ sung đủ Từ Vựng U1–U8 (4 môn), set chuẩn HK2 = Unit 7 (MAX_UNIT = 8) và GIỮ NGUYÊN 100% số dư/lịch sử của các acc Demo đang có (chỉ tạo thêm SIM nếu thiếu)?', 'BỔ SUNG AN TOÀN', 'HỦY'))) return true;
+    AppUI.toast('Đang bổ sung an toàn Full Data Demo (giữ nguyên acc hiện có)...');
+    var rDm = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'seedFullDemo', resetSims: false }, 45000);
     if (rDm && rDm.status === 'ok') {
       try { await IDBStore.clearAll(); } catch (eId) {}
       AdminState.simExists = true;
