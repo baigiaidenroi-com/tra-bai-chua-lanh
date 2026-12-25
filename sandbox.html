@@ -468,6 +468,10 @@ body.lite-mode .pc-couplet-col, body.lite-mode .couplet-flower-img, body.lite-mo
   .vltk-insp-art { width: 56px; height: 56px; }
   .vltk-insp-img { width: 46px; height: 46px; }
 }
+.toast-bar.show { top: 68px !important; }
+.gold-match-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 8px; }
+.gold-match-pill { background: #eff6ff; color: #1e3a8a; border: 2px solid #2563eb; border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 900; cursor: pointer; }
+.gold-match-pill.picked { background: #dcfce7; color: #166534; border-color: #16a34a; }
 
 </style>
 </head>
@@ -494,10 +498,10 @@ var S16FlightLog = (function () {
   var QUEUE_KEY = 'S16_ERR_QUEUE_V1';
   var MAX_MEM = 450, MAX_PERSIST = 120, MAX_QUEUE = 40;
   var entries = [], errQueue = [], flushTid = null, flushing = false;
-  var BIZ_IGNORE_RX = /(Không đủ.*Vàng|Sai mã PIN|Hết lượt|Chế Độ Khởi Động|đã dùng lượt|quá hạn Deadline|Chưa chọn|đã mở đủ|không tồn tại trong lớp|Chỉ phát SOS|đăng ký đủ tối đa|chỉ mua tối đa|Bạn chưa có Rương|đã dùng hết 1 lượt|chỉ dành riêng cho VIP|đã sở hữu gói VIP|Hãy nhập đáp án|Mạng yếu)/i;
+  var BIZ_IGNORE_RX = /(Không đủ.*Vàng|Sai mã PIN|Hết lượt|Chế Độ Khởi Động|đã dùng lượt|quá hạn Deadline|Chưa chọn|đã mở đủ|không tồn tại trong lớp|Chỉ phát SOS|đăng ký đủ tối đa|chỉ mua tối đa|Bạn chưa có Rương|đã dùng hết 1 lượt|chỉ dành riêng cho VIP|đã sở hữu gói VIP|Hãy nhập đáp án|Mạng yếu|Không tìm thấy Mã HS|chưa tạo tài khoản|trùng ở nhiều Khối|không có Mã HS)/i;
 
   try {
-    var curV = 'V16.15.2-PURE', oldV = sessionStorage.getItem('s16_flight_ver');
+    var curV = 'V16.15.3-PURE', oldV = sessionStorage.getItem('s16_flight_ver');
     if (oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
     sessionStorage.setItem('s16_flight_ver', curV);
     var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
@@ -615,7 +619,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || localStorage.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'ANON',
-      clientVersion: cfg.CLIENT_VERSION || 'V16.15.2-PURE',
+      clientVersion: cfg.CLIENT_VERSION || 'V16.15.3-PURE',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -757,8 +761,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.15.2-PURE',
-  BUILD_ID: 'BLD-20261226-S16-V15.2-PURE'
+  CLIENT_VERSION: 'V16.15.3-PURE',
+  BUILD_ID: 'BLD-20261226-S16-V15.3-PURE'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -5380,6 +5384,9 @@ var AdminState = {
   p1Result: null,
   p1Running: false,
   preflight: null,
+  goldGrade: '',
+  goldMatches: [],
+  goldLastPicked: null,
   ghRepo: localStorage.getItem('s16_gh_repo') || ''
 };
 
@@ -5561,16 +5568,34 @@ function renderAdmTabOps_() {
         '<button class="btn btn-sm btn-dark" data-act="admExec" data-cmd="seedTestPair">⚡ TẠO / RESET TEST T1 &amp; T2</button>' +
         '<button class="btn btn-sm btn-green" data-act="admExec" data-cmd="beautifyVocabBank">🎨 LÀM ĐẸP &amp; SẮP XẾP VOCABBANK</button>' +
       '</div></div>' +
-    '<div class="grid-2">' +
-      '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:8px;">PHÁT THÁNH CHỈ / NHẮC BÀI</div>' +
-        '<input id="admMsgTarget" class="inp" style="margin-bottom:6px;padding:8px;font-size:13px;" value="ALL" placeholder="Nhập ALL hoặc Mã HS (VD: 91)">' +
-        '<textarea id="admMsgBody" class="inp" style="height:68px;font-size:13px;margin-bottom:8px;" placeholder="Nội dung thông báo gửi vào Hòm Thư App..."></textarea>' +
-        '<button class="btn btn-red" style="width:100%;" data-act="admSendMsg">GỬI THÁNH CHỈ</button></div>' +
-      '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:8px;">QUẢN TRỊ NGÂN KHỐ (KHỚP 100% LEDGER)</div>' +
-        '<div class="grid-2" style="margin-bottom:6px;"><input id="admGoldId" class="inp" style="padding:8px;font-size:13px;" placeholder="Mã HS hoặc ALL"><input id="admGoldAmt" type="number" class="inp" style="padding:8px;font-size:13px;" placeholder="Số Vàng (+/-)"></div>' +
-        '<input id="admGoldReason" class="inp" style="margin-bottom:8px;padding:8px;font-size:13px;" placeholder="Lý do thưởng / trừ / set cứng...">' +
-        '<div class="grid-2"><button class="btn btn-sm btn-blue" data-act="admGold" data-mode="ADD">THƯỞNG / TRỪ</button><button class="btn btn-sm btn-red" data-act="admGold" data-mode="SET">SET VÀNG CỨNG</button></div></div>' +
-    '</div>' +
+    (function () {
+      var curGG = AdminState.goldGrade || AppState.grade || 'SANDBOX';
+      var gOpts = [
+        ['AUTO', '🔍 Tự dò xuyên 4 Khối (Chống cộng nhầm)'],
+        ['SANDBOX', 'KHỐI SANDBOX (Thử nghiệm)'],
+        ['6', 'KHỐI 6'], ['7', 'KHỐI 7'], ['8', 'KHỐI 8'], ['9', 'KHỐI 9']
+      ].map(function (o) { return '<option value="' + o[0] + '"' + (curGG === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
+      var mHtml = (AdminState.goldMatches && AdminState.goldMatches.length)
+        ? ('<div class="gold-match-bar">' + AdminState.goldMatches.map(function (m) {
+            var isP = AdminState.goldLastPicked && AdminState.goldLastPicked.grade === m.grade && AdminState.goldLastPicked.id === m.id;
+            return '<button type="button" class="gold-match-pill' + (isP ? ' picked' : '') + '" data-act="admGoldPick" data-g="' + escapeHtml(m.grade) + '" data-id="' + escapeHtml(m.id) + '">' +
+              (m.grade === 'SANDBOX' ? 'SB' : ('K' + escapeHtml(m.grade))) + ' · [' + escapeHtml(m.id) + '] ' + escapeHtml(m.name) + ' (' + fmtGold(m.gold) + 'V)</button>';
+          }).join('') + '</div>')
+        : '<div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;">💡 Gõ Mã HS hoặc Tên rồi bấm <b>🔍 DÒ HS</b> để xác nhận đúng Khối &amp; Ví trước khi cộng/set Vàng.</div>';
+      var gTitle = AppState.grade === 'SANDBOX' ? 'SANDBOX' : ('KHỐI ' + escapeHtml(AppState.grade));
+      return '<div class="grid-2">' +
+        '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:8px;">PHÁT THÁNH CHỈ / NHẮC BÀI (' + gTitle + ')</div>' +
+          '<input id="admMsgTarget" class="inp" style="margin-bottom:6px;padding:8px;font-size:13px;" value="ALL" placeholder="Nhập ALL hoặc Mã HS (VD: 91)">' +
+          '<textarea id="admMsgBody" class="inp" style="height:82px;font-size:13px;margin-bottom:8px;" placeholder="Nội dung thông báo gửi vào Hòm Thư App..."></textarea>' +
+          '<button class="btn btn-red" style="width:100%;" data-act="admSendMsg">GỬI THÁNH CHỈ (' + gTitle + ')</button></div>' +
+        '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:6px;">QUẢN TRỊ NGÂN KHỐ 4 KHỐI (KHỚP 100% LEDGER)</div>' +
+          '<div style="display:flex;gap:6px;margin-bottom:6px;"><select id="admGoldGrade" class="inp" style="flex:1;padding:7px;font-size:12px;font-weight:900;">' + gOpts + '</select><button class="btn btn-sm btn-yellow" data-act="admGoldLookup">🔍 DÒ HS</button></div>' +
+          '<div class="grid-2" style="margin-bottom:6px;"><input id="admGoldId" class="inp" style="padding:8px;font-size:13px;" value="' + escapeHtml((AdminState.goldLastPicked && AdminState.goldLastPicked.id) || '') + '" placeholder="Mã HS, Tên hoặc ALL"><input id="admGoldAmt" type="number" class="inp" style="padding:8px;font-size:13px;" placeholder="Số Vàng (+/-)"></div>' +
+          mHtml +
+          '<input id="admGoldReason" class="inp" style="margin-bottom:8px;padding:8px;font-size:13px;" placeholder="Lý do thưởng / trừ / set cứng...">' +
+          '<div class="grid-2"><button class="btn btn-sm btn-blue" data-act="admGold" data-mode="ADD">THƯỞNG / TRỪ</button><button class="btn btn-sm btn-red" data-act="admGold" data-mode="SET">SET VÀNG CỨNG</button></div></div>' +
+      '</div>';
+    })() +
     '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:8px;">CẤU HÌNH KHỐI ' + escapeHtml(AppState.grade) + ' &amp; LỊCH BÁO BÀI (TỰ TÁCH DEADLINES ISO)</div>' +
       '<div class="grid-3" style="margin-bottom:8px;"><div><label style="font-size:11px;font-weight:800;">UNIT đầu HK (HK2=7):</label><input id="admCfgStartU" type="number" class="inp" style="padding:7px;" value="' + (AppState.semesterStartUnit || 7) + '"></div><div><label style="font-size:11px;font-weight:800;">MAX_UNIT mở:</label><input id="admCfgMaxU" type="number" class="inp" style="padding:7px;" value="' + AppState.maxUnit + '"></div><div><label style="font-size:11px;font-weight:800;">UNIT chốt BXH:</label><input id="admCfgTgtU" type="number" class="inp" style="padding:7px;" value="' + AppState.targetUnit + '"></div></div>' +
       '<textarea id="admCfgBaoBai" class="inp" style="height:78px;font-size:12px;margin-bottom:6px;" placeholder="VD: T7 [20/12] han chot 23h59p: UNIT 1 VOCAB phan 1+2">' + escapeHtml(AppState.baoBai) + '</textarea>' +
@@ -6352,8 +6377,25 @@ async function handleAdminClick(act, el) {
     AppUI.toast((rM && rM.message) || 'Đã gửi!'); return true;
   }
   if (act === 'admGold') {
-    var rG = await ApiClient.post({ mode: 'adminAction', cmd: 'adminGold', goldMode: el.getAttribute('data-mode'), targetId: (document.getElementById('admGoldId') || {}).value, amount: (document.getElementById('admGoldAmt') || {}).value, reason: (document.getElementById('admGoldReason') || {}).value });
-    AppUI.toast((rG && rG.message) || 'Xong!'); loadAdminTabData(true); return true;
+    var gMode = el.getAttribute('data-mode'), tG = (document.getElementById('admGoldGrade') || {}).value || AppState.grade;
+    var tId = String((document.getElementById('admGoldId') || {}).value || '').trim().toUpperCase(), amtV = (document.getElementById('admGoldAmt') || {}).value;
+    var rsnV = (document.getElementById('admGoldReason') || {}).value || '';
+    if (!tId || amtV === '') { AppUI.toast('Vui lòng nhập đủ Mã HS và Số Vàng!'); return true; }
+    var gDisp = tG === 'AUTO' ? 'TỰ DÒ 4 KHỐI' : (tG === 'SANDBOX' ? 'KHỐI SANDBOX' : ('KHỐI ' + tG));
+    if (!(await AppUI.confirm('XÁC NHẬN NGÂN KHỐ (' + gDisp + ')', (gMode === 'SET' ? 'SET VÀNG CỨNG thành ' : 'THƯỞNG / TRỪ ') + fmtGold(amtV) + 'V cho [' + tId + '] tại ' + gDisp + '?'))) return true;
+    AdminState.goldGrade = tG;
+    var rG = await ApiClient.post({ mode: 'adminAction', cmd: 'adminGold', goldMode: gMode, targetGrade: tG, targetId: tId, amount: amtV, reason: rsnV });
+    if (rG && (rG.ambiguous || rG.foundElsewhere)) { AdminState.goldMatches = rG.matches || rG.foundElsewhere || []; renderCurrentScreen(); }
+    if (rG && rG.suggestSeedTest) {
+      if (await AppUI.confirm('CHƯA TẠO TÀI KHOẢN TEST T1 & T2', rG.message + '\n\nBấm ĐỒNG Ý để tạo ngay T1 (200kV, VIP 3) & T2 (50kV) cho Khối ' + (rG.targetGrade || AppState.grade) + '!')) {
+        var rSd = await ApiClient.post({ mode: 'adminAction', grade: rG.targetGrade || AppState.grade, cmd: 'seedTestPair' });
+        AppUI.toast((rSd && rSd.message) || 'Đã tạo T1 & T2!'); loadAdminTabData(true);
+      }
+      return true;
+    }
+    AppUI.toast((rG && rG.message) || 'Xong!');
+    if (rG && rG.status === 'ok') { AdminState.goldMatches = []; AdminState.goldLastPicked = null; loadAdminTabData(true); }
+    return true;
   }
   if (act === 'admSaveCfg') {
     var rC = await ApiClient.post({ mode: 'adminAction', cmd: 'saveGradeConfig', semesterStartUnit: (document.getElementById('admCfgStartU') || {}).value, maxUnit: (document.getElementById('admCfgMaxU') || {}).value, targetUnit: (document.getElementById('admCfgTgtU') || {}).value, baoBai: (document.getElementById('admCfgBaoBai') || {}).value, noteManual: (document.getElementById('admCfgNote') || {}).value, bumpVocab: el.getAttribute('data-bump') === '1' });
@@ -7143,8 +7185,9 @@ function renderErrorDigestBannerHtml() {
 
   if (!lt) {
     return '<div class="err-push-bar clean">' +
-      '<div style="font-size:12.5px;font-weight:800;">📡 <b>HỘP ĐEN LỖI TỰ ĐỘNG 01:00 SÁNG:</b> Sẵn sàng thu thập 4 Khối + Sandbox' + pendTag + '</div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sm btn-yellow" data-act="teleRunNow">🔄 TỔNG HỢP NGAY</button></div></div>';
+      '<div style="flex:1;min-width:220px;"><div style="font-size:12.5px;font-weight:900;">📡 HỘP ĐEN LỖI TỰ ĐỘNG 01:00 SÁNG: Sẵn sàng thu thập 4 Khối + Sandbox' + pendTag + '</div>' +
+      '<div style="font-size:11px;font-weight:700;opacity:0.85;margin-top:2px;">Tự lưu tệp .TXT mỗi 01:00 sáng vào Drive [app TRA BAI NEW 2k7 / 06_BAO_CAO_LOI_TU_DONG] — Bấm nút bên phải để gom &amp; xem ngay!</div></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sm btn-yellow" data-act="teleRunNow">🔄 TỔNG HỢP &amp; XEM NGAY</button></div></div>';
   }
 
   var breakdown = '🔴 Mới: <b>' + (lt.newCount || 0) + '</b> · 🚨 Tái phát: <b>' + (lt.reopenCount || 0) + '</b> · 🟡 Bản cũ đã fix: <b>' + (lt.fixedOldCount || 0) + '</b>';
@@ -7225,16 +7268,44 @@ async function handleTelemetryClick(act, el) {
   if (act === 'teleRunNow') {
     if (TelemetryUIState.busy) return true;
     TelemetryUIState.busy = true;
-    AppUI.toast('🔄 Đang gom & phân nhóm toàn bộ lỗi 4 Khối + Sandbox...');
+    AppUI.toast('🔄 Đang đẩy lỗi chờ & tổng hợp toàn bộ 4 Khối + Sandbox...');
     try {
+      if (typeof S16FlightLog !== 'undefined' && S16FlightLog.getPendingQueueCount && S16FlightLog.getPendingQueueCount() > 0) {
+        S16FlightLog.flushErrorsNow(false);
+        await new Promise(function (rs) { setTimeout(rs, 950); });
+      }
       var rN = await ApiClient.post({ mode: 'telemetryAction', cmd: 'runDigestNow' }, 45000);
       if (rN && rN.status === 'ok') {
         TelemetryUIState.lastText = rN.plainText || '';
         TelemetryUIState.lastFileName = (rN.meta && rN.meta.fileName) || 'ERROR_DIGEST_NOW.txt';
+        if (AdminState.cockpit) AdminState.cockpit.errorDigest = { latest: rN.meta, pendingInboxCount: 0 };
+        renderCurrentScreen();
         AppUI.toast('✅ ' + rN.message);
-        await loadAdminTabData(true);
+        await openErrorDigestModal_();
       } else AppUI.toast((rN && rN.message) || 'Không tổng hợp được!');
     } finally { TelemetryUIState.busy = false; }
+    return true;
+  }
+  if (act === 'admGoldLookup') {
+    var qIn = String((document.getElementById('admGoldId') || {}).value || '').trim();
+    if (!qIn || qIn.toUpperCase() === 'ALL') { AppUI.toast('Nhập Mã HS hoặc Tên cần dò xuyên 4 Khối (VD: T1, 91, Minh)!'); return true; }
+    AppUI.toast('🔍 Đang dò [' + qIn + '] xuyên 4 Khối & Sandbox...');
+    var rL = await ApiClient.get('adminAction', { cmd: 'lookupStudentAllGrades', query: qIn }, 20000);
+    AdminState.goldMatches = (rL && rL.matches) || [];
+    if (AdminState.goldMatches.length === 1) {
+      AdminState.goldLastPicked = AdminState.goldMatches[0];
+      AdminState.goldGrade = AdminState.goldMatches[0].grade;
+    }
+    renderCurrentScreen();
+    AppUI.toast((rL && rL.message) || 'Đã dò xong!');
+    return true;
+  }
+  if (act === 'admGoldPick') {
+    var pg = el.getAttribute('data-g') || AppState.grade, pid = el.getAttribute('data-id') || '';
+    var hit = (AdminState.goldMatches || []).find(function (m) { return m.grade === pg && m.id === pid; });
+    AdminState.goldGrade = pg; AdminState.goldLastPicked = hit || { grade: pg, id: pid };
+    renderCurrentScreen();
+    AppUI.toast('✅ Đã khóa đích: ' + (pg === 'SANDBOX' ? 'SANDBOX' : ('KHỐI ' + pg)) + ' · [' + pid + ']!');
     return true;
   }
   if (act === 'teleAck') {
