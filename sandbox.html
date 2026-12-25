@@ -41,7 +41,7 @@ html, body {
   background-size: 20px 20px;
   color: var(--ink);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden; line-height: 1.45;
+  overflow-x: hidden; line-height: 1.5; font-size: 16px;
 }
 body.dark-mode { background-image: radial-gradient(#334155 1.2px, transparent 1.2px); }
 
@@ -56,12 +56,13 @@ body.admin-wide .app-shell { max-width: 100%; width: 100%; padding: 14px 24px 48
 .royal-frame {
   background: var(--bg); border: 4px solid var(--ink); border-radius: 16px;
   box-shadow: 8px 8px 0 var(--ink); overflow: hidden;
+  display: flex; flex-direction: column; min-height: calc(100vh - 30px);
 }
 .royal-header {
   background: var(--yellow); color: #111; border-bottom: 4px solid var(--ink);
   padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
 }
-.royal-body { padding: 16px; }
+.royal-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
 .brand-badge {
   background: #fff; border: 3.5px solid #111; border-radius: 12px;
   box-shadow: 4px 4px 0 #111; padding: 10px 16px; text-align: center;
@@ -85,7 +86,7 @@ body.admin-wide .app-shell { max-width: 100%; width: 100%; padding: 14px 24px 48
 }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 10px 14px; font-size: 13px; font-weight: 900; text-transform: uppercase;
+  padding: 10px 14px; font-size: 14.5px; font-weight: 900; text-transform: uppercase;
   border: 3px solid var(--ink); border-radius: 10px; cursor: pointer;
   background: var(--surface); color: var(--ink); box-shadow: 3px 3px 0 var(--ink);
   transition: transform 0.08s ease; user-select: none;
@@ -98,7 +99,7 @@ body.admin-wide .app-shell { max-width: 100%; width: 100%; padding: 14px 24px 48
 .btn-yellow { background: var(--yellow); color: #111; }
 .btn-purple { background: var(--purple); color: #fff; }
 .btn-dark { background: #111; color: #facc15; }
-.btn-sm { padding: 6px 10px; font-size: 11px; border-width: 2.5px; box-shadow: 2px 2px 0 var(--ink); }
+.btn-sm { padding: 7px 11px; font-size: 12.5px; border-width: 2.5px; box-shadow: 2px 2px 0 var(--ink); }
 
 .inp {
   width: 100%; padding: 11px 12px; font-size: 15px; font-weight: 800;
@@ -260,12 +261,33 @@ body.lite-mode .ticker-inner { animation: none; padding-left: 0; white-space: no
 .boss-hp-track { width: 100%; height: 14px; background: #1e293b; border: 2.5px solid #111; border-radius: 8px; overflow: hidden; margin: 6px 0; }
 .boss-hp-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #f97316, #facc15); transition: width 0.3s ease; }
 .hot-news-box { background: #0f172a; color: #f8fafc; border: 3px solid #111; border-radius: 12px; box-shadow: 4px 4px 0 #111; padding: 10px 12px; margin-bottom: 12px; }
-.hot-news-item { font-size: 12px; font-weight: 700; padding: 5px 0; border-bottom: 1px dashed #334155; display: flex; justify-content: space-between; gap: 8px; }
+.hot-news-item { font-size: 13.5px; font-weight: 700; padding: 5px 0; border-bottom: 1px dashed #334155; display: flex; justify-content: space-between; gap: 8px; }
 .hot-news-item:last-child { border-bottom: none; }
 .flash-bar { background: linear-gradient(90deg, #7c2d12, #ea580c, #b91c1c); color: #fef08a; border: 3px solid #111; border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; font-size: 12px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .vip-card { border: 3.5px solid #111; border-radius: 12px; padding: 12px; box-shadow: 4px 4px 0 #111; color: #111; display: flex; flex-direction: column; justify-content: space-between; }
 .pending-banner { background: #fef2f2; border: 3.5px dashed #dc2626; border-radius: 12px; padding: 12px; margin-bottom: 12px; color: #991b1b; }
 .unit-hk1-btn { background: #f1f5f9; color: #334155; border-color: #475569; }
+/* V11.2-POLISH: VIP SHIMMER PRESTIGE, 2-COL NEWS+SOS, FULL-HEIGHT PC & +2PX LEGIBILITY */
+.pill { font-size: 12px !important; }
+.dash-tile { font-size: 14px !important; }
+.news-sos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.news-scroll { max-height: 195px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+.news-scroll::-webkit-scrollbar { width: 6px; }
+.news-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 6px; }
+@keyframes s16VipShimmer { 0% { background-position: -220% 0; } 100% { background-position: 220% 0; } }
+@keyframes s16HotPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.vip-crest { display: inline-flex; align-items: center; gap: 5px; border: 2.5px solid #111; border-radius: 9px; font-weight: 900; letter-spacing: 0.4px; box-shadow: 2px 2px 0 #111; background-size: 220% 100%; animation: s16VipShimmer 2.8s linear infinite; }
+.vip-crest-1 { padding: 3px 10px; font-size: 12.5px; color: #fff; background-image: linear-gradient(110deg,#9a3412 20%,#ea580c 45%,#fed7aa 52%,#9a3412 75%); }
+.vip-crest-2 { padding: 4px 12px; font-size: 14px; color: #0f172a; background-image: linear-gradient(110deg,#94a3b8 15%,#e2e8f0 42%,#ffffff 52%,#64748b 78%); box-shadow: 0 0 10px rgba(148,163,184,0.85), 3px 3px 0 #111; }
+.vip-crest-3 { padding: 5px 14px; font-size: 15.5px; color: #78350f; border: 3px solid #111; background-image: linear-gradient(110deg,#d97706 10%,#facc15 38%,#fef9c3 50%,#f59e0b 65%,#b45309 90%); box-shadow: 0 0 16px rgba(250,204,21,0.95), 3px 3px 0 #111; }
+.royal-frame.vip-frame-2 { border-color: #334155; box-shadow: 0 0 18px rgba(148,163,184,0.55), 8px 8px 0 #111; }
+.royal-frame.vip-frame-3 { border-color: #b45309; box-shadow: 0 0 26px rgba(250,204,21,0.85), 8px 8px 0 #111; }
+.hot-badge-wow { animation: s16HotPulse 1.8s ease-in-out infinite; display: inline-block; }
+body.lite-mode .vip-crest, body.lite-mode .hot-badge-wow, body.lite-mode .tbb-card { animation: none !important; }
+@media (max-width: 768px) {
+  .news-sos-grid { grid-template-columns: 1fr; }
+  .royal-frame { min-height: calc(100dvh - 16px); }
+}
 
 </style>
 </head>
@@ -292,7 +314,7 @@ var S16FlightLog = (function () {
   var MAX_MEM = 450, MAX_PERSIST = 120;
   var entries = [];
   try {
-    var curV = 'V16.11.1-FINAL', oldV = sessionStorage.getItem('s16_flight_ver');
+    var curV = 'V16.11.2-POLISH', oldV = sessionStorage.getItem('s16_flight_ver');
     if (oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
     sessionStorage.setItem('s16_flight_ver', curV);
     var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
@@ -479,8 +501,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.11.1-FINAL',
-  BUILD_ID: 'BLD-20261225-S16-V11.1-FINAL'
+  CLIENT_VERSION: 'V16.11.2-POLISH',
+  BUILD_ID: 'BLD-20261225-S16-V11.2-POLISH'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -776,12 +798,16 @@ function speakText(text, accent) {
   u.lang = accent === 'UK' ? 'en-GB' : 'en-US'; u.rate = 0.85;
   window.speechSynthesis.speak(u);
 }
-function toggleLiteMode() {
-  AppState.liteMode = !AppState.liteMode;
+function applyLiteModeToggle(nextOn) {
+  AppState.liteMode = (nextOn !== undefined) ? !!nextOn : !AppState.liteMode;
   localStorage.setItem('s16_lite_mode', AppState.liteMode ? '1' : '0');
   document.body.classList.toggle('lite-mode', AppState.liteMode);
-  AppUI.toast(AppState.liteMode ? 'Đã BẬT Chế độ Máy Yếu (Bàn phím gốc + Tắt chữ chạy)!' : 'Đã TẮT Chế độ Máy Yếu (Bàn phím ảo Neo-Brutalism).');
+  AppUI.toast(AppState.liteMode ? '🌿 Đã BẬT Chế Độ Máy Yếu — Siêu nhẹ RAM!' : '⚡ Đã TẮT Chế Độ Máy Yếu — Hiệu ứng đầy đủ!');
   if (typeof renderCurrentScreen === 'function') renderCurrentScreen();
+}
+function toggleLiteMode() {
+  if (typeof openLiteModeInfoModal === 'function') { openLiteModeInfoModal(); return; }
+  applyLiteModeToggle();
 }
 var DraftExamStore = {
   key: function () { return 's16_draft_' + AppState.grade + '_' + AppState.studentId; },
@@ -1153,7 +1179,7 @@ function renderDashboardScreen(root) {
     liveCards.push('<div class="neo-card" style="background:#fef3c7;border-color:#b45309;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:12px;font-weight:800;color:#78350f;">CƠ HỘI HOÀN LƯƠNG: 1 Flashcard + diệt 50% Hình Bộ => XÓA NỢ VỀ 0V &amp; TẶNG VỐN!</div><button class="btn btn-sm btn-red" data-act="startAmnesty">NHẬN NHIỆM VỤ</button></div>');
   }
   if (hotPvp > 0 || (pv.mysteryInbox || []).some(function (m) { return !m.revealed; })) {
-    liveCards.push('<div class="neo-card" style="background:#2e1065;color:#fef08a;border-color:#c084fc;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:12px;font-weight:900;">VÕ LÂM CÓ TIN NÓNG: ' + (pv.pendingDuels || []).length + ' Chiến Thư | ' + (pv.activeRains || []).filter(function (r) { return !r.alreadyClaimed; }).length + ' Mưa Lì Xì</div><button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="community">MỞ NGAY</button></div>');
+    liveCards.push('<div class="neo-card" style="background:#2e1065;color:#fef08a;border-color:#c084fc;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:12px;font-weight:900;">VÕ LÂM CÓ TIN NÓNG: ' + (pv.pendingDuels || []).length + ' Chiến Thư | ' + (pv.activeRains || []).filter(function (r) { return !r.alreadyClaimed; }).length + ' Mưa Lì Xì</div><button class="btn btn-sm btn-yellow" data-act="openVoLamHub">MỞ NGAY</button></div>');
   }
 
   var doneMap = (dc.classSummary && dc.classSummary.attendanceDoneMap) || {};
@@ -1171,11 +1197,13 @@ function renderDashboardScreen(root) {
 
   var noteBody = AppState.noteManual || 'BÍ KÍP SINH TỒN MỖI NGÀY: Đăng nhập nhận +500 Vàng, ôn Flashcard nhận +1.000 Vàng lần đầu, nộp Thi Lần 1 sớm >= 24h đạt >= 8.0đ nhận ngay Early Bird +1.500 Vàng và nhớ dọn sạch Hình Bộ để không bị thu thuế!';
 
+  var vipFrameCls = vipD.active && vipD.tier >= 2 ? (' vip-frame-' + vipD.tier) : '';
+  var vipCrestHtml = vipD.active ? ('<span class="vip-crest vip-crest-' + vipD.tier + '">' + escapeHtml(vipD.label) + ' (-' + vipD.discPct + '%)</span>') : '';
   root.innerHTML = buildImpersonateBarHtml() +
-    '<div class="royal-frame">' +
+    '<div class="royal-frame' + vipFrameCls + '">' +
       '<div class="ticker-bar"><div class="ticker-inner">' + escapeHtml(tkText) + '</div></div>' +
       '<div class="royal-header" style="flex-wrap:nowrap;gap:8px;padding:8px 12px;">' +
-        '<div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;"><span style="font-size:24px;flex-shrink:0;">' + avIcon + '</span><div style="min-width:0;"><div style="font-size:15px;font-weight:900;line-height:1.1;">TRẢ BÀI CHỮA LÀNH <span style="font-size:9px;font-weight:900;background:#111;color:#facc15;padding:1px 5px;border-radius:5px;vertical-align:middle;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div><div style="font-size:11px;font-weight:800;color:#b91c1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(AppState.studentName + myNick) + ' (' + escapeHtml(AppState.studentId) + ') — ' + escapeHtml(petSub) + '</div><div style="margin-top:2px;display:flex;gap:3px;flex-wrap:wrap;">' + (vipD.active ? ('<span class="pill" style="background:#111;color:#facc15;font-size:9px;padding:1px 6px;">' + vipD.label + '</span>') : '') + (elixLeft ? ('<span class="pill" style="background:#16a34a;color:#fff;font-size:9px;padding:1px 6px;">🍵 TỤ KHÍ ' + elixLeft + 'p</span>') : '') + peaceTag + hardTag + ref7Tag + '</div></div></div>' +
+        '<div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;"><span style="font-size:24px;flex-shrink:0;">' + avIcon + '</span><div style="min-width:0;"><div style="font-size:15px;font-weight:900;line-height:1.1;">TRẢ BÀI CHỮA LÀNH <span style="font-size:9px;font-weight:900;background:#111;color:#facc15;padding:1px 5px;border-radius:5px;vertical-align:middle;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div><div style="font-size:11px;font-weight:800;color:#b91c1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(AppState.studentName + myNick) + ' (' + escapeHtml(AppState.studentId) + ') — ' + escapeHtml(petSub) + '</div><div style="margin-top:2px;display:flex;gap:3px;flex-wrap:wrap;">' + vipCrestHtml + (elixLeft ? ('<span class="pill" style="background:#16a34a;color:#fff;font-size:9px;padding:1px 6px;">🍵 TỤ KHÍ ' + elixLeft + 'p</span>') : '') + peaceTag + hardTag + ref7Tag + '</div></div></div>' +
         '<div style="display:flex;gap:6px;flex-wrap:nowrap;align-items:center;flex-shrink:0;">' +
           '<button id="s16TopBaloBtn" class="btn btn-sm" style="width:36px;height:32px;padding:0;border-radius:9px;background:#7c3aed;color:#fff;position:relative;" data-act="openBalo" title="Balo Hành Trang (' + baloCnt + ' vật phẩm)">' + svgIcon_('balo') + (baloCnt ? '<span style="position:absolute;top:-7px;right:-6px;background:#facc15;color:#111;border:2px solid #111;border-radius:10px;padding:0 4px;font-size:10px;font-weight:900;line-height:1.25;">' + baloCnt + '</span>' : '') + '</button>' +
           '<button class="btn btn-sm" style="width:36px;height:32px;padding:0;border-radius:9px;background:#e11d48;color:#fff;position:relative;" data-act="openMail" title="Hòm Thư Bí Mật">' + svgIcon_('mail') + (unreadMail ? '<span style="position:absolute;top:-7px;right:-6px;background:#facc15;color:#111;border:2px solid #111;border-radius:10px;padding:0 4px;font-size:10px;font-weight:900;line-height:1.25;">' + unreadMail + '</span>' : '') + '</button>' +
@@ -1188,7 +1216,6 @@ function renderDashboardScreen(root) {
           '<div class="gold-kpi"><div style="font-size:11px;font-weight:900;">BỔNG LỘC CỦA BẠN</div><div id="s16GoldMain" class="gold-kpi-num">' + fmtGold(p.gold) + '</div></div>' +
           '<div class="gold-kpi"><div style="font-size:11px;font-weight:900;">KHO BẠC TỔNG LỚP ' + escapeHtml(AppState.grade) + '</div><div class="gold-kpi-num">' + fmtGold(dc.totalTax || 0) + '</div></div>' +
         '</div>' +
-        (typeof renderHomeSosBannerHtml === 'function' ? renderHomeSosBannerHtml() : '') +
         (typeof renderTetBannerHtml === 'function' ? renderTetBannerHtml() : '') +
         (typeof renderTuBaoBonHtml === 'function' ? renderTuBaoBonHtml() : '') +
         (typeof renderHotNewsHtml === 'function' ? renderHotNewsHtml() : '') +
@@ -1322,51 +1349,56 @@ function renderFlashcardScreen(root) {
   var frontTitle = cleanEn, backMainHtml = '', speakTarget = cleanEn;
 
   if (ex.subj === 'wordform' || cleanEn.indexOf('|') > -1) {
-    var segs = cleanEn.split('|'), firstW = (segs[0].indexOf(':') > -1 ? segs[0].split(':')[1] : segs[0]).trim();
-    frontTitle = (/^[A-Za-z\s'-]+$/.test(cleanVn) ? cleanVn : firstW).toUpperCase();
-    speakTarget = segs.map(function (s) { return s.indexOf(':') > -1 ? s.split(':')[1].trim() : s.trim(); }).join(', ');
-    backMainHtml = segs.map(function (s) {
-      var p = s.split(':'), pos = p.length > 1 ? p[0].trim().toUpperCase() : 'WORD', wd = (p.length > 1 ? p[1] : p[0]).trim();
-      return '<div style="margin:6px 0;font-size:19px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;"><span style="background:#fff;color:#111;padding:1px 7px;border-radius:5px;font-size:12px;">[' + escapeHtml(pos) + ']</span><span style="color:#fff;">' + escapeHtml(wd) + '</span></div>';
-    }).join('') + '<div style="margin-top:10px;font-size:16px;font-weight:900;color:#facc15;">[' + escapeHtml(cleanVn) + (q.meaning ? (' — ' + escapeHtml(q.meaning)) : '') + ']</div>';
+    var segs = cleanEn.split('|'), meanParts = String(q.meaning || '').split('|').map(function (x) { return x.trim(); });
+    var firstRaw = (segs[0].indexOf(':') > -1 ? segs[0].split(':')[1] : segs[0]).replace(/\([^)]*\)/g, '').trim();
+    frontTitle = (/^[A-Za-z\s'-]+$/.test(cleanVn) ? cleanVn : firstRaw).toUpperCase();
+    speakTarget = segs.map(function (s) { return (s.indexOf(':') > -1 ? s.split(':')[1] : s).replace(/\([^)]*\)/g, '').trim(); }).join(', ');
+    var hasPerLine = meanParts.length === segs.length && segs.length > 1;
+    backMainHtml = segs.map(function (s, idxW) {
+      var p = s.split(':'), pos = p.length > 1 ? p[0].trim().toUpperCase() : 'WORD', rawWd = (p.length > 1 ? p[1] : p[0]).trim();
+      var inM = rawWd.match(/\(([^)]+)\)/), wd = rawWd.replace(/\([^)]*\)/g, '').trim();
+      var lineVn = inM ? inM[1].trim() : (hasPerLine ? meanParts[idxW] : (segs.length === 1 ? (q.meaning || cleanVn) : ''));
+      return '<div style="margin:9px 0;font-size:21px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;line-height:1.35;">' +
+        '<span style="background:#fff;color:#111;padding:2px 8px;border-radius:6px;font-size:13px;">[' + escapeHtml(pos) + ']</span>' +
+        '<span style="color:#fff;">' + escapeHtml(wd) + '</span>' +
+        (lineVn ? '<span style="color:#facc15;font-size:18px;">[' + escapeHtml(lineVn) + ']</span>' : '') + '</div>';
+    }).join('') + (!hasPerLine && segs.length > 1 && cleanVn ? '<div style="margin-top:10px;font-size:16px;font-weight:800;color:#93c5fd;">(' + escapeHtml(cleanVn + (q.meaning ? (' — ' + q.meaning) : '')) + ')</div>' : '');
   } else if (ex.subj === 'prep') {
     frontTitle = cleanVn.toUpperCase() + ' ___';
     speakTarget = cleanVn + ' ' + cleanEn;
-    backMainHtml = '<div style="font-size:24px;font-weight:900;color:#fff;">' + escapeHtml(cleanVn) + ' <span style="color:#60a5fa;text-decoration:underline;">' + escapeHtml(cleanEn) + '</span></div>' +
-      (q.meaning ? '<div style="margin-top:10px;font-size:16px;font-weight:900;color:#facc15;">[' + escapeHtml(q.meaning) + ']</div>' : '');
+    backMainHtml = '<div style="font-size:28px;font-weight:900;color:#fff;">' + escapeHtml(cleanVn) + ' <span style="color:#60a5fa;text-decoration:underline;">' + escapeHtml(cleanEn) + '</span></div>' +
+      (q.meaning ? '<div style="margin-top:12px;font-size:20px;font-weight:900;color:#facc15;">[' + escapeHtml(q.meaning) + ']</div>' : '');
   } else {
     frontTitle = cleanEn;
-    backMainHtml = '<div style="font-size:24px;font-weight:900;color:#facc15;">' + escapeHtml(cleanVn) + '</div>' +
-      (q.meaning ? '<div style="margin-top:8px;font-size:14px;color:#cbd5e1;font-weight:700;">[' + escapeHtml(q.meaning) + ']</div>' : '') +
-      (q.examples ? '<div style="margin-top:10px;font-size:12px;color:#93c5fd;font-style:italic;max-width:420px;">"' + escapeHtml(q.examples) + '"</div>' : '');
+    backMainHtml = '<div style="font-size:28px;font-weight:900;color:#facc15;">' + escapeHtml(cleanVn) + '</div>' +
+      (q.meaning ? '<div style="margin-top:10px;font-size:16px;color:#e2e8f0;font-weight:700;">[' + escapeHtml(q.meaning) + ']</div>' : '') +
+      (q.examples ? '<div style="margin-top:12px;font-size:14px;color:#93c5fd;font-style:italic;max-width:460px;">"' + escapeHtml(q.examples) + '"</div>' : '');
   }
   AppState.fcSpeakText = speakTarget;
   var heartSvg = saved
-    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
-    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+    ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+    : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 
   root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() +
-    '<div class="royal-body" style="background:#FFF8E6;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #111;padding-bottom:8px;margin-bottom:12px;">' +
+    '<div class="royal-body" style="background:#FFF8E6;justify-content:space-between;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #111;padding-bottom:10px;margin-bottom:14px;">' +
         '<button class="btn btn-sm" style="background:#fff;" data-act="exitFc">← RÚT QUÂN</button>' +
-        '<span class="pill" style="background:#111;color:#fff;padding:4px 12px;">Thẻ ' + (ex.idx + 1) + ' / ' + ex.qs.length + '</span>' +
-        '<span style="font-size:12px;font-weight:900;color:#1e3a8a;">' + escapeHtml(ex.unitPart) + '</span></div>' +
-      '<div class="fc-wrap" style="height:370px;max-width:560px;" data-act="flipFc">' +
-        '<div id="s16FcCard" class="fc-card">' +
+        '<span class="pill" style="background:#111;color:#fff;padding:5px 14px;">Thẻ ' + (ex.idx + 1) + ' / ' + ex.qs.length + '</span>' +
+        '<span style="font-size:14px;font-weight:900;color:#1e3a8a;">' + escapeHtml(ex.unitPart) + '</span></div>' +
+      '<div class="fc-wrap" style="flex:1;min-height:420px;max-width:620px;margin:0 auto;display:flex;align-items:center;" data-act="flipFc">' +
+        '<div id="s16FcCard" class="fc-card" style="min-height:420px;">' +
           '<div class="fc-face fc-front" style="background:#fff;border-radius:16px;">' +
-            '<div style="font-size:10px;font-weight:900;color:#64748b;letter-spacing:0.6px;margin-bottom:10px;">TIẾNG ANH • ' + escapeHtml(ex.subj.toUpperCase()) + '</div>' +
-            '<div style="font-size:30px;font-weight:900;color:#2563eb;line-height:1.25;">' + escapeHtml(frontTitle) + '</div>' +
-            '<div style="margin-top:20px;border:2px dashed #94a3b8;border-radius:10px;padding:5px 14px;font-size:12px;font-weight:800;color:#475569;">👆 Chạm để lật xem nghĩa Tiếng Việt</div></div>' +
-          '<div class="fc-face fc-back" style="background:#0b0f19;border-radius:16px;justify-content:space-between;padding:18px;">' +
-            '<div style="font-size:10px;font-weight:900;color:#94a3b8;letter-spacing:0.5px;">NGHĨA TIẾNG VIỆT &amp; GHI NHỚ</div>' +
-            '<div style="width:100%;padding:8px 0;">' + backMainHtml + '</div>' +
-            '<div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding-top:8px;">' +
-              '<button class="btn btn-sm" style="width:38px;height:34px;padding:0;background:#fff;border-radius:9px;" data-act="heartFc" title="' + (saved ? 'Đã lưu Hộp Ký Ức' : 'Lưu vào Hộp Ký Ức') + '">' + heartSvg + '</button>' +
-              '<div style="display:flex;gap:6px;">' +
+            '<div style="font-size:clamp(38px,7.5vw,56px);font-weight:900;color:#2563eb;line-height:1.2;letter-spacing:0.5px;">' + escapeHtml(frontTitle) + '</div>' +
+            '<div style="margin-top:26px;border:2px dashed #94a3b8;border-radius:10px;padding:6px 16px;font-size:13.5px;font-weight:800;color:#475569;">👆 Chạm để lật thẻ</div></div>' +
+          '<div class="fc-face fc-back" style="background:#0b0f19;border-radius:16px;justify-content:space-between;padding:22px;">' +
+            '<div></div><div style="width:100%;padding:8px 0;">' + backMainHtml + '</div>' +
+            '<div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding-top:10px;">' +
+              '<button class="btn btn-sm" style="width:42px;height:38px;padding:0;background:#fff;border-radius:9px;" data-act="heartFc" title="' + (saved ? 'Đã lưu Hộp Ký Ức' : 'Lưu vào Hộp Ký Ức') + '">' + heartSvg + '</button>' +
+              '<div style="display:flex;gap:8px;">' +
                 '<button class="btn btn-sm btn-yellow" style="background:#fff;color:#111;" data-act="speakFc" data-acc="UK">🇬🇧 UK</button>' +
                 '<button class="btn btn-sm btn-yellow" style="background:#fff;color:#111;" data-act="speakFc" data-acc="US">🇺🇸 US</button>' +
               '</div></div></div></div></div>' +
-      '<div class="grid-2" style="margin-top:14px;"><button class="btn" style="background:#fff;" data-act="fcNav" data-dir="-1">← LÙI BƯỚC</button><button class="btn ' + (ex.idx === ex.qs.length - 1 ? 'btn-green' : 'btn-yellow') + '" data-act="fcNav" data-dir="1">' + (ex.idx === ex.qs.length - 1 ? 'HOÀN THÀNH ✓' : 'TIẾP TỤC →') + '</button></div>' +
+      '<div class="grid-2" style="margin-top:16px;"><button class="btn" style="background:#fff;padding:13px;" data-act="fcNav" data-dir="-1">← LÙI BƯỚC</button><button class="btn ' + (ex.idx === ex.qs.length - 1 ? 'btn-green' : 'btn-yellow') + '" style="padding:13px;" data-act="fcNav" data-dir="1">' + (ex.idx === ex.qs.length - 1 ? 'HOÀN THÀNH ✓' : 'TIẾP TỤC →') + '</button></div>' +
     '</div></div>';
 }
 
@@ -1849,63 +1881,81 @@ function openBaloModal() {
   AppUI.openModal('🎒 BALO HÀNH TRANG (' + totCnt + ' VẬT PHẨM)', headB + (cards.join('') || '<div style="text-align:center;padding:20px;font-weight:800;color:var(--muted);">Balo đang trống! Ghé Chợ Đen để mua pháp bảo nhé.</div>'), '#7c3aed', '#fff', '');
 }
 
-// 3. CHO DEN 6 TAB 1 HANG (TIENG VIET CO DAU FULL — KHONG TRUNG LAP — NUT XEM LOI ICH)
+// 3. CHO DEN 5 GIAN HANG CHUYEN BAN DO (MAU XEN KE NOI BAT — LABEL KICH THICH — CHI HIEN NOTE KHI CO LIMIT)
 function openMarketModal(tabName) {
+  if (tabName === 'community') { openVoLamHubModal(); return; }
   if (tabName) AppState.marketTab = tabName;
+  if (AppState.marketTab === 'community') AppState.marketTab = 'basic';
   renderMarketBody();
-  refreshPvpFromServer(true).then(function () { if (document.getElementById('s16ModalOv').classList.contains('show')) renderMarketBody(); });
+  refreshPvpFromServer(true).then(function () { if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody(); });
+}
+
+function openVoLamHubModal() {
+  AppState.inMarketModal = false;
+  var pv = AppState.pvpState || {};
+  AppUI.openModal('⚔️ VÕ LÂM GIAO CHIẾN — MẬT ÁN & SOS', buildCommunityHtml(pv), '#1e1b4b', '#facc15', '<button class="btn btn-sm btn-yellow" data-act="openMarket">🏪 SANG CHỢ ĐEN MUA BÙA</button>');
+  refreshPvpFromServer(true).then(function () {
+    if (document.getElementById('s16ModalOv').classList.contains('show') && !AppState.inMarketModal) {
+      AppUI.openModal('⚔️ VÕ LÂM GIAO CHIẾN — MẬT ÁN & SOS', buildCommunityHtml(AppState.pvpState || {}), '#1e1b4b', '#facc15', '<button class="btn btn-sm btn-yellow" data-act="openMarket">🏪 SANG CHỢ ĐEN MUA BÙA</button>');
+    }
+  });
 }
 
 function renderMarketCard_(o) {
   var pHtml = (typeof fmtPriceTagFE === 'function') ? fmtPriceTagFE(o.cost, true, true) : ('<b style="color:#b45309;">' + fmtGold(o.cost) + 'V</b>');
   var eff = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(o.cost, true, true).finalPrice : o.cost;
-  var poor = o.gold < eff, tagH = o.tag ? ('<span class="pill" style="background:' + (o.tagBg || '#111') + ';color:' + (o.tagFg || '#fff') + ';font-size:9.5px;margin-right:4px;">' + escapeHtml(o.tag) + '</span>') : '';
-  var qtyH = o.owned > 0 ? (' <span class="pill" style="background:#dcfce7;color:#166534;font-size:9.5px;">Đang có x' + o.owned + '</span>') : '';
-  return '<div class="neo-card" style="margin:0;background:' + (o.bg || '#fff') + ';border-color:' + (o.border || '#111') + ';display:flex;flex-direction:column;justify-content:space-between;padding:11px;">' +
-    '<div><div style="line-height:1.35;">' + tagH + '<b style="font-size:13px;color:#111;">' + escapeHtml(o.name) + '</b>' + qtyH + '</div>' +
-    '<div style="font-size:11.5px;color:#475569;font-weight:700;margin:5px 0 0 0;line-height:1.4;">' + escapeHtml(o.desc) + '</div></div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:9px;padding-top:7px;border-top:1.5px dashed #e2e8f0;flex-wrap:wrap;">' +
-      '<span>' + pHtml + '</span>' +
-      '<div style="display:flex;gap:4px;">' +
+  var poor = o.gold < eff;
+  var hotH = o.hot ? ('<span class="pill hot-badge-wow" style="background:' + (o.hotBg || '#dc2626') + ';color:' + (o.hotFg || '#fff') + ';margin-right:4px;">' + escapeHtml(o.hot) + '</span>') : '';
+  var limH = o.limit ? ('<span class="pill" style="background:#111;color:#facc15;margin-right:4px;">' + escapeHtml(o.limit) + '</span>') : '';
+  var qtyH = o.owned > 0 ? ('<span class="pill" style="background:#dcfce7;color:#166534;">Đang có x' + o.owned + '</span>') : '';
+  var topBadges = (hotH || limH || qtyH) ? ('<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">' + hotH + limH + qtyH + '</div>') : '';
+  return '<div class="neo-card" style="margin:0;background:' + (o.bg || '#fff') + ';border-color:' + (o.border || '#111') + ';border-left:7px solid ' + (o.accent || '#111') + ';display:flex;flex-direction:column;justify-content:space-between;padding:12px;">' +
+    '<div>' + topBadges + '<b style="font-size:15px;color:#111;line-height:1.3;">' + escapeHtml(o.name) + '</b>' +
+    '<div style="font-size:13px;color:#334155;font-weight:700;margin:5px 0 0 0;line-height:1.45;">' + escapeHtml(o.desc) + '</div></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:2px dashed rgba(0,0,0,0.14);flex-wrap:wrap;">' +
+      '<span style="font-size:15px;">' + pHtml + '</span>' +
+      '<div style="display:flex;gap:5px;">' +
         '<button class="btn btn-sm" style="background:#fff;color:#111;" data-act="openItemDemo" data-k="' + o.id + '">XEM</button>' +
         '<button class="btn btn-sm ' + (poor ? 'btn-disabled' : (o.btnCls || 'btn-purple')) + '" ' + o.actAttr + '>' + (o.btnLabel || 'MUA') + '</button>' +
       '</div></div></div>';
 }
 
 function renderMarketBody() {
+  AppState.inMarketModal = true;
   var gold = (AppState.profile && AppState.profile.gold) || 0, inv = (AppState.profile && AppState.profile.inventory) || {}, tab = AppState.marketTab || 'basic';
+  if (tab === 'community') tab = 'basic';
   var tabs = [
     { k: 'basic', n: '1. Học Tập' }, { k: 'spells', n: '2. Công–Thủ' },
     { k: 'vip', n: '3. Gói VIP' }, { k: 'perks', n: '4. Đặc Quyền' },
-    { k: 'community', n: '5. Võ Lâm' }, { k: 'lottery', n: '6. Rương & Quỹ' }
+    { k: 'lottery', n: '5. Rương & Quỹ' }
   ];
-  var bar = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:5px;margin-bottom:10px;">' + tabs.map(function (t) {
-    return '<button class="btn btn-sm ' + (tab === t.k ? 'btn-yellow' : 'btn-dark') + '" style="padding:7px 4px;font-size:11px;white-space:nowrap;" data-act="swMarketTab" data-tab="' + t.k + '">' + t.n + '</button>';
+  var bar = '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px;">' + tabs.map(function (t) {
+    return '<button class="btn btn-sm ' + (tab === t.k ? 'btn-yellow' : 'btn-dark') + '" style="padding:8px 4px;font-size:12px;white-space:nowrap;" data-act="swMarketTab" data-tab="' + t.k + '">' + t.n + '</button>';
   }).join('') + '</div>';
 
   var pv = AppState.pvpState || {}, body = (typeof renderFlashSaleBarHtml === 'function' ? renderFlashSaleBarHtml() : '');
-  if (pv.examLocked) body += '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;font-size:12px;font-weight:900;color:#b91c1c;">ĐANG BẬT KHÓA TUẦN THI: Tạm khóa Bùa Công–Thủ &amp; Rương Kỳ Ngộ!</div>';
-  if (pv.hasOverdue) body += '<div class="neo-card" style="background:#fef3c7;border-color:#d97706;font-size:12px;font-weight:900;color:#92400e;">Bạn đang có bài quá hạn Deadline! Hoàn thành bài thiếu để mở khóa Công–Thủ &amp; Rương.</div>';
+  if (pv.examLocked) body += '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;font-size:13px;font-weight:900;color:#b91c1c;">ĐANG BẬT KHÓA TUẦN THI: Tạm khóa Bùa Công–Thủ &amp; Rương Kỳ Ngộ!</div>';
+  if (pv.hasOverdue) body += '<div class="neo-card" style="background:#fef3c7;border-color:#d97706;font-size:13px;font-weight:900;color:#92400e;">Bạn đang có bài quá hạn Deadline! Hoàn thành bài thiếu để mở khóa Công–Thủ &amp; Rương.</div>';
 
   if (tab === 'basic') {
     var examItems = [
-      { id: 'ITM1', tag: 'HOT • 3/NGÀY', tagBg: '#dc2626', name: '🔮 Gương Tiền Tri Soi Đề', cost: getRuleNum('ITM1_COST', 2000), desc: 'Xem trước 100% câu hỏi đề L1 (0 Vàng) trước khi vào thi thật.', actAttr: 'data-act="buyBasic" data-id="ITM1"', btnCls: 'btn-purple', owned: inv.ITM1 || 0 },
-      { id: 'ITM2', tag: 'HOT • 3/NGÀY', tagBg: '#16a34a', name: '🍵 Linh Đan Tụ Khí (25 Phút)', cost: getRuleNum('ITM2_COST', 4500), desc: 'Linh Vệ Sĩ chỉ cộng +5%→+15% & x2 Combo mọi bài L1 >= 9.0đ!', actAttr: 'data-act="buyBasic" data-id="ITM2"', btnCls: 'btn-purple', owned: inv.ITM2 || 0 },
-      { id: 'SP_KIM3', tag: 'THI L1', tagBg: '#eab308', tagFg: '#111', name: '🏅 Kim Bài Trạng Nguyên', cost: getRuleNum('SP_KIM3_COST', 1500), desc: 'Thi L1 đạt >= 9.5đ & 0 rời Tab → x2 thưởng Combo (tối đa +2.200V).', actAttr: 'data-act="castSpell" data-id="SP_KIM3"', btnCls: 'btn-yellow', owned: inv.SP_KIM3 || 0 },
-      { id: 'SP_HOA2', tag: 'THI L1', tagBg: '#ef4444', name: '🔥 Hỏa Phụng Liên Trảm', cost: getRuleNum('SP_HOA2_COST', 2000), desc: 'Lỡ gõ sai 1 câu vẫn giữ nguyên chuỗi Combo không bị đứt.', actAttr: 'data-act="castSpell" data-id="SP_HOA2"', btnCls: 'btn-yellow', owned: inv.SP_HOA2 || 0 },
-      { id: 'SP_THO3', tag: 'PHÒNG THI', tagBg: '#d97706', name: '⏳ Thổ Sơn Định Thời (+45s)', cost: getRuleNum('SP_THO3_COST', 1500), desc: 'Bơm thêm +45 giây cho câu dài ngay trong phòng thi (cả L1).', actAttr: 'data-act="castSpell" data-id="SP_THO3"', btnCls: 'btn-yellow', owned: inv.SP_THO3 || 0 },
-      { id: 'LOUPE', tag: 'KHÔNG GIỚI HẠN', tagBg: '#0284c7', name: '🔍 Kính Lúp Học Giả', cost: getRuleNum('LOUPE_COST', 800), desc: 'Gợi ý 2 chữ cái đầu + đọc loa trong Tự Luyện & Hình Bộ.', actAttr: 'data-act="buyExtraItem" data-id="LOUPE"', btnCls: 'btn-blue', owned: inv.LOUPE || 0 }
+      { id: 'ITM1', hot: '🔥 SIÊU HOT', hotBg: '#dc2626', limit: '⚠️ TỐI ĐA 3 CÁI/NGÀY', bg: '#fff1f2', accent: '#e11d48', name: '🔮 Gương Tiền Tri Soi Đề', cost: getRuleNum('ITM1_COST', 2000), desc: 'Xem trước 100% câu hỏi đề L1 (0 Vàng) trước khi thi thật — dễ đạt 10/10 lãi ròng +3.020V!', actAttr: 'data-act="buyBasic" data-id="ITM1"', btnCls: 'btn-red', owned: inv.ITM1 || 0 },
+      { id: 'ITM2', hot: '💎 SIÊU LỜI', hotBg: '#16a34a', limit: '⚠️ TỐI ĐA 3 CÁI/NGÀY', bg: '#f0fdf4', accent: '#16a34a', name: '🍵 Linh Đan Tụ Khí (25 Phút)', cost: getRuleNum('ITM2_COST', 4500), desc: 'Linh Vệ Sĩ chỉ cộng +5%→+15% & x2 Combo mọi bài L1 >= 9.0đ (ăn thêm tới +7.500V)!', actAttr: 'data-act="buyBasic" data-id="ITM2"', btnCls: 'btn-green', owned: inv.ITM2 || 0 },
+      { id: 'SP_KIM3', hot: '⚡ ĐÁNG MUA NHẤT', hotBg: '#d97706', bg: '#fefce8', accent: '#eab308', name: '🏅 Kim Bài Trạng Nguyên', cost: getRuleNum('SP_KIM3_COST', 1500), desc: 'Thi L1 >= 9.5đ & 0 rời Tab → x2 thưởng Combo (nhận thêm tới +2.200V)!', actAttr: 'data-act="castSpell" data-id="SP_KIM3"', btnCls: 'btn-yellow', owned: inv.SP_KIM3 || 0 },
+      { id: 'SP_HOA2', hot: '🔥 BÁN CHẠY', hotBg: '#ea580c', bg: '#fff7ed', accent: '#f97316', name: '🔥 Hỏa Phụng Liên Trảm', cost: getRuleNum('SP_HOA2_COST', 2000), desc: 'Lỡ gõ sai 1 câu vẫn giữ nguyên chuỗi Combo — rẻ hơn 37% so với mua gấp trong thi!', actAttr: 'data-act="castSpell" data-id="SP_HOA2"', btnCls: 'btn-red', owned: inv.SP_HOA2 || 0 },
+      { id: 'SP_THO3', bg: '#eff6ff', accent: '#2563eb', name: '⏳ Thổ Sơn Định Thời (+45s)', cost: getRuleNum('SP_THO3_COST', 1500), desc: 'Bơm thêm +45 giây cho câu Word Form dài ngay trong phòng thi (rẻ hơn 40% mua gấp).', actAttr: 'data-act="castSpell" data-id="SP_THO3"', btnCls: 'btn-blue', owned: inv.SP_THO3 || 0 },
+      { id: 'LOUPE', bg: '#ecfeff', accent: '#0891b2', name: '🔍 Kính Lúp Học Giả', cost: getRuleNum('LOUPE_COST', 800), desc: 'Mở gợi ý 2 chữ cái đầu + đọc loa trong Tự Luyện & Hình Bộ.', actAttr: 'data-act="buyExtraItem" data-id="LOUPE"', btnCls: 'btn-blue', owned: inv.LOUPE || 0 }
     ];
     var healItems = [
-      { id: 'ITM3', tag: 'HÌNH BỘ', tagBg: '#7c3aed', name: '🛡️ Hộ Thể Kim Chung', cost: getRuleNum('ITM3_COST', 1000), desc: 'Đỡ 3 đòn trừ -300V khi gõ sai trong Phòng Phục Thù.', actAttr: 'data-act="buyBasic" data-id="ITM3"', btnCls: 'btn-purple', owned: inv.ITM3 || 0 },
-      { id: 'SP_THUY2', tag: 'HÌNH BỘ', tagBg: '#2563eb', name: '👁️ Thủy Nguyệt Thiên Nhãn', cost: getRuleNum('SP_THUY2_COST', 1200), desc: 'Soi khung chữ đầu–cuối 3 lượt trong Phục Thù & Tự Luyện.', actAttr: 'data-act="castSpell" data-id="SP_THUY2"', btnCls: 'btn-blue', owned: inv.SP_THUY2 || 0 },
-      { id: 'SP_THUY3', tag: 'HOÃN THUẾ', tagBg: '#0284c7', name: '❄️ Thủy Băng Hoãn Thuế 72h', cost: getRuleNum('SP_THUY3_COST', 1500), desc: 'Đóng băng 100% Thuế Hình Bộ suốt 3 ngày để kịp ôn trả nợ.', actAttr: 'data-act="castSpell" data-id="SP_THUY3"', btnCls: 'btn-blue', btnLabel: 'DÙNG NGAY', owned: 0 },
-      { id: 'ITM5', tag: 'XÓA 3 TỪ', tagBg: '#ea580c', name: '📜 Thánh Chỉ Ân Xá (3 Từ)', cost: getRuleNum('ITM5_COST', 5000), desc: 'Tạm xóa 3 từ khỏi Sổ Đen sang Sổ Thù Vặt để giảm thuế ngay.', actAttr: 'data-act="buyBasic" data-id="ITM5"', btnCls: 'btn-purple', owned: inv.ITM5 || 0 },
-      { id: 'SP_DAIXA', tag: 'QUÉT 100%', tagBg: '#dc2626', bg: '#fffbeb', name: '👑 Sắc Lệnh Đại Xá Hình Bộ', cost: getRuleNum('SP_DAIXA_COST', 25000), desc: 'Quét sạch 100% từ Sổ Đen sang Sổ Thù Vặt — cắt đứt thuế tức thì!', actAttr: 'data-act="buyExtraItem" data-id="SP_DAIXA"', btnCls: 'btn-red', btnLabel: 'DÙNG NGAY', owned: 0 },
-      { id: 'STREAK', tag: 'CHUỖI NGÀY', tagBg: '#16a34a', name: '🩹 Bùa Vá Chuỗi Ngày', cost: getRuleNum('STREAK_FIX_COST', 1500), desc: 'Cứu chuỗi chuyên cần khi lỡ quên học 1 ngày.', actAttr: 'data-act="buyExtraItem" data-id="STREAK"', btnCls: 'btn-green', owned: inv.STREAK || 0 }
+      { id: 'ITM3', bg: '#faf5ff', accent: '#7c3aed', name: '🛡️ Hộ Thể Kim Chung', cost: getRuleNum('ITM3_COST', 1000), desc: 'Đỡ 3 đòn phạt -300V khi gõ sai trong Phòng Phục Thù (rẻ hơn 37% mua gấp).', actAttr: 'data-act="buyBasic" data-id="ITM3"', btnCls: 'btn-purple', owned: inv.ITM3 || 0 },
+      { id: 'SP_THUY2', bg: '#eff6ff', accent: '#2563eb', name: '👁️ Thủy Nguyệt Thiên Nhãn', cost: getRuleNum('SP_THUY2_COST', 1200), desc: 'Soi khung chữ đầu–cuối 3 lượt trong Phục Thù & Tự Luyện (chỉ 400V/lượt).', actAttr: 'data-act="castSpell" data-id="SP_THUY2"', btnCls: 'btn-blue', owned: inv.SP_THUY2 || 0 },
+      { id: 'SP_THUY3', hot: '💎 CỨU THUẾ', hotBg: '#0284c7', bg: '#e0f2fe', accent: '#0284c7', name: '❄️ Thủy Băng Hoãn Thuế 72h', cost: getRuleNum('SP_THUY3_COST', 1500), desc: 'Đóng băng 100% Thuế Hình Bộ suốt 3 ngày để kịp ôn bài trả nợ.', actAttr: 'data-act="castSpell" data-id="SP_THUY3"', btnCls: 'btn-blue', btnLabel: 'BẬT NGAY', owned: 0 },
+      { id: 'ITM5', bg: '#fff7ed', accent: '#ea580c', name: '📜 Thánh Chỉ Ân Xá (3 Từ)', cost: getRuleNum('ITM5_COST', 5000), desc: 'Rút ngay 3 từ khỏi Sổ Đen sang Sổ Thù Vặt để hạ xuống dưới ngưỡng Thuế 5 từ.', actAttr: 'data-act="buyBasic" data-id="ITM5"', btnCls: 'btn-purple', owned: inv.ITM5 || 0 },
+      { id: 'SP_DAIXA', hot: '👑 PHÚ HÀO PHẢI CÓ', hotBg: '#b91c1c', bg: '#fef2f2', accent: '#dc2626', name: '👑 Sắc Lệnh Đại Xá Hình Bộ', cost: getRuleNum('SP_DAIXA_COST', 25000), desc: 'Quét sạch 100% từ tồn Sổ Đen trong 1 giây — cắt đứt thuế ngay lập tức!', actAttr: 'data-act="buyExtraItem" data-id="SP_DAIXA"', btnCls: 'btn-red', btnLabel: 'DÙNG NGAY', owned: 0 },
+      { id: 'STREAK', bg: '#f0fdf4', accent: '#16a34a', name: '🩹 Bùa Vá Chuỗi Ngày', cost: getRuleNum('STREAK_FIX_COST', 1500), desc: 'Nối lại chuỗi ngày chuyên cần khi lỡ 1 hôm quên vào lớp.', actAttr: 'data-act="buyExtraItem" data-id="STREAK"', btnCls: 'btn-green', owned: inv.STREAK || 0 }
     ];
-    body += '<div style="font-weight:900;font-size:12px;color:#1e3a8a;margin:4px 0 6px 0;">📚 A. HỖ TRỢ THI L1 &amp; TĂNG ĐIỂM NHANH (MUA KHÔNG GIỚI HẠN TRỪ MÓN HOT):</div><div class="grid-2">' + examItems.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>' +
-      '<div style="font-weight:900;font-size:12px;color:#b91c1c;margin:12px 0 6px 0;">⚖️ B. CỨU SỔ ĐEN HÌNH BỘ &amp; CHỐNG THUẾ:</div><div class="grid-2">' + healItems.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>';
+    body += '<div style="font-weight:900;font-size:13.5px;color:#1e3a8a;margin:4px 0 7px 0;">📚 A. HỖ TRỢ THI L1 &amp; BỨT PHÁ ĐIỂM SỐ:</div><div class="grid-2">' + examItems.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>' +
+      '<div style="font-weight:900;font-size:13.5px;color:#b91c1c;margin:14px 0 7px 0;">⚖️ B. CỨU SỔ ĐEN HÌNH BỘ &amp; CHỐNG THUẾ (TỪ ≥ 5 TỪ):</div><div class="grid-2">' + healItems.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>';
   } else if (tab === 'spells') {
     var filt = AppState.spellFilter || 'ALL';
     var fBtns = [{ k: 'ALL', n: 'Tất Cả' }, { k: 'DEF', n: '🛡️ Phòng Thủ' }, { k: 'ATK', n: '⚔️ Tấn Công' }, { k: 'SPY', n: '🕵️ Soi & Bẫy' }, { k: 'SOC', n: '🤝 Đồng Đội' }];
@@ -1913,26 +1963,24 @@ function renderMarketBody() {
       return '<button class="btn btn-sm ' + (filt === f.k ? 'btn-yellow' : '') + '" data-act="filtSpell" data-el="' + f.k + '">' + f.n + '</button>';
     }).join('') + '</div>';
     var pvpCards = [
-      { grp: 'DEF', id: 'PEACE_1D', tag: 'HỘ MỆNH', tagBg: '#0284c7', name: '🧿 Bùa Bình An 24 Giờ (2 Giáp)', cost: getRuleNum('PEACE_1D_COST', 3500), desc: '2 Lớp Giáp chặn 70% đòn + Đóng băng Thuế 24h.', actAttr: 'data-act="buyPeace" data-tier="PEACE_1D"', btnCls: 'btn-blue', btnLabel: 'BẬT NGAY' },
-      { grp: 'DEF', id: 'PEACE_3D', tag: 'TIẾT KIỆM 19%', tagBg: '#16a34a', name: '🧿 Bùa Bình An 3 Ngày (3 Giáp)', cost: getRuleNum('PEACE_3D_COST', 8500), desc: '3 Lớp Giáp chặn 75% đòn + Đóng băng Thuế 72h.', actAttr: 'data-act="buyPeace" data-tier="PEACE_3D"', btnCls: 'btn-blue', btnLabel: 'BẬT NGAY' },
-      { grp: 'DEF', id: 'PEACE_7D', tag: 'SIÊU LỜI 35%', tagBg: '#7c3aed', name: '🧿 Bùa Bình An 7 Ngày (4 Giáp)', cost: getRuleNum('PEACE_7D_COST', 16000), desc: '4 Lớp Giáp chặn 80% đòn + Đóng băng Thuế cả tuần.', actAttr: 'data-act="buyPeace" data-tier="PEACE_7D"', btnCls: 'btn-blue', btnLabel: 'BẬT NGAY' },
-      { grp: 'SPY', id: 'SP_KIM2', tag: 'BẪY 1 LẦN', tagBg: '#eab308', tagFg: '#111', name: '⚡ Kim Cang Phản Phệ (Gài Balo)', cost: getRuleNum('SP_KIM2_COST', 1800), desc: 'Chặn đòn đánh lén, lật mặt thủ phạm & hút ngược +2.000V!', actAttr: 'data-act="castSpell" data-id="SP_KIM2"', btnCls: 'btn-yellow', btnLabel: 'MUA BALO', owned: inv.SP_KIM2 || 0 },
-      { grp: 'DEF', id: 'SP_REFLECT7D', tag: 'PHÚ HÀO 7N', tagBg: '#0f172a', tagFg: '#facc15', bg: '#fffbeb', name: '👑 Phản Chấn Kim Cang 7 Ngày', cost: getRuleNum('SP_REFLECT7D_COST', 18000), desc: 'Phản đòn KHÔNG GIỚI HẠN 7 ngày + bêu tên kẻ đánh lén!', actAttr: 'data-act="buyReflect7d"', btnCls: 'btn-red', btnLabel: 'BẬT 7 NGÀY' },
-      { grp: 'ATK', id: 'SP_KIM1', tag: 'ẨN DANH', tagBg: '#dc2626', name: '🗡️ Kim Châm Trích Lộc', cost: getRuleNum('SP_KIM1_COST', 2500), desc: 'Ẩn danh trích 4% ví Phú Hào (tối đa 4.500V) & bào -1 Giáp.', actAttr: 'data-act="castSpell" data-id="SP_KIM1"', btnCls: 'btn-red', btnLabel: 'CHỌN BẠN' },
-      { grp: 'ATK', id: 'SP_BREAK', tag: 'XUYÊN GIÁP', tagBg: '#b91c1c', name: '🚀 Phá Giáp Hỏa Tiễn', cost: getRuleNum('SP_BREAK_COST', 5500), desc: '60% xuyên thẳng Bùa Bình An & luôn bào -2 Lớp Giáp!', actAttr: 'data-act="openArmorBreak"', btnCls: 'btn-red', btnLabel: 'PHÓNG NGAY' },
-      { grp: 'SPY', id: 'SP_THUY1', tag: 'SOI MẶT', tagBg: '#0284c7', name: '🪞 Thủy Kính Chiếu Yêu', cost: getRuleNum('SP_THUY1_COST', 1500), desc: 'Lật mặt toàn bộ kẻ đánh lén ẩn danh trong 72 giờ qua.', actAttr: 'data-act="castSpell" data-id="SP_THUY1"', btnCls: 'btn-blue', btnLabel: 'SOI NGAY' },
-      { grp: 'SPY', id: 'SP_SPY_CHECK', tag: 'MẬT THÁM', tagBg: '#334155', name: '🕵️ Mật Thám 2 Chiều & Xóa Dấu', cost: getRuleNum('SP_SPY_CHECK_COST', 1200), desc: 'Kiểm tra nạn nhân đã soi mặt bạn chưa (có tùy chọn Xóa Dấu 24h).', actAttr: 'data-act="openSpyCheck"', btnCls: 'btn-dark', btnLabel: 'KIỂM TRA' },
-      { grp: 'SOC', id: 'SP_MOC1', tag: 'CÙNG TIẾN', tagBg: '#16a34a', name: '🌿 Mộc Liên Song Tu 48h', cost: getRuleNum('SP_MOC1_COST', 1500), desc: 'Kết đôi học cùng bạn: cả 2 đạt >= 8.5đ nhận +500V + 1 Rương!', actAttr: 'data-act="castSpell" data-id="SP_MOC1"', btnCls: 'btn-green', btnLabel: 'CHỌN BẠN' },
-      { grp: 'SOC', id: 'SP_MOC2', tag: 'NGHĨA HIỆP', tagBg: '#15803d', name: '💚 Mộc Diệp Cứu Viện', cost: getRuleNum('SP_MOC2_COST', 1000), desc: 'Tặng bạn kẹt Sổ Đen gói Chữa Lành 0 mất máu + 1 Thiên Nhãn.', actAttr: 'data-act="castSpell" data-id="SP_MOC2"', btnCls: 'btn-green', btnLabel: 'CHỌN BẠN' },
-      { grp: 'SOC', id: 'SP_HOA3', tag: 'LOA TOÀN KHỐI', tagBg: '#ea580c', name: '📢 Loa Phường Hoàng Kim 48h', cost: getRuleNum('SP_HOA3_COST', 5000), desc: 'Ghim thông điệp nổi bật chạy khắp đỉnh Sảnh Chính toàn khối!', actAttr: 'data-act="castSpell" data-id="SP_HOA3"', btnCls: 'btn-yellow', btnLabel: 'PHÁT LOA' }
+      { grp: 'DEF', id: 'PEACE_1D', bg: '#eff6ff', accent: '#2563eb', name: '🧿 Bùa Bình An 24 Giờ (2 Giáp)', cost: getRuleNum('PEACE_1D_COST', 3500), desc: '2 Lớp Giáp chặn 70% đòn đánh lén + Đóng băng Thuế 24h.', actAttr: 'data-act="buyPeace" data-tier="PEACE_1D"', btnCls: 'btn-blue', btnLabel: 'BẬT NGAY' },
+      { grp: 'DEF', id: 'PEACE_3D', hot: '💎 TIẾT KIỆM 19%', hotBg: '#16a34a', bg: '#f0fdf4', accent: '#16a34a', name: '🧿 Bùa Bình An 3 Ngày (3 Giáp)', cost: getRuleNum('PEACE_3D_COST', 8500), desc: '3 Lớp Giáp chặn 75% đòn + Đóng băng Thuế 72h (chỉ ~2.833V/ngày!).', actAttr: 'data-act="buyPeace" data-tier="PEACE_3D"', btnCls: 'btn-green', btnLabel: 'BẬT NGAY' },
+      { grp: 'DEF', id: 'PEACE_7D', hot: '🔥 SIÊU LỜI -35%', hotBg: '#7c3aed', bg: '#faf5ff', accent: '#7c3aed', name: '🧿 Bùa Bình An 7 Ngày (4 Giáp)', cost: getRuleNum('PEACE_7D_COST', 16000), desc: '4 Lớp Giáp kiên cố (chặn 80%) + Miễn Thuế trọn tuần (tiết kiệm 8.500V)!', actAttr: 'data-act="buyPeace" data-tier="PEACE_7D"', btnCls: 'btn-purple', btnLabel: 'BẬT NGAY' },
+      { grp: 'DEF', id: 'SP_REFLECT7D', hot: '👑 PHÚ HÀO PHẢI CÓ', hotBg: '#b45309', bg: '#fefce8', accent: '#eab308', name: '👑 Phản Chấn Kim Cang 7 Ngày', cost: getRuleNum('SP_REFLECT7D_COST', 18000), desc: 'Phản đòn KHÔNG GIỚI HẠN 7 ngày, hút ngược +2.000V/lần & bêu tên thủ phạm!', actAttr: 'data-act="buyReflect7d"', btnCls: 'btn-red', btnLabel: 'BẬT 7 NGÀY' },
+      { grp: 'ATK', id: 'SP_KIM1', hot: '🔥 LÃI +1.100V/PHÁT', hotBg: '#dc2626', limit: '⚠️ TỐI ĐA 5 LƯỢT/NGÀY', bg: '#fff1f2', accent: '#e11d48', name: '🗡️ Kim Châm Trích Lộc (Ẩn Danh)', cost: getRuleNum('SP_KIM1_COST', 2500), desc: 'Ẩn danh rút 4% ví Phú Hào (thu tới +3.600V) & bào -1 Giáp Bình An!', actAttr: 'data-act="castSpell" data-id="SP_KIM1"', btnCls: 'btn-red', btnLabel: 'CHỌN BẠN' },
+      { grp: 'ATK', id: 'SP_BREAK', hot: '⚡ PHÁ KHIÊN VIP', hotBg: '#991b1b', bg: '#fef2f2', accent: '#dc2626', name: '🚀 Phá Giáp Hỏa Tiễn (60% Xuyên)', cost: getRuleNum('SP_BREAK_COST', 5500), desc: '60% xuyên thẳng Bùa Bình An Phú Hào & luôn bào rụng -2 Lớp Giáp!', actAttr: 'data-act="openArmorBreak"', btnCls: 'btn-red', btnLabel: 'PHÓNG NGAY' },
+      { grp: 'SPY', id: 'SP_KIM2', hot: '💥 BẪY NGƯỢC +2.000V', hotBg: '#d97706', bg: '#fff7ed', accent: '#f97316', name: '⚡ Kim Cang Phản Phệ (Gài Balo)', cost: getRuleNum('SP_KIM2_COST', 1800), desc: 'Gài kín trong Balo: tự chặn đòn, lật mặt & hút ngược +2.000V về ví!', actAttr: 'data-act="castSpell" data-id="SP_KIM2"', btnCls: 'btn-yellow', btnLabel: 'MUA BALO', owned: inv.SP_KIM2 || 0 },
+      { grp: 'SPY', id: 'SP_THUY1', bg: '#ecfeff', accent: '#0891b2', name: '🪞 Thủy Kính Chiếu Yêu', cost: getRuleNum('SP_THUY1_COST', 1500), desc: 'Quét sạch mật án 72 giờ qua, hiện đích danh toàn bộ kẻ giấu mặt!', actAttr: 'data-act="castSpell" data-id="SP_THUY1"', btnCls: 'btn-blue', btnLabel: 'SOI NGAY' },
+      { grp: 'SPY', id: 'SP_SPY_CHECK', bg: '#f1f5f9', accent: '#334155', name: '🕵️ Mật Thám 2 Chiều & Xóa Dấu', cost: getRuleNum('SP_SPY_CHECK_COST', 1200), desc: 'Kiểm tra nạn nhân đã soi mặt bạn chưa (có tùy chọn Xóa Dấu Vết 24h).', actAttr: 'data-act="openSpyCheck"', btnCls: 'btn-dark', btnLabel: 'KIỂM TRA' },
+      { grp: 'SOC', id: 'SP_MOC1', hot: '💎 TẶNG RƯƠNG FREE', hotBg: '#16a34a', bg: '#f0fdf4', accent: '#22c55e', name: '🌿 Mộc Liên Song Tu 48h', cost: getRuleNum('SP_MOC1_COST', 1500), desc: 'Kết đôi cùng bạn thân: cả 2 đạt >= 8.5đ đều nhận +500V + 1 Rương miễn phí!', actAttr: 'data-act="castSpell" data-id="SP_MOC1"', btnCls: 'btn-green', btnLabel: 'CHỌN BẠN' },
+      { grp: 'SOC', id: 'SP_MOC2', bg: '#ecfdf5', accent: '#059669', name: '💚 Mộc Diệp Cứu Viện', cost: getRuleNum('SP_MOC2_COST', 1000), desc: 'Tặng bạn kẹt Sổ Đen Chữa Lành 0 mất máu + 1 Thiên Nhãn (hoàn +500V tri ân).', actAttr: 'data-act="castSpell" data-id="SP_MOC2"', btnCls: 'btn-green', btnLabel: 'CHỌN BẠN' },
+      { grp: 'SOC', id: 'SP_HOA3', bg: '#fff7ed', accent: '#ea580c', name: '📢 Loa Phường Hoàng Kim 48h', cost: getRuleNum('SP_HOA3_COST', 5000), desc: 'Ghim lời nhắn nổi bật chạy khắp đỉnh Sảnh Chính toàn khối suốt 48 giờ!', actAttr: 'data-act="castSpell" data-id="SP_HOA3"', btnCls: 'btn-yellow', btnLabel: 'PHÁT LOA' }
     ];
     body += '<div class="grid-2">' + pvpCards.filter(function (c) { return filt === 'ALL' || c.grp === filt; }).map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>';
   } else if (tab === 'vip') {
     body += (typeof buildVipTabHtml === 'function' ? buildVipTabHtml(gold) : '');
   } else if (tab === 'perks') {
     body += (typeof buildPerksTabHtml === 'function' ? buildPerksTabHtml(gold) : '');
-  } else if (tab === 'community') {
-    body += buildCommunityHtml(pv);
   } else {
     body += buildLotteryHtml(pv);
   }
@@ -1942,22 +1990,22 @@ function renderMarketBody() {
 function buildCommunityHtml(pv) {
   var duels = pv.pendingDuels || [], rains = pv.activeRains || [], inbox = pv.mysteryInbox || [], sos = pv.sosList || [];
   var hasHidden = inbox.some(function (m) { return !m.revealed; });
-  return '<div class="neo-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b>LÔI ĐÀI ĐỒNG ĐỀ 1V1</b><button class="btn btn-sm btn-red" data-act="castSpell" data-id="SP_HOA1">GỬI CHIẾN THƯ</button></div>' +
+  return '<div class="neo-card" style="background:#fff1f2;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b>⚔️ LÔI ĐÀI ĐỒNG ĐỀ 1V1</b><button class="btn btn-sm btn-red" data-act="castSpell" data-id="SP_HOA1">GỬI CHIẾN THƯ</button></div>' +
     (duels.length ? duels.map(function (d) {
-      return '<div style="padding:8px;border:2px solid #ef4444;border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><div style="font-size:12px;"><b>' + escapeHtml(d.senderName) + '</b> thách đấu ' + d.wordCount + ' từ (Cọc ' + d.joinCost + 'V | Thắng +' + d.prize + 'V)</div><div><button class="btn btn-sm btn-yellow" data-act="accDuel" data-ev="' + escapeHtml(d.eventId) + '" data-cost="' + d.joinCost + '">NHẬN</button> <button class="btn btn-sm" data-act="decDuel" data-ev="' + escapeHtml(d.eventId) + '">TỪ CHỐI</button></div></div>';
-    }).join('') : '<div style="font-size:12px;color:var(--muted);">Chưa có Chiến Thư nào.</div>') + '</div>' +
-    '<div class="neo-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b>MƯA LÌ XÌ KIẾN THỨC</b><button class="btn btn-sm btn-yellow" data-act="launchRain">KHAO LỚP (' + fmtGold(getRuleNum('RAIN_COST', 2000)) + 'V)</button></div>' +
+      return '<div style="padding:8px;border:2px solid #ef4444;border-radius:8px;margin-bottom:6px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><div style="font-size:13.5px;"><b>' + escapeHtml(d.senderName) + '</b> thách đấu ' + d.wordCount + ' từ (Cọc ' + d.joinCost + 'V | Thắng +' + d.prize + 'V)</div><div><button class="btn btn-sm btn-yellow" data-act="accDuel" data-ev="' + escapeHtml(d.eventId) + '" data-cost="' + d.joinCost + '">NHẬN</button> <button class="btn btn-sm" data-act="decDuel" data-ev="' + escapeHtml(d.eventId) + '">TỪ CHỐI</button></div></div>';
+    }).join('') : '<div style="font-size:13px;color:var(--muted);">Chưa có Chiến Thư nào.</div>') + '</div>' +
+    '<div class="neo-card" style="background:#fefce8;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b>🧧 MƯA LÌ XÌ KIẾN THỨC</b><button class="btn btn-sm btn-yellow" data-act="launchRain">KHAO LỚP (' + fmtGold(getRuleNum('RAIN_COST', 10000)) + 'V)</button></div>' +
     (rains.length ? rains.map(function (r) {
-      return '<div style="padding:8px;border:2px solid #eab308;border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><div style="font-size:12px;"><b>' + escapeHtml(r.senderName) + '</b> — Còn ' + r.remaining + '/' + r.total + ' bao</div>' + (r.alreadyClaimed ? '<span style="font-size:11px;color:var(--muted);">Đã tham gia</span>' : '<button class="btn btn-sm btn-red" data-act="openRain" data-ev="' + escapeHtml(r.eventId) + '">NHẶT BAO</button>') + '</div>';
-    }).join('') : '<div style="font-size:12px;color:var(--muted);">Chưa có cơn Mưa Lì Xì nào.</div>') + '</div>' +
-    '<div class="neo-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;"><b>HỘP MẬT ÁN ẨN DANH (72H)</b>' + (hasHidden ? '<button class="btn btn-sm btn-blue" data-act="castSpell" data-id="SP_THUY1">SOI MẶT (' + fmtGold(getRuleNum('SP_THUY1_COST', 500)) + 'V)</button>' : '') + '</div>' +
+      return '<div style="padding:8px;border:2px solid #eab308;border-radius:8px;margin-bottom:6px;background:#fff;display:flex;justify-content:space-between;align-items:center;"><div style="font-size:13.5px;"><b>' + escapeHtml(r.senderName) + '</b> — Còn ' + r.remaining + '/' + r.total + ' bao</div>' + (r.alreadyClaimed ? '<span style="font-size:12px;color:var(--muted);">Đã tham gia</span>' : '<button class="btn btn-sm btn-red" data-act="openRain" data-ev="' + escapeHtml(r.eventId) + '">NHẶT BAO</button>') + '</div>';
+    }).join('') : '<div style="font-size:13px;color:var(--muted);">Chưa có cơn Mưa Lì Xì nào.</div>') + '</div>' +
+    '<div class="neo-card" style="background:#eff6ff;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;"><b>🕵️ HỘP MẬT ÁN ẨN DANH (72H)</b>' + (hasHidden ? '<button class="btn btn-sm btn-blue" data-act="castSpell" data-id="SP_THUY1">🪞 SOI MẶT (' + fmtGold(getRuleNum('SP_THUY1_COST', 1500)) + 'V)</button>' : '') + '</div>' +
     (inbox.length ? inbox.map(function (m) {
-      return '<div style="padding:7px;border:2px solid #cbd5e1;border-radius:8px;margin-bottom:6px;font-size:12px;"><b>' + escapeHtml(m.senderName) + '</b> (' + escapeHtml(m.time) + '): ' + escapeHtml(m.summary) + '</div>';
-    }).join('') : '<div style="font-size:12px;color:var(--muted);">72h qua chưa bị ai yểm bùa!</div>') + '</div>' +
-    '<div class="neo-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b>BẢNG TÍN HIỆU SOS</b><button class="btn btn-sm btn-green" data-act="postSos">PHÁT SOS</button></div>' +
+      return '<div style="padding:7px;border:2px solid #93c5fd;border-radius:8px;margin-bottom:6px;background:#fff;font-size:13px;"><b>' + escapeHtml(m.senderName) + '</b> (' + escapeHtml(m.time) + '): ' + escapeHtml(m.summary) + '</div>';
+    }).join('') : '<div style="font-size:13px;color:var(--muted);">72h qua chưa bị ai yểm bùa!</div>') + '</div>' +
+    '<div class="neo-card" style="background:#f0fdf4;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b>🆘 BẢNG TÍN HIỆU SOS HÌNH BỘ</b><button class="btn btn-sm btn-green" data-act="postSos">PHÁT SOS</button></div>' +
     (sos.length ? sos.map(function (s) {
-      return '<div style="padding:7px;border:2px solid #16a34a;border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;"><b>' + escapeHtml(s.name) + '</b> kẹt ' + s.bbCount + ' từ Hình Bộ</span>' + (s.studentId !== AppState.studentId ? '<button class="btn btn-sm btn-green" data-act="rescueFriend" data-id="' + escapeHtml(s.studentId) + '" data-name="' + escapeHtml(s.name) + '">CỨU VIỆN</button>' : '') + '</div>';
-    }).join('') : '<div style="font-size:12px;color:var(--muted);">Chưa có SOS nào.</div>') + '</div>';
+      return '<div style="padding:7px;border:2px solid #16a34a;border-radius:8px;margin-bottom:6px;background:#fff;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13.5px;"><b>' + escapeHtml(s.name) + '</b> kẹt ' + s.bbCount + ' từ Hình Bộ</span>' + (s.studentId !== AppState.studentId ? '<button class="btn btn-sm btn-green" data-act="rescueFriend" data-id="' + escapeHtml(s.studentId) + '" data-name="' + escapeHtml(s.name) + '">CỨU VIỆN</button>' : '') + '</div>';
+    }).join('') : '<div style="font-size:13px;color:var(--muted);">Chưa có tín hiệu SOS nào.</div>') + '</div>';
 }
 
 function buildLotteryHtml(pv) {
@@ -2030,94 +2078,156 @@ function openGhostQuestModal() {
 
 
 // =========================================================================
-// FILE: js_ui_hk2.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261223-S16-V10.0-P1)
-// MO TA: Giao dien HK2: Banner Don Tet (1-Click), Boss The Gioi Tu Bao Bon
-//        (SVG 4 cap 0-lag), Ban Tin Hong Hot, Flash Sale Gio Vang, 3 Goi VIP,
-//        6 Dac Quyen Lop & Modal Chi Tiet + Demo Loi/Lo cho 100% vat pham.
+// FILE: js_ui_hk2.js | DU AN: TRA BAI CHUA LANH S16 (V16.11.2-POLISH)
+// MO TA: Banner Tet, Boss Tu Bao Bon (fix chong chu pill), Bang 2 Cot
+//        (Hong Hot + SOS Live & Mat An 72h), VIP Lap Lanh, Dac Quyen &
+//        Modal XEM chi tiet co nhan vat minh hoa + phan tich loi nhuan cu the.
 // =========================================================================
 
 var ITEM_DEMO_META_S16 = {
-  ITM1: { n: 'Gương Tiền Tri Soi Đề', k: 'ITM1_COST', d: 2000, demo: 'Mở đề nháp Thi L1 xem trước 100% câu hỏi (0 Vàng). Nếu học thuộc nháp trước khi thi thật 15 câu: ăn trọn 3.000V + 520V Combo + 1.500V Early Bird = +5.020V (LỜI RÒNG +3.020V)!' },
-  ITM2: { n: 'Linh Đan Tụ Khí (Hỏa Tốc)', k: 'ITM2_COST', d: 4500, demo: 'Kích hoạt 25 phút Tập Trung Tuyệt Đối: chuyển Linh Vệ Sĩ sang chế độ +5% đến +15% (0% âm) & x2 thưởng Combo cho MỌI bài Thi L1 đạt >= 9.0đ (0 rời Tab, trần +2.500V/bài). Làm kịp 3 phần liên tiếp có thể thu thêm tới +7.500V!' },
-  ITM3: { n: 'Hộ Thể Kim Chung', k: 'ITM3_COST', d: 1000, demo: 'Đỡ ngay 3 đòn trừ điểm sai trong Hình Bộ (3 x 300V = 900V, nhưng giá mua sẵn rẻ hơn 37% so với Upsale khẩn cấp 1.600V trong phòng thi!).' },
-  ITM4: { n: 'Bùa Ngưng Đọng', k: 'ITM4_COST', d: 4000, demo: 'Khóa cứng vị trí câu hỏi y hệt lúc vừa soi bằng Gương Tiền Tri (cực mạnh cho bài Word Form khó). Giữ trọn mạch Combo 10 dễ dàng!' },
-  ITM5: { n: 'Thánh Chỉ Ân Xá (3 từ)', k: 'ITM5_COST', d: 5000, demo: 'Gỡ ngay 3 từ khó khỏi Sổ Đen sang Sổ Thù Vặt để cắt ngay thuế 150V/ngày. Nhớ ôn thuộc 3 từ đó để vượt qua bài khảo đột xuất nhé!' },
-  SP_DAIXA: { n: 'Sắc Lệnh Đại Xá Hình Bộ', k: 'SP_DAIXA_COST', d: 25000, dynBB: true, demo: 'Quét sạch 100% từ tồn trong Sổ Đen sang Sổ Thù Vặt, CẮT ĐỨT THUẾ HÌNH BỘ NGAY LẬP TỨC!' },
-  LOUPE: { n: 'Kính Lúp Học Giả', k: 'LOUPE_COST', d: 800, demo: 'Mua không giới hạn! Mở gợi ý 2 chữ cái đầu + phát âm chậm trong Tự Luyện & Hình Bộ, giúp gỡ sạch từ khó không bị trừ -300V.' },
-  STREAK: { n: 'Bùa Vá Chuỗi Ngày', k: 'STREAK_FIX_COST', d: 1500, demo: 'Lỡ 1 ngày quên vào lớp vẫn giữ nguyên chuỗi chuyên cần để không mất quà mốc chuỗi!' },
-  PEACE_1D: { n: 'Bùa Bình An 24 Giờ', k: 'PEACE_1D_COST', d: 3500, demo: 'Tạo 2 Lớp Giáp Hộ Mệnh (tỷ lệ chặn 70%) + Đóng băng Thuế Hình Bộ 24h. Phù hợp bảo vệ gấp trước giờ cao điểm!' },
-  PEACE_3D: { n: 'Bùa Bình An 3 Ngày', k: 'PEACE_3D_COST', d: 8500, demo: 'Tiết kiệm 19% so với mua lẻ 3 ngày! Tạo 3 Lớp Giáp (chặn 75%) + Đóng băng Thuế 72h. Chỉ ~2.833V/ngày!' },
-  PEACE_7D: { n: 'Bùa Bình An 7 Ngày (Siêu Lời)', k: 'PEACE_7D_COST', d: 16000, demo: 'Tiết kiệm tới 35% so với gói lẻ! Tạo 4 Lớp Giáp kiên cố (chặn 80%) + Đóng băng Thuế cả tuần. Chỉ ~2.285V/ngày!' },
-  SP_BREAK: { n: 'Phá Giáp Hỏa Tiễn', k: 'SP_BREAK_COST', d: 5500, demo: 'Vũ khí Phú Hào! Tỷ lệ xuyên thẳng 60% qua Bùa Bình An & bào mòn ngay -2 Lớp Giáp đối thủ kể cả khi bị chặn!' },
-  SP_SPY_CHECK: { n: 'Mật Thám Ngầm (Soi Trạng Thái)', k: 'SP_SPY_CHECK_COST', d: 1200, demo: 'Kiểm tra ngay nạn nhân đã dùng Thủy Kính lật mặt bạn hay chưa. Nếu chưa bị lộ, có thể mua thêm Xóa Dấu Vết để ẩn mình 24h!' },
-  SP_REFLECT7D: { n: 'Phản Chấn Kim Cang 7 Ngày', k: 'SP_REFLECT7D_COST', d: 18000, demo: 'Đồ Phú Hào Đắt Xắt Ra Miếng! Phản đòn KHÔNG GIỚI HẠN suốt 7 ngày, hút ngược +2.000V/lần và bêu đích danh kẻ đánh lén lên Bản Tin Hóng Hớt!' },
-  SP_KIM1: { n: 'Kim Châm Trích Lộc', k: 'SP_KIM1_COST', d: 2500, demo: 'Ẩn danh trích 4% ví Phú Hào (>=10.000V), tối đa 4.500V (sau thuế 20% nhận tối đa +3.600V -> lãi ròng +1.100V). Mỗi đòn đều bào -1 Lớp Giáp Bình An!' },
-  SP_KIM2: { n: 'Kim Cang Phản Phệ (1 lần)', k: 'SP_KIM2_COST', d: 1800, demo: 'Gài bẫy sẵn trong Balo: vừa chặn đòn đánh lén, vừa lột mặt nạ kẻ giấu mặt & hút ngược +2.000V về ví mình!' },
-  SP_KIM3: { n: 'Kim Bài Trạng Nguyên', k: 'SP_KIM3_COST', d: 1500, demo: 'Lập Cam Kết Trạng Nguyên: Thi L1 đạt >= 9.5đ & 0 rời Tab sẽ nhân đôi toàn bộ thưởng Combo (lên tới +2.200V)!' },
-  SP_MOC1: { n: 'Mộc Liên Song Tu', k: 'SP_MOC1_COST', d: 1500, demo: 'Kết đôi cùng bạn thân trong 48h: Cả 2 cùng xong bài L1 >= 8.5đ đều được hoàn thưởng +500V & tặng 1 Rương Kỳ Ngộ miễn phí!' },
-  SP_MOC2: { n: 'Mộc Diệp Cứu Viện', k: 'SP_MOC2_COST', d: 1000, demo: 'Hào hiệp giúp bạn kẹt Sổ Đen gói Chữa Lành 0 mất máu + 1 Thiên Nhãn; khi bạn gỡ >= 3 từ bạn nhận lại +500V tri ân!' },
-  SP_THUY1: { n: 'Thủy Kính Chiếu Yêu', k: 'SP_THUY1_COST', d: 1500, demo: 'Quét toàn bộ mật án 72 giờ qua, phá sạch màn che ẩn danh và hiện đích danh thủ phạm để tiện trả đũa!' },
-  SP_THUY2: { n: 'Thủy Nguyệt Thiên Nhãn', k: 'SP_THUY2_COST', d: 1200, demo: 'Mở 3 lượt soi khung chữ đầu-cuối + phát âm trong Phục Thù & Tự Luyện (không dùng cho Thi L1).' },
-  SP_THUY3: { n: 'Thủy Băng Hoãn Thuế', k: 'SP_THUY3_COST', d: 1500, demo: 'Đóng băng Thuế Nuôi Tù Hình Bộ suốt 72h. Nếu bạn tồn 20 từ (thuế 1.000V/ngày), dùng bùa này tiết kiệm ngay 3.000V!' },
-  SP_HOA1: { n: 'Hỏa Tiễn Chiến Thư (1v1)', k: 'SP_HOA1_COST', d: 2000, demo: 'Kèo công bằng 50-50! Hai bên cùng cọc 2.000V đấu 5 từ đồng đề Unit HK2 -> Người thắng ẵm ngay 3.400V (lãi ròng +1.400V)!' },
-  SP_HOA2: { n: 'Hỏa Phụng Liên Trảm', k: 'SP_HOA2_COST', d: 2000, demo: 'Bảo hiểm chuỗi Combo Thi L1: lỡ gõ sai 1 câu vẫn giữ nguyên mạch Combo 8-9-10 (rẻ hơn 37% so với Upsale nóng 3.200V!).' },
-  SP_HOA3: { n: 'Loa Phường Hoàng Kim', k: 'SP_HOA3_COST', d: 5000, demo: 'Ghim thông điệp nổi bật toàn khối suốt 48 giờ ngay đầu Sảnh Chính — khẳng định phong thái Phú Hào!' },
-  SP_THO1: { n: 'Thổ Độn Miễn Chiến', k: 'SP_THO1_COST', d: 3500, demo: 'Bật Khiên Bế Quan 48h yên tâm ôn thi không lo bị làm phiền!' },
-  SP_THO3: { n: 'Thổ Sơn Định Thời (+45s)', k: 'SP_THO3_COST', d: 1500, demo: 'Bơm thêm +45 giây cho câu Word Form dài ngay trong phòng thi (rẻ hơn 40% so với Upsale khẩn cấp 2.500V!).' },
-  VIP1: { n: 'GÓI VIP 1 — ẤN TÍN ĐỒNG (30 Ngày)', k: 'VIP1_COST', d: 12000, demo: 'Giảm NGAY 15% toàn bộ Chợ Đen & Upsale suốt 30 ngày + Tặng 1 Gương Tiền Tri/tuần + Khung Đồng! Ví dụ: mua đều mỗi tuần ~20.000V đồ, 1 tháng bạn tiết kiệm tới 12.000V – 18.000V!' },
-  VIP2: { n: 'GÓI VIP 2 — KIM BÀI BẠC (30 Ngày)', k: 'VIP2_COST', d: 28000, demo: 'Giảm NGAY 25% toàn Chợ Đen & Upsale + Giảm 15% phí Đột Kích Tụ Bảo Bồn + Tặng 2 Gương Tiền Tri/tuần + Khung Bạc! Chi tiêu mạnh 1 tháng tiết kiệm tới 30.000V – 42.000V!' },
-  VIP3: { n: 'GÓI VIP 3 — HOÀNG KIM ĐẾ VƯƠNG (90 Ngày)', k: 'VIP3_COST', d: 65000, demo: 'Gói quyền lực tối thượng trọn HK2! Giảm 35% toàn Chợ Đen & Upsale + Giảm 25% phí Đột Kích Tụ Bảo Bồn + Tặng 1 Phiếu Thiên Cơ/tuần + Khung Hoàng Kim! Dùng trọn 3 tháng tiết kiệm tới 80.000V – 120.000V!' },
-  MYSTERY_BOX: { n: 'Hộp Quà Bí Mật Chợ Đen', k: 'MYSTERY_BOX_COST', d: 4500, demo: 'Mở không giới hạn! Nhận ngẫu nhiên vật phẩm xịn trong Chợ Đen (Gương Tiền Tri, Bùa Ngưng Đọng, Bình An 3 ngày, Phá Giáp Hỏa Tiễn, Linh Đan Tụ Khí) — cơ hội trúng gói Combo trị giá tới 12.000V!' },
-  AUCTION: { n: 'Đấu Giá Kín Cuối Tháng', k: 'AUCTION_MIN_BID', d: 20000, demo: '1 phần quà đặc biệt duy nhất mỗi khối cuối tháng! Đặt mức Vàng bí mật — người cao nhất nhận quà thật tại lớp; người không trúng được hoàn lại 90% Vàng!' },
-  PERK_NICK: { n: 'Phiếu Đổi Biệt Danh Hoàng Cung (30 Ngày)', k: 'PERK_NICKNAME_COST', d: 18000, demo: 'Đặt biệt danh độc quyền cạnh tên trên BXH 30 ngày! Luật công bằng: ai chốt trước giữ suất trước — nếu bạn sau chọn trùng/hết suất sẽ được đổi ngang sang các vật phẩm Chợ Đen có tổng giá <= giá phiếu (không hoàn Vàng mặt).' },
-  PERK_SEAT: { n: 'Phiếu Chọn Chỗ Ngồi VIP (1 Tuần)', k: 'PERK_SEAT_COST', d: 35000, demo: 'Quyền lực thật ngay trên lớp học thầy Tiến! Tự chọn bàn/chỗ ngồi theo ý muốn suốt 1 tuần (giới hạn 2 suất/tuần/lớp).' },
-  PERK_HALF: { n: 'Phiếu Giảm 50% Số Dòng Viết Phạt', k: 'PERK_PENALTY_HALF_COST', d: 50000, demo: 'Đặc quyền siêu đắt (tối đa 1 lần/tháng): giảm một nửa số dòng chép phạt của 1 Unit (vẫn phải chép để nhớ từ!). Trừ Vàng xong sinh phiếu điện tử gửi thẳng thầy duyệt.' },
-  PERK_ALLY: { n: 'Phiếu Cứu Bồ Đồng Đội (Giảm 50% Phạt)', k: 'PERK_RESCUE_ALLY_COST', d: 60000, demo: 'Đỉnh cao nghĩa hiệp Phú Hào! Dùng để giảm 50% số dòng viết phạt cho 1 bạn thân trong lớp — danh tiếng lẫy lừng khắp khối!' },
-  TET_FW: { n: 'Pháo Hoa Khai Xuân (Tết Limited)', k: 'TET_FIREWORK_COST', d: 4000, demo: 'Vật phẩm giới hạn dịp Tết! Phát lời chúc Xuân rực rỡ nền Đỏ-Vàng chạy khắp toàn khối 24 giờ!' },
-  TET_LX: { n: 'Bao Lì Xì Gửi Tặng Bạn (Tết Limited)', k: 'TET_LIXI_COST', d: 3000, demo: 'Gửi tặng 1 bạn trong lớp phong bao Lì Xì bất ngờ kèm lời chúc Tết (chọn công khai hoặc ẩn danh)!' },
-  TET_PA: { n: 'Bùa Bình An Đầu Năm (Tết Limited)', k: 'TET_PEACE_COST', d: 5000, demo: 'Combo Tết siêu lời: gộp Khiên Bình An 72h + Hoãn Thuế 72h + tặng kèm 1 Thiên Nhãn!' }
+  ITM1: { n: 'Gương Tiền Tri Soi Đề', k: 'ITM1_COST', d: 2000,
+    story: 'Bạn Minh (lớp 9A) sắp thi L1 Unit 7 Word Form 15 câu khó. Thay vì vào thi mù dễ sai 5 câu (mất 1.000V + dính 5 từ Sổ Đen bị thu thuế -250V/ngày), Minh bỏ 2.000V dùng Gương Tiền Tri soi trước toàn bộ 15 câu, ôn thuộc 3 phút rồi mới vào thi thật.',
+    profit: '• Bỏ vốn: -2.000V (VIP 3 chỉ -1.300V).\n• Thu về khi thi thật 10/10: 3.000V (15 câu) + 520V (Combo) + 1.500V (Early Bird) = +5.020V.\n• LÃI RÒNG NGAY: +3.020V (chưa tính né được -1.750V thuế Sổ Đen trong 7 ngày!).' },
+  ITM2: { n: 'Linh Đan Tụ Khí (25 Phút)', k: 'ITM2_COST', d: 4500,
+    story: 'Tối thứ Bảy, bạn Lan chuẩn bị làm liền 3 phần thi L1 (Vocab P1, P2 và Prep P1). Lan uống 1 viên Linh Đan Tụ Khí (-4.500V), bật 25 phút Tập Trung Tuyệt Đối: Linh Vệ Sĩ chuyển sang 100% cộng thưởng (+5% → +15%, không bao giờ trừ) & x2 Combo cho mọi bài >= 9.0đ!',
+    profit: '• Bỏ vốn: -4.500V (VIP 2 chỉ -3.375V).\n• Làm 3 bài L1 đạt >= 9.0đ trong 25 phút: mỗi bài nhận thêm tới +2.500V → Tổng cộng thêm tới +7.500V!\n• LÃI RÒNG NGAY: +3.000V → +4.125V chỉ trong 25 phút!' },
+  ITM3: { n: 'Hộ Thể Kim Chung (3 Đòn)', k: 'ITM3_COST', d: 1000,
+    story: 'Bạn Khoa đang có 8 từ Sổ Đen nhưng vội không ôn hết thẻ mà vào thẳng Phòng Phục Thù. Khoa mang sẵn 1 Hộ Thể Kim Chung mua trước giá 1.000V để đỡ 3 cú gõ sai đầu tiên.',
+    profit: '• Mỗi cú gõ sai trong Hình Bộ bị phạt -300V (3 cú = -900V). Nếu quên mua trước mà mua khẩn cấp trong phòng thi tốn tới 1.600V!\n• Mua sẵn trong Chợ Đen: rẻ hơn 37% (tiết kiệm 600V so với mua gấp).' },
+  ITM4: { n: 'Bùa Ngưng Đọng Thứ Tự Đề', k: 'ITM4_COST', d: 4000,
+    story: 'Bạn Nam vừa dùng Gương Tiền Tri soi xong bài Word Form 20 câu siêu dài, sợ bấm Thi Thật máy trộn lộn thứ tự làm quên đáp án. Nam kích hoạt Bùa Ngưng Đọng giữ y nguyên thứ tự câu 1 → 20.',
+    profit: '• Giữ trọn mạch Combo 10 liên tiếp (+520V) + điểm >= 9.5đ kích hoạt Kim Bài Trạng Nguyên (+2.200V) + Early Bird (+1.500V) = ăn trọn +4.220V thưởng phụ!' },
+  ITM5: { n: 'Thánh Chỉ Ân Xá (3 Từ)', k: 'ITM5_COST', d: 5000,
+    story: 'Bạn Vy đang tồn đúng 7 từ Sổ Đen (bị thu thuế -350V/ngày vì >= 5 từ). Vy dùng Thánh Chỉ Ân Xá rút ngay 3 từ khó sang Sổ Thù Vặt → Sổ Đen tụt xuống còn 4 từ (dưới ngưỡng 5 từ → NGƯNG THUẾ NGAY!).',
+    profit: '• Cắt đứt ngay -350V/ngày × 7 ngày = tiết kiệm -2.450V thuế.\n• Khi trả bài Sổ Thù Vặt đúng 3 từ nhận lại thêm +300V!' },
+  SP_DAIXA: { n: 'Sắc Lệnh Đại Xá Hình Bộ', k: 'SP_DAIXA_COST', d: 25000, dynBB: true,
+    story: 'Bạn Hùng bỏ bê Sổ Đen để tồn tới 25 từ (bị thu thuế -1.250V mỗi ngày). Hùng dùng Sắc Lệnh Đại Xá quét sạch 100% cả 25 từ về 0 trong 1 giây, cắt đứt chảy máu Vàng ngay lập tức!',
+    profit: '• Nếu để yên 25 từ: 1 tuần mất -8.750V, 1 tháng bay sạch -37.500V (chưa tính phạt gõ sai -300V/từ).\n• Quét sạch 100% cắt đứt thuế ngay + trả bài Sổ Thù Vặt đúng nhận lại +100V/từ (+2.500V)!' },
+  LOUPE: { n: 'Kính Lúp Học Giả', k: 'LOUPE_COST', d: 800,
+    story: 'Bạn Thảo đang làm Phục Thù Sổ Đen gặp từ dài "biodiversity" bị quên mặt chữ. Thảo bấm Kính Lúp (-800V, mua không giới hạn) → máy mở 2 chữ cái đầu "bi..." + đọc chậm giọng chuẩn.',
+    profit: '• Né được cú phạt gõ sai -300V, gỡ vĩnh viễn từ đó khỏi Sổ Đen nhận ngay +150V và cắt vĩnh viễn tiền thuế -50V/ngày của từ đó!' },
+  STREAK: { n: 'Bùa Vá Chuỗi Ngày', k: 'STREAK_FIX_COST', d: 1500,
+    story: 'Bạn An học đều đặn suốt 13 ngày liên tiếp, tối ngày thứ 14 bị sốt quên vào App. Bùa Vá Chuỗi tự nối liền mạch để chuỗi không bị reset về 0!',
+    profit: '• Bảo vệ nguyên vẹn thành tích chuyên cần & chuỗi thưởng mốc tuần/tháng trị giá hàng nghìn Vàng.' },
+  PEACE_1D: { n: 'Bùa Bình An 24 Giờ (2 Giáp)', k: 'PEACE_1D_COST', d: 3500,
+    story: 'Bạn Phúc đang giữ 80.000V chuẩn bị gom tiền mua VIP, tối nay giờ cao điểm dễ bị nhiều bạn bắn Kim Châm (-4.500V/phát). Phúc bật Bùa Bình An 24h tạo 2 Lớp Giáp chặn 70% đòn + đóng băng Thuế 24h.',
+    profit: '• Chặn chỉ cần 1 phát Kim Châm đã giữ lại 3.200V–4.500V + miễn 1 ngày Thuế Hình Bộ → LỜI NGAY từ đòn chặn đầu tiên!' },
+  PEACE_3D: { n: 'Bùa Bình An 3 Ngày (3 Giáp)', k: 'PEACE_3D_COST', d: 8500,
+    story: 'Bạn Mai muốn an tâm cày bài trọn 3 ngày cuối tuần mà không phải mua lẻ từng ngày. Mai chọn gói 3 Ngày (8.500V thay vì 3 × 3.500V = 10.500V).',
+    profit: '• Tiết kiệm ngay 2.000V (-19% so với mua lẻ), tăng sức bền lên 3 Lớp Giáp (chặn 75%) + Hoãn Thuế 72h — chỉ ~2.833V/ngày!' },
+  PEACE_7D: { n: 'Bùa Bình An 7 Ngày (4 Giáp)', k: 'PEACE_7D_COST', d: 16000,
+    story: 'Bạn Đức đang đứng Top 1 Phú Hào cả khối, ngày nào cũng bị săn đón. Đức đầu tư 1 lần gói 7 Ngày (16.000V thay vì 7 × 3.500V = 24.500V).',
+    profit: '• Tiết kiệm tới 8.500V (-35% so với gói lẻ)! Chỉ ~2.285V/ngày mà sở hữu 4 Lớp Giáp kiên cố (chặn 80%) + Đóng băng Thuế trọn 1 tuần!' },
+  SP_BREAK: { n: 'Phá Giáp Hỏa Tiễn (60% Xuyên)', k: 'SP_BREAK_COST', d: 5500,
+    story: 'Bạn Long thấy Top 1 Phú Hào đang bật Bùa Bình An 3 Giáp nên bùa thường khó xuyên. Long phóng 1 quả Phá Giáp Hỏa Tiễn (tỷ lệ xuyên 60% và LUÔN bào rụng -2 Lớp Giáp kể cả khi bị đỡ!).',
+    profit: '• Xuyên thủng khiên Phú Hào rút mạnh Vàng thưởng + phá nát 2 lớp giáp khiến đối thủ mất trắng nửa giá trị gói Bình An!' },
+  SP_SPY_CHECK: { n: 'Mật Thám Ngầm 2 Chiều', k: 'SP_SPY_CHECK_COST', d: 1200,
+    story: 'Bạn Quân vừa đánh lén rút Vàng của Top 1, lo sợ bị Top 1 dùng Thủy Kính soi ra mặt để trả thù. Quân thuê Mật Thám (1.200V) kiểm tra xem tên mình đã bị lộ chưa; nếu chưa lộ, bấm Xóa Dấu Vết ẩn mình hoàn toàn 24h!',
+    profit: '• Chi 1.200V để chủ động phòng bị hoặc xóa dấu vết, tránh bị Phú Hào trả đòn Phá Giáp mất tới 4.500V–6.000V!' },
+  SP_REFLECT7D: { n: 'Phản Chấn Kim Cang 7 Ngày', k: 'SP_REFLECT7D_COST', d: 18000,
+    story: 'Bạn Bảo đứng Top 2 Phú Hào, mỗi tuần bị 5–6 bạn đánh lén. Bảo mua Phản Chấn 7 Ngày (18.000V): suốt 7 ngày KHÔNG GIỚI HẠN số lần phản đòn, ai đánh lén đều bị bêu tên lên Bản Tin Hóng Hớt & hút ngược +2.000V!',
+    profit: '• Chặn 5 cú đánh = né mất ~15.000V + hút ngược 5 × 2.000V = +10.000V → TỔNG GIÁ TRỊ LỜI +25.000V (vượt xa tiền mua 18.000V)!' },
+  SP_KIM1: { n: 'Kim Châm Trích Lộc (Ẩn Danh)', k: 'SP_KIM1_COST', d: 2500,
+    story: 'Bạn Hải thấy bạn Nam có ví 120.000V không bật khiên. Hải bỏ 2.500V phóng Kim Châm ẩn danh rút 4% (kịch trần 4.500V).',
+    profit: '• Bỏ vốn: -2.500V (VIP 3 chỉ -1.625V).\n• Thu về sau 20% thuế Triều Đình: +3.600V.\n• LÃI RÒNG NGAY: +1.100V → +1.975V + ẩn danh 100% + bào -1 Giáp Bình An!' },
+  SP_KIM2: { n: 'Kim Cang Phản Phệ (Gài Balo)', k: 'SP_KIM2_COST', d: 1800,
+    story: 'Bạn Trang mua sẵn 1 lá Kim Cang Phản Phệ (1.800V) cất kín trong Balo không ai biết. Tối đó bạn Huy đánh lén Trang → bẫy tự nổ!',
+    profit: '• Trang không mất 1 xu nào (giữ được ~3.500V), lật mặt thẳng tên Huy & hút ngược +2.000V về ví → LỜI RÒNG +200V tiền mặt + bảo toàn cả ví!' },
+  SP_KIM3: { n: 'Kim Bài Trạng Nguyên (Thi L1)', k: 'SP_KIM3_COST', d: 1500,
+    story: 'Bạn Linh ôn rất kỹ Unit 7 và tự tin đạt 10/10. Linh mang theo Kim Bài Trạng Nguyên (-1.500V) vào Thi L1 và đạt 10/10đ (0 rời Tab).',
+    profit: '• Bỏ vốn: -1.500V (VIP 2 chỉ -1.125V).\n• Nhận thêm x2 toàn bộ thưởng Combo (tối đa +2.200V) → LÃI RÒNG NGAY +700V → +1.075V chỉ sau 1 bài thi!' },
+  SP_MOC1: { n: 'Mộc Liên Song Tu 48h', k: 'SP_MOC1_COST', d: 1500,
+    story: 'Bạn An rủ bạn thân là Bình cùng lập khế ước Song Tu trong 48h để có động lực làm xong bài Unit 7.',
+    profit: '• Cả 2 cùng xong bài L1 >= 8.5đ: mỗi bạn nhận ngay +500V + 1 Rương Kỳ Ngộ miễn phí (trị giá 1.500V, có cơ hội nổ Jackpot 15.000V) → Tổng quà trị giá ~4.000V!' },
+  SP_MOC2: { n: 'Mộc Diệp Cứu Viện', k: 'SP_MOC2_COST', d: 1000,
+    story: 'Bạn Tú thấy bạn cùng bàn đang bị kẹt 12 từ Sổ Đen. Tú bỏ 1.000V tặng Mộc Diệp Cứu Viện giúp bạn bật Chữa Lành 0 mất máu + tặng 1 Thiên Nhãn.',
+    profit: '• Khi bạn diệt >= 3 từ, Triều Đình hoàn ngay +500V nghĩa hiệp cho Tú (thực chi chỉ 500V mà cứu bạn khỏi -600V thuế mỗi ngày)!' },
+  SP_THUY1: { n: 'Thủy Kính Chiếu Yêu (Soi Mặt)', k: 'SP_THUY1_COST', d: 1500,
+    story: 'Bạn Khôi sáng mở máy thấy bị "Kẻ Giấu Mặt" bắn 2 phát mất 4.000V. Khôi dùng Thủy Kính (1.500V) quét sạch toàn bộ mật án 72 giờ qua.',
+    profit: '• Phá sạch mọi màn che ẩn danh của tất cả thủ phạm trong 72h chỉ với 1 lần dùng (1.500V) để tiện phản đòn lấy lại 3.600V!' },
+  SP_THUY2: { n: 'Thủy Nguyệt Thiên Nhãn (3 Lượt)', k: 'SP_THUY2_COST', d: 1200,
+    story: 'Bạn Nhi vào Phòng Phục Thù gặp 3 từ khó nhớ mặt chữ. Nhi dùng 1 lá Thiên Nhãn (1.200V = 3 lượt soi, chỉ 400V/từ).',
+    profit: '• Cứu đúng 3 từ: nhận +450V thưởng sửa bài + né phạt 3 × 300V = 900V + cắt thuế vĩnh viễn → Tổng lợi ích > 1.800V!' },
+  SP_THUY3: { n: 'Thủy Băng Hoãn Thuế 72h', k: 'SP_THUY3_COST', d: 1500,
+    story: 'Bạn Tùng đang tồn 15 từ Sổ Đen (mỗi ngày bị thu -750V thuế), nhưng 3 ngày tới bận thi giữa kỳ chưa kịp Phục Thù. Tùng mua Hoãn Thuế 72h (-1.500V).',
+    profit: '• 3 ngày bình thường mất: 3 × 750V = -2.250V.\n• Dùng bùa mất 1.500V → TIẾT KIỆM NGAY +750V (nếu tồn 20 từ tiết kiệm tới +1.500V)!' },
+  SP_HOA1: { n: 'Hỏa Tiễn Chiến Thư (Lôi Đài 1v1)', k: 'SP_HOA1_COST', d: 2000,
+    story: 'Bạn Dũng tự tin thuộc sạch từ vựng Unit 7 nên gửi Chiến Thư 1v1 (cọc 2.000V) thách đấu 5 từ đồng đề với bạn Thành.',
+    profit: '• Bỏ cọc: 2.000V. Thắng trận ẵm trọn 3.400V → LÃI RÒNG NGAY +1.400V trong chưa tới 1 phút!' },
+  SP_HOA2: { n: 'Hỏa Phụng Liên Trảm (Giữ Combo)', k: 'SP_HOA2_COST', d: 2000,
+    story: 'Bạn Phương đang có chuỗi Combo 8 cực đẹp trong bài Thi L1, bất ngờ gõ nhầm 1 chữ cái ở câu 9. Nhờ mang sẵn Hỏa Phụng Liên Trảm (2.000V), chuỗi Combo KHÔNG bị reset về 0 mà nối thẳng lên 9 → 10!',
+    profit: '• Giữ trọn mốc Combo 9–10 (+400V) & nếu đi kèm Kim Bài Trạng Nguyên giữ thêm tới +2.200V; lại rẻ hơn 37% so với mua Upsale nóng 3.200V trong phòng thi!' },
+  SP_HOA3: { n: 'Loa Phường Hoàng Kim 48h', k: 'SP_HOA3_COST', d: 5000,
+    story: 'Bạn Vinh vừa đạt Top 1 Unit 7 muốn gửi lời chúc hoặc lời thách đấu cực ngầu chạy khắp đầu màn hình của cả 100 bạn trong khối suốt 2 ngày.',
+    profit: '• Khẳng định thương hiệu Phú Hào toàn khối liên tục 48 giờ (chỉ ~104V/giờ lên sóng toàn trường!).' },
+  SP_THO3: { n: 'Thổ Sơn Định Thời (+45s)', k: 'SP_THO3_COST', d: 1500,
+    story: 'Bạn My gặp câu Word Form có tới 4 ô nhập dài trong Thi L1, đồng hồ sắp hết. My bấm +45s từ lá Thổ Sơn Định Thời mua sẵn giá 1.500V.',
+    profit: '• Rẻ hơn 40% so với mua Upsale khẩn cấp 2.500V trong phòng thi (tiết kiệm 1.000V/lần) + kịp hoàn thành câu khó giữ trọn chuỗi Combo!' },
+  VIP1: { n: 'GÓI VIP 1 — ẤN TÍN ĐỒNG (30 Ngày)', k: 'VIP1_COST', d: 12000,
+    story: 'Bạn Châu mỗi tuần chi khoảng 25.000V mua Gương Tiền Tri, Bùa Bình An, Kính Lúp và Upsale. Thay vì trả nguyên giá 100.000V/tháng, Châu đầu tư 1 lần VIP 1 (12.000V).',
+    profit: '• Giảm 15% mọi đơn trong 30 ngày: tiết kiệm 15.000V + Tặng ngay 1 Gương Tiền Tri (2.000V) = Tổng lợi ích 17.000V → LÃI RÒNG +5.000V + Huy hiệu Đồng lấp lánh!' },
+  VIP2: { n: 'GÓI VIP 2 — KIM BÀI BẠC (30 Ngày)', k: 'VIP2_COST', d: 28000,
+    story: 'Bạn Khánh chơi năng nổ, mỗi tuần tiêu ~35.000V ở Chợ Đen & Đột Kích Tụ Bảo Bồn (tổng 140.000V/tháng). Khánh kích hoạt VIP 2 (28.000V) giảm thẳng -25% toàn Chợ Đen.',
+    profit: '• Tiền giảm giá 25%: tiết kiệm 35.000V + Tặng 2 Gương Tiền Tri (4.000V) + Giảm 15% phí Đột Kích (~4.500V) = Tổng lợi ích 43.500V → LÃI RÒNG +15.500V + Huy hiệu Bạc phát sáng!' },
+  VIP3: { n: 'GÓI VIP 3 — HOÀNG KIM ĐẾ VƯƠNG (90 Ngày)', k: 'VIP3_COST', d: 65000,
+    story: 'Bạn Đức là Phú Hào chăm chỉ suốt 3 tháng Học Kỳ 2 (tổng chi Chợ Đen ~250.000V/3 tháng). Đức chốt luôn gói VIP 3 Đế Vương (65.000V cho 90 ngày) hưởng mức giảm kịch sàn -35%!',
+    profit: '• Tiền giảm giá 35%: tiết kiệm 87.500V + Tặng 2 Gương (4.000V) + 1 Rương miễn phí (1.500V) + Giảm 25% phí Đột Kích (~15.000V) = Tổng lợi ích 108.000V → LÃI RÒNG +43.000V + Khung Sảnh Hoàng Kim lấp lánh!' },
+  MYSTERY_BOX: { n: 'Hộp Quà Bí Mật Chợ Đen', k: 'MYSTERY_BOX_COST', d: 4500,
+    story: 'Bạn Phong bỏ 4.500V mở Hộp Quà Bí Mật (mua không giới hạn) và trúng gói Combo Phản Phệ + Gương Tiền Tri + Kim Chung hoặc Bùa Bình An 3 Ngày!',
+    profit: '• Bỏ vốn 4.500V (VIP 3 chỉ 2.925V) — 100% trúng vật phẩm thực dụng, cơ hội nổ Combo trị giá tới 8.500V – 12.000V (LỜI GẤP 2–3 LẦN)!' },
+  AUCTION: { n: 'Đấu Giá Kín Cuối Tháng', k: 'AUCTION_MIN_BID', d: 20000,
+    story: 'Cuối tháng thầy Tiến treo 1 phần quà thật duy nhất ngoài lớp. Bạn Hân đặt kín 25.000V, bạn Tú đặt kín 21.000V.',
+    profit: '• Bạn Hân thắng rinh quà thật độc quyền cả khối; bạn Tú không trúng vẫn được tự động hoàn lại 90% (+18.900V) — rủi ro cực thấp!' },
+  PERK_NICK: { n: 'Đổi Biệt Danh Hoàng Cung (30 Ngày)', k: 'PERK_NICKNAME_COST', d: 18000,
+    story: 'Bạn Kiên đổi biệt danh độc quyền [Độc Cô Cầu Bại] nổi bật ngay cạnh tên trên tất cả 4 Bảng Phong Thần suốt 30 ngày.',
+    profit: '• Độc quyền 100% (ai mua trước giữ trước; nếu bạn sau gõ trùng sẽ được Đổi Ngang sang vật phẩm Chợ Đen bằng giá, không lo mất trắng!).' },
+  PERK_SEAT: { n: 'Chọn Chỗ Ngồi VIP Trên Lớp (1 Tuần)', k: 'PERK_SEAT_COST', d: 35000,
+    story: 'Bạn Ngân tích đủ 35.000V đổi ngay Phiếu Chọn Chỗ Ngồi VIP gửi thẳng thầy Tiến duyệt — cả tuần được ngồi đúng bàn 1 cạnh bạn thân!',
+    profit: '• Đặc quyền ĐỜI THỰC siêu hiếm (giới hạn chỉ 2 suất/tuần/lớp — hết suất phải đợi tuần sau!).' },
+  PERK_HALF: { n: 'Giảm 50% Số Dòng Viết Phạt', k: 'PERK_PENALTY_HALF_COST', d: 50000,
+    story: 'Bạn Hoàng lỡ sai 10 từ Unit 7 (bình thường chép 10 × 5 = 50 dòng). Hoàng đổi Phiếu Giảm 50% → chỉ cần chép 25 dòng (giới hạn 1 lần/tháng).',
+    profit: '• Tiết kiệm ngay một nửa thời gian chép phạt nhưng vẫn đảm bảo chép thuộc từ; phiếu gửi thẳng lên Admin để thầy duyệt!' },
+  PERK_ALLY: { n: 'Cứu Bồ Đồng Đội (Giảm 50% Phạt)', k: 'PERK_RESCUE_ALLY_COST', d: 60000,
+    story: 'Bạn thân của bạn Lộc bị chép phạt nhiều quá, Lộc chơi lớn bỏ 60.000V mua Phiếu Cứu Bồ giảm ngay 50% số dòng phạt cho bạn mình.',
+    profit: '• Đặc quyền Phú Hào ĐỈNH CAO danh tiếng lẫy lừng cả lớp — vừa cứu bạn thật ngoài đời vừa được vinh danh toàn khối!' },
+  TET_FW: { n: 'Pháo Hoa Khai Xuân (Tết Limited)', k: 'TET_FIREWORK_COST', d: 4000,
+    story: 'Đầu xuân bạn Thảo bắn 1 quả Pháo Hoa (4.000V) gửi lời chúc Tết nền Đỏ–Vàng chạy khắp toàn khối 24 giờ.',
+    profit: '• Rẻ hơn Loa Phường thường 20% (4.000V vs 5.000V) mà giao diện Tết siêu nổi bật!' },
+  TET_LX: { n: 'Bao Lì Xì Gửi Tặng Bạn (Tết Limited)', k: 'TET_LIXI_COST', d: 3000,
+    story: 'Bạn Khoa bỏ 3.000V gửi Bao Lì Xì kèm lời chúc bất ngờ cho bạn Lan (chọn Công Khai hoặc Bí Ẩn).',
+    profit: '• Bạn nhận được ngay phong bao ngẫu nhiên +1.500V → +2.500V kèm thông báo chúc mừng cực vui!' },
+  TET_PA: { n: 'Bùa Bình An Đầu Năm (Tết Limited)', k: 'TET_PEACE_COST', d: 5000,
+    story: 'Bạn My mua Combo Tết Limited chỉ 5.000V, nhận gộp cả Bùa Bình An 3 Ngày (8.500V) + Hoãn Thuế 72h + 1 Thiên Nhãn (1.200V)!',
+    profit: '• Tổng giá trị thật: 9.700V → Giá Tết chỉ 5.000V → TIẾT KIỆM TỚI 4.700V (SIÊU HỜI NHẤT MÙA TẾT)!' }
 };
 
 function isFlashSaleWindowNow_() {
   var h = new Date().getHours(), m = new Date().getMinutes(), tot = h * 60 + m;
-  var in1 = tot >= 17 * 60 + 30 && tot <= 19 * 60;
-  var in2 = tot >= 19 * 60 + 30 && tot <= 21 * 60;
+  var in1 = tot >= 17 * 60 + 30 && tot <= 19 * 60, in2 = tot >= 19 * 60 + 30 && tot <= 21 * 60;
   return { active: in1 || in2, slot: in1 ? '17h30–19h00' : (in2 ? '19h30–21h00' : '') };
 }
-
 function renderFlashSaleBarHtml() {
   if (Number(AppState.rules.FLASH_SALE_ON) === 0) return '';
   var fs = isFlashSaleWindowNow_(), disc = getRuleNum('FLASH_SALE_DISC_PCT', 30);
-  if (fs.active) {
-    return '<div class="flash-bar"><span>🔥 GIỜ VÀNG FLASH SALE (' + fs.slot + ') ĐANG MỞ! Món đầu tiên GIẢM ' + disc + '% — Mua thêm KHÔNG GIỚI HẠN SUẤT!</span><span class="pill" style="background:#facc15;color:#111;">ĐANG GIẢM -' + disc + '%</span></div>';
-  }
-  return '<div class="flash-bar" style="background:#1e293b;color:#e2e8f0;"><span>⏰ GIỜ VÀNG CHỢ ĐEN MỖI NGÀY: <b>17h30–19h00</b> &amp; <b>19h30–21h00</b> (Giảm ' + disc + '% món đầu, đóng trước 21h để giữ sức khỏe!)</span></div>';
+  if (fs.active) return '<div class="flash-bar"><span>🔥 GIỜ VÀNG FLASH SALE (' + fs.slot + ') ĐANG MỞ! Giảm <b>-' + disc + '%</b> cho món đầu tiên trong khung giờ!</span><span class="pill" style="background:#facc15;color:#111;">GIẢM ' + disc + '%</span></div>';
+  return '<div class="flash-bar" style="background:#1e293b;color:#f8fafc;"><span>⏰ GIỜ VÀNG CHỢ ĐEN MỖI NGÀY: <b>17h30–19h00 &amp; 19h30–21h00</b> (Giảm ' + disc + '% món đầu — đóng trước 21h để giữ sức khỏe!)</span></div>';
 }
-
 function renderTetBannerHtml() {
   if (Number(AppState.rules.TET_EVENT_ON) === 0) return '';
   return '<div class="tet-banner">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-      '<div><div style="font-size:15px;font-weight:900;letter-spacing:0.3px;">🧧 KHAI XUÂN ĐÓN TẾT HOÀNG CUNG — LÌ XÌ TRI THỨC UNIT ' + AppState.semesterStartUnit + '+ 🏮</div>' +
-      '<div style="font-size:12px;color:#fef9c3;font-weight:700;margin-top:3px;">Hái Lộc Đầu Xuân mỗi ngày (trả lời 1 từ Unit ' + AppState.semesterStartUnit + ' nhận Lì Xì) + 3 Vật Phẩm Tết Giới Hạn đang mở bán!</div></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+      '<div><div style="font-size:16px;font-weight:900;letter-spacing:0.3px;">🧧 KHAI XUÂN ĐÓN TẾT HOÀNG CUNG — LÌ XÌ TRI THỨC UNIT ' + AppState.semesterStartUnit + '+ 🏮</div>' +
+      '<div style="font-size:13.5px;color:#fef9c3;font-weight:700;margin-top:3px;">Hái Lộc Đầu Xuân mỗi ngày (trả lời 1 từ Unit ' + AppState.semesterStartUnit + ' nhận Lì Xì) + 3 Vật Phẩm Tết Giới Hạn đang mở bán!</div></div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
         '<button class="btn btn-sm btn-yellow" data-act="startTetHaiLoc">🌸 HÁI LỘC HÔM NAY</button>' +
         '<button class="btn btn-sm" style="background:#fff;color:#b91c1c;" data-act="openMarketTab" data-tab="perks">🧧 QUÀ TẾT LIMITED</button>' +
       '</div></div></div>';
 }
-
 function getTuBaoBonSvg_(tier) {
-  var bodyC = tier >= 4 ? '#facc15' : (tier === 3 ? '#fbbf24' : (tier === 2 ? '#f59e0b' : '#d97706'));
-  var rimC = tier >= 4 ? '#ef4444' : '#b45309';
-  var coins = tier >= 3
-    ? '<circle cx="32" cy="30" r="8" fill="#fef08a" stroke="#111" stroke-width="2.5"/><circle cx="48" cy="24" r="9" fill="#facc15" stroke="#111" stroke-width="2.5"/><circle cx="64" cy="30" r="8" fill="#fef08a" stroke="#111" stroke-width="2.5"/><circle cx="40" cy="36" r="7" fill="#fde047" stroke="#111" stroke-width="2"/><circle cx="56" cy="36" r="7" fill="#fde047" stroke="#111" stroke-width="2"/>'
-    : '<circle cx="38" cy="32" r="7" fill="#fef08a" stroke="#111" stroke-width="2.5"/><circle cx="54" cy="31" r="8" fill="#facc15" stroke="#111" stroke-width="2.5"/>';
+  var bodyC = tier >= 4 ? '#facc15' : (tier === 3 ? '#fbbf24' : (tier === 2 ? '#f59e0b' : '#d97706')), rimC = tier >= 4 ? '#ef4444' : '#b45309';
+  var coins = tier >= 3 ? '<circle cx="32" cy="30" r="8" fill="#fef08a" stroke="#111" stroke-width="2.5"/><circle cx="48" cy="24" r="9" fill="#facc15" stroke="#111" stroke-width="2.5"/><circle cx="64" cy="30" r="8" fill="#fef08a" stroke="#111" stroke-width="2.5"/><circle cx="40" cy="36" r="7" fill="#fde047" stroke="#111" stroke-width="2"/><circle cx="56" cy="36" r="7" fill="#fde047" stroke="#111" stroke-width="2"/>' : '<circle cx="38" cy="32" r="7" fill="#fef08a" stroke="#111" stroke-width="2.5"/><circle cx="54" cy="31" r="8" fill="#facc15" stroke="#111" stroke-width="2.5"/>';
   var spark = tier >= 4 ? '<path d="M14 16l4-6 4 6-6-4zm64 2l4-6 4 6-6-4z" fill="#dc2626"/>' : '';
-  return '<svg viewBox="0 0 96 96" width="84" height="84" aria-hidden="true">' + spark + coins +
-    '<ellipse cx="48" cy="40" rx="34" ry="9" fill="' + rimC + '" stroke="#111" stroke-width="3.5"/>' +
-    '<path d="M16 42 C12 72, 26 84, 48 84 C70 84, 84 72, 80 42 Z" fill="' + bodyC + '" stroke="#111" stroke-width="3.5"/>' +
-    '<rect x="33" y="52" width="30" height="20" rx="5" fill="#dc2626" stroke="#111" stroke-width="2.5"/>' +
-    '<text x="48" y="66" text-anchor="middle" font-size="11" font-weight="900" fill="#fef08a">LỘC</text></svg>';
+  return '<svg viewBox="0 0 96 96" width="84" height="84" aria-hidden="true">' + spark + coins + '<ellipse cx="48" cy="40" rx="34" ry="9" fill="' + rimC + '" stroke="#111" stroke-width="3.5"/><path d="M16 42 C12 72, 26 84, 48 84 C70 84, 84 72, 80 42 Z" fill="' + bodyC + '" stroke="#111" stroke-width="3.5"/><rect x="33" y="52" width="30" height="20" rx="5" fill="#dc2626" stroke="#111" stroke-width="2.5"/><text x="48" y="66" text-anchor="middle" font-size="11" font-weight="900" fill="#fef08a">LỘC</text></svg>';
 }
 
 function renderTuBaoBonHtml() {
@@ -2127,24 +2237,27 @@ function renderTuBaoBonHtml() {
   var deltaP = (prevP >= 0 && pool !== prevP) ? (pool - prevP) : 0;
   try { localStorage.setItem(lastKey, String(pool)); } catch (e) {}
   var fxCls = deltaP > 0 ? ' tbb-up' : (deltaP < 0 ? ' tbb-down' : '');
-  var deltaBadge = deltaP > 0 ? (' <span class="pill" style="background:#16a34a;color:#fff;">▲ +' + fmtGold(deltaP) + 'V</span>') : (deltaP < 0 ? (' <span class="pill" style="background:#dc2626;color:#fff;">▼ ' + fmtGold(deltaP) + 'V</span>') : '');
+  // FIX CHONG CHU PILL: dat deltaBadge ngoai .gold-kpi-num voi text-shadow:none!
+  var deltaBadge = deltaP > 0 ? ('<span class="pill" style="background:#16a34a;color:#fff;text-shadow:none;white-space:nowrap;">▲ +' + fmtGold(deltaP) + 'V</span>')
+    : (deltaP < 0 ? ('<span class="pill" style="background:#dc2626;color:#fff;text-shadow:none;white-space:nowrap;">▼ ' + fmtGold(deltaP) + 'V</span>') : '');
   var tier = pool >= 80000 ? 4 : (pool >= 40000 ? 3 : (pool >= 15000 ? 2 : 1));
-  var tierNm = ['', 'CẤP 1: CHẬU ĐỒNG KHỞI SẮC', 'CẤP 2: TỤ BẢO VÀNG VƯỢNG PHÁT', 'CẤP 3: ĐẠI KIM KHỐ TRÀN VÀNG', 'CẤP 4: SIÊU BẢO KHỐ HOÀNG GIA!'][tier];
+  var tierNm = ['', 'CẤP 1: CHẬU ĐỒNG', 'CẤP 2: TỤ BẢO VÀNG', 'CẤP 3: ĐẠI KIM KHỐ', 'CẤP 4: SIÊU BẢO KHỐ HOÀNG GIA!'][tier];
   var maxHp = tr ? (tr.maxHp || 5) : getRuleNum('BOSS_LOCK_MAX_HP', 5), curHp = tr ? (tr.hp !== undefined ? tr.hp : maxHp) : maxHp;
-  var hpPct = Math.round((curHp / Math.max(1, maxHp)) * 100);
-  var collapsed = !!AppState.tbbCollapsed;
+  var hpPct = Math.round((curHp / Math.max(1, maxHp)) * 100), collapsed = !!AppState.tbbCollapsed;
   var head = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:' + (collapsed ? '0' : '8px') + ';">' +
-    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-size:15px;">🏺 BOSS THẾ GIỚI: TỤ BẢO BỒN HOÀNG GIA</b><span class="pill" style="background:#dc2626;color:#fff;">' + tierNm + '</span></div>' +
+    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-size:16px;">🏺 BOSS THẾ GIỚI: TỤ BẢO BỒN HOÀNG GIA</b><span class="pill" style="background:#dc2626;color:#fff;">' + tierNm + '</span></div>' +
     '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;" data-act="openTreasuryLog">SỔ QUỸ CÔNG KHAI</button><button class="btn btn-sm btn-dark" data-act="toggleTbb">' + (collapsed ? 'MỞ RỘNG' : 'THU GỌN') + '</button></div></div>';
-  if (collapsed) return '<div class="tbb-card">' + head + '<div style="font-size:13px;font-weight:900;color:#b91c1c;margin-top:4px;">Tổng Ngân Khố đang phình to: ' + fmtGold(pool) + ' VÀNG</div></div>';
+  if (collapsed) return '<div class="tbb-card">' + head + '<div style="font-size:14px;font-weight:900;color:#b91c1c;margin-top:4px;">Tổng Ngân Khố: ' + fmtGold(pool) + ' VÀNG</div></div>';
 
   return '<div id="s16TbbCard" class="tbb-card' + fxCls + '">' + head +
     '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
       '<div class="tbb-svg-wrap">' + getTuBaoBonSvg_(tier) + '</div>' +
       '<div style="flex:1;min-width:200px;">' +
-        '<div style="font-size:11px;font-weight:900;color:#92400e;">NGÂN KHỐ PHÌNH TO MỖI NGÀY (30% THUẾ + 20% CHỢ ĐEN + 60% THIÊN CƠ + ĐỘT KÍCH TRƯỢT)</div>' +
-        '<div class="gold-kpi-num" style="color:#dc2626;text-shadow:-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,2px 2px 0 #fff,0 3px 0 #111;font-size:clamp(26px,5vw,36px);">' + fmtGold(pool) + ' VÀNG' + deltaBadge + '</div>' +
-        '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:900;margin-top:4px;"><span>' + (curHp <= 0 ? '🔓 CỔNG KHO SUY YẾU (TỶ LỆ RÚT 2X!)' : ('🔒 Lớp Khóa Cổng Kho: ' + curHp + '/' + maxHp)) + '</span><span style="color:#b91c1c;">Phá về 0 =&gt; Xác suất rút tăng 2x!</span></div>' +
+        '<div style="font-size:12px;font-weight:900;color:#92400e;">NGÂN KHỐ PHÌNH TO MỖI NGÀY (30% THUẾ + 20% CHỢ ĐEN + 60% THIÊN CƠ + ĐỘT KÍCH TRƯỢT)</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0;">' +
+          '<span class="gold-kpi-num" style="color:#dc2626;text-shadow:-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,2px 2px 0 #fff,0 3px 0 #111;font-size:clamp(28px,5vw,38px);line-height:1.1;">' + fmtGold(pool) + ' VÀNG</span>' + deltaBadge +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:900;margin-top:4px;gap:6px;flex-wrap:wrap;"><span>' + (curHp <= 0 ? '🔓 CỔNG KHO SUY YẾU (TỶ LỆ RÚT 2X!)' : ('🔒 Lớp Khóa Cổng Kho: ' + curHp + '/' + maxHp)) + '</span><span style="color:#b91c1c;">Phá về 0 =&gt; Xác suất rút tăng 2x!</span></div>' +
         '<div class="boss-hp-track"><div class="boss-hp-fill" style="width:' + hpPct + '%;"></div></div>' +
       '</div></div>' +
     '<div class="grid-3" style="margin-top:8px;">' +
@@ -2154,41 +2267,64 @@ function renderTuBaoBonHtml() {
     '</div></div>';
 }
 
+// BANG 2 COT SONG SONG: COT 1 BAN TIN HONG HOT | COT 2 SOS LIVE & MAT AN 72H (SCROLL DOC, MOI NHAT LEN TOP)
 function renderHotNewsHtml() {
-  var pv = AppState.pvpState || {}, dc = AppState.dashboardCache || {}, items = [];
-  (pv.hotNews || []).slice(0, 3).forEach(function (h) { items.push({ tag: h.tag || 'TIN NÓNG', txt: h.txt }); });
-  (pv.tickerMsgs || []).slice(0, 2).forEach(function (m) { items.push({ tag: '📣 LOA PHƯỜNG', txt: m.senderName + ': ' + m.msg }); });
-  (pv.activeRains || []).slice(0, 2).forEach(function (r) { items.push({ tag: '🧧 ĐẠI GIA KHAO', txt: r.senderName + ' vừa tung Mưa Lì Xì (' + r.remaining + '/' + r.total + ' bao còn lại)!' }); });
-  (pv.mysteryInbox || []).slice(0, 2).forEach(function (m) { items.push({ tag: '🕵️ MẬT ÁN', txt: m.senderName + ': ' + m.summary }); });
-  if (!items.length) {
-    items.push({ tag: '🏺 TỤ BẢO BỒN', txt: 'Ngân Khố Hoàng Gia đang tích tụ — Đạt mốc 25 bài Unit ' + AppState.semesterStartUnit + ' nộp đúng hạn sẽ bơm thêm +2.500V!' });
-    items.push({ tag: '👑 S16 HK2', txt: 'Ôn tập Unit 1–6 hoàn toàn miễn phí (0V, không phạt Sổ Đen). Chỉ các bài từ Unit ' + AppState.semesterStartUnit + ' trở đi mới tính Vàng HK2!' });
+  var pv = AppState.pvpState || {}, muted = localStorage.getItem('s16_mute_sos') === '1';
+  var news = [];
+  (pv.hotNews || []).forEach(function (h) { news.push({ tag: h.tag || 'TIN NÓNG', txt: h.txt, time: String(h.time || '').slice(11, 16) }); });
+  (pv.tickerMsgs || []).forEach(function (m) { news.push({ tag: '📣 LOA PHƯỜNG', txt: m.senderName + ': ' + m.msg, time: '' }); });
+  (pv.activeRains || []).forEach(function (r) { news.push({ tag: '🧧 MƯA LÌ XÌ', txt: r.senderName + ' khao lớp (' + r.remaining + '/' + r.total + ' bao còn lại)!', time: '' }); });
+  if (!news.length) {
+    news.push({ tag: '🏺 TỤ BẢO BỒN', txt: 'Đạt mốc 25 bài Unit ' + AppState.semesterStartUnit + '+ đúng hạn, Triều Đình bơm thêm +2.500V vào Hũ!', time: '' });
+    news.push({ tag: '👑 S16 HK2', txt: 'Ôn tập Unit 1–6 miễn phí 0V • Unit ' + AppState.semesterStartUnit + '+ tính Vàng & Early Bird!', time: '' });
   }
-  return '<div class="hot-news-box">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><b style="font-size:12px;color:#facc15;">⚡ BẢN TIN HÓNG HỚT HOÀNG CUNG (CẬP NHẬT TỰ ĐỘNG)</b><span class="pill" style="background:#ef4444;color:#fff;font-size:10px;">TRỰC TIẾP</span></div>' +
-    items.slice(0, 4).map(function (it) {
-      return '<div class="hot-news-item"><span><b style="color:#38bdf8;">[' + escapeHtml(it.tag) + ']</b> ' + escapeHtml(it.txt) + '</span></div>';
-    }).join('') + '</div>';
+  var sosItems = [];
+  if (!muted) (AppState.pendingAlerts || []).forEach(function (a) { sosItems.push({ kind: a.kind || 'SOS', tag: a.kind === 'WIN' ? '🎉 TIN VUI' : '🚨 SOS LIVE', txt: a.title + ' — ' + a.body, time: String(a.time || '').slice(11, 16) }); });
+  (pv.mysteryInbox || []).forEach(function (m) { sosItems.push({ kind: 'MYST', tag: m.revealed ? ('👁️ ' + m.senderName) : '🕵️ KẺ GIẤU MẶT', txt: m.summary, time: String(m.time || '').slice(11, 16) }); });
+  (pv.sosList || []).forEach(function (s) { sosItems.push({ kind: 'HELP', tag: '🆘 CỨU BẠN', txt: s.name + ' kẹt ' + s.bbCount + ' từ Hình Bộ đang cầu cứu!', time: String(s.time || '').slice(11, 16) }); });
+
+  var hasHidden = (pv.mysteryInbox || []).some(function (m) { return !m.revealed; });
+  var hasLivePend = !muted && (AppState.pendingAlerts || []).length > 0;
+
+  var col1 = '<div class="hot-news-box" style="margin:0;display:flex;flex-direction:column;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;"><b style="font-size:13.5px;color:#facc15;">⚡ BẢN TIN HÓNG HỚT HOÀNG CUNG</b><span class="pill" style="background:#ef4444;color:#fff;">TRỰC TIẾP</span></div>' +
+    '<div class="news-scroll">' + news.map(function (it) {
+      return '<div class="hot-news-item"><span><b style="color:#38bdf8;">[' + escapeHtml(it.tag) + ']</b> ' + escapeHtml(it.txt) + '</span>' + (it.time ? '<small style="color:#94a3b8;white-space:nowrap;">' + escapeHtml(it.time) + '</small>' : '') + '</div>';
+    }).join('') + '</div></div>';
+
+  var col2 = '<div class="hot-news-box" style="margin:0;background:' + (hasLivePend ? '#450a0a' : '#1e1b4b') + ';border-color:' + (hasLivePend ? '#ef4444' : '#111') + ';display:flex;flex-direction:column;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:6px;">' +
+      '<b style="font-size:13.5px;color:#fca5a5;">🚨 SOS LIVE &amp; MẬT ÁN (72H)</b>' +
+      '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+        '<button class="btn btn-sm" style="padding:3px 7px;font-size:10.5px;background:' + (muted ? '#475569;color:#fff;' : '#16a34a;color:#fff;') + '" data-act="toggleSosMute" title="Tắt sẽ không nhận cảnh báo tấn công Live">' + (muted ? '🔕 TẮT' : '🔔 BẬT') + '</button>' +
+        (hasHidden ? '<button class="btn btn-sm btn-blue" style="padding:3px 7px;font-size:10.5px;" data-act="castSpell" data-id="SP_THUY1">🪞 SOI MẶT</button>' : '') +
+        (hasLivePend ? '<button class="btn btn-sm btn-green" style="padding:3px 7px;font-size:10.5px;" data-act="dismissHomeSos">✓ ĐÃ XEM</button>' : '<button class="btn btn-sm btn-yellow" style="padding:3px 7px;font-size:10.5px;" data-act="openVoLamHub">⚔️ VÕ LÂM</button>') +
+      '</div></div>' +
+    '<div class="news-scroll">' + (sosItems.length ? sosItems.map(function (s) {
+      var tc = s.kind === 'SOS' ? '#f87171' : (s.kind === 'WIN' ? '#4ade80' : (s.kind === 'HELP' ? '#facc15' : '#c084fc'));
+      return '<div class="hot-news-item"><span><b style="color:' + tc + ';">[' + escapeHtml(s.tag) + ']</b> ' + escapeHtml(s.txt) + '</span>' + (s.time ? '<small style="color:#94a3b8;white-space:nowrap;">' + escapeHtml(s.time) + '</small>' : '') + '</div>';
+    }).join('') : '<div style="font-size:13px;color:#cbd5e1;padding:12px 0;text-align:center;">' + (muted ? '🔕 Đang tắt cảnh báo SOS Live (bấm nút BẬT ở trên để nhận lại).' : '🛡️ Bình yên 72 giờ qua — chưa có đòn tấn công hay tin SOS nào!') + '</div>') + '</div></div>';
+
+  return '<div class="news-sos-grid">' + col1 + col2 + '</div>';
 }
 
 function buildVipTabHtml(gold) {
   var tiers = [
-    { id: 'VIP1', bg: '#ffedd5', tag: '🥉 VIP 1 • 30 NGÀY', name: 'ẤN TÍN ĐỒNG', costK: 'VIP1_COST', costD: 12000, discK: 'VIP1_DISC_PCT', discD: 15, perks: 'Giảm 15% toàn Chợ Đen & Upsale • Tặng 1 Gương Tiền Tri/tuần • Khung Đồng' },
-    { id: 'VIP2', bg: '#e0f2fe', tag: '🥈 VIP 2 • 30 NGÀY', name: 'KIM BÀI BẠC', costK: 'VIP2_COST', costD: 28000, discK: 'VIP2_DISC_PCT', discD: 25, perks: 'Giảm 25% toàn Chợ Đen & Upsale • Giảm 15% phí Đột Kích Tụ Bảo Bồn • 2 Gương/tuần' },
-    { id: 'VIP3', bg: '#fef08a', tag: '🥇 VIP 3 • 90 NGÀY', name: 'HOÀNG KIM ĐẾ VƯƠNG', costK: 'VIP3_COST', costD: 65000, discK: 'VIP3_DISC_PCT', discD: 35, perks: 'Giảm 35% toàn Chợ Đen & Upsale • Giảm 25% phí Đột Kích • 1 Phiếu Thiên Cơ/tuần • Khung Vàng' }
+    { id: 'VIP1', bg: 'linear-gradient(160deg,#fff7ed,#fed7aa)', tag: '🥉 VIP 1 • 30 NGÀY', hot: '⚡ KHỞI ĐẦU LỜI', name: 'ẤN TÍN ĐỒNG', costK: 'VIP1_COST', costD: 12000, discK: 'VIP1_DISC_PCT', discD: 15, perks: 'Giảm 15% toàn Chợ Đen & Upsale • Tặng ngay 1 Gương Tiền Tri • Huy hiệu Đồng lấp lánh!' },
+    { id: 'VIP2', bg: 'linear-gradient(160deg,#f0f9ff,#bae6fd)', tag: '🥈 VIP 2 • 30 NGÀY', hot: '🔥 ĐÁNG MUA NHẤT', name: 'KIM BÀI BẠC', costK: 'VIP2_COST', costD: 28000, discK: 'VIP2_DISC_PCT', discD: 25, perks: 'Giảm 25% toàn Chợ Đen & Upsale • Giảm 15% Đột Kích Boss • Tặng 2 Gương • Huy hiệu Bạc tỏa sáng!' },
+    { id: 'VIP3', bg: 'linear-gradient(160deg,#fefce8,#fde047)', tag: '🥇 VIP 3 • 90 NGÀY', hot: '👑 SIÊU LỜI NHẤT', name: 'HOÀNG KIM ĐẾ VƯƠNG', costK: 'VIP3_COST', costD: 65000, discK: 'VIP3_DISC_PCT', discD: 35, perks: 'Giảm kịch sàn 35% toàn Chợ Đen • Giảm 25% Đột Kích • Tặng 2 Gương + 1 Rương • Khung Sảnh Hoàng Kim lấp lánh!' }
   ];
   var curV = (typeof getClientVipInfo === 'function') ? getClientVipInfo() : { active: false };
-  var curVBox = curV.active ? '<div class="neo-card" style="background:#dcfce7;border-color:#16a34a;color:#166534;font-size:13px;font-weight:900;">✅ BẠN ĐANG SỞ HỮU ' + curV.label + ' (Giảm -' + curV.discPct + '% toàn Chợ Đen • Còn ' + curV.daysLeft + ' ngày)!</div>' : '';
-  return curVBox + '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:12px;font-weight:800;color:#78350f;">👑 ĐẦU TƯ 1 LẦN — GIẢM GIÁ SÂU SUỐT HỌC KỲ! Bấm [CHI TIẾT &amp; DEMO] trên từng gói để xem bảng tính số Vàng tiết kiệm thực tế (không áp dụng giảm cho Đặc Quyền Đời Thực).</div>' +
+  var curVBox = curV.active ? '<div class="neo-card" style="background:#dcfce7;border-color:#16a34a;color:#166534;font-size:14px;font-weight:900;">✅ BẠN ĐANG SỞ HỮU ' + curV.label + ' (Giảm -' + curV.discPct + '% toàn Chợ Đen • Còn ' + curV.daysLeft + ' ngày)!</div>' : '';
+  return curVBox + '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:13.5px;font-weight:800;color:#78350f;">👑 ĐẦU TƯ 1 LẦN — GIẢM GIÁ SÂU SUỐT HỌC KỲ! Bấm <b>[XEM]</b> trên từng gói để xem ví dụ nhân vật &amp; bảng tính số Vàng lãi ròng thực tế!</div>' +
     '<div class="grid-3">' + tiers.map(function (t) {
-      var c = getRuleNum(t.costK, t.costD), d = getRuleNum(t.discK, t.discD), poor = gold < c;
-      var be = Math.round(c / Math.max(0.05, d / 100));
+      var c = getRuleNum(t.costK, t.costD), d = getRuleNum(t.discK, t.discD), poor = gold < c, be = Math.round(c / Math.max(0.05, d / 100));
       return '<div class="vip-card" style="background:' + t.bg + ';">' +
-        '<div><span class="pill" style="background:#111;color:#facc15;font-size:10px;">' + t.tag + '</span>' +
-        '<div style="font-size:15px;font-weight:900;margin:6px 0 4px 0;">' + t.name + '</div>' +
-        '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">' + t.perks + '</div>' +
-        '<div style="font-size:11px;font-weight:800;color:#b91c1c;background:#fff;border:2px dashed #111;border-radius:7px;padding:5px;">Giảm -' + d + '% mọi đơn • Điểm hòa vốn mua sắm: ' + fmtGold(be) + 'V</div></div>' +
-        '<div style="margin-top:10px;"><div style="font-size:15px;font-weight:900;color:#b45309;margin-bottom:6px;">' + fmtGold(c) + ' VÀNG</div>' +
+        '<div><div style="display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;"><span class="pill" style="background:#111;color:#facc15;">' + t.tag + '</span><span class="pill hot-badge-wow" style="background:#dc2626;color:#fff;">' + t.hot + '</span></div>' +
+        '<div style="font-size:17px;font-weight:900;margin:8px 0 5px 0;">' + t.name + '</div>' +
+        '<div style="font-size:13.5px;font-weight:700;margin-bottom:8px;">' + t.perks + '</div>' +
+        '<div style="font-size:12.5px;font-weight:800;color:#b91c1c;background:#fff;border:2px dashed #111;border-radius:7px;padding:6px;">Giảm -' + d + '% mọi đơn • Điểm hòa vốn: ' + fmtGold(be) + 'V</div></div>' +
+        '<div style="margin-top:10px;"><div style="font-size:17px;font-weight:900;color:#b45309;margin-bottom:6px;">' + fmtGold(c) + ' VÀNG</div>' +
         '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="flex:1;background:#fff;" data-act="openItemDemo" data-k="' + t.id + '">XEM</button>' +
         '<button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-red') + '" style="flex:1;" data-act="buyVip" data-tier="' + t.id + '">KÍCH HOẠT</button></div></div></div>';
     }).join('') + '</div>';
@@ -2196,29 +2332,27 @@ function buildVipTabHtml(gold) {
 
 function buildPerksTabHtml(gold) {
   var perks = [
-    { id: 'MYSTERY_BOX', tag: 'CHỢ ĐEN', bg: '#f3e8ff', name: '🎁 Hộp Quà Bí Mật Chợ Đen', k: 'MYSTERY_BOX_COST', d: 4500, desc: 'Mở không giới hạn! Nhận vật phẩm Chợ Đen ngẫu nhiên (cơ hội trúng gói Combo tới 12.000V).' },
-    { id: 'AUCTION', tag: 'CUỐI THÁNG', bg: '#fef3c7', name: '🔨 Đấu Giá Kín Cuối Tháng', k: 'AUCTION_MIN_BID', d: 20000, desc: '1 phần quà thật duy nhất/khối! Đặt Vàng bí mật — không trúng hoàn 90%.' },
-    { id: 'PERK_NICK', tag: 'ĐỘC QUYỀN 30N', bg: '#e0f2fe', name: '🏷️ Đổi Biệt Danh Hoàng Cung', k: 'PERK_NICKNAME_COST', d: 18000, desc: 'Ai mua trước khóa trước! Trùng/hết suất đổi sang vật phẩm Chợ Đen (không hoàn Vàng).' },
-    { id: 'PERK_SEAT', tag: 'LỚP HỌC', bg: '#dcfce7', name: '💺 Chọn Chỗ Ngồi VIP 1 Tuần', k: 'PERK_SEAT_COST', d: 35000, desc: 'Tự chọn vị trí chỗ ngồi theo ý muốn suốt 1 tuần (giới hạn 2 suất/tuần/lớp).' },
-    { id: 'PERK_HALF', tag: 'SIÊU ĐẮT', bg: '#fee2e2', name: '📝 Giảm 50% Dòng Viết Phạt', k: 'PERK_PENALTY_HALF_COST', d: 50000, desc: 'Tối đa 1 lần/tháng — giảm một nửa số dòng chép phạt 1 Unit (vẫn phải chép thuộc từ!).' },
-    { id: 'PERK_ALLY', tag: 'PHÚ HÀO', bg: '#fce7f3', name: '🤝 Cứu Bồ Đồng Đội (Giảm 50% Phạt)', k: 'PERK_RESCUE_ALLY_COST', d: 60000, desc: 'Dùng thay bạn thân giảm 50% số dòng viết phạt — khẳng định khí chất đại gia!' }
+    { id: 'MYSTERY_BOX', tag: '🔥 CỰC KÍCH THÍCH', limit: '', bg: '#f3e8ff', name: '🎁 Hộp Quà Bí Mật Chợ Đen', k: 'MYSTERY_BOX_COST', d: 4500, desc: '100% trúng vật phẩm xịn — cơ hội nổ Combo trị giá tới 12.000V!' },
+    { id: 'AUCTION', tag: '👑 DUY NHẤT 1 SUẤT', limit: '⚠️ CHỈ 1 GIẢI/THÁNG', bg: '#fef3c7', name: '🔨 Đấu Giá Kín Cuối Tháng', k: 'AUCTION_MIN_BID', d: 20000, desc: 'Đặt Vàng bí mật rinh quà thật — không trúng hoàn ngay 90%!' },
+    { id: 'PERK_NICK', tag: '💎 ĐỘC QUYỀN 30N', limit: '', bg: '#e0f2fe', name: '🏷️ Đổi Biệt Danh Hoàng Cung', k: 'PERK_NICKNAME_COST', d: 18000, desc: 'Ai mua trước khóa trước! Trùng tên đổi ngang sang đồ Chợ Đen.' },
+    { id: 'PERK_SEAT', tag: '🔥 QUYỀN LỰC THẬT', limit: '⚠️ GIỚI HẠN 2 SUẤT/TUẦN', bg: '#dcfce7', name: '💺 Chọn Chỗ Ngồi VIP 1 Tuần', k: 'PERK_SEAT_COST', d: 35000, desc: 'Tự chọn vị trí ngồi theo ý muốn suốt 1 tuần ngay trên lớp học!' },
+    { id: 'PERK_HALF', tag: '⚡ CỨU TINH', limit: '⚠️ GIỚI HẠN 1 LẦN/THÁNG', bg: '#fee2e2', name: '📝 Giảm 50% Dòng Viết Phạt', k: 'PERK_PENALTY_HALF_COST', d: 50000, desc: 'Giảm một nửa số dòng chép phạt của 1 Unit (gửi thẳng thầy duyệt).' },
+    { id: 'PERK_ALLY', tag: '👑 PHÚ HÀO ĐỈNH', limit: '', bg: '#fce7f3', name: '🤝 Cứu Bồ Đồng Đội (-50% Phạt)', k: 'PERK_RESCUE_ALLY_COST', d: 60000, desc: 'Dùng thay bạn thân giảm 50% số dòng viết phạt — danh tiếng khắp khối!' }
   ];
   var tetItems = Number(AppState.rules.TET_EVENT_ON) !== 0 ? [
-    { id: 'TET_FW', tag: 'TẾT LIMITED', bg: '#fef2f2', name: '🧨 Pháo Hoa Khai Xuân 24h', k: 'TET_FIREWORK_COST', d: 4000, desc: 'Ghim lời chúc Xuân nền Đỏ-Vàng nổi bật toàn khối suốt 24 giờ!' },
-    { id: 'TET_LX', tag: 'TẾT LIMITED', bg: '#fffbeb', name: '🧧 Bao Lì Xì Gửi Bạn', k: 'TET_LIXI_COST', d: 3000, desc: 'Gửi tặng 1 bạn trong lớp phong bao Lì Xì bất ngờ kèm lời chúc Tết!' },
-    { id: 'TET_PA', tag: 'TẾT LIMITED', bg: '#dcfce7', name: '🛡️ Bùa Bình An Đầu Năm', k: 'TET_PEACE_COST', d: 5000, desc: 'Combo Tết siêu lời: Khiên Bình An 72h + Hoãn Thuế 72h + 1 Thiên Nhãn!' }
+    { id: 'TET_PA', tag: '🔥 SIÊU HỜI -48%', limit: '⚠️ CHỈ MỞ DỊP TẾT', bg: '#fef08a', name: '🛡️ Bùa Bình An Đầu Năm (Tết)', k: 'TET_PEACE_COST', d: 5000, desc: 'Combo gộp Bình An 3 Ngày (8.500V) + Hoãn Thuế 72h + 1 Thiên Nhãn!' },
+    { id: 'TET_FW', tag: '🧧 TẾT LIMITED', limit: '⚠️ CHỈ MỞ DỊP TẾT', bg: '#fee2e2', name: '🧨 Pháo Hoa Khai Xuân 24h', k: 'TET_FIREWORK_COST', d: 4000, desc: 'Phát lời chúc Tết nền Đỏ-Vàng chạy toàn khối suốt 24 giờ!' },
+    { id: 'TET_LX', tag: '🧧 TẾT LIMITED', limit: '⚠️ CHỈ MỞ DỊP TẾT', bg: '#ffedd5', name: '🧧 Bao Lì Xì Gửi Bạn', k: 'TET_LIXI_COST', d: 3000, desc: 'Tặng bạn thân bao Lì Xì +1.500V→+2.500V kèm lời chúc bất ngờ!' }
   ] : [];
-  var all = tetItems.concat(perks);
-  var invP = (AppState.profile && AppState.profile.inventory) || {}, swCred = parseInt(invP._nickSwapCredit, 10) || 0;
-  var swBar = swCred > 0 ? '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><b style="color:#991b1b;font-size:12px;">🔄 Bạn đang có Phiếu Đổi Ngang Vật Phẩm trị giá ' + fmtGold(swCred) + 'V (từ Biệt Danh trùng)!</b><button class="btn btn-sm btn-red" data-act="openNickSwap">ĐỔI VẬT PHẨM NGAY</button></div>' : '';
-  return swBar + '<div class="grid-2">' + all.map(function (it) {
-    var c = getRuleNum(it.k, it.d), isVipOk = (it.id === 'MYSTERY_BOX');
+  return '<div class="grid-2">' + tetItems.concat(perks).map(function (it) {
+    var c = getRuleNum(it.k, it.d), isVipOk = it.id === 'MYSTERY_BOX';
     var eff = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(c, isVipOk, isVipOk).finalPrice : c;
     var poor = gold < eff, priceHtml = (typeof fmtPriceTagFE === 'function') ? fmtPriceTagFE(c, isVipOk, isVipOk) : ('<b style="color:#b45309;">' + fmtGold(c) + ' V</b>');
     var actAttr = it.id === 'MYSTERY_BOX' ? 'data-act="buyMysteryBox"' : (it.id === 'AUCTION' ? 'data-act="openAuctionBid"' : (it.id.indexOf('PERK_') === 0 ? ('data-act="buyPerk" data-pk="' + it.id + '"') : ('data-act="buyTetItem" data-id="' + it.id + '"')));
     return '<div class="neo-card" style="margin:0;background:' + it.bg + ';color:#111;display:flex;flex-direction:column;justify-content:space-between;">' +
-      '<div><span class="pill" style="background:#111;color:#fff;font-size:10px;">' + it.tag + '</span> <b style="font-size:13px;">' + escapeHtml(it.name) + '</b><div style="font-size:12px;margin:6px 0;color:#334155;font-weight:700;">' + escapeHtml(it.desc) + '</div></div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:8px;flex-wrap:wrap;"><span>' + priceHtml + '</span><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#fff;" data-act="openItemDemo" data-k="' + it.id + '">XEM</button><button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-purple') + '" ' + actAttr + '>ĐỔI NGAY</button></div></div></div>';
+      '<div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px;"><span class="pill" style="background:#111;color:#facc15;">' + it.tag + '</span>' + (it.limit ? '<span class="pill" style="background:#dc2626;color:#fff;">' + it.limit + '</span>' : '') + '</div>' +
+      '<b style="font-size:15px;">' + escapeHtml(it.name) + '</b><div style="font-size:13px;margin:5px 0;color:#334155;font-weight:700;">' + escapeHtml(it.desc) + '</div></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:8px;padding-top:7px;border-top:2px dashed rgba(0,0,0,0.15);flex-wrap:wrap;"><span>' + priceHtml + '</span><div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;" data-act="openItemDemo" data-k="' + it.id + '">XEM</button><button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-purple') + '" ' + actAttr + '>ĐỔI NGAY</button></div></div></div>';
   }).join('') + '</div>';
 }
 
@@ -2233,33 +2367,78 @@ function openItemDemoModal(itemKey) {
   if (m.dynBB) {
     var bbCnt = (AppState.profile && AppState.profile.blackbook && AppState.profile.blackbook.errors) ? AppState.profile.blackbook.errors.length : 12;
     var perDay = Math.max(1, bbCnt) * getRuleNum('TAX_PER_WORD_DAY', 50);
-    extra = '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;font-size:12px;font-weight:800;margin-top:8px;">⚠️ TÍNH TOÁN THIỆT HẠI NẾU ĐỂ YÊN (' + bbCnt + ' từ Sổ Đen):<br>• Mỗi ngày mất: <b>-' + fmtGold(perDay) + ' Vàng</b><br>• Sau 7 ngày mất: <b>-' + fmtGold(perDay * 7) + ' Vàng</b><br>• Sau 30 ngày bay sạch: <b>-' + fmtGold(perDay * 30) + ' Vàng</b> (chưa tính phạt gõ sai -300V/từ)!</div>';
+    extra = '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;font-size:13.5px;font-weight:800;margin-top:8px;">⚠️ TÍNH TOÁN THIỆT HẠI THỰC TẾ CỦA RIÊNG BẠN (' + bbCnt + ' từ Sổ Đen):<br>• Mỗi ngày mất: <b>-' + fmtGold(perDay) + ' Vàng</b> • Sau 7 ngày mất: <b>-' + fmtGold(perDay * 7) + ' Vàng</b> • Sau 30 ngày bay sạch: <b>-' + fmtGold(perDay * 30) + ' Vàng</b>!</div>';
   }
-  var vipNote = (itemKey.indexOf('VIP') === 0 || itemKey.indexOf('PERK_') === 0 || itemKey === 'AUCTION')
-    ? '<div style="font-size:11px;color:var(--muted);margin-top:8px;">* Giá gốc đồng nhất cho toàn khối (có thể thay đổi trực tiếp trên Bảng Quản Trị).</div>'
-    : '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;font-size:12px;margin-top:8px;"><b>👑 BẢNG GIÁ ƯU ĐÃI KHI CÓ GÓI VIP:</b><br>• Giá thường: <b>' + fmtGold(price) + 'V</b><br>• VIP 1 (-15%): <b>' + fmtGold(v1) + 'V</b> | VIP 2 (-25%): <b>' + fmtGold(v2) + 'V</b> | VIP 3 (-35%): <b style="color:#dc2626;">' + fmtGold(v3) + 'V</b></div>';
+  var vipNote = (itemKey.indexOf('VIP') === 0 || itemKey.indexOf('PERK_') === 0 || itemKey === 'AUCTION') ? ''
+    : '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;font-size:13.5px;margin-top:8px;"><b>👑 BẢNG GIÁ KHI CÓ VIP (TIẾT KIỆM THÊM):</b><br>• Giá thường: <b>' + fmtGold(price) + 'V</b> | VIP 1 (-15%): <b>' + fmtGold(v1) + 'V</b><br>• VIP 2 (-25%): <b>' + fmtGold(v2) + 'V</b> | VIP 3 (-35%): <b style="color:#dc2626;">' + fmtGold(v3) + 'V</b> (tiết kiệm ngay ' + fmtGold(price - v3) + 'V/lần mua!)</div>';
   var canSell = ['ITM1','ITM2','ITM3','ITM4','ITM5','LOUPE','STREAK','SP_KIM2','SP_KIM3','SP_MOC3','SP_THUY2','SP_HOA2','SP_THO3'].indexOf(itemKey) > -1;
   var sellP = (typeof calcSellBackPriceFE === 'function') ? calcSellBackPriceFE(price) : Math.floor(price * 0.32);
-  var sellBox = canSell ? '<div style="font-size:11.5px;font-weight:800;color:#92400e;margin-top:6px;">💰 Nếu mua dư: có thể bán lại trong Balo thu về <b>+' + fmtGold(sellP) + ' Vàng</b> (50% giá sàn sau ưu đãi).</div>' : '';
-  var html = '<div style="font-size:14px;font-weight:900;color:#b45309;margin-bottom:8px;">Giá niêm yết: ' + fmtGold(price) + ' VÀNG</div>' +
-    '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#166534;font-size:13px;font-weight:800;line-height:1.55;">💡 CÔNG NĂNG &amp; VÍ DỤ TÍNH LỜI CỤ THỂ:<br>' + escapeHtml(m.demo) + '</div>' + extra + vipNote + sellBox;
+  var sellBox = canSell ? '<div style="font-size:13px;font-weight:800;color:#92400e;margin-top:6px;">💰 Chính sách Balo: Nếu mua dư không dùng hết, bán lại thu ngay <b>+' + fmtGold(sellP) + ' Vàng</b>.</div>' : '';
+  var html = '<div style="font-size:16px;font-weight:900;color:#b45309;margin-bottom:8px;">Giá niêm yết: ' + fmtGold(price) + ' VÀNG</div>' +
+    '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;color:#78350f;font-size:14px;font-weight:800;line-height:1.55;">👤 VÍ DỤ THỰC TẾ DỄ HIỂU:<br>' + escapeHtml(m.story || '') + '</div>' +
+    '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#166534;font-size:14px;font-weight:800;line-height:1.55;white-space:pre-line;">💎 PHÂN TÍCH LỢI ÍCH &amp; CON SỐ LỜI CỤ THỂ:\n' + escapeHtml(m.profit || '') + '</div>' +
+    extra + vipNote + sellBox;
   AppUI.openModal('XEM CHI TIẾT: ' + m.n, html, '#0f172a', '#facc15', '<button class="btn btn-sm btn-yellow" data-act="openMarket">← QUAY LẠI CHỢ ĐEN</button>');
 }
 
 function openTreasuryLedgerModal() {
   var dc = AppState.dashboardCache || {}, pv = AppState.pvpState || {};
   var pool = Math.max(0, (dc.totalTax || 0) + (pv.lottoPool || 0));
-  var html = '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:13px;font-weight:800;">Tổng Tụ Bảo Bồn hiện tại: <b style="color:#dc2626;font-size:18px;">' + fmtGold(pool) + ' VÀNG</b></div>' +
-    '<div style="font-size:12px;font-weight:700;line-height:1.6;"><b>CƠ CHẾ CÔNG KHAI — 0% GIAN LẬN (KHỚP 100% SỔ CÁI LEDGER):</b><br>' +
-    '• <b>30%</b> tiền Thuế Hình Bộ &amp; Phạt kỷ luật chảy vào Hũ (70% đốt vĩnh viễn chống lạm phát).<br>' +
-    '• <b>20%</b> doanh thu Chợ Đen &amp; VIP chảy vào Hũ (80% đốt vĩnh viễn).<br>' +
-    '• <b>60%</b> tiền Phiếu Thiên Cơ cuối tuần chảy vào Hũ.<br>' +
-    '• <b>100%</b> tiền cọc Đột Kích Ngân Khố thất bại sung thẳng vào Hũ.<br>' +
-    '• Cứ mỗi <b>25 bài Unit ' + AppState.semesterStartUnit + '+</b> lớp nộp đúng hạn, Triều Đình bơm thêm <b>+2.500V</b>!</div>';
+  var html = '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:14px;font-weight:800;">Tổng Tụ Bảo Bồn hiện tại: <b style="color:#dc2626;font-size:20px;">' + fmtGold(pool) + ' VÀNG</b></div>' +
+    '<div style="font-size:13.5px;font-weight:700;line-height:1.65;"><b>CƠ CHẾ CÔNG KHAI — 0% GIAN LẬN (KHỚP 100% SỔ CÁI LEDGER):</b><br>• <b>30%</b> tiền Thuế Hình Bộ &amp; Phạt kỷ luật chảy vào Hũ (70% đốt chống lạm phát).<br>• <b>20%</b> doanh thu Chợ Đen &amp; VIP chảy vào Hũ (80% đốt chống lạm phát).<br>• <b>60%</b> tiền Phiếu Thiên Cơ cuối tuần chảy vào Hũ.<br>• <b>100%</b> tiền cọc Đột Kích Ngân Khố trượt sung thẳng vào Hũ.<br>• Cứ mỗi <b>25 bài Unit ' + AppState.semesterStartUnit + '+</b> lớp nộp đúng hạn, Triều Đình bơm thêm <b>+2.500V</b>!</div>';
   AppUI.openModal('SỔ QUỸ CÔNG KHAI TỤ BẢO BỒN', html, '#b45309', '#fff', '');
 }
 
 
+function showVipCelebrateOverlay(tierId, msg) {
+  if (AppState.liteMode) { AppUI.alert('👑 KÍCH HOẠT VIP THÀNH CÔNG!', msg, 'TUYỆT VỜI!'); return; }
+  var tNum = tierId === 'VIP3' ? 3 : (tierId === 'VIP2' ? 2 : 1);
+  var meta = {
+    1: { icon: '🥉', title: 'VIP 1 — ẤN TÍN ĐỒNG', bg: 'radial-gradient(circle,#7c2d12,#1c1917)', clr: '#fed7aa' },
+    2: { icon: '🥈', title: 'VIP 2 — KIM BÀI BẠC', bg: 'radial-gradient(circle,#334155,#0f172a)', clr: '#e2e8f0' },
+    3: { icon: '👑', title: 'VIP 3 — HOÀNG KIM ĐẾ VƯƠNG', bg: 'radial-gradient(circle,#b45309,#1c1917)', clr: '#fef08a' }
+  }[tNum];
+  var old = document.getElementById('s16VipOv'); if (old) old.remove();
+  var ov = document.createElement('div'); ov.id = 's16VipOv';
+  ov.style.cssText = 'position:fixed;inset:0;background:' + meta.bg + ';z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;';
+  ov.innerHTML = '<div style="font-size:92px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 0 24px #facc15);">' + meta.icon + '</div>' +
+    '<div class="vip-crest vip-crest-' + tNum + '" style="font-size:20px;padding:8px 20px;margin-bottom:14px;">✨ ' + meta.title + ' ✨</div>' +
+    '<div style="max-width:480px;font-size:16px;font-weight:800;line-height:1.55;color:' + meta.clr + ';margin-bottom:20px;">' + escapeHtml(msg) + '</div>' +
+    '<button id="s16VipOkBtn" class="btn btn-yellow" style="padding:13px 28px;font-size:16px;border-color:#fff;">🎉 NHẬN QUYỀN LỰC VIP NGAY!</button>';
+  document.body.appendChild(ov);
+  if (typeof spawnCoinRain === 'function') { spawnCoinRain(); setTimeout(spawnCoinRain, 450); }
+  document.getElementById('s16VipOkBtn').onclick = function () { if (ov.parentNode) ov.remove(); };
+}
+function runOptimisticShopBuy(el, itemId, costKey, fbCost, payload, addBalo) {
+  var p = AppState.profile; if (!p) return;
+  var baseC = getRuleNum(costKey, fbCost);
+  var pr = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(baseC, true, true) : { finalPrice: baseC };
+  if ((p.gold || 0) < pr.finalPrice) { AppUI.toast('Không đủ ' + fmtGold(pr.finalPrice) + ' Vàng!'); return; }
+  var prevGold = p.gold, prevInv = JSON.parse(JSON.stringify(p.inventory || {}));
+  // PHAN HOI TUC THI 0MS: Tru Vang + Cong Balo + No Hieu Ung Bay WOW NGAY LAP TUC!
+  p.gold = prevGold - pr.finalPrice;
+  if (addBalo) { p.inventory = p.inventory || {}; p.inventory[itemId] = (parseInt(p.inventory[itemId], 10) || 0) + 1; }
+  spawnBuyWowFx(el, -pr.finalPrice, addBalo ? '🎒 +1' : '✨');
+  renderCurrentScreen();
+  if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody();
+  ApiClient.post(payload).then(function (res) {
+    if (res && res.status === 'ok') {
+      syncGoldAndInvFromRes(res); AppUI.toast(res.message);
+      renderCurrentScreen();
+      if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody();
+    } else {
+      p.gold = prevGold; p.inventory = prevInv;
+      AppUI.toast((res && res.message) || 'Giao dịch bị từ chối — đã hoàn số dư!');
+      renderCurrentScreen();
+      if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody();
+    }
+  }).catch(function () {
+    p.gold = prevGold; p.inventory = prevInv;
+    AppUI.toast('Mạng yếu — chưa lưu giao dịch mua, vui lòng thử lại!');
+    renderCurrentScreen();
+    if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody();
+  });
+}
 function calcSellBackPriceFE(baseCost) {
   var base = Math.max(0, Math.round(parseFloat(baseCost) || 0));
   var maxDisc = Math.max(getRuleNum('VIP3_DISC_PCT', 35), getRuleNum('FLASH_SALE_DISC_PCT', 30));
@@ -2421,9 +2600,12 @@ async function handleEconomyClick(act, el) {
   if (act === 'buyVip') {
     var tid = el.getAttribute('data-tier'), costV = getRuleNum(tid + '_COST', 12000);
     if (!(await AppUI.confirm('KÍCH HOẠT ' + tid, 'Đầu tư ' + fmtGold(costV) + ' Vàng để mở khóa đặc quyền giảm giá toàn Chợ Đen ngay lập tức?', 'KÍCH HOẠT NGAY', 'ĐỂ SAU'))) return true;
-    var rV = await ApiClient.post({ mode: 'economyAction', action: 'buyVip', studentId: AppState.studentId, tierId: tid });
-    if (rV && rV.status === 'ok') { syncGoldAndInvFromRes(rV); await AppUI.alert('KÍCH HOẠT VIP THÀNH CÔNG', rV.message, 'TUYỆT VỜI!'); await refreshPvpFromServer(true); renderMarketBody(); renderCurrentScreen(); }
-    else AppUI.toast((rV && rV.message) || 'Không đủ Vàng!');
+    el.disabled = true; el.textContent = '✨ ĐANG KÍCH HOẠT...';
+    try {
+      var rV = await ApiClient.post({ mode: 'economyAction', action: 'buyVip', studentId: AppState.studentId, tierId: tid });
+      if (rV && rV.status === 'ok') { syncGoldAndInvFromRes(rV); AppUI.closeModal(); renderCurrentScreen(); showVipCelebrateOverlay(tid, rV.message); refreshPvpFromServer(true); }
+      else AppUI.toast((rV && rV.message) || 'Không đủ Vàng!');
+    } finally { el.disabled = false; el.textContent = 'KÍCH HOẠT'; }
     return true;
   }
   if (act === 'buyExtraItem') {
@@ -2434,12 +2616,17 @@ async function handleEconomyClick(act, el) {
       var okDx = await AppUI.confirm('SẮC LỆNH ĐẠI XÁ HÌNH BỘ', 'Sổ Đen hiện có ' + bbCnt + ' từ (mất ' + fmtGold(dayTax) + 'V/ngày, ' + fmtGold(dayTax * 30) + 'V/tháng).\nQuét sạch 100% sang Sổ Thù Vặt và ngưng thu thuế ngay?', 'DÙNG ĐẠI XÁ', 'THÔI');
       if (!okDx) return true;
     }
-    var oldTxtE = el.textContent; el.disabled = true; el.textContent = '⏳ ĐANG MUA...';
-    try {
-      var rE = await ApiClient.post({ mode: 'economyAction', action: 'buyExtraItem', studentId: AppState.studentId, itemId: eid });
-      if (rE && rE.status === 'ok') { syncGoldAndInvFromRes(rE); spawnBuyWowFx(el, rE.goldDelta, eid === 'SP_DAIXA' ? '' : '🎒 +1'); AppUI.toast(rE.message); renderMarketBody(); renderCurrentScreen(); }
-      else AppUI.toast((rE && rE.message) || 'Không mua được!');
-    } finally { el.disabled = false; el.textContent = oldTxtE; }
+    if (eid === 'SP_DAIXA') {
+      var oldTxtE = el.textContent; el.disabled = true; el.textContent = '⏳ ĐANG XỬ LÝ...';
+      try {
+        var rE = await ApiClient.post({ mode: 'economyAction', action: 'buyExtraItem', studentId: AppState.studentId, itemId: eid });
+        if (rE && rE.status === 'ok') { syncGoldAndInvFromRes(rE); spawnBuyWowFx(el, rE.goldDelta, ''); AppUI.toast(rE.message); renderMarketBody(); renderCurrentScreen(); }
+        else AppUI.toast((rE && rE.message) || 'Không mua được!');
+      } finally { el.disabled = false; el.textContent = oldTxtE; }
+      return true;
+    }
+    var exCostK = eid === 'LOUPE' ? 'LOUPE_COST' : 'STREAK_FIX_COST';
+    runOptimisticShopBuy(el, eid, exCostK, eid === 'LOUPE' ? 800 : 1500, { mode: 'economyAction', action: 'buyExtraItem', studentId: AppState.studentId, itemId: eid }, true);
     return true;
   }
   if (act === 'sellBaloItem') {
@@ -2805,6 +2992,20 @@ async function handleBossTetClick(act, el) {
     return true;
   }
   return false;
+}
+function openLiteModeInfoModal() {
+  var isOn = !!AppState.liteMode;
+  var html = '<div class="neo-card" style="background:' + (isOn ? '#dcfce7;border-color:#16a34a;' : '#eff6ff;border-color:#2563eb;') + 'font-size:14px;font-weight:800;margin-bottom:10px;">' +
+    'Trạng thái hiện tại: <b style="color:' + (isOn ? '#166534' : '#1d4ed8') + ';">' + (isOn ? '🌿 ĐANG BẬT CHẾ ĐỘ MÁY YẾU' : '⚡ CHẾ ĐỘ ĐẦY ĐỦ (MẶC ĐỊNH)') + '</b></div>' +
+    '<div style="font-size:14px;font-weight:700;line-height:1.65;">Khi <b>BẬT Chế Độ Máy Yếu (LITE)</b>, App sẽ tự động tinh giản <b>6 mục sau</b> để điện thoại RAM 2GB chạy siêu mượt &amp; tiết kiệm pin:<br>' +
+    '1. <b>Tắt dòng chữ chạy (Ticker)</b> trên đỉnh màn hình.<br>' +
+    '2. <b>Tắt toàn bộ hiệu ứng động:</b> lấp lánh huy hiệu VIP, mưa đồng xu vàng, hiệu ứng bay vật phẩm khi mua Chợ Đen &amp; rung Tụ Bảo Bồn.<br>' +
+    '3. <b>Tắt bàn phím ảo Neo-Brutalism</b> → dùng trực tiếp bàn phím gốc của máy (nhẹ RAM nhất khi làm bài thi).<br>' +
+    '4. <b>Tắt âm thanh còi báo động SOS</b> (Web Audio).<br>' +
+    '5. <b>Tắt đổ bóng phức tạp &amp; chuyển động lật 3D nặng</b> trên các khung thẻ.<br>' +
+    '6. <b>Giữ nguyên 100% tính năng học, thi, Chợ Đen, Balo &amp; đồng bộ máy chủ</b> (không mất bất kỳ quyền lợi nào!).</div>';
+  var foot = '<button class="btn ' + (isOn ? 'btn-blue' : 'btn-green') + '" style="width:100%;" data-act="confirmToggleLite">' + (isOn ? '⚡ TẮT MÁY YẾU (BẬT LẠI ĐẦY ĐỦ HIỆU ỨNG)' : '🌿 BẬT CHẾ ĐỘ MÁY YẾU NGAY') + '</button>';
+  AppUI.openModal('🌿 CHẾ ĐỘ MÁY YẾU (LITE MODE)', html, isOn ? '#16a34a' : '#0284c7', '#fff', foot);
 }
 
 
@@ -5101,6 +5302,8 @@ document.addEventListener('click', async function (ev) {
   if (act === 'closeModal') { AppUI.closeModal(); return; }
   if (act === 'reloadApp') { window.location.reload(); return; }
   if (act === 'toggleLite') { toggleLiteMode(); return; }
+  if (act === 'confirmToggleLite') { AppUI.closeModal(); applyLiteModeToggle(); return; }
+  if (act === 'openVoLamHub') { openVoLamHubModal(); return; }
   if (act === 'cfgApi') { openApiUrlModal(); return; }
   if (act === 'saveApiUrl') {
     var v = String((document.getElementById('s16ApiInp') || {}).value || '').trim();
@@ -5240,11 +5443,16 @@ document.addEventListener('click', async function (ev) {
     ApiClient.post({ mode: 'saveMemoryBox', studentId: AppState.studentId, memoryBox: AppState.profile.memoryBox }).catch(function () {});
     openMemoryBoxModal(); return;
   }
-  if (act === 'buyBasic' || act === 'useBasic') {
-    var oldBt = el.textContent; el.disabled = true; el.textContent = act === 'buyBasic' ? '⏳ ĐANG MUA...' : '⏳ ĐANG DÙNG...';
+  if (act === 'buyBasic') {
+    var bId = el.getAttribute('data-id'), bMeta = BASIC_ITEMS_S16.find(function (x) { return x.id === bId; });
+    runOptimisticShopBuy(el, bId, (bMeta && bMeta.costKey) || 'ITM1_COST', 1500, { mode: 'studyAction', action: 'buyBasicItem', studentId: AppState.studentId, itemId: bId }, true);
+    return;
+  }
+  if (act === 'useBasic') {
+    var oldBt = el.textContent; el.disabled = true; el.textContent = '⏳ ĐANG DÙNG...';
     try {
-      var rB = await ApiClient.post({ mode: 'studyAction', action: act === 'buyBasic' ? 'buyBasicItem' : 'useBasicItem', studentId: AppState.studentId, itemId: el.getAttribute('data-id') });
-      if (rB && rB.status === 'ok') { syncGoldAndInvFromRes(rB); if (act === 'buyBasic' && typeof spawnBuyWowFx === 'function') spawnBuyWowFx(el, rB.goldDelta, '🎒 +1'); AppUI.toast(rB.message); if (act === 'buyBasic') renderMarketBody(); else openBaloModal(); renderCurrentScreen(); }
+      var rB = await ApiClient.post({ mode: 'studyAction', action: 'useBasicItem', studentId: AppState.studentId, itemId: el.getAttribute('data-id') });
+      if (rB && rB.status === 'ok') { syncGoldAndInvFromRes(rB); AppUI.toast(rB.message); openBaloModal(); renderCurrentScreen(); }
       else AppUI.toast((rB && rB.message) || 'Không thực hiện được!');
     } finally { el.disabled = false; el.textContent = oldBt; }
     return;
@@ -5261,8 +5469,12 @@ document.addEventListener('click', async function (ev) {
       AppUI.openModal('HỎA LONG CHIẾU THƯ (LOA PHƯỜNG 24H)', '<textarea id="s16ShoutTxt" maxlength="80" class="inp" style="height:84px;" placeholder="Nhập lời chúc hoặc khẩu hiệu <= 80 ký tự..."></textarea>', '#ea580c', '#fff', '<button class="btn btn-red" data-act="sendShout">PHÁT LOA PHƯỜNG</button>');
       return;
     }
-    if (sp.mode !== 'BALO') { var okC = await AppUI.confirm('XÁC NHẬN', 'Dùng ' + fmtGold(getRuleNum(sp.costKey, 500)) + ' Vàng cho [' + sp.name + ']?', 'XÁC NHẬN', 'THÔI'); if (!okC) return; }
-    var oldSpT = el.textContent; el.disabled = true; el.textContent = sp.mode === 'BALO' ? '⏳ ĐANG MUA...' : '⏳ ĐANG DÙNG...';
+    if (sp.mode === 'BALO') {
+      runOptimisticShopBuy(el, spId, sp.costKey, 1500, { mode: 'pvpAction', action: 'buySpell', studentId: AppState.studentId, spellId: spId }, true);
+      return;
+    }
+    var okC = await AppUI.confirm('XÁC NHẬN', 'Dùng ' + fmtGold(getRuleNum(sp.costKey, 500)) + ' Vàng cho [' + sp.name + ']?', 'XÁC NHẬN', 'THÔI'); if (!okC) return;
+    var oldSpT = el.textContent; el.disabled = true; el.textContent = '⏳ ĐANG DÙNG...';
     try {
       var rC = await ApiClient.post({ mode: 'pvpAction', action: sp.mode === 'BALO' ? 'buySpell' : 'castSpell', studentId: AppState.studentId, spellId: spId });
       if (rC && rC.status === 'ok') {
