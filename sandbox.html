@@ -481,50 +481,84 @@ body.lite-mode .pc-couplet-col, body.lite-mode .couplet-flower-img, body.lite-mo
   .vltk-insp-art { width: 60px; height: 60px; }
   .vltk-insp-img { width: 50px; height: 50px; }
 }
-/* V15.6-VLTK-WOW: FULL-FACE AVATARS, THANH CHI HERO, UNOBSTRUCTED BALO, 4 MEGA CHESTS, VLTK BUFFS */
-.thanhchi-hero { position: relative; width: 100%; max-width: 520px; margin: 0 auto 12px auto; text-align: center; }
-.thanhchi-img { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.35)); }
-.thanhchi-overlay { position: absolute; left: 17%; right: 17%; top: 38%; bottom: 13%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; padding: 2px 4px; }
-.thanhchi-kicker { font-size: clamp(11px, 2.6vw, 13.5px); font-weight: 900; color: #b91c1c; letter-spacing: 0.6px; text-transform: uppercase; line-height: 1.15; }
-.thanhchi-brand { font-size: clamp(18px, 4.6vw, 25px); font-weight: 900; color: #111; letter-spacing: -0.3px; line-height: 1.1; margin: 2px 0; text-shadow: 0 1px 0 #fff; }
-.thanhchi-sub { font-size: clamp(8.5px, 1.9vw, 10px); font-weight: 900; color: #78350f; line-height: 1.2; }
-.grade-btn-vltk { flex-direction: row !important; justify-content: flex-start !important; gap: 9px !important; padding: 8px 10px !important; text-align: left !important; }
-.grade-beast-ic { width: 46px; height: 46px; object-fit: contain; flex-shrink: 0; background: transparent !important; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3)); }
-.pet-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 7px !important; }
-.pet-btn { padding: 3px !important; min-height: 74px !important; background: #fffbeb !important; border-radius: 12px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+/* V15.7-VLTK-WIDE: CAN XUNG THANH CHI + MO RONG CHIEU NGANG TINH TE (940px LOGIN / 1120px DASH / 960px MODAL) */
+body.login-mode .app-shell { max-width: 940px !important; width: 100%; padding: 12px 18px 34px 18px !important; }
+body.dash-wide .app-shell { max-width: 1120px !important; width: 100%; padding: 12px 16px 44px 16px !important; }
+.pc-dash-stage { max-width: 1100px !important; }
+.modal-box { max-width: 960px !important; }
+@media (max-width: 1379px) {
+  .pc-couplet-col { display: none !important; }
+  .tet-mob-arch { display: block !important; }
+}
+@media (min-width: 1380px) {
+  .pc-couplet-col { display: flex !important; }
+  .pc-couplet-left { left: max(8px, calc(50vw - 674px)) !important; }
+  .pc-couplet-right { right: max(8px, calc(50vw - 674px)) !important; }
+  .tet-mob-arch { display: none !important; }
+}
+.thanhchi-hero { position: relative; width: 100%; max-width: 560px; margin: 0 auto 10px auto; text-align: center; }
+.thanhchi-img { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.32)); }
+.thanhchi-overlay { position: absolute; left: 17.5%; right: 17.5%; top: 35.5%; bottom: 23.0%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; gap: 2px; padding: 0 6px; }
+.thanhchi-kicker { font-size: clamp(10.5px, 1.55vw, 13px); font-weight: 900; color: #b91c1c; letter-spacing: 0.7px; text-transform: uppercase; line-height: 1.15; }
+.thanhchi-brand { font-size: clamp(19px, 3.2vw, 27px); font-weight: 900; color: #111; letter-spacing: -0.3px; line-height: 1.1; text-shadow: 0 1px 0 #fff; }
+.thanhchi-sub { font-size: clamp(8.5px, 1.25vw, 10.5px); font-weight: 900; color: #78350f; line-height: 1.2; }
+.grade-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+.grade-btn-vltk { flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 6px !important; padding: 11px 8px !important; text-align: center !important; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); }
+.grade-btn-vltk.btn-red { background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%) !important; color: #fef08a !important; border-color: #111 !important; box-shadow: 0 0 0 2px #facc15, 4px 4px 0 #111 !important; transform: translateY(-2px); }
+.grade-beast-ic { width: 92px; height: 92px; object-fit: contain; flex-shrink: 0; background: transparent !important; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3)); transition: transform 0.14s ease; }
+.grade-btn-vltk:hover .grade-beast-ic { transform: scale(1.06); }
+.grade-title { font-size: 15px; font-weight: 900; line-height: 1.15; letter-spacing: 0.3px; }
+.grade-sub { font-size: 11.5px; font-weight: 800; opacity: 0.9; margin-top: 2px; }
+.pet-grid { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; gap: 9px !important; }
+.pet-btn { padding: 4px !important; min-height: 94px !important; background: #fffbeb !important; border-radius: 13px !important; display: flex !important; align-items: center !important; justify-content: center !important; }
 .pet-btn.selected { background: #fef08a !important; border-color: #dc2626 !important; box-shadow: 0 0 0 2.5px #111, 3px 3px 0 #111 !important; transform: translateY(-2px) scale(1.04); }
-.pet-art-img { width: 66px !important; height: 66px !important; object-fit: contain; display: block; margin: 0 auto; background: transparent !important; filter: drop-shadow(0 2px 2px rgba(15, 23, 42, 0.25)); }
-.dash-pet-medallion { width: 68px !important; height: 68px !important; object-fit: contain; flex-shrink: 0; background: radial-gradient(circle, #fffbeb 25%, #fde68a 100%) !important; border: 3px solid #111; border-radius: 14px; padding: 2px; box-shadow: 3px 3px 0 #111; }
-.dock-btn { width: 42px !important; height: 38px !important; overflow: visible !important; }
-.dock-art-img { width: 26px !important; height: 26px !important; }
+.pet-art-img { width: 84px !important; height: 84px !important; object-fit: contain; display: block; margin: 0 auto; background: transparent !important; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.25)); }
+.login-submit-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; max-width: 680px; margin: 0 auto; align-items: center; }
+.dash-pet-medallion { width: 76px !important; height: 76px !important; object-fit: contain; flex-shrink: 0; background: radial-gradient(circle, #fffbeb 25%, #fde68a 100%) !important; border: 3px solid #111; border-radius: 15px; padding: 2px; box-shadow: 3px 3px 0 #111; }
+.tile-art-wrap { width: 48px !important; height: 48px !important; }
+.tile-art-img { width: 40px !important; height: 40px !important; }
+.dock-btn { width: 44px !important; height: 40px !important; overflow: visible !important; }
+.dock-art-img { width: 27px !important; height: 27px !important; }
 .dock-badge { top: -8px !important; right: -7px !important; min-width: 18px; padding: 0 4px !important; font-size: 9.5px !important; line-height: 1.4 !important; pointer-events: none; z-index: 5; }
 .dock-chest-dot { position: absolute; bottom: -7px; left: -6px; background: #facc15; color: #111; border: 1.5px solid #111; border-radius: 9px; padding: 0 4px; font-size: 9px; font-weight: 900; line-height: 1.35; pointer-events: none; z-index: 5; }
 .buff-pill-vltk { display: inline-flex !important; align-items: center; gap: 5px; padding: 2px 9px 2px 4px !important; }
 .buff-ic-sm { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; background: transparent !important; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); }
-.station-art-img { width: 42px; height: 42px; object-fit: contain; flex-shrink: 0; background: transparent !important; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.28)); }
+.station-art-img { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; background: transparent !important; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.28)); }
 .sub-ic-sm { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; flex-shrink: 0; background: transparent !important; }
-.vip-crest-art { width: 72px; height: 72px; object-fit: contain; display: block; margin: 6px auto 2px; background: transparent !important; filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.3)); }
+.vip-crest-art { width: 78px; height: 78px; object-fit: contain; display: block; margin: 6px auto 2px; background: transparent !important; filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.3)); }
 .ev-mini-ic { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; display: inline-block; margin-right: 4px; background: transparent !important; }
-.ev-card-ic { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; background: transparent !important; filter: drop-shadow(0 2px 2px rgba(15, 23, 42, 0.28)); }
+.ev-card-ic { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; background: transparent !important; filter: drop-shadow(0 2px 2px rgba(15, 23, 42, 0.28)); }
 .bxh-med-ic { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; background: transparent !important; }
-.res-hero-img { width: 86px; height: 86px; object-fit: contain; display: block; margin: 0 auto 6px auto; background: transparent !important; filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.35)); }
-.chest-grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 10px; }
+.res-hero-img { width: 88px; height: 88px; object-fit: contain; display: block; margin: 0 auto 6px auto; background: transparent !important; filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.35)); }
+.chest-grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
 .chest-hero-wrap { display: flex; justify-content: center; align-items: center; margin: 4px 0 6px 0; position: relative; }
-.chest-hero-img { width: 114px; height: 114px; object-fit: contain; background: transparent !important; filter: drop-shadow(0 5px 6px rgba(15, 23, 42, 0.32)); transition: transform 0.16s ease; }
-.chest-hero-img.mega { width: 132px; height: 132px; filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.38)); }
+.chest-hero-img { width: 120px; height: 120px; object-fit: contain; background: transparent !important; filter: drop-shadow(0 5px 6px rgba(15, 23, 42, 0.32)); transition: transform 0.16s ease; }
+.chest-hero-img.mega { width: 140px; height: 140px; filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.38)); }
 .chest-vip2-card { background: linear-gradient(155deg, #e0f2fe 0%, #bae6fd 48%, #ede9fe 100%) !important; border: 3.5px solid #0284c7 !important; box-shadow: 4px 4px 0 #0369a1 !important; }
 .chest-vip3-card { background: linear-gradient(155deg, #fef9c3 0%, #fde047 50%, #fed7aa 100%) !important; border: 3.5px solid #b45309 !important; box-shadow: 4px 4px 0 #9a3412 !important; }
-.chest-balo-img { width: 98px; height: 98px; object-fit: contain; display: block; margin: 0 auto 4px auto; background: transparent !important; filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.32)); }
+.chest-balo-img { width: 104px; height: 104px; object-fit: contain; display: block; margin: 0 auto 4px auto; background: transparent !important; filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.32)); }
 .lotto-hero-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
-.lotto-wheel-img { width: 82px; height: 82px; object-fit: contain; flex-shrink: 0; background: transparent !important; filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.35)); }
-@media (max-width: 600px) {
+.lotto-wheel-img { width: 88px; height: 88px; object-fit: contain; flex-shrink: 0; background: transparent !important; filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.35)); }
+@media (max-width: 860px) {
+  .pet-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 7px !important; }
+  .pet-btn { min-height: 78px !important; }
+  .pet-art-img { width: 70px !important; height: 70px !important; }
+  .grade-beast-ic { width: 78px; height: 78px; }
+}
+@media (max-width: 640px) {
+  body.login-mode .app-shell, body.dash-wide .app-shell { max-width: 100% !important; padding: 6px 6px 30px 6px !important; }
+  .grade-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .grade-beast-ic { width: 72px; height: 72px; }
   .pet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
-  .pet-btn { min-height: 70px !important; }
-  .pet-art-img { width: 62px !important; height: 62px !important; }
-  .dash-pet-medallion { width: 54px !important; height: 54px !important; }
+  .pet-btn { min-height: 72px !important; }
+  .pet-art-img { width: 64px !important; height: 64px !important; }
+  .login-submit-row { grid-template-columns: 1fr; }
+  .dash-pet-medallion { width: 56px !important; height: 56px !important; }
+  .tile-art-wrap { width: 38px !important; height: 38px !important; }
+  .tile-art-img { width: 32px !important; height: 32px !important; }
   .dock-btn { width: 100% !important; height: 48px !important; }
   .chest-grid-4 { grid-template-columns: 1fr; }
-  .chest-hero-img.mega { width: 118px; height: 118px; }
+  .chest-hero-img.mega { width: 120px; height: 120px; }
 }
 
 </style>
@@ -555,7 +589,7 @@ var S16FlightLog = (function () {
   var BIZ_IGNORE_RX = /(Không đủ.*Vàng|Sai mã PIN|Hết lượt|Chế Độ Khởi Động|đã dùng lượt|quá hạn Deadline|Chưa chọn|đã mở đủ|không tồn tại trong lớp|Chỉ phát SOS|đăng ký đủ tối đa|chỉ mua tối đa|Bạn chưa có Rương|đã dùng hết 1 lượt|chỉ dành riêng cho VIP|đã sở hữu gói VIP|Hãy nhập đáp án|Mạng yếu|Không tìm thấy Mã HS|chưa tạo tài khoản|trùng ở nhiều Khối|không có Mã HS)/i;
 
   try {
-    var curV = 'V16.15.6-VLTK-WOW', oldV = sessionStorage.getItem('s16_flight_ver');
+    var curV = 'V16.15.7-VLTK-WIDE', oldV = sessionStorage.getItem('s16_flight_ver');
     if (oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
     sessionStorage.setItem('s16_flight_ver', curV);
     var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
@@ -673,7 +707,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || localStorage.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'ANON',
-      clientVersion: cfg.CLIENT_VERSION || 'V16.15.6-VLTK-WOW',
+      clientVersion: cfg.CLIENT_VERSION || 'V16.15.7-VLTK-WIDE',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -815,8 +849,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.15.6-VLTK-WOW',
-  BUILD_ID: 'BLD-20261226-S16-V15.6-VLTK-WOW'
+  CLIENT_VERSION: 'V16.15.7-VLTK-WIDE',
+  BUILD_ID: 'BLD-20261226-S16-V15.7-VLTK-WIDE'
 };
 var PETS_S16 = [
   { icon: '🧲', img: 'pet_01', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', img: 'pet_02', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -1406,7 +1440,7 @@ function renderLoginScreen(root) {
   ];
   var gBtns = royalGrades.map(function (it) {
     var bIc = typeof s16ArtImg === 'function' ? s16ArtImg('grade_' + it.g, 'grade-beast-ic', it.t, '🐉') : '';
-    return '<button class="btn grade-btn-vltk ' + (AppState.grade === it.g ? 'btn-red' : '') + '" data-act="pickGrade" data-val="' + it.g + '">' + bIc + '<div><div style="font-size:14px;line-height:1.15;">' + it.t + '</div><div style="font-size:11.5px;opacity:0.9;">' + it.s + '</div></div></button>';
+    return '<button class="btn grade-btn-vltk ' + (AppState.grade === it.g ? 'btn-red' : '') + '" data-act="pickGrade" data-val="' + it.g + '">' + bIc + '<div class="grade-txt-wrap"><div class="grade-title">' + it.t + '</div><div class="grade-sub">' + it.s + '</div></div></button>';
   }).join('');
   var showSb = S16_CONFIG.ENV_MODE === 'SANDBOX' && (AppState.showSbBtn || /[?&](sb|admin)=1/i.test(window.location.search) || AppState.grade === 'SANDBOX');
   var sbBtn = showSb
@@ -1427,14 +1461,14 @@ function renderLoginScreen(root) {
       (typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '') + '<div class="royal-body">' + zaloTip +
         '<div class="thanhchi-hero">' + (typeof s16ArtImg === 'function' ? s16ArtImg('banner_thanhchi', 'thanhchi-img', 'Thánh Chỉ Khai Điện', '📜') : '') +
           '<div class="thanhchi-overlay"><div class="thanhchi-kicker">✦ MỜI TIỂU CHỦ LÊN ĐIỆN! ✦</div><div class="thanhchi-brand">BaiGiaiDenRoi.com</div><div class="thanhchi-sub">TẤT CẢ NHỮNG GÌ BẠN CẦN CHO TIẾNG ANH TRUNG HỌC</div></div></div>' +
-        '<div style="text-align:center;font-weight:900;font-size:13px;margin-bottom:8px;">1. PHẨM GIAI CỦA NGƯỜI:</div>' +
-        '<div class="grid-2">' + gBtns + '</div>' + sbBtn +
+        '<div style="text-align:center;font-weight:900;font-size:13.5px;margin-bottom:9px;letter-spacing:0.3px;">1. PHẨM GIAI CỦA NGƯỜI:</div>' +
+        '<div class="grade-grid-4">' + gBtns + '</div>' + sbBtn +
         '<div style="text-align:center;font-weight:900;font-size:13px;margin:16px 0 8px 0;">2. LINH VỆ SĨ HỘ MỆNH:</div>' +
         '<div class="pet-grid">' + petsHtml + '</div>' +
         '<div style="margin:10px 0 14px 0;padding:8px 10px;border:2px dashed #475569;border-radius:9px;text-align:center;font-size:12px;font-weight:800;color:' + (AppState.petName ? '#b91c1c' : '#475569') + ';background:rgba(255,255,255,0.7);">' + (AppState.petName ? ('<div style="display:inline-flex;align-items:center;gap:8px;justify-content:center;">' + (typeof s16ArtImg === 'function' && AppState.petImg ? s16ArtImg(AppState.petImg, 'ev-card-ic', AppState.petName, AppState.petIcon) : escapeHtml(AppState.petIcon)) + '<span>Linh Vệ Sĩ đã chọn: <b>' + escapeHtml(AppState.petName) + '</b></span></div>') : 'Bạn chưa chọn Linh Vệ Sĩ! Hãy nhấp vào 1 chân dung bên trên.') + '</div>' +
-        '<div style="border-top:2px dashed #111;padding-top:14px;text-align:center;font-weight:900;font-size:13px;color:var(--red);margin-bottom:8px;">3. CĂN CƯỚC TIẾN CUNG!</div>' +
-        '<input id="s16LoginId" class="inp" style="text-align:center;text-transform:uppercase;margin-bottom:12px;" placeholder="Nhập Mã HS (VD: 91, 92...)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
-        '<button id="s16BtnLogin" class="btn btn-red" style="width:100%;padding:14px;font-size:15px;" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button>' +
+        '<div style="border-top:2px dashed #111;padding-top:12px;text-align:center;font-weight:900;font-size:13.5px;color:var(--red);margin-bottom:8px;">3. CĂN CƯỚC TIẾN CUNG!</div>' +
+        '<div class="login-submit-row"><input id="s16LoginId" class="inp" style="text-align:center;text-transform:uppercase;height:50px;font-size:15px;" placeholder="Nhập Mã HS (VD: 91, 92...)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
+        '<button id="s16BtnLogin" class="btn btn-red" style="width:100%;height:50px;font-size:15px;" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button></div>' +
         '<div style="text-align:center;margin-top:10px;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:0.3px;"><span data-act="toggleSbBtn" style="cursor:pointer;" title="Khu vực Giáo viên">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div>' +
       '</div></div>';
 }
