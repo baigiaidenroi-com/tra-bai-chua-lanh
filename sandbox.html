@@ -292,7 +292,7 @@ var S16FlightLog = (function () {
   var MAX_MEM = 450, MAX_PERSIST = 120;
   var entries = [];
   try {
-    var curV = 'V16.10.9-SAFE', oldV = sessionStorage.getItem('s16_flight_ver');
+    var curV = 'V16.11.0-UX', oldV = sessionStorage.getItem('s16_flight_ver');
     if (oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
     sessionStorage.setItem('s16_flight_ver', curV);
     var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
@@ -479,8 +479,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.10.9-SAFE',
-  BUILD_ID: 'BLD-20261225-S16-V10.9-SAFE'
+  CLIENT_VERSION: 'V16.11.0-UX',
+  BUILD_ID: 'BLD-20261225-S16-V11.0-UX'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -950,10 +950,14 @@ function renderLoginScreen(root) {
   root.innerHTML =
     '<div class="royal-frame">' +
       '<div class="ticker-bar"><div class="ticker-inner">Đang hóng hớt tin tức thị phi từ Hoàng Cung... Chúc các sĩ tử Học Kỳ 2 học thật mượt, đạt trọn 10 điểm!</div></div>' +
-      '<div class="royal-header">' +
-        '<div><div style="font-size:18px;font-weight:900;line-height:1.1;">TRẢ BÀI CHỮA LÀNH</div><div style="font-size:11px;font-weight:800;color:#b91c1c;font-style:italic;">Dò từ không quạu, Gia đạo bình an</div></div>' +
-        '<div style="display:flex;gap:5px;align-items:center;">' +
-          '<button class="btn btn-sm ' + (AppState.liteMode ? 'btn-green' : '') + '" data-act="toggleLite">' + (AppState.liteMode ? 'MÁY YẾU: BẬT' : 'MÁY YẾU') + '</button>' +
+      '<div class="royal-header" style="flex-wrap:nowrap;gap:8px;padding:8px 12px;">' +
+        '<div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;"><span style="font-size:24px;flex-shrink:0;">' + avIcon + '</span><div style="min-width:0;"><div style="font-size:15px;font-weight:900;line-height:1.1;">TRẢ BÀI CHỮA LÀNH <span style="font-size:9px;font-weight:900;background:#111;color:#facc15;padding:1px 5px;border-radius:5px;vertical-align:middle;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div><div style="font-size:11px;font-weight:800;color:#b91c1c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(AppState.studentName + myNick) + ' (' + escapeHtml(AppState.studentId) + ') — ' + escapeHtml(petSub) + '</div><div style="margin-top:2px;display:flex;gap:3px;flex-wrap:wrap;">' + (vipD.active ? ('<span class="pill" style="background:#111;color:#facc15;font-size:9px;padding:1px 6px;">' + vipD.label + '</span>') : '') + (elixLeft ? ('<span class="pill" style="background:#16a34a;color:#fff;font-size:9px;padding:1px 6px;">🍵 TỤ KHÍ ' + elixLeft + 'p</span>') : '') + peaceTag + hardTag + ref7Tag + '</div></div></div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:nowrap;align-items:center;flex-shrink:0;">' +
+          '<button id="s16TopBaloBtn" class="btn btn-sm" style="width:36px;height:32px;padding:0;border-radius:9px;background:#7c3aed;color:#fff;position:relative;" data-act="openBalo" title="Balo Hành Trang (' + baloCnt + ' vật phẩm)">' + svgIcon_('balo') + (baloCnt ? '<span style="position:absolute;top:-7px;right:-6px;background:#facc15;color:#111;border:2px solid #111;border-radius:10px;padding:0 4px;font-size:10px;font-weight:900;line-height:1.25;">' + baloCnt + '</span>' : '') + '</button>' +
+          '<button class="btn btn-sm" style="width:36px;height:32px;padding:0;border-radius:9px;background:#e11d48;color:#fff;position:relative;" data-act="openMail" title="Hòm Thư Bí Mật">' + svgIcon_('mail') + (unreadMail ? '<span style="position:absolute;top:-7px;right:-6px;background:#facc15;color:#111;border:2px solid #111;border-radius:10px;padding:0 4px;font-size:10px;font-weight:900;line-height:1.25;">' + unreadMail + '</span>' : '') + '</button>' +
+          '<button class="btn btn-sm" style="width:36px;height:32px;padding:0;border-radius:9px;background:#ea580c;color:#fff;" data-act="openBugReport" title="Báo Lỗi 1 Chạm">' + svgIcon_('bug') + '</button>' +
+          '<button class="btn btn-sm" style="width:36px;height:32px;padding:0;border-radius:9px;background:' + (AppState.liteMode ? '#16a34a' : '#0284c7') + ';color:#fff;" data-act="toggleLite" title="' + (AppState.liteMode ? 'Máy Yếu: ĐANG BẬT' : 'Bật Chế Độ Máy Yếu') + '">' + svgIcon_(AppState.liteMode ? 'leaf' : 'bolt') + '</button>' +
+          '<button class="btn btn-sm" style="width:36px;height:32px;padding:0;border-radius:9px;background:#111827;color:#facc15;" data-act="logout" title="Đăng Xuất">' + svgIcon_('exit') + '</button>' +
         '</div></div>' +
       '<div class="royal-body">' + zaloTip +
         '<div style="text-align:center;font-size:15px;font-weight:900;color:var(--red);margin-bottom:10px;">MỜI TIỂU CHỦ LÊN ĐIỆN!</div>' +
@@ -1107,7 +1111,7 @@ function renderDashboardScreen(root) {
   var hardTag = (bf.hardProtectUntil && bf.hardProtectUntil > Date.now()) ? ' <span class="pill" style="background:#16a34a;color:#fff;font-size:9px;padding:1px 6px;">🛡️ HỘ PHÁP 100%</span>' : '';
   var ref7Tag = (bf.reflect7dUntil && bf.reflect7dUntil > Date.now()) ? ' <span class="pill" style="background:#7c3aed;color:#fff;font-size:9px;padding:1px 6px;">👑 PHẢN CHẤN 7N</span>' : '';
   var petSub = (bf.prankPet && bf.prankPet.title) ? ('Đang bị hóa phép: ' + bf.prankPet.title) : ('Tùy tùng: ' + AppState.petName);
-  var bbCnt = (p.blackbook && p.blackbook.errors) ? p.blackbook.errors.length : 0;
+  var bbCnt = (p.blackbook && p.blackbook.errors) ? p.blackbook.errors.length : 0, baloCnt = countBaloItems(p.inventory);
   var unreadMail = (pv.inbox || []).filter(function (m) { return m.fromTeacher && m.state === 'UNREAD'; }).length;
   var hotPvp = (pv.pendingDuels || []).length + (pv.activeRains || []).filter(function (r) { return !r.alreadyClaimed; }).length;
 
@@ -1188,6 +1192,7 @@ function renderDashboardScreen(root) {
           '<div class="gold-kpi"><div style="font-size:11px;font-weight:900;">BỔNG LỘC CỦA BẠN</div><div id="s16GoldMain" class="gold-kpi-num">' + fmtGold(p.gold) + '</div></div>' +
           '<div class="gold-kpi"><div style="font-size:11px;font-weight:900;">KHO BẠC TỔNG LỚP ' + escapeHtml(AppState.grade) + '</div><div class="gold-kpi-num">' + fmtGold(dc.totalTax || 0) + '</div></div>' +
         '</div>' +
+        (typeof renderHomeSosBannerHtml === 'function' ? renderHomeSosBannerHtml() : '') +
         (typeof renderTetBannerHtml === 'function' ? renderTetBannerHtml() : '') +
         (typeof renderTuBaoBonHtml === 'function' ? renderTuBaoBonHtml() : '') +
         (typeof renderHotNewsHtml === 'function' ? renderHotNewsHtml() : '') +
@@ -1227,9 +1232,7 @@ function renderDashboardScreen(root) {
     setTimeout(function () { animateGoldRoll('s16GoldMain', p.gold, true); }, 60);
   }
   if (pv.unreadAlerts && pv.unreadAlerts.length && typeof queueOrShowPvpAlerts === 'function') {
-    setTimeout(function () { queueOrShowPvpAlerts(pv.unreadAlerts); }, 450);
-  } else if (AppState.pendingAlerts && AppState.pendingAlerts.length && typeof flushPendingPvpAlerts === 'function') {
-    setTimeout(flushPendingPvpAlerts, 350);
+    var _uAl = pv.unreadAlerts.slice(); pv.unreadAlerts = []; queueOrShowPvpAlerts(_uAl);
   }
 }
 function showSkullKickOverlay(sid) {
@@ -1264,38 +1267,103 @@ function showSkullKickOverlay(sid) {
     else if (elS) elS.textContent = 'Tự động quay về Đăng Nhập sau ' + sec + ' giây...';
   }, 1000);
 }
+var BALO_ITEM_KEYS_S16 = ['ITM1', 'ITM2', 'ITM3', 'ITM4', 'ITM5', 'LOUPE', 'STREAK', 'SP_KIM2', 'SP_KIM3', 'SP_MOC3', 'SP_THUY2', 'SP_HOA2', 'SP_THO3'];
+function countBaloItems(inv) {
+  var tot = 0, o = inv || {};
+  BALO_ITEM_KEYS_S16.forEach(function (k) { tot += Math.max(0, parseInt(o[k], 10) || 0); });
+  return tot;
+}
+function svgIcon_(name) {
+  var base = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">';
+  if (name === 'balo') return base + '<path d="M5 10a7 7 0 0 1 14 0v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9Z"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/><rect x="8" y="13" width="8" height="4" rx="1"/></svg>';
+  if (name === 'mail') return base + '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+  if (name === 'bug') return base + '<rect x="8" y="6" width="8" height="13" rx="4"/><path d="M9 6V4m6 2V4M3 10h5m8 0h5M3 15h5m8 0h5M5 19l3-2m11 2-3-2"/></svg>';
+  if (name === 'bolt') return base + '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+  if (name === 'leaf') return base + '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>';
+  return base + '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
+}
 
 
 // =========================================================================
-// FILE: js_study_exam.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8.3)
-// MO TA: Man hinh Flashcard, Phong Thi L1/Farm/Phuc Thu nguyen tu, 4 Bua
-//        phong thi (+45s, Thien Nhan, Lien Tram, Trang Nguyen), Ban phim ao
-//        Neo-Brutalism & Chong gian lan an toan (chi tinh hidden > 2.5s).
+// FILE: js_study_exam.js | DU AN: TRA BAI CHUA LANH S16 (V16.11.0-UX)
+// MO TA: Flashcard mat truoc Tieng Anh -> mat sau Tieng Viet (khung Neo-Brutalism
+//        chuan App cu + Icon Trai tim + loa UK/US), Phong Thi & Ket Qua dong khung
+//        .royal-frame, Bat Alt+Tab tren PC + hidden tren Mobile, Sa Truong 2 buoc.
 // =========================================================================
 
-var _examTimerId = null, _hiddenAt = 0;
-
+var _examTimerId = null, _awayStartMs = 0, _awayWarnedThisLeave = false;
 function clearExamTimer() { if (_examTimerId) { clearInterval(_examTimerId); _examTimerId = null; } }
+
+function buildStudyFrameHead_(rightHtml) {
+  var pv = AppState.pvpState || {}, dc = AppState.dashboardCache || {}, tkParts = [];
+  (pv.tickerMsgs || []).forEach(function (m) { tkParts.push('[LOA PHƯỜNG • ' + m.senderName + ']: ' + m.msg); });
+  (dc.tuHuyet || []).forEach(function (t) { tkParts.push(t); });
+  var tkText = tkParts.length ? tkParts.join('   ⚡   ') : 'Chúc các sĩ tử Học Kỳ 2 học thật mượt, đạt trọn 10 điểm!';
+  return '<div class="ticker-bar"><div class="ticker-inner">' + escapeHtml(tkText) + '</div></div>' +
+    '<div class="royal-header" style="flex-wrap:nowrap;padding:8px 14px;">' +
+      '<div style="display:flex;align-items:center;gap:10px;">' +
+        '<button class="btn btn-sm" style="width:34px;height:30px;padding:0;font-size:17px;border-radius:8px;background:#fff;color:#111;" data-act="goDash" title="Về Sảnh Chính">🏠</button>' +
+        '<div><div style="font-size:16px;font-weight:900;line-height:1.1;">TRẢ BÀI CHỮA LÀNH</div><div style="font-size:11px;font-weight:800;color:#b91c1c;font-style:italic;">Dò từ không quạu, Gia đạo bình an</div></div>' +
+      '</div>' +
+      (rightHtml || '<div style="text-align:right;line-height:1.15;"><div style="font-size:11px;font-weight:900;color:#111;">MR. TIẾN</div><div style="font-size:10px;font-weight:900;color:#dc2626;">BAIGIAIDENROI.COM</div></div>') +
+    '</div>';
+}
 
 function renderFlashcardScreen(root) {
   var ex = AppState.exam; if (!ex || !ex.qs.length) { goScreen('dashboard'); return; }
-  var q = ex.qs[ex.idx], hl = '<b style="color:#60a5fa;background:rgba(59,130,246,0.2);padding:0 5px;border-radius:4px;">$1</b>';
-  var enHtml = escapeHtml(q.en).replace(/~(.*?)~/g, hl).replace(/\|/g, '<br>');
-  var mem = (AppState.profile && AppState.profile.memoryBox && AppState.profile.memoryBox[ex.subj]) || [];
+  var q = ex.qs[ex.idx], mem = (AppState.profile && AppState.profile.memoryBox && AppState.profile.memoryBox[ex.subj]) || [];
   var saved = mem.some(function (x) { return x.vn === q.vn; });
+  var cleanVn = String(q.vn || '').replace(/[\*~]/g, '').trim();
+  var cleanEn = String(q.en || '').replace(/[\*~]/g, '').trim();
+  var frontTitle = cleanEn, backMainHtml = '', speakTarget = cleanEn;
 
-  root.innerHTML =
-    '<div class="top-bar"><button class="btn btn-sm" data-act="exitFc">RÚT QUÂN</button><span class="pill" style="background:#111;color:#fff;">Thẻ ' + (ex.idx + 1) + ' / ' + ex.qs.length + '</span><span style="font-size:12px;font-weight:900;">' + escapeHtml(ex.unitPart) + '</span></div>' +
-    '<div class="fc-wrap" data-act="flipFc">' +
-      '<div id="s16FcCard" class="fc-card">' +
-        '<div class="fc-face fc-front"><div style="font-size:26px;font-weight:900;color:var(--blue);text-transform:uppercase;">' + escapeHtml(q.vn.replace(/~/g, '')) + '</div>' + (q.meaning ? '<div style="margin-top:8px;font-size:14px;color:var(--muted);font-weight:700;">[' + escapeHtml(q.meaning) + ']</div>' : '') + '<div style="margin-top:18px;font-size:12px;color:var(--muted);">Chạm thẻ để lật mặt sau</div></div>' +
-        '<div class="fc-face fc-back"><div style="font-size:22px;font-weight:900;">' + enHtml + '</div>' +
-          '<div style="display:flex;gap:8px;margin-top:16px;">' +
-            '<button class="btn btn-sm btn-yellow" data-act="speakFc" data-acc="UK">UK</button>' +
-            '<button class="btn btn-sm btn-yellow" data-act="speakFc" data-acc="US">US</button>' +
-            '<button class="btn btn-sm ' + (saved ? 'btn-red' : '') + '" data-act="heartFc">' + (saved ? 'ĐÃ LƯU TIM' : 'LƯU KÝ ỨC') + '</button>' +
-          '</div></div></div></div>' +
-    '<div class="grid-2"><button class="btn" data-act="fcNav" data-dir="-1">LÙI BƯỚC</button><button class="btn ' + (ex.idx === ex.qs.length - 1 ? 'btn-green' : 'btn-yellow') + '" data-act="fcNav" data-dir="1">' + (ex.idx === ex.qs.length - 1 ? 'HOÀN THÀNH' : 'TIẾN CÔNG') + '</button></div>';
+  if (ex.subj === 'wordform' || cleanEn.indexOf('|') > -1) {
+    var segs = cleanEn.split('|'), firstW = (segs[0].indexOf(':') > -1 ? segs[0].split(':')[1] : segs[0]).trim();
+    frontTitle = (/^[A-Za-z\s'-]+$/.test(cleanVn) ? cleanVn : firstW).toUpperCase();
+    speakTarget = segs.map(function (s) { return s.indexOf(':') > -1 ? s.split(':')[1].trim() : s.trim(); }).join(', ');
+    backMainHtml = segs.map(function (s) {
+      var p = s.split(':'), pos = p.length > 1 ? p[0].trim().toUpperCase() : 'WORD', wd = (p.length > 1 ? p[1] : p[0]).trim();
+      return '<div style="margin:6px 0;font-size:19px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;"><span style="background:#fff;color:#111;padding:1px 7px;border-radius:5px;font-size:12px;">[' + escapeHtml(pos) + ']</span><span style="color:#fff;">' + escapeHtml(wd) + '</span></div>';
+    }).join('') + '<div style="margin-top:10px;font-size:16px;font-weight:900;color:#facc15;">[' + escapeHtml(cleanVn) + (q.meaning ? (' — ' + escapeHtml(q.meaning)) : '') + ']</div>';
+  } else if (ex.subj === 'prep') {
+    frontTitle = cleanVn.toUpperCase() + ' ___';
+    speakTarget = cleanVn + ' ' + cleanEn;
+    backMainHtml = '<div style="font-size:24px;font-weight:900;color:#fff;">' + escapeHtml(cleanVn) + ' <span style="color:#60a5fa;text-decoration:underline;">' + escapeHtml(cleanEn) + '</span></div>' +
+      (q.meaning ? '<div style="margin-top:10px;font-size:16px;font-weight:900;color:#facc15;">[' + escapeHtml(q.meaning) + ']</div>' : '');
+  } else {
+    frontTitle = cleanEn;
+    backMainHtml = '<div style="font-size:24px;font-weight:900;color:#facc15;">' + escapeHtml(cleanVn) + '</div>' +
+      (q.meaning ? '<div style="margin-top:8px;font-size:14px;color:#cbd5e1;font-weight:700;">[' + escapeHtml(q.meaning) + ']</div>' : '') +
+      (q.examples ? '<div style="margin-top:10px;font-size:12px;color:#93c5fd;font-style:italic;max-width:420px;">"' + escapeHtml(q.examples) + '"</div>' : '');
+  }
+  AppState.fcSpeakText = speakTarget;
+  var heartSvg = saved
+    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'
+    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+
+  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() +
+    '<div class="royal-body" style="background:#FFF8E6;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #111;padding-bottom:8px;margin-bottom:12px;">' +
+        '<button class="btn btn-sm" style="background:#fff;" data-act="exitFc">← RÚT QUÂN</button>' +
+        '<span class="pill" style="background:#111;color:#fff;padding:4px 12px;">Thẻ ' + (ex.idx + 1) + ' / ' + ex.qs.length + '</span>' +
+        '<span style="font-size:12px;font-weight:900;color:#1e3a8a;">' + escapeHtml(ex.unitPart) + '</span></div>' +
+      '<div class="fc-wrap" style="height:370px;max-width:560px;" data-act="flipFc">' +
+        '<div id="s16FcCard" class="fc-card">' +
+          '<div class="fc-face fc-front" style="background:#fff;border-radius:16px;">' +
+            '<div style="font-size:10px;font-weight:900;color:#64748b;letter-spacing:0.6px;margin-bottom:10px;">TIẾNG ANH • ' + escapeHtml(ex.subj.toUpperCase()) + '</div>' +
+            '<div style="font-size:30px;font-weight:900;color:#2563eb;line-height:1.25;">' + escapeHtml(frontTitle) + '</div>' +
+            '<div style="margin-top:20px;border:2px dashed #94a3b8;border-radius:10px;padding:5px 14px;font-size:12px;font-weight:800;color:#475569;">👆 Chạm để lật xem nghĩa Tiếng Việt</div></div>' +
+          '<div class="fc-face fc-back" style="background:#0b0f19;border-radius:16px;justify-content:space-between;padding:18px;">' +
+            '<div style="font-size:10px;font-weight:900;color:#94a3b8;letter-spacing:0.5px;">NGHĨA TIẾNG VIỆT &amp; GHI NHỚ</div>' +
+            '<div style="width:100%;padding:8px 0;">' + backMainHtml + '</div>' +
+            '<div style="width:100%;display:flex;justify-content:space-between;align-items:center;padding-top:8px;">' +
+              '<button class="btn btn-sm" style="width:38px;height:34px;padding:0;background:#fff;border-radius:9px;" data-act="heartFc" title="' + (saved ? 'Đã lưu Hộp Ký Ức' : 'Lưu vào Hộp Ký Ức') + '">' + heartSvg + '</button>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<button class="btn btn-sm btn-yellow" style="background:#fff;color:#111;" data-act="speakFc" data-acc="UK">🇬🇧 UK</button>' +
+                '<button class="btn btn-sm btn-yellow" style="background:#fff;color:#111;" data-act="speakFc" data-acc="US">🇺🇸 US</button>' +
+              '</div></div></div></div></div>' +
+      '<div class="grid-2" style="margin-top:14px;"><button class="btn" style="background:#fff;" data-act="fcNav" data-dir="-1">← LÙI BƯỚC</button><button class="btn ' + (ex.idx === ex.qs.length - 1 ? 'btn-green' : 'btn-yellow') + '" data-act="fcNav" data-dir="1">' + (ex.idx === ex.qs.length - 1 ? 'HOÀN THÀNH ✓' : 'TIẾP TỤC →') + '</button></div>' +
+    '</div></div>';
 }
 
 async function finishFlashcard(exitType) {
@@ -1303,35 +1371,42 @@ async function finishFlashcard(exitType) {
   var flippedCnt = Object.keys(ex.flipped || {}).length;
   if (!exitType && flippedCnt < ex.qs.length) { AppUI.toast('Bạn mới lật ' + flippedCnt + '/' + ex.qs.length + ' thẻ! Hãy lật hết thẻ nhé.'); return; }
   var dur = Math.max(1, Math.round((Date.now() - ex.startMs) / 1000));
-  AppState.exam = null;
-  AppState.screen = 'dashboard'; renderCurrentScreen();
+  AppState.exam = null; AppState.screen = 'dashboard'; renderCurrentScreen();
   try {
     var res = await ApiClient.post({ mode: 'studyAction', action: 'submitFlashcard', studentId: AppState.studentId, txId: 'FC_' + AppState.studentId + '_' + ex.startMs, subject: ex.subj, unitPart: ex.unitPart, totalCount: ex.qs.length, flippedCount: flippedCnt, durationSec: dur, exitType: exitType || '' });
-    if (res && res.status === 'ok') {
-      if (AppState.profile && res.balance !== undefined) AppState.profile.gold = res.balance;
-      AppUI.toast(res.message || 'Đã lưu tiến độ Flashcard!');
-      renderCurrentScreen();
-    }
+    if (res && res.status === 'ok') { if (AppState.profile && res.balance !== undefined) AppState.profile.gold = res.balance; AppUI.toast(res.message || 'Đã lưu tiến độ Flashcard!'); renderCurrentScreen(); }
   } catch (e) { AppUI.toast('Mạng yếu: chưa lưu được tiến độ Flashcard.'); }
 }
 
 function startExamEngine(opts) {
-  _hiddenAt = 0;
+  _awayStartMs = 0; _awayWarnedThisLeave = false;
   var list = opts.qs.slice();
   if (!opts.keepOrder) list.sort(function () { return Math.random() - 0.5; });
   AppState.exam = {
     mode: opts.mode || 'test', subj: opts.subj || 'vocab', unitPart: opts.unitPart || 'Sổ Đen',
     isOfficial: !!opts.isOfficial, isSpy: !!opts.isSpy, isReviewOnly: !!opts.isReviewOnly, healNoLoss: !!opts.healNoLoss, usePhao: !!opts.usePhao,
-    reviewedAll: !!opts.reviewedAll, useKimChung: !!opts.useKimChung,
-    useTrangNguyen: !!opts.useTrangNguyen, hasComboSave: !!opts.hasComboSave, usedComboSave: false,
+    reviewedAll: !!opts.reviewedAll, useKimChung: !!opts.useKimChung, useTrangNguyen: !!opts.useTrangNguyen, hasComboSave: !!opts.hasComboSave, usedComboSave: false,
     timeBoostUsed: 0, eyeLeft: 0, usedEyeSpell: false, loupeUsed: 0, lostCombo: 0,
-    qs: list, idx: 0, correct: 0, wrong: 0, combo: 0, maxCombo: 0, tabWarns: 0,
+    qs: list, idx: 0, correct: 0, wrong: 0, combo: 0, maxCombo: 0, tabWarns: 0, lastWarnMsg: '',
     errorEntries: [], fixedKeys: [], wrongKeys: [], details: [],
     startMs: Date.now(), timeLeft: 30, checking: false, finished: false,
     backupQs: JSON.parse(JSON.stringify(list))
   };
-  AppState.screen = 'exam';
-  renderCurrentScreen();
+  AppState.screen = 'exam'; renderCurrentScreen();
+}
+
+function triggerCheatStrike_(awaySec) {
+  var ex = AppState.exam; if (!ex || ex.finished || ex.isSpy || ex.isReviewOnly || AppState.studentId === 'T11') return;
+  ex.tabWarns++;
+  var secTxt = awaySec.toFixed(1) + 's';
+  ex.lastWarnMsg = '🚨 CẨM Y VỆ PHÁT HIỆN RỜI PHÒNG THI (' + ex.tabWarns + '/3 — rời ' + secTxt + ')! Lần 3 sẽ thu bài 0 điểm & phạt -300V!';
+  if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('ANTI_CHEAT', 'Tab/AltTab strike ' + ex.tabWarns + '/3 (' + secTxt + ')');
+  var wb = document.getElementById('s16CheatBanner');
+  if (wb) wb.innerHTML = '<div class="neo-card" style="background:#dc2626;color:#fef08a;border-color:#111;font-size:12px;font-weight:900;text-align:center;margin-bottom:8px;">' + escapeHtml(ex.lastWarnMsg) + '</div>';
+  var wp = document.getElementById('s16WarnPill');
+  if (wp) { wp.textContent = '⚠️ CẢNH CÁO: ' + ex.tabWarns + '/3'; wp.classList.remove('hidden'); }
+  if (ex.tabWarns >= 3) { AppUI.toast('🚨 CẨM Y VỆ BẮT QUẢ TANG RỜI MÀN HÌNH LẦN 3! THU BÀI 0 ĐIỂM!'); finishExamSession(false); }
+  else { AppUI.toast(ex.lastWarnMsg, 5000); }
 }
 
 function renderExamScreen(root) {
@@ -1342,11 +1417,14 @@ function renderExamScreen(root) {
   ex.timeLeft = parts.length * 30;
   var inv = (AppState.profile && AppState.profile.inventory) || {}, rl = AppState.rules || {};
 
+  var modeBanner = ex.isSpy ? '<div class="neo-card" style="background:linear-gradient(90deg,#3b0764,#6d28d9);color:#fef08a;border-color:#111;text-align:center;font-size:12px;font-weight:900;margin-bottom:8px;">🔮 CHẾ ĐỘ GƯƠNG TIỀN TRI SOI NHÁP — Xem trước 100% đề thật (0 Vàng • Không ghi điểm học bạ)</div>'
+    : (ex.isReviewOnly ? '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#166534;text-align:center;font-size:12px;font-weight:900;margin-bottom:8px;">📚 CHẾ ĐỘ ÔN TẬP KIẾN THỨC HK1 (0 VÀNG • KHÔNG PHẠT SỔ ĐEN)</div>' : '');
+
   var spBtns = [];
   if (ex.mode === 'revenge' && ex.healNoLoss) spBtns.push('<span class="pill" style="background:#dcfce7;color:#166534;">CHỮA LÀNH 0 MẤT MÁU</span>');
   if (ex.useTrangNguyen) spBtns.push('<span class="pill" style="background:#fef08a;color:#9a3412;">CAM KẾT TRẠNG NGUYÊN</span>');
   var elixM = (AppState.profile && AppState.profile.farmState && (parseInt(AppState.profile.farmState.elixirUntil, 10) || 0) > Date.now()) ? Math.ceil((AppState.profile.farmState.elixirUntil - Date.now()) / 60000) : 0;
-  if (elixM > 0 && ex.isOfficial) spBtns.push('<span class="pill" style="background:#16a34a;color:#fff;">🍵 TỤ KHÍ: ' + elixM + ' PHÚT</span>');
+  if (elixM > 0 && ex.isOfficial) spBtns.push('<span class="pill" style="background:#16a34a;color:#fff;">🍵 TỤ KHÍ: ' + elixM + 'P</span>');
   if (!ex.isOfficial && (inv.LOUPE || 0) > (ex.loupeUsed || 0)) spBtns.push('<button class="btn btn-sm btn-green" data-act="useLoupe">🔍 KÍNH LÚP (x' + ((inv.LOUPE || 0) - (ex.loupeUsed || 0)) + ')</button>');
   if ((inv.SP_THO3 || 0) > ex.timeBoostUsed && ex.timeBoostUsed < 2) spBtns.push('<button class="btn btn-sm btn-yellow" data-act="useTimeBoost">+' + (rl.SP_THO3_ADD_SEC || 45) + 'S (x' + ((inv.SP_THO3 || 0) - ex.timeBoostUsed) + ')</button>');
   if (!ex.isOfficial && (ex.eyeLeft > 0 || (inv.SP_THUY2 || 0) > 0)) spBtns.push('<button class="btn btn-sm btn-blue" data-act="useEye">THIÊN NHÃN' + (ex.eyeLeft > 0 ? (' (' + ex.eyeLeft + ')') : '') + '</button>');
@@ -1359,40 +1437,56 @@ function renderExamScreen(root) {
     return '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"><b style="min-width:58px;font-size:12px;color:var(--blue);">' + escapeHtml(lb) + '</b><input class="inp exam-inp" data-ans="' + escapeHtml(ans) + '" data-pos="' + escapeHtml(lb) + '"' + roAttr + ' placeholder="Gõ đáp án..."></div>';
   }).join('') : '<input class="inp exam-inp" data-ans="' + escapeHtml(String(q.en || '').replace(/[\*~]/g, '').trim()) + '"' + roAttr + ' placeholder="Gõ đáp án Tiếng Anh...">';
 
-  root.innerHTML =
-    '<div class="top-bar"><button class="btn btn-sm btn-red" data-act="surrender">ĐẦU HÀNG</button><span class="pill" style="background:#111;color:#fff;">Câu ' + (ex.idx + 1) + '/' + ex.qs.length + ' | Combo: ' + ex.combo + '</span><span id="s16Timer" class="timer-pill">' + ex.timeLeft + 's</span></div>' +
-    '<div id="s16HotTimeBox" style="text-align:center;margin-bottom:6px;"></div>' +
-    (spBtns.length ? '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;">' + spBtns.join('') + '</div>' : '') +
-    '<div class="neo-card" style="text-align:center;">' +
-      '<div style="font-size:21px;font-weight:900;color:var(--blue);text-transform:uppercase;">' + escapeHtml(String(q.vn || '').replace(/[\*~]/g, '')) + '</div>' +
-      '<div id="s16SubHint" style="font-size:12px;color:var(--muted);font-weight:700;margin:4px 0 12px 0;">' + (q.meaning ? '[' + escapeHtml(q.meaning) + ']' : '') + '</div>' +
-      '<div id="s16InpBox">' + inpHtml + '</div>' +
-      '<button id="s16BtnCheck" class="btn btn-green" style="width:100%;margin-top:10px;padding:13px;" data-act="checkAns">HẠ BÚT ĐIỂM NHÃN</button>' +
-    '</div><div id="s16ExamFb"></div>';
+  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_('<span class="pill" style="background:#111;color:#facc15;">' + escapeHtml(ex.unitPart) + '</span>') +
+    '<div class="royal-body" style="background:#FFF8E6;">' + modeBanner +
+      '<div id="s16CheatBanner">' + (ex.lastWarnMsg ? '<div class="neo-card" style="background:#dc2626;color:#fef08a;border-color:#111;font-size:12px;font-weight:900;text-align:center;margin-bottom:8px;">' + escapeHtml(ex.lastWarnMsg) + '</div>' : '') + '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:2.5px solid #111;padding-bottom:8px;margin-bottom:10px;">' +
+        '<button class="btn btn-sm btn-red" data-act="surrender">' + (ex.isSpy ? 'XONG SOI NHÁP' : 'ĐẦU HÀNG') + '</button>' +
+        '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;"><span class="pill" style="background:#111;color:#fff;">Câu ' + (ex.idx + 1) + '/' + ex.qs.length + ' | Combo: ' + ex.combo + '</span>' +
+        '<span id="s16WarnPill" class="pill ' + (ex.tabWarns ? '' : 'hidden') + '" style="background:#dc2626;color:#fff;">⚠️ CẢNH CÁO: ' + ex.tabWarns + '/3</span></div>' +
+        '<span id="s16Timer" class="timer-pill">' + ex.timeLeft + 's</span></div>' +
+      '<div id="s16HotTimeBox" style="text-align:center;margin-bottom:6px;"></div>' +
+      (spBtns.length ? '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;">' + spBtns.join('') + '</div>' : '') +
+      '<div class="neo-card" style="text-align:center;background:#fff;">' +
+        '<div style="font-size:22px;font-weight:900;color:var(--blue);text-transform:uppercase;">' + escapeHtml(String(q.vn || '').replace(/[\*~]/g, '')) + '</div>' +
+        '<div id="s16SubHint" style="font-size:12px;color:var(--muted);font-weight:700;margin:4px 0 12px 0;">' + (q.meaning ? '[' + escapeHtml(q.meaning) + ']' : '') + '</div>' +
+        '<div id="s16InpBox">' + inpHtml + '</div>' +
+        '<button id="s16BtnCheck" class="btn btn-green" style="width:100%;margin-top:10px;padding:13px;" data-act="checkAns">HẠ BÚT ĐIỂM NHÃN</button>' +
+      '</div><div id="s16ExamFb"></div>' +
+    '</div></div>';
 
   var firstInp = root.querySelector('.exam-inp');
   if (firstInp) { if (AppState.liteMode) firstInp.focus(); else openVK(firstInp); }
 
   clearExamTimer();
   _examTimerId = setInterval(function () {
-    if (!AppState.exam || AppState.exam.checking) return;
-    AppState.exam.timeLeft--;
+    var cur = AppState.exam; if (!cur || cur.finished) return;
+    if (!cur.isSpy && !cur.isReviewOnly && AppState.studentId !== 'T11') {
+      var minMs = Math.max(2500, Math.round(getRuleNum('TAB_AWAY_MIN_SEC', 4.5) * 1000));
+      var awayNow = document.hidden || (window.innerWidth >= 900 && typeof document.hasFocus === 'function' && !document.hasFocus());
+      if (awayNow) {
+        if (!_awayStartMs) { _awayStartMs = Date.now(); _awayWarnedThisLeave = false; }
+        else if (!_awayWarnedThisLeave && (Date.now() - _awayStartMs) >= minMs) { _awayWarnedThisLeave = true; triggerCheatStrike_((Date.now() - _awayStartMs) / 1000); }
+      } else { _awayStartMs = 0; _awayWarnedThisLeave = false; }
+    }
+    if (cur.checking) return;
+    cur.timeLeft--;
     var tEl = document.getElementById('s16Timer');
-    if (tEl) { tEl.textContent = AppState.exam.timeLeft + 's'; tEl.classList.toggle('urgent', AppState.exam.timeLeft <= 8); }
-    if (AppState.exam.timeLeft === 8 && !AppState.exam.isSpy && !AppState.exam.isReviewOnly) {
+    if (tEl) { tEl.textContent = cur.timeLeft + 's'; tEl.classList.toggle('urgent', cur.timeLeft <= 8); }
+    if (cur.timeLeft === 8 && !cur.isSpy && !cur.isReviewOnly) {
       var hb = document.getElementById('s16HotTimeBox');
       if (hb && !hb.innerHTML) {
         var upT = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(getRuleNum('UPSALE_TIME_COST', 2500), true, false).finalPrice : getRuleNum('UPSALE_TIME_COST', 2500);
         hb.innerHTML = '<button class="btn btn-sm btn-red" data-act="examHotUpsale" data-uid="UPSALE_TIME">⚡ SẮP HẾT GIỜ! BƠM NGAY +45S (' + fmtGold(upT) + 'V)</button>';
       }
     }
-    if (AppState.exam.timeLeft <= 0) { clearExamTimer(); checkExamAnswer(true); }
+    if (cur.timeLeft <= 0) { clearExamTimer(); checkExamAnswer(true); }
   }, 1000);
 }
 
 function checkExamAnswer(isTimeout) {
   var ex = AppState.exam; if (!ex || ex.checking) return;
-  ex.checking = true; clearExamTimer(); closeVK();
+  ex.checking = true; closeVK();
   var q = ex.qs[ex.idx], inps = Array.prototype.slice.call(document.querySelectorAll('.exam-inp'));
   var allOk = !isTimeout, wrongNotes = [];
   inps.forEach(function (inp) {
@@ -1401,17 +1495,13 @@ function checkExamAnswer(isTimeout) {
     inp.style.borderColor = ok ? '#16a34a' : '#ef4444';
     if (!ok) { allOk = false; wrongNotes.push('Gõ: ' + (isTimeout ? '(Hết giờ)' : (inp.value || '(Trống)')) + ' => Đúng: ' + exp); }
   });
-
-  var cleanKey = String(q.vn || '').replace(/[\*~]/g, '').trim().toLowerCase();
+  var cleanKey = String(q.vn || '').replace(/[\*~]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
   var fb = document.getElementById('s16ExamFb'), btn = document.getElementById('s16BtnCheck');
   if (allOk) {
-    ex.correct++; ex.combo++; if (ex.combo > ex.maxCombo) ex.maxCombo = ex.combo;
-    ex.fixedKeys.push(cleanKey);
+    ex.correct++; ex.combo++; if (ex.combo > ex.maxCombo) ex.maxCombo = ex.combo; ex.fixedKeys.push(cleanKey);
     fb.innerHTML = '<div class="neo-card" style="background:#dcfce7;border-color:#16a34a;color:#166534;font-weight:900;">CHÍNH XÁC! Combo hiện tại: ' + ex.combo + '</div>';
   } else {
-    ex.wrong++;
-    var savedCombo = false;
-    var prevCombo = ex.combo;
+    ex.wrong++; var savedCombo = false, prevCombo = ex.combo;
     if (ex.hasComboSave && ex.combo > 0) { ex.hasComboSave = false; ex.usedComboSave = true; savedCombo = true; }
     else { if (prevCombo >= 6) ex.lostCombo = prevCombo; ex.combo = 0; }
     ex.wrongKeys.push(cleanKey);
@@ -1430,7 +1520,7 @@ function checkExamAnswer(isTimeout) {
     fb.innerHTML = '<div class="neo-card" style="background:#fef2f2;border-color:#ef4444;color:#b91c1c;font-weight:800;">' + (isTimeout ? 'HẾT GIỜ!' : 'CHƯA ĐÚNG!') + '<div style="margin-top:5px;color:#111;">' + escapeHtml(wrongNotes.join(' | ')) + '</div>' + (savedCombo ? '<div style="color:#c2410c;margin-top:4px;">Hỏa Phụng Liên Trảm đã giữ nguyên chuỗi Combo!</div>' : '') + upHtml + '</div>';
   }
   ex.idx++;
-  btn.textContent = ex.idx < ex.qs.length ? 'CÂU TIẾP THEO' : 'NỘP BÀI & CHỐT ĐIỂM';
+  btn.textContent = ex.idx < ex.qs.length ? 'CÂU TIẾP THEO →' : 'NỘP BÀI & CHỐT ĐIỂM';
   btn.className = 'btn ' + (allOk ? 'btn-green' : 'btn-red');
   btn.setAttribute('data-act', 'nextExamQ');
 }
@@ -1444,30 +1534,30 @@ async function finishExamSession(isSurrender) {
     AppState.screen = 'result'; renderCurrentScreen(); return;
   }
   var payload = (ex.mode === 'revenge') ? {
-    mode: 'studyAction', action: 'submitRevenge', studentId: AppState.studentId,
-    txId: 'REV_' + AppState.studentId + '_' + ex.startMs,
-    fixedKeys: ex.fixedKeys, wrongKeys: ex.wrongKeys, durationSec: durSec,
-    reviewedAll: ex.reviewedAll, usePhao: ex.usePhao, useKimChung: ex.useKimChung,
-    usedEyeSpell: ex.usedEyeSpell, timeBoostUsed: ex.timeBoostUsed, loupeUsed: ex.loupeUsed || 0
+    mode: 'studyAction', action: 'submitRevenge', studentId: AppState.studentId, txId: 'REV_' + AppState.studentId + '_' + ex.startMs,
+    fixedKeys: ex.fixedKeys, wrongKeys: ex.wrongKeys, durationSec: durSec, tabWarnings: ex.tabWarns, surrender: !!isSurrender,
+    reviewedAll: ex.reviewedAll, usePhao: ex.usePhao, useKimChung: ex.useKimChung, usedEyeSpell: ex.usedEyeSpell, timeBoostUsed: ex.timeBoostUsed, loupeUsed: ex.loupeUsed || 0
   } : {
-    mode: 'studyAction', action: 'submitTest', studentId: AppState.studentId,
-    txId: 'TST_' + AppState.studentId + '_' + ex.startMs,
-    subject: ex.subj, unitPart: ex.unitPart, isOfficial: ex.isOfficial,
-    totalCount: ex.qs.length, correctCount: ex.correct, maxCombo: ex.maxCombo,
-    tabWarnings: ex.tabWarns, surrender: !!isSurrender, durationSec: durSec,
-    errorEntries: ex.errorEntries, fixedKeys: ex.fixedKeys,
-    useTrangNguyen: ex.useTrangNguyen, usedComboSave: ex.usedComboSave,
-    usedEyeSpell: ex.usedEyeSpell, timeBoostUsed: ex.timeBoostUsed, loupeUsed: ex.loupeUsed || 0
+    mode: 'studyAction', action: 'submitTest', studentId: AppState.studentId, txId: 'TST_' + AppState.studentId + '_' + ex.startMs,
+    subject: ex.subj, unitPart: ex.unitPart, isOfficial: ex.isOfficial, totalCount: ex.qs.length, correctCount: ex.correct,
+    maxCombo: ex.maxCombo, tabWarnings: ex.tabWarns, surrender: !!isSurrender, durationSec: durSec, errorEntries: ex.errorEntries,
+    fixedKeys: ex.fixedKeys, useTrangNguyen: ex.useTrangNguyen, usedComboSave: ex.usedComboSave, usedEyeSpell: ex.usedEyeSpell,
+    timeBoostUsed: ex.timeBoostUsed, loupeUsed: ex.loupeUsed || 0
   };
   await submitExamPayloadToServer(payload);
 }
 
 async function submitExamPayloadToServer(payload) {
   DraftExamStore.save(payload);
-  AppUI.toast('Đang gửi bài lên máy chủ chấm điểm & chốt Vàng chuẩn...');
+  var root = document.getElementById('s16MainView');
+  if (root) root.innerHTML = '<div class="royal-frame">' + buildStudyFrameHead_() + '<div class="royal-body" style="text-align:center;padding:38px 16px;background:#fff;"><div style="font-size:40px;margin-bottom:8px;">⏳</div><div style="font-size:17px;font-weight:900;color:#1e3a8a;">ĐANG CHẤM BÀI &amp; LƯU KẾT QUẢ LÊN MÁY CHỦ...</div><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:6px;">Vui lòng chờ 2–4 giây nhé!</div></div></div>';
   try {
-    var res = await ApiClient.post(payload);
-    if (!res || res.status !== 'ok') { AppUI.toast((res && res.message) || 'Lỗi nộp bài — Bài vẫn được lưu nháp!'); return; }
+    var res = await ApiClient.post(payload, 35000);
+    if (!res || res.status !== 'ok') {
+      if (AppState.exam) AppState.exam.finished = false;
+      await AppUI.alert('LỖI NỘP BÀI', (res && res.message) || 'Máy chủ chưa xác nhận — Bài vẫn được lưu nháp an toàn!');
+      AppState.screen = 'dashboard'; renderCurrentScreen(); return;
+    }
     DraftExamStore.clear();
     if (AppState.profile) {
       if (res.balance !== undefined) AppState.profile.gold = res.balance;
@@ -1476,12 +1566,11 @@ async function submitExamPayloadToServer(payload) {
       if (res.farmState) AppState.profile.farmState = res.farmState;
     }
     if (!AppState.exam) AppState.exam = { details: [], unitPart: payload.unitPart || 'Sổ Đen', subj: payload.subject || 'revenge', qs: [] };
-    AppState.exam.serverRes = res;
-    AppState.screen = 'result';
-    renderCurrentScreen();
+    AppState.exam.serverRes = res; AppState.screen = 'result'; renderCurrentScreen();
     ApiClient.get('getPvpState', { studentId: AppState.studentId }).then(function (pv) { if (pv && pv.status === 'ok') AppState.pvpState = pv; }).catch(function () {});
   } catch (e) {
-    AppUI.alert('MẠNG ĐANG YẾU', 'Bài làm của bạn đã được lưu nháp an toàn! Hãy đợi có mạng rồi bấm GỬI LẠI ở Sảnh Chính.', 'ĐÃ HIỂU');
+    if (AppState.exam) AppState.exam.finished = false;
+    await AppUI.alert('MẠNG ĐANG YẾU', 'Bài làm của bạn đã được lưu nháp an toàn! Hãy đợi có mạng rồi bấm GỬI LẠI ở Sảnh Chính.', 'ĐÃ HIỂU');
     AppState.screen = 'dashboard'; renderCurrentScreen();
   }
 }
@@ -1492,107 +1581,67 @@ function renderResultScreen(root) {
   var errHtml = (ex.details && ex.details.length) ? ex.details.map(function (d, i) {
     return '<div style="padding:6px 0;border-bottom:1px dashed #fca5a5;"><b>Câu ' + (i + 1) + ' (' + escapeHtml(d.vn) + '):</b> ' + escapeHtml(d.note) + '</div>';
   }).join('') : '<div style="color:#16a34a;font-weight:900;">Hoàn hảo, không có lỗi sai nào!</div>';
+  var extraBtns = r.isSpy ? '<button class="btn btn-yellow" style="width:100%;margin-bottom:8px;" data-act="promoteFromSpy">🚀 TIẾN VÀO THI THẬT TÍNH VÀNG</button>'
+    : '<button class="btn btn-blue" style="width:100%;margin-bottom:8px;" data-act="copyZaloRes">📋 COPY BÁO CÁO GỬI ZALO PHỤ HUYNH</button>';
 
-  var extraBtns = r.isSpy ? '<button class="btn btn-yellow" style="width:100%;margin-bottom:8px;" data-act="promoteFromSpy">TIẾN VÀO THI THẬT TÍNH VÀNG</button>' :
-    '<button class="btn btn-blue" style="width:100%;margin-bottom:8px;" data-act="copyZaloRes">COPY BÁO CÁO GỬI ZALO PHỤ HUYNH</button>';
-
-  root.innerHTML =
-    '<div class="neo-card" style="text-align:center;">' +
-      '<h2 style="margin:0 0 8px 0;">KẾT QUẢ KHẢO HẠCH</h2>' +
-      '<div style="font-size:46px;font-weight:900;color:' + (sc >= 8 ? '#16a34a' : (sc >= 5 ? '#d97706' : '#dc2626')) + ';">' + sc + '/10</div>' +
-      '<div style="font-size:16px;font-weight:900;color:#b45309;margin:6px 0;">BIẾN ĐỘNG VÍ (MÁY CHỦ): ' + (r.goldDelta >= 0 ? '+' : '') + fmtGold(r.goldDelta || 0) + ' VÀNG</div>' +
-      (r.reviewOnly ? '<div class="pill" style="background:#ccfbf1;color:#0f766e;">CHẾ ĐỘ ÔN TẬP HK1 (0 VÀNG — KHÔNG PHẠT SỔ ĐEN)</div> ' : '') +
-      (r.earlyBird > 0 ? '<div class="pill" style="background:#dcfce7;color:#166534;">THƯỞNG EARLY BIRD +' + fmtGold(r.earlyBird) + 'V!</div> ' : '') +
-      (r.tnBonus > 0 ? '<div class="pill" style="background:#fef08a;color:#9a3412;">TRẠNG NGUYÊN +' + fmtGold(r.tnBonus) + 'V!</div> ' : '') +
-      (r.elixirBonus > 0 ? '<div class="pill" style="background:#dcfce7;color:#166534;">🍵 LINH ĐAN TỤ KHÍ +' + fmtGold(r.elixirBonus) + 'V!</div> ' : '') +
-      (r.petDelta ? ('<div class="pill" style="background:' + (r.petDelta > 0 ? '#dbeafe;color:#1e40af;' : '#fee2e2;color:#b91c1c;') + '">🐾 LINH VỆ SĨ ' + (r.petDelta > 0 ? '+' : '') + fmtGold(r.petDelta) + 'V</div>') : '') +
-      '<div style="text-align:left;margin-top:14px;background:#f8fafc;border:2px solid #111;border-radius:8px;padding:10px;font-size:13px;">' + errHtml + '</div>' +
-    '</div>' + extraBtns +
-    '<button class="btn btn-dark" style="width:100%;" data-act="goDash">VỀ SẢNH CHÍNH</button>';
+  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() +
+    '<div class="royal-body" style="background:#FFF8E6;">' +
+      '<div class="neo-card" style="text-align:center;background:#fff;">' +
+        '<h2 style="margin:0 0 8px 0;">' + (r.isSpy ? '🔮 KẾT QUẢ SOI NHÁP GƯƠNG TIỀN TRI' : '🏆 KẾT QUẢ KHẢO HẠCH') + '</h2>' +
+        '<div style="font-size:48px;font-weight:900;color:' + (sc >= 8 ? '#16a34a' : (sc >= 5 ? '#d97706' : '#dc2626')) + ';">' + sc + '/10</div>' +
+        '<div style="font-size:16px;font-weight:900;color:#b45309;margin:6px 0;">BIẾN ĐỘNG VÍ (MÁY CHỦ): ' + (r.goldDelta >= 0 ? '+' : '') + fmtGold(r.goldDelta || 0) + ' VÀNG</div>' +
+        (r.secStatus && r.secStatus !== 'OK' ? '<div class="pill" style="background:#fee2e2;color:#b91c1c;">TRẠNG THÁI AN NINH: ' + escapeHtml(r.secStatus) + '</div> ' : '') +
+        (r.reviewOnly ? '<div class="pill" style="background:#ccfbf1;color:#0f766e;">CHẾ ĐỘ ÔN TẬP HK1 (0 VÀNG — KHÔNG PHẠT SỔ ĐEN)</div> ' : '') +
+        (r.earlyBird > 0 ? '<div class="pill" style="background:#dcfce7;color:#166534;">THƯỞNG EARLY BIRD +' + fmtGold(r.earlyBird) + 'V!</div> ' : '') +
+        (r.tnBonus > 0 ? '<div class="pill" style="background:#fef08a;color:#9a3412;">TRẠNG NGUYÊN +' + fmtGold(r.tnBonus) + 'V!</div> ' : '') +
+        (r.elixirBonus > 0 ? '<div class="pill" style="background:#dcfce7;color:#166534;">🍵 LINH ĐAN TỤ KHÍ +' + fmtGold(r.elixirBonus) + 'V!</div> ' : '') +
+        (r.petDelta ? ('<div class="pill" style="background:' + (r.petDelta > 0 ? '#dbeafe;color:#1e40af;' : '#fee2e2;color:#b91c1c;') + '">🐾 LINH VỆ SĨ ' + (r.petDelta > 0 ? '+' : '') + fmtGold(r.petDelta) + 'V</div>') : '') +
+        '<div style="text-align:left;margin-top:14px;background:#f8fafc;border:2px solid #111;border-radius:8px;padding:10px;font-size:13px;">' + errHtml + '</div>' +
+      '</div>' + extraBtns +
+      '<button class="btn btn-dark" style="width:100%;" data-act="goDash">🏠 VỀ SẢNH CHÍNH</button>' +
+    '</div></div>';
 }
 
-function openVK(inp) {
-  if (AppState.liteMode) return;
-  AppState.activeVKInput = inp;
-  var p = document.getElementById('s16VK'); if (p) p.classList.add('open');
-}
-function closeVK() {
-  AppState.activeVKInput = null;
-  var p = document.getElementById('s16VK'); if (p) p.classList.remove('open');
-}
+function openVK(inp) { if (AppState.liteMode) return; AppState.activeVKInput = inp; var p = document.getElementById('s16VK'); if (p) p.classList.add('open'); }
+function closeVK() { AppState.activeVKInput = null; var p = document.getElementById('s16VK'); if (p) p.classList.remove('open'); }
 function maskHintFE(raw) {
   var w = String(raw || '').replace(/[\*~]/g, '').split('(')[0].split('/')[0].trim();
-  if (w.length <= 2) return w.charAt(0) + '_';
-  return w.charAt(0) + ' ' + new Array(Math.max(1, w.length - 2)).fill('_').join(' ') + ' ' + w.charAt(w.length - 1) + ' (' + w.length + ' chữ)';
+  return w.length <= 2 ? (w.charAt(0) + '_') : (w.charAt(0) + ' ' + new Array(Math.max(1, w.length - 2)).fill('_').join(' ') + ' ' + w.charAt(w.length - 1) + ' (' + w.length + ' chữ)');
 }
-
-// CHONG GIAN LAN AN TOAN: CHI TINH ROI MAN HINH KHI HIDDEN > 2.5 GIAY (0 WINDOW.BLUR)
 document.addEventListener('visibilitychange', function () {
   var ex = AppState.exam;
-  if (!ex || AppState.screen !== 'exam' || ex.finished || ex.isSpy || ex.isReviewOnly || ex.checking || AppState.studentId === 'T11') return;
+  if (!ex || AppState.screen !== 'exam' || ex.finished || ex.isSpy || ex.isReviewOnly || AppState.studentId === 'T11') return;
   var minMs = Math.max(2500, Math.round(getRuleNum('TAB_AWAY_MIN_SEC', 4.5) * 1000));
-  if (document.hidden) { _hiddenAt = Date.now(); }
-  else if (_hiddenAt > 0) {
-    var awayMs = Date.now() - _hiddenAt; _hiddenAt = 0;
-    if (awayMs >= minMs) {
-      ex.tabWarns++;
-      if (ex.tabWarns >= 3) { AppUI.toast('Rời màn hình quá ' + (minMs / 1000) + ' giây lần thứ 3! Thu bài 0 điểm!'); finishExamSession(false); }
-      else { AppUI.toast('Cảnh cáo rời màn hình (' + ex.tabWarns + '/3 — ' + (awayMs / 1000).toFixed(1) + 's). Lần 3 sẽ thu bài 0 điểm!'); }
-    }
+  if (document.hidden) { if (!_awayStartMs) { _awayStartMs = Date.now(); _awayWarnedThisLeave = false; } }
+  else if (_awayStartMs > 0) {
+    var awayMs = Date.now() - _awayStartMs;
+    if (!_awayWarnedThisLeave && awayMs >= minMs) triggerCheatStrike_(awayMs / 1000);
+    _awayStartMs = 0; _awayWarnedThisLeave = false;
   }
 });
-// =========================================================================
-// SA TRUONG VO LAM 2 BUOC CHUAN GIAO DIEN APP CU (TANG KINH CAC + LOI DAI -> CHON UNIT U1..U12)
-// =========================================================================
+
 function renderArenaScreen(root) {
   var step = AppState.arenaStep || 'menu';
-  var pv = AppState.pvpState || {}, dc = AppState.dashboardCache || {};
-  var tkParts = [];
-  (pv.tickerMsgs || []).forEach(function (m) { tkParts.push('[LOA PHƯỜNG • ' + m.senderName + ']: ' + m.msg); });
-  (dc.tuHuyet || []).forEach(function (t) { tkParts.push(t); });
-  var tkText = tkParts.length ? tkParts.join('   ⚡   ') : 'Chúc các sĩ tử Học Kỳ 2 học thật mượt, đạt trọn 10 điểm!';
-  var headBar = '<div class="ticker-bar"><div class="ticker-inner">' + escapeHtml(tkText) + '</div></div>' +
-    '<div class="royal-header" style="flex-wrap:nowrap;padding:8px 14px;">' +
-      '<div style="display:flex;align-items:center;gap:10px;">' +
-        '<button class="btn btn-sm" style="width:34px;height:30px;padding:0;font-size:17px;border-radius:8px;background:#fff;color:#111;" data-act="goDash" title="Về Sảnh Chính">🏠</button>' +
-        '<div><div style="font-size:17px;font-weight:900;line-height:1.1;">TRẢ BÀI CHỮA LÀNH</div><div style="font-size:11px;font-weight:800;color:#b91c1c;font-style:italic;">Dò từ không quạu, Gia đạo bình an</div></div>' +
-      '</div>' +
-      '<div style="text-align:right;line-height:1.15;"><div style="font-size:11px;font-weight:900;color:#111;">MR. TIẾN</div><div style="font-size:10px;font-weight:900;color:#dc2626;">BAIGIAIDENROI.COM</div></div>' +
-    '</div>';
-
   if (step === 'menu') {
     var bodyMenu =
-      '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:3px solid #111;margin-bottom:16px;">' +
-        '<div style="font-size:17px;font-weight:900;color:#2563eb;">♞ SA TRƯỜNG VÕ LÂM</div>' +
-        '<button class="btn btn-sm" style="width:34px;height:32px;padding:0;font-size:16px;background:#fff;color:#111;" data-act="goDash" title="Đóng về Sảnh">×</button>' +
-      '</div>' +
-      '<div style="background:#fff;border:3.5px solid #facc15;border-radius:14px;box-shadow:6px 6px 0 #facc15;padding:18px 14px;margin-bottom:18px;text-align:center;">' +
-        '<div style="font-size:18px;font-weight:900;color:#9a3412;letter-spacing:0.4px;">TÀNG KINH CÁC</div>' +
-        '<div style="font-size:12px;font-weight:700;color:#475569;margin:3px 0 14px 0;">(Lật thẻ lĩnh ngộ võ công)</div>' +
-        '<div class="grid-3">' +
-          '<button class="btn" style="background:#fffbeb;color:#111;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="learn" data-subj="wordform">WORD FORM</button>' +
-          '<button class="btn" style="background:#fffbeb;color:#111;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="learn" data-subj="vocab">VOCAB</button>' +
-          '<button class="btn" style="background:#fffbeb;color:#111;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="learn" data-subj="prep">PREP</button>' +
-        '</div></div>' +
-      '<div style="background:#fff;border:3.5px solid #ef4444;border-radius:14px;box-shadow:6px 6px 0 #ef4444;padding:18px 14px;text-align:center;">' +
-        '<div style="font-size:18px;font-weight:900;color:#b91c1c;letter-spacing:0.4px;">LÔI ĐÀI QUYẾT TỬ</div>' +
-        '<div style="font-size:12px;font-weight:700;color:#475569;margin:3px 0 14px 0;">(Huyết chiến leo Bảng vàng)</div>' +
-        '<div class="grid-3">' +
-          '<button class="btn btn-red" style="background:#ff4d6d;color:#fff;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="test" data-subj="wordform">TEST WF</button>' +
-          '<button class="btn btn-red" style="background:#ff4d6d;color:#fff;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="test" data-subj="vocab">TEST VOCAB</button>' +
-          '<button class="btn btn-red" style="background:#ff4d6d;color:#fff;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="test" data-subj="prep">TEST PREP</button>' +
-        '</div></div>';
-    root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + headBar + '<div class="royal-body" style="background:#fff;">' + bodyMenu + '</div></div>';
+      '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:3px solid #111;margin-bottom:16px;"><div style="font-size:17px;font-weight:900;color:#2563eb;">♞ SA TRƯỜNG VÕ LÂM</div><button class="btn btn-sm" style="width:34px;height:32px;padding:0;font-size:16px;background:#fff;color:#111;" data-act="goDash">×</button></div>' +
+      '<div style="background:#fff;border:3.5px solid #facc15;border-radius:14px;box-shadow:6px 6px 0 #facc15;padding:18px 14px;margin-bottom:18px;text-align:center;"><div style="font-size:18px;font-weight:900;color:#9a3412;">TÀNG KINH CÁC</div><div style="font-size:12px;font-weight:700;color:#475569;margin:3px 0 14px 0;">(Lật thẻ lĩnh ngộ võ công — Mặt trước Tiếng Anh)</div><div class="grid-3">' +
+        '<button class="btn" style="background:#fffbeb;color:#111;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="learn" data-subj="wordform">WORD FORM</button>' +
+        '<button class="btn" style="background:#fffbeb;color:#111;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="learn" data-subj="vocab">VOCAB</button>' +
+        '<button class="btn" style="background:#fffbeb;color:#111;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="learn" data-subj="prep">PREP</button></div></div>' +
+      '<div style="background:#fff;border:3.5px solid #ef4444;border-radius:14px;box-shadow:6px 6px 0 #ef4444;padding:18px 14px;text-align:center;"><div style="font-size:18px;font-weight:900;color:#b91c1c;">LÔI ĐÀI QUYẾT TỬ</div><div style="font-size:12px;font-weight:700;color:#475569;margin:3px 0 14px 0;">(Huyết chiến leo Bảng vàng)</div><div class="grid-3">' +
+        '<button class="btn btn-red" style="background:#ff4d6d;color:#fff;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="test" data-subj="wordform">TEST WF</button>' +
+        '<button class="btn btn-red" style="background:#ff4d6d;color:#fff;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="test" data-subj="vocab">TEST VOCAB</button>' +
+        '<button class="btn btn-red" style="background:#ff4d6d;color:#fff;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="test" data-subj="prep">TEST PREP</button></div></div>';
+    root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() + '<div class="royal-body" style="background:#fff;">' + bodyMenu + '</div></div>';
     return;
   }
-
   var selS = AppState.arenaSubj || 'vocab', selM = AppState.arenaMode || 'learn', semU = AppState.semesterStartUnit || 7;
   var subLabel = { vocab: 'VOCAB', wordform: 'WORD FORM', prep: 'PREP', grammar: 'NGỮ PHÁP (GRAMMAR)' }[selS] || selS.toUpperCase();
   var titleTxt = selS === 'grammar' ? 'LUẬN KIẾM NGỮ PHÁP (GRAMMAR)' : ((selM === 'learn' ? 'ÔN TẬP ' : 'THỰC CHIẾN TEST ') + subLabel);
   var unitBtns = '';
   for (var u = 1; u <= 12; u++) {
-    var isOld = u < semU, isOpen = u <= AppState.maxUnit;
-    var parts = selS === 'grammar' ? [0] : [1, 2];
+    var isOld = u < semU, isOpen = u <= AppState.maxUnit, parts = selS === 'grammar' ? [0] : [1, 2];
     parts.forEach(function (pt) {
       var lbl = pt ? ('U' + u + ' - P' + pt) : ('UNIT ' + u);
       if (isOpen) {
@@ -1603,19 +1652,14 @@ function renderArenaScreen(root) {
       }
     });
   }
-  var bodyUnits =
-    '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:2.5px solid #111;margin-bottom:12px;">' +
-      '<div style="font-size:15px;font-weight:900;color:#111;">' + escapeHtml(titleTxt) + '</div>' +
-      '<button class="btn btn-sm" style="width:34px;height:32px;padding:0;font-size:16px;background:#fff;color:#111;" data-act="arenaBack" title="Quay lại Sa Trường">×</button>' +
-    '</div>' +
+  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() + '<div class="royal-body" style="background:#fff;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:2.5px solid #111;margin-bottom:12px;"><div style="font-size:15px;font-weight:900;color:#111;">' + escapeHtml(titleTxt) + '</div><button class="btn btn-sm" style="width:34px;height:32px;padding:0;font-size:16px;background:#fff;color:#111;" data-act="arenaBack">×</button></div>' +
     '<div style="font-size:11.5px;font-weight:800;margin-bottom:12px;padding:7px 10px;border:2px dashed #2563eb;border-radius:8px;background:#eff6ff;color:#1e3a8a;">📌 <b>HK1 (U1–U' + Math.max(1, semU - 1) + ', nền trắng):</b> Ôn tập tự do <b>0 Vàng</b>, không phạt Sổ Đen • <b>HK2 (Từ Unit ' + semU + ' ★):</b> Tính Vàng &amp; Early Bird!</div>' +
-    '<div class="grid-4">' + unitBtns + '</div>';
-  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + headBar + '<div class="royal-body" style="background:#fff;">' + bodyUnits + '</div></div>';
+    '<div class="grid-4">' + unitBtns + '</div></div></div>';
 }
 
 function getQuestionsForUnit(subj, unit, part) {
-  var list = (AppState.bank && AppState.bank[subj + '_U' + unit]) || [];
-  if (!list.length) return [];
+  var list = (AppState.bank && AppState.bank[subj + '_U' + unit]) || []; if (!list.length) return [];
   var explicit = list.filter(function (x) { return Number(x.part) === Number(part); });
   if (part > 0 && explicit.length) return explicit.slice();
   if (part === 1 || part === 2) { var mid = Math.ceil(list.length / 2); return part === 1 ? list.slice(0, mid) : list.slice(mid); }
@@ -1627,26 +1671,21 @@ async function openPreTestOrFlashcard(unit, part) {
   var subj = AppState.arenaSubj || 'vocab', mode = AppState.arenaMode || 'learn', qs = getQuestionsForUnit(subj, unit, part);
   if (!qs.length) { AppUI.toast('Unit ' + unit + ' (' + subj.toUpperCase() + ') chưa có câu hỏi! Hãy vào Admin Tab 5 bấm Nạp Full Data Demo.'); return; }
   var unitPart = 'Unit ' + unit + (part > 0 ? (' - P' + part) : '');
-  if (mode === 'learn' && subj !== 'grammar') {
-    AppState.exam = { mode: 'flashcard', subj: subj, unitPart: unitPart, qs: qs, idx: 0, flipped: {}, startMs: Date.now() };
-    AppState.screen = 'flashcard'; renderCurrentScreen(); return;
-  }
+  if (mode === 'learn' && subj !== 'grammar') { AppState.exam = { mode: 'flashcard', subj: subj, unitPart: unitPart, qs: qs, idx: 0, flipped: {}, startMs: Date.now() }; AppState.screen = 'flashcard'; renderCurrentScreen(); return; }
   var isRevOnly = unit < (AppState.semesterStartUnit || 7);
   if (isRevOnly) {
-    AppUI.openModal('ÔN TẬP KIẾN THỨC HK1 — ' + unitPart, '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#166534;font-size:13px;font-weight:800;">📚 CHẾ ĐỘ ÔN TẬP TỰ DO (0 VÀNG):<br>• Bạn làm bài thoải mái để củng cố kiến thức cũ (không cần PIN, không tốn Bùa, không phạt vào Sổ Đen HK2).<br>• Chỉ các bài từ <b>Unit ' + (AppState.semesterStartUnit || 7) + '</b> trở đi mới tính thưởng Vàng HK2!</div>', '#0f766e', '#fff', '<button class="btn btn-green" style="width:100%;" data-act="startFarmNow" data-u="' + unit + '" data-p="' + part + '" data-rev="1">VÀO ÔN TẬP NGAY (0V)</button>');
+    AppUI.openModal('ÔN TẬP KIẾN THỨC HK1 — ' + unitPart, '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#166534;font-size:13px;font-weight:800;">📚 CHẾ ĐỘ ÔN TẬP TỰ DO (0 VÀNG):<br>• Làm bài thoải mái để ôn từ cũ (0 cần PIN, 0 phạt vào Sổ Đen HK2).<br>• Chỉ các bài từ <b>Unit ' + (AppState.semesterStartUnit || 7) + '</b> trở đi mới tính Vàng &amp; Early Bird HK2!</div>', '#0f766e', '#fff', '<button class="btn btn-green" style="width:100%;" data-act="startFarmNow" data-u="' + unit + '" data-p="' + part + '" data-rev="1">VÀO ÔN TẬP NGAY (0V)</button>');
     return;
   }
   var past = AppState.recentLogs.filter(function (lg) { return (lg.act === 'TEST_L1' || lg.act === 'TEST_FARM') && lg.subj === subj && lg.unit === unitPart; });
   var hasL1 = past.some(function (lg) { return lg.act === 'TEST_L1'; }), inv = (AppState.profile && AppState.profile.inventory) || {};
   if (!hasL1) {
     var buffs = [];
-    if (inv.SP_KIM3 > 0) buffs.push('<label style="display:flex;gap:8px;align-items:center;margin-bottom:6px;font-weight:800;"><input type="checkbox" id="chkTN"> Dùng Kim Bài Trạng Nguyên (x' + inv.SP_KIM3 + ')</label>');
-    if (inv.SP_HOA2 > 0) buffs.push('<label style="display:flex;gap:8px;align-items:center;margin-bottom:6px;font-weight:800;"><input type="checkbox" id="chkCS"> Dùng Hỏa Phụng Liên Trảm (x' + inv.SP_HOA2 + ')</label>');
-    var html = '<div style="font-size:13px;font-weight:700;margin-bottom:10px;">LẦN 1 (GHI HỌC BẠ): Nhờ Ba/Mẹ nhập Mã PIN để mở đề!</div>' +
-      (buffs.length ? '<div class="neo-card" style="background:#fffbeb;border-style:dashed;">' + buffs.join('') + '</div>' : '') +
-      '<input id="s16PinInp" type="password" class="inp" placeholder="Nhập Mã PIN Phụ Huynh..." autocomplete="off">' +
-      (inv.ITM1 > 0 ? '<button class="btn btn-dark" style="width:100%;margin-top:10px;" data-act="startSpy" data-u="' + unit + '" data-p="' + part + '">DÙNG GƯƠNG TIỀN TRI SOI NHÁP (x' + inv.ITM1 + ')</button>' : '');
-    AppUI.openModal('SẢNH KIỂM TRA — ' + unitPart, html, '#2563eb', '#fff', '<button class="btn btn-red" style="width:100%;" data-act="confirmPinL1" data-u="' + unit + '" data-p="' + part + '">MỞ PHONG ẤN THI THẬT</button>');
+    if (inv.SP_KIM3 > 0) buffs.push('<label style="display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;cursor:pointer;"><input type="checkbox" id="chkTN" style="margin-top:3px;width:16px;height:16px;"><div><b style="font-size:13px;">🏅 Dùng Kim Bài Trạng Nguyên (x' + inv.SP_KIM3 + ')</b><div style="font-size:11px;color:#92400e;font-weight:700;">Lợi ích: Đạt &ge; 9.5đ &amp; 0 rời Tab → <b>x2 thưởng Combo</b> (thêm tới +' + fmtGold(getRuleNum('SP_KIM3_MAX_BONUS', 2200)) + 'V)</div></div></label>');
+    if (inv.SP_HOA2 > 0) buffs.push('<label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" id="chkCS" style="margin-top:3px;width:16px;height:16px;"><div><b style="font-size:13px;">🔥 Dùng Hỏa Phụng Liên Trảm (x' + inv.SP_HOA2 + ')</b><div style="font-size:11px;color:#92400e;font-weight:700;">Lợi ích: Lỡ gõ sai 1 câu vẫn <b>giữ nguyên chuỗi Combo</b>, không bị tụt về 0</div></div></label>');
+    var spyBtn = inv.ITM1 > 0 ? '<button class="btn btn-dark" style="width:100%;margin-top:10px;flex-direction:column;gap:2px;padding:9px;" data-act="startSpy" data-u="' + unit + '" data-p="' + part + '"><span>🔮 DÙNG GƯƠNG TIỀN TRI SOI NHÁP (x' + inv.ITM1 + ')</span><span style="font-size:10px;font-weight:700;color:#cbd5e1;text-transform:none;">Mở tức thì 0s • Xem trước 100% câu hỏi đề thật (0 Vàng, không ghi điểm)</span></button>' : '';
+    var html = '<div style="font-size:13px;font-weight:800;margin-bottom:10px;">LẦN 1 (GHI HỌC BẠ): Nhờ Ba/Mẹ nhập Mã PIN để mở đề!</div>' + (buffs.length ? '<div class="neo-card" style="background:#fffbeb;border-style:dashed;padding:10px;">' + buffs.join('') + '</div>' : '') + '<input id="s16PinInp" type="password" class="inp" placeholder="Nhập Mã PIN Phụ Huynh..." autocomplete="off">' + spyBtn;
+    AppUI.openModal('SẢNH KIỂM TRA — ' + unitPart, html, '#2563eb', '#fff', '<button class="btn btn-red" style="width:100%;" data-act="confirmPinL1" data-u="' + unit + '" data-p="' + part + '">🔓 MỞ PHONG ẤN THI THẬT</button>');
   } else {
     var nextAtt = past.length + 1, rateTxt = nextAtt === 2 ? '30% Vàng' : (nextAtt === 3 ? '10% Vàng' : '0 Vàng (Tự luyện)');
     AppUI.openModal('CÀY VÀNG / TỰ LUYỆN — ' + unitPart, '<div style="font-size:14px;font-weight:800;">Lần ' + nextAtt + ' (' + rateTxt + ' — tính chuẩn 100% tại máy chủ)</div>', '#facc15', '#111', '<button class="btn btn-yellow" style="width:100%;" data-act="startFarmNow" data-u="' + unit + '" data-p="' + part + '">VÀO THI NGAY</button>');
@@ -1763,88 +1802,111 @@ async function launchRevengeFromBB() {
   startExamEngine({ mode: 'revenge', subj: 'revenge', unitPart: 'Sổ Đen', qs: qs, healNoLoss: healNoLoss, usePhao: usePhao, reviewedAll: reviewedAll, useKimChung: useKC });
 }
 
-// 2. BALO HANH TRANG
+// 2. BALO HANH TRANG (CO TONG SO VAT PHAM + NUT BAN LAI CHONG DAU CO)
 function openBaloModal() {
   var inv = (AppState.profile && AppState.profile.inventory) || {}, cards = [];
-  var allMeta = BASIC_ITEMS_S16.concat(SPELLS_15_S16.filter(function (s) { return s.mode === 'BALO'; }));
+  var allMeta = BASIC_ITEMS_S16.concat(SPELLS_15_S16.filter(function (s) { return s.mode === 'BALO'; })).concat([
+    { id: 'LOUPE', name: '🔍 Kính Lúp Học Giả', costKey: 'LOUPE_COST', desc: 'Tự hiện nút gợi ý 2 chữ đầu + loa khi vào Tự Luyện & Hình Bộ.' },
+    { id: 'STREAK', name: '🩹 Bùa Vá Chuỗi Ngày', costKey: 'STREAK_FIX_COST', desc: 'Cứu chuỗi chuyên cần khi lỡ quên 1 ngày.' }
+  ]);
+  var totCnt = 0;
   allMeta.forEach(function (it) {
     var qty = parseInt(inv[it.id], 10) || 0; if (qty <= 0) return;
+    totCnt += qty;
+    var baseC = getRuleNum(it.costKey, 1000), sellP = (typeof calcSellBackPriceFE === 'function') ? calcSellBackPriceFE(baseC) : Math.floor(baseC * 0.32);
     var actBtn = '';
     if (it.id === 'ITM2') actBtn = '<button class="btn btn-sm btn-purple" data-act="useBasic" data-id="ITM2">KÍCH HOẠT</button>';
     else if (it.id === 'ITM5') actBtn = '<button class="btn btn-sm btn-red" data-act="useBasic" data-id="ITM5">ĐỐT SỔ ĐEN</button>';
     else if (it.id === 'SP_MOC3') actBtn = '<button class="btn btn-sm btn-green" data-act="useBaloSpell" data-id="SP_MOC3">MỞ PHỤC THÙ L2</button>';
-    else actBtn = '<span style="font-size:11px;font-weight:800;color:var(--blue);">Tự dùng khi thi / Bẫy</span>';
-    cards.push('<div class="neo-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;"><div><b>' + escapeHtml(it.name) + ' (x' + qty + ')</b><div style="font-size:11px;color:var(--muted);">' + escapeHtml(it.desc) + '</div></div>' + actBtn + '</div>');
+    else actBtn = '<span style="font-size:10px;font-weight:800;color:var(--blue);white-space:nowrap;">Tự dùng khi thi</span>';
+    var sellBtn = '<button class="btn btn-sm btn-yellow" style="white-space:nowrap;" data-act="sellBaloItem" data-id="' + it.id + '" data-name="' + escapeHtml(it.name) + '" data-val="' + sellP + '">💰 BÁN (+' + fmtGold(sellP) + 'V)</button>';
+    cards.push('<div class="neo-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;flex-wrap:wrap;"><div style="flex:1;min-width:170px;"><b>' + escapeHtml(it.name) + ' <span class="pill" style="background:#facc15;color:#111;font-size:11px;">x' + qty + '</span></b><div style="font-size:11px;color:var(--muted);margin-top:2px;">' + escapeHtml(it.desc) + '</div></div><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' + actBtn + sellBtn + '</div></div>');
   });
-  if ((parseInt(inv.LOUPE, 10) || 0) > 0) cards.push('<div class="neo-card" style="display:flex;justify-content:space-between;align-items:center;padding:10px;"><div><b>🔍 Kính Lúp Học Giả (x' + inv.LOUPE + ')</b><div style="font-size:11px;color:var(--muted);">Tự hiện nút gợi ý khi vào Tự Luyện &amp; Hình Bộ.</div></div><span style="font-size:11px;font-weight:800;color:var(--green);">Tự dùng khi học</span></div>');
-  if ((parseInt(inv.STREAK, 10) || 0) > 0) cards.push('<div class="neo-card" style="display:flex;justify-content:space-between;align-items:center;padding:10px;"><div><b>🩹 Bùa Vá Chuỗi Ngày (x' + inv.STREAK + ')</b><div style="font-size:11px;color:var(--muted);">Bảo vệ chuỗi ngày chăm chỉ.</div></div><span style="font-size:11px;font-weight:800;color:var(--blue);">Sẵn sàng</span></div>');
   var vipB = (typeof getClientVipInfo === 'function') ? getClientVipInfo() : { active: false };
-  var headB = (vipB.active ? '<div class="neo-card" style="background:#fef08a;color:#111;font-size:12px;font-weight:900;">' + vipB.label + ' • Giảm -' + vipB.discPct + '% Chợ Đen (Còn ' + vipB.daysLeft + ' ngày)</div>' : '') +
+  var headB = '<div style="font-size:11.5px;font-weight:800;color:#475569;margin-bottom:8px;">💡 Dư vật phẩm không dùng tới? Bấm <b>💰 BÁN</b> để thu hồi <b>50% giá sàn sau ưu đãi</b> ngay lập tức!</div>' +
+    (vipB.active ? '<div class="neo-card" style="background:#fef08a;color:#111;font-size:12px;font-weight:900;">' + vipB.label + ' • Giảm -' + vipB.discPct + '% Chợ Đen (Còn ' + vipB.daysLeft + ' ngày)</div>' : '') +
     ((parseInt(inv._nickSwapCredit, 10) || 0) > 0 ? '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;display:flex;justify-content:space-between;align-items:center;gap:6px;"><b style="font-size:12px;color:#991b1b;">🔄 Phiếu Đổi Ngang: ' + fmtGold(inv._nickSwapCredit) + 'V</b><button class="btn btn-sm btn-red" data-act="openNickSwap">ĐỔI NGAY</button></div>' : '');
-  AppUI.openModal('BALO HÀNH TRANG', headB + (cards.join('') || '<div style="text-align:center;padding:20px;font-weight:800;color:var(--muted);">Balo đang trống! Ghé Chợ Đen để mua pháp bảo nhé.</div>'), '#7c3aed', '#fff', '');
+  AppUI.openModal('🎒 BALO HÀNH TRANG (' + totCnt + ' VẬT PHẨM)', headB + (cards.join('') || '<div style="text-align:center;padding:20px;font-weight:800;color:var(--muted);">Balo đang trống! Ghé Chợ Đen để mua pháp bảo nhé.</div>'), '#7c3aed', '#fff', '');
 }
 
-// 3. CHO DEN 4 TAB (DAN DUOC + 15 BUA NGU HANH + VO LAM + RUONG & THIEN CO)
+// 3. CHO DEN 6 TAB 1 HANG (TIENG VIET CO DAU FULL — KHONG TRUNG LAP — NUT XEM LOI ICH)
 function openMarketModal(tabName) {
   if (tabName) AppState.marketTab = tabName;
   renderMarketBody();
   refreshPvpFromServer(true).then(function () { if (document.getElementById('s16ModalOv').classList.contains('show')) renderMarketBody(); });
 }
 
+function renderMarketCard_(o) {
+  var pHtml = (typeof fmtPriceTagFE === 'function') ? fmtPriceTagFE(o.cost, true, true) : ('<b style="color:#b45309;">' + fmtGold(o.cost) + 'V</b>');
+  var eff = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(o.cost, true, true).finalPrice : o.cost;
+  var poor = o.gold < eff, tagH = o.tag ? ('<span class="pill" style="background:' + (o.tagBg || '#111') + ';color:' + (o.tagFg || '#fff') + ';font-size:9.5px;margin-right:4px;">' + escapeHtml(o.tag) + '</span>') : '';
+  var qtyH = o.owned > 0 ? (' <span class="pill" style="background:#dcfce7;color:#166534;font-size:9.5px;">Đang có x' + o.owned + '</span>') : '';
+  return '<div class="neo-card" style="margin:0;background:' + (o.bg || '#fff') + ';border-color:' + (o.border || '#111') + ';display:flex;flex-direction:column;justify-content:space-between;padding:11px;">' +
+    '<div><div style="line-height:1.35;">' + tagH + '<b style="font-size:13px;color:#111;">' + escapeHtml(o.name) + '</b>' + qtyH + '</div>' +
+    '<div style="font-size:11.5px;color:#475569;font-weight:700;margin:5px 0 0 0;line-height:1.4;">' + escapeHtml(o.desc) + '</div></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:9px;padding-top:7px;border-top:1.5px dashed #e2e8f0;flex-wrap:wrap;">' +
+      '<span>' + pHtml + '</span>' +
+      '<div style="display:flex;gap:4px;">' +
+        '<button class="btn btn-sm" style="background:#fff;color:#111;" data-act="openItemDemo" data-k="' + o.id + '">XEM</button>' +
+        '<button class="btn btn-sm ' + (poor ? 'btn-disabled' : (o.btnCls || 'btn-purple')) + '" ' + o.actAttr + '>' + (o.btnLabel || 'MUA') + '</button>' +
+      '</div></div></div>';
+}
+
 function renderMarketBody() {
-  var gold = (AppState.profile && AppState.profile.gold) || 0, tab = AppState.marketTab || 'basic';
+  var gold = (AppState.profile && AppState.profile.gold) || 0, inv = (AppState.profile && AppState.profile.inventory) || {}, tab = AppState.marketTab || 'basic';
   var tabs = [
-    { k: 'basic', n: '1. LINH DƯỢC & ĐAN' }, { k: 'spells', n: '2. BÙA & BÌNH AN' },
-    { k: 'vip', n: '3. GÓI VIP (1-2-3)' }, { k: 'perks', n: '4. ĐẶC QUYỀN LỚP' },
-    { k: 'community', n: '5. VÕ LÂM' }, { k: 'lottery', n: '6. RƯƠNG & THIÊN CƠ' }
+    { k: 'basic', n: '1. Học Tập' }, { k: 'spells', n: '2. Công–Thủ' },
+    { k: 'vip', n: '3. Gói VIP' }, { k: 'perks', n: '4. Đặc Quyền' },
+    { k: 'community', n: '5. Võ Lâm' }, { k: 'lottery', n: '6. Rương & Quỹ' }
   ];
-  var bar = '<div class="tab-bar">' + tabs.map(function (t) {
-    return '<button class="btn btn-sm ' + (tab === t.k ? 'btn-yellow' : 'btn-dark') + '" data-act="swMarketTab" data-tab="' + t.k + '">' + t.n + '</button>';
+  var bar = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:5px;margin-bottom:10px;">' + tabs.map(function (t) {
+    return '<button class="btn btn-sm ' + (tab === t.k ? 'btn-yellow' : 'btn-dark') + '" style="padding:7px 4px;font-size:11px;white-space:nowrap;" data-act="swMarketTab" data-tab="' + t.k + '">' + t.n + '</button>';
   }).join('') + '</div>';
 
   var pv = AppState.pvpState || {}, body = (typeof renderFlashSaleBarHtml === 'function' ? renderFlashSaleBarHtml() : '');
-  if (pv.examLocked) body += '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;font-size:12px;font-weight:900;color:#b91c1c;">ĐANG BẬT KHÓA TUẦN THI: Tạm khóa Bùa PvP &amp; Rương Kỳ Ngộ!</div>';
-  if (pv.hasOverdue) body += '<div class="neo-card" style="background:#fef3c7;border-color:#d97706;font-size:12px;font-weight:900;color:#92400e;">Bạn đang có bài quá hạn Deadline! Hoàn thành bài thiếu để mở khóa PvP &amp; Rương.</div>';
+  if (pv.examLocked) body += '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;font-size:12px;font-weight:900;color:#b91c1c;">ĐANG BẬT KHÓA TUẦN THI: Tạm khóa Bùa Công–Thủ &amp; Rương Kỳ Ngộ!</div>';
+  if (pv.hasOverdue) body += '<div class="neo-card" style="background:#fef3c7;border-color:#d97706;font-size:12px;font-weight:900;color:#92400e;">Bạn đang có bài quá hạn Deadline! Hoàn thành bài thiếu để mở khóa Công–Thủ &amp; Rương.</div>';
 
   if (tab === 'basic') {
-    var extraB = [
-      { id: 'SP_DAIXA', name: '📜 Sắc Lệnh Đại Xá Hình Bộ', costKey: 'SP_DAIXA_COST', fb: 25000, desc: 'Quét 100% từ tồn Sổ Đen sang Sổ Thù Vặt — cắt đứt Thuế ngay lập tức!' },
-      { id: 'LOUPE', name: '🔍 Kính Lúp Học Giả', costKey: 'LOUPE_COST', fb: 800, desc: 'Mua không giới hạn! Gợi ý 2 chữ cái đầu + loa trong Tự Luyện & Hình Bộ.' },
-      { id: 'STREAK', name: '🩹 Bùa Vá Chuỗi Ngày', costKey: 'STREAK_FIX_COST', fb: 1500, desc: 'Cứu chuỗi chuyên cần khi lỡ quên 1 ngày!' }
+    var examItems = [
+      { id: 'ITM1', tag: 'HOT • 3/NGÀY', tagBg: '#dc2626', name: '🔮 Gương Tiền Tri Soi Đề', cost: getRuleNum('ITM1_COST', 2000), desc: 'Xem trước 100% câu hỏi đề L1 (0 Vàng) trước khi vào thi thật.', actAttr: 'data-act="buyBasic" data-id="ITM1"', btnCls: 'btn-purple', owned: inv.ITM1 || 0 },
+      { id: 'ITM2', tag: 'HOT • 3/NGÀY', tagBg: '#16a34a', name: '🍵 Linh Đan Tụ Khí (25 Phút)', cost: getRuleNum('ITM2_COST', 4500), desc: 'Linh Vệ Sĩ chỉ cộng +5%→+15% & x2 Combo mọi bài L1 >= 9.0đ!', actAttr: 'data-act="buyBasic" data-id="ITM2"', btnCls: 'btn-purple', owned: inv.ITM2 || 0 },
+      { id: 'SP_KIM3', tag: 'THI L1', tagBg: '#eab308', tagFg: '#111', name: '🏅 Kim Bài Trạng Nguyên', cost: getRuleNum('SP_KIM3_COST', 1500), desc: 'Thi L1 đạt >= 9.5đ & 0 rời Tab → x2 thưởng Combo (tối đa +2.200V).', actAttr: 'data-act="castSpell" data-id="SP_KIM3"', btnCls: 'btn-yellow', owned: inv.SP_KIM3 || 0 },
+      { id: 'SP_HOA2', tag: 'THI L1', tagBg: '#ef4444', name: '🔥 Hỏa Phụng Liên Trảm', cost: getRuleNum('SP_HOA2_COST', 2000), desc: 'Lỡ gõ sai 1 câu vẫn giữ nguyên chuỗi Combo không bị đứt.', actAttr: 'data-act="castSpell" data-id="SP_HOA2"', btnCls: 'btn-yellow', owned: inv.SP_HOA2 || 0 },
+      { id: 'SP_THO3', tag: 'PHÒNG THI', tagBg: '#d97706', name: '⏳ Thổ Sơn Định Thời (+45s)', cost: getRuleNum('SP_THO3_COST', 1500), desc: 'Bơm thêm +45 giây cho câu dài ngay trong phòng thi (cả L1).', actAttr: 'data-act="castSpell" data-id="SP_THO3"', btnCls: 'btn-yellow', owned: inv.SP_THO3 || 0 },
+      { id: 'LOUPE', tag: 'KHÔNG GIỚI HẠN', tagBg: '#0284c7', name: '🔍 Kính Lúp Học Giả', cost: getRuleNum('LOUPE_COST', 800), desc: 'Gợi ý 2 chữ cái đầu + đọc loa trong Tự Luyện & Hình Bộ.', actAttr: 'data-act="buyExtraItem" data-id="LOUPE"', btnCls: 'btn-blue', owned: inv.LOUPE || 0 }
     ];
-    body += '<div class="grid-2">' + BASIC_ITEMS_S16.map(function (it) {
-      if (Number(AppState.rules[it.onKey]) === 0) return '';
-      var cost = getRuleNum(it.costKey, 1000), poor = gold < cost;
-      return '<div class="neo-card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;"><div><b>' + escapeHtml(it.name) + '</b><div style="font-size:12px;color:var(--muted);margin:6px 0;">' + escapeHtml(it.desc) + '</div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:8px;flex-wrap:wrap;"><b style="color:#b45309;">' + fmtGold(cost) + ' V</b><div style="display:flex;gap:4px;"><button class="btn btn-sm" data-act="openItemDemo" data-k="' + it.id + '">DEMO</button><button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-purple') + '" data-act="buyBasic" data-id="' + it.id + '">MUA</button></div></div></div>';
-    }).join('') + extraB.map(function (it) {
-      var cost = getRuleNum(it.costKey, it.fb), poor = gold < cost;
-      return '<div class="neo-card" style="margin:0;background:#fffbeb;color:#111;display:flex;flex-direction:column;justify-content:space-between;"><div><b>' + escapeHtml(it.name) + '</b><div style="font-size:12px;color:#475569;margin:6px 0;">' + escapeHtml(it.desc) + '</div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:8px;flex-wrap:wrap;"><b style="color:#b45309;">' + fmtGold(cost) + ' V</b><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#fff;" data-act="openItemDemo" data-k="' + it.id + '">DEMO</button><button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-red') + '" data-act="buyExtraItem" data-id="' + it.id + '">MUA</button></div></div></div>';
-    }).join('') + '</div>';
+    var healItems = [
+      { id: 'ITM3', tag: 'HÌNH BỘ', tagBg: '#7c3aed', name: '🛡️ Hộ Thể Kim Chung', cost: getRuleNum('ITM3_COST', 1000), desc: 'Đỡ 3 đòn trừ -300V khi gõ sai trong Phòng Phục Thù.', actAttr: 'data-act="buyBasic" data-id="ITM3"', btnCls: 'btn-purple', owned: inv.ITM3 || 0 },
+      { id: 'SP_THUY2', tag: 'HÌNH BỘ', tagBg: '#2563eb', name: '👁️ Thủy Nguyệt Thiên Nhãn', cost: getRuleNum('SP_THUY2_COST', 1200), desc: 'Soi khung chữ đầu–cuối 3 lượt trong Phục Thù & Tự Luyện.', actAttr: 'data-act="castSpell" data-id="SP_THUY2"', btnCls: 'btn-blue', owned: inv.SP_THUY2 || 0 },
+      { id: 'SP_THUY3', tag: 'HOÃN THUẾ', tagBg: '#0284c7', name: '❄️ Thủy Băng Hoãn Thuế 72h', cost: getRuleNum('SP_THUY3_COST', 1500), desc: 'Đóng băng 100% Thuế Hình Bộ suốt 3 ngày để kịp ôn trả nợ.', actAttr: 'data-act="castSpell" data-id="SP_THUY3"', btnCls: 'btn-blue', btnLabel: 'DÙNG NGAY', owned: 0 },
+      { id: 'ITM5', tag: 'XÓA 3 TỪ', tagBg: '#ea580c', name: '📜 Thánh Chỉ Ân Xá (3 Từ)', cost: getRuleNum('ITM5_COST', 5000), desc: 'Tạm xóa 3 từ khỏi Sổ Đen sang Sổ Thù Vặt để giảm thuế ngay.', actAttr: 'data-act="buyBasic" data-id="ITM5"', btnCls: 'btn-purple', owned: inv.ITM5 || 0 },
+      { id: 'SP_DAIXA', tag: 'QUÉT 100%', tagBg: '#dc2626', bg: '#fffbeb', name: '👑 Sắc Lệnh Đại Xá Hình Bộ', cost: getRuleNum('SP_DAIXA_COST', 25000), desc: 'Quét sạch 100% từ Sổ Đen sang Sổ Thù Vặt — cắt đứt thuế tức thì!', actAttr: 'data-act="buyExtraItem" data-id="SP_DAIXA"', btnCls: 'btn-red', btnLabel: 'DÙNG NGAY', owned: 0 },
+      { id: 'STREAK', tag: 'CHUỖI NGÀY', tagBg: '#16a34a', name: '🩹 Bùa Vá Chuỗi Ngày', cost: getRuleNum('STREAK_FIX_COST', 1500), desc: 'Cứu chuỗi chuyên cần khi lỡ quên học 1 ngày.', actAttr: 'data-act="buyExtraItem" data-id="STREAK"', btnCls: 'btn-green', owned: inv.STREAK || 0 }
+    ];
+    body += '<div style="font-weight:900;font-size:12px;color:#1e3a8a;margin:4px 0 6px 0;">📚 A. HỖ TRỢ THI L1 &amp; TĂNG ĐIỂM NHANH (MUA KHÔNG GIỚI HẠN TRỪ MÓN HOT):</div><div class="grid-2">' + examItems.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>' +
+      '<div style="font-weight:900;font-size:12px;color:#b91c1c;margin:12px 0 6px 0;">⚖️ B. CỨU SỔ ĐEN HÌNH BỘ &amp; CHỐNG THUẾ:</div><div class="grid-2">' + healItems.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>';
   } else if (tab === 'spells') {
-    var els = ['ALL', 'KIM', 'MOC', 'THUY', 'HOA', 'THO'];
-    body += '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">' + els.map(function (el) {
-      return '<button class="btn btn-sm ' + (AppState.spellFilter === el ? 'btn-yellow' : '') + '" data-act="filtSpell" data-el="' + el + '">' + el + '</button>';
-    }).join('') + '</div><div class="grid-2">' + SPELLS_15_S16.filter(function (sp) {
-      return (AppState.spellFilter === 'ALL' || sp.el === AppState.spellFilter) && Number(AppState.rules[sp.onKey]) !== 0;
-    }).map(function (sp) {
-      var cost = getRuleNum(sp.costKey, 500), poor = gold < cost;
-      var btnL = sp.mode === 'BALO' ? 'MUA BALO' : (sp.mode === 'TARGET' || sp.mode === 'DUEL' ? 'CHỌN BẠN' : 'DÙNG NGAY');
-      return '<div class="neo-card" style="margin:0;border-color:' + sp.c + ';display:flex;flex-direction:column;justify-content:space-between;"><div><span class="pill" style="background:' + sp.c + ';color:#111;font-size:10px;">' + sp.el + '</span> <b style="font-size:13px;">' + escapeHtml(sp.name) + '</b><div style="font-size:12px;color:var(--muted);margin:6px 0;">' + escapeHtml(sp.desc) + '</div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;"><b style="color:#b45309;">' + fmtGold(cost) + ' V</b><div style="display:flex;gap:4px;"><button class="btn btn-sm" data-act="openItemDemo" data-k="' + sp.id + '">DEMO</button><button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-yellow') + '" data-act="castSpell" data-id="' + sp.id + '">' + btnL + '</button></div></div></div>';
+    var filt = AppState.spellFilter || 'ALL';
+    var fBtns = [{ k: 'ALL', n: 'Tất Cả' }, { k: 'DEF', n: '🛡️ Phòng Thủ' }, { k: 'ATK', n: '⚔️ Tấn Công' }, { k: 'SPY', n: '🕵️ Soi & Bẫy' }, { k: 'SOC', n: '🤝 Đồng Đội' }];
+    body += '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">' + fBtns.map(function (f) {
+      return '<button class="btn btn-sm ' + (filt === f.k ? 'btn-yellow' : '') + '" data-act="filtSpell" data-el="' + f.k + '">' + f.n + '</button>';
     }).join('') + '</div>';
-    var peaceCards = [
-      { id: 'PEACE_1D', tag: 'HỘ MỆNH', n: '🧿 Bùa Bình An 24h (2 Giáp)', k: 'PEACE_1D_COST', d: 3500 },
-      { id: 'PEACE_3D', tag: 'TIẾT KIỆM 19%', n: '🧿 Bùa Bình An 3 Ngày (3 Giáp)', k: 'PEACE_3D_COST', d: 8500 },
-      { id: 'PEACE_7D', tag: 'SIÊU LỜI 35%', n: '🧿 Bùa Bình An 7 Ngày (4 Giáp)', k: 'PEACE_7D_COST', d: 16000 },
-      { id: 'SP_BREAK', tag: 'PHÁ KHIÊN', n: '⚡ Phá Giáp Hỏa Tiễn (60% xuyên)', k: 'SP_BREAK_COST', d: 5500 },
-      { id: 'SP_SPY_CHECK', tag: 'MẬT THÁM', n: '🕵️ Soi Nạn Nhân Đã Biết Mặt Chưa', k: 'SP_SPY_CHECK_COST', d: 1200 },
-      { id: 'SP_REFLECT7D', tag: 'PHÚ HÀO', n: '👑 Phản Chấn Kim Cang 7 Ngày', k: 'SP_REFLECT7D_COST', d: 18000 }
+    var pvpCards = [
+      { grp: 'DEF', id: 'PEACE_1D', tag: 'HỘ MỆNH', tagBg: '#0284c7', name: '🧿 Bùa Bình An 24 Giờ (2 Giáp)', cost: getRuleNum('PEACE_1D_COST', 3500), desc: '2 Lớp Giáp chặn 70% đòn + Đóng băng Thuế 24h.', actAttr: 'data-act="buyPeace" data-tier="PEACE_1D"', btnCls: 'btn-blue', btnLabel: 'BẬT NGAY' },
+      { grp: 'DEF', id: 'PEACE_3D', tag: 'TIẾT KIỆM 19%', tagBg: '#16a34a', name: '🧿 Bùa Bình An 3 Ngày (3 Giáp)', cost: getRuleNum('PEACE_3D_COST', 8500), desc: '3 Lớp Giáp chặn 75% đòn + Đóng băng Thuế 72h.', actAttr: 'data-act="buyPeace" data-tier="PEACE_3D"', btnCls: 'btn-blue', btnLabel: 'BẬT NGAY' },
+      { grp: 'DEF', id: 'PEACE_7D', tag: 'SIÊU LỜI 35%', tagBg: '#7c3aed', name: '🧿 Bùa Bình An 7 Ngày (4 Giáp)', cost: getRuleNum('PEACE_7D_COST', 16000), desc: '4 Lớp Giáp chặn 80% đòn + Đóng băng Thuế cả tuần.', actAttr: 'data-act="buyPeace" data-tier="PEACE_7D"', btnCls: 'btn-blue', btnLabel: 'BẬT NGAY' },
+      { grp: 'SPY', id: 'SP_KIM2', tag: 'BẪY 1 LẦN', tagBg: '#eab308', tagFg: '#111', name: '⚡ Kim Cang Phản Phệ (Gài Balo)', cost: getRuleNum('SP_KIM2_COST', 1800), desc: 'Chặn đòn đánh lén, lật mặt thủ phạm & hút ngược +2.000V!', actAttr: 'data-act="castSpell" data-id="SP_KIM2"', btnCls: 'btn-yellow', btnLabel: 'MUA BALO', owned: inv.SP_KIM2 || 0 },
+      { grp: 'DEF', id: 'SP_REFLECT7D', tag: 'PHÚ HÀO 7N', tagBg: '#0f172a', tagFg: '#facc15', bg: '#fffbeb', name: '👑 Phản Chấn Kim Cang 7 Ngày', cost: getRuleNum('SP_REFLECT7D_COST', 18000), desc: 'Phản đòn KHÔNG GIỚI HẠN 7 ngày + bêu tên kẻ đánh lén!', actAttr: 'data-act="buyReflect7d"', btnCls: 'btn-red', btnLabel: 'BẬT 7 NGÀY' },
+      { grp: 'ATK', id: 'SP_KIM1', tag: 'ẨN DANH', tagBg: '#dc2626', name: '🗡️ Kim Châm Trích Lộc', cost: getRuleNum('SP_KIM1_COST', 2500), desc: 'Ẩn danh trích 4% ví Phú Hào (tối đa 4.500V) & bào -1 Giáp.', actAttr: 'data-act="castSpell" data-id="SP_KIM1"', btnCls: 'btn-red', btnLabel: 'CHỌN BẠN' },
+      { grp: 'ATK', id: 'SP_BREAK', tag: 'XUYÊN GIÁP', tagBg: '#b91c1c', name: '🚀 Phá Giáp Hỏa Tiễn', cost: getRuleNum('SP_BREAK_COST', 5500), desc: '60% xuyên thẳng Bùa Bình An & luôn bào -2 Lớp Giáp!', actAttr: 'data-act="openArmorBreak"', btnCls: 'btn-red', btnLabel: 'PHÓNG NGAY' },
+      { grp: 'SPY', id: 'SP_THUY1', tag: 'SOI MẶT', tagBg: '#0284c7', name: '🪞 Thủy Kính Chiếu Yêu', cost: getRuleNum('SP_THUY1_COST', 1500), desc: 'Lật mặt toàn bộ kẻ đánh lén ẩn danh trong 72 giờ qua.', actAttr: 'data-act="castSpell" data-id="SP_THUY1"', btnCls: 'btn-blue', btnLabel: 'SOI NGAY' },
+      { grp: 'SPY', id: 'SP_SPY_CHECK', tag: 'MẬT THÁM', tagBg: '#334155', name: '🕵️ Mật Thám 2 Chiều & Xóa Dấu', cost: getRuleNum('SP_SPY_CHECK_COST', 1200), desc: 'Kiểm tra nạn nhân đã soi mặt bạn chưa (có tùy chọn Xóa Dấu 24h).', actAttr: 'data-act="openSpyCheck"', btnCls: 'btn-dark', btnLabel: 'KIỂM TRA' },
+      { grp: 'SOC', id: 'SP_MOC1', tag: 'CÙNG TIẾN', tagBg: '#16a34a', name: '🌿 Mộc Liên Song Tu 48h', cost: getRuleNum('SP_MOC1_COST', 1500), desc: 'Kết đôi học cùng bạn: cả 2 đạt >= 8.5đ nhận +500V + 1 Rương!', actAttr: 'data-act="castSpell" data-id="SP_MOC1"', btnCls: 'btn-green', btnLabel: 'CHỌN BẠN' },
+      { grp: 'SOC', id: 'SP_MOC2', tag: 'NGHĨA HIỆP', tagBg: '#15803d', name: '💚 Mộc Diệp Cứu Viện', cost: getRuleNum('SP_MOC2_COST', 1000), desc: 'Tặng bạn kẹt Sổ Đen gói Chữa Lành 0 mất máu + 1 Thiên Nhãn.', actAttr: 'data-act="castSpell" data-id="SP_MOC2"', btnCls: 'btn-green', btnLabel: 'CHỌN BẠN' },
+      { grp: 'SOC', id: 'SP_HOA3', tag: 'LOA TOÀN KHỐI', tagBg: '#ea580c', name: '📢 Loa Phường Hoàng Kim 48h', cost: getRuleNum('SP_HOA3_COST', 5000), desc: 'Ghim thông điệp nổi bật chạy khắp đỉnh Sảnh Chính toàn khối!', actAttr: 'data-act="castSpell" data-id="SP_HOA3"', btnCls: 'btn-yellow', btnLabel: 'PHÁT LOA' }
     ];
-    body += '<div style="font-weight:900;font-size:12px;margin:12px 0 6px 0;color:#b45309;">🛡️ HỆ CÔNG–THỦ NÂNG CAO (BÙA BÌNH AN CÓ ĐỘ BỀN + PHÁ GIÁP + MẬT THÁM 2 CHIỀU):</div><div class="grid-2">' + peaceCards.map(function (pc) {
-      var cP = getRuleNum(pc.k, pc.d), effP = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(cP, true, true).finalPrice : cP, prP = gold < effP;
-      var pHtml = (typeof fmtPriceTagFE === 'function') ? fmtPriceTagFE(cP, true, true) : ('<b style="color:#b45309;">' + fmtGold(cP) + 'V</b>');
-      var aAttr = pc.id.indexOf('PEACE_') === 0 ? ('data-act="buyPeace" data-tier="' + pc.id + '"') : (pc.id === 'SP_BREAK' ? 'data-act="openArmorBreak"' : (pc.id === 'SP_SPY_CHECK' ? 'data-act="openSpyCheck"' : 'data-act="buyReflect7d"'));
-      return '<div class="neo-card" style="margin:0;background:#f8fafc;color:#111;display:flex;flex-direction:column;justify-content:space-between;"><div><span class="pill" style="background:#0f172a;color:#facc15;font-size:10px;">' + pc.tag + '</span> <b style="font-size:12px;">' + escapeHtml(pc.n) + '</b></div><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:8px;flex-wrap:wrap;"><span>' + pHtml + '</span><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#fff;" data-act="openItemDemo" data-k="' + pc.id + '">DEMO</button><button class="btn btn-sm ' + (prP ? 'btn-disabled' : 'btn-blue') + '" ' + aAttr + '>MUA</button></div></div></div>';
-    }).join('') + '</div>';
+    body += '<div class="grid-2">' + pvpCards.filter(function (c) { return filt === 'ALL' || c.grp === filt; }).map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>';
   } else if (tab === 'vip') {
     body += (typeof buildVipTabHtml === 'function' ? buildVipTabHtml(gold) : '');
   } else if (tab === 'perks') {
@@ -1854,7 +1916,7 @@ function renderMarketBody() {
   } else {
     body += buildLotteryHtml(pv);
   }
-  AppUI.openModal('CHỢ ĐEN S16 • VÍ: ' + fmtGold(gold) + ' VÀNG', bar + body, '#2e1065', '#facc15', '');
+  AppUI.openModal('🏪 CHỢ ĐEN S16 • VÍ: ' + fmtGold(gold) + ' VÀNG', bar + body, '#2e1065', '#facc15', '');
 }
 
 function buildCommunityHtml(pv) {
@@ -2107,7 +2169,7 @@ function buildVipTabHtml(gold) {
         '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">' + t.perks + '</div>' +
         '<div style="font-size:11px;font-weight:800;color:#b91c1c;background:#fff;border:2px dashed #111;border-radius:7px;padding:5px;">Giảm -' + d + '% mọi đơn • Điểm hòa vốn mua sắm: ' + fmtGold(be) + 'V</div></div>' +
         '<div style="margin-top:10px;"><div style="font-size:15px;font-weight:900;color:#b45309;margin-bottom:6px;">' + fmtGold(c) + ' VÀNG</div>' +
-        '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="flex:1;background:#fff;" data-act="openItemDemo" data-k="' + t.id + '">DEMO LỜI</button>' +
+        '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="flex:1;background:#fff;" data-act="openItemDemo" data-k="' + t.id + '">XEM</button>' +
         '<button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-red') + '" style="flex:1;" data-act="buyVip" data-tier="' + t.id + '">KÍCH HOẠT</button></div></div></div>';
     }).join('') + '</div>';
 }
@@ -2136,7 +2198,7 @@ function buildPerksTabHtml(gold) {
     var actAttr = it.id === 'MYSTERY_BOX' ? 'data-act="buyMysteryBox"' : (it.id === 'AUCTION' ? 'data-act="openAuctionBid"' : (it.id.indexOf('PERK_') === 0 ? ('data-act="buyPerk" data-pk="' + it.id + '"') : ('data-act="buyTetItem" data-id="' + it.id + '"')));
     return '<div class="neo-card" style="margin:0;background:' + it.bg + ';color:#111;display:flex;flex-direction:column;justify-content:space-between;">' +
       '<div><span class="pill" style="background:#111;color:#fff;font-size:10px;">' + it.tag + '</span> <b style="font-size:13px;">' + escapeHtml(it.name) + '</b><div style="font-size:12px;margin:6px 0;color:#334155;font-weight:700;">' + escapeHtml(it.desc) + '</div></div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:8px;flex-wrap:wrap;"><span>' + priceHtml + '</span><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#fff;" data-act="openItemDemo" data-k="' + it.id + '">DEMO</button><button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-purple') + '" ' + actAttr + '>ĐỔI NGAY</button></div></div></div>';
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:8px;flex-wrap:wrap;"><span>' + priceHtml + '</span><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#fff;" data-act="openItemDemo" data-k="' + it.id + '">XEM</button><button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-purple') + '" ' + actAttr + '>ĐỔI NGAY</button></div></div></div>';
   }).join('') + '</div>';
 }
 
@@ -2156,9 +2218,12 @@ function openItemDemoModal(itemKey) {
   var vipNote = (itemKey.indexOf('VIP') === 0 || itemKey.indexOf('PERK_') === 0 || itemKey === 'AUCTION')
     ? '<div style="font-size:11px;color:var(--muted);margin-top:8px;">* Giá gốc đồng nhất cho toàn khối (có thể thay đổi trực tiếp trên Bảng Quản Trị).</div>'
     : '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;font-size:12px;margin-top:8px;"><b>👑 BẢNG GIÁ ƯU ĐÃI KHI CÓ GÓI VIP:</b><br>• Giá thường: <b>' + fmtGold(price) + 'V</b><br>• VIP 1 (-15%): <b>' + fmtGold(v1) + 'V</b> | VIP 2 (-25%): <b>' + fmtGold(v2) + 'V</b> | VIP 3 (-35%): <b style="color:#dc2626;">' + fmtGold(v3) + 'V</b></div>';
-  var html = '<div style="font-size:14px;font-weight:900;color:#b45309;margin-bottom:8px;">Giá niêm yết hiện tại: ' + fmtGold(price) + ' VÀNG</div>' +
-    '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#166534;font-size:13px;font-weight:800;line-height:1.55;">🎯 DEMO THỰC TẾ &amp; LỢI ÍCH:<br>' + escapeHtml(m.demo) + '</div>' + extra + vipNote;
-  AppUI.openModal('CHI TIẾT & DEMO: ' + m.n, html, '#0f172a', '#facc15', '<button class="btn btn-sm btn-yellow" data-act="openMarket">QUAY LẠI CHỢ ĐEN</button>');
+  var canSell = ['ITM1','ITM2','ITM3','ITM4','ITM5','LOUPE','STREAK','SP_KIM2','SP_KIM3','SP_MOC3','SP_THUY2','SP_HOA2','SP_THO3'].indexOf(itemKey) > -1;
+  var sellP = (typeof calcSellBackPriceFE === 'function') ? calcSellBackPriceFE(price) : Math.floor(price * 0.32);
+  var sellBox = canSell ? '<div style="font-size:11.5px;font-weight:800;color:#92400e;margin-top:6px;">💰 Nếu mua dư: có thể bán lại trong Balo thu về <b>+' + fmtGold(sellP) + ' Vàng</b> (50% giá sàn sau ưu đãi).</div>' : '';
+  var html = '<div style="font-size:14px;font-weight:900;color:#b45309;margin-bottom:8px;">Giá niêm yết: ' + fmtGold(price) + ' VÀNG</div>' +
+    '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#166534;font-size:13px;font-weight:800;line-height:1.55;">💡 CÔNG NĂNG &amp; VÍ DỤ TÍNH LỜI CỤ THỂ:<br>' + escapeHtml(m.demo) + '</div>' + extra + vipNote + sellBox;
+  AppUI.openModal('XEM CHI TIẾT: ' + m.n, html, '#0f172a', '#facc15', '<button class="btn btn-sm btn-yellow" data-act="openMarket">← QUAY LẠI CHỢ ĐEN</button>');
 }
 
 function openTreasuryLedgerModal() {
@@ -2175,6 +2240,36 @@ function openTreasuryLedgerModal() {
 }
 
 
+function calcSellBackPriceFE(baseCost) {
+  var base = Math.max(0, Math.round(parseFloat(baseCost) || 0));
+  var maxDisc = Math.max(getRuleNum('VIP3_DISC_PCT', 35), getRuleNum('FLASH_SALE_DISC_PCT', 30));
+  var floorBuy = Math.round(base * (100 - Math.min(80, maxDisc)) / 100);
+  return Math.max(50, Math.floor((floorBuy * 0.50) / 10) * 10);
+}
+function spawnBuyWowFx(btnEl, goldDelta, badgeTxt) {
+  if (AppState.liteMode) return;
+  try {
+    var rect = (btnEl && btnEl.getBoundingClientRect) ? btnEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 40, height: 24 };
+    var cx = rect.left + rect.width / 2, cy = rect.top;
+    if (goldDelta) {
+      var fl = document.createElement('div'), isPos = goldDelta > 0;
+      fl.textContent = (isPos ? '+' : '') + fmtGold(goldDelta) + ' V';
+      fl.style.cssText = 'position:fixed;left:' + Math.round(cx) + 'px;top:' + Math.round(cy - 6) + 'px;transform:translate(-50%,0);z-index:99999;pointer-events:none;font-size:18px;font-weight:900;padding:4px 11px;border-radius:10px;border:3px solid #111;box-shadow:3px 3px 0 #111;background:' + (isPos ? '#22c55e;color:#fff;' : '#fef08a;color:#dc2626;');
+      document.body.appendChild(fl);
+      if (fl.animate) fl.animate([{ transform: 'translate(-50%,0) scale(0.8)', opacity: 1 }, { transform: 'translate(-50%,-56px) scale(1.18)', opacity: 1, offset: 0.65 }, { transform: 'translate(-50%,-88px) scale(0.95)', opacity: 0 }], { duration: 1050, easing: 'ease-out', fill: 'forwards' });
+      setTimeout(function () { if (fl.parentNode) fl.remove(); }, 1100);
+    }
+    var balo = document.getElementById('s16TopBaloBtn');
+    if (badgeTxt && balo) {
+      var br = balo.getBoundingClientRect(), fly = document.createElement('div');
+      fly.textContent = badgeTxt;
+      fly.style.cssText = 'position:fixed;left:' + Math.round(cx) + 'px;top:' + Math.round(cy) + 'px;z-index:99998;pointer-events:none;background:#7c3aed;color:#fef08a;border:2.5px solid #111;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:900;box-shadow:3px 3px 0 #111;';
+      document.body.appendChild(fly);
+      if (fly.animate) fly.animate([{ left: Math.round(cx) + 'px', top: Math.round(cy) + 'px', transform: 'scale(1.15)', opacity: 1 }, { left: Math.round(br.left + 8) + 'px', top: Math.round(br.top + 4) + 'px', transform: 'scale(0.55)', opacity: 0.25 }], { duration: 680, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' });
+      setTimeout(function () { if (fly.parentNode) fly.remove(); }, 720);
+    }
+  } catch (e) {}
+}
 // =========================================================================
 // FILE: js_economy_ui.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261223-S16-V10.0-P2)
 // MO TA: Giao dien & Xu ly dong co Kinh te Dot Vang HK2: VIP 1-2-3, Flash Sale,
@@ -2300,7 +2395,7 @@ async function openAdminPerksModal() {
 }
 
 async function handleEconomyClick(act, el) {
-  var E_WRITES = { buyVip: 1, buyExtraItem: 1, buyMysteryBox: 1, submitAuctionBid: 1, submitPerkForm: 1, submitNickSwap: 1, examHotUpsale: 1 };
+  var E_WRITES = { buyVip: 1, buyExtraItem: 1, buyMysteryBox: 1, submitAuctionBid: 1, submitPerkForm: 1, submitNickSwap: 1, examHotUpsale: 1, sellBaloItem: 1 };
   if (AppState.impersonating && AppState.impReadOnly && E_WRITES[act]) { AppUI.toast('Đang khóa CHỈ ĐỌC! Bấm nút [CHỈ ĐỌC] trên thanh vàng để mở Test.'); return true; }
 
   if (act === 'buyVip') {
@@ -2319,9 +2414,21 @@ async function handleEconomyClick(act, el) {
       var okDx = await AppUI.confirm('SẮC LỆNH ĐẠI XÁ HÌNH BỘ', 'Sổ Đen hiện có ' + bbCnt + ' từ (mất ' + fmtGold(dayTax) + 'V/ngày, ' + fmtGold(dayTax * 30) + 'V/tháng).\nQuét sạch 100% sang Sổ Thù Vặt và ngưng thu thuế ngay?', 'DÙNG ĐẠI XÁ', 'THÔI');
       if (!okDx) return true;
     }
-    var rE = await ApiClient.post({ mode: 'economyAction', action: 'buyExtraItem', studentId: AppState.studentId, itemId: eid });
-    if (rE && rE.status === 'ok') { syncGoldAndInvFromRes(rE); AppUI.toast(rE.message); renderMarketBody(); renderCurrentScreen(); }
-    else AppUI.toast((rE && rE.message) || 'Không mua được!');
+    var oldTxtE = el.textContent; el.disabled = true; el.textContent = '⏳ ĐANG MUA...';
+    try {
+      var rE = await ApiClient.post({ mode: 'economyAction', action: 'buyExtraItem', studentId: AppState.studentId, itemId: eid });
+      if (rE && rE.status === 'ok') { syncGoldAndInvFromRes(rE); spawnBuyWowFx(el, rE.goldDelta, eid === 'SP_DAIXA' ? '' : '🎒 +1'); AppUI.toast(rE.message); renderMarketBody(); renderCurrentScreen(); }
+      else AppUI.toast((rE && rE.message) || 'Không mua được!');
+    } finally { el.disabled = false; el.textContent = oldTxtE; }
+    return true;
+  }
+  if (act === 'sellBaloItem') {
+    var sId = el.getAttribute('data-id'), sName = el.getAttribute('data-name') || sId, sVal = parseInt(el.getAttribute('data-val'), 10) || 0;
+    if (!(await AppUI.confirm('BÁN LẠI VẬT PHẨM', 'Bán 1 [' + sName + '] khỏi Balo để thu về +' + fmtGold(sVal) + ' Vàng (50% giá sàn sau ưu đãi)?', 'BÁN NGAY (+' + fmtGold(sVal) + 'V)', 'GIỮ LẠI'))) return true;
+    el.disabled = true; el.textContent = '⏳ ĐANG BÁN...';
+    var rSl = await ApiClient.post({ mode: 'economyAction', action: 'sellBaloItem', studentId: AppState.studentId, itemId: sId, qty: 1 });
+    if (rSl && rSl.status === 'ok') { syncGoldAndInvFromRes(rSl); spawnBuyWowFx(el, rSl.goldDelta, ''); AppUI.toast(rSl.message); openBaloModal(); renderCurrentScreen(); }
+    else { el.disabled = false; AppUI.toast((rSl && rSl.message) || 'Không bán được!'); }
     return true;
   }
   if (act === 'buyMysteryBox') {
@@ -2427,32 +2534,51 @@ function playSosAlertTone_() {
   } catch (e) {}
 }
 
+var _seenSosIds = {};
+function isSosLiveMuted_() { return localStorage.getItem('s16_mute_sos') === '1'; }
+
 function queueOrShowPvpAlerts(alerts) {
   if (!Array.isArray(alerts) || !alerts.length) return;
+  if (AppState.pvpState && Array.isArray(AppState.pvpState.unreadAlerts)) AppState.pvpState.unreadAlerts = [];
+  if (isSosLiveMuted_()) {
+    ApiClient.post({ mode: 'bossTetAction', action: 'markAlertsRead', studentId: AppState.studentId }).catch(function () {});
+    return;
+  }
   AppState.pendingAlerts = AppState.pendingAlerts || [];
+  var hasNewSos = false;
   alerts.forEach(function (a) {
-    if (!AppState.pendingAlerts.some(function (x) { return x.eventId === a.eventId; })) AppState.pendingAlerts.push(a);
+    if (!a || !a.eventId || _seenSosIds[a.eventId]) return;
+    _seenSosIds[a.eventId] = true;
+    AppState.pendingAlerts.unshift(a);
+    if (a.kind === 'SOS') hasNewSos = true;
   });
-  if (!isBusyInStudyScreen() && AppState.screen === 'dashboard') flushPendingPvpAlerts();
+  AppState.pendingAlerts = AppState.pendingAlerts.slice(0, 4);
+  if (hasNewSos && !isBusyInStudyScreen()) playSosAlertTone_();
+  if (!isBusyInStudyScreen() && AppState.screen === 'dashboard') renderCurrentScreen();
 }
 
 function flushPendingPvpAlerts() {
-  if (isBusyInStudyScreen() || !AppState.pendingAlerts || !AppState.pendingAlerts.length) return;
-  var ov = document.getElementById('s16ModalOv');
-  if (ov && ov.classList.contains('show')) return;
-  var batch = AppState.pendingAlerts.splice(0, 5);
-  var isSos = batch.some(function (x) { return x.kind === 'SOS'; });
-  if (isSos) playSosAlertTone_();
-  ApiClient.post({ mode: 'bossTetAction', action: 'markAlertsRead', studentId: AppState.studentId }).catch(function () {});
-  var muted = localStorage.getItem('s16_mute_sos') === '1';
-  var html = batch.map(function (a) {
-    var bg = a.kind === 'WIN' ? '#f0fdf4;border-color:#16a34a;color:#166534;' : '#fef2f2;border-color:#dc2626;color:#991b1b;';
-    return '<div class="neo-card" style="background:' + bg + 'margin-bottom:8px;"><div style="font-size:14px;font-weight:900;">🚨 ' + escapeHtml(a.title) + '</div><div style="font-size:13px;font-weight:700;margin-top:4px;color:#111;">' + escapeHtml(a.body) + '</div><div style="font-size:10px;color:#64748b;margin-top:4px;">' + escapeHtml(a.time || '') + '</div></div>';
+  if (!isBusyInStudyScreen() && AppState.screen === 'dashboard' && AppState.pendingAlerts && AppState.pendingAlerts.length) renderCurrentScreen();
+}
+
+function renderHomeSosBannerHtml() {
+  var muted = isSosLiveMuted_(), list = muted ? [] : (AppState.pendingAlerts || []);
+  if (!list.length) return '';
+  var isSos = list.some(function (x) { return x.kind === 'SOS'; });
+  var bg = isSos ? 'linear-gradient(135deg,#fef2f2 0%,#fee2e2 100%);border-color:#dc2626;' : 'linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%);border-color:#16a34a;';
+  var rows = list.slice(0, 3).map(function (a) {
+    return '<div style="padding:5px 0;border-top:1.5px dashed rgba(0,0,0,0.15);font-size:12px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">' +
+      '<span><b style="color:' + (a.kind === 'WIN' ? '#166534' : '#b91c1c') + ';">' + (a.kind === 'WIN' ? '🎉 ' : '🚨 ') + escapeHtml(a.title) + ':</b> <span style="color:#111;font-weight:700;">' + escapeHtml(a.body) + '</span></span>' +
+      '<small style="color:#64748b;white-space:nowrap;">' + escapeHtml(String(a.time || '').slice(11, 16)) + '</small></div>';
   }).join('');
-  var foot = '<button class="btn btn-sm" data-act="toggleSosMute">' + (muted ? '🔊 BẬT CÒI SOS' : '🔇 TẮT CÒI SOS') + '</button>' +
-    '<button class="btn btn-sm btn-blue" data-act="openMarketTab" data-tab="spells">🛡️ BÙA BÌNH AN / SOI MẶT</button>' +
-    '<button class="btn btn-sm btn-red" data-act="closeModal">ĐÃ RÕ!</button>';
-  AppUI.openModal(isSos ? '🚨 CẤP BÁO HOÀNG CUNG — ÉC ÉC ÉC SOS!' : '🎉 TIN VUI HOÀNG CUNG!', html, isSos ? '#dc2626' : '#16a34a', '#fff', foot);
+  return '<div class="neo-card" style="background:' + bg + 'padding:10px 12px;margin-bottom:12px;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
+      '<b style="font-size:13px;color:' + (isSos ? '#b91c1c' : '#166534') + ';">' + (isSos ? '🚨 CẤP BÁO AN NINH TRỰC TIẾP (' + list.length + ')' : '🎉 THÔNG BÁO MỚI (' + list.length + ')') + '</b>' +
+      '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+        '<button class="btn btn-sm btn-blue" data-act="openMarketTab" data-tab="spells">🛡️ PHÒNG THỦ / SOI MẶT</button>' +
+        '<button class="btn btn-sm" style="background:#fff;color:#111;" data-act="toggleSosMute" title="Tắt sẽ không nhận cảnh báo tấn công trực tiếp nữa">🔕 TẮT SOS LIVE</button>' +
+        '<button class="btn btn-sm btn-green" data-act="dismissHomeSos">✓ ĐÃ XEM</button>' +
+      '</div></div>' + rows + '</div>';
 }
 
 function clearBossRaidTimer_() { if (_bossRaidTid) { clearInterval(_bossRaidTid); _bossRaidTid = null; } }
@@ -2574,8 +2700,16 @@ async function handleBossTetClick(act, el) {
   if (act === 'toggleSosMute') {
     var cur = localStorage.getItem('s16_mute_sos') === '1';
     localStorage.setItem('s16_mute_sos', cur ? '0' : '1');
-    el.textContent = cur ? '🔇 TẮT CÒI SOS' : '🔊 BẬT CÒI SOS';
-    AppUI.toast(cur ? 'Đã bật âm thanh cấp báo SOS!' : 'Đã tắt tiếng còi SOS!'); return true;
+    if (!cur) { AppState.pendingAlerts = []; ApiClient.post({ mode: 'bossTetAction', action: 'markAlertsRead', studentId: AppState.studentId }).catch(function () {}); }
+    AppUI.toast(cur ? '🔔 Đã BẬT Cảnh báo tấn công SOS trực tiếp!' : '🔕 Đã TẮT Cảnh báo SOS trực tiếp (sẽ không nhận tin tấn công Live nữa).');
+    if (AppState.screen === 'dashboard') renderCurrentScreen();
+    return true;
+  }
+  if (act === 'dismissHomeSos') {
+    AppState.pendingAlerts = [];
+    if (AppState.pvpState) AppState.pvpState.unreadAlerts = [];
+    ApiClient.post({ mode: 'bossTetAction', action: 'markAlertsRead', studentId: AppState.studentId }).catch(function () {});
+    renderCurrentScreen(); return true;
   }
   if (act === 'openTreasuryLog') { openPublicTreasuryModalLive(); return true; }
   if (act === 'startBossRaid') { launchBossRaid_(el.getAttribute('data-tier') || 'STD'); return true; }
@@ -3075,10 +3209,10 @@ function openMemoryBoxModal() {
   var rows = [];
   ['vocab', 'prep', 'wordform'].forEach(function (tp) {
     (mem[tp] || []).forEach(function (w, idx) {
-      rows.push('<div class="neo-card" style="padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><span class="pill" style="background:#facc15;font-size:10px;">' + tp.toUpperCase() + '</span> <b>' + escapeHtml(w.vn) + '</b><div style="font-size:12px;color:var(--blue);font-weight:800;">' + escapeHtml(w.en) + '</div></div><div style="display:flex;gap:4px;"><button class="btn btn-sm btn-yellow" data-act="speakText" data-txt="' + escapeHtml(w.en) + '" data-acc="US">US</button><button class="btn btn-sm btn-red" data-act="delMem" data-tp="' + tp + '" data-idx="' + idx + '">XÓA</button></div></div>');
+      rows.push('<div class="neo-card" style="padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><span class="pill" style="background:#facc15;font-size:10px;">' + tp.toUpperCase() + '</span> <b>' + escapeHtml(w.vn) + '</b><div style="font-size:12px;color:var(--blue);font-weight:800;">' + escapeHtml(w.en) + '</div></div><div style="display:flex;gap:4px;"><button class="btn btn-sm btn-yellow" data-act="speakText" data-txt="' + escapeHtml(w.en) + '" data-acc="UK">🇬🇧 UK</button><button class="btn btn-sm btn-blue" data-act="speakText" data-txt="' + escapeHtml(w.en) + '" data-acc="US">🇺🇸 US</button><button class="btn btn-sm btn-red" data-act="delMem" data-tp="' + tp + '" data-idx="' + idx + '">XÓA</button></div></div>');
     });
   });
-  AppUI.openModal('HỘP KÝ ỨC (' + rows.length + ' TỪ)', rows.join('') || '<div style="text-align:center;padding:20px;font-weight:800;color:var(--muted);">Chưa lưu từ nào! Hãy bấm LƯU KÝ ỨC khi học Flashcard.</div>', '#fbcfe8', '#111', '');
+  AppUI.openModal('HỘP KÝ ỨC (' + rows.length + ' TỪ)', rows.join('') || '<div style="text-align:center;padding:20px;font-weight:800;color:var(--muted);">Chưa lưu từ nào! Hãy bấm biểu tượng ❤️ trên mặt sau Flashcard để lưu từ nhé.</div>', '#fbcfe8', '#111', '');
 }
 
 function openVocabDictModal(mode) {
@@ -4973,7 +5107,7 @@ document.addEventListener('click', async function (ev) {
 
   // Flashcard & Exam
   if (act === 'flipFc') { var c = document.getElementById('s16FcCard'); if (c && AppState.exam) { c.classList.toggle('flipped'); AppState.exam.flipped[AppState.exam.idx] = true; } return; }
-  if (act === 'speakFc') { ev.stopPropagation(); var q = AppState.exam && AppState.exam.qs[AppState.exam.idx]; if (q) speakText(q.en, el.getAttribute('data-acc')); return; }
+  if (act === 'speakFc') { ev.stopPropagation(); var q = AppState.exam && AppState.exam.qs[AppState.exam.idx]; if (q) speakText(AppState.fcSpeakText || q.en, el.getAttribute('data-acc')); return; }
   if (act === 'speakText') { speakText(el.getAttribute('data-txt'), el.getAttribute('data-acc')); return; }
   if (act === 'heartFc') {
     ev.stopPropagation(); var exF = AppState.exam, qF = exF && exF.qs[exF.idx]; if (!qF || !AppState.profile) return;
@@ -4992,22 +5126,27 @@ document.addEventListener('click', async function (ev) {
   }
   if (act === 'exitFc') { finishFlashcard('Rút quân'); return; }
   if (act === 'confirmPinL1') {
-    var pin = String((document.getElementById('s16PinInp') || {}).value || '').trim();
-    var rP = await ApiClient.post({ mode: 'verifyParentPin', studentId: AppState.studentId, pin: pin });
-    if (!rP || !rP.valid) { AppUI.toast((rP && rP.message) || 'Sai Mã PIN Phụ Huynh!'); return; }
-    var u1 = parseInt(el.getAttribute('data-u'), 10), p1 = parseInt(el.getAttribute('data-p'), 10), sb = AppState.arenaSubj || 'vocab';
-    var tn = !!(document.getElementById('chkTN') && document.getElementById('chkTN').checked);
-    var cs = !!(document.getElementById('chkCS') && document.getElementById('chkCS').checked);
-    AppUI.closeModal();
-    startExamEngine({ mode: 'test', subj: sb, unitPart: 'Unit ' + u1 + (p1 ? (' - P' + p1) : ''), qs: getQuestionsForUnit(sb, u1, p1), isOfficial: true, useTrangNguyen: tn, hasComboSave: cs });
+    var pin = String((document.getElementById('s16PinInp') || {}).value || '').trim(), oldP = el.textContent;
+    el.disabled = true; el.textContent = '🔓 ĐANG XÁC THỰC PIN & MỞ ĐỀ...';
+    try {
+      var rP = await ApiClient.post({ mode: 'verifyParentPin', studentId: AppState.studentId, pin: pin });
+      if (!rP || !rP.valid) { AppUI.toast((rP && rP.message) || 'Sai Mã PIN Phụ Huynh!'); return; }
+      var u1 = parseInt(el.getAttribute('data-u'), 10), p1 = parseInt(el.getAttribute('data-p'), 10), sb = AppState.arenaSubj || 'vocab';
+      var tn = !!(document.getElementById('chkTN') && document.getElementById('chkTN').checked);
+      var cs = !!(document.getElementById('chkCS') && document.getElementById('chkCS').checked);
+      AppUI.closeModal();
+      startExamEngine({ mode: 'test', subj: sb, unitPart: 'Unit ' + u1 + (p1 ? (' - P' + p1) : ''), qs: getQuestionsForUnit(sb, u1, p1), isOfficial: true, useTrangNguyen: tn, hasComboSave: cs });
+    } finally { el.disabled = false; el.textContent = oldP; }
     return;
   }
   if (act === 'startSpy') {
     var uS = parseInt(el.getAttribute('data-u'), 10), pS = parseInt(el.getAttribute('data-p'), 10), sbS = AppState.arenaSubj || 'vocab';
-    var rU = await ApiClient.post({ mode: 'studyAction', action: 'useBasicItem', studentId: AppState.studentId, itemId: 'ITM1' });
-    if (!rU || rU.status !== 'ok') { AppUI.toast((rU && rU.message) || 'Không dùng được Gương!'); return; }
-    syncGoldAndInvFromRes(rU); AppUI.closeModal();
+    var invS = (AppState.profile && AppState.profile.inventory) || {};
+    if ((parseInt(invS.ITM1, 10) || 0) < 1) { AppUI.toast('Bạn đã hết Gương Tiền Tri trong Balo!'); return; }
+    invS.ITM1 = Math.max(0, (parseInt(invS.ITM1, 10) || 1) - 1); if (!invS.ITM1) delete invS.ITM1;
+    AppUI.closeModal(); AppUI.toast('🔮 Đã kích hoạt Gương Tiền Tri — Đang xem trước đề thật (0 Vàng)!');
     startExamEngine({ mode: 'test', subj: sbS, unitPart: 'Unit ' + uS + (pS ? (' - P' + pS) : ''), qs: getQuestionsForUnit(sbS, uS, pS), isSpy: true });
+    ApiClient.post({ mode: 'studyAction', action: 'useBasicItem', studentId: AppState.studentId, itemId: 'ITM1' }).then(function (rU) { if (rU && rU.status === 'ok') syncGoldAndInvFromRes(rU); }).catch(function () {});
     return;
   }
   if (act === 'promoteFromSpy') {
@@ -5029,7 +5168,7 @@ document.addEventListener('click', async function (ev) {
   }
   if (act === 'checkAns') { checkExamAnswer(false); return; }
   if (act === 'nextExamQ') { renderCurrentScreen(); return; }
-  if (act === 'surrender') { goScreen('dashboard'); return; }
+  if (act === 'surrender') { var exSr = AppState.exam; if (!exSr) { goScreen('dashboard'); return; } if (exSr.isSpy) { finishExamSession(true); return; } if (await AppUI.confirm('XÁC NHẬN ĐẦU HÀNG', 'Bấm ĐẦU HÀNG sẽ chốt 0 điểm, 0 Vàng và ghi nhận SURRENDER vào Nhật ký. Bạn chắc chắn muốn dừng bài?', 'ĐẦU HÀNG (0Đ)', 'LÀM TIẾP')) finishExamSession(true); return; }
   if (act === 'useTimeBoost') {
     var exT = AppState.exam; if (!exT || exT.checking || exT.timeBoostUsed >= 2) return;
     exT.timeBoostUsed++; exT.timeLeft += getRuleNum('SP_THO3_ADD_SEC', 45);
@@ -5082,9 +5221,12 @@ document.addEventListener('click', async function (ev) {
     openMemoryBoxModal(); return;
   }
   if (act === 'buyBasic' || act === 'useBasic') {
-    var rB = await ApiClient.post({ mode: 'studyAction', action: act === 'buyBasic' ? 'buyBasicItem' : 'useBasicItem', studentId: AppState.studentId, itemId: el.getAttribute('data-id') });
-    if (rB && rB.status === 'ok') { syncGoldAndInvFromRes(rB); AppUI.toast(rB.message); if (act === 'buyBasic') renderMarketBody(); else openBaloModal(); renderCurrentScreen(); }
-    else AppUI.toast((rB && rB.message) || 'Không thực hiện được!');
+    var oldBt = el.textContent; el.disabled = true; el.textContent = act === 'buyBasic' ? '⏳ ĐANG MUA...' : '⏳ ĐANG DÙNG...';
+    try {
+      var rB = await ApiClient.post({ mode: 'studyAction', action: act === 'buyBasic' ? 'buyBasicItem' : 'useBasicItem', studentId: AppState.studentId, itemId: el.getAttribute('data-id') });
+      if (rB && rB.status === 'ok') { syncGoldAndInvFromRes(rB); if (act === 'buyBasic' && typeof spawnBuyWowFx === 'function') spawnBuyWowFx(el, rB.goldDelta, '🎒 +1'); AppUI.toast(rB.message); if (act === 'buyBasic') renderMarketBody(); else openBaloModal(); renderCurrentScreen(); }
+      else AppUI.toast((rB && rB.message) || 'Không thực hiện được!');
+    } finally { el.disabled = false; el.textContent = oldBt; }
     return;
   }
   if (act === 'useBaloSpell') {
@@ -5099,14 +5241,19 @@ document.addEventListener('click', async function (ev) {
       AppUI.openModal('HỎA LONG CHIẾU THƯ (LOA PHƯỜNG 24H)', '<textarea id="s16ShoutTxt" maxlength="80" class="inp" style="height:84px;" placeholder="Nhập lời chúc hoặc khẩu hiệu <= 80 ký tự..."></textarea>', '#ea580c', '#fff', '<button class="btn btn-red" data-act="sendShout">PHÁT LOA PHƯỜNG</button>');
       return;
     }
-    var okC = await AppUI.confirm('XÁC NHẬN', 'Dùng ' + fmtGold(getRuleNum(sp.costKey, 500)) + ' Vàng cho [' + sp.name + ']?', 'XÁC NHẬN', 'THÔI'); if (!okC) return;
-    var rC = await ApiClient.post({ mode: 'pvpAction', action: sp.mode === 'BALO' ? 'buySpell' : 'castSpell', studentId: AppState.studentId, spellId: spId });
-    if (rC && rC.status === 'ok') {
-      syncGoldAndInvFromRes(rC);
-      if (rC.revealed && rC.revealed.length) await AppUI.alert('THỦY KÍNH LẬT MẶT THỦ PHẠM', rC.revealed.map(function (x, i) { return (i + 1) + '. [' + x.time + '] ' + x.senderName + ' (' + x.senderId + ')'; }).join('\n'));
-      else AppUI.toast(rC.message);
-      await refreshPvpFromServer(true); renderMarketBody(); renderCurrentScreen();
-    } else AppUI.toast((rC && rC.message) || 'Lỗi!');
+    if (sp.mode !== 'BALO') { var okC = await AppUI.confirm('XÁC NHẬN', 'Dùng ' + fmtGold(getRuleNum(sp.costKey, 500)) + ' Vàng cho [' + sp.name + ']?', 'XÁC NHẬN', 'THÔI'); if (!okC) return; }
+    var oldSpT = el.textContent; el.disabled = true; el.textContent = sp.mode === 'BALO' ? '⏳ ĐANG MUA...' : '⏳ ĐANG DÙNG...';
+    try {
+      var rC = await ApiClient.post({ mode: 'pvpAction', action: sp.mode === 'BALO' ? 'buySpell' : 'castSpell', studentId: AppState.studentId, spellId: spId });
+      if (rC && rC.status === 'ok') {
+        syncGoldAndInvFromRes(rC);
+        if (typeof spawnBuyWowFx === 'function') spawnBuyWowFx(el, rC.goldDelta, sp.mode === 'BALO' ? '🎒 +1' : '');
+        if (rC.revealed && rC.revealed.length) await AppUI.alert('THỦY KÍNH LẬT MẶT THỦ PHẠM', rC.revealed.map(function (x, i) { return (i + 1) + '. [' + x.time + '] ' + x.senderName + ' (' + x.senderId + ')'; }).join('\n'));
+        else AppUI.toast(rC.message);
+        if (sp.mode !== 'BALO') await refreshPvpFromServer(true);
+        renderMarketBody(); renderCurrentScreen();
+      } else AppUI.toast((rC && rC.message) || 'Lỗi!');
+    } finally { el.disabled = false; el.textContent = oldSpT; }
     return;
   }
   if (act === 'sendShout') {
