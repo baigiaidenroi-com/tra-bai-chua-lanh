@@ -41,7 +41,7 @@ html, body {
   background-size: 20px 20px;
   color: var(--ink);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden; line-height: 1.5; font-size: 16px;
+  overflow-x: clip; line-height: 1.5; font-size: 16px;
 }
 body.dark-mode { background-image: radial-gradient(#334155 1.2px, transparent 1.2px); }
 
@@ -343,12 +343,17 @@ body.dash-wide .app-shell { max-width: 100%; width: 100%; padding: 12px 12px 36p
 .pc-dash-stage { display: grid; grid-template-columns: minmax(0, 960px); justify-content: center; gap: 10px; align-items: start; width: 100%; }
 .pc-center-col { width: 100%; min-width: 0; }
 .pc-couplet-col, .pc-side-col { display: none; }
-.pc-couplet-col { position: sticky; top: 12px; height: calc(100vh - 24px); background: linear-gradient(180deg,#7f1d1d 0%,#dc2626 22%,#b91c1c 78%,#7f1d1d 100%); color: #fef08a; border: 3.5px solid #111; border-radius: 18px; box-shadow: 5px 5px 0 #111; padding: 14px 6px; text-align: center; flex-direction: column; justify-content: space-between; align-items: center; }
+.pc-couplet-col { position: sticky; top: 10px; height: calc(100vh - 20px); background: linear-gradient(180deg,#7f1d1d 0%,#dc2626 22%,#b91c1c 78%,#7f1d1d 100%); color: #fef08a; border: 3.5px solid #111; border-radius: 18px; box-shadow: 5px 5px 0 #111; padding: 14px 6px; text-align: center; flex-direction: column; justify-content: space-between; align-items: center; }
 .pc-couplet-en { font-size: 15px; font-weight: 900; line-height: 1.5; letter-spacing: 0.7px; text-shadow: 2px 2px 0 #111; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
 .pc-couplet-vn { font-size: 10.5px; font-weight: 900; color: #fff; background: rgba(0,0,0,0.28); border: 1.5px dashed #facc15; border-radius: 9px; padding: 5px 4px; line-height: 1.3; width: 100%; }
-.pc-side-col { position: sticky; top: 12px; height: calc(100vh - 24px); flex-direction: column; justify-content: space-between; gap: 9px; overflow-y: auto; scrollbar-width: none; }
+.pc-side-col { position: sticky; top: 10px; max-height: calc(100vh - 20px); flex-direction: column; gap: 8px; overflow-y: auto; scrollbar-width: thin; padding-bottom: 4px; }
 .pc-side-col::-webkit-scrollbar { display: none; }
-.wing-card { border: 3px solid #111; border-radius: 13px; box-shadow: 4px 4px 0 #111; padding: 10px 11px; color: #111; display: flex; flex-direction: column; }
+.wing-card { border: 3px solid #111; border-radius: 13px; box-shadow: 4px 4px 0 #111; padding: 9px 10px; color: #111; display: flex; flex-direction: column; flex-shrink: 0; }
+.wing-sub { font-size: 10.5px; font-weight: 900; color: #475569; margin: 5px 0 3px 0; text-transform: uppercase; }
+.wing-btn-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
+.wing-btn-3 .btn { padding: 5px 2px; font-size: 10.5px; border-width: 2px; box-shadow: 2px 2px 0 #111; }
+.wing-btn-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
+.wing-btn-4 .btn { padding: 5px 3px; font-size: 10.5px; border-width: 2px; box-shadow: 2px 2px 0 #111; }
 .wing-grow { flex: 1; justify-content: space-between; }
 .wing-title { font-size: 12px; font-weight: 900; margin-bottom: 6px; letter-spacing: 0.2px; }
 .wing-btn-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 7px; }
@@ -3114,10 +3119,11 @@ function openRichItemDemoModal(itemKey) {
 
 
 // =========================================================================
-// FILE: js_pc_wings.js | DU AN: TRA BAI CHUA LANH S16 (V16.14.4-LAYOUT)
-// MO TA: Bo cuc 5-Cot PC Chuan Chinh (2 Lien Doc Dai 100vh + 2 Canh Ta-Huu
-//        Keo Dai Full Chieu Cao Trinh Duyet): Sap xep khoa hoc cac chuc nang
-//        can thiet dung lau dai cho ca PREVIEW lan LIVE (0 lo so Vang PREVIEW).
+// FILE: js_pc_wings.js | DU AN: TRA BAI CHUA LANH S16 (V16.14.5-STICKY-PRO)
+// MO TA: 2 Lien Doc Mai-Dao (100vh) + 2 Thanh Cong Cu Sticky Chay Doc Theo
+//        Khi Cuon Trang PC: Dua TOAN BO cong cu hay dung nhat ra ngoai 1 cham
+//        (Flashcard 3 mon, Thi L1 4 mon, Ky Uc, Hinh Bo, Tu Dien, 6 Gian Cho
+//        Den, 3 Ruong, VIP, 3 Combo, Vo Lam, Tu Bao Bon, PH, Cam Nang, Bao Loi).
 // =========================================================================
 
 var _wingSpotWord = null;
@@ -3158,8 +3164,8 @@ function renderTallCoupletCol_(side) {
   if (Number(AppState.rules.TET_EVENT_ON) === 0 || AppState.liteMode) return '';
   var isLeft = side === 'left';
   var svg = isLeft
-    ? '<svg width="58" height="48" viewBox="0 0 80 60"><path d="M6 52 Q30 34 74 10" stroke="#451a03" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M26 38 Q40 44 58 40" stroke="#451a03" stroke-width="2.5" fill="none"/><circle cx="22" cy="30" r="8" fill="#facc15" stroke="#111" stroke-width="2"/><circle cx="44" cy="18" r="9" fill="#fde047" stroke="#111" stroke-width="2"/><circle cx="64" cy="24" r="7.5" fill="#facc15" stroke="#111" stroke-width="2"/><circle cx="48" cy="40" r="7" fill="#fef08a" stroke="#111" stroke-width="2"/><circle cx="22" cy="30" r="2.5" fill="#dc2626"/><circle cx="44" cy="18" r="2.8" fill="#dc2626"/><circle cx="64" cy="24" r="2.5" fill="#dc2626"/></svg>'
-    : '<svg width="58" height="48" viewBox="0 0 80 60"><path d="M74 52 Q50 34 6 10" stroke="#451a03" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M54 38 Q40 44 22 40" stroke="#451a03" stroke-width="2.5" fill="none"/><circle cx="58" cy="30" r="8" fill="#f9a8d4" stroke="#111" stroke-width="2"/><circle cx="36" cy="18" r="9" fill="#f472b6" stroke="#111" stroke-width="2"/><circle cx="16" cy="24" r="7.5" fill="#fbcfe8" stroke="#111" stroke-width="2"/><circle cx="32" cy="40" r="7" fill="#f9a8d4" stroke="#111" stroke-width="2"/><circle cx="58" cy="30" r="2.5" fill="#be123c"/><circle cx="36" cy="18" r="2.8" fill="#be123c"/><circle cx="16" cy="24" r="2.5" fill="#be123c"/></svg>';
+    ? '<svg width="56" height="46" viewBox="0 0 80 60"><path d="M6 52 Q30 34 74 10" stroke="#451a03" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M26 38 Q40 44 58 40" stroke="#451a03" stroke-width="2.5" fill="none"/><circle cx="22" cy="30" r="8" fill="#facc15" stroke="#111" stroke-width="2"/><circle cx="44" cy="18" r="9" fill="#fde047" stroke="#111" stroke-width="2"/><circle cx="64" cy="24" r="7.5" fill="#facc15" stroke="#111" stroke-width="2"/><circle cx="48" cy="40" r="7" fill="#fef08a" stroke="#111" stroke-width="2"/><circle cx="22" cy="30" r="2.5" fill="#dc2626"/><circle cx="44" cy="18" r="2.8" fill="#dc2626"/><circle cx="64" cy="24" r="2.5" fill="#dc2626"/></svg>'
+    : '<svg width="56" height="46" viewBox="0 0 80 60"><path d="M74 52 Q50 34 6 10" stroke="#451a03" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M54 38 Q40 44 22 40" stroke="#451a03" stroke-width="2.5" fill="none"/><circle cx="58" cy="30" r="8" fill="#f9a8d4" stroke="#111" stroke-width="2"/><circle cx="36" cy="18" r="9" fill="#f472b6" stroke="#111" stroke-width="2"/><circle cx="16" cy="24" r="7.5" fill="#fbcfe8" stroke="#111" stroke-width="2"/><circle cx="32" cy="40" r="7" fill="#f9a8d4" stroke="#111" stroke-width="2"/><circle cx="58" cy="30" r="2.5" fill="#be123c"/><circle cx="36" cy="18" r="2.8" fill="#be123c"/><circle cx="16" cy="24" r="2.5" fill="#be123c"/></svg>';
   var words = isLeft
     ? ['STUDY', 'SMART', 'GET', '10/10', '✦', 'ZERO', 'STRESS', 'ALL', 'WIN!']
     : ['NEW', 'WORDS', 'EVERY', 'DAY', '✦', 'TOP', 'SCORE', 'ALL', 'WAY!'];
@@ -3168,112 +3174,139 @@ function renderTallCoupletCol_(side) {
     svg +
     '<div class="pc-couplet-en">' + words.map(function (w) { return '<span' + (w === '✦' ? ' style="color:#fff;font-size:15px;"' : '') + '>' + w + '</span>'; }).join('') + '</div>' +
     '<div class="pc-couplet-vn">' + vn + '</div>' +
-    '<div style="font-size:24px;filter:drop-shadow(0 2px 2px #111);">🏮</div></aside>';
+    '<div style="font-size:22px;filter:drop-shadow(0 2px 2px #111);">🏮</div></aside>';
 }
 
 function renderPcSideWingHtml_(side) {
   if (AppState.liteMode || AppState.screen !== 'dashboard') return '';
   var isPrev = typeof isStudentPreviewMode === 'function' && isStudentPreviewMode();
-  var p = AppState.profile || { blackbook: { errors: [] }, memoryBox: { vocab: [], prep: [], wordform: [] } };
+  var p = AppState.profile || { blackbook: { errors: [] }, inventory: {}, memoryBox: { vocab: [], prep: [], wordform: [] } };
   var pv = AppState.pvpState || {};
   var bbCnt = isPrev ? 0 : ((p.blackbook && p.blackbook.errors) ? p.blackbook.errors.length : 0);
+  var baloCnt = isPrev ? 0 : (typeof countBaloItems === 'function' ? countBaloItems(p.inventory) : 0);
   var mem = p.memoryBox || { vocab: [], prep: [], wordform: [] };
   var memCnt = (mem.vocab || []).length + (mem.prep || []).length + (mem.wordform || []).length;
 
+  // =========================================================================
+  // CANH TRAI (TA HO PHAP): TOAN BO CONG CU HOC TAP - ON BAI - TU DIEN - HO TRO
+  // =========================================================================
   if (side === 'left') {
-    var fs = (typeof getFlashSaleStateFE_ === 'function') ? getFlashSaleStateFE_() : { active: false, deals: {}, nextDeals: {} };
-    var cd = getFlashCountdownTextFE_(), dealMap = fs.active ? fs.deals : fs.nextDeals;
-    var dealPills = Object.keys(dealMap || {}).map(function (k) {
-      var m = (typeof ITEM_DEMO_META_S16 !== 'undefined') ? ITEM_DEMO_META_S16[k] : null;
-      var nm = m ? m.n.split('(')[0].trim() : k;
-      return '<div class="wing-deal-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔥 ' + escapeHtml(nm) + '</span><span style="color:#dc2626;font-weight:900;flex-shrink:0;">-' + dealMap[k] + '%</span></div>';
-    }).join('');
-
-    var studyStat = isPrev
-      ? '• Flashcard đã ôn: <b style="color:#16a34a;">' + (AppState.previewDoneCount || 0) + ' bài</b><br>• ❤️ Hộp Ký Ức: <b style="color:#dc2626;">' + memCnt + ' từ khó</b>'
-      : '• ❤️ Hộp Ký Ức: <b style="color:#dc2626;">' + memCnt + ' từ</b> · ⚖️ Sổ Đen: <b style="color:' + (bbCnt >= 5 ? '#dc2626' : '#16a34a') + ';">' + bbCnt + ' từ</b><br>• Unit đang mở: <b style="color:#1d4ed8;">Unit ' + AppState.maxUnit + '</b>';
-
+    var lkCls = isPrev ? 'btn-disabled' : 'btn-red';
+    var lkIco = isPrev ? '🔒 ' : '🎯 ';
     var cL1 = '<div class="wing-card" style="background:#eff6ff;border-color:#2563eb;">' +
-      '<div class="wing-title" style="color:#1d4ed8;">📚 TRUNG TÂM HỌC TẬP (1 CHẠM)</div>' +
-      '<div style="font-size:12px;font-weight:800;color:#1e293b;line-height:1.55;">' + studyStat + '</div>' +
-      '<div class="wing-btn-2">' +
-        '<button class="btn btn-sm btn-blue" data-act="goPreviewFc">📚 FLASHCARD</button>' +
-        '<button class="btn btn-sm" style="background:#fbcfe8;" data-act="openMem">❤️ KÝ ỨC</button>' +
-        '<button class="btn btn-sm btn-red" data-act="openBB">⚖️ HÌNH BỘ</button>' +
-        '<button class="btn btn-sm" style="background:#99f6e4;" data-act="openBaoBai">📋 BÁO BÀI</button>' +
+      '<div class="wing-title" style="color:#1d4ed8;margin-bottom:2px;">📚 VÀO THẲNG BÀI HỌC (1 CHẠM)</div>' +
+      '<div class="wing-sub">1. Lật Thẻ Flashcard (Tàng Kinh Các):</div>' +
+      '<div class="wing-btn-3">' +
+        '<button class="btn btn-sm btn-blue" data-act="pickArenaChoice" data-mode="learn" data-subj="vocab">📖 VOCAB</button>' +
+        '<button class="btn btn-sm btn-blue" data-act="pickArenaChoice" data-mode="learn" data-subj="wordform">🧩 WF</button>' +
+        '<button class="btn btn-sm btn-blue" data-act="pickArenaChoice" data-mode="learn" data-subj="prep">🔗 PREP</button>' +
+      '</div>' +
+      '<div class="wing-sub">2. Thi Tính Điểm (Lôi Đài &amp; Ngữ Pháp):</div>' +
+      '<div class="wing-btn-4">' +
+        '<button class="btn btn-sm ' + lkCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="vocab">' + lkIco + 'TEST VOCAB</button>' +
+        '<button class="btn btn-sm ' + lkCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="wordform">' + lkIco + 'TEST WF</button>' +
+        '<button class="btn btn-sm ' + lkCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="prep">' + lkIco + 'TEST PREP</button>' +
+        '<button class="btn btn-sm ' + (isPrev ? 'btn-disabled' : 'btn-green') + '" data-act="goGrammarArena">' + (isPrev ? '🔒 ' : '⚔️ ') + 'GRAMMAR</button>' +
       '</div></div>';
 
-    var cL2 = '<div class="wing-card" style="background:linear-gradient(155deg,#fff1f2,#fef9c3);border-color:#dc2626;">' +
-      '<div class="wing-title" style="color:#b91c1c;">⏰ GIỜ VÀNG FLASH SALE</div>' +
-      '<div id="s16WingFsClock" style="font-size:12px;font-weight:900;color:' + (cd.live ? '#dc2626' : '#0f172a') + ';background:#fff;border:2px solid #111;border-radius:7px;padding:4px 7px;text-align:center;">' + escapeHtml(cd.lbl) + '</div>' +
-      '<div style="font-size:11px;font-weight:800;color:#78350f;margin-top:5px;">3 món giảm sốc (-35% → -45%):</div>' + dealPills +
-      '<button class="btn btn-sm btn-red" style="width:100%;margin-top:7px;" data-act="openMarket">🏪 ' + (isPrev ? 'THAM QUAN CHỢ ĐEN' : 'VÀO CHỢ ĐEN SĂN DEAL') + '</button></div>';
+    var cL2 = '<div class="wing-card" style="background:#fff;border-color:#0f766e;">' +
+      '<div class="wing-title" style="color:#0f766e;margin-bottom:3px;">🧠 ÔN TẬP, TỪ ĐIỂN &amp; HỌC BẠ</div>' +
+      '<div class="wing-btn-4">' +
+        '<button class="btn btn-sm" style="background:#fbcfe8;" data-act="openMem">❤️ KÝ ỨC (' + memCnt + ')</button>' +
+        '<button class="btn btn-sm btn-red" data-act="openBB">⚖️ HÌNH BỘ' + (bbCnt ? (' (' + bbCnt + ')') : '') + '</button>' +
+        '<button class="btn btn-sm btn-yellow" data-act="openCefr">📘 B2–C LEVEL</button>' +
+        '<button class="btn btn-sm btn-blue" data-act="openPhrasal">🔗 PHRASAL</button>' +
+        '<button class="btn btn-sm" style="background:#99f6e4;" data-act="openBaoBai">📋 BÁO BÀI</button>' +
+        '<button class="btn btn-sm btn-green" data-act="goParent">🎓 PHỤ HUYNH</button>' +
+      '</div></div>';
 
-    var cs = (!isPrev && typeof getChestStateFE_ === 'function') ? getChestStateFE_(pv) : { daily: 0, dailyCap: 5, quest: 0, questCap: 3, keys: 0 };
-    var chestBody = isPrev
-      ? '• 🟢 <b>Chuyên Cần:</b> Miễn phí mỗi ngày<br>• 🟡 <b>Nhiệm Vụ:</b> Mở bằng 🗝️ Chìa Khóa<br>• 👑 <b>Hoàng Gia VIP:</b> 0 cần Chìa, nổ 2–3 món!'
-      : '• 🟢 Chuyên Cần: <b style="color:#16a34a;">' + cs.daily + '/' + cs.dailyCap + '</b> (Miễn phí)<br>• 🟡 Nhiệm Vụ: <b style="color:#b45309;">' + cs.quest + '/' + cs.questCap + '</b> · 🗝️ Chìa: <b style="color:#7c3aed;">' + cs.keys + '</b>';
-    var cL3 = '<div class="wing-card" style="background:#fefce8;border-color:#d97706;">' +
-      '<div class="wing-title" style="color:#9a3412;">🎁 3 RƯƠNG · 1 CHÌA KHÓA</div>' +
-      '<div style="font-size:12px;font-weight:800;color:#334155;line-height:1.55;">' + chestBody + '</div>' +
-      '<button class="btn btn-sm btn-yellow" style="width:100%;margin-top:7px;" data-act="openMarketTab" data-tab="lottery">🎁 ' + (isPrev ? 'XEM BẢNG % RƯƠNG' : 'MỞ KHO RƯƠNG NGAY') + '</button></div>';
-
-    var spW = pickSpotlightWordFE_(false), spotInner = '<div style="font-size:12px;color:var(--muted);font-weight:800;">Đang nạp từ vựng IELTS của khối...</div>';
+    var spW = pickSpotlightWordFE_(false), spotInner = '<div style="font-size:11.5px;color:var(--muted);font-weight:800;">Đang nạp từ IELTS của khối...</div>';
     if (spW && typeof formatCardEntryForList_ === 'function') {
       var fm = formatCardEntryForList_(spW.type || 'vocab', spW);
-      spotInner = '<div style="font-size:15px;font-weight:900;color:#1d4ed8;margin-top:4px;line-height:1.25;">' + escapeHtml(fm.title) + '</div>' +
-        '<div style="font-size:12px;font-weight:700;color:#334155;margin-top:4px;line-height:1.4;flex:1;overflow:hidden;">' + escapeHtml(fm.sub) + '</div>' +
-        '<div style="display:flex;gap:5px;margin-top:8px;">' +
-          '<button class="btn btn-sm btn-yellow" style="flex:1;" data-act="speakText" data-txt="' + escapeHtml(fm.speak) + '" data-acc="UK">🇬🇧 UK</button>' +
-          '<button class="btn btn-sm btn-blue" style="flex:1;" data-act="speakText" data-txt="' + escapeHtml(fm.speak) + '" data-acc="US">🇺🇸 US</button>' +
-          '<button class="btn btn-sm" style="background:#fff;" data-act="nextWingWord" title="Đổi từ khác">🔄</button>' +
+      spotInner = '<div style="font-size:14px;font-weight:900;color:#1d4ed8;margin-top:3px;line-height:1.2;">' + escapeHtml(fm.title) + '</div>' +
+        '<div style="font-size:11.5px;font-weight:700;color:#334155;margin-top:3px;line-height:1.35;max-height:46px;overflow:hidden;">' + escapeHtml(fm.sub) + '</div>' +
+        '<div style="display:flex;gap:4px;margin-top:6px;">' +
+          '<button class="btn btn-sm btn-yellow" style="flex:1;padding:4px;font-size:10.5px;" data-act="speakText" data-txt="' + escapeHtml(fm.speak) + '" data-acc="UK">🇬🇧 UK</button>' +
+          '<button class="btn btn-sm btn-blue" style="flex:1;padding:4px;font-size:10.5px;" data-act="speakText" data-txt="' + escapeHtml(fm.speak) + '" data-acc="US">🇺🇸 US</button>' +
+          '<button class="btn btn-sm" style="padding:4px 7px;font-size:10.5px;background:#fff;" data-act="nextWingWord" title="Đổi từ khác">🔄</button>' +
         '</div>';
     }
-    var cL4 = '<div class="wing-card wing-grow" style="background:#f0fdf4;border-color:#16a34a;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;"><span class="wing-title" style="color:#15803d;margin:0;">💡 TỪ VỰNG IELTS HÔM NAY</span>' + (spW ? '<span class="pill" style="background:#fef08a;color:#111;font-size:10px;padding:1px 6px;">' + escapeHtml(spW.cefr || 'B2') + '</span>' : '') + '</div>' +
+    var cL3 = '<div class="wing-card" style="background:#f0fdf4;border-color:#16a34a;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;"><span class="wing-title" style="color:#15803d;margin:0;">💡 TỪ VỰNG IELTS HÔM NAY</span>' + (spW ? '<span class="pill" style="background:#fef08a;color:#111;font-size:9.5px;padding:1px 6px;">' + escapeHtml(spW.cefr || 'B2') + '</span>' : '') + '</div>' +
       spotInner + '</div>';
+
+    var cL4 = '<div class="wing-card" style="background:#f8fafc;border-color:#475569;">' +
+      '<div class="wing-title" style="color:#0f172a;margin-bottom:3px;">🧭 HƯỚNG DẪN &amp; ĐIỀU HƯỚNG</div>' +
+      '<div class="wing-btn-4">' +
+        '<button class="btn btn-sm btn-yellow" data-act="openBaoBai">📖 CẨM NANG</button>' +
+        '<button class="btn btn-sm" style="background:#ea580c;color:#fff;" data-act="openBugReport">🐞 BÁO LỖI</button>' +
+        '<button class="btn btn-sm" style="background:#0284c7;color:#fff;" data-act="toggleLite">🌿 MÁY YẾU</button>' +
+        '<button class="btn btn-sm btn-dark" data-act="scrollTop">⬆️ LÊN ĐẦU</button>' +
+      '</div></div>';
 
     var midCpL = '<div class="wing-mid-couplet">🌼 <b>STUDY SMART, GET 10/10</b> · Học thông minh!</div>';
     return '<aside class="pc-side-col pc-side-left">' + midCpL + cL1 + cL2 + cL3 + cL4 + '</aside>';
   }
 
-  // RIGHT WING: VIP + 3 COMBOS + VO LAM & LEADERBOARD + HELP & GUIDE
-  var cR1 = '<div class="wing-card" style="background:linear-gradient(155deg,#faf5ff,#fef9c3);border-color:#7c3aed;">' +
-    '<div class="wing-title" style="color:#6d28d9;">👑 SO SÁNH 3 HẠNG VIP</div>' +
-    '<div style="font-size:11.5px;font-weight:800;line-height:1.5;color:#1e293b;">' +
-      '<div style="padding:4px 7px;background:#fff;border:1.5px solid #fb923c;border-radius:7px;margin-bottom:4px;">🥉 <b>VIP 1:</b> Giảm <b>-15%</b> · 22% Hiếm · Mở Đại Xá</div>' +
-      '<div style="padding:4px 7px;background:#fff;border:1.5px solid #94a3b8;border-radius:7px;margin-bottom:4px;">🥈 <b>VIP 2:</b> Giảm <b>-25%</b> · 30% Hiếm · 💎 Rương Phú Hào</div>' +
-      '<div style="padding:4px 7px;background:#fef08a;border:2px solid #b45309;border-radius:7px;">👑 <b>VIP 3:</b> Giảm <b>-35%</b> · <b>0% ô thấp!</b> · 2 Món Chí Tôn</div>' +
-    '</div>' +
-    '<button class="btn btn-sm btn-purple" style="width:100%;margin-top:7px;" data-act="openMarketTab" data-tab="vip">👀 XEM ĐỦ QUYỀN LỢI VIP</button></div>';
+  // =========================================================================
+  // CANH PHAI (HUU HO PHAP): CHO DEN 6 GIAN - 3 RUONG - VIP - 3 COMBO - VO LAM
+  // =========================================================================
+  var fs = (typeof getFlashSaleStateFE_ === 'function') ? getFlashSaleStateFE_() : { active: false, deals: {}, nextDeals: {} };
+  var cd = getFlashCountdownTextFE_(), dealMap = fs.active ? fs.deals : fs.nextDeals;
+  var dealPills = Object.keys(dealMap || {}).map(function (k) {
+    var m = (typeof ITEM_DEMO_META_S16 !== 'undefined') ? ITEM_DEMO_META_S16[k] : null;
+    var nm = m ? m.n.split('(')[0].trim() : k;
+    return '<div class="wing-deal-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔥 ' + escapeHtml(nm) + '</span><span style="color:#dc2626;font-weight:900;flex-shrink:0;">-' + dealMap[k] + '%</span></div>';
+  }).join('');
 
-  var cR2 = '<div class="wing-card" style="background:#fff7ed;border-color:#ea580c;">' +
-    '<div class="wing-title" style="color:#c2410c;">🔥 3 BỘ COMBO KIM CƯƠNG</div>' +
-    '<div style="font-size:11.5px;font-weight:700;line-height:1.5;color:#334155;">' +
-      '<div style="margin-bottom:5px;"><b>🔥 Săn Điểm 10 (L1):</b> <i>Gương + Kim Bài + Liên Trảm</i> → +15% &amp; tặng 🟡 Rương!</div>' +
-      '<div style="margin-bottom:5px;"><b>⚖️ Khắc Tinh (Hình Bộ):</b> <i>Kim Chung + Thiên Nhãn + Kính Lúp</i> → +1 lượt Phục Thù!</div>' +
-      '<div><b>⚔️ Bất Bại (PvP):</b> <i>Bình An + Phản Phệ / Phản Chấn</i> → Phản đòn tự hồi +1 Giáp!</div>' +
-    '</div>' +
-    '<button class="btn btn-sm btn-yellow" style="width:100%;margin-top:7px;" data-act="openBalo">🎒 ' + (isPrev ? 'XEM GIỚI THIỆU BALO' : 'MỞ BALO RÁP BỘ') + '</button></div>';
-
-  var cR3 = '<div class="wing-card" style="background:#fff;border-color:#0f172a;">' +
-    '<div class="wing-title" style="color:#0f172a;">⚔️ VÕ LÂM, KHO BÁU &amp; HỌC BẠ</div>' +
-    '<div class="wing-btn-2">' +
-      '<button class="btn btn-sm btn-green" data-act="openLB">🏆 PHONG THẦN</button>' +
-      '<button class="btn btn-sm btn-yellow" data-act="openTreasuryLog">🏺 TỤ BẢO BỒN</button>' +
-      '<button class="btn btn-sm btn-purple" data-act="openVoLamHub">⚔️ VÕ LÂM</button>' +
-      '<button class="btn btn-sm btn-blue" data-act="goParent">🎓 PHỤ HUYNH</button>' +
+  var cR1 = '<div class="wing-card" style="background:linear-gradient(155deg,#fff1f2,#fef9c3);border-color:#dc2626;">' +
+    '<div class="wing-title" style="color:#b91c1c;margin-bottom:4px;">🏪 CHỢ ĐEN &amp; FLASH SALE (1 CHẠM)</div>' +
+    '<div id="s16WingFsClock" style="font-size:11.5px;font-weight:900;color:' + (cd.live ? '#dc2626' : '#0f172a') + ';background:#fff;border:2px solid #111;border-radius:7px;padding:3px 6px;text-align:center;">' + escapeHtml(cd.lbl) + '</div>' +
+    dealPills +
+    '<div class="wing-btn-3" style="margin-top:6px;">' +
+      '<button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="basic">📚 Bùa Học</button>' +
+      '<button class="btn btn-sm btn-red" data-act="openMarketTab" data-tab="spells">⚔️ Công-Thủ</button>' +
+      '<button class="btn btn-sm btn-purple" data-act="openMarketTab" data-tab="vip">👑 Gói VIP</button>' +
+      '<button class="btn btn-sm" style="background:#fff;" data-act="openMarketTab" data-tab="perks">🌟 Đặc Quyền</button>' +
+      '<button class="btn btn-sm btn-green" data-act="openMarketTab" data-tab="lottery">🎁 3 Rương</button>' +
+      '<button class="btn btn-sm" style="background:#bbf7d0;" data-act="openGiftModal">🎁 Tặng Bạn</button>' +
     '</div></div>';
 
-  var tipText = isPrev
-    ? 'Giai đoạn <b>Khởi Động</b> đang mở trọn Flashcard, ❤️ Hộp Ký Ức, Cẩm Nang &amp; 🐞 Báo Lỗi. Hãy bấm mở Cẩm Nang để làm chủ mọi tính năng trước ngày Khai Trương!'
-    : 'Nhớ kiểm tra <b>Giờ Vàng Flash Sale (17h30 &amp; 19h30)</b> và mở <b>🟢 Rương Chuyên Cần miễn phí</b> sau khi học xong bài mỗi ngày nhé!';
-  var cR4 = '<div class="wing-card wing-grow" style="background:#f8fafc;border-color:#475569;">' +
-    '<div class="wing-title" style="color:#0f172a;">🧭 CẨM NANG &amp; HỖ TRỢ NHANH</div>' +
-    '<div style="font-size:12px;font-weight:700;color:#334155;line-height:1.5;flex:1;">' + tipText + '</div>' +
-    '<div class="wing-btn-2" style="margin-top:8px;">' +
-      '<button class="btn btn-sm btn-yellow" data-act="openBaoBai">📖 CẨM NANG</button>' +
-      '<button class="btn btn-sm" style="background:#ea580c;color:#fff;" data-act="openBugReport">🐞 BÁO LỖI</button>' +
+  var cs = (!isPrev && typeof getChestStateFE_ === 'function') ? getChestStateFE_(pv) : { daily: 0, dailyCap: 5, quest: 0, questCap: 3, keys: 0 };
+  var chestLine = isPrev
+    ? '🟢 Chuyên Cần · 🟡 Nhiệm Vụ (🗝️ Chìa) · 👑 VIP'
+    : ('🟢 <b>' + cs.daily + '/' + cs.dailyCap + '</b> · 🟡 <b>' + cs.quest + '/' + cs.questCap + '</b> · 🗝️ Chìa: <b>' + cs.keys + '</b>');
+  var cR2 = '<div class="wing-card" style="background:#fff7ed;border-color:#ea580c;">' +
+    '<div class="wing-title" style="color:#c2410c;margin-bottom:3px;">🔥 BALO, 3 RƯƠNG &amp; 3 BỘ COMBO</div>' +
+    '<div style="font-size:11px;font-weight:800;color:#78350f;background:#fefce8;border:1.5px dashed #d97706;border-radius:6px;padding:3px 6px;margin-bottom:4px;">' + chestLine + '</div>' +
+    '<div style="font-size:11px;font-weight:700;line-height:1.45;color:#334155;">' +
+      '• <b>🔥 Săn 10:</b> Gương + Kim Bài + Liên Trảm<br>' +
+      '• <b>⚖️ Khắc Tinh:</b> Kim Chung + Thiên Nhãn + Kính Lúp<br>' +
+      '• <b>⚔️ Bất Bại:</b> Bình An + Phản Phệ / Phản Chấn' +
+    '</div>' +
+    '<div class="wing-btn-4" style="margin-top:5px;">' +
+      '<button class="btn btn-sm btn-purple" data-act="openBalo">🎒 BALO' + (baloCnt ? (' (' + baloCnt + ')') : '') + '</button>' +
+      '<button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="lottery">🎁 MỞ RƯƠNG</button>' +
+    '</div></div>';
+
+  var cR3 = '<div class="wing-card" style="background:linear-gradient(155deg,#faf5ff,#fef9c3);border-color:#7c3aed;">' +
+    '<div class="wing-title" style="color:#6d28d9;margin-bottom:4px;">👑 SO SÁNH NHANH 3 HẠNG VIP</div>' +
+    '<div style="font-size:11px;font-weight:800;line-height:1.45;color:#1e293b;">' +
+      '<div style="padding:3px 6px;background:#fff;border:1.5px solid #fb923c;border-radius:6px;margin-bottom:3px;">🥉 <b>VIP 1:</b> -15% · 22% Hiếm · Mở Đại Xá</div>' +
+      '<div style="padding:3px 6px;background:#fff;border:1.5px solid #94a3b8;border-radius:6px;margin-bottom:3px;">🥈 <b>VIP 2:</b> -25% · 30% Hiếm · 💎 Rương Phú Hào</div>' +
+      '<div style="padding:3px 6px;background:#fef08a;border:2px solid #b45309;border-radius:6px;">👑 <b>VIP 3:</b> -35% · <b>0% ô thấp!</b> · 2 Món Chí Tôn</div>' +
+    '</div>' +
+    '<button class="btn btn-sm btn-purple" style="width:100%;margin-top:5px;padding:5px;font-size:10.5px;" data-act="openMarketTab" data-tab="vip">👀 XEM ĐỦ QUYỀN LỢI VIP</button></div>';
+
+  var cR4 = '<div class="wing-card" style="background:#fff;border-color:#0f172a;">' +
+    '<div class="wing-title" style="color:#0f172a;margin-bottom:3px;">⚔️ VÕ LÂM, KHO BÁU &amp; CỘNG ĐỒNG</div>' +
+    '<div class="wing-btn-4">' +
+      '<button class="btn btn-sm btn-yellow" data-act="openTreasuryLog">🏺 TỤ BẢO BỒN</button>' +
+      '<button class="btn btn-sm btn-purple" data-act="openVoLamHub">⚔️ VÕ LÂM 1v1</button>' +
+      '<button class="btn btn-sm btn-green" data-act="openLB">🏆 PHONG THẦN</button>' +
+      '<button class="btn btn-sm" style="background:#fed7aa;" data-act="openVaiPhu">🎭 VAI PHỤ</button>' +
+      '<button class="btn btn-sm btn-blue" data-act="openSocial">🗞️ THỊ PHI</button>' +
+      '<button class="btn btn-sm btn-red" data-act="openMail">✉️ HÒM THƯ</button>' +
     '</div></div>';
 
   var midCpR = '<div class="wing-mid-couplet">🌸 <b>NEW WORDS EVERY DAY</b> · Top điểm cả năm!</div>';
@@ -3654,7 +3687,7 @@ async function handleEconomyClick(act, el) {
     } else AppUI.toast((rPk && rPk.message) || 'Không đổi được đặc quyền!');
     return true;
   }
-  if (act === 'openGiftModal') { openGiftItemModal(); return true; }
+  if (act === 'openGiftModal') { if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { showPreviewLockedNotice('Mua Đồ Tặng Bạn Thân'); return true; } openGiftItemModal(); return true; }
   if (act === 'submitGiftItem') {
     var gTg = (document.getElementById('s16GiftTarget') || {}).value || '', gIt = (document.getElementById('s16GiftItem') || {}).value || '', gNt = (document.getElementById('s16GiftNote') || {}).value || '';
     el.disabled = true; el.textContent = '🎁 ĐANG GỬI QUÀ...';
@@ -6824,7 +6857,8 @@ document.addEventListener('click', async function (ev) {
   if (act === 'goDash') { goScreen('dashboard'); return; }
   if (act === 'goArena') { AppState.arenaStep = 'menu'; AppState.arenaSubj = 'vocab'; goScreen('arena'); return; }
   if (act === 'goGrammarArena') { if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { showPreviewLockedNotice('Luận Kiếm Ngữ Pháp'); return; } AppState.arenaStep = 'units'; AppState.arenaSubj = 'grammar'; AppState.arenaMode = 'test'; goScreen('arena'); return; }
-  if (act === 'pickArenaChoice') { AppState.arenaMode = el.getAttribute('data-mode') || 'learn'; AppState.arenaSubj = el.getAttribute('data-subj') || 'vocab'; AppState.arenaStep = 'units'; renderCurrentScreen(); return; }
+  if (act === 'pickArenaChoice') { var pm = el.getAttribute('data-mode') || 'learn', ps = el.getAttribute('data-subj') || 'vocab'; if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode() && pm !== 'learn') { showPreviewLockedNotice('Lôi Đài Thi Tính Điểm'); return; } AppUI.closeModal(); AppState.arenaMode = pm; AppState.arenaSubj = ps; AppState.arenaStep = 'units'; goScreen('arena'); return; }
+  if (act === 'scrollTop') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (act === 'arenaBack') { if (AppState.arenaSubj === 'grammar') goScreen('dashboard'); else { AppState.arenaStep = 'menu'; renderCurrentScreen(); } return; }
   if (act === 'openVaiPhu') { if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { showPreviewLockedNotice('Ma Trận Vai Phụ'); return; } openVaiPhuModal(); return; }
   if (act === 'viewParentLog') { openParentLogDetailModal(parseInt(el.getAttribute('data-idx'), 10)); return; }
