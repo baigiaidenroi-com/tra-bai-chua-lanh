@@ -310,7 +310,6 @@ body.lite-mode .vip-crest, body.lite-mode .hot-badge-wow, body.lite-mode .tbb-ca
 .dock-lbl { display: none; font-size: 9px; font-weight: 900; line-height: 1; letter-spacing: 0.2px; }
 .kpi-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 .stack-mob-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.tile-grid-8 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
 .tile-ico { font-size: 22px; line-height: 1; }
 .mkt-tabs-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px; }
 .tet-mob-arch { display: none; background: linear-gradient(135deg,#7f1d1d 0%,#dc2626 50%,#991b1b 100%); border-bottom: 3.5px solid #111; padding: 8px 8px; }
@@ -329,8 +328,6 @@ body.lite-mode .vip-crest, body.lite-mode .hot-badge-wow, body.lite-mode .tbb-ca
   .gold-kpi { padding: 10px 6px; }
   .gold-kpi-num { font-size: clamp(20px, 6.4vw, 28px) !important; }
   .stack-mob-2 { grid-template-columns: 1fr; }
-  .tile-grid-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .tile-grid-8 .dash-tile { padding: 9px 4px; min-height: 68px; font-size: 10.5px !important; border-width: 2.5px; box-shadow: 3px 3px 0 #111; border-radius: 10px; line-height: 1.2; }
   .tile-ico { font-size: 20px; }
   .modal-body { padding: 10px; }
   .modal-body .grid-2 { grid-template-columns: 1fr; }
@@ -338,66 +335,92 @@ body.lite-mode .vip-crest, body.lite-mode .hot-badge-wow, body.lite-mode .tbb-ca
   .tbb-svg-wrap { width: 66px; height: 66px; }
 }
 body.lite-mode .tet-mob-arch { display: none !important; }
-/* V14.4-LAYOUT: FULL-HEIGHT 5-COL PC IMPERIAL STAGE + TALL 100VH LIEN + SLEEK COMPACT MOBILE */
-body.dash-wide .app-shell { max-width: 100%; width: 100%; padding: 12px 12px 36px 12px; }
-.pc-dash-stage { display: grid; grid-template-columns: minmax(0, 960px); justify-content: center; gap: 10px; align-items: start; width: 100%; }
+/* V15.0-NEO-PRO: PHUONG AN B (6 TANG DOC BAN · 2 LIEN DOC MAI-DAO 100VH · 21 DO HOA WEBP · MOBILE PRO) */
+body.dash-wide .app-shell { max-width: 100%; width: 100%; padding: 12px 14px 44px 14px; }
+.pc-dash-stage { display: grid; grid-template-columns: minmax(0, 960px); justify-content: center; gap: 18px; align-items: start; width: 100%; }
 .pc-center-col { width: 100%; min-width: 0; }
-.pc-couplet-col, .pc-side-col { display: none; }
-.pc-couplet-col { position: sticky; top: 10px; height: calc(100vh - 20px); background: linear-gradient(180deg,#7f1d1d 0%,#dc2626 22%,#b91c1c 78%,#7f1d1d 100%); color: #fef08a; border: 3.5px solid #111; border-radius: 18px; box-shadow: 5px 5px 0 #111; padding: 14px 6px; text-align: center; flex-direction: column; justify-content: space-between; align-items: center; }
-.pc-couplet-en { font-size: 15px; font-weight: 900; line-height: 1.5; letter-spacing: 0.7px; text-shadow: 2px 2px 0 #111; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
-.pc-couplet-vn { font-size: 10.5px; font-weight: 900; color: #fff; background: rgba(0,0,0,0.28); border: 1.5px dashed #facc15; border-radius: 9px; padding: 5px 4px; line-height: 1.3; width: 100%; }
-.pc-side-col { position: sticky; top: 10px; max-height: calc(100vh - 20px); flex-direction: column; gap: 8px; overflow-y: auto; scrollbar-width: thin; padding-bottom: 4px; }
-.pc-side-col::-webkit-scrollbar { display: none; }
-.wing-card { border: 3px solid #111; border-radius: 13px; box-shadow: 4px 4px 0 #111; padding: 9px 10px; color: #111; display: flex; flex-direction: column; flex-shrink: 0; }
-.wing-sub { font-size: 10.5px; font-weight: 900; color: #475569; margin: 5px 0 3px 0; text-transform: uppercase; }
-.wing-btn-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
-.wing-btn-3 .btn { padding: 5px 2px; font-size: 10.5px; border-width: 2px; box-shadow: 2px 2px 0 #111; }
-.wing-btn-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
-.wing-btn-4 .btn { padding: 5px 3px; font-size: 10.5px; border-width: 2px; box-shadow: 2px 2px 0 #111; }
-.wing-grow { flex: 1; justify-content: space-between; }
-.wing-title { font-size: 12px; font-weight: 900; margin-bottom: 6px; letter-spacing: 0.2px; }
-.wing-btn-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 7px; }
-.wing-btn-2 .btn { padding: 6px 4px; font-size: 11px; }
-.wing-deal-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; padding: 4px 7px; background: #fff; border: 1.5px solid #111; border-radius: 7px; font-size: 11px; font-weight: 800; margin-top: 4px; }
-.wing-mid-couplet { display: none; background: linear-gradient(90deg,#991b1b,#dc2626,#7f1d1d); color: #fef08a; border: 2.5px solid #111; border-radius: 10px; box-shadow: 3px 3px 0 #111; padding: 6px 8px; font-size: 11px; font-weight: 800; text-align: center; }
+.pc-couplet-col { display: none; position: sticky; top: 10px; height: calc(100vh - 20px); flex-direction: column; align-items: center; justify-content: space-between; pointer-events: none; }
+.couplet-rod { width: 104%; height: 10px; background: linear-gradient(90deg,#92400e,#facc15,#b45309,#facc15,#92400e); border: 2.5px solid #111; border-radius: 6px; box-shadow: 2px 2px 0 #111; flex-shrink: 0; }
+.couplet-body { flex: 1; width: 92%; background: linear-gradient(180deg,#881337 0%,#dc2626 24%,#b91c1c 76%,#7f1d1d 100%); border-left: 3.5px solid #111; border-right: 3.5px solid #111; box-shadow: 5px 4px 0 #111; padding: 8px 6px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; }
+.couplet-flower-wrap { width: 100%; display: flex; justify-content: center; margin-bottom: 4px; }
+.couplet-flower-img { width: 88px; max-height: 62px; object-fit: contain; filter: drop-shadow(0 2px 0 #111); }
+.couplet-lantern-wrap { margin-top: 2px; flex-shrink: 0; }
+.couplet-lantern-img { width: 42px; height: 64px; object-fit: contain; filter: drop-shadow(0 3px 0 rgba(0,0,0,0.45)); }
+.pc-couplet-en { font-size: 16px; font-weight: 900; color: #fef08a; line-height: 1.45; letter-spacing: 0.7px; text-shadow: 2px 2px 0 #111; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+.pc-couplet-vn { font-size: 10px; font-weight: 900; color: #fff; background: rgba(0,0,0,0.28); border: 1.5px dashed #facc15; border-radius: 8px; padding: 5px 4px; line-height: 1.3; width: 100%; }
+@media (min-width: 1220px) { .pc-dash-stage { grid-template-columns: 112px minmax(0, 960px) 112px; } .pc-couplet-col { display: flex; } .tet-mob-arch { display: none !important; } }
+.buff-ribbon { display: flex; gap: 5px; align-items: center; margin-top: 5px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; flex-wrap: nowrap; }
+.buff-ribbon::-webkit-scrollbar { display: none; } .buff-ribbon > * { flex-shrink: 0; white-space: nowrap; }
+.dock-art-img { width: 22px; height: 22px; object-fit: contain; display: block; }
+.dock-badge { position: absolute; top: -7px; right: -5px; background: #dc2626; color: #fff; border: 2px solid #111; border-radius: 10px; padding: 0 5px; font-size: 10px; font-weight: 900; line-height: 1.3; }
+.mob-arch-fl { width: 48px; height: 36px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 0 #111); }
+.tier1-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.tier1-card { border: 3px solid #111; border-radius: 12px; box-shadow: 4px 4px 0 #111; padding: 11px 13px; display: flex; flex-direction: column; justify-content: space-between; }
+.tier1-gold { background: linear-gradient(135deg,#fef08a 0%,#fde047 100%); color: #111; } .tier1-flash { background: linear-gradient(135deg,#dc2626 0%,#ea580c 100%); color: #fff; }
+.tier1-lbl { font-size: 11.5px; font-weight: 900; letter-spacing: 0.3px; }
+.tier1-val-lock { font-size: 24px; font-weight: 900; margin: 3px 0; }
+.tier1-sub { font-size: 11.5px; font-weight: 800; color: #78350f; margin-top: 2px; }
+.todo-strip { background: #fffbeb; border: 3px solid #d97706; border-radius: 12px; box-shadow: 3px 3px 0 #111; padding: 9px 12px; margin-bottom: 12px; }
+.todo-prev { background: linear-gradient(90deg,#eff6ff,#fef9c3); border-color: #2563eb; }
+.todo-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; border-top: 1.5px dashed #fcd34d; font-size: 12.5px; font-weight: 800; color: #1e293b; flex-wrap: wrap; }
+.todo-row:first-of-type { border-top: none; padding-top: 0; }
+.sec-kicker { font-size: 12.5px; font-weight: 900; color: #0f172a; margin-bottom: 8px; letter-spacing: 0.3px; }
+.station-wrap { padding: 12px; margin-bottom: 12px; background: #fff; }
+.station-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.station-box { border: 3px solid #111; border-radius: 12px; box-shadow: 3px 3px 0 #111; padding: 11px 12px; display: flex; flex-direction: column; justify-content: space-between; }
+.station-fc { background: linear-gradient(155deg,#e0f2fe 0%,#bae6fd 100%); } .station-exam { background: linear-gradient(155deg,#ffe4e6 0%,#fecdd3 100%); }
+.station-btns-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .station-btns-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.station-btns-3 .btn, .station-btns-4 .btn { padding: 8px 4px; font-size: 11.5px; }
+.tile-grid-8-pro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.dash-tile-pro { position: relative; border: 3px solid #111; border-radius: 12px; box-shadow: 3.5px 3.5px 0 #111; padding: 10px 9px; display: flex; align-items: center; gap: 9px; cursor: pointer; transition: transform 0.08s ease; user-select: none; }
+.dash-tile-pro:active { transform: translate(2px, 2px); box-shadow: none; }
+.tile-art-wrap { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.65); border: 2px solid #111; border-radius: 10px; padding: 3px; }
+.tile-art-img { width: 34px; height: 34px; object-fit: contain; display: block; }
+.tile-txt-col { min-width: 0; flex: 1; }
+.tile-pro-t { font-size: 13px; font-weight: 900; line-height: 1.15; }
+.tile-pro-s { font-size: 10.5px; font-weight: 700; opacity: 0.9; line-height: 1.25; margin-top: 2px; }
+.tile-gold { background: #fde047; color: #111; } .tile-purple { background: #c084fc; color: #111; }
+.pot-art-img { width: 84px; height: 84px; object-fit: contain; display: block; filter: drop-shadow(0 3px 0 rgba(0,0,0,0.28)); }
+.pot-mini-img { width: 60px; height: 60px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.25)); }
+.prev-compact-ev { background: linear-gradient(135deg,#fefce8,#fed7aa); border-color: #d97706; padding: 11px 13px; margin-bottom: 12px; }
+.chest-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.chest-art-img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 3px 0 rgba(0,0,0,0.22)); }
+.chest-stage-img { width: 132px; height: 132px; object-fit: contain; filter: drop-shadow(0 6px 0 rgba(0,0,0,0.35)); }
+.tier-tab-shell { border: 3.5px solid #111; border-radius: 14px; box-shadow: 5px 5px 0 #111; overflow: hidden; margin-bottom: 12px; background: #fff; }
+.tier-tab-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 3px solid #111; background: #1e293b; }
+.tier-tab-btn { border: none; border-right: 2px solid #111; padding: 10px 8px; font-size: 13px; font-weight: 900; color: #cbd5e1; background: #1e293b; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.tier-tab-btn:last-child { border-right: none; }
+.tier-tab-btn.active { background: #facc15; color: #111; } .tier-tab-btn.active.tet-act { background: #dc2626; color: #fef08a; }
+.tier-tab-body { padding: 10px; background: #fffbeb; }
+.tier-tab-body .tbb-card, .tier-tab-body .tet-banner { margin-bottom: 0; box-shadow: none; border-width: 2.5px; }
 .note-acc-item { background: #fff; border: 2.5px solid #111; border-radius: 10px; padding: 8px 11px; margin-bottom: 7px; box-shadow: 2.5px 2.5px 0 #111; }
 .note-acc-sum { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 900; font-size: 13px; line-height: 1.35; }
 .note-acc-sum::-webkit-details-marker { display: none; }
 .ielts-bars { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
 .ielts-pill { display: flex; justify-content: space-between; align-items: center; border: 2px solid #64748b; border-radius: 7px; padding: 4px 8px; font-size: 11.5px; font-weight: 800; background: #fff; }
-.arena-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.arena-tile { text-align: center; cursor: pointer; margin: 0; padding: 16px 10px; }
-@media (min-width: 1180px) and (max-width: 1319px) {
-  .pc-dash-stage { grid-template-columns: 82px minmax(0, 940px) 82px; }
-  .pc-couplet-col { display: flex; }
-  .tet-mob-arch { display: none !important; }
-}
-@media (min-width: 1320px) and (max-width: 1519px) {
-  .pc-dash-stage { grid-template-columns: minmax(236px, 276px) minmax(680px, 920px) minmax(236px, 276px); }
-  .pc-side-col, .wing-mid-couplet { display: flex; }
-  .wing-mid-couplet { display: block; }
-  .tet-mob-arch { display: none !important; }
-}
-@media (min-width: 1520px) {
-  .pc-dash-stage { grid-template-columns: 76px minmax(252px, 308px) minmax(720px, 940px) minmax(252px, 308px) 76px; gap: 11px; }
-  .pc-couplet-col, .pc-side-col { display: flex; }
-  .tet-mob-arch { display: none !important; }
-}
+.float-top-btn { position: fixed; right: 16px; bottom: 18px; width: 42px; height: 42px; border-radius: 11px; background: #facc15; color: #111; border: 3px solid #111; box-shadow: 3px 3px 0 #111; font-size: 16px; font-weight: 900; cursor: pointer; z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; transform: translateY(10px); }
+.float-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
 @media (max-width: 768px) {
   body.dash-wide .app-shell { padding: 5px 5px 28px 5px; }
   .royal-body { padding: 9px; }
-  .neo-card { padding: 11px; margin-bottom: 9px; }
+  .neo-card { padding: 10px; margin-bottom: 9px; }
   .mob-hide-prev { display: none !important; }
+  .tier1-grid { grid-template-columns: 1fr; gap: 7px; }
+  .station-grid-2 { grid-template-columns: 1fr; gap: 8px; }
+  .station-btns-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-grid-8-pro { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .dash-tile-pro { flex-direction: column; text-align: center; padding: 7px 3px; gap: 4px; border-width: 2.5px; box-shadow: 2.5px 2.5px 0 #111; }
+  .tile-art-wrap { width: 38px; height: 38px; } .tile-art-img { width: 30px; height: 30px; }
+  .tile-pro-t { font-size: 10px; } .tile-pro-s { display: none; }
   .ielts-bars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-  .ielts-pill { flex-direction: column; justify-content: center; text-align: center; padding: 5px 4px; font-size: 10px; gap: 2px; }
+  .ielts-pill { flex-direction: column; text-align: center; padding: 5px 4px; font-size: 10px; gap: 2px; }
   .ielts-pill b { font-size: 14px; }
-  .arena-grid-2 { gap: 8px; }
-  .arena-tile { padding: 12px 7px; }
-  .note-acc-item { padding: 7px 9px; }
-  .note-acc-sum { font-size: 12px; gap: 6px; }
-  .tbb-card, .tet-banner { padding: 10px !important; margin-bottom: 9px !important; }
+  .tier-tab-btn { font-size: 11.5px; padding: 8px 4px; }
+  .dock-art-img { width: 24px; height: 24px; }
+  .mob-arch-fl { width: 36px; height: 28px; }
+  .note-acc-sum { font-size: 12px; }
 }
-body.lite-mode .pc-couplet-col, body.lite-mode .pc-side-col { display: none !important; }
+body.lite-mode .pc-couplet-col, body.lite-mode .couplet-flower-img, body.lite-mode .couplet-lantern-img { display: none !important; }
 
 </style>
 </head>
@@ -1358,7 +1381,7 @@ function calcBankVocabStats() {
 // SANH CHINH FULL GIAO DIEN HOANG GIA GOC (BONG LOC + KHO BAC + TOP PHU HAO + TRI THUC + 8 NUT + GHI CHU + DEADLINE + 2 SANH)
 function renderDashboardScreen(root) {
   var isPrev = (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode());
-  var p = AppState.profile || { gold: 0, blackbook: { errors: [] }, inventory: {} };
+  var p = AppState.profile || { gold: 0, blackbook: { errors: [] }, inventory: {}, memoryBox: { vocab: [], prep: [], wordform: [] } };
   var pv = AppState.pvpState || {}, bf = pv.activeBuffs || {}, dc = AppState.dashboardCache || {};
   var avIcon = (bf.prankPet && bf.prankPet.icon) ? bf.prankPet.icon : AppState.petIcon;
   var vipD = (typeof getClientVipInfo === 'function') ? getClientVipInfo() : { active: false };
@@ -1370,16 +1393,24 @@ function renderDashboardScreen(root) {
   var hardTag = (bf.hardProtectUntil && bf.hardProtectUntil > Date.now()) ? ('<span class="pill buff-chiu-chiu" data-exp="' + bf.hardProtectUntil + '" data-lbl="🛡️ HỘ PHÁP 100%" style="background:#16a34a;color:#fff;">🛡️ HỘ PHÁP 100% • ' + fCd(bf.hardProtectUntil) + '</span>') : '';
   var ref7Tag = (bf.reflect7dUntil && bf.reflect7dUntil > Date.now()) ? ('<span class="pill buff-chiu-chiu" data-exp="' + bf.reflect7dUntil + '" data-lbl="👑 PHẢN CHẤN" style="background:#7c3aed;color:#fef08a;">👑 PHẢN CHẤN • ' + fCd(bf.reflect7dUntil) + '</span>') : '';
   var petSub = (bf.prankPet && bf.prankPet.title) ? ('Đang bị hóa phép: ' + bf.prankPet.title) : ('Tùy tùng: ' + AppState.petName);
-  var bbCnt = isPrev ? 0 : ((p.blackbook && p.blackbook.errors) ? p.blackbook.errors.length : 0), baloCnt = isPrev ? 0 : countBaloItems(p.inventory);
+
+  var bbCnt = isPrev ? 0 : ((p.blackbook && p.blackbook.errors) ? p.blackbook.errors.length : 0);
+  var baloCnt = isPrev ? 0 : countBaloItems(p.inventory);
+  var memObj = p.memoryBox || { vocab: [], prep: [], wordform: [] };
+  var memCnt = (memObj.vocab || []).length + (memObj.prep || []).length + (memObj.wordform || []).length;
   var unreadMail = isPrev ? 0 : (pv.inbox || []).filter(function (m) { return m.fromTeacher && m.state === 'UNREAD'; }).length;
   var hotPvp = isPrev ? 0 : ((pv.pendingDuels || []).length + (pv.activeRains || []).filter(function (r) { return !r.alreadyClaimed; }).length);
+  var cSt = (!isPrev && typeof getChestStateFE_ === 'function') ? getChestStateFE_(pv) : { daily: 0, quest: 0 };
+  var chestCnt = (cSt.daily || 0) + (cSt.quest || 0);
+  var fsNow = (typeof getFlashSaleStateFE_ === 'function') ? getFlashSaleStateFE_() : { active: false };
+
   var thArr = (dc.tuHuyetByUnit && dc.tuHuyetByUnit.length) ? dc.tuHuyetByUnit : (dc.tuHuyet || []);
   var tkLine1 = isPrev ? '🚀 CHẾ ĐỘ KHỞI ĐỘNG APP MỚI — Học sinh vào Tàng Kinh Các học Flashcard, lưu ❤️ Hộp Ký Ức & tham quan giao diện mới trước ngày Khai Trương!' : (thArr.length ? thArr.join('   ❖   ') : '📚 TOP TỬ HUYỆT TOÀN LỚP: Chưa có từ sai nào — giữ vững phong độ 10 điểm nhé!');
   var allSh = (pv.tickerMsgs || []).slice(-10).reverse(), shRow1 = [], shRow2 = [];
   allSh.forEach(function (m, i) { (i % 2 === 0 ? shRow1 : shRow2).push('📣 ✨ [' + m.senderName + ']: ' + m.msg + ' ✨'); });
   var vipTickerHtml = isPrev ? '' : ((shRow1.length ? '<div class="ticker-vip-row"><div class="ticker-vip-inner">' + escapeHtml(shRow1.join('   ✦   ')) + '</div></div>' : '') +
     (shRow2.length ? '<div class="ticker-vip-row row-alt"><div class="ticker-vip-inner">' + escapeHtml(shRow2.join('   ✦   ')) + '</div></div>' : ''));
-  // Top 5 Phu Hao + Hang ban than
+
   var allStu = (AppState.students || []).filter(function (s) { return s.id !== 'T11' && s.status !== 'PAUSED'; }).slice().sort(function (a, b) { return b.gold - a.gold; });
   var top5 = allStu.length ? allStu.slice(0, 5) : (dc.topGold || []);
   var myRank = allStu.findIndex(function (s) { return s.id === AppState.studentId; }) + 1;
@@ -1391,39 +1422,31 @@ function renderDashboardScreen(root) {
     topHtml += '<div style="border-top:2px dashed #111;margin:8px 0;"></div><div style="display:flex;justify-content:space-between;padding:8px 10px;border:2.5px solid #2563eb;border-radius:9px;background:#dbeafe;color:#1e3a8a;font-size:12px;font-weight:900;"><span>' + (myRank ? ('Hạng ' + myRank + ': ') : '') + escapeHtml(AppState.studentName) + ' (BẠN)</span><span>' + fmtGold(p.gold) + '</span></div>';
   }
   var vst = calcBankVocabStats();
-  var liveCards = [], ln = AppState.loginNotice;
-  if (ln && ((ln.att && ln.att.awarded) || (ln.tax && (ln.tax.taxed || ln.tax.floorProtected)))) {
-    var nb = [];
-    if (ln.att && ln.att.awarded) nb.push('🎉 ĐIỂM DANH NGÀY MỚI: +' + fmtGold(ln.att.amount) + ' VÀNG!');
-    if (ln.tax && ln.tax.taxed) nb.push('⚠️ THUẾ HÌNH BỘ HÔM NAY: -' + fmtGold(ln.tax.amount) + ' VÀNG!');
-    else if (ln.tax && ln.tax.floorProtected) nb.push('🛡️ PHANH SÀN BẢO VỆ: Ngưng thu thuế ở mốc ' + fmtGold(ln.tax.floorGold) + 'V!');
-    liveCards.push('<div class="neo-card" style="background:#fef9c3;border-color:#b45309;color:#78350f;display:flex;justify-content:space-between;align-items:center;gap:8px;"><div style="font-size:12px;font-weight:900;">' + nb.join(' &nbsp;|&nbsp; ') + '</div><button class="btn btn-sm" data-act="dismissLoginNotice">ẨN</button></div>');
+
+  var liveTodoRows = [], ln = AppState.loginNotice;
+  if (!isPrev) {
+    if ((pv.ghostCount || 0) > 0) liveTodoRows.push({ txt: '👻 <b>Sổ Tay Thù Vặt (' + pv.ghostCount + ' từ):</b> Tới hạn trả bài khảo bất ngờ!', btn: '<button class="btn btn-sm btn-red" data-act="openGhostQuest">TRẢ BÀI NGAY</button>' });
+    if (ln && ((ln.att && ln.att.awarded) || (ln.tax && (ln.tax.taxed || ln.tax.floorProtected)))) {
+      var nb = [];
+      if (ln.att && ln.att.awarded) nb.push('🎉 Điểm danh: +' + fmtGold(ln.att.amount) + 'V');
+      if (ln.tax && ln.tax.taxed) nb.push('⚠️ Thuế Hình Bộ: -' + fmtGold(ln.tax.amount) + 'V');
+      else if (ln.tax && ln.tax.floorProtected) nb.push('🛡️ Phanh sàn bảo vệ: ' + fmtGold(ln.tax.floorGold) + 'V');
+      liveTodoRows.push({ txt: nb.join(' · '), btn: '<button class="btn btn-sm" data-act="dismissLoginNotice">ẨN</button>' });
+    }
+    if (chestCnt > 0) liveTodoRows.push({ txt: '🎁 <b>Kho Rương chờ mở:</b> ' + (cSt.daily ? ('🟢 ' + cSt.daily + ' Chuyên Cần ') : '') + (cSt.quest ? ('🟡 ' + cSt.quest + ' Nhiệm Vụ') : ''), btn: '<button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="lottery">MỞ RƯƠNG</button>' });
+    if (hotPvp > 0) liveTodoRows.push({ txt: '⚔️ <b>Võ Lâm tin nóng:</b> ' + (pv.pendingDuels || []).length + ' Chiến Thư · ' + (pv.activeRains || []).filter(function (r) { return !r.alreadyClaimed; }).length + ' Mưa Lì Xì', btn: '<button class="btn btn-sm btn-purple" data-act="openVoLamHub">MỞ NGAY</button>' });
+    if (pv.amnesty && pv.amnesty.active) {
+      var am = pv.amnesty.active, ready = am.fcDone && am.fixedNow >= am.fixedNeed;
+      liveTodoRows.push({ txt: '🌱 <b>Ân Xá Hoàn Lương:</b> Flashcard (' + (am.fcDone ? 'Xong' : 'Chưa') + ') · Hình Bộ (' + am.fixedNow + '/' + am.fixedNeed + ')', btn: ready ? '<button class="btn btn-sm btn-green" data-act="claimAmnesty">NHẬN ÂN XÁ</button>' : '<button class="btn btn-sm btn-yellow" data-act="openBB">VÀO HÌNH BỘ</button>' });
+    } else if (pv.amnesty && pv.amnesty.eligible) {
+      liveTodoRows.push({ txt: '🌱 <b>Cơ hội Hoàn Lương:</b> Xóa nợ về 0V + tặng vốn!', btn: '<button class="btn btn-sm btn-red" data-act="startAmnesty">NHẬN NHIỆM VỤ</button>' });
+    }
   }
-  var hk2q = p.inventory && p.inventory._hk2Quest;
+  var hk2q = (!isPrev && p.inventory) ? p.inventory._hk2Quest : null;
+  var hk2Box = '';
   if (hk2q && hk2q.active) {
-    var g1 = getRuleNum('HK2_AMNESTY_STG1_GOLD', 1500), g2 = getRuleNum('HK2_AMNESTY_STG2_GOLD', 2500), g3 = getRuleNum('HK2_AMNESTY_STG3_GOLD', 2000);
-    var dCnt = Array.isArray(hk2q.days) ? hk2q.days.length : 0;
-    liveCards.push('<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#166534;"><div style="font-size:13px;font-weight:900;margin-bottom:4px;">🌱 CHUỖI KHAI XUÂN HOÀN LƯƠNG UNIT ' + AppState.semesterStartUnit + '+ (TỔNG +' + fmtGold(g1 + g2 + g3) + 'V + 1 RƯƠNG!)</div>' +
-      '<div style="font-size:12px;font-weight:700;">• Chặng 1 (1 Flashcard U' + AppState.semesterStartUnit + '+): <b>' + (hk2q.stg1 ? '✅ Đã nhận +' + fmtGold(g1) + 'V' : 'Chưa làm (+' + fmtGold(g1) + 'V)') + '</b><br>' +
-      '• Chặng 2 (1 Thi L1 U' + AppState.semesterStartUnit + '+ >= 7.0đ): <b>' + (hk2q.stg2 ? '✅ Đã nhận +' + fmtGold(g2) + 'V' : 'Chưa làm (+' + fmtGold(g2) + 'V)') + '</b><br>' +
-      '• Chặng 3 (3 ngày học tích cực: ' + dCnt + '/3): <b>' + (hk2q.stg3 ? '✅ Đã nhận +' + fmtGold(g3) + 'V' : 'Còn ' + Math.max(0, 3 - dCnt) + ' ngày (+' + fmtGold(g3) + 'V + Rương)') + '</b></div></div>');
-  }
-  if (pv.amnesty && pv.amnesty.active) {
-    var am = pv.amnesty.active, ready = am.fcDone && am.fixedNow >= am.fixedNeed;
-    liveCards.push('<div class="neo-card" style="background:#fffbeb;border-color:#d97706;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:12px;font-weight:800;color:#78350f;">NHIỆM VỤ ÂN XÁ: Flashcard (' + (am.fcDone ? 'Xong' : 'Chưa') + ') | Hình Bộ (' + am.fixedNow + '/' + am.fixedNeed + ' từ)</div>' + (ready ? '<button class="btn btn-sm btn-green" data-act="claimAmnesty">NHẬN ÂN XÁ!</button>' : '<button class="btn btn-sm btn-yellow" data-act="openBB">VÀO HÌNH BỘ</button>') + '</div>');
-  } else if (pv.amnesty && pv.amnesty.eligible) {
-    liveCards.push('<div class="neo-card" style="background:#fef3c7;border-color:#b45309;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:12px;font-weight:800;color:#78350f;">CƠ HỘI HOÀN LƯƠNG: 1 Flashcard + diệt 50% Hình Bộ => XÓA NỢ VỀ 0V &amp; TẶNG VỐN!</div><button class="btn btn-sm btn-red" data-act="startAmnesty">NHẬN NHIỆM VỤ</button></div>');
-  }
-  if ((pv.ghostCount || 0) > 0) {
-    liveCards.push('<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:13.5px;font-weight:900;">👻 THÁI PHÓ HỎI THĂM BẤT NGỜ! Đã tới hạn trả bài ' + pv.ghostCount + ' từ từng tạm xóa bằng Đại Xá / Thánh Chỉ! (Đúng +100V, Sai văng lại Hình Bộ!)</div><button class="btn btn-sm btn-red" data-act="openGhostQuest">👻 TRẢ BÀI NGAY</button></div>');
-  }
-  var cSt = (typeof getChestStateFE_ === 'function') ? getChestStateFE_(pv) : { daily: pv.freeSpins || 0, quest: 0 };
-  if ((cSt.daily || 0) > 0 || (cSt.quest || 0) > 0) {
-    var cTxt = []; if (cSt.daily > 0) cTxt.push('🟢 ' + cSt.daily + ' Rương Chuyên Cần (Miễn phí)'); if (cSt.quest > 0) cTxt.push('🟡 ' + cSt.quest + ' Rương Nhiệm Vụ');
-    liveCards.push('<div class="neo-card" style="background:linear-gradient(90deg,#fef08a,#fed7aa);border-color:#d97706;color:#78350f;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:13.5px;font-weight:900;">🎁 KHO RƯƠNG ĐANG CHỜ MỞ: ' + cTxt.join(' &nbsp;·&nbsp; ') + '</div><button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="lottery">🎁 VÀO KHO RƯƠNG</button></div>');
-  }
-  if (hotPvp > 0 || (pv.mysteryInbox || []).some(function (m) { return !m.revealed; })) {
-    liveCards.push('<div class="neo-card" style="background:#2e1065;color:#fef08a;border-color:#c084fc;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:12px;font-weight:900;">VÕ LÂM CÓ TIN NÓNG: ' + (pv.pendingDuels || []).length + ' Chiến Thư | ' + (pv.activeRains || []).filter(function (r) { return !r.alreadyClaimed; }).length + ' Mưa Lì Xì</div><button class="btn btn-sm btn-yellow" data-act="openVoLamHub">MỞ NGAY</button></div>');
+    var g1 = getRuleNum('HK2_AMNESTY_STG1_GOLD', 1500), g2 = getRuleNum('HK2_AMNESTY_STG2_GOLD', 2500), g3 = getRuleNum('HK2_AMNESTY_STG3_GOLD', 2000), dCnt = Array.isArray(hk2q.days) ? hk2q.days.length : 0;
+    hk2Box = '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#166534;font-size:12px;"><b>🌱 CHUỖI HOÀN LƯƠNG U' + AppState.semesterStartUnit + '+ (+' + fmtGold(g1 + g2 + g3) + 'V):</b> C1 Flashcard (' + (hk2q.stg1 ? '✅' : 'Chưa') + ') · C2 Thi L1>=7đ (' + (hk2q.stg2 ? '✅' : 'Chưa') + ') · C3 ' + dCnt + '/3 ngày!</div>';
   }
   var doneMap = (dc.classSummary && dc.classSummary.attendanceDoneMap) || {};
   var missDl = (AppState.deadlines || []).filter(function (dl) {
@@ -1431,67 +1454,41 @@ function renderDashboardScreen(root) {
     var doneLocal = AppState.recentLogs.some(function (lg) { return lg.subj === dl.type && lg.unit === up && (lg.anXa || (lg.secStatus !== 'SURRENDER' && lg.secStatus !== 'ABORT')); });
     return !doneLocal && !doneMap[AppState.studentId + '|' + dl.type + '|' + up];
   });
-  var dlBox = missDl.length ? '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;box-shadow:4px 4px 0 #dc2626;"><div style="text-align:center;font-weight:900;font-size:14px;color:#b91c1c;border-bottom:2px dashed #ef4444;padding-bottom:6px;margin-bottom:8px;">QUÂN TÌNH CẤP BÁO! THẤT THỦ ĐẾN NƠI!</div><div style="background:#fff;border:2px solid #fca5a5;border-radius:10px;padding:8px 12px;">' +
-    missDl.map(function (dl) {
-      var mins = dl.type === 'wordform' ? '~10p' : '~5p';
-      var isLate = dl.deadlineIso && (new Date(dl.deadlineIso.replace(' ', 'T')).getTime() < Date.now());
-      return '<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #fecaca;font-size:12px;"><div><b>🔴 ' + escapeHtml(dl.type.toUpperCase() + ' (U' + dl.unit + (dl.part !== '0' ? ' - P' + dl.part : '') + ')') + '</b><div style="font-size:11px;color:var(--muted);">[' + escapeHtml(dl.deadlineStr) + '] <span class="pill" style="background:#facc15;font-size:10px;padding:1px 6px;">' + mins + '</span></div></div><b style="color:#dc2626;">' + (isLate ? 'QUÁ HẠN!' : 'CHƯA LÀM') + '</b></div>';
-    }).join('') + '</div></div>' : '';
   var noteBody = AppState.noteManual || 'BÍ KÍP SINH TỒN MỖI NGÀY: Đăng nhập nhận +500 Vàng, ôn Flashcard nhận +1.000 Vàng lần đầu, nộp Thi Lần 1 sớm >= 24h đạt >= 8.0đ nhận ngay Early Bird +1.500 Vàng và nhớ dọn sạch Hình Bộ để không bị thu thuế!';
   var vipFrameCls = vipD.active && vipD.tier >= 2 ? (' vip-frame-' + vipD.tier) : '';
   var vipCrestHtml = vipD.active ? ('<span class="vip-crest vip-crest-' + vipD.tier + '">' + escapeHtml(vipD.label) + ' (-' + vipD.discPct + '%)</span>') : '';
-  var cpL = typeof renderTallCoupletCol_ === 'function' ? renderTallCoupletCol_('left') : '', cpR = typeof renderTallCoupletCol_ === 'function' ? renderTallCoupletCol_('right') : '';
-  var wgL = typeof renderPcSideWingHtml_ === 'function' ? renderPcSideWingHtml_('left') : '', wgR = typeof renderPcSideWingHtml_ === 'function' ? renderPcSideWingHtml_('right') : '';
-  root.innerHTML = buildImpersonateBarHtml() + '<div class="pc-dash-stage">' + cpL + wgL + '<div class="pc-center-col"><div class="royal-frame' + vipFrameCls + '">' +
+  var buffsHtml = (vipCrestHtml || elixTag || peaceTag || hardTag || ref7Tag) ? ('<div class="buff-ribbon">' + vipCrestHtml + elixTag + peaceTag + hardTag + ref7Tag + '</div>') : '';
+
+  var dockIc = function (nm, fb) { return typeof s16ArtImg === 'function' ? s16ArtImg(nm, 'dock-art-img', nm, fb) : fb; };
+  var cpL = typeof renderTallCoupletCol_ === 'function' ? renderTallCoupletCol_('left') : '';
+  var cpR = typeof renderTallCoupletCol_ === 'function' ? renderTallCoupletCol_('right') : '';
+  var t1Html = typeof renderTier1AssetsAndTodoHtml_ === 'function' ? renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) : '';
+  var t2Html = typeof renderTier2StudyStationHtml_ === 'function' ? renderTier2StudyStationHtml_(isPrev) : '';
+  var t3Html = typeof renderTier3EightTilesHtml_ === 'function' ? renderTier3EightTilesHtml_(bbCnt, hotPvp, chestCnt, memCnt, isPrev, !!fsNow.active) : '';
+  var t4aHtml = typeof renderTier4EventCardHtml_ === 'function' ? renderTier4EventCardHtml_(isPrev) : '';
+  var t4bHtml = typeof renderTier4RoyalBoardHtml_ === 'function' ? renderTier4RoyalBoardHtml_(isPrev, topHtml, vst) : '';
+  var t5Html = (isPrev && typeof renderPreviewEducateCardHtml === 'function')
+    ? renderPreviewEducateCardHtml()
+    : ('<details class="neo-card" style="background:#eff6ff;border-color:#2563eb;padding:11px 13px;"><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;font-size:13.5px;color:#1d4ed8;"><span>📜 GHI CHÚ TỪ THÁI PHÓ</span><span class="pill" style="background:#2563eb;color:#fff;">▼ BẤM XEM</span></summary><div style="margin-top:8px;padding-top:8px;border-top:2px dashed #60a5fa;font-size:13px;font-weight:700;white-space:pre-wrap;line-height:1.55;">' + escapeHtml(noteBody) + '</div></details>');
+  var testBanner = (!isPrev && typeof renderPreviewHeroHtml === 'function') ? renderPreviewHeroHtml() : '';
+
+  root.innerHTML = buildImpersonateBarHtml() + '<div class="pc-dash-stage">' + cpL + '<div class="pc-center-col"><div class="royal-frame' + vipFrameCls + '">' +
       '<div class="ticker-bar"><div class="ticker-inner">' + escapeHtml(tkLine1) + '</div></div>' + vipTickerHtml +
       '<div class="royal-header dash-header">' +
-        '<div class="dash-brand-col"><span style="font-size:28px;flex-shrink:0;">' + avIcon + '</span><div style="min-width:0;flex:1;"><div style="font-size:15.5px;font-weight:900;line-height:1.15;display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span>TRẢ BÀI CHỮA LÀNH</span><span style="font-size:9.5px;font-weight:900;background:#111;color:#facc15;padding:2px 6px;border-radius:5px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div><div style="font-size:12px;font-weight:800;color:#b91c1c;margin-top:2px;">' + escapeHtml(AppState.studentName + myNick) + ' (' + escapeHtml(AppState.studentId) + ') — ' + escapeHtml(petSub) + '</div><div style="margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' + vipCrestHtml + elixTag + peaceTag + hardTag + ref7Tag + '</div></div></div>' +
+        '<div class="dash-brand-col"><span style="font-size:28px;flex-shrink:0;">' + avIcon + '</span><div style="min-width:0;flex:1;"><div style="font-size:15.5px;font-weight:900;line-height:1.15;display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span>TRẢ BÀI CHỮA LÀNH</span><span style="font-size:9.5px;font-weight:900;background:#111;color:#facc15;padding:2px 6px;border-radius:5px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div><div style="font-size:12px;font-weight:800;color:#b91c1c;margin-top:2px;">' + escapeHtml(AppState.studentName + myNick) + ' (' + escapeHtml(AppState.studentId) + ') — ' + escapeHtml(petSub) + '</div>' + buffsHtml + '</div></div>' +
         '<div class="dash-action-dock">' +
-          '<button class="btn btn-sm dock-btn" style="background:#16a34a;color:#fff;" data-act="goParent" title="Cổng Phụ Huynh — Học Bạ & Sổ Viết Phạt">' + svgIcon_('parent') + '<span class="dock-lbl">PH</span></button>' +
-          '<button id="s16TopBaloBtn" class="btn btn-sm dock-btn" style="background:#7c3aed;color:#fff;" data-act="openBalo" title="Balo Hành Trang (' + baloCnt + ' vật phẩm)">' + svgIcon_('balo') + '<span class="dock-lbl">BALO</span>' + (baloCnt ? '<span style="position:absolute;top:-7px;right:-5px;background:#facc15;color:#111;border:2px solid #111;border-radius:10px;padding:0 4px;font-size:10px;font-weight:900;line-height:1.25;">' + baloCnt + '</span>' : '') + '</button>' +
-          '<button class="btn btn-sm dock-btn" style="background:#e11d48;color:#fff;" data-act="openMail" title="Hòm Thư Bí Mật">' + svgIcon_('mail') + '<span class="dock-lbl">THƯ</span>' + (unreadMail ? '<span style="position:absolute;top:-7px;right:-5px;background:#facc15;color:#111;border:2px solid #111;border-radius:10px;padding:0 4px;font-size:10px;font-weight:900;line-height:1.25;">' + unreadMail + '</span>' : '') + '</button>' +
-          '<button class="btn btn-sm dock-btn" style="background:#ea580c;color:#fff;" data-act="openBugReport" title="Báo Lỗi 1 Chạm">' + svgIcon_('bug') + '<span class="dock-lbl">LỖI</span></button>' +
-          '<button class="btn btn-sm dock-btn" style="background:' + (AppState.liteMode ? '#16a34a' : '#0284c7') + ';color:#fff;" data-act="toggleLite" title="' + (AppState.liteMode ? 'Máy Yếu: ĐANG BẬT' : 'Bật Chế Độ Máy Yếu') + '">' + svgIcon_(AppState.liteMode ? 'leaf' : 'bolt') + '<span class="dock-lbl">' + (AppState.liteMode ? 'NHẸ' : 'LITE') + '</span></button>' +
-          '<button class="btn btn-sm dock-btn" style="background:#111827;color:#facc15;" data-act="logout" title="Đăng Xuất">' + svgIcon_('exit') + '<span class="dock-lbl">THOÁT</span></button>' +
+          '<button class="btn btn-sm dock-btn" style="background:#dcfce7;color:#14532d;" data-act="goParent" title="Cổng Phụ Huynh — Học Bạ & Sổ Viết Phạt">' + dockIc('ic_ph', '🎓') + '<span class="dock-lbl">PH</span></button>' +
+          '<button id="s16TopBaloBtn" class="btn btn-sm dock-btn" style="background:#f3e8ff;color:#581c87;" data-act="openBalo" title="Balo Hành Trang (' + baloCnt + ' vật phẩm)">' + dockIc('ic_balo', '🎒') + '<span class="dock-lbl">BALO</span>' + (baloCnt ? '<span class="dock-badge">' + baloCnt + '</span>' : '') + '</button>' +
+          '<button class="btn btn-sm dock-btn" style="background:#ffe4e6;color:#9f1239;" data-act="openMail" title="Hòm Thư Bí Mật">' + dockIc('ic_mail', '✉️') + '<span class="dock-lbl">THƯ</span>' + (unreadMail ? '<span class="dock-badge">' + unreadMail + '</span>' : '') + '</button>' +
+          '<button class="btn btn-sm dock-btn" style="background:#ffedd5;color:#9a3412;" data-act="openBugReport" title="Báo Lỗi 1 Chạm">' + dockIc('ic_bug', '🐞') + '<span class="dock-lbl">LỖI</span></button>' +
+          '<button class="btn btn-sm dock-btn" style="background:' + (AppState.liteMode ? '#bbf7d0;color:#14532d;' : '#e0f2fe;color:#0c4a6e;') + '" data-act="toggleLite" title="' + (AppState.liteMode ? 'Máy Yếu: ĐANG BẬT' : 'Bật Chế Độ Máy Yếu') + '">' + dockIc('ic_lite', '⚡') + '<span class="dock-lbl">' + (AppState.liteMode ? 'NHẸ' : 'LITE') + '</span></button>' +
+          '<button class="btn btn-sm dock-btn" style="background:#fef9c3;color:#111;" data-act="logout" title="Đăng Xuất">' + dockIc('ic_exit', '🚪') + '<span class="dock-lbl">THOÁT</span></button>' +
         '</div></div>' +
-      (typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '') + '<div class="royal-body">' + (typeof renderPreviewHeroHtml === 'function' ? renderPreviewHeroHtml() : '') +
-        '<div class="kpi-grid-2' + (isPrev ? ' mob-hide-prev' : '') + '">' +
-          '<div class="gold-kpi"><div style="font-size:11px;font-weight:900;">BỔNG LỘC CỦA BẠN</div><div id="s16GoldMain" class="gold-kpi-num">' + (isPrev ? '🔒 •••' : fmtGold(p.gold)) + '</div></div>' +
-          '<div class="gold-kpi"><div style="font-size:11px;font-weight:900;">KHO BẠC TỔNG LỚP ' + escapeHtml(AppState.grade) + '</div><div class="gold-kpi-num">' + (isPrev ? '🔒 •••' : fmtGold(dc.totalTax || 0)) + '</div></div>' +
-        '</div>' +
-        (typeof renderTetBannerHtml === 'function' ? renderTetBannerHtml() : '') +
-        (typeof renderTuBaoBonHtml === 'function' ? renderTuBaoBonHtml() : '') +
-        (typeof renderHotNewsHtml === 'function' ? renderHotNewsHtml() : '') +
-        (isPrev ? '' : liveCards.join('')) +
-        '<div class="stack-mob-2" style="margin-bottom:12px;">' +
-          '<div class="neo-card' + (isPrev ? ' mob-hide-prev' : '') + '" style="background:#fce7f3;margin:0;"><div style="font-weight:900;font-size:14px;color:#be123c;border-bottom:2px dashed #111;padding-bottom:6px;margin-bottom:8px;">TOP PHÚ HÀO</div>' + topHtml + '</div>' +
-          '<div class="neo-card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">' +
-            '<div><div style="font-weight:900;font-size:14px;color:#1e3a8a;border-bottom:2px dashed #111;padding-bottom:6px;margin-bottom:8px;">TIẾN ĐỘ DUNG NẠP TRI THỨC</div>' +
-              '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">Tính đến <b style="color:#dc2626;">Unit ' + AppState.maxUnit + '</b>, Thái Phó đã truyền thụ:</div>' +
-              '<div style="background:#eff6ff;border:2px dashed #3b82f6;border-radius:8px;padding:8px;text-align:center;font-size:18px;font-weight:900;color:#1d4ed8;margin-bottom:8px;">' + vst.total + ' TỪ VỰNG</div>' +
-              '<div class="ielts-bars">' +
-                '<div class="ielts-pill" style="border-color:#64748b;color:#334155;"><span>A1–B1</span><b>' + vst.b1 + '</b></div>' +
-                '<div class="ielts-pill" style="border-color:#2563eb;color:#1d4ed8;"><span>B2 (5.5–6.5)</span><b>' + vst.b2 + '</b></div>' +
-                '<div class="ielts-pill" style="border-color:#d97706;color:#b45309;"><span>C (7.0+)</span><b>' + vst.c + '</b></div></div></div>' +
-            '<div><div class="grid-2" style="margin-bottom:6px;"><button class="btn btn-sm btn-yellow" data-act="openCefr">B2 - C LEVEL</button><button class="btn btn-sm btn-blue" data-act="openPhrasal">PHRASAL VERB</button></div>' +
-              '<div class="mob-hide-prev" style="background:#fef2f2;border:1.5px dashed #ef4444;border-radius:7px;padding:6px;font-size:11px;font-weight:800;color:#b91c1c;text-align:center;">"CON SỐ KHÔNG BIẾT NÓI DỐI!" Học nghiêm chỉnh thì ' + vst.total + ' từ vựng chắc chắn nằm trong đầu!</div></div>' +
-          '</div></div>' +
-        '<div class="tile-grid-8">' +
-          '<div class="dash-tile tile-teal" data-act="openBaoBai"><span class="tile-ico">📋</span><div>BÁO BÀI</div></div>' +
-          '<div class="dash-tile tile-pink" data-act="openMem"><span class="tile-ico">❤️</span><div>KÝ ỨC</div></div>' +
-          '<div class="dash-tile tile-red" data-act="openBB"><span class="tile-ico">⚖️</span><div>HÌNH BỘ</div>' + (bbCnt ? '<span class="badge-dot">' + bbCnt + '</span>' : '') + '</div>' +
-          '<div class="dash-tile tile-dark-p" data-act="openMarket"><span class="tile-ico">🏪</span><div>CHỢ ĐEN</div>' + (hotPvp ? '<span class="badge-dot">' + hotPvp + '</span>' : '') + '</div>' +
-          '<div class="dash-tile tile-green" data-act="openLB"><span class="tile-ico">🏆</span><div>PHONG THẦN</div></div>' +
-          '<div class="dash-tile tile-orange" data-act="openVaiPhu"><span class="tile-ico">🎭</span><div>VAI PHỤ</div></div>' +
-          '<div class="dash-tile tile-blue" data-act="openSocial"><span class="tile-ico">🗞️</span><div>THỊ PHI</div></div>' +
-          '<div class="dash-tile tile-white" data-act="openBaoBai"><span class="tile-ico">📖</span><div>CẨM NANG</div></div>' +
-        '</div>' +
-        (isPrev && typeof renderPreviewEducateCardHtml === 'function' ? renderPreviewEducateCardHtml() : ('<details class="neo-card" style="background:#eff6ff;border-color:#2563eb;padding:11px 13px;"><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;font-size:13.5px;color:#1d4ed8;"><span>📜 GHI CHÚ TỪ THÁI PHÓ</span><span class="pill" style="background:#2563eb;color:#fff;">▼ BẤM XEM</span></summary><div style="margin-top:8px;padding-top:8px;border-top:2px dashed #60a5fa;font-size:13px;font-weight:700;white-space:pre-wrap;line-height:1.55;">' + escapeHtml(noteBody) + '</div></details>')) +
-        (isPrev ? '' : dlBox) +
-        '<div class="arena-grid-2">' +
-          '<div class="neo-card arena-tile" style="background:#e0f2fe;" data-act="goArena"><div style="font-size:26px;">♞</div><div style="font-weight:900;font-size:14.5px;">VÕ LÂM TRANH BÁ</div><div style="font-size:11.5px;font-weight:800;color:var(--blue);">(VOCAB • WF • PREP)</div></div>' +
-          '<div class="neo-card arena-tile" style="background:' + (isPrev ? '#f1f5f9;opacity:0.75;' : '#dcfce7;') + '" data-act="goGrammarArena"><div style="font-size:26px;">' + (isPrev ? '🔒' : '⚔️') + '</div><div style="font-weight:900;font-size:14.5px;">LUẬN KIẾM ĐẠI HỘI</div><div style="font-size:11.5px;font-weight:800;color:' + (isPrev ? '#64748b' : 'var(--green)') + ';">' + (isPrev ? '(SẮP KHAI MỞ)' : '(NGỮ PHÁP)') + '</div></div>' +
-        '</div></div></div></div>' + wgR + cpR + '</div>';
+      (typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '') +
+      '<div class="royal-body">' + testBanner + t1Html + hk2Box + t2Html + t3Html + t4aHtml + t4bHtml + t5Html + '</div>' +
+    '</div></div>' + cpR + '</div>' +
+    '<button id="s16FloatTopBtn" class="float-top-btn" data-act="scrollTop" title="Lên đầu trang">▲</button>';
+
   if (typeof startDashBuffClock_ === 'function') startDashBuffClock_();
   if (AppState.playGoldFx && !isPrev) {
     AppState.playGoldFx = false;
@@ -1499,7 +1496,7 @@ function renderDashboardScreen(root) {
   }
   if ((pv.ghostCount || 0) > 0 && !AppState._ghostPrompted && typeof openGhostQuestModal === 'function') { AppState._ghostPrompted = true; setTimeout(openGhostQuestModal, 650); }
   if (pv.unreadAlerts && pv.unreadAlerts.length && typeof queueOrShowPvpAlerts === 'function') {
-    var _uAl = pv.unreadAlerts.slice(); pv.unreadAlerts = []; queueOrShowPvpAlerts(_uAl);
+    queueOrShowPvpAlerts(pv.unreadAlerts); pv.unreadAlerts = [];
   }
 }
 function showSkullKickOverlay(sid) {
@@ -2496,10 +2493,9 @@ function renderTetBannerHtml() {
       '</div></div></div>';
 }
 function getTuBaoBonSvg_(tier) {
-  var bodyC = tier >= 4 ? '#facc15' : (tier === 3 ? '#fbbf24' : (tier === 2 ? '#f59e0b' : '#d97706')), rimC = tier >= 4 ? '#ef4444' : '#b45309';
-  var coins = tier >= 3 ? '<circle cx="32" cy="30" r="8" fill="#fef08a" stroke="#111" stroke-width="2.5"/><circle cx="48" cy="24" r="9" fill="#facc15" stroke="#111" stroke-width="2.5"/><circle cx="64" cy="30" r="8" fill="#fef08a" stroke="#111" stroke-width="2.5"/><circle cx="40" cy="36" r="7" fill="#fde047" stroke="#111" stroke-width="2"/><circle cx="56" cy="36" r="7" fill="#fde047" stroke="#111" stroke-width="2"/>' : '<circle cx="38" cy="32" r="7" fill="#fef08a" stroke="#111" stroke-width="2.5"/><circle cx="54" cy="31" r="8" fill="#facc15" stroke="#111" stroke-width="2.5"/>';
-  var spark = tier >= 4 ? '<path d="M14 16l4-6 4 6-6-4zm64 2l4-6 4 6-6-4z" fill="#dc2626"/>' : '';
-  return '<svg viewBox="0 0 96 96" width="84" height="84" aria-hidden="true">' + spark + coins + '<ellipse cx="48" cy="40" rx="34" ry="9" fill="' + rimC + '" stroke="#111" stroke-width="3.5"/><path d="M16 42 C12 72, 26 84, 48 84 C70 84, 84 72, 80 42 Z" fill="' + bodyC + '" stroke="#111" stroke-width="3.5"/><rect x="33" y="52" width="30" height="20" rx="5" fill="#dc2626" stroke="#111" stroke-width="2.5"/><text x="48" y="66" text-anchor="middle" font-size="11" font-weight="900" fill="#fef08a">LỘC</text></svg>';
+  return (typeof s16ArtImg === 'function')
+    ? s16ArtImg('pot', 'pot-art-img', 'Tụ Bảo Bồn Hoàng Gia', '🏺')
+    : '<span style="font-size:52px;">🏺</span>';
 }
 
 function renderTuBaoBonHtml() {
@@ -2693,12 +2689,12 @@ function renderTetCoupletsSideHtml() {
 }
 function renderTetCoupletMobHtml() {
   if (Number(AppState.rules.TET_EVENT_ON) === 0 || AppState.liteMode) return '';
-  var maiM = '<svg width="38" height="36" viewBox="0 0 60 50" style="flex-shrink:0;"><path d="M4 44 Q24 28 54 10" stroke="#451a03" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="18" cy="26" r="7" fill="#facc15" stroke="#111" stroke-width="2"/><circle cx="36" cy="15" r="8" fill="#fde047" stroke="#111" stroke-width="2"/><circle cx="48" cy="26" r="6.5" fill="#facc15" stroke="#111" stroke-width="2"/><circle cx="18" cy="26" r="2.2" fill="#dc2626"/><circle cx="36" cy="15" r="2.5" fill="#dc2626"/></svg>';
-  var daoM = '<svg width="38" height="36" viewBox="0 0 60 50" style="flex-shrink:0;"><path d="M56 44 Q36 28 6 10" stroke="#451a03" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="42" cy="26" r="7" fill="#f9a8d4" stroke="#111" stroke-width="2"/><circle cx="24" cy="15" r="8" fill="#f472b6" stroke="#111" stroke-width="2"/><circle cx="12" cy="26" r="6.5" fill="#fbcfe8" stroke="#111" stroke-width="2"/><circle cx="42" cy="26" r="2.2" fill="#be123c"/><circle cx="24" cy="15" r="2.5" fill="#be123c"/></svg>';
+  var maiM = typeof s16ArtImg === 'function' ? s16ArtImg('mai', 'mob-arch-fl', 'Hoa Mai', '🌼') : '🌼';
+  var daoM = typeof s16ArtImg === 'function' ? s16ArtImg('dao', 'mob-arch-fl', 'Hoa Đào', '🌸') : '🌸';
   return '<div class="tet-mob-arch" aria-hidden="true"><div class="tet-mob-row">' + maiM +
     '<div class="tet-mob-scrolls">' +
-      '<div class="tet-mob-plaque"><div class="tet-mob-en">STUDY SMART, GET 10/10<br>ZERO STRESS, ALL WIN!</div><div class="tet-mob-vn">🌼 Học thông minh · Thi 10/10!</div></div>' +
-      '<div class="tet-mob-plaque"><div class="tet-mob-en">NEW WORDS EVERY DAY<br>TOP SCORE ALL THE WAY!</div><div class="tet-mob-vn">🌸 Từ mới mỗi ngày · Top điểm!</div></div>' +
+      '<div class="tet-mob-plaque"><div class="tet-mob-en">STUDY SMART, GET 10/10</div><div class="tet-mob-vn">🌼 Học thông minh · Thi 10!</div></div>' +
+      '<div class="tet-mob-plaque"><div class="tet-mob-en">NEW WORDS EVERY DAY</div><div class="tet-mob-vn">🌸 Từ mới mỗi ngày · Top!</div></div>' +
     '</div>' + daoM + '</div></div>';
 }
 var _dashBuffClockId = null;
@@ -3119,30 +3115,15 @@ function openRichItemDemoModal(itemKey) {
 
 
 // =========================================================================
-// FILE: js_pc_wings.js | DU AN: TRA BAI CHUA LANH S16 (V16.14.5-STICKY-PRO)
-// MO TA: 2 Lien Doc Mai-Dao (100vh) + 2 Thanh Cong Cu Sticky Chay Doc Theo
-//        Khi Cuon Trang PC: Dua TOAN BO cong cu hay dung nhat ra ngoai 1 cham
-//        (Flashcard 3 mon, Thi L1 4 mon, Ky Uc, Hinh Bo, Tu Dien, 6 Gian Cho
-//        Den, 3 Ruong, VIP, 3 Combo, Vo Lam, Tu Bao Bon, PH, Cam Nang, Bao Loi).
+// FILE: js_pc_wings.js | DU AN: TRA BAI CHUA LANH S16 (V15.0-NEO-PRO)
+// MO TA: Phuong an B — 6 Tang Doc Ban (0% Trung Lap) + 21 Do Hoa WebP
+//        Neo-Brutalism (Canh Mai, Canh Dao, Long Den, Tu Bao Bon, 3 Ruong,
+//        14 Icon) + 2 Lien Doc Mai-Dao truot muot 100vh tren PC.
 // =========================================================================
 
-var _wingSpotWord = null;
-
-function pickSpotlightWordFE_(forceNew) {
-  if (_wingSpotWord && !forceNew) return _wingSpotWord;
-  var poolB2 = [], poolAll = [];
-  Object.keys(AppState.bank || {}).forEach(function (k) {
-    (AppState.bank[k] || []).forEach(function (w) {
-      if (!w || !w.en || w.type === 'grammar') return;
-      var lv = String(w.cefr || 'B1').toUpperCase();
-      if (lv === 'B2' || lv === 'C1' || lv === 'C2' || lv === 'C') poolB2.push(w);
-      poolAll.push(w);
-    });
-  });
-  var src = poolB2.length ? poolB2 : poolAll;
-  if (!src.length) return null;
-  _wingSpotWord = src[Math.floor(Math.random() * src.length)];
-  return _wingSpotWord;
+function s16ArtImg(name, cls, alt, fbEmoji) {
+  var fb = escapeHtml(fbEmoji || '✨');
+  return '<img src="assets/' + name + '.webp" class="' + (cls || 's16-ic') + '" alt="' + escapeHtml(alt || '') + '" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=\\\'s16-fb-ico\\\'>' + fb + '</span>\'">';
 }
 
 function getFlashCountdownTextFE_() {
@@ -3153,168 +3134,204 @@ function getFlashCountdownTextFE_() {
     var hh = Math.floor(sec / 3600), mm = Math.floor((sec % 3600) / 60), ss = sec % 60;
     return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
   };
-  if (nowSec >= s1Start && nowSec <= s1End) return { live: true, lbl: '🔥 ĐANG CHÁY HÀNG! Còn ' + fmt(s1End - nowSec) };
-  if (nowSec >= s2Start && nowSec <= s2End) return { live: true, lbl: '🔥 ĐANG CHÁY HÀNG! Còn ' + fmt(s2End - nowSec) };
-  if (nowSec < s1Start) return { live: false, lbl: '⏳ Còn ' + fmt(s1Start - nowSec) + ' tới 17h30' };
-  if (nowSec < s2Start) return { live: false, lbl: '⏳ Còn ' + fmt(s2Start - nowSec) + ' tới 19h30' };
-  return { live: false, lbl: '⏳ Còn ' + fmt((24 * 3600 - nowSec) + s1Start) + ' tới 17h30 mai' };
+  if (nowSec >= s1Start && nowSec <= s1End) return { live: true, lbl: '🔥 ĐANG CHÁY HÀNG • CÒN ' + fmt(s1End - nowSec) };
+  if (nowSec >= s2Start && nowSec <= s2End) return { live: true, lbl: '🔥 ĐANG CHÁY HÀNG • CÒN ' + fmt(s2End - nowSec) };
+  if (nowSec < s1Start) return { live: false, lbl: 'CÒN ' + fmt(s1Start - nowSec) + ' TỚI 17H30' };
+  if (nowSec < s2Start) return { live: false, lbl: 'CÒN ' + fmt(s2Start - nowSec) + ' TỚI 19H30' };
+  return { live: false, lbl: 'CÒN ' + fmt((24 * 3600 - nowSec) + s1Start) + ' TỚI 17H30 MAI' };
 }
 
 function renderTallCoupletCol_(side) {
   if (Number(AppState.rules.TET_EVENT_ON) === 0 || AppState.liteMode) return '';
   var isLeft = side === 'left';
-  var svg = isLeft
-    ? '<svg width="56" height="46" viewBox="0 0 80 60"><path d="M6 52 Q30 34 74 10" stroke="#451a03" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M26 38 Q40 44 58 40" stroke="#451a03" stroke-width="2.5" fill="none"/><circle cx="22" cy="30" r="8" fill="#facc15" stroke="#111" stroke-width="2"/><circle cx="44" cy="18" r="9" fill="#fde047" stroke="#111" stroke-width="2"/><circle cx="64" cy="24" r="7.5" fill="#facc15" stroke="#111" stroke-width="2"/><circle cx="48" cy="40" r="7" fill="#fef08a" stroke="#111" stroke-width="2"/><circle cx="22" cy="30" r="2.5" fill="#dc2626"/><circle cx="44" cy="18" r="2.8" fill="#dc2626"/><circle cx="64" cy="24" r="2.5" fill="#dc2626"/></svg>'
-    : '<svg width="56" height="46" viewBox="0 0 80 60"><path d="M74 52 Q50 34 6 10" stroke="#451a03" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M54 38 Q40 44 22 40" stroke="#451a03" stroke-width="2.5" fill="none"/><circle cx="58" cy="30" r="8" fill="#f9a8d4" stroke="#111" stroke-width="2"/><circle cx="36" cy="18" r="9" fill="#f472b6" stroke="#111" stroke-width="2"/><circle cx="16" cy="24" r="7.5" fill="#fbcfe8" stroke="#111" stroke-width="2"/><circle cx="32" cy="40" r="7" fill="#f9a8d4" stroke="#111" stroke-width="2"/><circle cx="58" cy="30" r="2.5" fill="#be123c"/><circle cx="36" cy="18" r="2.8" fill="#be123c"/><circle cx="16" cy="24" r="2.5" fill="#be123c"/></svg>';
+  var flower = s16ArtImg(isLeft ? 'mai' : 'dao', 'couplet-flower-img', isLeft ? 'Hoa Mai' : 'Hoa Đào', isLeft ? '🌼' : '🌸');
+  var lantern = s16ArtImg('lantern', 'couplet-lantern-img', 'Lồng Đèn Tết', '🏮');
   var words = isLeft
     ? ['STUDY', 'SMART', 'GET', '10/10', '✦', 'ZERO', 'STRESS', 'ALL', 'WIN!']
     : ['NEW', 'WORDS', 'EVERY', 'DAY', '✦', 'TOP', 'SCORE', 'ALL', 'WAY!'];
-  var vn = isLeft ? '🌼 Học thông minh<br>Thi 10/10<br>rạng danh!' : '🌸 Từ mới mỗi ngày<br>Top điểm<br>cả năm!';
+  var vn = isLeft ? '🌼 Học thông minh<br>Thi 10/10 rạng danh!' : '🌸 Từ mới mỗi ngày<br>Top điểm cả năm!';
   return '<aside class="pc-couplet-col ' + (isLeft ? 'pc-couplet-left' : 'pc-couplet-right') + '" aria-hidden="true">' +
-    svg +
-    '<div class="pc-couplet-en">' + words.map(function (w) { return '<span' + (w === '✦' ? ' style="color:#fff;font-size:15px;"' : '') + '>' + w + '</span>'; }).join('') + '</div>' +
-    '<div class="pc-couplet-vn">' + vn + '</div>' +
-    '<div style="font-size:22px;filter:drop-shadow(0 2px 2px #111);">🏮</div></aside>';
+    '<div class="couplet-rod"></div>' +
+    '<div class="couplet-body">' +
+      '<div class="couplet-flower-wrap">' + flower + '</div>' +
+      '<div class="pc-couplet-en">' + words.map(function (w) { return '<span' + (w === '✦' ? ' style="color:#fff;font-size:15px;"' : '') + '>' + w + '</span>'; }).join('') + '</div>' +
+      '<div class="pc-couplet-vn">' + vn + '</div>' +
+    '</div>' +
+    '<div class="couplet-rod"></div>' +
+    '<div class="couplet-lantern-wrap">' + lantern + '</div></aside>';
 }
 
-function renderPcSideWingHtml_(side) {
-  if (AppState.liteMode || AppState.screen !== 'dashboard') return '';
-  var isPrev = typeof isStudentPreviewMode === 'function' && isStudentPreviewMode();
-  var p = AppState.profile || { blackbook: { errors: [] }, inventory: {}, memoryBox: { vocab: [], prep: [], wordform: [] } };
-  var pv = AppState.pvpState || {};
-  var bbCnt = isPrev ? 0 : ((p.blackbook && p.blackbook.errors) ? p.blackbook.errors.length : 0);
-  var baloCnt = isPrev ? 0 : (typeof countBaloItems === 'function' ? countBaloItems(p.inventory) : 0);
-  var mem = p.memoryBox || { vocab: [], prep: [], wordform: [] };
-  var memCnt = (mem.vocab || []).length + (mem.prep || []).length + (mem.wordform || []).length;
-
-  // =========================================================================
-  // CANH TRAI (TA HO PHAP): TOAN BO CONG CU HOC TAP - ON BAI - TU DIEN - HO TRO
-  // =========================================================================
-  if (side === 'left') {
-    var lkCls = isPrev ? 'btn-disabled' : 'btn-red';
-    var lkIco = isPrev ? '🔒 ' : '🎯 ';
-    var cL1 = '<div class="wing-card" style="background:#eff6ff;border-color:#2563eb;">' +
-      '<div class="wing-title" style="color:#1d4ed8;margin-bottom:2px;">📚 VÀO THẲNG BÀI HỌC (1 CHẠM)</div>' +
-      '<div class="wing-sub">1. Lật Thẻ Flashcard (Tàng Kinh Các):</div>' +
-      '<div class="wing-btn-3">' +
-        '<button class="btn btn-sm btn-blue" data-act="pickArenaChoice" data-mode="learn" data-subj="vocab">📖 VOCAB</button>' +
-        '<button class="btn btn-sm btn-blue" data-act="pickArenaChoice" data-mode="learn" data-subj="wordform">🧩 WF</button>' +
-        '<button class="btn btn-sm btn-blue" data-act="pickArenaChoice" data-mode="learn" data-subj="prep">🔗 PREP</button>' +
-      '</div>' +
-      '<div class="wing-sub">2. Thi Tính Điểm (Lôi Đài &amp; Ngữ Pháp):</div>' +
-      '<div class="wing-btn-4">' +
-        '<button class="btn btn-sm ' + lkCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="vocab">' + lkIco + 'TEST VOCAB</button>' +
-        '<button class="btn btn-sm ' + lkCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="wordform">' + lkIco + 'TEST WF</button>' +
-        '<button class="btn btn-sm ' + lkCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="prep">' + lkIco + 'TEST PREP</button>' +
-        '<button class="btn btn-sm ' + (isPrev ? 'btn-disabled' : 'btn-green') + '" data-act="goGrammarArena">' + (isPrev ? '🔒 ' : '⚔️ ') + 'GRAMMAR</button>' +
-      '</div></div>';
-
-    var cL2 = '<div class="wing-card" style="background:#fff;border-color:#0f766e;">' +
-      '<div class="wing-title" style="color:#0f766e;margin-bottom:3px;">🧠 ÔN TẬP, TỪ ĐIỂN &amp; HỌC BẠ</div>' +
-      '<div class="wing-btn-4">' +
-        '<button class="btn btn-sm" style="background:#fbcfe8;" data-act="openMem">❤️ KÝ ỨC (' + memCnt + ')</button>' +
-        '<button class="btn btn-sm btn-red" data-act="openBB">⚖️ HÌNH BỘ' + (bbCnt ? (' (' + bbCnt + ')') : '') + '</button>' +
-        '<button class="btn btn-sm btn-yellow" data-act="openCefr">📘 B2–C LEVEL</button>' +
-        '<button class="btn btn-sm btn-blue" data-act="openPhrasal">🔗 PHRASAL</button>' +
-        '<button class="btn btn-sm" style="background:#99f6e4;" data-act="openBaoBai">📋 BÁO BÀI</button>' +
-        '<button class="btn btn-sm btn-green" data-act="goParent">🎓 PHỤ HUYNH</button>' +
-      '</div></div>';
-
-    var spW = pickSpotlightWordFE_(false), spotInner = '<div style="font-size:11.5px;color:var(--muted);font-weight:800;">Đang nạp từ IELTS của khối...</div>';
-    if (spW && typeof formatCardEntryForList_ === 'function') {
-      var fm = formatCardEntryForList_(spW.type || 'vocab', spW);
-      spotInner = '<div style="font-size:14px;font-weight:900;color:#1d4ed8;margin-top:3px;line-height:1.2;">' + escapeHtml(fm.title) + '</div>' +
-        '<div style="font-size:11.5px;font-weight:700;color:#334155;margin-top:3px;line-height:1.35;max-height:46px;overflow:hidden;">' + escapeHtml(fm.sub) + '</div>' +
-        '<div style="display:flex;gap:4px;margin-top:6px;">' +
-          '<button class="btn btn-sm btn-yellow" style="flex:1;padding:4px;font-size:10.5px;" data-act="speakText" data-txt="' + escapeHtml(fm.speak) + '" data-acc="UK">🇬🇧 UK</button>' +
-          '<button class="btn btn-sm btn-blue" style="flex:1;padding:4px;font-size:10.5px;" data-act="speakText" data-txt="' + escapeHtml(fm.speak) + '" data-acc="US">🇺🇸 US</button>' +
-          '<button class="btn btn-sm" style="padding:4px 7px;font-size:10.5px;background:#fff;" data-act="nextWingWord" title="Đổi từ khác">🔄</button>' +
-        '</div>';
-    }
-    var cL3 = '<div class="wing-card" style="background:#f0fdf4;border-color:#16a34a;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;"><span class="wing-title" style="color:#15803d;margin:0;">💡 TỪ VỰNG IELTS HÔM NAY</span>' + (spW ? '<span class="pill" style="background:#fef08a;color:#111;font-size:9.5px;padding:1px 6px;">' + escapeHtml(spW.cefr || 'B2') + '</span>' : '') + '</div>' +
-      spotInner + '</div>';
-
-    var cL4 = '<div class="wing-card" style="background:#f8fafc;border-color:#475569;">' +
-      '<div class="wing-title" style="color:#0f172a;margin-bottom:3px;">🧭 HƯỚNG DẪN &amp; ĐIỀU HƯỚNG</div>' +
-      '<div class="wing-btn-4">' +
-        '<button class="btn btn-sm btn-yellow" data-act="openBaoBai">📖 CẨM NANG</button>' +
-        '<button class="btn btn-sm" style="background:#ea580c;color:#fff;" data-act="openBugReport">🐞 BÁO LỖI</button>' +
-        '<button class="btn btn-sm" style="background:#0284c7;color:#fff;" data-act="toggleLite">🌿 MÁY YẾU</button>' +
-        '<button class="btn btn-sm btn-dark" data-act="scrollTop">⬆️ LÊN ĐẦU</button>' +
-      '</div></div>';
-
-    var midCpL = '<div class="wing-mid-couplet">🌼 <b>STUDY SMART, GET 10/10</b> · Học thông minh!</div>';
-    return '<aside class="pc-side-col pc-side-left">' + midCpL + cL1 + cL2 + cL3 + cL4 + '</aside>';
-  }
-
-  // =========================================================================
-  // CANH PHAI (HUU HO PHAP): CHO DEN 6 GIAN - 3 RUONG - VIP - 3 COMBO - VO LAM
-  // =========================================================================
+// TANG 1: DAI TAI SAN (BONG LOC | GIO VANG FLASH SALE) + HOP VIEC CAN LAM NGAY
+function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
   var fs = (typeof getFlashSaleStateFE_ === 'function') ? getFlashSaleStateFE_() : { active: false, deals: {}, nextDeals: {} };
   var cd = getFlashCountdownTextFE_(), dealMap = fs.active ? fs.deals : fs.nextDeals;
-  var dealPills = Object.keys(dealMap || {}).map(function (k) {
+  var dealNames = Object.keys(dealMap || {}).map(function (k) {
     var m = (typeof ITEM_DEMO_META_S16 !== 'undefined') ? ITEM_DEMO_META_S16[k] : null;
-    var nm = m ? m.n.split('(')[0].trim() : k;
-    return '<div class="wing-deal-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔥 ' + escapeHtml(nm) + '</span><span style="color:#dc2626;font-weight:900;flex-shrink:0;">-' + dealMap[k] + '%</span></div>';
-  }).join('');
+    return m ? m.n.split('(')[0].trim() : k;
+  }).join(', ');
 
-  var cR1 = '<div class="wing-card" style="background:linear-gradient(155deg,#fff1f2,#fef9c3);border-color:#dc2626;">' +
-    '<div class="wing-title" style="color:#b91c1c;margin-bottom:4px;">🏪 CHỢ ĐEN &amp; FLASH SALE (1 CHẠM)</div>' +
-    '<div id="s16WingFsClock" style="font-size:11.5px;font-weight:900;color:' + (cd.live ? '#dc2626' : '#0f172a') + ';background:#fff;border:2px solid #111;border-radius:7px;padding:3px 6px;text-align:center;">' + escapeHtml(cd.lbl) + '</div>' +
-    dealPills +
-    '<div class="wing-btn-3" style="margin-top:6px;">' +
-      '<button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="basic">📚 Bùa Học</button>' +
-      '<button class="btn btn-sm btn-red" data-act="openMarketTab" data-tab="spells">⚔️ Công-Thủ</button>' +
-      '<button class="btn btn-sm btn-purple" data-act="openMarketTab" data-tab="vip">👑 Gói VIP</button>' +
-      '<button class="btn btn-sm" style="background:#fff;" data-act="openMarketTab" data-tab="perks">🌟 Đặc Quyền</button>' +
-      '<button class="btn btn-sm btn-green" data-act="openMarketTab" data-tab="lottery">🎁 3 Rương</button>' +
-      '<button class="btn btn-sm" style="background:#bbf7d0;" data-act="openGiftModal">🎁 Tặng Bạn</button>' +
-    '</div></div>';
+  var leftKpi = isPrev
+    ? '<div class="tier1-card tier1-gold mob-hide-prev">' +
+        '<div class="tier1-lbl">💰 BỔNG LỘC CỦA BẠN</div>' +
+        '<div class="tier1-val-lock">🔒 •••</div>' +
+        '<div class="tier1-sub">Niêm phong chờ Khai Trương · Đã ôn <b>' + (AppState.previewDoneCount || 0) + ' bài Flashcard</b></div></div>'
+    : '<div class="tier1-card tier1-gold">' +
+        '<div class="tier1-lbl">💰 BỔNG LỘC CỦA BẠN</div>' +
+        '<div id="s16GoldMain" class="gold-kpi-num" style="text-align:left;">' + fmtGold(p.gold) + '</div>' +
+        '<div class="tier1-sub">Sổ Cái đối soát tự động 100% · Khối ' + escapeHtml(AppState.grade) + '</div></div>';
 
-  var cs = (!isPrev && typeof getChestStateFE_ === 'function') ? getChestStateFE_(pv) : { daily: 0, dailyCap: 5, quest: 0, questCap: 3, keys: 0 };
-  var chestLine = isPrev
-    ? '🟢 Chuyên Cần · 🟡 Nhiệm Vụ (🗝️ Chìa) · 👑 VIP'
-    : ('🟢 <b>' + cs.daily + '/' + cs.dailyCap + '</b> · 🟡 <b>' + cs.quest + '/' + cs.questCap + '</b> · 🗝️ Chìa: <b>' + cs.keys + '</b>');
-  var cR2 = '<div class="wing-card" style="background:#fff7ed;border-color:#ea580c;">' +
-    '<div class="wing-title" style="color:#c2410c;margin-bottom:3px;">🔥 BALO, 3 RƯƠNG &amp; 3 BỘ COMBO</div>' +
-    '<div style="font-size:11px;font-weight:800;color:#78350f;background:#fefce8;border:1.5px dashed #d97706;border-radius:6px;padding:3px 6px;margin-bottom:4px;">' + chestLine + '</div>' +
-    '<div style="font-size:11px;font-weight:700;line-height:1.45;color:#334155;">' +
-      '• <b>🔥 Săn 10:</b> Gương + Kim Bài + Liên Trảm<br>' +
-      '• <b>⚖️ Khắc Tinh:</b> Kim Chung + Thiên Nhãn + Kính Lúp<br>' +
-      '• <b>⚔️ Bất Bại:</b> Bình An + Phản Phệ / Phản Chấn' +
+  var rightKpi = '<div class="tier1-card tier1-flash' + (isPrev ? ' mob-hide-prev' : '') + '">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+      '<span class="tier1-lbl" style="color:#fef08a;">⏰ GIỜ VÀNG FLASH SALE</span>' +
+      '<span id="s16DashFsClock" class="pill" style="background:#fff;color:' + (cd.live ? '#dc2626' : '#0f172a') + ';font-size:10.5px;">' + escapeHtml(cd.lbl) + '</span>' +
     '</div>' +
-    '<div class="wing-btn-4" style="margin-top:5px;">' +
-      '<button class="btn btn-sm btn-purple" data-act="openBalo">🎒 BALO' + (baloCnt ? (' (' + baloCnt + ')') : '') + '</button>' +
-      '<button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="lottery">🎁 MỞ RƯƠNG</button>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;">' +
+      '<div style="min-width:0;flex:1;">' +
+        '<div style="font-size:12.5px;font-weight:900;color:#fff;">' + (cd.live ? '🔥 ĐANG CHÁY HÀNG' : '🔥 SẮP GIẢM SỐC') + ' <span class="pill" style="background:#facc15;color:#111;font-size:10px;">-35% → -45%</span></div>' +
+        '<div style="font-size:11.5px;font-weight:700;color:#fef9c3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(dealNames || 'Chìa Khóa, Gương Tiền Tri, Bùa Bình An') + '</div>' +
+      '</div>' +
+      '<button class="btn btn-sm btn-yellow" style="flex-shrink:0;" data-act="openMarket">' + (isPrev ? 'THAM QUAN' : 'SĂN NGAY') + '</button>' +
     '</div></div>';
 
-  var cR3 = '<div class="wing-card" style="background:linear-gradient(155deg,#faf5ff,#fef9c3);border-color:#7c3aed;">' +
-    '<div class="wing-title" style="color:#6d28d9;margin-bottom:4px;">👑 SO SÁNH NHANH 3 HẠNG VIP</div>' +
-    '<div style="font-size:11px;font-weight:800;line-height:1.45;color:#1e293b;">' +
-      '<div style="padding:3px 6px;background:#fff;border:1.5px solid #fb923c;border-radius:6px;margin-bottom:3px;">🥉 <b>VIP 1:</b> -15% · 22% Hiếm · Mở Đại Xá</div>' +
-      '<div style="padding:3px 6px;background:#fff;border:1.5px solid #94a3b8;border-radius:6px;margin-bottom:3px;">🥈 <b>VIP 2:</b> -25% · 30% Hiếm · 💎 Rương Phú Hào</div>' +
-      '<div style="padding:3px 6px;background:#fef08a;border:2px solid #b45309;border-radius:6px;">👑 <b>VIP 3:</b> -35% · <b>0% ô thấp!</b> · 2 Món Chí Tôn</div>' +
-    '</div>' +
-    '<button class="btn btn-sm btn-purple" style="width:100%;margin-top:5px;padding:5px;font-size:10.5px;" data-act="openMarketTab" data-tab="vip">👀 XEM ĐỦ QUYỀN LỢI VIP</button></div>';
+  var todoHtml = '';
+  if (isPrev) {
+    var mem = (p && p.memoryBox) || { vocab: [], prep: [], wordform: [] };
+    var memCnt = (mem.vocab || []).length + (mem.prep || []).length + (mem.wordform || []).length;
+    todoHtml = '<div class="todo-strip todo-prev">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<div style="font-size:13px;font-weight:900;color:#1e3a8a;">🚀 CHẾ ĐỘ KHỞI ĐỘNG APP MỚI · <span style="color:#16a34a;">🌟 Đã ôn ' + (AppState.previewDoneCount || 0) + ' bài Flashcard</span> · <span style="color:#be123c;">❤️ ' + memCnt + ' từ Ký Ức</span></div>' +
+        '<span class="pill" style="background:#2563eb;color:#fff;">CHỈ MỞ FLASHCARD &amp; THAM QUAN</span>' +
+      '</div></div>';
+  } else {
+    var rows = (liveTodoRows || []).slice();
+    if (Number(AppState.rules.TET_EVENT_ON) !== 0 && !(pv && pv.haiLocDoneToday)) {
+      rows.unshift({ txt: '🌸 <b>Hái Lộc Đầu Xuân hôm nay</b> (chưa nhận lượt miễn phí!)', btn: '<button class="btn btn-sm btn-yellow" data-act="startTetHaiLoc">HÁI NGAY</button>' });
+    }
+    if (missDl && missDl.length) {
+      var dl0 = missDl[0], late0 = dl0.deadlineIso && (new Date(dl0.deadlineIso.replace(' ', 'T')).getTime() < Date.now());
+      rows.unshift({ txt: '🔴 <b>' + (late0 ? 'QUÁ HẠN: ' : 'SẮP HẠN: ') + escapeHtml(dl0.type.toUpperCase() + ' U' + dl0.unit + (dl0.part !== '0' ? (' - P' + dl0.part) : '')) + '</b> (' + escapeHtml(dl0.deadlineStr) + ')' + (missDl.length > 1 ? (' +' + (missDl.length - 1) + ' bài') : ''), btn: '<button class="btn btn-sm btn-red" data-act="pickArenaChoice" data-mode="test" data-subj="' + escapeHtml(dl0.type) + '">LÀM NGAY</button>' });
+    }
+    if (rows.length) {
+      todoHtml = '<div class="todo-strip">' +
+        '<div style="font-size:12px;font-weight:900;color:#9a3412;margin-bottom:5px;">🎯 VIỆC CẦN LÀM NGAY HÔM NAY (' + rows.length + ')</div>' +
+        rows.slice(0, 4).map(function (r) {
+          return '<div class="todo-row"><span>' + r.txt + '</span>' + r.btn + '</div>';
+        }).join('') + '</div>';
+    }
+  }
+  return '<div class="tier1-grid">' + leftKpi + rightKpi + '</div>' + todoHtml;
+}
 
-  var cR4 = '<div class="wing-card" style="background:#fff;border-color:#0f172a;">' +
-    '<div class="wing-title" style="color:#0f172a;margin-bottom:3px;">⚔️ VÕ LÂM, KHO BÁU &amp; CỘNG ĐỒNG</div>' +
-    '<div class="wing-btn-4">' +
-      '<button class="btn btn-sm btn-yellow" data-act="openTreasuryLog">🏺 TỤ BẢO BỒN</button>' +
-      '<button class="btn btn-sm btn-purple" data-act="openVoLamHub">⚔️ VÕ LÂM 1v1</button>' +
-      '<button class="btn btn-sm btn-green" data-act="openLB">🏆 PHONG THẦN</button>' +
-      '<button class="btn btn-sm" style="background:#fed7aa;" data-act="openVaiPhu">🎭 VAI PHỤ</button>' +
-      '<button class="btn btn-sm btn-blue" data-act="openSocial">🗞️ THỊ PHI</button>' +
-      '<button class="btn btn-sm btn-red" data-act="openMail">✉️ HÒM THƯ</button>' +
+// TANG 2: TRAM HOC & THI 1-CHAM (VAO THANG MON HOC TRONG 1 CLICK!)
+function renderTier2StudyStationHtml_(isPrev) {
+  var tCls = isPrev ? 'btn-disabled' : 'btn-red';
+  var gCls = isPrev ? 'btn-disabled' : 'btn-green';
+  return '<div class="neo-card station-wrap">' +
+    '<div class="sec-kicker">🎯 TRẠM HỌC &amp; THI 1-CHẠM (HÀNH TRÌNH TRI THỨC)</div>' +
+    '<div class="station-grid-2">' +
+      '<div class="station-box station-fc">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+          '<b style="font-size:15px;color:#0c4a6e;">📚 TÀNG KINH CÁC (FLASHCARD)</b>' +
+          '<span class="pill" style="background:#16a34a;color:#fff;font-size:10px;">ĐANG MỞ</span>' +
+        '</div>' +
+        '<div style="font-size:12px;font-weight:700;color:#334155;margin:3px 0 9px 0;">Lật thẻ Tiếng Anh → Tiếng Việt, nghe loa UK/US &amp; lưu ❤️ Ký Ức</div>' +
+        '<div class="station-btns-3">' +
+          '<button class="btn btn-sm btn-blue" data-act="pickArenaChoice" data-mode="learn" data-subj="vocab">📖 VOCAB</button>' +
+          '<button class="btn btn-sm btn-blue" data-act="pickArenaChoice" data-mode="learn" data-subj="wordform">🧩 WORD FORM</button>' +
+          '<button class="btn btn-sm btn-blue" data-act="pickArenaChoice" data-mode="learn" data-subj="prep">🔗 PREP</button>' +
+        '</div></div>' +
+      '<div class="station-box station-exam' + (isPrev ? ' mob-hide-prev' : '') + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+          '<b style="font-size:15px;color:#991b1b;">⚔️ LÔI ĐÀI QUYẾT TỬ (THI L1)</b>' +
+          (isPrev ? '<span class="pill" style="background:#fef08a;color:#111;font-size:10px;">🔒 KHỞI ĐỘNG</span>' : '<span class="pill" style="background:#dc2626;color:#fff;font-size:10px;">TÍNH ĐIỂM</span>') +
+        '</div>' +
+        '<div style="font-size:12px;font-weight:700;color:#475569;margin:3px 0 9px 0;">' + (isPrev ? 'Phòng thi tính điểm &amp; Bảng Vàng sẽ mở khóa ngày Khai Trương' : 'Huyết chiến Thi Lần 1 (PIN 123), săn Combo &amp; Early Bird!') + '</div>' +
+        '<div class="station-btns-4">' +
+          '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="vocab">' + (isPrev ? '🔒 ' : '') + 'VOCAB</button>' +
+          '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="wordform">' + (isPrev ? '🔒 ' : '') + 'WF</button>' +
+          '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="prep">' + (isPrev ? '🔒 ' : '') + 'PREP</button>' +
+          '<button class="btn btn-sm ' + gCls + '" data-act="goGrammarArena">' + (isPrev ? '🔒 ' : '') + 'GRAMMAR</button>' +
+        '</div></div>' +
+    '</div></div>';
+}
+
+// TANG 3: 8 DAI CHUC NANG HOANG CUNG (100% DOC BAN · 8 ICON WEBP NEO-BRUTALISM · STATIC DATA-ACT)
+function renderTier3EightTilesHtml_(bbCnt, hotPvp, chestCnt, memCnt, isPrev, fsActive) {
+  var inner = function (imgName, fb, title, sub, badge) {
+    return (badge ? ('<span class="badge-dot">' + badge + '</span>') : '') +
+      '<div class="tile-art-wrap">' + s16ArtImg(imgName, 'tile-art-img', title, fb) + '</div>' +
+      '<div class="tile-txt-col"><div class="tile-pro-t">' + title + '</div><div class="tile-pro-s">' + sub + '</div></div>';
+  };
+  return '<div class="neo-card" style="padding:12px;margin-bottom:12px;">' +
+    '<div class="sec-kicker">✨ 8 ĐẠI CHỨC NĂNG HOÀNG CUNG (0% TRÙNG LẶP)</div>' +
+    '<div class="tile-grid-8-pro">' +
+      '<div class="dash-tile-pro tile-pink" data-act="openMem">' + inner('ic_mem', '❤️', 'KÝ ỨC', 'Lưu từ khó ôn riêng', memCnt > 0 ? String(memCnt) : '') + '</div>' +
+      '<div class="dash-tile-pro tile-red" data-act="openBB">' + inner('ic_bb', '⚖️', 'HÌNH BỘ', 'Phục thù xóa Sổ Đen', bbCnt > 0 ? String(bbCnt) : '') + '</div>' +
+      '<div class="dash-tile-pro tile-dark-p" data-act="openMarket">' + inner('ic_market', '🏪', 'CHỢ ĐEN', 'Săn bùa, VIP & Sale', (!isPrev && fsActive) ? 'SALE' : '') + '</div>' +
+      '<div class="dash-tile-pro tile-gold" data-act="openMarketTab" data-tab="lottery">' + inner('ic_chest', '🎁', 'KHO RƯƠNG', '3 Rương · 1 Chìa Khóa', chestCnt > 0 ? String(chestCnt) : '') + '</div>' +
+      '<div class="dash-tile-pro tile-purple" data-act="openVoLamHub">' + inner('ic_volam', '⚔️', 'VÕ LÂM', 'Lôi Đài 1v1 & Mưa Lì Xì', hotPvp > 0 ? String(hotPvp) : '') + '</div>' +
+      '<div class="dash-tile-pro tile-green" data-act="openLB">' + inner('ic_lb', '🏆', 'PHONG THẦN', '4 BXH & Thị Phi', '') + '</div>' +
+      '<div class="dash-tile-pro tile-orange" data-act="openVaiPhu">' + inner('ic_vaiphu', '🎭', 'VAI PHỤ', 'Tiến độ nộp bài lớp', '') + '</div>' +
+      '<div class="dash-tile-pro tile-teal" data-act="openBaoBai">' + inner('ic_guide', '📖', 'CẨM NANG', 'Báo bài & Luật A–Z', '') + '</div>' +
+    '</div></div>';
+}
+
+// TANG 4A: SU KIEN HOANG CUNG 2-TAB (TU BAO BON | SU KIEN TET)
+function renderTier4EventCardHtml_(isPrev) {
+  var tetOn = Number(AppState.rules.TET_EVENT_ON) !== 0;
+  var curTab = (AppState.dashEvTab === 'tet' && tetOn) ? 'tet' : 'tbb';
+  if (isPrev) {
+    return '<div class="neo-card prev-compact-ev">' +
+      '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
+        s16ArtImg('pot', 'pot-mini-img', 'Tụ Bảo Bồn', '🏺') +
+        '<div style="flex:1;min-width:190px;">' +
+          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-size:14.5px;color:#9a3412;">🏺 TỤ BẢO BỒN HOÀNG GIA &amp; 🧧 SỰ KIỆN TẾT</b><span class="pill" style="background:#111;color:#facc15;font-size:10px;">🔒 SẮP KHAI MỞ</span></div>' +
+          '<div style="font-size:12.5px;font-weight:700;color:#78350f;margin-top:3px;">Ngân khố tích tụ chung của cả khối (Đột Kích phá kho nhận thưởng lớn) + Hái Lộc Đầu Xuân mỗi ngày!</div>' +
+        '</div>' +
+        '<button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="perks">👀 XEM QUÀ TẾT</button>' +
+      '</div></div>';
+  }
+  var body = curTab === 'tet'
+    ? (typeof renderTetBannerHtml === 'function' ? renderTetBannerHtml() : '')
+    : (typeof renderTuBaoBonHtml === 'function' ? renderTuBaoBonHtml() : '');
+  if (!tetOn) return body;
+  return '<div class="tier-tab-shell">' +
+    '<div class="tier-tab-bar">' +
+      '<button class="tier-tab-btn' + (curTab === 'tbb' ? ' active' : '') + '" data-act="dashEvTab" data-tab="tbb">🏺 TỤ BẢO BỒN HOÀNG GIA</button>' +
+      '<button class="tier-tab-btn' + (curTab === 'tet' ? ' active tet-act' : '') + '" data-act="dashEvTab" data-tab="tet">🧧 SỰ KIỆN ĐÓN TẾT</button>' +
+    '</div><div class="tier-tab-body">' + body + '</div></div>';
+}
+
+// TANG 4B: BANG HOANG CUNG 2-TAB (SAN KHAU TRUC TIEP | BXH & TRI THUC IELTS)
+function renderTier4RoyalBoardHtml_(isPrev, topHtml, vst) {
+  var muted = localStorage.getItem('s16_mute_sos') === '1';
+  var hasSosAlert = !isPrev && !muted && (AppState.pendingAlerts || []).length > 0;
+  var curTab = AppState.dashBoardTab || (isPrev ? 'board' : 'live');
+  if (hasSosAlert) curTab = 'live';
+
+  var bxhAndIelts = '<div class="stack-mob-2">' +
+    '<div class="neo-card' + (isPrev ? ' mob-hide-prev' : '') + '" style="background:#fce7f3;margin:0;"><div style="font-weight:900;font-size:14px;color:#be123c;border-bottom:2px dashed #111;padding-bottom:6px;margin-bottom:8px;">🏆 TOP 5 PHÚ HÀO</div>' + topHtml + '</div>' +
+    '<div class="neo-card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">' +
+      '<div><div style="font-weight:900;font-size:14px;color:#1e3a8a;border-bottom:2px dashed #111;padding-bottom:6px;margin-bottom:8px;">📊 TIẾN ĐỘ DUNG NẠP TRI THỨC</div>' +
+        '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">Tính đến <b style="color:#dc2626;">Unit ' + AppState.maxUnit + '</b>, Thái Phó đã truyền thụ:</div>' +
+        '<div style="background:#eff6ff;border:2px dashed #3b82f6;border-radius:8px;padding:7px;text-align:center;font-size:17px;font-weight:900;color:#1d4ed8;margin-bottom:8px;">' + vst.total + ' TỪ VỰNG</div>' +
+        '<div class="ielts-bars">' +
+          '<div class="ielts-pill" style="border-color:#64748b;color:#334155;"><span>A1–B1</span><b>' + vst.b1 + '</b></div>' +
+          '<div class="ielts-pill" style="border-color:#2563eb;color:#1d4ed8;"><span>B2 (5.5–6.5)</span><b>' + vst.b2 + '</b></div>' +
+          '<div class="ielts-pill" style="border-color:#d97706;color:#b45309;"><span>C (7.0+)</span><b>' + vst.c + '</b></div></div></div>' +
+      '<div class="grid-2"><button class="btn btn-sm btn-yellow" data-act="openCefr">B2 - C LEVEL</button><button class="btn btn-sm btn-blue" data-act="openPhrasal">PHRASAL VERB</button></div>' +
     '</div></div>';
 
-  var midCpR = '<div class="wing-mid-couplet">🌸 <b>NEW WORDS EVERY DAY</b> · Top điểm cả năm!</div>';
-  return '<aside class="pc-side-col pc-side-right">' + midCpR + cR1 + cR2 + cR3 + cR4 + '</aside>';
+  var liveStage = typeof renderHotNewsHtml === 'function' ? renderHotNewsHtml() : '';
+  return '<div class="tier-tab-shell">' +
+    '<div class="tier-tab-bar">' +
+      '<button class="tier-tab-btn' + (curTab === 'live' ? ' active' : '') + '" data-act="dashBoardTab" data-tab="live">⚡ SÂN KHẤU TRỰC TIẾP' + (hasSosAlert ? ' <span class="pill" style="background:#dc2626;color:#fff;font-size:9.5px;">SOS!</span>' : '') + '</button>' +
+      '<button class="tier-tab-btn' + (curTab === 'board' ? ' active' : '') + '" data-act="dashBoardTab" data-tab="board">🏆 BXH &amp; TRI THỨC IELTS</button>' +
+    '</div><div class="tier-tab-body">' + (curTab === 'live' ? liveStage : bxhAndIelts) + '</div></div>';
 }
 
 function updateWingClockTick_() {
-  var el = document.getElementById('s16WingFsClock');
+  var el = document.getElementById('s16DashFsClock');
   if (!el) return;
   var cd = getFlashCountdownTextFE_();
   el.textContent = cd.lbl;
@@ -3793,13 +3810,13 @@ function buildNewChestAndLottoHtml(pv) {
   if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) {
     return '<div class="grid-3">' +
       '<div class="neo-card" style="margin:0;background:#f0fdf4;border-color:#16a34a;border-left:7px solid #16a34a;">' +
-        '<b style="font-size:14.5px;color:#166534;">🟢 1. RƯƠNG CHUYÊN CẦN</b><div style="font-size:12.5px;color:#334155;font-weight:700;margin:6px 0;">Mở 100% Miễn Phí mỗi ngày khi chăm học &amp; giữ chuỗi!</div>' +
+        '<div class="chest-card-head"><div><b style="font-size:14.5px;color:#166534;">🟢 1. RƯƠNG CHUYÊN CẦN</b><div class="pill" style="background:#16a34a;color:#fff;margin-top:3px;">MIỄN PHÍ</div></div>' + (typeof s16ArtImg === 'function' ? s16ArtImg('chest_daily', 'chest-art-img', 'Rương Chuyên Cần', '🟢') : '') + '</div><div style="font-size:12.5px;color:#334155;font-weight:700;margin:6px 0;">Mở 100% Miễn Phí mỗi ngày khi chăm học &amp; giữ chuỗi!</div>' +
         '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;" data-act="openChestProb" data-kind="daily">XEM %</button><button class="btn btn-sm btn-disabled" style="flex:1;" data-act="previewLockTip" data-feat="Rương Chuyên Cần">🔒 SẮP KHAI MỞ</button></div></div>' +
       '<div class="neo-card" style="margin:0;background:#fefce8;border-color:#d97706;border-left:7px solid #d97706;">' +
-        '<b style="font-size:14.5px;color:#9a3412;">🟡 2. RƯƠNG NHIỆM VỤ</b><div style="font-size:12.5px;color:#334155;font-weight:700;margin:6px 0;">Nhận khi hoàn thành trọn môn / chuỗi điểm cao / diệt Sổ Đen. Mở bằng 🗝️ Chìa Khóa Hoàng Gia (VIP càng cao % đồ Hiếm càng lớn!).</div>' +
+        '<div class="chest-card-head"><div><b style="font-size:14.5px;color:#9a3412;">🟡 2. RƯƠNG NHIỆM VỤ</b><div class="pill" style="background:#111;color:#facc15;margin-top:3px;">VIP TĂNG %</div></div>' + (typeof s16ArtImg === 'function' ? s16ArtImg('chest_quest', 'chest-art-img', 'Rương Nhiệm Vụ', '🟡') : '') + '</div><div style="font-size:12.5px;color:#334155;font-weight:700;margin:6px 0;">Nhận khi hoàn thành trọn môn / chuỗi điểm cao / diệt Sổ Đen. Mở bằng 🗝️ Chìa Khóa Hoàng Gia (VIP càng cao % đồ Hiếm càng lớn!).</div>' +
         '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;" data-act="openChestProb" data-kind="quest">XEM % VIP</button><button class="btn btn-sm btn-disabled" style="flex:1;" data-act="previewLockTip" data-feat="Rương Nhiệm Vụ">🔒 SẮP KHAI MỞ</button></div></div>' +
       '<div class="neo-card" style="margin:0;background:linear-gradient(155deg,#faf5ff,#fef08a);border-color:#7c3aed;border-left:7px solid #7c3aed;">' +
-        '<b style="font-size:14.5px;color:#581c87;">👑 3. RƯƠNG HOÀNG GIA VIP</b><div style="font-size:12.5px;color:#334155;font-weight:700;margin:6px 0;">Đặc quyền Phú Hào VIP 2 &amp; Đế Vương VIP 3 — không cần Chìa Khóa, luôn nổ 2–3 siêu phẩm!</div>' +
+        '<div class="chest-card-head"><div><b style="font-size:14.5px;color:#581c87;">👑 3. RƯƠNG HOÀNG GIA VIP</b><div class="pill" style="background:#7c3aed;color:#fef08a;margin-top:3px;">0 CẦN CHÌA</div></div>' + (typeof s16ArtImg === 'function' ? s16ArtImg('chest_vip', 'chest-art-img', 'Rương Hoàng Gia VIP', '👑') : '') + '</div><div style="font-size:12.5px;color:#334155;font-weight:700;margin:6px 0;">Đặc quyền Phú Hào VIP 2 &amp; Đế Vương VIP 3 — không cần Chìa Khóa, luôn nổ 2–3 siêu phẩm!</div>' +
         '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;" data-act="openChestProb" data-kind="vip">XEM %</button><button class="btn btn-sm btn-disabled" style="flex:1;" data-act="previewLockTip" data-feat="Rương Hoàng Gia VIP">🔒 SẮP KHAI MỞ</button></div></div>' +
     '</div>' +
     '<div class="neo-card" style="border-color:#2563eb;background:#fff;margin-top:10px;"><b style="font-size:15px;">🎫 KIM BẢNG THIÊN CƠ TUẦN (00–99)</b> <span class="pill" style="background:#f1f5f9;color:#475569;">🔒 SẮP KHAI MỞ</span><div style="font-size:13px;color:#475569;font-weight:700;margin-top:5px;">Chọn cặp số may mắn 00–99 cuối tuần Thầy Tiến quay số chia Quỹ thưởng toàn khối!</div></div>';
@@ -3827,9 +3844,7 @@ function buildNewChestAndLottoHtml(pv) {
 
   // 2. KHU 3 LOAI RUONG (XANH LA MIEN PHI · VANG NHIEM VU · TIM HOANG GIA VIP)
   var card1 = '<div class="neo-card" style="margin:0;background:#f0fdf4;border-color:#16a34a;border-left:7px solid #16a34a;display:flex;flex-direction:column;justify-content:space-between;">' +
-    '<div><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:5px;">' +
-      '<b style="font-size:14.5px;color:#166534;">🟢 1. RƯƠNG CHUYÊN CẦN</b>' +
-      '<span class="pill" style="background:#16a34a;color:#fff;">MIỄN PHÍ</span></div>' +
+    '<div><div class="chest-card-head"><div><b style="font-size:14.5px;color:#166534;">🟢 1. RƯƠNG CHUYÊN CẦN</b><div class="pill" style="background:#16a34a;color:#fff;margin-top:3px;">MIỄN PHÍ</div></div>' + (typeof s16ArtImg === 'function' ? s16ArtImg('chest_daily', 'chest-art-img', 'Rương Chuyên Cần', '🟢') : '') + '</div>' +
     '<div style="font-size:12.5px;color:#334155;font-weight:700;line-height:1.45;">• Học >= 1 bài/ngày: <b>+1 Rương</b><br>• Chuỗi 3 ngày liên tiếp: <b>+1 Rương</b><br>• Hôm nay: <b>' + (st.dailyGot ? '✅ Đã nhận' : 'Chưa học') + '</b> · Chuỗi: <b>' + st.streak + ' ngày</b></div></div>' +
     '<div style="margin-top:9px;display:flex;gap:5px;">' +
       '<button class="btn btn-sm" style="background:#fff;" data-act="openChestProb" data-kind="daily">XEM %</button>' +
@@ -3843,9 +3858,7 @@ function buildNewChestAndLottoHtml(pv) {
       : '<button class="btn btn-sm ' + (gold < keyPr.finalPrice ? 'btn-disabled' : 'btn-red') + '" style="flex:1;" data-act="openQuestChestKey">🗝️ MUA CHÌA (' + fmtGold(keyPr.finalPrice) + 'V) &amp; MỞ</button>');
 
   var card2 = '<div class="neo-card' + (keyPr.usedFlash ? ' flash-hot-card' : '') + '" style="margin:0;background:#fefce8;border-color:#d97706;border-left:7px solid #d97706;display:flex;flex-direction:column;justify-content:space-between;">' +
-    '<div><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:5px;">' +
-      '<b style="font-size:14.5px;color:#9a3412;">🟡 2. RƯƠNG NHIỆM VỤ</b>' +
-      '<span class="pill" style="background:#111;color:#facc15;">VIP TĂNG % HIẾM</span></div>' +
+    '<div><div class="chest-card-head"><div><b style="font-size:14.5px;color:#9a3412;">🟡 2. RƯƠNG NHIỆM VỤ</b><div class="pill" style="background:#111;color:#facc15;margin-top:3px;">VIP TĂNG % HIẾM</div></div>' + (typeof s16ArtImg === 'function' ? s16ArtImg('chest_quest', 'chest-art-img', 'Rương Nhiệm Vụ', '🟡') : '') + '</div>' +
     '<div style="font-size:12.5px;color:#334155;font-weight:700;line-height:1.45;">• Xong trọn 1 môn Unit HK2: <b>+1</b><br>• 3 bài L1 >= 9.0đ (<b>' + st.l1HighStreak + '/3</b>) · Diệt Hình Bộ (<b>' + st.revFixWk + '/5</b>)<br>• Trần túi: <b>' + st.quest + '/' + st.questCap + '</b> (VIP 3: <b>0% ô thấp!</b>)</div></div>' +
     '<div style="margin-top:9px;">' +
       '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;" data-act="openChestProb" data-kind="quest">XEM % VIP</button>' + qBtnHtml + '</div>' +
@@ -3854,9 +3867,7 @@ function buildNewChestAndLottoHtml(pv) {
 
   var v2Lock = vip.tier < 2, v3Lock = vip.tier < 3;
   var card3 = '<div class="neo-card" style="margin:0;background:linear-gradient(155deg,#faf5ff,#fef08a);border-color:#7c3aed;border-left:7px solid #7c3aed;display:flex;flex-direction:column;justify-content:space-between;">' +
-    '<div><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:5px;">' +
-      '<b style="font-size:14.5px;color:#581c87;">👑 3. RƯƠNG HOÀNG GIA VIP</b>' +
-      '<span class="pill" style="background:#7c3aed;color:#fef08a;">0 CẦN CHÌA</span></div>' +
+    '<div><div class="chest-card-head"><div><b style="font-size:14.5px;color:#581c87;">👑 3. RƯƠNG HOÀNG GIA VIP</b><div class="pill" style="background:#7c3aed;color:#fef08a;margin-top:3px;">0 CẦN CHÌA</div></div>' + (typeof s16ArtImg === 'function' ? s16ArtImg('chest_vip', 'chest-art-img', 'Rương Hoàng Gia VIP', '👑') : '') + '</div>' +
     '<div style="font-size:12.5px;color:#334155;font-weight:700;line-height:1.45;">• <b>Phú Hào (VIP 2+):</b> Luôn nổ 2 món xịn (8k–18kV) · Còn <b>' + v2Rem + '/' + st.vip2Max + '</b><br>• <b>Đế Vương (VIP 3):</b> Luôn nổ 3 món / Chiến Giáp 14N (20k–35kV) · Còn <b>' + v3Rem + '/' + st.vip3Max + '</b></div></div>' +
     '<div style="margin-top:9px;display:flex;flex-direction:column;gap:5px;">' +
       '<div style="display:flex;gap:5px;">' +
@@ -3916,7 +3927,8 @@ function runNewChestAnimStage_(reqPayload, titleTxt) {
   var old = document.getElementById('s16ChestOv'); if (old) old.remove();
   var ov = document.createElement('div'); ov.id = 's16ChestOv';
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.88);z-index:99998;display:flex;align-items:center;justify-content:center;padding:18px;';
-  var svg = '<svg width="132" height="114" viewBox="0 0 140 120"><rect x="14" y="48" width="112" height="58" rx="10" fill="#b45309" stroke="#111" stroke-width="5"/><path d="M14 50 C14 20, 126 20, 126 50 Z" fill="#f59e0b" stroke="#111" stroke-width="5"/><rect x="14" y="45" width="112" height="12" fill="#facc15" stroke="#111" stroke-width="3.5"/><rect x="58" y="40" width="24" height="28" rx="5" fill="#fef08a" stroke="#111" stroke-width="4"/><circle cx="70" cy="54" r="4" fill="#111"/></svg>';
+  var cImg = reqPayload.action === 'openDailyChest' ? 'chest_daily' : (reqPayload.action === 'openVipChest' ? 'chest_vip' : 'chest_quest');
+  var svg = (typeof s16ArtImg === 'function') ? s16ArtImg(cImg, 'chest-stage-img', 'Mở Rương', '🎁') : '<div style="font-size:80px;">🎁</div>';
   ov.innerHTML = '<div id="s16ChestBox" style="max-width:450px;width:100%;background:linear-gradient(160deg,#fefce8,#fde047);border:4px solid #111;border-radius:18px;box-shadow:0 0 34px rgba(250,204,21,0.75),8px 8px 0 #111;padding:24px 18px;text-align:center;">' +
     '<div id="s16ChestIcon" class="chest-shaking">' + svg + '</div>' +
     '<div id="s16ChestTitle" style="font-size:19px;font-weight:900;color:#9a3412;margin-top:8px;">✨ ' + escapeHtml(titleTxt) + '</div>' +
@@ -4962,19 +4974,33 @@ function openVocabDictModal(mode) {
   AppUI.openModal(mode === 'cefr' ? 'TỪ VỰNG B2 - C LEVEL (' + list.length + ' TỪ)' : 'TỪ ĐIỂN GIỚI TỪ & PHRASAL VERB (' + list.length + ' CỤM)', html, mode === 'cefr' ? '#facc15' : '#2563eb', mode === 'cefr' ? '#111' : '#fff', '');
 }
 
-function openLeaderboardModal() {
-  var dc = AppState.dashboardCache || {};
-  var sec = function (title, arr, fmt) {
-    return '<div class="neo-card"><b style="color:var(--blue);">' + title + '</b>' + ((arr && arr.length) ? arr.map(function (u, i) {
-      return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px dashed #cbd5e1;font-size:12px;font-weight:800;"><span>#' + (i + 1) + ' ' + escapeHtml(u.name) + '</span><span style="color:var(--red);">' + escapeHtml(fmt(u)) + '</span></div>';
-    }).join('') : '<div style="font-size:12px;color:var(--muted);margin-top:4px;">Chưa có dữ liệu.</div>') + '</div>';
-  };
-  var html = sec('1. HỌC BÁ HOÀNG GIA (TỔNG ĐIỂM L1)', dc.bxh1, function (u) { return u.l1Sum + 'đ'; }) +
-    sec('2. BỘ NÃO HOÀN MỸ (SỐ BÀI 10Đ)', dc.bxh2, function (u) { return u.perfCnt + ' bài 10đ'; }) +
-    sec('3. HẢO HÁN KIÊN TRÌ (LƯỢT HỌC)', dc.bxh3, function (u) { return u.sessions + ' lượt'; }) +
-    sec('4. BẬC THẦY CHỮA LÀNH (SỬA SỔ ĐEN)', dc.bxh4, function (u) { return u.fixedCnt + ' từ'; }) +
-    '<div style="text-align:center;font-size:11px;color:var(--muted);font-weight:800;">Cập nhật: ' + escapeHtml(dc.lastUpdate || 'Mới đây') + '</div>';
-  AppUI.openModal('BẢNG PHONG THẦN (4 BẢNG)', html, '#facc15', '#111', '');
+async function openLeaderboardModal(tabName) {
+  var tab = tabName || 'bxh';
+  var dc = AppState.dashboardCache || {}, isPv = typeof isStudentPreviewMode === 'function' && isStudentPreviewMode();
+  var bar = '<div class="grid-2" style="margin-bottom:10px;">' +
+    '<button class="btn btn-sm ' + (tab === 'bxh' ? 'btn-yellow' : 'btn-dark') + '" data-act="lbTab" data-tab="bxh">🏆 4 BẢNG PHONG THẦN</button>' +
+    '<button class="btn btn-sm ' + (tab === 'social' ? 'btn-blue' : 'btn-dark') + '" data-act="lbTab" data-tab="social">🗞️ THỊ PHI &amp; HUYỀN ÁN</button></div>';
+  var body = '';
+  if (tab === 'social') {
+    if (!AppState.globalContent) { try { var r = await ApiClient.get('getGlobalContent', {}); if (r && r.status === 'ok') AppState.globalContent = r; } catch (e) {} }
+    var stories = (AppState.globalContent && AppState.globalContent.stories) || [], th = dc.tuHuyet || [];
+    body = '<div class="neo-card"><b>TỬ HUYỆT LỚP HỌC</b>' + (isPv ? '<div style="font-size:12.5px;color:#475569;font-weight:700;margin-top:4px;">🔒 Thống kê Tử Huyệt toàn lớp sẽ tự cập nhật sau ngày Khai Trương chính thức!</div>' : (th.length ? th.map(function (t) { return '<div style="font-size:12px;color:#b91c1c;font-weight:800;margin-top:5px;">• ' + escapeHtml(t) + '</div>'; }).join('') : '<div style="font-size:12px;">Chưa có thống kê.</div>')) + '</div>' +
+      '<div class="neo-card"><b>HUYỀN ÁN CỐT TRUYỆN HOÀNG CUNG</b>' + (stories.length ? stories.map(function (s) { return '<div style="margin-top:6px;padding:8px;background:#fffbeb;border:2px solid #b45309;border-radius:8px;font-size:12px;"><b>' + escapeHtml(s.group + ' — ' + s.title) + ':</b> ' + escapeHtml(s.body) + '</div>'; }).join('') : '<div style="font-size:12px;">Chưa có chương mới.</div>') + '</div>';
+  } else if (isPv) {
+    body = '<div class="neo-card" style="background:#fef9c3;border-color:#d97706;text-align:center;font-size:13.5px;font-weight:800;color:#9a3412;">🔒 4 Bảng Phong Thần (Học Bá · Bộ Não 10đ · Kiên Trì · Chữa Lành) sẽ mở công khai vào ngày Khai Trương!<br><span style="font-size:12px;color:#475569;">Bạn có thể bấm Tab <b>🗞️ THỊ PHI &amp; HUYỀN ÁN</b> ở trên để đọc cốt truyện Hoàng Cung nhé!</span></div>';
+  } else {
+    var sec = function (title, arr, fmt) {
+      return '<div class="neo-card"><b style="color:var(--blue);">' + title + '</b>' + ((arr && arr.length) ? arr.map(function (u, i) {
+        return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px dashed #cbd5e1;font-size:12px;font-weight:800;"><span>#' + (i + 1) + ' ' + escapeHtml(u.name) + '</span><span style="color:var(--red);">' + escapeHtml(fmt(u)) + '</span></div>';
+      }).join('') : '<div style="font-size:12px;color:var(--muted);margin-top:4px;">Chưa có dữ liệu.</div>') + '</div>';
+    };
+    body = sec('1. HỌC BÁ HOÀNG GIA (TỔNG ĐIỂM L1)', dc.bxh1, function (u) { return u.l1Sum + 'đ'; }) +
+      sec('2. BỘ NÃO HOÀN MỸ (SỐ BÀI 10Đ)', dc.bxh2, function (u) { return u.perfCnt + ' bài 10đ'; }) +
+      sec('3. HẢO HÁN KIÊN TRÌ (LƯỢT HỌC)', dc.bxh3, function (u) { return u.sessions + ' lượt'; }) +
+      sec('4. BẬC THẦY CHỮA LÀNH (SỬA SỔ ĐEN)', dc.bxh4, function (u) { return u.fixedCnt + ' từ'; }) +
+      '<div style="text-align:center;font-size:11px;color:var(--muted);font-weight:800;">Cập nhật: ' + escapeHtml(dc.lastUpdate || 'Mới đây') + '</div>';
+  }
+  AppUI.openModal('🏆 BẢNG PHONG THẦN & THỊ PHI', bar + body, '#facc15', '#111', '');
 }
 
 function openVaiPhuModal() {
@@ -6973,7 +6999,10 @@ document.addEventListener('click', async function (ev) {
   if (act === 'openMarketTab') { openMarketModal(el.getAttribute('data-tab')); return; }
   if (act === 'swMarketTab') { AppState.marketTab = el.getAttribute('data-tab'); renderMarketBody(); return; }
   if (act === 'filtSpell') { AppState.spellFilter = el.getAttribute('data-el'); renderMarketBody(); return; }
-  if (act === 'openLB') { if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { showPreviewLockedNotice('4 Bảng Phong Thần'); return; } openLeaderboardModal(); return; }
+  if (act === 'openLB') { openLeaderboardModal(typeof isStudentPreviewMode === 'function' && isStudentPreviewMode() ? 'social' : 'bxh'); return; }
+  if (act === 'lbTab') { openLeaderboardModal(el.getAttribute('data-tab') || 'bxh'); return; }
+  if (act === 'dashEvTab') { AppState.dashEvTab = el.getAttribute('data-tab') || 'tbb'; renderCurrentScreen(); return; }
+  if (act === 'dashBoardTab') { AppState.dashBoardTab = el.getAttribute('data-tab') || 'live'; renderCurrentScreen(); return; }
   if (act === 'openMem') { openMemoryBoxModal(); return; }
   if (act === 'openCefr') { openVocabDictModal('cefr'); return; }
   if (act === 'openPhrasal') { openVocabDictModal('phrasal'); return; }
@@ -7208,6 +7237,8 @@ document.addEventListener('paste', function (ev) {
   if (typeof handleStudentPenaltyPaste === 'function') handleStudentPenaltyPaste(ev);
   if (typeof handleAdminPaste === 'function') handleAdminPaste(ev);
 });
+
+window.addEventListener('scroll', function () { var b = document.getElementById('s16FloatTopBtn'); if (b) b.classList.toggle('show', window.scrollY > 340); }, { passive: true });
 
 </script>
 </body>
