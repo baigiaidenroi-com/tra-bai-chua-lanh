@@ -373,7 +373,7 @@ var S16FlightLog = (function () {
   var MAX_MEM = 450, MAX_PERSIST = 120;
   var entries = [];
   try {
-    var curV = 'V16.14.2-FIX', oldV = sessionStorage.getItem('s16_flight_ver');
+    var curV = 'V16.14.3-STRICT', oldV = sessionStorage.getItem('s16_flight_ver');
     if (oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
     sessionStorage.setItem('s16_flight_ver', curV);
     var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
@@ -560,8 +560,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.14.2-FIX',
-  BUILD_ID: 'BLD-20261225-S16-V14.2-FIX'
+  CLIENT_VERSION: 'V16.14.3-STRICT',
+  BUILD_ID: 'BLD-20261225-S16-V14.3-STRICT'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -1011,7 +1011,7 @@ function renderPreviewLockedBlackbookModal() {
   var html = '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;font-size:14px;font-weight:800;line-height:1.6;">' +
     '⚖️ <b>GIỚI THIỆU HÌNH BỘ (SỔ ĐEN) — SẮP KHAI MỞ:</b><br>' +
     '• Khi App Khai Trương chính thức, các từ gõ sai ở Thi Lần 1 sẽ lưu tại đây.<br>' +
-    '• Bạn chỉ cần chạm ôn hết thẻ từ sai để bật khiên <b>Chữa Lành 0 Mất Máu</b> rồi vào Phòng Phục Thù xóa vĩnh viễn!<br>' +
+    '• Trong Phòng Phục Thù: gõ ĐÚNG được xóa từ vĩnh viễn &amp; nhận thưởng; gõ SAI sẽ <b>bị phạt trừ Vàng</b> nên phải ôn thật kỹ thẻ trước khi thi (hoặc mua <b>🛡️ Hộ Thể Kim Chung</b> để đỡ đòn)!<br>' +
     '• Hiện tại Sổ Đen đang niêm phong an toàn — bạn hãy tranh thủ học thuộc sạch từ mới ở <b>Flashcard</b> trước nhé!</div>';
   AppUI.openModal('⚖️ THAM QUAN: HÌNH BỘ (SẮP KHAI MỞ)', html, '#111', '#facc15', '<button class="btn btn-blue" style="width:100%;" data-act="goPreviewFc">📚 QUAY VỀ HỌC FLASHCARD</button>');
 }
@@ -1044,22 +1044,34 @@ function scrubPreviewGold_(raw) {
 }
 
 function renderPreviewEducateCardHtml() {
-  return '<div class="neo-card" style="background:linear-gradient(160deg,#eff6ff 0%,#f0fdf4 100%);border:3px solid #2563eb;">' +
-    '<div style="font-weight:900;font-size:15px;color:#1d4ed8;border-bottom:2.5px dashed #60a5fa;padding-bottom:6px;margin-bottom:9px;">✨ LÀM QUEN APP MỚI S16 — 4 ĐIỂM NÂNG CẤP QUAN TRỌNG NHẤT</div>' +
-    '<div style="font-size:13.5px;font-weight:700;color:#1e293b;line-height:1.6;">' +
-      '<div style="margin-bottom:8px;"><b style="color:#1e40af;">1. 📚 Tàng Kinh Các (Flashcard) &amp; ❤️ Hộp Ký Ức (Đang mở ngay hôm nay):</b><br>' +
-        '• Bấm <b>VÀO HỌC FLASHCARD NGAY</b> để lật mặt trước Tiếng Anh → mặt sau Tiếng Việt (Word Form tách rõ nghĩa từng dòng, Giới từ ghép thẳng vào câu).<br>' +
-        '• Bấm loa <b>🇬🇧 UK / 🇺🇸 US</b> luyện nghe phát âm chuẩn và chạm <b>❤️</b> lưu các từ khó vào <b>Hộp Ký Ức</b> để ôn riêng bất cứ lúc nào!</div>' +
-      '<div style="margin-bottom:8px;"><b style="color:#9a3412;">2. 🎁 Hệ Thống 3 Rương · 1 Chìa Khóa &amp; 3 Bộ Combo Mới (Sắp khai mở):</b><br>' +
-        '• <b>🟢 Rương Chuyên Cần</b> (mở miễn phí khi chăm học mỗi ngày) · <b>🟡 Rương Nhiệm Vụ</b> (cày học nhận Rương, mở bằng <b>🗝️ Chìa Khóa Hoàng Gia</b>) · <b>👑 Rương Hoàng Gia VIP</b> (công bố minh bạch tỷ lệ % ngay nút <b>XEM %</b>).<br>' +
-        '• <b>3 Bộ Combo Kim Cương</b> (<i>Bộ Săn Điểm 10 · Bộ Khắc Tinh Sổ Đen · Bộ Bất Bại Võ Lâm</i>): dùng lẻ từng món đã mạnh, ráp đủ bộ sẽ bật Siêu Hiệu Ứng nhân đôi sức mạnh!</div>' +
-      '<div style="margin-bottom:8px;"><b style="color:#b91c1c;">3. ⚖️ Hình Bộ 0 Mất Máu &amp; 👻 Sổ Tay Thù Vặt (Luật mới siêu công bằng):</b><br>' +
-        '• Khi trả bài sửa lỗi Sổ Đen, chỉ cần chạm ôn hết thẻ sai trước là tự mở khiên <b>Chữa Lành 0 Mất Máu</b> (gõ sai không bị trừ).<br>' +
-        '• Nếu dùng bùa xóa nhanh Sổ Đen thì nhớ ôn lại, vì Thái Phó sẽ <b>bất ngờ khảo bài lại</b> sau vài lần đăng nhập tiếp theo!</div>' +
-      '<div><b style="color:#166534;">4. 📱 Thanh 6 Nút Tiện Ích &amp; 🐞 Báo Lỗi 1 Chạm (Tối ưu cho Điện Thoại):</b><br>' +
-        '• Thanh trên đầu gom đủ: <b>PH</b> (Cổng Phụ Huynh &amp; nộp ảnh Viết Phạt cho AI chấm) · <b>BALO</b> · <b>THƯ</b> · <b>LỖI</b> · <b>LITE</b> (chế độ siêu nhẹ cho điện thoại cũ/yếu) · <b>THOÁT</b>.<br>' +
-        '• Gặp lỗi giao diện điện thoại hoặc sai chính tả từ vựng? Bấm ngay nút cam <b>🐞 LỖI</b> ở trên cùng báo Thầy Tiến sửa ngay trước ngày Khai Trương nhé!</div>' +
-    '</div></div>';
+  var gStyle = 'margin-bottom:7px;padding:8px 10px;background:#fff;border:2px solid #cbd5e1;border-radius:9px;';
+  return '<details class="neo-card" style="background:linear-gradient(160deg,#eff6ff 0%,#fefce8 100%);border:3px solid #2563eb;padding:11px 13px;">' +
+    '<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;font-size:14px;color:#1d4ed8;">' +
+      '<span>📜 GHI CHÚ TỪ THÁI PHÓ — BẢN ĐỒ 5 NHÓM TÍNH NĂNG MỚI S16</span>' +
+      '<span class="pill" style="background:#2563eb;color:#fff;">▼ BẤM XEM</span>' +
+    '</summary>' +
+    '<div style="margin-top:10px;padding-top:9px;border-top:2px dashed #60a5fa;font-size:13px;font-weight:700;color:#1e293b;line-height:1.58;">' +
+      '<div style="font-size:12.5px;font-weight:800;color:#475569;margin-bottom:8px;">Luật cũ các bạn đã rành — bấm xem nhanh <b>toàn bộ tính năng &amp; vật phẩm MỚI</b> của App S16 để nắm bức tranh lớn trước ngày Khai Trương:</div>' +
+      '<div style="' + gStyle + 'border-color:#93c5fd;"><b style="color:#1d4ed8;">1. 📚 HỌC TẬP &amp; ÔN TỪ (ĐANG MỞ NGAY HÔM NAY):</b><br>' +
+        '• <b>Tàng Kinh Các (Flashcard mới):</b> Mặt trước Tiếng Anh to rõ, Word Form tách nghĩa chuẩn từng dòng, Giới từ ghép thẳng vào câu, nghe loa <b>🇬🇧 UK / 🇺🇸 US</b>.<br>' +
+        '• <b>❤️ Hộp Ký Ức</b> (lưu từ khó ôn riêng) · <b>Từ điển B2–C &amp; Phrasal Verb</b> · <b>Bàn phím ảo Pro</b> (có ◀ ▶, Backspace, DEL sửa giữa từ).</div>' +
+      '<div style="' + gStyle + 'border-color:#fcd34d;"><b style="color:#b45309;">2. 🎁 KHO RƯƠNG, VIP, FLASH SALE &amp; COMBO (SẮP KHAI MỞ):</b><br>' +
+        '• <b>3 Loại Rương · 1 Chìa Khóa:</b> 🟢 Rương Chuyên Cần (miễn phí mỗi ngày) · 🟡 Rương Nhiệm Vụ (mở bằng <b>🗝️ Chìa Khóa Hoàng Gia</b>) · 👑 Rương Hoàng Gia VIP (Phú Hào VIP 2 &amp; Đế Vương VIP 3, công bố minh bạch <b>%</b>).<br>' +
+        '• <b>3 Gói VIP lấp lánh</b> (Đồng · Bạc · Đế Vương) · <b>Flash Sale Giờ Vàng</b> (17h30 &amp; 19h30 giảm sốc 3 món) · <b>Bán lại đồ dư Balo</b> · <b>🎁 Tặng quà bạn thân</b>.<br>' +
+        '• <b>3 Bộ Combo Kim Cương:</b> 🔥 Bộ Săn Điểm 10 · ⚖️ Bộ Khắc Tinh Sổ Đen · ⚔️ Bộ Bất Bại Võ Lâm (dùng lẻ đã mạnh, ráp đủ bộ bật Siêu Hiệu Ứng!).</div>' +
+      '<div style="' + gStyle + 'border-color:#fca5a5;"><b style="color:#b91c1c;">3. 📝 PHÒNG THI L1, HÌNH BỘ &amp; SỔ THÙ VẶT (SẮP KHAI MỞ):</b><br>' +
+        '• <b>Ôn HK1 (Unit 1–6) tự do</b> · <b>Thi L1 HK2 (Unit 7+)</b> cùng dàn bùa: <i>Gương Tiền Tri, Linh Đan Tụ Khí, Bùa Ngưng Đọng, Định Thời +45s, Kim — Bài Trạng Nguyên, Hỏa — Phụng Liên Trảm</i> + <b>Cẩm Y Vệ</b> chống rời tab.<br>' +
+        '• <b>⚖️ Hình Bộ Phục Thù Nghiêm Khắc:</b> gõ sai bị phạt trừ Vàng — phải ôn thật kỹ hoặc mang <i>🛡️ Hộ Thể Kim Chung, 🔍 Kính Lúp, 👁️ Thiên Nhãn, Hoãn Thuế, Thánh Chỉ, Đại Xá</i> · <b>👻 Sổ Tay Thù Vặt</b> (Thái Phó khảo bài bất ngờ sau khi xóa nhanh Sổ Đen).</div>' +
+      '<div style="' + gStyle + 'border-color:#c4b5fd;"><b style="color:#6d28d9;">4. 🏺 TỤ BẢO BỒN, THIÊN CƠ, VÕ LÂM &amp; TẾT (SẮP KHAI MỞ):</b><br>' +
+        '• <b>🏺 Tụ Bảo Bồn Hoàng Gia</b> (Đột Kích phá kho, vinh danh Top 3, Sổ Kê Khai Lộc Khố) · <b>🎫 Kim Bảng Thiên Cơ (00–99)</b>.<br>' +
+        '• <b>⚔️ Võ Lâm &amp; PvP:</b> <i>Bùa Bình An, Chiến Giáp Đế Vương 14N, Phản Chấn 7N, Phá Giáp Hỏa Tiễn, Kim — Châm, Kim — Cang Phản Phệ, Thủy — Kính, Mật Thám 2 chiều, Song Tu, Cứu Viện, Lôi Đài 1v1, Mưa Lì Xì, Loa Phường 3 tầng</i>.<br>' +
+        '• <b>Bảng 2 Cột Trực Tiếp</b> (Bản Tin Hóng Hớt + SOS Live &amp; Mật Án) · <b>🧧 Sự Kiện Tết</b> (Hái Lộc, Pháo Hoa, Bao Lì Xì).</div>' +
+      '<div style="' + gStyle + 'border-color:#86efac;"><b style="color:#15803d;">5. 📱 THANH 6 NÚT TIỆN ÍCH (TỐI ƯU ĐIỆN THOẠI):</b><br>' +
+        '• <b>🎓 PH</b> (Cổng Phụ Huynh, Học Bạ &amp; nộp ảnh vở Viết Phạt cho <b>AI tự chấm</b>) · <b>🎒 BALO</b> · <b>✉️ THƯ</b> · <b>🐞 LỖI</b> (đang mở — báo lỗi 1 chạm!) · <b>🌿 LITE</b> (chế độ siêu nhẹ cho máy yếu) · <b>🚪 THOÁT</b>.</div>' +
+      '<div style="background:#fef9c3;border:2px dashed #d97706;border-radius:9px;padding:9px 10px;text-align:center;">' +
+        '<div style="font-size:13px;font-weight:900;color:#9a3412;margin-bottom:6px;">👉 Bấm mở Cẩm Nang để xem quy trình THAO TÁC TỪNG BƯỚC Full A–Z cho cả 6 nhóm!</div>' +
+        '<button class="btn btn-yellow" style="width:100%;font-size:14px;" data-act="openBaoBai">📖 MỞ CẨM NANG HƯỚNG DẪN FULL A–Z</button>' +
+      '</div></div></details>';
 }
 
 
@@ -1407,7 +1419,7 @@ function renderDashboardScreen(root) {
           '<div class="dash-tile tile-blue" data-act="openSocial"><span class="tile-ico">🗞️</span><div>THỊ PHI</div></div>' +
           '<div class="dash-tile tile-white" data-act="openBaoBai"><span class="tile-ico">📖</span><div>CẨM NANG</div></div>' +
         '</div>' +
-        (isPrev && typeof renderPreviewEducateCardHtml === 'function' ? renderPreviewEducateCardHtml() : ('<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;"><div style="font-weight:900;font-size:13px;color:#1d4ed8;border-bottom:2px dashed #60a5fa;padding-bottom:5px;margin-bottom:6px;">GHI CHÚ TỪ THÁI PHÓ</div><div style="font-size:13px;font-weight:700;white-space:pre-wrap;line-height:1.55;">' + escapeHtml(noteBody) + '</div></div>')) +
+        (isPrev && typeof renderPreviewEducateCardHtml === 'function' ? renderPreviewEducateCardHtml() : ('<details class="neo-card" style="background:#eff6ff;border-color:#2563eb;padding:11px 13px;"><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;font-size:13.5px;color:#1d4ed8;"><span>📜 GHI CHÚ TỪ THÁI PHÓ</span><span class="pill" style="background:#2563eb;color:#fff;">▼ BẤM XEM</span></summary><div style="margin-top:8px;padding-top:8px;border-top:2px dashed #60a5fa;font-size:13px;font-weight:700;white-space:pre-wrap;line-height:1.55;">' + escapeHtml(noteBody) + '</div></details>')) +
         (isPrev ? '' : dlBox) +
         '<div class="stack-mob-2">' +
           '<div class="neo-card" style="background:#e0f2fe;text-align:center;cursor:pointer;margin:0;padding:18px;" data-act="goArena"><div style="font-size:28px;">♞</div><div style="font-weight:900;font-size:15px;">VÕ LÂM TRANH BÁ</div><div style="font-size:12px;font-weight:800;color:var(--blue);">(TỪ VỰNG • WORD FORM • PREP)</div></div>' +
@@ -1960,7 +1972,7 @@ function openBlackbookModal() {
   var rl = AppState.rules || {}, gold = p0.gold || 0, taxMin = getRuleNum('TAX_MIN_WORDS', 5), taxPer = getRuleNum('TAX_PER_WORD_DAY', 50);
   var reviewed = bb.filter(function (w) { return !!AppState.quickReviewed[w.split('::')[0].replace(/[\*~]/g, '').replace(/\s+/g, ' ').trim().toLowerCase()]; }).length;
   var hasRescue = !!(AppState.pvpState && AppState.pvpState.activeBuffs && AppState.pvpState.activeBuffs.rescueBuff);
-  var healFree = (Number(rl.HEAL_NO_LOSS_ON) !== 0 && gold <= (parseFloat(rl.HEAL_NO_LOSS_BELOW) || 0)) || hasRescue || (bb.length > 0 && reviewed >= bb.length);
+  var healFree = (Number(rl.HEAL_NO_LOSS_ON) !== 0 && gold <= (parseFloat(rl.HEAL_NO_LOSS_BELOW) || 0)) || hasRescue;
   var usedRevToday = (String(p0.lastRevenge || '').trim() === todayVnIsoFE_()) && !(parseInt(inv._unlockRevenge, 10) > 0);
 
   var taxAlert = '';
@@ -1969,8 +1981,10 @@ function openBlackbookModal() {
   } else if (bb.length >= Math.max(1, taxMin - 2)) {
     taxAlert = '<div style="padding:7px 10px;border-radius:8px;border:2px dashed #d97706;background:#fffbeb;color:#92400e;font-size:11.5px;font-weight:800;margin-bottom:8px;">🟡 Sắp chạm ngưỡng Thuế: chỉ còn ' + (taxMin - bb.length) + ' từ nữa là đủ ' + taxMin + ' từ bị thu -' + fmtGold(taxMin * taxPer) + 'V/ngày — tranh thủ diệt sớm nhé!</div>';
   }
-  var banner = bb.length ? '<div style="padding:9px;border-radius:8px;border:2px solid ' + (healFree ? '#16a34a;background:#dcfce7;color:#166534;' : '#d97706;background:#fef3c7;color:#92400e;') + 'font-size:12px;font-weight:800;margin-bottom:10px;">' +
-    (healFree ? ('✅ ĐÃ MỞ KHIÊN CHỮA LÀNH 0 MẤT MÁU! Bấm nút đỏ [VÀO PHÒNG PHỤC THÙ] bên dưới để trả bài: gõ đúng mỗi từ nhận +' + getRuleNum('BLACKBOOK_REWARD_FIX', 150) + 'V & xóa vĩnh viễn, gõ sai 0V (không bị trừ -300V)!') : ('💡 Bước 1: Chạm xem ôn nhanh đủ ' + reviewed + '/' + bb.length + ' thẻ bên dưới để mở khiên 0 Mất Máu (chưa cộng Vàng ở bước xem này) → Bước 2: Bấm nút đỏ bên dưới vào trả bài nhận +' + getRuleNum('BLACKBOOK_REWARD_FIX', 150) + 'V/từ!')) + '</div>' : '';
+  var penVal = Math.abs(getRuleNum('BLACKBOOK_PENALTY_WRONG', 300));
+  var banner = bb.length ? '<div style="padding:9px;border-radius:8px;border:2px solid ' + (healFree ? '#16a34a;background:#dcfce7;color:#166534;' : '#dc2626;background:#fef2f2;color:#991b1b;') + 'font-size:12.5px;font-weight:800;margin-bottom:10px;line-height:1.5;">' +
+    (healFree ? ('🛡️ ĐANG ĐƯỢC BẢO HỘ 0 MẤT MÁU (' + (hasRescue ? 'Mộc — Diệp Cứu Viện từ bạn thân' : 'Phanh sàn bảo vệ ví ≤ 0V') + '): Gõ đúng nhận +' + getRuleNum('BLACKBOOK_REWARD_FIX', 150) + 'V &amp; xóa vĩnh viễn, gõ sai 0V!')
+      : ('⚠️ <b>LUẬT PHÒNG PHỤC THÙ:</b> Gõ ĐÚNG xóa vĩnh viễn (+' + getRuleNum('BLACKBOOK_REWARD_FIX', 150) + 'V/từ) · Gõ SAI <b style="color:#dc2626;">BỊ PHẠT -' + fmtGold(penVal) + 'V/từ!</b><br>💡 Hãy chạm ôn kỹ ' + reviewed + '/' + bb.length + ' thẻ bên dưới cho thật thuộc (hoặc mang sẵn <b>🛡️ Hộ Thể Kim Chung</b> để đỡ 3 đòn sai) trước khi bấm vào thi!')) + '</div>' : '';
   var limBanner = (bb.length && usedRevToday) ? '<div style="padding:8px 10px;border-radius:8px;border:2px solid #0284c7;background:#e0f2fe;color:#0369a1;font-size:12px;font-weight:800;margin-bottom:10px;">⏳ Bạn đã dùng lượt Phục Thù miễn phí hôm nay! Quay lại ngày mai' + ((inv.SP_MOC3 || 0) > 0 ? ' hoặc bấm mở thêm bằng Mộc Linh Khai Ngục trong Balo.' : ' (hoặc mua Bùa Hoãn Thuế / Đại Xá ở Chợ Đen).') + '</div>' : '';
 
   var listHtml = bb.length ? bb.map(function (w, idx) {
@@ -2011,7 +2025,7 @@ async function launchRevengeFromBB() {
   var rl = AppState.rules || {}, gold = (AppState.profile && AppState.profile.gold) || 0, inv = (AppState.profile && AppState.profile.inventory) || {};
   var reviewedAll = bb.every(function (w) { return !!AppState.quickReviewed[w.split('::')[0].replace(/[\*~]/g, '').replace(/\s+/g, ' ').trim().toLowerCase()]; });
   var hasRescue = !!(AppState.pvpState && AppState.pvpState.activeBuffs && AppState.pvpState.activeBuffs.rescueBuff);
-  var healNoLoss = (Number(rl.HEAL_NO_LOSS_ON) !== 0 && gold <= (parseFloat(rl.HEAL_NO_LOSS_BELOW) || 0)) || hasRescue || reviewedAll;
+  var healNoLoss = (Number(rl.HEAL_NO_LOSS_ON) !== 0 && gold <= (parseFloat(rl.HEAL_NO_LOSS_BELOW) || 0)) || hasRescue;
   var equipComboRev = !!(document.getElementById('chkRevCombo') && document.getElementById('chkRevCombo').checked);
   var usePhao = false, useKC = false;
   if (!healNoLoss && gold < getRuleNum('PHAO_TRIGGER_GOLD', 300)) {
@@ -2022,7 +2036,7 @@ async function launchRevengeFromBB() {
   }
   var qs = bb.map(function (w) { var p = String(w).split('::'); return { vn: p[0] || '', en: p[1] || '', meaning: p[2] || '', type: p[3] || 'vocab' }; }).filter(function (x) { return x.vn && x.en; });
   AppUI.closeModal();
-  startExamEngine({ mode: 'revenge', subj: 'revenge', unitPart: 'Sổ Đen', qs: qs, healNoLoss: healNoLoss, usePhao: usePhao, reviewedAll: reviewedAll, useKimChung: useKC });
+  startExamEngine({ mode: 'revenge', subj: 'revenge', unitPart: 'Sổ Đen', qs: qs, healNoLoss: healNoLoss, usePhao: usePhao, reviewedAll: reviewedAll, useKimChung: useKC, equipComboRev: equipComboRev });
 }
 
 // 2. BALO HANH TRANG (CO TONG SO VAT PHAM + NUT BAN LAI CHONG DAU CO)
@@ -3457,40 +3471,64 @@ function handleComboClick(act, el) {
   return false;
 }
 
-// CAM NANG HUONG DAN SU DUNG FULL A-Z (DE HIEU CHO HS LOP 6-9 & PHU HUYNH)
+// CAM NANG HUONG DAN SU DUNG FULL A-Z (6 NHOM QUY TRINH THAO TAC DON GIAN - DE HIEU - SUC TICH)
 function renderFullGuideAtoZHtml() {
   var _sc = function (h) { return (typeof scrubPreviewGold_ === 'function') ? scrubPreviewGold_(h) : h; };
   var detStyle = 'margin-top:8px;border:2.5px solid #111;border-radius:10px;padding:9px 11px;background:#fff;';
   var sumStyle = 'font-weight:900;cursor:pointer;font-size:13.5px;color:#0f172a;';
   var bodyStyle = 'margin-top:7px;font-size:13px;font-weight:700;color:#334155;line-height:1.6;';
   return _sc('<div class="neo-card" style="background:#fefce8;border-color:#d97706;">' +
-    '<div style="font-size:15px;font-weight:900;color:#9a3412;margin-bottom:4px;">📖 CẨM NANG SỬ DỤNG APP FULL A–Z (DÀNH CHO SĨ TỬ &amp; BA/MẸ)</div>' +
-    '<div style="font-size:12.5px;font-weight:800;color:#78350f;">Bấm vào từng mục bên dưới để đọc nhanh 100% luật chơi mới nhất:</div>' +
+    '<div style="font-size:15.5px;font-weight:900;color:#9a3412;margin-bottom:4px;">📖 CẨM NANG THAO TÁC APP S16 FULL A–Z (6 NHÓM CHÍNH)</div>' +
+    '<div style="font-size:12.5px;font-weight:800;color:#78350f;">Bấm mở từng mục để xem nhanh quy trình từng bước — ngắn gọn, đọc 1 lần là làm được ngay:</div>' +
 
-    '<details open style="' + detStyle + '"><summary style="' + sumStyle + '">1. 🎁 BÍ KÍP SĂN 3 LOẠI RƯƠNG &amp; 1 CHÌA KHÓA (MINH BẠCH % VIP)</summary>' +
-      '<div style="' + bodyStyle + '">Mở <b>CHỢ ĐEN → Tab 5 (Rương &amp; Quỹ)</b>:<br>' +
-      '• <b>🟢 Rương Chuyên Cần (Miễn phí 100%, giữ tối đa 5):</b> Học xong &ge; 1 bài hợp lệ mỗi ngày nhận ngay +1 Rương; giữ chuỗi 3 ngày liên tiếp thưởng thêm +1 Rương! Bấm mở miễn phí nhận Vàng, đồ học tập hoặc <b>🗝️ Chìa Khóa dùng thử</b>.<br>' +
-      '• <b>🟡 Rương Nhiệm Vụ (Giữ tối đa 3, KHÔNG bao giờ tự xóa):</b> Hoàn thành trọn 1 môn của Unit HK2, hoặc 3 bài Thi L1 liên tiếp &ge; 9.0đ, hoặc diệt &ge; 5 từ Hình Bộ trong tuần nhận ngay +1 Rương! Mở bằng <b>🗝️ 1 Chìa Khóa Hoàng Gia</b> (có giảm VIP &amp; Flash Sale 17h30/19h30) để rinh đồ xịn, hoặc bấm <i>Đổi nhanh không cần Chìa</i> lấy ngay Vàng.<br>' +
-      '• <b>👑 Rương Hoàng Gia VIP (0 cần Chìa — Mở là nổ 2–3 siêu phẩm):</b> Dành riêng cho <b>VIP 2 (Phú Hào — max 2/ngày)</b> và <b>VIP 3 (Đế Vương — max 1/ngày)</b>.<br>' +
-      '• <b>Quyền lợi VIP khi mở Rương Nhiệm Vụ:</b> VIP càng cao tỷ lệ đồ Hiếm càng lớn — riêng <b>VIP 3 xóa sạch 0% ô cơ bản</b>!</div></details>' +
+    '<details open style="' + detStyle + '"><summary style="' + sumStyle + '">1. 📚 HỌC FLASHCARD, ❤️ HỘP KÝ ỨC &amp; TỪ ĐIỂN (ĐANG MỞ)</summary>' +
+      '<div style="' + bodyStyle + '">' +
+      '<b>• Học thẻ mới:</b> Bấm <b>VÀO HỌC FLASHCARD</b> (hoặc <i>Võ Lâm Tranh Bá → Tàng Kinh Các</i>) → chọn môn (<i>Vocab / Word Form / Prep</i>) → chọn Unit.<br>' +
+      '<b>• Lật &amp; Nghe:</b> Chạm giữa thẻ để lật mặt sau xem nghĩa chuẩn từng dòng → bấm <b>🇬🇧 UK</b> hoặc <b>🇺🇸 US</b> để luyện phát âm.<br>' +
+      '<b>• Lưu từ khó:</b> Bấm nút trái tim <b>❤️</b> góc dưới trái mặt sau → từ tự lưu vào ô <b>❤️ KÝ ỨC</b> ngoài Sảnh Chính để ôn tập trung.<br>' +
+      '<b>• Tra từ nâng cao:</b> Bấm <b>B2 - C LEVEL</b> hoặc <b>PHRASAL VERB</b> trong khung Tiến Độ Tri Thức để xem trọn bộ từ hay ra thi.</div></details>' +
 
-    '<details style="' + detStyle + '"><summary style="' + sumStyle + '">2. 🔥 BÍ KÍP RÁP 3 BỘ COMBO KIM CƯƠNG (MANG ĐỦ BỘ SỨC MẠNH X2)</summary>' +
-      '<div style="' + bodyStyle + '">Mọi vật phẩm đều <b>dùng lẻ bình thường</b> — nhưng mang cùng lúc đủ Bộ sẽ kích hoạt Siêu Hiệu Ứng:<br>' +
-      '• <b>🔥 Bộ Săn Điểm 10 (Thi L1):</b> <i>Gương Tiền Tri + Kim — Bài Trạng Nguyên + Hỏa — Phụng Liên Trảm</i> → Đủ 2/3 món cộng <b>+15% tổng Vàng</b>; đủ 3/3 món (&ge; 9.5đ, 0 rời Tab) <b>x1.5 thưởng Trạng Nguyên + Tặng 1 🟡 Rương Nhiệm Vụ</b>!<br>' +
-      '• <b>⚖️ Bộ Khắc Tinh Sổ Đen (Hình Bộ):</b> <i>Hộ Thể Kim Chung + Thủy — Nguyệt Thiên Nhãn + Kính Lúp</i> → Đủ 2/3 món thưởng tăng lên <b>+200V/từ</b>; đủ 3/3 món tăng <b>+250V/từ + Tặng thêm 1 lượt Phục Thù miễn phí</b> trong ngày!<br>' +
-      '• <b>⚔️ Bộ Bất Bại Võ Lâm (Phòng Thủ PvP):</b> <i>Bùa Bình An + Kim — Cang Phản Phệ (hoặc Phản Chấn)</i> → Mỗi lần phản đòn kẻ đánh lén vừa hút ngược +2.000V vừa <b>tự hồi phục +1 Lớp Giáp Bình An</b>!<br>' +
-      '💡 <i>Mẹo:</i> Mở Balo hoặc Sảnh Kiểm Tra sẽ tự hiện thanh nhắc món còn thiếu kèm nút <b>[+ MUA NỐT]</b>!</div></details>' +
+    '<details style="' + detStyle + '"><summary style="' + sumStyle + '">2. 📝 THI LẦN 1, BÙA PHÒNG THI &amp; CẨM Y VỆ</summary>' +
+      '<div style="' + bodyStyle + '">' +
+      '<b>• Ôn HK1 (Unit 1–6, nền trắng):</b> Vào làm tự do (không cần PIN, không phạt vào Sổ Đen).<br>' +
+      '<b>• Thi L1 HK2 (Unit 7+, nền đỏ):</b> Vào <i>Lôi Đài Quyết Tử</i> → chọn bài → nhập mã PIN (mặc định <b>123</b>) → bấm Mở Đề. Nộp sớm &ge; 24h đạt &ge; 8.0đ nhận thưởng <b>Early Bird</b>!<br>' +
+      '<b>• Quy trình dùng Bùa Thi:</b> Mua sẵn ở Chợ Đen → <i>Gương Tiền Tri</i> (soi nháp 100% câu trước khi thi thật) · <i>Bùa Ngưng Đọng</i> (giữ nguyên thứ tự câu vừa soi) · tích chọn <i>Kim — Bài Trạng Nguyên</i> (x2 Combo khi &ge; 9.5đ) &amp; <i>Hỏa — Phụng Liên Trảm</i> (sai 1 câu không đứt Combo) ngay tại Sảnh Kiểm Tra · bấm <i>Linh Đan Tụ Khí</i> trong Balo trước khi thi.<br>' +
+      '<b>• Trong phòng thi:</b> Dùng <b>Bàn phím ảo Pro</b> (chạm chèn con trỏ vào bất kỳ chữ nào để sửa bằng <b>◀ ▶ ⌫ DEL</b>); bấm <b>+45S</b> nếu câu dài.<br>' +
+      '<b>• Luật Cẩm Y Vệ:</b> Không rời màn hình / Alt+Tab quá 3–4 giây (lần 1–2 giảm 50% thưởng, lần 3 thu bài 0đ).</div></details>' +
 
-    '<details style="' + detStyle + '"><summary style="' + sumStyle + '">3. 📝 THI LẦN 1 (PIN 123), HÌNH BỘ 0 MẤT MÁU &amp; SỔ TAY THÙ VẶT</summary>' +
-      '<div style="' + bodyStyle + '">• <b>Ôn Tập HK1 (Unit 1–6, nền trắng):</b> Miễn phí 0 Vàng, không cần PIN, không phạt vào Sổ Đen.<br>' +
-      '• <b>Thi Lần 1 HK2 (Unit 7+, nền đỏ):</b> Nhập mã PIN mặc định <b>123</b> (hoặc PIN Ba/Mẹ). Cẩm Y Vệ canh rời màn hình/Alt+Tab (lần 1–2 giảm 50% Vàng, lần 3 hủy bài 0đ). Nộp sớm &ge; 24h đạt &ge; 8.0đ nhận thưởng <b>Early Bird</b>!<br>' +
-      '• <b>Hình Bộ 0 Mất Máu:</b> Tồn &ge; 5 từ Sổ Đen mới bắt đầu tính Thuế mỗi ngày. Bước 1: Chạm xem ôn hết 100% thẻ sai để bật khiên <b>Chữa Lành 0 Mất Máu</b> → Bước 2: Vào Phòng Phục Thù gõ đúng xóa vĩnh viễn + nhận Vàng, gõ sai <b>0 bị trừ Vàng</b>.<br>' +
-      '• <b>Sổ Tay Thù Vặt (khi dùng Sắc Lệnh Đại Xá / Thánh Chỉ):</b> Cắt thuế ngay lập tức, nhưng sau <b>2–5 lần đăng nhập tiếp theo</b> Thầy Tiến sẽ bất ngờ khảo bài lại! Chỉ được <b>Xin khất tối đa 1 lần duy nhất</b> (tạm khóa Chợ Đen/Rương); gõ đúng nhận +100V/từ xóa hẳn, gõ sai từ đó văng ngược lại Hình Bộ!</div></details>' +
+    '<details style="' + detStyle + '"><summary style="' + sumStyle + '">3. ⚖️ HÌNH BỘ (PHỤC THÙ NGHIÊM KHẮC) &amp; 👻 SỔ TAY THÙ VẶT</summary>' +
+      '<div style="' + bodyStyle + '">' +
+      '<b>• Khi nào tính Thuế:</b> Từ sai khi Thi L1 HK2 vào ô đỏ <b>⚖️ HÌNH BỘ</b>. Khi tồn &ge; 5 từ sẽ bắt đầu tính Thuế mỗi ngày → diệt xuống dưới 5 từ là ngưng Thuế ngay!<br>' +
+      '<b>• Quy trình Phục Thù Sổ Đen (2 bước):</b><br>' +
+      '&nbsp;&nbsp;1. Mở <b>⚖️ HÌNH BỘ</b> → chạm từng thẻ từ sai để ôn thật thuộc mặt chữ &amp; nghe loa trước khi vào thi.<br>' +
+      '&nbsp;&nbsp;2. Bấm <b>⚔️ VÀO PHÒNG PHỤC THÙ</b>: gõ ĐÚNG được xóa vĩnh viễn + nhận thưởng; <b>gõ SAI BỊ PHẠT TRỪ VÀNG!</b> Muốn đỡ 3 đòn sai đầu tiên, hãy mua sẵn <b>🛡️ Hộ Thể Kim Chung</b> (hoặc dùng thêm <i>🔍 Kính Lúp</i> &amp; <i>👁️ Thiên Nhãn</i>). Chỉ miễn trừ khi ví &le; 0 hoặc được bạn tặng <i>💚 Mộc — Diệp Cứu Viện</i>.<br>' +
+      '<b>• Bùa cứu gấp &amp; 👻 Sổ Tay Thù Vặt:</b> Dùng <i>Hoãn Thuế 72h</i> / <i>Thánh Chỉ Ân Xá</i> / <i>Đại Xá</i> để cắt thuế ngay. Lưu ý: từ xóa bằng Thánh Chỉ/Đại Xá sẽ chuyển sang <b>Sổ Tay Thù Vặt</b> — sau <b>2–5 lần đăng nhập</b> Thái Phó sẽ bất ngờ khảo lại (chỉ được xin khất 1 lần; gõ đúng xóa hẳn, gõ sai văng lại Hình Bộ!).</div></details>' +
 
-    '<details style="' + detStyle + '"><summary style="' + sumStyle + '">4. 🏺 TỤ BẢO BỒN, FLASH SALE GIỜ VÀNG &amp; BÁN LẠI BALO</summary>' +
-      '<div style="' + bodyStyle + '">• <b>Giờ Vàng Flash Sale mỗi ngày (17h30–19h00 &amp; 19h30–21h00):</b> Mỗi khung giờ giảm sốc 3 món (gồm cả 🗝️ Chìa Khóa Hoàng Gia &amp; đồ thi) tới <b>-35% → -45%</b>! Ngoài giờ vàng Chợ Đen luôn hé lộ trước 3 món sắp giảm.<br>' +
-      '• <b>Tụ Bảo Bồn Hoàng Gia:</b> Tự phình to từ 30% Thuế + 20% Chợ Đen + 60% Phiếu Thiên Cơ. Giải đúng 100% từ vựng phá khóa sẽ rinh giải lớn &amp; được ghim tên vào <b>Top 3 Đại Hiệp Phá Kho</b>!<br>' +
-      '• <b>Bán lại vật phẩm dư trong Balo:</b> Mua dư đồ không dùng hết có thể bấm <b>💰 BÁN</b> trong Balo để thu hồi ~28% giá gốc về ví Vàng (chống mua lúc giảm giá bán lại kiếm lời).</div></details>' +
+    '<details style="' + detStyle + '"><summary style="' + sumStyle + '">4. 🏪 CHỢ ĐEN, 3 RƯƠNG · 1 CHÌA, VIP, FLASH SALE &amp; 3 COMBO</summary>' +
+      '<div style="' + bodyStyle + '">' +
+      '<b>• Săn Flash Sale (17h30–19h00 &amp; 19h30–21h00):</b> Mở <b>🏪 CHỢ ĐEN</b> — mỗi khung giờ giảm sốc 3 món (-35% → -45%, có cả 🗝️ Chìa Khóa); ngoài giờ vàng luôn hé lộ trước 3 món sắp giảm.<br>' +
+      '<b>• Quy trình 3 Loại Rương (Tab 5 Rương &amp; Quỹ):</b><br>' +
+      '&nbsp;&nbsp;• <b>🟢 Rương Chuyên Cần (Miễn phí, giữ tối đa 5):</b> Học &ge; 1 bài/ngày +1 Rương, chuỗi 3 ngày +1 Rương → vào Tab 5 bấm <b>Mở Miễn Phí</b>.<br>' +
+      '&nbsp;&nbsp;• <b>🟡 Rương Nhiệm Vụ (Giữ tối đa 3):</b> Xong trọn 1 môn Unit HK2 / 3 bài L1 &ge; 9.0đ / diệt 5 từ Hình Bộ → mở bằng <b>🗝️ 1 Chìa Khóa Hoàng Gia</b> (VIP càng cao % đồ Hiếm càng lớn, VIP 3 xóa sạch 0% ô cơ bản!) hoặc bấm <i>Đổi nhanh không cần Chìa</i>.<br>' +
+      '&nbsp;&nbsp;• <b>👑 Rương Hoàng Gia VIP (0 cần Chìa):</b> Mua mở ngay cho VIP 2 (Phú Hào) &amp; VIP 3 (Đế Vương) — bấm <b>XEM %</b> để xem bảng xác suất minh bạch.<br>' +
+      '<b>• 3 Bộ Combo Kim Cương (Dùng lẻ vẫn tốt, đủ Bộ bật Siêu Hiệu Ứng):</b><br>' +
+      '&nbsp;&nbsp;• <b>🔥 Bộ Săn Điểm 10 (L1):</b> <i>Gương + Kim — Bài Trạng Nguyên + Hỏa — Phụng Liên Trảm</i> → 2/3 món +15% thưởng; 3/3 món (&ge;9.5đ) x1.5 Trạng Nguyên + tặng 1 🟡 Rương Nhiệm Vụ!<br>' +
+      '&nbsp;&nbsp;• <b>⚖️ Bộ Khắc Tinh (Hình Bộ):</b> <i>Kim Chung + Thiên Nhãn + Kính Lúp</i> → 2/3 món tăng thưởng/từ; 3/3 món tăng tối đa + thêm 1 lượt Phục Thù miễn phí trong ngày!<br>' +
+      '&nbsp;&nbsp;• <b>⚔️ Bộ Bất Bại (PvP):</b> <i>Bùa Bình An + Kim — Cang Phản Phệ / Phản Chấn</i> → phản đòn thành công tự hồi +1 Lớp Giáp!<br>' +
+      '&nbsp;&nbsp;💡 Mở <b>🎒 BALO</b> thấy ngay thanh nhắc thiếu mảnh kèm nút <b>[+ MUA NỐT]</b>; đồ dư có thể bấm <b>💰 BÁN</b> thu hồi; muốn tặng bạn bấm <b>🎁 MUA ĐỒ TẶNG BẠN THÂN</b> trên đầu Chợ Đen.</div></details>' +
+
+    '<details style="' + detStyle + '"><summary style="' + sumStyle + '">5. 🏺 TỤ BẢO BỒN, 🎫 THIÊN CƠ, ⚔️ VÕ LÂM &amp; 🧧 SỰ KIỆN TẾT</summary>' +
+      '<div style="' + bodyStyle + '">' +
+      '<b>• 🏺 Tụ Bảo Bồn Hoàng Gia:</b> Bấm <b>Đột Kích</b> rồi gõ đúng 100% từ vựng để phá khóa rinh giải lớn &amp; ghim tên vào <b>Top 3 Đại Hiệp Phá Kho</b>; bấm <b>📜 Sổ Kê Khai Lộc Khố</b> để xem dòng tiền công khai.<br>' +
+      '<b>• 🎫 Kim Bảng Thiên Cơ (00–99):</b> Vào <i>Chợ Đen → Tab 5</i> nhập cặp số 2 chữ số (tối đa 3 vé/tuần) → cuống vé vàng hiện ngay; cuối tuần Thầy quay số chia Quỹ.<br>' +
+      '<b>• ⚔️ Võ Lâm &amp; Công–Thủ:</b> Vào <i>Chợ Đen → Tab 2</i> mua khiên thủ (<i>Bình An, Chiến Giáp Đế Vương 14N, Phản Chấn 7N, Phản Phệ</i>) hoặc bùa công/soi (<i>Kim — Châm, Phá Giáp Hỏa Tiễn, Thủy — Kính soi mặt, Mật Thám 2 chiều, Song Tu, Cứu Viện</i>). Bấm nút <b>⚔️ VÕ LÂM</b> ở Bảng 2 Cột để đấu <i>Lôi Đài 1v1</i>, nhặt <i>Mưa Lì Xì</i> &amp; xem <i>Mật Án 72h</i>.<br>' +
+      '<b>• 🧧 Sự Kiện Tết:</b> Mỗi ngày bấm <b>🌸 Hái Lộc</b> 1 lần trả lời 1 từ nhận Lì Xì, hoặc gửi <i>Pháo Hoa / Bao Lì Xì Tết</i> cho bạn.</div></details>' +
+
+    '<details style="' + detStyle + '"><summary style="' + sumStyle + '">6. 🎓 CỔNG PHỤ HUYNH (AI CHẤM PHẠT), 🌿 MÁY YẾU &amp; 🐞 BÁO LỖI</summary>' +
+      '<div style="' + bodyStyle + '">' +
+      '<b>• 🎓 Nút PH (Cổng Phụ Huynh):</b> Bấm nút xanh lá <b>PH</b> góc trên cùng để Ba/Mẹ xem biểu đồ IELTS, Học Bạ chi tiết và vào <b>Sổ Tay Viết Phạt</b> chụp ảnh vở viết tay gửi cho <b>AI chấm tự động</b>.<br>' +
+      '<b>• 🌿 Nút LITE (Chế độ Máy Yếu):</b> Điện thoại RAM yếu/lag? Bấm nút xanh dương <b>LITE</b> trên thanh đầu để xem 6 mục tinh giản &amp; bật chế độ siêu mượt (giữ nguyên 100% quyền lợi học).<br>' +
+      '<b>• 🐞 Nút LỖI (Báo Lỗi 1 Chạm):</b> Gặp lỗi hiển thị, sai từ vựng hoặc lỗi khác? Bấm nút cam <b>🐞 LỖI</b> → chọn phân loại (hoặc chọn <i>Lỗi khác</i> để tự gõ) → gửi kèm ảnh chụp cho Thầy Tiến xử lý ngay!</div></details>' +
     '</div>');
 }
 
@@ -5712,12 +5750,14 @@ function openBugReportModal() {
   var bannerB = isPvB ? '🐞 GÓP Ý &amp; BÁO LỖI HIỂN THỊ (KHỞI ĐỘNG): Thấy lỗi giao diện điện thoại, sai chính tả từ vựng hay khó đọc? Chụp/mô tả gửi ngay để Thầy Tiến hoàn thiện App trước ngày Khai Trương nhé!' : ('🐞 THỢ SĂN LỖI HOÀNG CUNG: Gặp lỗi hiển thị, sai từ vựng hoặc lỗi tính Vàng? Chụp/mô tả gửi ngay — Thầy duyệt đúng lỗi thật cộng ngay <b>+' + fmtGold(bounty) + ' Vàng</b> vào ví!');
   var body = '<div class="neo-card" style="background:#fef9c3;border-color:#d97706;color:#78350f;font-size:12.5px;font-weight:800;">' + bannerB + '</div>' +
     '<label style="font-size:11px;font-weight:900;">1. Phân loại lỗi:</label>' +
-    '<select id="s16BugCat" class="inp" style="margin:4px 0 8px 0;padding:8px;font-size:13px;">' +
+    '<select id="s16BugCat" class="inp" data-chg="bugCatSel" style="margin:4px 0 8px 0;padding:8px;font-size:13px;">' +
       '<option value="Lỗi hiển thị / Mobile">Lỗi hiển thị / Tràn màn hình Mobile</option>' +
       '<option value="Sai từ vựng / Đáp án">Sai chính tả / Đáp án từ vựng</option>' +
       '<option value="Lỗi tính Vàng / Bùa">Lỗi tính Vàng / Bùa / Chợ Đen</option>' +
       '<option value="Góp ý tính năng">Góp ý cải thiện tính năng</option>' +
+      '<option value="OTHER">Lỗi khác (Tự nhập tên lỗi)...</option>' +
     '</select>' +
+    '<input id="s16BugCatOther" class="inp hidden" maxlength="80" style="margin:0 0 8px 0;padding:8px;font-size:13px;" placeholder="Gõ tên loại lỗi khác (VD: Lỗi âm thanh loa UK/US, lỗi đăng nhập...)">' +
     '<label style="font-size:11px;font-weight:900;">2. Mô tả chi tiết (bạn vừa bấm nút gì?):</label>' +
     '<textarea id="s16BugDesc" class="inp" maxlength="450" style="height:95px;margin:4px 0 8px 0;font-size:13px;" placeholder="VD: Em bấm nút Đột Kích ở điện thoại thì..."></textarea>' +
     '<input id="s16BugFileInp" type="file" accept="image/*" style="display:none;" data-chg="bugFile">' +
@@ -5796,6 +5836,11 @@ function renderCacheAndCheckpointHtml() {
 
 async function handleBetaBugChange(target) {
   var k = target && target.getAttribute('data-chg');
+  if (k === 'bugCatSel') {
+    var oth = document.getElementById('s16BugCatOther');
+    if (oth) { var isO = target.value === 'OTHER'; oth.classList.toggle('hidden', !isO); if (isO) oth.focus(); }
+    return true;
+  }
   if (k === 'bugFile' && target.files && target.files[0]) {
     try {
       BetaState.bugImg = await compressPhotoFile(target.files[0]);
@@ -5818,6 +5863,11 @@ async function handleBetaBugClick(act, el) {
   if (act === 'bugPickFile') { var f = document.getElementById('s16BugFileInp'); if (f) f.click(); return true; }
   if (act === 'submitBugReport') {
     var cat = String((document.getElementById('s16BugCat') || {}).value || 'Lỗi chung');
+    if (cat === 'OTHER') {
+      var othVal = String((document.getElementById('s16BugCatOther') || {}).value || '').trim();
+      if (!othVal) { AppUI.toast('Hãy nhập tên loại lỗi khác vào ô phía trên nhé!'); return true; }
+      cat = 'Lỗi khác: ' + othVal;
+    }
     var desc = String((document.getElementById('s16BugDesc') || {}).value || '').trim();
     if (!desc) { AppUI.toast('Hãy mô tả ngắn gọn lỗi bạn gặp nhé!'); return true; }
     el.disabled = true;
