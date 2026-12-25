@@ -425,6 +425,50 @@ body.dash-wide .app-shell { max-width: 980px; width: 100%; padding: 12px 14px 44
 }
 body.lite-mode .pc-couplet-col, body.lite-mode .couplet-flower-img, body.lite-mode .couplet-lantern-img { display: none !important; }
 
+/* =========================================================================
+   FILE: css_v15_addons.css | DU AN: TRA BAI CHUA LANH S16 (V16.15.2-PURE)
+   MO TA: Bo sung Neo-Brutalism cho Balo 2 Ngan Grid VLTK (26 Icon Ngu Hanh),
+          Khung Soi Do, Thanh Tien Do Ruong & Push Notification Log Admin.
+   ========================================================================= */
+.vltk-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.vltk-filters { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+.vltk-wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; align-items: start; }
+.vltk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; background: #0f172a; border: 3px solid #111; border-radius: 12px; padding: 10px; box-shadow: 4px 4px 0 #111; }
+.vltk-slot { position: relative; aspect-ratio: 1 / 1; background: #1e293b; border: 3px solid #64748b; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 6px; transition: transform 0.08s ease; user-select: none; }
+.vltk-slot:active { transform: translate(1px, 1px); }
+.vltk-slot.sel { background: #fef08a !important; border-color: #ef4444 !important; box-shadow: 0 0 0 2px #111, 0 0 14px rgba(250, 204, 21, 0.9); transform: translateY(-2px); }
+.vltk-slot.combo-lit { border-color: #facc15 !important; box-shadow: 0 0 12px rgba(250, 204, 21, 0.85); }
+.vltk-slot.el-kim { border-color: #eab308; background: linear-gradient(145deg, #422006, #713f12); }
+.vltk-slot.el-moc { border-color: #22c55e; background: linear-gradient(145deg, #052e16, #14532d); }
+.vltk-slot.el-thuy { border-color: #38bdf8; background: linear-gradient(145deg, #082f49, #0c4a6e); }
+.vltk-slot.el-hoa { border-color: #f97316; background: linear-gradient(145deg, #450a0a, #7c2d12); }
+.vltk-slot.el-tho { border-color: #d97706; background: linear-gradient(145deg, #292524, #57534e); }
+.vltk-slot.el-study { border-color: #818cf8; background: linear-gradient(145deg, #1e1b4b, #312e81); }
+.vltk-slot.el-royal { border-color: #c084fc; background: linear-gradient(145deg, #3b0764, #581c87); }
+.vltk-slot-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55)); }
+.vltk-qty { position: absolute; right: 3px; bottom: 2px; background: #111; color: #facc15; border: 1.5px solid #facc15; border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 900; line-height: 1.35; }
+.vltk-cb-dot { position: absolute; left: 3px; top: 3px; background: #ea580c; color: #fff; border: 1.5px solid #111; border-radius: 50%; width: 17px; height: 17px; font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.vltk-insp { background: #fffbeb; border: 3px solid #111; border-radius: 12px; box-shadow: 4px 4px 0 #111; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+.vltk-insp-head { display: flex; gap: 10px; align-items: center; }
+.vltk-insp-art { width: 68px; height: 68px; flex-shrink: 0; background: #0f172a; border: 3px solid #111; border-radius: 12px; padding: 5px; display: flex; align-items: center; justify-content: center; }
+.vltk-insp-img { width: 56px; height: 56px; object-fit: contain; display: block; }
+.vltk-sell-sep { margin-top: 4px; padding-top: 8px; border-top: 2px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.vltk-prog-row { background: #fff; border: 2px solid #111; border-radius: 9px; padding: 8px 10px; margin-bottom: 7px; }
+.vltk-prog-track { width: 100%; height: 11px; background: #e2e8f0; border: 2px solid #111; border-radius: 7px; overflow: hidden; margin-top: 4px; }
+.vltk-prog-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #4ade80); }
+.mkt-title-row { display: flex; align-items: center; gap: 8px; }
+.mkt-ic-img { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; background: #0f172a; border: 2px solid #111; border-radius: 9px; padding: 3px; }
+.mkt-ic-lg { width: 52px; height: 52px; object-fit: contain; flex-shrink: 0; background: #0f172a; border: 2.5px solid #111; border-radius: 11px; padding: 4px; }
+.err-push-bar { border: 3.5px solid #111; border-radius: 12px; box-shadow: 5px 5px 0 #111; padding: 11px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.err-push-bar.urgent { background: linear-gradient(135deg, #fef2f2 0%, #fef08a 100%); border-color: #dc2626; color: #7f1d1d; }
+.err-push-bar.clean { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-color: #16a34a; color: #14532d; }
+@media (max-width: 768px) {
+  .vltk-wrap { grid-template-columns: 1fr; }
+  .vltk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px; }
+  .vltk-insp-art { width: 56px; height: 56px; }
+  .vltk-insp-img { width: 46px; height: 46px; }
+}
+
 </style>
 </head>
 <body>
@@ -436,31 +480,45 @@ body.lite-mode .pc-couplet-col, body.lite-mode .couplet-flower-img, body.lite-mo
 <div id="s16DialogOv" class="modal-ov" style="z-index:9950;"><div class="modal-box" style="max-width:440px;"><div class="modal-head" style="background:#facc15;color:#111;"><b id="s16DlgTitle">Thông báo</b></div><div id="s16DlgBody" class="modal-body" style="font-size:14px;font-weight:700;white-space:pre-line;"></div><div class="modal-foot"><button id="s16DlgCancel" class="btn btn-sm">HỦY</button><button id="s16DlgOk" class="btn btn-sm btn-red">ĐỒNG Ý</button></div></div></div>
 <script>
 // =========================================================================
-// FILE: js_flight_log.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261224-S16-V10.1-FINAL)
-// MO TA: Hop Den Ghi Nhat Ky Toan He Thong (Black-Box Flight Recorder):
-//        - Thu thap 100% su kien click/man hinh, goi API chay ngam (+thoi gian ms),
-//          loi JS runtime (window.onerror), Promise bi tu choi, console.error/warn,
-//          thong bao Toast/Modal/Alert, ket qua Lab 48 & Smoke 8 + Độ phủ Beta 16.
-//        - Tu dong che kin mat khau/PIN/Token/API Key/Base64 anh.
-//        - 1-Click tai file .TXT day du de gui phan tich va sua loi chinh xac 100%.
+// FILE: js_flight_log.js | DU AN: TRA BAI CHUA LANH S16 (V16.15.2-PURE)
+// MO TA: Hop Den Ghi Nhat Ky Toan He Thong (Black-Box + ACK-Purge Telemetry):
+//        - Ghi nhan 100% su kien (ca hien thi lan am tham) & giu 5 thao tac gan nhat.
+//        - Tu dong bat sach 100% LOI (JS runtime, Promise, Tai nguyen, Console,
+//          Render, Mang/HTTP, API server) — loc sach thong bao nghiep vu binh thuong.
+//        - Day ngam theo lo ve Master Brain -> CHI XOA SACH LOG CU TREN MAY HS
+//          NGAY SAU KHI MAY CHU TRA ACK (acceptedBatchId), dam bao luon ghi loi moi!
 // =========================================================================
 
 var S16FlightLog = (function () {
   var STORE_KEY = 's16_flight_log_v1';
-  var MAX_MEM = 450, MAX_PERSIST = 120;
-  var entries = [];
+  var QUEUE_KEY = 'S16_ERR_QUEUE_V1';
+  var MAX_MEM = 450, MAX_PERSIST = 120, MAX_QUEUE = 40;
+  var entries = [], errQueue = [], flushTid = null, flushing = false;
+  var BIZ_IGNORE_RX = /(Không đủ.*Vàng|Sai mã PIN|Hết lượt|Chế Độ Khởi Động|đã dùng lượt|quá hạn Deadline|Chưa chọn|đã mở đủ|không tồn tại trong lớp|Chỉ phát SOS|đăng ký đủ tối đa|chỉ mua tối đa|Bạn chưa có Rương|đã dùng hết 1 lượt|chỉ dành riêng cho VIP|đã sở hữu gói VIP|Hãy nhập đáp án|Mạng yếu)/i;
+
   try {
-    var curV = 'V16.14.3-STRICT', oldV = sessionStorage.getItem('s16_flight_ver');
+    var curV = 'V16.15.2-PURE', oldV = sessionStorage.getItem('s16_flight_ver');
     if (oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
     sessionStorage.setItem('s16_flight_ver', curV);
     var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
   } catch (e) {}
 
+  try {
+    var savedQ = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+    if (Array.isArray(savedQ) && savedQ.length) errQueue = savedQ.slice(-MAX_QUEUE);
+  } catch (e2) {}
+
   function nowTs_() {
     var d = new Date();
     return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' +
       String(d.getSeconds()).padStart(2, '0') + '.' + String(d.getMilliseconds()).padStart(3, '0');
+  }
+
+  function nowVnFull_() {
+    var d = new Date(Date.now() + 7 * 3600000);
+    return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + d.getUTCFullYear() + ' ' +
+      String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0') + ':' + String(d.getUTCSeconds()).padStart(2, '0');
   }
 
   function scrub_(val) {
@@ -482,23 +540,113 @@ var S16FlightLog = (function () {
     return s.length > 360 ? (s.substring(0, 360) + '...') : s;
   }
 
-  function persist_() {
-    try { sessionStorage.setItem(STORE_KEY, JSON.stringify(entries.slice(-MAX_PERSIST))); } catch (e) {}
+  function persist_() { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(entries.slice(-MAX_PERSIST))); } catch (e) {} }
+  function saveQueue_() {
+    try {
+      if (!errQueue.length) localStorage.removeItem(QUEUE_KEY);
+      else localStorage.setItem(QUEUE_KEY, JSON.stringify(errQueue.slice(-MAX_QUEUE)));
+    } catch (e) {}
+  }
+
+  function getBreadcrumbs_() {
+    var out = [];
+    for (var i = entries.length - 1; i >= 0 && out.length < 5; i--) {
+      var e = entries[i];
+      if (e.c === 'CLICK' || e.c === 'SCREEN' || e.c === 'MODAL' || e.c === 'API_GET' || e.c === 'API_POST') {
+        out.unshift(e.c + ':' + e.m.substring(0, 40));
+      }
+    }
+    return out.join(' -> ').substring(0, 280);
+  }
+
+  function makeFp_(cat, msg) {
+    var clean = String(msg || '').toLowerCase().replace(/\b\d{4,}\b/g, '#').replace(/['"][^'"]{1,40}['"]/g, '"*"').replace(/\s+/g, ' ').trim().substring(0, 90);
+    return String(cat || 'ERR').toUpperCase() + '|' + clean;
+  }
+
+  function getDeviceTag_() {
+    var ua = navigator.userAgent || '';
+    var env = /Zalo/i.test(ua) ? 'ZaloWV' : (/Mobi|Android|iPhone|iPad/i.test(ua) ? 'Mobile' : 'PC');
+    return env + ' ' + window.innerWidth + 'x' + window.innerHeight;
+  }
+
+  function enqueueError_(cat, msg, detail) {
+    var cUp = String(cat || '').toUpperCase();
+    if (cUp !== 'JS_ERR' && cUp !== 'PROMISE_ERR' && cUp !== 'RES_ERR' && cUp !== 'RENDER_ERR' && cUp !== 'CONSOLE_ERR' && cUp !== 'API_ERR' && cUp !== 'NET_ERR') return;
+    var fullTxt = String(msg || '') + (detail ? (' | ' + detail) : '');
+    if (!fullTxt || fullTxt.indexOf('telemetryAction') > -1) return;
+    if (cUp === 'API_ERR' && BIZ_IGNORE_RX.test(fullTxt)) return;
+    var fp = makeFp_(cUp, msg), scr = (typeof AppState !== 'undefined' && AppState.screen) ? AppState.screen : 'boot';
+    var hit = errQueue.find(function (x) { return x.fp === fp; });
+    if (hit) {
+      hit.count = Math.min(999, (hit.count || 1) + 1);
+      hit.ts = nowVnFull_();
+      hit.screen = scr;
+      hit.breadcrumbs = getBreadcrumbs_();
+    } else {
+      errQueue.push({
+        qid: Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+        ts: nowVnFull_(), cat: cUp, screen: scr, fp: fp,
+        msg: String(msg || '').substring(0, 220), detail: String(detail || '').substring(0, 240),
+        count: 1, breadcrumbs: getBreadcrumbs_()
+      });
+      if (errQueue.length > MAX_QUEUE) errQueue.shift();
+    }
+    saveQueue_();
+    scheduleFlush_(8000);
+  }
+
+  function scheduleFlush_(delayMs) {
+    if (flushTid) clearTimeout(flushTid);
+    flushTid = setTimeout(function () { flushTid = null; flushErrorsNow(false); }, delayMs || 8000);
+  }
+
+  // DAY LOI NGAM & TU XOA SACH LOG CU NGAY SAU KHI MAY CHU XAC NHAN ACK (acceptedBatchId)
+  function flushErrorsNow(keepAliveMode) {
+    if (flushing || !errQueue.length) return;
+    if (typeof getApiUrl !== 'function') return;
+    var url = getApiUrl(); if (!url) return;
+    var st = (typeof AppState !== 'undefined') ? AppState : {};
+    var cfg = (typeof S16_CONFIG !== 'undefined') ? S16_CONFIG : {};
+    var snap = errQueue.slice(0, 25).map(function (x) { return Object.assign({}, x); });
+    var snapCounts = {}; snap.forEach(function (x) { snapCounts[x.qid] = x.count; });
+    var batchId = 'TB_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+    var body = {
+      mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
+      grade: st.grade || localStorage.getItem('s16_last_grade') || 'SANDBOX',
+      studentId: st.studentId || 'ANON',
+      clientVersion: cfg.CLIENT_VERSION || 'V16.15.2-PURE',
+      device: getDeviceTag_(),
+      errors: snap
+    };
+    flushing = true;
+    fetch(url, {
+      method: 'POST', redirect: 'follow', keepalive: !!keepAliveMode,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    }).then(function (resp) { return resp.ok ? resp.json() : null; }).then(function (res) {
+      if (res && res.status === 'ok' && res.acceptedBatchId === batchId) {
+        // ACK XAC NHAN -> XOA SACH TOAN BO LOI DA GUI KHOI MAY HS NGAY LAP TUC!
+        errQueue = errQueue.filter(function (x) {
+          var sentC = snapCounts[x.qid];
+          if (!sentC) return true;
+          if ((x.count || 1) > sentC) { x.count -= sentC; return true; }
+          return false;
+        });
+        saveQueue_();
+      }
+    }).catch(function () {}).finally(function () { flushing = false; });
   }
 
   function record(cat, msg, detail) {
-    var item = {
-      t: nowTs_(),
-      c: String(cat || 'INFO').toUpperCase(),
-      m: scrub_(msg),
-      d: detail !== undefined ? scrub_(detail) : ''
-    };
+    var cUp = String(cat || 'INFO').toUpperCase(), mSc = scrub_(msg), dSc = detail !== undefined ? scrub_(detail) : '';
+    var item = { t: nowTs_(), c: cUp, m: mSc, d: dSc };
     entries.push(item);
     if (entries.length > MAX_MEM) entries.shift();
-    if (item.c.indexOf('ERR') > -1 || item.c === 'WARN' || entries.length % 5 === 0) persist_();
+    if (cUp.indexOf('ERR') > -1 || cUp === 'WARN' || entries.length % 5 === 0) persist_();
+    if (cUp.indexOf('ERR') > -1) enqueueError_(cUp, mSc, dSc);
   }
 
-  // Bat loi JS runtime, loi tai tai nguyen, loi Promise & console.error/warn
   window.addEventListener('error', function (ev) {
     if (ev && ev.target && ev.target !== window && (ev.target.src || ev.target.href)) {
       record('RES_ERR', 'Lỗi tải tài nguyên: ' + (ev.target.tagName || '') + ' ' + (ev.target.src || ev.target.href));
@@ -506,14 +654,14 @@ var S16FlightLog = (function () {
     }
     record('JS_ERR', (ev && ev.message) || 'Unknown JS error', {
       file: (ev && ev.filename) || '', line: (ev && ev.lineno) || 0, col: (ev && ev.colno) || 0,
-      stack: (ev && ev.error && ev.error.stack) ? String(ev.error.stack).substring(0, 300) : ''
+      stack: (ev && ev.error && ev.error.stack) ? String(ev.error.stack).substring(0, 260) : ''
     });
   }, true);
 
   window.addEventListener('unhandledrejection', function (ev) {
     var r = ev && ev.reason;
     record('PROMISE_ERR', (r && r.message) ? r.message : String(r || 'Unhandled rejection'), {
-      stack: (r && r.stack) ? String(r.stack).substring(0, 300) : ''
+      stack: (r && r.stack) ? String(r.stack).substring(0, 260) : ''
     });
   });
 
@@ -529,6 +677,10 @@ var S16FlightLog = (function () {
     };
   }
 
+  document.addEventListener('visibilitychange', function () { if (document.hidden && errQueue.length) flushErrorsNow(true); });
+  window.addEventListener('pagehide', function () { if (errQueue.length) flushErrorsNow(true); });
+  if (errQueue.length) setTimeout(function () { flushErrorsNow(false); }, 4000);
+
   record('BOOT', 'S16 Flight Recorder khởi động', { url: window.location.href, vp: window.innerWidth + 'x' + window.innerHeight });
 
   function getErrorCount() {
@@ -538,93 +690,61 @@ var S16FlightLog = (function () {
   }
 
   function buildFullReportText() {
-    var cfg = (typeof S16_CONFIG !== 'undefined') ? S16_CONFIG : {};
-    var st = (typeof AppState !== 'undefined') ? AppState : {};
-    var adm = (typeof AdminState !== 'undefined') ? AdminState : {};
-    var beta = (typeof BetaState !== 'undefined') ? BetaState : {};
-    var lines = [];
-    lines.push('========================================================================');
-    lines.push('S16 FULL DIAGNOSTIC FLIGHT LOG (BLACK-BOX REPORT)');
-    lines.push('========================================================================');
-    lines.push('Thoi gian xuat : ' + new Date().toLocaleString('vi-VN'));
-    lines.push('Build / Ver    : ' + (cfg.BUILD_ID || '?') + ' | ' + (cfg.CLIENT_VERSION || '?') + ' | ENV=' + (cfg.ENV_MODE || '?'));
-    lines.push('URL            : ' + window.location.href);
-    lines.push('Khoi / TK / Tab: Grade=' + (st.grade || '?') + ' | User=' + (st.studentId || '?') + ' | Screen=' + (st.screen || '?') + ' | AdminTab=' + (adm.tab || '-'));
-    lines.push('Thiet bi       : Viewport=' + window.innerWidth + 'x' + window.innerHeight + ' | DPR=' + (window.devicePixelRatio || 1) + ' | Online=' + navigator.onLine + ' | Lite=' + (!!st.liteMode));
-    lines.push('Epoch / Season : Epoch=' + (localStorage.getItem('s16_epoch_boot') || '?') + ' | Season=' + (st.seasonId || '?') + ' | Fleet=' + (st.fleetStatus || '?'));
-    lines.push('UserAgent      : ' + (navigator.userAgent || ''));
-    lines.push('');
-
-    // Phan 2: Tat ca loi phat hien
+    var cfg = (typeof S16_CONFIG !== 'undefined') ? S16_CONFIG : {}, st = (typeof AppState !== 'undefined') ? AppState : {};
+    var adm = (typeof AdminState !== 'undefined') ? AdminState : {}, beta = (typeof BetaState !== 'undefined') ? BetaState : {};
+    var lines = [
+      '========================================================================',
+      'S16 FULL DIAGNOSTIC FLIGHT LOG (BLACK-BOX REPORT)',
+      '========================================================================',
+      'Thoi gian xuat : ' + new Date().toLocaleString('vi-VN'),
+      'Build / Ver    : ' + (cfg.BUILD_ID || '?') + ' | ' + (cfg.CLIENT_VERSION || '?') + ' | ENV=' + (cfg.ENV_MODE || '?'),
+      'URL            : ' + window.location.href,
+      'Khoi / TK / Tab: Grade=' + (st.grade || '?') + ' | User=' + (st.studentId || '?') + ' | Screen=' + (st.screen || '?') + ' | AdminTab=' + (adm.tab || '-'),
+      'Thiet bi       : Viewport=' + window.innerWidth + 'x' + window.innerHeight + ' | DPR=' + (window.devicePixelRatio || 1) + ' | Online=' + navigator.onLine + ' | Lite=' + (!!st.liteMode),
+      'Hang doi loi   : ' + errQueue.length + ' loi dang cho ACK-Purge', ''
+    ];
     var errs = entries.filter(function (e) { return e.c.indexOf('ERR') > -1 || e.c === 'CONSOLE_WARN'; });
-    lines.push('------------------------------------------------------------------------');
-    lines.push('[1] TONG HOP LOI & CANH BAO PHAT HIEN (' + errs.length + ' MUC)');
-    lines.push('------------------------------------------------------------------------');
+    lines.push('[1] TONG HOP LOI & CANH BAO PHIEN NAY (' + errs.length + ' MUC)');
     if (!errs.length) lines.push('Khong ghi nhan loi JS/API/Render nao trong phien nay.');
     errs.forEach(function (e, i) { lines.push((i + 1) + '. [' + e.t + '] [' + e.c + '] ' + e.m + (e.d ? (' | ' + e.d) : '')); });
     lines.push('');
-
-    // Phan 3: Ket qua Lab 48 Kich ban
     if (adm.simResult && adm.simResult.steps && adm.simResult.steps.length) {
-      var sr = adm.simResult, fails = sr.steps.filter(function (x) { return !x.ok; });
-      lines.push('------------------------------------------------------------------------');
-      lines.push('[2] KET QUA LAB 48 KICH BAN: ' + sr.passed + '/' + sr.total + ' DAT | ' + fails.length + ' LOI (' + Math.round((sr.durationMs || 0) / 1000) + 's)');
-      lines.push('------------------------------------------------------------------------');
-      if (fails.length) {
-        lines.push('>>> CAC KICH BAN BI LOI:');
-        fails.forEach(function (s) { lines.push('  [LOI] [' + s.actor + '] ' + s.name + ' => ' + s.result); });
-        lines.push('');
-      }
+      var sr = adm.simResult;
+      lines.push('[2] KET QUA LAB 48: ' + sr.passed + '/' + sr.total + ' DAT (' + Math.round((sr.durationMs || 0) / 1000) + 's)');
       sr.steps.forEach(function (s, idx) { lines.push((idx + 1) + '. [' + (s.ok ? 'DAT' : 'LOI') + '] [' + s.actor + '] ' + s.name + ' => ' + s.result); });
       lines.push('');
     }
-
-    // Phan 4: Smoke Test 8 & Do phu Beta 16
-    lines.push('------------------------------------------------------------------------');
     if (adm.p1Result && adm.p1Result.checks) {
-      lines.push('[3] HOP LOG #1 — SMOKE TEST LOI 8 MUC: ' + adm.p1Result.passed + '/' + adm.p1Result.total + ' DAT (' + adm.p1Result.durationMs + 'ms)');
-      lines.push('------------------------------------------------------------------------');
+      lines.push('[3] SMOKE TEST 8 MUC: ' + adm.p1Result.passed + '/' + adm.p1Result.total + ' DAT');
       adm.p1Result.checks.forEach(function (c) { lines.push('[' + (c.ok ? 'DAT' : 'LOI') + '] ' + c.name + ' => ' + c.detail); });
-    } else {
-      lines.push('[3] HOP LOG #1 — SMOKE TEST LOI 8 MUC: (Chua chay trong phien nay)');
-      lines.push('------------------------------------------------------------------------');
+      lines.push('');
     }
-    lines.push('');
     if (beta.coverage && beta.coverage.items) {
-      lines.push('------------------------------------------------------------------------');
-      lines.push('[4] DO PHU BETA 16 HANG MUC (KHOI ' + beta.coverage.grade + '): ' + beta.coverage.coveredCount + '/' + beta.coverage.total + ' (' + beta.coverage.pct + '%)');
-      lines.push('------------------------------------------------------------------------');
+      lines.push('[4] DO PHU BETA 16 (KHOI ' + beta.coverage.grade + '): ' + beta.coverage.coveredCount + '/' + beta.coverage.total);
       beta.coverage.items.forEach(function (it) { lines.push(it.id + '. [' + (it.done ? (it.autoOk ? 'AUTO_PASS' : 'MANUAL_OK') : 'PENDING') + '] ' + it.name); });
       lines.push('');
     }
-
-    // Phan 5: Toan bo dong su kien chay ngam & tuong tac
-    lines.push('------------------------------------------------------------------------');
-    lines.push('[5] NHAT KY TOAN BO SU KIEN & API CHAY NGAM (' + entries.length + ' DONG GAN NHAT)');
-    lines.push('------------------------------------------------------------------------');
+    lines.push('[5] NHAT KY SU KIEN & API CHAY NGAM (' + entries.length + ' DONG)');
     entries.forEach(function (e) { lines.push('[' + e.t + '] [' + e.c + '] ' + e.m + (e.d ? (' | ' + e.d) : '')); });
     return lines.join('\n');
   }
 
   function downloadTxt() {
-    var txt = buildFullReportText();
-    var d = new Date();
+    var txt = buildFullReportText(), d = new Date();
     var stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '_' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + String(d.getSeconds()).padStart(2, '0');
     var fname = 'S16_FULL_LOG_' + stamp + '.txt';
     try {
-      var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
+      var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = fname; a.style.display = 'none';
       document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
-      if (typeof AppUI !== 'undefined' && AppUI.toast) AppUI.toast('Đã tải tệp ' + fname + ' (' + Math.round(txt.length / 1024) + ' KB)! Gửi tệp này cho AI để soi lỗi chuẩn 100%!');
+      if (typeof AppUI !== 'undefined' && AppUI.toast) AppUI.toast('Đã tải tệp ' + fname + ' (' + Math.round(txt.length / 1024) + ' KB)!');
     } catch (e) {
-      if (typeof copyPlainText === 'function') copyPlainText(txt, 'Trình duyệt chặn tải file — Đã copy toàn bộ Log vào khay nhớ tạm!');
+      if (typeof copyPlainText === 'function') copyPlainText(txt, 'Đã copy toàn bộ Log vào khay nhớ tạm!');
     }
   }
 
-  return { record: record, getErrorCount: getErrorCount, buildFullReportText: buildFullReportText, downloadTxt: downloadTxt };
+  return { record: record, getErrorCount: getErrorCount, getPendingQueueCount: function () { return errQueue.length; }, flushErrorsNow: flushErrorsNow, buildFullReportText: buildFullReportText, downloadTxt: downloadTxt };
 })();
 
 
@@ -637,8 +757,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.14.3-STRICT',
-  BUILD_ID: 'BLD-20261225-S16-V14.3-STRICT'
+  CLIENT_VERSION: 'V16.15.2-PURE',
+  BUILD_ID: 'BLD-20261226-S16-V15.2-PURE'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -834,7 +954,7 @@ var ApiClient = (function () {
     var url = getApiUrl();
     if (!url) throw new Error('Chưa gắn đường link Master Brain (/exec)! Hãy bấm nút Cài Đặt Link API ở góc trên.');
     var p = Object.assign({ mode: mode, grade: AppState.grade || 'SANDBOX', _t: Date.now() }, params || {});
-    if (AppState.adminToken && (mode === 'adminAction' || mode === 'penaltyAction' || mode === 'betaAction' || mode === 'vaultAction' || mode === 'runPhase1SmokeTest')) p.adminToken = AppState.adminToken;
+    if (AppState.adminToken && (mode === 'adminAction' || mode === 'penaltyAction' || mode === 'betaAction' || mode === 'vaultAction' || mode === 'telemetryAction' || mode === 'runPhase1SmokeTest')) p.adminToken = AppState.adminToken;
     var qs = Object.keys(p).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]); }).join('&');
     var ctrl = new AbortController(), t0 = Date.now(), tid = setTimeout(function () { ctrl.abort(); }, timeoutMs || 22000);
     try {
@@ -845,13 +965,13 @@ var ApiClient = (function () {
       if (typeof S16FlightLog !== 'undefined') S16FlightLog.record(data && data.status === 'error' ? 'API_ERR' : 'API_GET', mode + (p.cmd ? ':' + p.cmd : '') + ' (' + (Date.now() - t0) + 'ms)', { g: p.grade, st: data && data.status, msg: data && data.message });
       checkVer(data);
       return data;
-    } catch (e) { clearTimeout(tid); if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('API_ERR', 'GET ' + mode + ' FAIL (' + (Date.now() - t0) + 'ms)', e && e.message); throw e; }
+    } catch (e) { clearTimeout(tid); if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('NET_ERR', 'GET ' + mode + ' FAIL (' + (Date.now() - t0) + 'ms)', e && e.message); throw e; }
   }
   async function post(payload, timeoutMs) {
     var url = getApiUrl();
     if (!url) throw new Error('Chưa gắn đường link Master Brain (/exec)!');
     var body = Object.assign({ grade: AppState.grade || 'SANDBOX' }, payload || {});
-    if (AppState.adminToken && (body.mode === 'adminAction' || body.mode === 'penaltyAction' || body.mode === 'simAction' || body.mode === 'deployAction' || body.mode === 'betaAction' || body.mode === 'vaultAction')) body.adminToken = AppState.adminToken;
+    if (AppState.adminToken && (body.mode === 'adminAction' || body.mode === 'penaltyAction' || body.mode === 'simAction' || body.mode === 'deployAction' || body.mode === 'betaAction' || body.mode === 'vaultAction' || (body.mode === 'telemetryAction' && body.cmd !== 'ingestBatch'))) body.adminToken = AppState.adminToken;
     var ctrl = new AbortController(), t0 = Date.now(), tid = setTimeout(function () { ctrl.abort(); }, timeoutMs || 25000);
     try {
       var resp = await fetch(url, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctrl.signal });
@@ -861,7 +981,7 @@ var ApiClient = (function () {
       if (typeof S16FlightLog !== 'undefined') S16FlightLog.record(data && data.status === 'error' ? 'API_ERR' : 'API_POST', (body.mode || '') + ':' + (body.cmd || body.action || '') + ' (' + (Date.now() - t0) + 'ms)', { g: body.grade, st: data && data.status, msg: data && data.message });
       checkVer(data);
       return data;
-    } catch (e) { clearTimeout(tid); if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('API_ERR', 'POST ' + (body.mode || '') + ':' + (body.cmd || body.action || '') + ' FAIL (' + (Date.now() - t0) + 'ms)', e && e.message); throw e; }
+    } catch (e) { clearTimeout(tid); if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('NET_ERR', 'POST ' + (body.mode || '') + ':' + (body.cmd || body.action || '') + ' FAIL (' + (Date.now() - t0) + 'ms)', e && e.message); throw e; }
   }
   return { get: get, post: post };
 })();
@@ -1202,6 +1322,7 @@ function goScreen(name) {
     return;
   }
   if (typeof clearExamTimer === 'function') clearExamTimer();
+  if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('SCREEN', name);
   AppState.screen = name;
   renderCurrentScreen();
 }
@@ -1652,7 +1773,7 @@ function startExamEngine(opts) {
   AppState.exam = {
     mode: opts.mode || 'test', subj: opts.subj || 'vocab', unitPart: opts.unitPart || 'Sổ Đen',
     isOfficial: !!opts.isOfficial, isSpy: !!opts.isSpy, isReviewOnly: !!opts.isReviewOnly, healNoLoss: !!opts.healNoLoss, usePhao: !!opts.usePhao,
-    reviewedAll: !!opts.reviewedAll, useKimChung: !!opts.useKimChung, useTrangNguyen: !!opts.useTrangNguyen, hasComboSave: !!opts.hasComboSave, usedComboSave: false,
+    useKimChung: !!opts.useKimChung, useTrangNguyen: !!opts.useTrangNguyen, hasComboSave: !!opts.hasComboSave, usedComboSave: false,
     timeBoostUsed: 0, eyeLeft: 0, usedEyeSpell: false, loupeUsed: 0, lostCombo: 0,
     qs: list, idx: 0, correct: 0, wrong: 0, combo: 0, maxCombo: 0, tabWarns: 0, lastWarnMsg: '',
     errorEntries: [], fixedKeys: [], wrongKeys: [], details: [],
@@ -1806,7 +1927,7 @@ async function finishExamSession(isSurrender) {
   } : (ex.mode === 'revenge') ? {
     mode: 'studyAction', action: 'submitRevenge', studentId: AppState.studentId, txId: 'REV_' + AppState.studentId + '_' + ex.startMs,
     fixedKeys: ex.fixedKeys, wrongKeys: ex.wrongKeys, durationSec: durSec, tabWarnings: ex.tabWarns, surrender: !!isSurrender,
-    reviewedAll: ex.reviewedAll, usePhao: ex.usePhao, useKimChung: ex.useKimChung, usedEyeSpell: ex.usedEyeSpell, timeBoostUsed: ex.timeBoostUsed, loupeUsed: ex.loupeUsed || 0, equipComboRev: !!ex.equipComboRev
+    usePhao: ex.usePhao, useKimChung: ex.useKimChung, usedEyeSpell: ex.usedEyeSpell, timeBoostUsed: ex.timeBoostUsed, loupeUsed: ex.loupeUsed || 0, equipComboRev: !!ex.equipComboRev
   } : {
     mode: 'studyAction', action: 'submitTest', studentId: AppState.studentId, txId: 'TST_' + AppState.studentId + '_' + ex.startMs,
     subject: ex.subj, unitPart: ex.unitPart, isOfficial: ex.isOfficial, totalCount: ex.qs.length, correctCount: ex.correct,
@@ -1979,6 +2100,211 @@ async function openPreTestOrFlashcard(unit, part) {
 
 
 // =========================================================================
+// FILE: js_balo_vltk.js | DU AN: TRA BAI CHUA LANH S16 (V16.15.2-PURE)
+// MO TA: Balo 2 Ngan kieu Grid Vo Lam Truyen Ky (VLTK) tich hop 26 Icon WebP
+//        Phap Bao & Bua Ngu Hanh (Kim-Moc-Thuy-Hoa-Tho):
+//        - Ngan 1: Luoi o vuong co vien Ngu Hanh + Khung Soi Do ben phai +
+//          Loc nhanh + Sang dong bo 3 Bo Combo + Tach rieng nut Ban an toan.
+//        - Ngan 2: Kho Ruong & Chia (3 Ruong WebP + Chia Hoang Gia) + 3 thanh
+//          tien do kiem Ruong + Mo Ruong truc tiep ngay trong Balo!
+// =========================================================================
+
+var ITEM_ICON_MAP_S16 = {
+  ITM1: { img: 'it_itm1', el: 'study', elLbl: 'Học Tập', grp: 'STUDY', fb: '🔮', combo: 'C_TEN' },
+  ITM2: { img: 'it_itm2', el: 'study', elLbl: 'Học Tập', grp: 'STUDY', fb: '🍵', combo: '' },
+  ITM3: { img: 'it_itm3', el: 'study', elLbl: 'Học Tập', grp: 'STUDY', fb: '🛡️', combo: 'C_REV' },
+  ITM4: { img: 'it_itm4', el: 'thuy', elLbl: 'Học Tập', grp: 'STUDY', fb: '❄️', combo: '' },
+  ITM5: { img: 'it_itm5', el: 'royal', elLbl: 'Hoàng Gia', grp: 'STUDY', fb: '📜', combo: '' },
+  LOUPE: { img: 'it_loupe', el: 'study', elLbl: 'Học Tập', grp: 'STUDY', fb: '🔍', combo: 'C_REV' },
+  STREAK: { img: 'it_streak', el: 'hoa', elLbl: 'Chuyên Cần', grp: 'STUDY', fb: '🩹', combo: '' },
+  KEY_ROYAL: { img: 'it_key_royal', el: 'kim', elLbl: 'Hoàng Gia', grp: 'CHEST', fb: '🗝️', combo: '' },
+  SP_KIM1: { img: 'it_sp_kim1', el: 'kim', elLbl: 'Hành KIM', grp: 'PVP', fb: '🗡️', combo: '' },
+  SP_KIM2: { img: 'it_sp_kim2', el: 'kim', elLbl: 'Hành KIM', grp: 'PVP', fb: '⚡', combo: 'C_PVP' },
+  SP_KIM3: { img: 'it_sp_kim3', el: 'kim', elLbl: 'Hành KIM', grp: 'STUDY', fb: '🏅', combo: 'C_TEN' },
+  SP_MOC1: { img: 'it_sp_moc1', el: 'moc', elLbl: 'Hành MỘC', grp: 'PVP', fb: '🌿', combo: '' },
+  SP_MOC2: { img: 'it_sp_moc2', el: 'moc', elLbl: 'Hành MỘC', grp: 'PVP', fb: '💚', combo: '' },
+  SP_MOC3: { img: 'it_sp_moc3', el: 'moc', elLbl: 'Hành MỘC', grp: 'PVP', fb: '🔓', combo: '' },
+  SP_THUY1: { img: 'it_sp_thuy1', el: 'thuy', elLbl: 'Hành THỦY', grp: 'PVP', fb: '🪞', combo: '' },
+  SP_THUY2: { img: 'it_sp_thuy2', el: 'thuy', elLbl: 'Hành THỦY', grp: 'STUDY', fb: '👁️', combo: 'C_REV' },
+  SP_THUY3: { img: 'it_sp_thuy3', el: 'thuy', elLbl: 'Hành THỦY', grp: 'PVP', fb: '❄️', combo: '' },
+  SP_HOA1: { img: 'it_sp_hoa1', el: 'hoa', elLbl: 'Hành HỎA', grp: 'PVP', fb: '⚔️', combo: '' },
+  SP_HOA2: { img: 'it_sp_hoa2', el: 'hoa', elLbl: 'Hành HỎA', grp: 'STUDY', fb: '🔥', combo: 'C_TEN' },
+  SP_HOA3: { img: 'it_sp_hoa3', el: 'hoa', elLbl: 'Hành HỎA', grp: 'PVP', fb: '📢', combo: '' },
+  SP_THO1: { img: 'it_sp_tho1', el: 'tho', elLbl: 'Hành THỔ', grp: 'PVP', fb: '🪨', combo: '' },
+  SP_THO2: { img: 'it_sp_tho2', el: 'tho', elLbl: 'Hành THỔ', grp: 'PVP', fb: '🎭', combo: '' },
+  SP_THO3: { img: 'it_sp_tho3', el: 'tho', elLbl: 'Hành THỔ', grp: 'STUDY', fb: '⏳', combo: '' },
+  PEACE_1D: { img: 'it_peace_shield', el: 'royal', elLbl: 'Hộ Mệnh', grp: 'PVP', fb: '🧿', combo: '' },
+  PEACE_3D: { img: 'it_peace_shield', el: 'royal', elLbl: 'Hộ Mệnh', grp: 'PVP', fb: '🧿', combo: 'C_PVP' },
+  PEACE_7D: { img: 'it_peace_shield', el: 'royal', elLbl: 'Hộ Mệnh', grp: 'PVP', fb: '🧿', combo: 'C_PVP' },
+  PEACE_14D: { img: 'it_vip_royal', el: 'royal', elLbl: 'Chí Tôn', grp: 'PVP', fb: '👑', combo: 'C_PVP' },
+  SP_DAIXA: { img: 'it_vip_royal', el: 'royal', elLbl: 'Hoàng Gia', grp: 'STUDY', fb: '👑', combo: '' },
+  SP_REFLECT7D: { img: 'it_sp_kim2', el: 'kim', elLbl: 'Hành KIM', grp: 'PVP', fb: '👑', combo: 'C_PVP' },
+  SP_BREAK: { img: 'it_sp_break', el: 'hoa', elLbl: 'Phá Giáp', grp: 'PVP', fb: '🚀', combo: '' },
+  TET_PA: { img: 'it_peace_shield', el: 'royal', elLbl: 'Tết Limited', grp: 'PVP', fb: '🛡️', combo: '' },
+  VIP1: { img: 'it_vip_royal', el: 'royal', elLbl: 'VIP 1', grp: 'ROYAL', fb: '🥉', combo: '' },
+  VIP2: { img: 'it_vip_royal', el: 'royal', elLbl: 'VIP 2', grp: 'ROYAL', fb: '🥈', combo: '' },
+  VIP3: { img: 'it_vip_royal', el: 'royal', elLbl: 'VIP 3', grp: 'ROYAL', fb: '👑', combo: '' }
+};
+
+function s16ItemIconHtml(itemId, cls) {
+  var m = ITEM_ICON_MAP_S16[String(itemId || '').toUpperCase()];
+  if (!m) return '';
+  return (typeof s16ArtImg === 'function')
+    ? s16ArtImg(m.img, cls || 'mkt-ic-img', itemId, m.fb)
+    : ('<span>' + m.fb + '</span>');
+}
+
+var BaloVltkState = { tab: 'items', filter: 'ALL', selectedId: '' };
+
+function getBaloCatalog_() {
+  return (typeof BASIC_ITEMS_S16 !== 'undefined' ? BASIC_ITEMS_S16 : [])
+    .concat((typeof SPELLS_15_S16 !== 'undefined' ? SPELLS_15_S16 : []).filter(function (s) { return s.mode === 'BALO'; }))
+    .concat([
+      { id: 'LOUPE', comboTag: '⚖️ Bộ Khắc Tinh', name: 'Kính Lúp Học Giả', costKey: 'LOUPE_COST', desc: 'Mở gợi ý 2 chữ cái đầu + loa trong Tự Luyện & Hình Bộ.' },
+      { id: 'STREAK', name: 'Bùa Vá Chuỗi Ngày', costKey: 'STREAK_FIX_COST', desc: 'Cứu chuỗi chuyên cần khi lỡ quên học 1 ngày.' }
+    ]);
+}
+
+function openBaloVltkModal(optTab) {
+  AppState.inMarketModal = false;
+  if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { renderPreviewLockedBaloModal(); return; }
+  if (optTab) BaloVltkState.tab = optTab;
+  var inv = (AppState.profile && AppState.profile.inventory) || {}, pv = AppState.pvpState || {};
+  var cSt = (typeof getChestStateFE_ === 'function') ? getChestStateFE_(pv) : { daily: 0, dailyCap: 5, quest: 0, questCap: 3, keys: 0, streak: 0, l1HighStreak: 0, revFixWk: 0 };
+  var allMeta = getBaloCatalog_(), ownedList = [], totItems = 0;
+  allMeta.forEach(function (it) {
+    var qty = parseInt(inv[it.id], 10) || 0;
+    if (qty > 0) {
+      totItems += qty;
+      var ic = ITEM_ICON_MAP_S16[it.id] || { img: 'it_itm1', el: 'study', elLbl: 'Vật Phẩm', grp: 'STUDY', fb: '🎒', combo: '' };
+      ownedList.push(Object.assign({}, it, { qty: qty, ic: ic }));
+    }
+  });
+  var chestTot = (cSt.daily || 0) + (cSt.quest || 0) + (cSt.keys || 0);
+  var tab = BaloVltkState.tab || 'items';
+
+  var vipB = (typeof getClientVipInfo === 'function') ? getClientVipInfo() : { active: false };
+  var topStrip = (vipB.active ? ('<div class="neo-card" style="background:#fef08a;color:#111;padding:8px 11px;font-size:12px;font-weight:900;margin-bottom:8px;">' + vipB.label + ' • Giảm -' + vipB.discPct + '% Chợ Đen (Còn ' + vipB.daysLeft + ' ngày)</div>') : '') +
+    ((parseInt(inv._nickSwapCredit, 10) || 0) > 0 ? '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;"><b style="font-size:12px;color:#991b1b;">🔄 Phiếu Đổi Ngang: ' + fmtGold(inv._nickSwapCredit) + 'V</b><button class="btn btn-sm btn-red" data-act="openNickSwap">ĐỔI NGAY</button></div>' : '');
+
+  var tabsHtml = '<div class="vltk-tabs">' +
+    '<button class="btn btn-sm ' + (tab === 'items' ? 'btn-purple' : 'btn-dark') + '" data-act="baloTab" data-tab="items">🎒 NGĂN 1: PHÁP BẢO &amp; BÙA (' + totItems + ')</button>' +
+    '<button class="btn btn-sm ' + (tab === 'chests' ? 'btn-yellow' : 'btn-dark') + '" data-act="baloTab" data-tab="chests">🎁 NGĂN 2: RƯƠNG &amp; CHÌA (' + chestTot + ')</button>' +
+  '</div>';
+
+  var bodyHtml = '';
+  if (tab === 'items') {
+    var filt = BaloVltkState.filter || 'ALL';
+    var fBar = '<div class="vltk-filters">' +
+      [['ALL', 'Tất cả (' + ownedList.length + ')'], ['STUDY', '📚 Học Tập'], ['PVP', '⚔️ Ngũ Hành PvP'], ['COMBO', '🔥 Có Bộ Combo']].map(function (f) {
+        return '<button class="btn btn-sm ' + (filt === f[0] ? 'btn-yellow' : '') + '" data-act="baloFilt" data-f="' + f[0] + '">' + f[1] + '</button>';
+      }).join('') + '</div>';
+
+    var shown = ownedList.filter(function (x) {
+      if (filt === 'STUDY') return x.ic.grp === 'STUDY';
+      if (filt === 'PVP') return x.ic.grp === 'PVP';
+      if (filt === 'COMBO') return !!x.ic.combo;
+      return true;
+    });
+    var selObj = shown.find(function (x) { return x.id === BaloVltkState.selectedId; }) || shown[0] || null;
+    if (selObj) BaloVltkState.selectedId = selObj.id;
+    var activeCombo = selObj && selObj.ic.combo ? selObj.ic.combo : '';
+
+    if (!shown.length) {
+      bodyHtml = fBar + '<div class="neo-card" style="text-align:center;padding:24px;font-weight:800;color:var(--muted);">Ngăn này đang trống! Ghé <b>Chợ Đen</b> săn Pháp Bảo &amp; Bùa Ngũ Hành nhé.</div>';
+    } else {
+      var slotsHtml = shown.map(function (x) {
+        var isSel = selObj && selObj.id === x.id;
+        var isMate = !isSel && activeCombo && x.ic.combo === activeCombo;
+        return '<div class="vltk-slot el-' + x.ic.el + (isSel ? ' sel' : '') + (isMate ? ' combo-lit' : '') + '" data-act="baloSel" data-id="' + x.id + '" title="' + escapeHtml(x.name) + '">' +
+          (x.ic.combo ? '<span class="vltk-cb-dot" title="Thuộc Bộ Combo">★</span>' : '') +
+          s16ItemIconHtml(x.id, 'vltk-slot-img') +
+          '<span class="vltk-qty">x' + x.qty + '</span></div>';
+      }).join('');
+      // Fill minimum 8 slots for classic VLTK grid look
+      for (var pad = shown.length; pad < 8; pad++) {
+        slotsHtml += '<div class="vltk-slot" style="opacity:0.28;cursor:default;border-style:dashed;"></div>';
+      }
+
+      var baseC = getRuleNum(selObj.costKey, 1000);
+      var sellP = (typeof calcSellBackPriceFE === 'function') ? calcSellBackPriceFE(baseC) : Math.floor(baseC * 0.28);
+      var primaryBtn = '';
+      if (selObj.id === 'ITM2') primaryBtn = '<button class="btn btn-purple" style="width:100%;" data-act="useBasic" data-id="ITM2">⚡ KÍCH HOẠT LINH ĐAN (25 PHÚT)</button>';
+      else if (selObj.id === 'ITM5') primaryBtn = '<button class="btn btn-red" style="width:100%;" data-act="useBasic" data-id="ITM5">🔥 ĐỐT SỔ ĐEN (XÓA TẠM 3 TỪ)</button>';
+      else if (selObj.id === 'SP_MOC3') primaryBtn = '<button class="btn btn-green" style="width:100%;" data-act="useBaloSpell" data-id="SP_MOC3">🔓 MỞ PHÒNG PHỤC THÙ LẦN 2</button>';
+      else primaryBtn = '<div style="background:#eff6ff;border:2px dashed #2563eb;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:900;color:#1e3a8a;text-align:center;">✅ Tự động kích hoạt khi vào Phòng Thi / Hình Bộ / Võ Lâm</div>';
+
+      var inspHtml = '<div class="vltk-insp">' +
+        '<div class="vltk-insp-head">' +
+          '<div class="vltk-insp-art">' + s16ItemIconHtml(selObj.id, 'vltk-insp-img') + '</div>' +
+          '<div style="flex:1;min-width:0;">' +
+            '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px;">' +
+              '<span class="pill" style="background:#111;color:#facc15;font-size:10.5px;">' + escapeHtml(selObj.ic.elLbl) + '</span>' +
+              '<span class="pill" style="background:#dcfce7;color:#166534;font-size:10.5px;">Đang có x' + selObj.qty + '</span>' +
+              (selObj.comboTag ? '<span class="pill" style="background:#ffedd5;color:#c2410c;font-size:10.5px;">' + escapeHtml(selObj.comboTag) + '</span>' : '') +
+            '</div>' +
+            '<div style="font-size:15.5px;font-weight:900;color:#111;line-height:1.25;">' + escapeHtml(selObj.name) + '</div>' +
+          '</div></div>' +
+        '<div style="font-size:13px;font-weight:700;color:#334155;line-height:1.5;">' + escapeHtml(selObj.desc) + '</div>' +
+        primaryBtn +
+        '<div class="vltk-sell-sep">' +
+          '<span style="font-size:11px;font-weight:800;color:#64748b;">Dư không dùng hết? Bán thu hồi ~28% giá gốc:</span>' +
+          '<button class="btn btn-sm btn-yellow" data-act="sellBaloItem" data-id="' + selObj.id + '" data-name="' + escapeHtml(selObj.name) + '" data-val="' + sellP + '">💰 BÁN 1 CÁI (+' + fmtGold(sellP) + 'V)</button>' +
+        '</div></div>';
+
+      bodyHtml = fBar + '<div class="vltk-wrap"><div class="vltk-grid">' + slotsHtml + '</div>' + inspHtml + '</div>' +
+        '<div style="margin-top:10px;">' + (typeof renderComboNudgeHtml === 'function' ? renderComboNudgeHtml('balo') : '') + '</div>';
+    }
+  } else {
+    // NGAN 2: KHO RUONG & CHIA + 3 THANH TIEN DO KIEM RUONG + MO NGAY TRONG BALO
+    var gold = (AppState.profile && AppState.profile.gold) || 0;
+    var keyBase = getRuleNum('KEY_ROYAL_COST', 2000), cashV = getRuleNum('CHEST_QUEST_CASH', 200);
+    var keyPr = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(keyBase, true, true, 'KEY_ROYAL').finalPrice : keyBase;
+    var pStreak = Math.min(100, Math.round(((cSt.streak % 3) / 3) * 100));
+    var pL1 = Math.min(100, Math.round((Math.min(3, cSt.l1HighStreak || 0) / 3) * 100));
+    var pRev = Math.min(100, Math.round((Math.min(5, cSt.revFixWk || 0) / 5) * 100));
+
+    var chestCards = '<div class="grid-3" style="margin-bottom:10px;">' +
+      '<div class="neo-card" style="margin:0;background:#f0fdf4;border-color:#16a34a;text-align:center;">' +
+        (typeof s16ArtImg === 'function' ? s16ArtImg('chest_daily', 'chest-art-img', 'Rương Chuyên Cần', '🟢') : '🟢') +
+        '<div style="font-weight:900;font-size:13.5px;color:#166534;margin-top:4px;">🟢 RƯƠNG CHUYÊN CẦN</div>' +
+        '<div class="pill" style="background:#16a34a;color:#fff;margin:5px 0;">Đang giữ: ' + cSt.daily + '/' + cSt.dailyCap + '</div>' +
+        '<button class="btn btn-sm ' + (cSt.daily > 0 ? 'btn-green' : 'btn-disabled') + '" style="width:100%;" ' + (cSt.daily > 0 ? 'data-act="openDailyChest"' : 'disabled') + '>' + (cSt.daily > 0 ? '🎁 MỞ MIỄN PHÍ' : 'CHƯA CÓ RƯƠNG') + '</button></div>' +
+      '<div class="neo-card" style="margin:0;background:#fefce8;border-color:#d97706;text-align:center;">' +
+        (typeof s16ArtImg === 'function' ? s16ArtImg('chest_quest', 'chest-art-img', 'Rương Nhiệm Vụ', '🟡') : '🟡') +
+        '<div style="font-weight:900;font-size:13.5px;color:#9a3412;margin-top:4px;">🟡 RƯƠNG NHIỆM VỤ</div>' +
+        '<div class="pill" style="background:#eab308;color:#111;margin:5px 0;">Đang giữ: ' + cSt.quest + '/' + cSt.questCap + '</div>' +
+        '<button class="btn btn-sm ' + (cSt.quest > 0 ? 'btn-yellow' : 'btn-disabled') + '" style="width:100%;margin-bottom:4px;" ' + (cSt.quest > 0 ? 'data-act="openQuestChestKey"' : 'disabled') + '>' + (cSt.quest < 1 ? 'CHƯA CÓ RƯƠNG' : (cSt.keys > 0 ? '🗝️ DÙNG CHÌA MỞ' : ('🗝️ MUA CHÌA (' + fmtGold(keyPr) + 'V) & MỞ'))) + '</button>' +
+        (cSt.quest > 0 ? '<button class="btn btn-sm" style="width:100%;font-size:11px;padding:4px;" data-act="openQuestChestCash">♻️ Đổi nhanh (+' + fmtGold(cashV) + 'V)</button>' : '') + '</div>' +
+      '<div class="neo-card" style="margin:0;background:#faf5ff;border-color:#7c3aed;text-align:center;">' +
+        s16ItemIconHtml('KEY_ROYAL', 'chest-art-img') +
+        '<div style="font-weight:900;font-size:13.5px;color:#581c87;margin-top:4px;">🗝️ CHÌA HOÀNG GIA</div>' +
+        '<div class="pill" style="background:#7c3aed;color:#fef08a;margin:5px 0;">Đang giữ: x' + cSt.keys + '</div>' +
+        '<button class="btn btn-sm ' + (gold < keyPr ? 'btn-disabled' : 'btn-purple') + '" style="width:100%;margin-bottom:4px;" data-act="buyRoyalKey">+ MUA CHÌA (' + fmtGold(keyPr) + 'V)</button>' +
+        '<button class="btn btn-sm btn-dark" style="width:100%;font-size:11px;padding:4px;" data-act="openMarketTab" data-tab="lottery">👑 SANG RƯƠNG VIP</button></div>' +
+    '</div>';
+
+    var progHtml = '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;margin-bottom:0;">' +
+      '<div style="font-weight:900;font-size:13px;color:#1e3a8a;margin-bottom:7px;">📊 3 THANH TIẾN ĐỘ KIẾM RƯƠNG MIỄN PHÍ</div>' +
+      '<div class="vltk-prog-row"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;"><span>🟢 1. Rương Chuyên Cần (Hôm nay: ' + (cSt.dailyGot ? '✅ Đã nhận' : 'Chưa học') + ')</span><span>Chuỗi: ' + (cSt.streak || 0) + ' ngày</span></div><div class="vltk-prog-track"><div class="vltk-prog-fill" style="width:' + (cSt.dailyGot ? Math.max(34, pStreak) : pStreak) + '%;"></div></div></div>' +
+      '<div class="vltk-prog-row"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;"><span>🟡 2. Rương Nhiệm Vụ — 3 bài Thi L1 đạt &ge; 9.0đ</span><span>' + (cSt.l1HighStreak || 0) + '/3 bài</span></div><div class="vltk-prog-track"><div class="vltk-prog-fill" style="width:' + pL1 + '%;background:linear-gradient(90deg,#d97706,#facc15);"></div></div></div>' +
+      '<div class="vltk-prog-row" style="margin-bottom:0;"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;"><span>🟡 3. Rương Nhiệm Vụ — Diệt 5 từ Hình Bộ trong tuần</span><span>' + (cSt.revFixWk || 0) + '/5 từ</span></div><div class="vltk-prog-track"><div class="vltk-prog-fill" style="width:' + pRev + '%;background:linear-gradient(90deg,#7c3aed,#c084fc);"></div></div></div>' +
+    '</div>';
+    bodyHtml = chestCards + progHtml;
+  }
+
+  AppUI.openModal('🎒 BALO HÀNH TRANG VLTK (' + totItems + ' PHÁP BẢO · ' + ((cSt.daily || 0) + (cSt.quest || 0)) + ' RƯƠNG)', topStrip + tabsHtml + bodyHtml, '#581c87', '#fef08a', '<button class="btn btn-sm btn-yellow" data-act="openMarket">🏪 SANG CHỢ ĐEN MUA THÊM</button>');
+}
+
+function handleBaloVltkClick(act, el) {
+  if (act === 'baloTab') { BaloVltkState.tab = el.getAttribute('data-tab') || 'items'; openBaloVltkModal(); return true; }
+  if (act === 'baloFilt') { BaloVltkState.filter = el.getAttribute('data-f') || 'ALL'; BaloVltkState.selectedId = ''; openBaloVltkModal(); return true; }
+  if (act === 'baloSel') { BaloVltkState.selectedId = el.getAttribute('data-id') || ''; openBaloVltkModal(); return true; }
+  return false;
+}
+
+
+// =========================================================================
 // FILE: js_market_pvp.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8.3)
 // MO TA: Hinh Bo (So Den + Quick Flashcard + 0 mat mau), Balo Hanh Trang,
 //        Cho Den 4 Tab (Dan Duoc, 15 Bua Ngu Hanh 5 he + So Muc Tieu khong dau,
@@ -2091,7 +2417,6 @@ async function launchRevengeFromBB() {
   if (!bb.length) { AppUI.toast('Sổ Đen đang sạch!'); return; }
   if (String(p0.lastRevenge || '').trim() === todayVnIsoFE_() && !(parseInt(inv0._unlockRevenge, 10) > 0)) { AppUI.toast('Hôm nay bạn đã Phục Thù rồi! Quay lại ngày mai nhé.'); return; }
   var rl = AppState.rules || {}, gold = (AppState.profile && AppState.profile.gold) || 0, inv = (AppState.profile && AppState.profile.inventory) || {};
-  var reviewedAll = bb.every(function (w) { return !!AppState.quickReviewed[w.split('::')[0].replace(/[\*~]/g, '').replace(/\s+/g, ' ').trim().toLowerCase()]; });
   var hasRescue = !!(AppState.pvpState && AppState.pvpState.activeBuffs && AppState.pvpState.activeBuffs.rescueBuff);
   var healNoLoss = (Number(rl.HEAL_NO_LOSS_ON) !== 0 && gold <= (parseFloat(rl.HEAL_NO_LOSS_BELOW) || 0)) || hasRescue;
   var equipComboRev = !!(document.getElementById('chkRevCombo') && document.getElementById('chkRevCombo').checked);
@@ -2104,36 +2429,12 @@ async function launchRevengeFromBB() {
   }
   var qs = bb.map(function (w) { var p = String(w).split('::'); return { vn: p[0] || '', en: p[1] || '', meaning: p[2] || '', type: p[3] || 'vocab' }; }).filter(function (x) { return x.vn && x.en; });
   AppUI.closeModal();
-  startExamEngine({ mode: 'revenge', subj: 'revenge', unitPart: 'Sổ Đen', qs: qs, healNoLoss: healNoLoss, usePhao: usePhao, reviewedAll: reviewedAll, useKimChung: useKC, equipComboRev: equipComboRev });
+  startExamEngine({ mode: 'revenge', subj: 'revenge', unitPart: 'Sổ Đen', qs: qs, healNoLoss: healNoLoss, usePhao: usePhao, useKimChung: useKC, equipComboRev: equipComboRev });
 }
 
-// 2. BALO HANH TRANG (CO TONG SO VAT PHAM + NUT BAN LAI CHONG DAU CO)
-function openBaloModal() {
-  AppState.inMarketModal = false;
-  if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { renderPreviewLockedBaloModal(); return; }
-  var inv = (AppState.profile && AppState.profile.inventory) || {}, cards = [];
-  var allMeta = BASIC_ITEMS_S16.concat(SPELLS_15_S16.filter(function (s) { return s.mode === 'BALO'; })).concat([
-    { id: 'LOUPE', comboTag: '⚖️ Bộ Khắc Tinh', name: '🔍 Kính Lúp Học Giả', costKey: 'LOUPE_COST', desc: 'Tự hiện nút gợi ý 2 chữ đầu + loa khi vào Tự Luyện & Hình Bộ.' },
-    { id: 'STREAK', name: '🩹 Bùa Vá Chuỗi Ngày', costKey: 'STREAK_FIX_COST', desc: 'Cứu chuỗi chuyên cần khi lỡ quên 1 ngày.' }
-  ]);
-  var totCnt = 0;
-  allMeta.forEach(function (it) {
-    var qty = parseInt(inv[it.id], 10) || 0; if (qty <= 0) return;
-    totCnt += qty;
-    var baseC = getRuleNum(it.costKey, 1000), sellP = (typeof calcSellBackPriceFE === 'function') ? calcSellBackPriceFE(baseC) : Math.floor(baseC * 0.32);
-    var actBtn = '';
-    if (it.id === 'ITM2') actBtn = '<button class="btn btn-sm btn-purple" data-act="useBasic" data-id="ITM2">KÍCH HOẠT</button>';
-    else if (it.id === 'ITM5') actBtn = '<button class="btn btn-sm btn-red" data-act="useBasic" data-id="ITM5">ĐỐT SỔ ĐEN</button>';
-    else if (it.id === 'SP_MOC3') actBtn = '<button class="btn btn-sm btn-green" data-act="useBaloSpell" data-id="SP_MOC3">MỞ PHỤC THÙ L2</button>';
-    else actBtn = '<span style="font-size:10px;font-weight:800;color:var(--blue);white-space:nowrap;">Tự dùng khi thi</span>';
-    var sellBtn = '<button class="btn btn-sm btn-yellow" style="white-space:nowrap;" data-act="sellBaloItem" data-id="' + it.id + '" data-name="' + escapeHtml(it.name) + '" data-val="' + sellP + '">💰 BÁN (+' + fmtGold(sellP) + 'V)</button>';
-    cards.push('<div class="neo-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;flex-wrap:wrap;"><div style="flex:1;min-width:170px;"><b>' + escapeHtml(it.name) + ' <span class="pill" style="background:#facc15;color:#111;font-size:11px;">x' + qty + '</span></b><div style="font-size:11px;color:var(--muted);margin-top:2px;">' + escapeHtml(it.desc) + '</div></div><div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">' + actBtn + sellBtn + '</div></div>');
-  });
-  var vipB = (typeof getClientVipInfo === 'function') ? getClientVipInfo() : { active: false };
-  var headB = '<div style="font-size:11.5px;font-weight:800;color:#475569;margin-bottom:8px;">💡 Dư vật phẩm không dùng tới? Bấm <b>💰 BÁN</b> để thu hồi ngay <b>~28% giá gốc</b> về ví Vàng (chống mua giảm giá rồi bán lại kiếm lời)!</div>' +
-    (vipB.active ? '<div class="neo-card" style="background:#fef08a;color:#111;font-size:12px;font-weight:900;">' + vipB.label + ' • Giảm -' + vipB.discPct + '% Chợ Đen (Còn ' + vipB.daysLeft + ' ngày)</div>' : '') +
-    ((parseInt(inv._nickSwapCredit, 10) || 0) > 0 ? '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;display:flex;justify-content:space-between;align-items:center;gap:6px;"><b style="font-size:12px;color:#991b1b;">🔄 Phiếu Đổi Ngang: ' + fmtGold(inv._nickSwapCredit) + 'V</b><button class="btn btn-sm btn-red" data-act="openNickSwap">ĐỔI NGAY</button></div>' : '');
-  AppUI.openModal('🎒 BALO HÀNH TRANG (' + totCnt + ' VẬT PHẨM)', headB + (cards.join('') || '<div style="text-align:center;padding:20px;font-weight:800;color:var(--muted);">Balo đang trống! Ghé Chợ Đen để mua pháp bảo nhé.</div>'), '#7c3aed', '#fff', '');
+// 2. BALO HANH TRANG 2 NGAN GRID VLTK (js_balo_vltk.js)
+function openBaloModal(optTab) {
+  if (typeof openBaloVltkModal === 'function') { openBaloVltkModal(optTab); return; }
 }
 
 // 3. CHO DEN 5 GIAN HANG CHUYEN BAN DO (MAU XEN KE NOI BAT — LABEL KICH THICH — CHI HIEN NOTE KHI CO LIMIT)
@@ -2176,7 +2477,7 @@ function renderMarketCard_(o) {
   var actHtml = isPrev ? ('<button class="btn btn-sm btn-disabled" data-act="previewLockTip" data-feat="' + escapeHtml(o.name) + '">🔒 SẮP KHAI MỞ</button>')
     : ('<button class="btn btn-sm ' + (poor ? 'btn-disabled' : (o.btnCls || 'btn-purple')) + '" ' + (lockVip ? 'disabled' : o.actAttr) + '>' + (lockVip ? ('🔒 CẦN VIP ' + o.minVip) : (o.btnLabel || 'MUA')) + '</button>');
   return '<div class="neo-card' + (prObj.usedFlash ? ' flash-hot-card' : '') + '" style="margin:0;background:' + (o.bg || '#fff') + ';border-color:' + (o.border || '#111') + ';border-left:7px solid ' + (o.accent || '#111') + ';display:flex;flex-direction:column;justify-content:space-between;padding:12px;">' +
-    '<div>' + topBadges + '<b style="font-size:15px;color:#111;line-height:1.3;">' + escapeHtml(o.name) + '</b>' +
+    '<div>' + topBadges + '<div class="mkt-title-row">' + (typeof s16ItemIconHtml === 'function' ? s16ItemIconHtml(o.id, 'mkt-ic-img') : '') + '<b style="font-size:15px;color:#111;line-height:1.3;">' + escapeHtml(o.name) + '</b></div>' +
     '<div style="font-size:13px;color:#334155;font-weight:700;margin:5px 0 0 0;line-height:1.45;">' + escapeHtml(typeof scrubPreviewGold_ === 'function' ? scrubPreviewGold_(o.desc) : o.desc) + '</div></div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:2px dashed rgba(0,0,0,0.14);flex-wrap:wrap;">' +
       '<span style="font-size:15px;">' + pHtml + '</span>' +
@@ -2430,9 +2731,6 @@ var ITEM_DEMO_META_S16 = {
   KEY_ROYAL: { n: '🗝️ Chìa Khóa Hoàng Gia (Mở Rương Nhiệm Vụ)', k: 'KEY_ROYAL_COST', d: 2000,
     story: 'Bạn Minh vừa hoàn thành trọn môn Vocab Unit 7 nhận được 1 Rương Nhiệm Vụ khóa xích. Canh khung giờ vàng 17h30 săn Chìa giảm -40% chỉ còn 1.200V để mở Rương nổ ngay Bình An 3 Ngày (8.500V)!',
     profit: '• Bỏ vốn: 2.000V (VIP 3 chỉ 1.300V · Flash Sale chỉ 1.200V).\n• Quà bên trong Rương Nhiệm Vụ trị giá từ 2.500V đến 16.000V (VIP 3 xóa sạch 0% ô cơ bản)!' },
-  MYSTERY_BOX: { n: 'Hộp Quà Bí Mật Chợ Đen', k: 'MYSTERY_BOX_COST', d: 4500,
-    story: 'Bạn Phong bỏ 4.500V mở Hộp Quà Bí Mật (mua không giới hạn) và trúng gói Combo Phản Phệ + Gương Tiền Tri + Kim Chung hoặc Bùa Bình An 3 Ngày!',
-    profit: '• Bỏ vốn 4.500V (VIP 3 chỉ 2.925V) — 100% trúng vật phẩm thực dụng, cơ hội nổ Combo trị giá tới 8.500V – 12.000V (LỜI GẤP 2–3 LẦN)!' },
   AUCTION: { n: 'Đấu Giá Kín Cuối Tháng', k: 'AUCTION_MIN_BID', d: 20000,
     story: 'Cuối tháng thầy Tiến treo 1 phần quà thật duy nhất ngoài lớp. Bạn Hân đặt kín 25.000V, bạn Tú đặt kín 21.000V.',
     profit: '• Bạn Hân thắng rinh quà thật độc quyền cả khối; bạn Tú không trúng vẫn được tự động hoàn lại 90% (+18.900V) — rủi ro cực thấp!' },
@@ -2631,11 +2929,11 @@ function buildPerksTabHtml(gold) {
     { id: 'TET_LX', tag: '🧧 TẾT LIMITED', limit: '⚠️ CHỈ MỞ DỊP TẾT', bg: '#ffedd5', name: '🧧 Bao Lì Xì Gửi Bạn', k: 'TET_LIXI_COST', d: 3000, desc: 'Tặng bạn thân bao Lì Xì +1.500V→+2.500V kèm lời chúc bất ngờ!' }
   ] : [];
   return '<div class="grid-2">' + tetItems.concat(perks).map(function (it) {
-    var c = getRuleNum(it.k, it.d), isVipOk = it.id === 'MYSTERY_BOX';
+    var c = getRuleNum(it.k, it.d), isVipOk = false;
     var eff = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(c, isVipOk, isVipOk).finalPrice : c;
     var isPvP = typeof isStudentPreviewMode === 'function' && isStudentPreviewMode(), myVT = (!isPvP && typeof getClientVipInfo === 'function') ? getClientVipInfo().tier : 0, lockVip = !isPvP && (it.minVip || 0) > myVT;
     var poor = isPvP || gold < eff || lockVip, priceHtml = isPvP ? previewPriceBadgeHtml() : ((typeof fmtPriceTagFE === 'function') ? fmtPriceTagFE(c, isVipOk, isVipOk, it.id) : ('<b style="color:#b45309;">' + fmtGold(c) + ' V</b>'));
-    var actAttr = isPvP ? ('data-act="previewLockTip" data-feat="' + escapeHtml(it.name) + '"') : (lockVip ? 'disabled' : (it.id === 'MYSTERY_BOX' ? 'data-act="buyMysteryBox"' : (it.id === 'AUCTION' ? 'data-act="openAuctionBid"' : (it.id.indexOf('PERK_') === 0 ? ('data-act="buyPerk" data-pk="' + it.id + '"') : ('data-act="buyTetItem" data-id="' + it.id + '"')))));
+    var actAttr = isPvP ? ('data-act="previewLockTip" data-feat="' + escapeHtml(it.name) + '"') : (lockVip ? 'disabled' : (it.id === 'AUCTION' ? 'data-act="openAuctionBid"' : (it.id.indexOf('PERK_') === 0 ? ('data-act="buyPerk" data-pk="' + it.id + '"') : ('data-act="buyTetItem" data-id="' + it.id + '"'))));
     return '<div class="neo-card" style="margin:0;background:' + it.bg + ';color:#111;display:flex;flex-direction:column;justify-content:space-between;">' +
       '<div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px;"><span class="pill" style="background:#111;color:#facc15;">' + it.tag + '</span>' + (it.limit ? '<span class="pill" style="background:#dc2626;color:#fff;">' + it.limit + '</span>' : '') + '</div>' +
       '<b style="font-size:15px;">' + escapeHtml(it.name) + '</b><div style="font-size:13px;margin:5px 0;color:#334155;font-weight:700;">' + escapeHtml(typeof scrubPreviewGold_ === 'function' ? scrubPreviewGold_(it.desc) : it.desc) + '</div></div>' +
@@ -3113,7 +3411,8 @@ function openRichItemDemoModal(itemKey) {
     }
   }
 
-  var html = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;">' + badges.join('') + '</div>' + perksHtml + exHtml + vipDiscBox + liveExtra;
+  var icH = typeof s16ItemIconHtml === 'function' ? s16ItemIconHtml(itemKey, 'mkt-ic-lg') : '';
+  var html = '<div style="display:flex;gap:10px;align-items:center;margin-bottom:9px;">' + icH + '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + badges.join('') + '</div></div>' + perksHtml + exHtml + vipDiscBox + liveExtra;
   AppUI.openModal('XEM CHI TIẾT: ' + titleN, html, '#0f172a', '#facc15', '<button class="btn btn-sm btn-yellow" data-act="openMarket">← QUAY LẠI CHỢ ĐEN</button>');
 }
 
@@ -3392,47 +3691,6 @@ function showVipCelebrateOverlay(tierId, msg) {
   if (typeof spawnCoinRain === 'function') { spawnCoinRain(); setTimeout(spawnCoinRain, 420); }
   document.getElementById('s16VipOkBtn').onclick = function () { if (ov.parentNode) ov.remove(); };
 }
-function openChestWithAnim_() {
-  var old = document.getElementById('s16ChestOv'); if (old) old.remove();
-  var ov = document.createElement('div'); ov.id = 's16ChestOv';
-  ov.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,0.88);z-index:99998;display:flex;align-items:center;justify-content:center;padding:20px;';
-  var chestSvg = '<svg width="136" height="120" viewBox="0 0 140 120"><rect x="14" y="48" width="112" height="58" rx="10" fill="#b45309" stroke="#111" stroke-width="5"/><path d="M14 50 C14 20, 126 20, 126 50 Z" fill="#f59e0b" stroke="#111" stroke-width="5"/><rect x="14" y="45" width="112" height="12" fill="#facc15" stroke="#111" stroke-width="3.5"/><rect x="58" y="40" width="24" height="28" rx="5" fill="#fef08a" stroke="#111" stroke-width="4"/><circle cx="70" cy="54" r="4" fill="#111"/></svg>';
-  ov.innerHTML = '<div id="s16ChestBox" style="max-width:440px;width:100%;background:linear-gradient(160deg,#fefce8,#fde047);border:4px solid #111;border-radius:18px;box-shadow:0 0 36px rgba(250,204,21,0.75),8px 8px 0 #111;padding:26px 20px;text-align:center;">' +
-    '<div id="s16ChestIcon" class="chest-shaking">' + chestSvg + '</div>' +
-    '<div id="s16ChestTitle" style="font-size:20px;font-weight:900;color:#9a3412;margin-top:8px;">✨ ĐANG KHAI MỞ RƯƠNG KỲ NGỘ...</div>' +
-    '<div id="s16ChestDesc" style="font-size:14px;font-weight:800;color:#475569;margin:8px 0 14px 0;">Thần tài Hoàng Cung đang gieo quẻ phần thưởng cho bạn!</div>' +
-    '<div id="s16ChestFoot"></div></div>';
-  document.body.appendChild(ov);
-  ApiClient.post({ mode: 'communityAction', action: 'spinChest', studentId: AppState.studentId }).then(function (rCh) {
-    var ic = document.getElementById('s16ChestIcon'), tt = document.getElementById('s16ChestTitle'), ds = document.getElementById('s16ChestDesc'), ft = document.getElementById('s16ChestFoot');
-    if (!ic || !tt) return;
-    ic.className = '';
-    if (rCh && rCh.status === 'ok') {
-      syncGoldAndInvFromRes(rCh);
-      if (AppState.pvpState) {
-        if (rCh.freeSpins !== undefined) AppState.pvpState.freeSpins = rCh.freeSpins;
-        if (rCh.chestUsedToday !== undefined) AppState.pvpState.chestUsedToday = rCh.chestUsedToday;
-        if (rCh.chestMaxToday !== undefined) AppState.pvpState.chestMaxToday = rCh.chestMaxToday;
-      }
-      ic.innerHTML = '<div style="font-size:84px;line-height:1;">' + (rCh.prizeSpell ? '🎴' : '💰') + '</div>';
-      tt.innerHTML = '🎉 CHÚC MỪNG TRÚNG RƯƠNG!';
-      tt.style.color = '#16a34a';
-      ds.innerHTML = '<div style="font-size:19px;font-weight:900;color:#dc2626;margin:6px 0;">' + escapeHtml(rCh.tierLabel || rCh.message) + '</div>' +
-        '<div style="font-size:13px;color:#334155;">' + (rCh.usedFree ? 'Đã dùng 1 Rương Miễn Phí (không tốn lượt mua hôm nay!)' : ('Lượt mua hôm nay: ' + rCh.chestUsedToday + '/' + rCh.chestMaxToday)) + '</div>';
-      if (typeof spawnCoinRain === 'function') spawnCoinRain();
-      renderCurrentScreen();
-      if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody();
-    } else {
-      ic.innerHTML = '<div style="font-size:66px;line-height:1;">🔒</div>';
-      tt.innerHTML = 'CHƯA MỞ ĐƯỢC RƯƠNG';
-      tt.style.color = '#dc2626';
-      ds.textContent = (rCh && rCh.message) || 'Không đủ điều kiện mở Rương!';
-    }
-    if (ft) ft.innerHTML = '<button id="s16ChestClose" class="btn btn-red" style="width:100%;padding:12px;">TUYỆT VỜI — NHẬN QUÀ!</button>';
-    var bc = document.getElementById('s16ChestClose');
-    if (bc) bc.onclick = function () { if (ov.parentNode) ov.remove(); };
-  }).catch(function () { if (ov.parentNode) ov.remove(); AppUI.toast('Mạng yếu, vui lòng mở Rương lại!'); });
-}
 function openGiftItemModal() {
   AppState.inMarketModal = false;
   var stus = (AppState.students || []).filter(function (s) { return s.id !== 'T11' && s.id !== AppState.studentId && s.status !== 'PAUSED'; });
@@ -3665,7 +3923,7 @@ async function openAdminPerksModal() {
 }
 
 async function handleEconomyClick(act, el) {
-  var E_WRITES = { buyVip: 1, buyExtraItem: 1, buyMysteryBox: 1, submitAuctionBid: 1, submitPerkForm: 1, submitNickSwap: 1, examHotUpsale: 1, sellBaloItem: 1 };
+  var E_WRITES = { buyVip: 1, buyExtraItem: 1, submitAuctionBid: 1, submitPerkForm: 1, submitNickSwap: 1, examHotUpsale: 1, sellBaloItem: 1 };
   if (AppState.impersonating && AppState.impReadOnly && E_WRITES[act]) { AppUI.toast('Đang khóa CHỈ ĐỌC! Bấm nút [CHỈ ĐỌC] trên thanh vàng để mở Test.'); return true; }
 
   if (act === 'buyVip') {
@@ -3707,12 +3965,6 @@ async function handleEconomyClick(act, el) {
     var rSl = await ApiClient.post({ mode: 'economyAction', action: 'sellBaloItem', studentId: AppState.studentId, itemId: sId, qty: 1 });
     if (rSl && rSl.status === 'ok') { syncGoldAndInvFromRes(rSl); spawnBuyWowFx(el, rSl.goldDelta, ''); AppUI.toast(rSl.message); openBaloModal(); renderCurrentScreen(); }
     else { el.disabled = false; AppUI.toast((rSl && rSl.message) || 'Không bán được!'); }
-    return true;
-  }
-  if (act === 'buyMysteryBox') {
-    var rMb = await ApiClient.post({ mode: 'economyAction', action: 'buyMysteryBox', studentId: AppState.studentId });
-    if (rMb && rMb.status === 'ok') { syncGoldAndInvFromRes(rMb); await AppUI.alert('MỞ HỘP QUÀ BÍ MẬT CHỢ ĐEN', rMb.message, 'NHẬN VÀO BALO!'); await refreshPvpFromServer(true); renderMarketBody(); renderCurrentScreen(); }
-    else AppUI.toast((rMb && rMb.message) || 'Không mở được!');
     return true;
   }
   if (act === 'openAuctionBid') { openAuctionBidModal(); return true; }
@@ -3872,12 +4124,13 @@ function buildNewChestAndLottoHtml(pv) {
     '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
       '<span style="font-size:12px;">' + keyTag + '</span>' +
       '<button class="btn btn-sm ' + (gold < keyPr.finalPrice ? 'btn-disabled' : 'btn-yellow') + '" data-act="buyRoyalKey">+ MUA CHÌA</button>' +
+      '<button class="btn btn-sm btn-purple" data-act="openBaloChests">🎒 BALO RƯƠNG</button>' +
     '</div></div>';
 
   // 2. KHU 3 LOAI RUONG (XANH LA MIEN PHI · VANG NHIEM VU · TIM HOANG GIA VIP)
   var card1 = '<div class="neo-card" style="margin:0;background:#f0fdf4;border-color:#16a34a;border-left:7px solid #16a34a;display:flex;flex-direction:column;justify-content:space-between;">' +
     '<div><div class="chest-card-head"><div><b style="font-size:14.5px;color:#166534;">🟢 1. RƯƠNG CHUYÊN CẦN</b><div class="pill" style="background:#16a34a;color:#fff;margin-top:3px;">MIỄN PHÍ</div></div>' + (typeof s16ArtImg === 'function' ? s16ArtImg('chest_daily', 'chest-art-img', 'Rương Chuyên Cần', '🟢') : '') + '</div>' +
-    '<div style="font-size:12.5px;color:#334155;font-weight:700;line-height:1.45;">• Học >= 1 bài/ngày: <b>+1 Rương</b><br>• Chuỗi 3 ngày liên tiếp: <b>+1 Rương</b><br>• Hôm nay: <b>' + (st.dailyGot ? '✅ Đã nhận' : 'Chưa học') + '</b> · Chuỗi: <b>' + st.streak + ' ngày</b></div></div>' +
+    '<div style="font-size:12.5px;color:#334155;font-weight:700;line-height:1.5;"><b>🎯 Kiếm:</b> Học &ge;1 bài/ngày (+1) · Chuỗi 3 ngày (+1)<br><b>🔑 Mở:</b> Miễn phí 0V (Hôm nay: <b>' + (st.dailyGot ? '✅' : 'Chưa') + '</b> · Chuỗi <b>' + st.streak + 'n</b>)<br><b>🎁 Quà:</b> Vàng +150–300V, Kính Lúp, Thiên Nhãn hoặc 🗝️ Chìa thử!</div></div>' +
     '<div style="margin-top:9px;display:flex;gap:5px;">' +
       '<button class="btn btn-sm" style="background:#fff;" data-act="openChestProb" data-kind="daily">XEM %</button>' +
       '<button class="btn btn-sm ' + (st.daily > 0 ? 'btn-green' : 'btn-disabled') + '" style="flex:1;" ' + (st.daily > 0 ? 'data-act="openDailyChest"' : 'disabled') + '>' + (st.daily > 0 ? ('🎁 MỞ MIỄN PHÍ (' + st.daily + ')') : 'CHƯA CÓ RƯƠNG') + '</button>' +
@@ -3891,7 +4144,7 @@ function buildNewChestAndLottoHtml(pv) {
 
   var card2 = '<div class="neo-card' + (keyPr.usedFlash ? ' flash-hot-card' : '') + '" style="margin:0;background:#fefce8;border-color:#d97706;border-left:7px solid #d97706;display:flex;flex-direction:column;justify-content:space-between;">' +
     '<div><div class="chest-card-head"><div><b style="font-size:14.5px;color:#9a3412;">🟡 2. RƯƠNG NHIỆM VỤ</b><div class="pill" style="background:#111;color:#facc15;margin-top:3px;">VIP TĂNG % HIẾM</div></div>' + (typeof s16ArtImg === 'function' ? s16ArtImg('chest_quest', 'chest-art-img', 'Rương Nhiệm Vụ', '🟡') : '') + '</div>' +
-    '<div style="font-size:12.5px;color:#334155;font-weight:700;line-height:1.45;">• Xong trọn 1 môn Unit HK2: <b>+1</b><br>• 3 bài L1 >= 9.0đ (<b>' + st.l1HighStreak + '/3</b>) · Diệt Hình Bộ (<b>' + st.revFixWk + '/5</b>)<br>• Trần túi: <b>' + st.quest + '/' + st.questCap + '</b> (VIP 3: <b>0% ô thấp!</b>)</div></div>' +
+    '<div style="font-size:12.5px;color:#334155;font-weight:700;line-height:1.5;"><b>🎯 Kiếm:</b> Xong môn HK2 · 3 bài L1&ge;9đ (<b>' + st.l1HighStreak + '/3</b>) · Diệt SB (<b>' + st.revFixWk + '/5</b>)<br><b>🔑 Mở:</b> Dùng <b>1 Chìa Khóa</b> (hoặc đổi nhanh +' + fmtGold(cashV) + 'V)<br><b>🎁 Quà:</b> Gương, Bình An 3–7N, Cặp Combo (VIP 3: <b>0% ô thấp!</b>)</div></div>' +
     '<div style="margin-top:9px;">' +
       '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;" data-act="openChestProb" data-kind="quest">XEM % VIP</button>' + qBtnHtml + '</div>' +
       (st.quest > 0 ? '<div style="text-align:right;margin-top:5px;"><button class="btn btn-sm" style="padding:3px 8px;font-size:11px;background:#fff;" data-act="openQuestChestCash">♻️ Đổi nhanh không cần Chìa (+' + fmtGold(cashV) + 'V)</button></div>' : '') +
@@ -3900,7 +4153,7 @@ function buildNewChestAndLottoHtml(pv) {
   var v2Lock = vip.tier < 2, v3Lock = vip.tier < 3;
   var card3 = '<div class="neo-card" style="margin:0;background:linear-gradient(155deg,#faf5ff,#fef08a);border-color:#7c3aed;border-left:7px solid #7c3aed;display:flex;flex-direction:column;justify-content:space-between;">' +
     '<div><div class="chest-card-head"><div><b style="font-size:14.5px;color:#581c87;">👑 3. RƯƠNG HOÀNG GIA VIP</b><div class="pill" style="background:#7c3aed;color:#fef08a;margin-top:3px;">0 CẦN CHÌA</div></div>' + (typeof s16ArtImg === 'function' ? s16ArtImg('chest_vip', 'chest-art-img', 'Rương Hoàng Gia VIP', '👑') : '') + '</div>' +
-    '<div style="font-size:12.5px;color:#334155;font-weight:700;line-height:1.45;">• <b>Phú Hào (VIP 2+):</b> Luôn nổ 2 món xịn (8k–18kV) · Còn <b>' + v2Rem + '/' + st.vip2Max + '</b><br>• <b>Đế Vương (VIP 3):</b> Luôn nổ 3 món / Chiến Giáp 14N (20k–35kV) · Còn <b>' + v3Rem + '/' + st.vip3Max + '</b></div></div>' +
+    '<div style="font-size:12.5px;color:#334155;font-weight:700;line-height:1.5;"><b>🎯 Kiếm:</b> Đặc quyền mua thẳng cho VIP 2 &amp; VIP 3<br><b>🔑 Mở:</b> Mở tức thì <b>0 cần Chìa</b> (V2 còn <b>' + v2Rem + '/' + st.vip2Max + '</b> · V3 còn <b>' + v3Rem + '/' + st.vip3Max + '</b>)<br><b>🎁 Quà:</b> Nổ chắc chắn 2–3 siêu phẩm hoặc Chiến Giáp 14 Ngày!</div></div>' +
     '<div style="margin-top:9px;display:flex;flex-direction:column;gap:5px;">' +
       '<div style="display:flex;gap:5px;">' +
         '<button class="btn btn-sm" style="background:#fff;" data-act="openChestProb" data-kind="vip">XEM %</button>' +
@@ -3992,7 +4245,7 @@ function runNewChestAnimStage_(reqPayload, titleTxt) {
         }).join('');
         if ((rKey === 'EPIC' || rKey === 'LEGEND' || rKey === 'RARE') && typeof spawnCoinRain === 'function') spawnCoinRain();
         renderCurrentScreen();
-        if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody();
+        if (document.getElementById('s16ModalOv').classList.contains('show')) { if (AppState.inMarketModal) renderMarketBody(); else if (typeof openBaloVltkModal === 'function' && BaloVltkState.tab === 'chests') openBaloVltkModal('chests'); }
       } else {
         ic.innerHTML = '<div style="font-size:64px;">🔒</div>';
         tt.textContent = 'CHƯA MỞ ĐƯỢC RƯƠNG'; tt.style.color = '#dc2626';
@@ -4500,11 +4753,20 @@ async function handleBossTetClick(act, el) {
     return true;
   }
   if (act === 'submitTetHaiLoc') {
-    var ansL = String((document.getElementById('s16TetAns') || {}).value || '').trim();
-    var rSL = await ApiClient.post({ mode: 'bossTetAction', action: 'submitTetHaiLoc', studentId: AppState.studentId, locId: _tetLocId, answer: ansL });
-    AppUI.closeModal();
-    if (rSL && rSL.status === 'ok') { syncGoldAndInvFromRes(rSL); await AppUI.alert(rSL.won ? '🧧 HÁI LỘC THÀNH CÔNG!' : 'CHƯA CHÍNH XÁC', rSL.message); renderCurrentScreen(); }
-    else AppUI.toast((rSL && rSL.message) || 'Lỗi!');
+    var inpL = document.getElementById('s16TetAns'), ansL = String((inpL || {}).value || '').trim();
+    if (!ansL) { AppUI.toast('Hãy nhập đáp án Tiếng Anh trước khi bấm Rút Quẻ!'); if (inpL) inpL.focus(); return true; }
+    var oldLb = el.textContent; el.disabled = true; el.textContent = '🧧 ĐANG MỞ QUẺ...';
+    try {
+      var rSL = await ApiClient.post({ mode: 'bossTetAction', action: 'submitTetHaiLoc', studentId: AppState.studentId, locId: _tetLocId, answer: ansL });
+      if (rSL && rSL.keepOpen) { AppUI.toast(rSL.message || 'Hãy nhập đáp án!'); if (inpL) inpL.focus(); return true; }
+      if (rSL && rSL.status === 'ok') {
+        AppUI.closeModal(); syncGoldAndInvFromRes(rSL);
+        if (AppState.pvpState) AppState.pvpState.haiLocDoneToday = true;
+        await AppUI.alert(rSL.won ? '🧧 HÁI LỘC THÀNH CÔNG!' : 'CHƯA CHÍNH XÁC', rSL.message); renderCurrentScreen();
+      } else {
+        AppUI.toast((rSL && rSL.message) || 'Mạng chậm — vui lòng bấm Rút Quẻ lại nhé!');
+      }
+    } finally { if (el) { el.disabled = false; el.textContent = oldLb; } }
     return true;
   }
   if (act === 'buyTetItem') {
@@ -5202,6 +5464,7 @@ function renderAdminSuiteScreen(root) {
         '<button class="btn btn-sm btn-yellow" data-act="admRefresh">LÀM MỚI</button>' +
         '<button class="btn btn-sm" data-act="logout">THOÁT</button>' +
       '</div></div>' +
+    (typeof renderErrorDigestBannerHtml === 'function' ? renderErrorDigestBannerHtml() : '') +
     (typeof renderVaultTopAlertBannerHtml === 'function' ? renderVaultTopAlertBannerHtml() : '') +
     '<div class="tab-bar">' + tabs.map(function (t) {
       return '<button class="btn btn-sm ' + (AdminState.tab === t.k ? 'btn-yellow' : 'btn-dark') + '" data-act="admTab" data-val="' + t.k + '">' + t.n + '</button>';
@@ -5869,10 +6132,8 @@ async function handlePenaltyToolsClick(act, el) {
 // =========================================================================
 
 function calcEvLocal_(r) {
-  var cost = Math.max(1, parseFloat(r.CHEST_COST) || 500);
-  var ev = 0.35 * (parseFloat(r.CHEST_P1) || 0) + 0.25 * (parseFloat(r.CHEST_P2) || 0) + 0.20 * (parseFloat(r.CHEST_P3_VAL) || 0) +
-           0.12 * (parseFloat(r.CHEST_P4) || 0) + 0.06 * (parseFloat(r.CHEST_P5) || 0) + 0.018 * (parseFloat(r.CHEST_P6) || 0) +
-           0.002 * Math.min(parseFloat(r.CHEST_JACKPOT_CAP) || 8000, 6000);
+  var cost = Math.max(1, parseFloat(r.KEY_ROYAL_COST) || 2000);
+  var ev = 0.1125 * 1000 + 0.01 * 6000;
   var pct = Math.round((ev / cost) * 1000) / 10;
   return { cost: cost, ev: Math.round(ev), pct: pct, burn: Math.round((100 - pct) * 10) / 10, safe: pct <= 95 };
 }
@@ -6864,6 +7125,142 @@ async function handleVaultClick(act, el) {
 
 
 // =========================================================================
+// FILE: js_telemetry_ui.js | DU AN: TRA BAI CHUA LANH S16 (V16.15.2-PURE)
+// MO TA: Thanh Thong Bao Day (Push Notification) Log Loi Sang 01h00 tren
+//        dinh Admin Dashboard: Phan nhom chinh xac Khoi & Ma HS (ID),
+//        1-Click tai file .TXT gui AI fix, Tong hop ngay, Danh dau Da xu ly
+//        & Ghi so Loi Da Fix kem Ngay/Gio GMT+7.
+// =========================================================================
+
+var TelemetryUIState = { lastText: '', lastFileName: '', busy: false };
+
+function renderErrorDigestBannerHtml() {
+  var ed = (AdminState.cockpit && AdminState.cockpit.errorDigest) || null;
+  if (!ed) return '';
+  var lt = ed.latest || null, pend = parseInt(ed.pendingInboxCount, 10) || 0;
+  var hasAlert = !!(lt && !lt.acknowledged && ((lt.newCount || 0) > 0 || (lt.reopenCount || 0) > 0 || (lt.totalEvents || 0) > 0));
+  var pendTag = pend > 0 ? (' <span class="pill" style="background:#ea580c;color:#fff;">+' + pend + ' lỗi mới đang chờ gom</span>') : '';
+
+  if (!lt) {
+    return '<div class="err-push-bar clean">' +
+      '<div style="font-size:12.5px;font-weight:800;">📡 <b>HỘP ĐEN LỖI TỰ ĐỘNG 01:00 SÁNG:</b> Sẵn sàng thu thập 4 Khối + Sandbox' + pendTag + '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sm btn-yellow" data-act="teleRunNow">🔄 TỔNG HỢP NGAY</button></div></div>';
+  }
+
+  var breakdown = '🔴 Mới: <b>' + (lt.newCount || 0) + '</b> · 🚨 Tái phát: <b>' + (lt.reopenCount || 0) + '</b> · 🟡 Bản cũ đã fix: <b>' + (lt.fixedOldCount || 0) + '</b>';
+  var title = hasAlert
+    ? ('🔔 LOG LỖI TỔNG HỢP (' + escapeHtml(lt.dateLabel) + '): ' + (lt.totalEvents || 0) + ' lượt lỗi!')
+    : ('✅ BÁO CÁO LỖI 01:00 SÁNG (' + escapeHtml(lt.dateLabel) + '): ' + (lt.acknowledged ? 'ĐÃ XỬ LÝ' : '0 LỖI HỆ THỐNG TRÊN CẢ 4 KHỐI'));
+
+  return '<div class="err-push-bar ' + (hasAlert ? 'urgent' : 'clean') + '">' +
+    '<div style="flex:1;min-width:240px;">' +
+      '<div style="font-size:13.5px;font-weight:900;">' + title + pendTag + '</div>' +
+      '<div style="font-size:12px;font-weight:800;margin-top:3px;">' + breakdown + ' · <span>' + escapeHtml(lt.summaryLine || '') + '</span></div>' +
+      '<div style="font-size:11px;font-weight:700;opacity:0.85;margin-top:2px;">Tổng hợp lúc: ' + escapeHtml(lt.builtAt || '') + ' • Tệp Drive: ' + escapeHtml(lt.fileName || '') + '</div>' +
+    '</div>' +
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+      '<button class="btn btn-sm btn-red" data-act="teleDlDigest">📥 TẢI LOG TỔNG HỢP (.TXT)</button>' +
+      '<button class="btn btn-sm btn-blue" data-act="teleViewDigest">👁️ XEM KHỐI / ID</button>' +
+      '<button class="btn btn-sm btn-yellow" data-act="teleRunNow">🔄 TỔNG HỢP NGAY</button>' +
+      (!lt.acknowledged ? '<button class="btn btn-sm btn-green" data-act="teleAck">✅ ĐÃ XỬ LÝ</button>' : '') +
+    '</div></div>';
+}
+
+function triggerDownloadTxtFile_(fname, txt) {
+  try {
+    var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = fname || 'ERROR_DIGEST_S16.txt'; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+    AppUI.toast('📥 Đã tải tệp ' + (fname || 'ERROR_DIGEST.txt') + ' — Thầy gửi thẳng tệp này cho AI fix nhé!');
+  } catch (e) {
+    copyPlainText(txt, 'Đã copy toàn bộ Log Lỗi Tổng Hợp vào khay nhớ tạm!');
+  }
+}
+
+async function openErrorDigestModal_() {
+  var ed = (AdminState.cockpit && AdminState.cockpit.errorDigest) || {}, lt = ed.latest || null;
+  AppUI.openModal('🔔 BÁO CÁO LỖI TỔNG HỢP 4 KHỐI (01:00 SÁNG)', '<div style="text-align:center;padding:24px;font-weight:900;">Đang tải nội dung báo cáo từ Google Drive...</div>', '#7f1d1d', '#fef08a', '');
+  var r = await ApiClient.get('telemetryAction', { cmd: 'getDigestText', fileId: lt ? lt.fileId : '' }, 25000);
+  if (!r || r.status !== 'ok') { AppUI.closeModal(); AppUI.toast((r && r.message) || 'Chưa có báo cáo lỗi nào!'); return; }
+  TelemetryUIState.lastText = r.plainText || '';
+  TelemetryUIState.lastFileName = r.fileName || 'ERROR_DIGEST_S16.txt';
+
+  var pills = ((lt && lt.affectedGrades) || []).map(function (ag) {
+    return '<div class="neo-card" style="padding:8px 10px;margin-bottom:6px;background:#fff;border-left:6px solid ' + ((ag.newCnt || ag.reopenCnt) ? '#dc2626' : '#16a34a') + ';">' +
+      '<b>' + (ag.grade === 'SANDBOX' ? 'KHO SANDBOX' : ('KHỐI ' + escapeHtml(ag.grade))) + '</b> (' + ag.ids.length + ' ID: <span style="color:#1d4ed8;">' + escapeHtml(ag.ids.join(', ')) + '</span>) — ' +
+      '🔴 Mới: <b>' + ag.newCnt + '</b> · 🚨 Tái phát: <b>' + ag.reopenCnt + '</b> · 🟡 Bản cũ: <b>' + ag.fixedOldCnt + '</b></div>';
+  }).join('') || '<div class="neo-card" style="background:#f0fdf4;color:#166534;font-weight:900;">✅ Không có Khối / ID nào phát sinh lỗi trong kỳ báo cáo này!</div>';
+
+  var fixForm = '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;margin-top:8px;">' +
+    '<div style="font-size:12px;font-weight:900;color:#1e3a8a;margin-bottom:6px;">📌 GHI SỔ LỖI ĐÃ FIX (TỰ ĐÓNG DẤU NGÀY/GIỜ GMT+7 CHO CÁC LOG TỪ BẢN CŨ HÔM SAU):</div>' +
+    '<div class="grid-2" style="margin-bottom:6px;">' +
+      '<input id="s16FixPat" class="inp" style="padding:7px;font-size:12px;" placeholder="Từ khóa / Fingerprint lỗi đã fix (VD: startTetHaiLoc)">' +
+      '<input id="s16FixSum" class="inp" style="padding:7px;font-size:12px;" placeholder="Ghi chú cách đã sửa (VD: Đã vá không tắt hộp)">' +
+    '</div>' +
+    '<button class="btn btn-sm btn-blue" data-act="teleMarkFixed">📌 LƯU SỔ ĐÃ FIX (TỰ GẮN NGÀY GIỜ HIỆN TẠI)</button></div>';
+
+  var body = pills +
+    '<textarea id="s16ErrDigestTxt" class="inp" readonly style="height:280px;font-family:Consolas,monospace;font-size:11.5px;background:#0f172a;color:#f8fafc;">' + escapeHtml(TelemetryUIState.lastText) + '</textarea>' +
+    fixForm;
+  var foot = '<button class="btn btn-sm btn-red" data-act="teleDlCached">📥 TẢI FILE .TXT</button>' +
+    '<button class="btn btn-sm btn-yellow" data-act="teleCopyTxt">📋 COPY TOÀN BỘ GỬI AI</button>' +
+    (lt && lt.folderUrl ? ('<a href="' + escapeHtml(lt.folderUrl) + '" target="_blank" class="btn btn-sm btn-purple" style="text-decoration:none;">📂 THƯ MỤC DRIVE</a>') : '') +
+    '<button class="btn btn-sm btn-green" data-act="teleAck">✅ ĐÃ XỬ LÝ</button>';
+  AppUI.openModal('🔔 LOG LỖI TỔNG HỢP: ' + escapeHtml(TelemetryUIState.lastFileName), body, '#7f1d1d', '#fef08a', foot);
+}
+
+async function handleTelemetryClick(act, el) {
+  if (act === 'teleViewDigest') { await openErrorDigestModal_(); return true; }
+  if (act === 'teleDlCached') { triggerDownloadTxtFile_(TelemetryUIState.lastFileName, TelemetryUIState.lastText); return true; }
+  if (act === 'teleCopyTxt') { copyPlainText(TelemetryUIState.lastText || '', 'Đã copy toàn bộ Log Lỗi Tổng Hợp để gửi AI fix!'); return true; }
+  if (act === 'teleDlDigest') {
+    var ed = (AdminState.cockpit && AdminState.cockpit.errorDigest) || {}, lt = ed.latest || null;
+    AppUI.toast('Đang tải tệp Log Lỗi Tổng Hợp (.TXT)...');
+    var r = await ApiClient.get('telemetryAction', { cmd: 'getDigestText', fileId: lt ? lt.fileId : '' }, 25000);
+    if (r && r.status === 'ok') triggerDownloadTxtFile_(r.fileName, r.plainText || '');
+    else AppUI.toast((r && r.message) || 'Chưa có tệp Log tổng hợp!');
+    return true;
+  }
+  if (act === 'teleRunNow') {
+    if (TelemetryUIState.busy) return true;
+    TelemetryUIState.busy = true;
+    AppUI.toast('🔄 Đang gom & phân nhóm toàn bộ lỗi 4 Khối + Sandbox...');
+    try {
+      var rN = await ApiClient.post({ mode: 'telemetryAction', cmd: 'runDigestNow' }, 45000);
+      if (rN && rN.status === 'ok') {
+        TelemetryUIState.lastText = rN.plainText || '';
+        TelemetryUIState.lastFileName = (rN.meta && rN.meta.fileName) || 'ERROR_DIGEST_NOW.txt';
+        AppUI.toast('✅ ' + rN.message);
+        await loadAdminTabData(true);
+      } else AppUI.toast((rN && rN.message) || 'Không tổng hợp được!');
+    } finally { TelemetryUIState.busy = false; }
+    return true;
+  }
+  if (act === 'teleAck') {
+    var rA = await ApiClient.post({ mode: 'telemetryAction', cmd: 'ackDigest' }, 15000);
+    AppUI.closeModal();
+    AppUI.toast((rA && rA.message) || 'Đã xác nhận xử lý!');
+    await loadAdminTabData(true);
+    return true;
+  }
+  if (act === 'teleMarkFixed') {
+    var pat = String((document.getElementById('s16FixPat') || {}).value || '').trim();
+    var sum = String((document.getElementById('s16FixSum') || {}).value || '').trim();
+    if (!pat) { AppUI.toast('Nhập từ khóa hoặc mã lỗi đã sửa trước nhé!'); return true; }
+    var rFx = await ApiClient.post({ mode: 'telemetryAction', cmd: 'markFixedBug', fpPattern: pat, summary: sum, fixedInVersion: S16_CONFIG.CLIENT_VERSION }, 15000);
+    AppUI.toast((rFx && rFx.message) || 'Đã ghi sổ ĐÃ FIX!');
+    if (rFx && rFx.status === 'ok') {
+      var i1 = document.getElementById('s16FixPat'), i2 = document.getElementById('s16FixSum');
+      if (i1) i1.value = ''; if (i2) i2.value = '';
+    }
+    return true;
+  }
+  return false;
+}
+
+
+// =========================================================================
 // FILE: js_router_events.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8.3)
 // MO TA: Bo dinh tuyen su kien tap trung (100% Event Delegation bang data-act,
 //        0 inline onclick chong XSS & loi nhay don) + Khoi dong ung dung.
@@ -6883,11 +7280,13 @@ document.addEventListener('click', async function (ev) {
   if (typeof handleComboClick === 'function' && handleComboClick(act, el)) return;
   if (typeof handleChestUiClick === 'function' && (await handleChestUiClick(act, el))) return;
   if (typeof handleEconomyClick === 'function' && (await handleEconomyClick(act, el))) return;
+  if (typeof handleTelemetryClick === 'function' && (await handleTelemetryClick(act, el))) return;
+  if (typeof handleBaloVltkClick === 'function' && handleBaloVltkClick(act, el)) return;
   if (typeof handleVaultClick === 'function' && (await handleVaultClick(act, el))) return;
   if (typeof handleBetaBugClick === 'function' && (await handleBetaBugClick(act, el))) return;
   if (typeof handleMigrationClick === 'function' && (await handleMigrationClick(act, el))) return;
   if (typeof handleAdminClick === 'function' && (await handleAdminClick(act, el))) return;
-  var WRITE_ACTS = { buyBasic: 1, useBasic: 1, useBaloSpell: 1, castSpell: 1, sendShout: 1, execTargetSpell: 1, rescueFriend: 1, accDuel: 1, decDuel: 1, launchRain: 1, claimRain: 1, postSos: 1, spinChest: 1, buyLotto: 1, startAmnesty: 1, claimAmnesty: 1, sendMail: 1, delMem: 1, startRevenge: 1 };
+  var WRITE_ACTS = { buyBasic: 1, useBasic: 1, useBaloSpell: 1, castSpell: 1, sendShout: 1, execTargetSpell: 1, rescueFriend: 1, accDuel: 1, decDuel: 1, launchRain: 1, claimRain: 1, postSos: 1, buyLotto: 1, startAmnesty: 1, claimAmnesty: 1, sendMail: 1, delMem: 1, startRevenge: 1 };
   if (AppState.impersonating && AppState.impReadOnly && WRITE_ACTS[act]) { AppUI.toast('Đang khóa CHỈ ĐỌC để bảo vệ HS thật! Bấm nút [CHỈ ĐỌC] trên thanh vàng nếu muốn mở Test.'); return; }
 
   if (act === 'closeModal') { AppUI.closeModal(); return; }
@@ -7026,7 +7425,8 @@ document.addEventListener('click', async function (ev) {
   if (act === 'openBB') { openBlackbookModal(); return; }
   if (act === 'openQfc') { openQuickCardAt(parseInt(el.getAttribute('data-idx'), 10)); return; }
   if (act === 'startRevenge') { launchRevengeFromBB(); return; }
-  if (act === 'openBalo') { openBaloModal(); return; }
+  if (act === 'openBalo') { openBaloModal('items'); return; }
+  if (act === 'openBaloChests') { openBaloModal('chests'); return; }
   if (act === 'openMarket') { openMarketModal('basic'); return; }
   if (act === 'openMarketTab') { openMarketModal(el.getAttribute('data-tab')); return; }
   if (act === 'swMarketTab') { AppState.marketTab = el.getAttribute('data-tab'); renderMarketBody(); return; }
@@ -7177,7 +7577,6 @@ document.addEventListener('click', async function (ev) {
     var rSo = await ApiClient.post({ mode: 'communityAction', action: 'postSos', studentId: AppState.studentId });
     AppUI.toast((rSo && rSo.message) || 'Đã gửi SOS!'); await refreshPvpFromServer(true); renderMarketBody(); return;
   }
-  if (act === 'spinChest') { openChestWithAnim_(); return; }
   if (act === 'randLotto') { var ln = document.getElementById('s16LottoNum'); if (ln) ln.value = String(Math.floor(Math.random() * 100)).padStart(2, '0'); return; }
   if (act === 'buyLotto') {
     var nL = String((document.getElementById('s16LottoNum') || {}).value || '').trim().padStart(2, '0');
