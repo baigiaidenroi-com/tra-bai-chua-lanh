@@ -292,7 +292,7 @@ var S16FlightLog = (function () {
   var MAX_MEM = 450, MAX_PERSIST = 120;
   var entries = [];
   try {
-    var curV = 'V16.10.5-SCALE', oldV = sessionStorage.getItem('s16_flight_ver');
+    var curV = 'V16.10.7-TURBO', oldV = sessionStorage.getItem('s16_flight_ver');
     if (oldV !== curV) { sessionStorage.removeItem(STORE_KEY); }
     sessionStorage.setItem('s16_flight_ver', curV);
     var prev = JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]');
@@ -479,8 +479,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'V16.10.5-SCALE',
-  BUILD_ID: 'BLD-20261224-S16-V10.5-SCALE'
+  CLIENT_VERSION: 'V16.10.7-TURBO',
+  BUILD_ID: 'BLD-20261225-S16-V10.7-TURBO'
 };
 var PETS_S16 = [
   { icon: '🧲', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -632,8 +632,9 @@ var EpochGuard = {
       try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }); } catch (e) {}
       if (!isBusyInStudyScreen()) {
         EpochGuard.reloading = true;
+        if (typeof AppUI !== 'undefined') AppUI.toast('Đang tự động cập nhật bản mới (2 giây)...');
         var base = window.location.href.split('?')[0];
-        window.location.replace(base + '?_ep=' + encodeURIComponent(serverEp));
+        setTimeout(function () { window.location.replace(base + '?_ep=' + encodeURIComponent(serverEp)); }, 400);
       }
       return;
     }
@@ -792,7 +793,7 @@ var HeartbeatMgr = (function () {
   var tid = null;
   function tick() {
     if (document.hidden || isBusyInStudyScreen() || AppState.impersonating || !AppState.studentId || AppState.studentId === 'T11') return;
-    ApiClient.get('heartbeat', { studentId: AppState.studentId, deviceId: AppState.deviceId, token: AppState.sessionToken }, 10000).then(function (res) {
+    ApiClient.get('heartbeat', { studentId: AppState.studentId, deviceId: AppState.deviceId, token: AppState.sessionToken }, 15000).then(function (res) {
       if (!res) return;
       if (res.status === 'kicked') {
         AppState.kickStrikes = (AppState.kickStrikes || 0) + 1;
@@ -910,7 +911,6 @@ function renderCurrentScreen() {
     root.innerHTML = '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;"><b>LỖI HIỂN THỊ MÀN HÌNH (' + escapeHtml(AppState.screen) + '):</b> ' + escapeHtml(err && err.message) + '<div style="margin-top:8px;display:flex;gap:6px;"><button class="btn btn-sm btn-yellow" data-act="reloadApp">TẢI LẠI TRANG</button></div></div>';
   }
 }
-
 function goScreen(name) {
   if (AppState.screen === 'exam' && AppState.exam && !AppState.exam.finished) {
     AppUI.confirm('ĐANG TRONG PHÒNG THI', 'Thoát ra bây giờ sẽ tự động Đầu hàng (0 điểm). Vẫn thoát?', 'ĐẦU HÀNG', 'Ở LẠI THI').then(function (ok) {
@@ -922,7 +922,6 @@ function goScreen(name) {
   AppState.screen = name;
   renderCurrentScreen();
 }
-
 function buildImpersonateBarHtml() {
   if (!AppState.impersonating) return '';
   var isRo = !!AppState.impReadOnly;
@@ -936,7 +935,6 @@ function buildImpersonateBarHtml() {
       '<button class="btn btn-sm btn-red" data-act="exitImp">QUAY LẠI ADMIN</button>' +
     '</div></div>';
 }
-
 function renderLoginScreen(root) {
   var apiOk = !!getApiUrl();
   var royalGrades = [
@@ -953,7 +951,6 @@ function renderLoginScreen(root) {
   }).join('');
   var zaloTip = isZaloWebView() ? '<div class="neo-card" style="background:#fef3c7;border-color:#d97706;font-size:12px;font-weight:800;color:#92400e;">Mẹo máy yếu trên Zalo: Bấm dấu ba chấm góc trên chọn Mở bằng Chrome hoặc Safari để mượt gấp 3 lần!</div>' : '';
   var apiWarn = !apiOk ? '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;font-size:12px;font-weight:800;color:#b91c1c;">Chưa gắn Link Master Brain (/exec)! Bấm nút LINK API trên thanh vàng để dán link 1 lần.</div>' : '';
-
   root.innerHTML =
     '<div class="royal-frame">' +
       '<div class="ticker-bar"><div class="ticker-inner">Đang hóng hớt tin tức thị phi từ Hoàng Cung... Chúc các sĩ tử Học Kỳ 2 học thật mượt, đạt trọn 10 điểm!</div></div>' +
@@ -977,96 +974,107 @@ function renderLoginScreen(root) {
         '<div style="text-align:center;margin-top:10px;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:0.3px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION + ' • ' + S16_CONFIG.ENV_MODE) + '</div>' +
       '</div></div>';
 }
-
 function openApiUrlModal() {
   var html = '<p style="margin-top:0;font-size:13px;font-weight:700;">Dán đường link Web App (/exec) duy nhất của dự án <b>TRA_BAI_S16_MASTER_BRAIN</b>:</p>' +
     '<input id="s16ApiInp" class="inp" style="font-size:13px;" value="' + escapeHtml(getApiUrl()) + '" placeholder="https://script.google.com/macros/s/.../exec">';
   AppUI.openModal('CÀI ĐẶT LINK MASTER BRAIN', html, '#facc15', '#111', '<button class="btn btn-green" data-act="saveApiUrl">LƯU LINK API</button>');
 }
-
+var _preInit = {};
+function prewarmGradeInit(grade) {
+  var g = String(grade || '').trim(); if (!g || !getApiUrl()) return;
+  var slot = _preInit[g];
+  if (slot && (slot.pending || (slot.data && Date.now() - slot.ts < 45000))) return;
+  var p = ApiClient.get('init', { grade: g }, 35000).then(function (res) {
+    if (res && res.status === 'ok') _preInit[g] = { data: res, ts: Date.now(), pending: null };
+    else delete _preInit[g];
+    return res;
+  }).catch(function () { delete _preInit[g]; return null; });
+  _preInit[g] = { data: null, ts: 0, pending: p };
+}
+function applyInitPayload_(init, id) {
+  AppState.fleetStatus = init.fleetStatus || 'LIVE';
+  AppState.semesterStartUnit = init.semesterStartUnit || (AppState.grade === 'SANDBOX' ? 1 : 7);
+  AppState.maxUnit = init.maxUnit || AppState.semesterStartUnit; AppState.targetUnit = init.targetUnit || AppState.maxUnit;
+  AppState.vocabVersion = init.vocabVersion || 'V16_1';
+  AppState.baoBai = init.baoBai || ''; AppState.noteManual = init.noteManual || '';
+  AppState.deadlines = init.deadlines || []; AppState.students = init.students || [];
+  AppState.rules = init.rules || {}; AppState.adminAuthRequired = !!init.adminAuthRequired;
+  AppState.studentId = id;
+}
 async function performLogin() {
   if (!AppState.grade) { AppUI.toast('Bước 1: Hãy chọn Khối Lớp trước!'); return; }
   var id = String((document.getElementById('s16LoginId') || {}).value || '').trim().toUpperCase();
   if (!id) { AppUI.toast('Bước 3: Hãy nhập Mã Học Sinh!'); return; }
   if (id === 'T11' && !AppState.petIcon) { AppState.petIcon = '👑'; AppState.petName = 'Thái Phó Admin'; }
   if (!AppState.petIcon) { AppUI.toast('Bước 2: Hãy chọn 1 Linh Vệ Sĩ hộ mệnh!'); return; }
-
+  try { localStorage.setItem('s16_last_grade', AppState.grade); } catch (e) {}
   var btn = document.getElementById('s16BtnLogin');
-  if (btn) { btn.disabled = true; btn.textContent = 'ĐANG ĐỒNG BỘ MÁY CHỦ...'; }
+  if (btn) { btn.disabled = true; btn.textContent = id === 'T11' ? 'ĐANG VÀO ADMIN...' : 'ĐANG VÀO SẢNH CHÍNH...'; }
   try {
-    var init = await ApiClient.get('init', {});
+    var slot = _preInit[AppState.grade], init = null, sync = null;
+    var hasWarm = !!(slot && ((slot.data && Date.now() - slot.ts < 45000) || slot.pending));
+    if (id === 'T11') {
+      init = (slot && slot.data && Date.now() - slot.ts < 45000) ? slot.data : (slot && slot.pending ? await slot.pending : await ApiClient.get('init', {}, 35000));
+      if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
+      if (!init || init.status !== 'ok') { AppUI.toast((init && init.message) || 'Lỗi kết nối khởi tạo!'); return; }
+      await SeasonGuard.check(AppState.grade, init.seasonId);
+      applyInitPayload_(init, 'T11');
+      AppState.profile = { id: 'T11', name: 'Thầy Tiến (Admin)', gold: 0 }; AppState.studentName = 'Thầy Tiến (Admin)';
+      if (typeof enterAdminSuite === 'function') enterAdminSuite();
+      return;
+    }
+    if (hasWarm) {
+      init = slot.data || (await slot.pending);
+      if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
+      if (init && init.status === 'maintenance') { AppUI.alert('THÔNG BÁO BẢO TRÌ', init.message); return; }
+      if (!init || init.status !== 'ok') init = null;
+    }
+    if (init) {
+      sync = await ApiClient.get('loginSync', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, fast: '1' }, 35000);
+    } else {
+      var bun = await ApiClient.get('loginFast', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken }, 35000);
+      if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
+      if (bun && bun.status === 'maintenance') { AppUI.alert('THÔNG BÁO BẢO TRÌ', bun.message); return; }
+      if (!bun || bun.status !== 'ok') { AppUI.toast((bun && bun.message) || 'Đăng nhập thất bại!'); return; }
+      init = bun.init; sync = bun.sync;
+    }
     if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
-    if (init.status === 'maintenance' && id !== 'T11') { AppUI.alert('THÔNG BÁO BẢO TRÌ', init.message); return; }
-    if (init.status !== 'ok') { AppUI.toast(init.message || 'Lỗi kết nối khởi tạo!'); return; }
-
+    if (sync && sync.status === 'maintenance') { AppUI.alert('THÔNG BÁO BẢO TRÌ', sync.message); return; }
+    if (!sync || sync.status !== 'ok') { AppUI.toast((sync && sync.message) || 'Đăng nhập thất bại!'); return; }
     await SeasonGuard.check(AppState.grade, init.seasonId);
-    AppState.fleetStatus = init.fleetStatus || 'LIVE';
-    AppState.semesterStartUnit = init.semesterStartUnit || (AppState.grade === 'SANDBOX' ? 1 : 7);
-    AppState.maxUnit = init.maxUnit || AppState.semesterStartUnit; AppState.targetUnit = init.targetUnit || AppState.maxUnit;
-    AppState.vocabVersion = init.vocabVersion || 'V16_1';
-    AppState.baoBai = init.baoBai || ''; AppState.noteManual = init.noteManual || '';
-    AppState.deadlines = init.deadlines || []; AppState.students = init.students || [];
-    AppState.rules = init.rules || {}; AppState.adminAuthRequired = !!init.adminAuthRequired;
-    AppState.studentId = id;
-
-    var sync = await ApiClient.get('loginSync', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken });
-    if (sync.status === 'maintenance' && id !== 'T11') { AppUI.alert('THÔNG BÁO BẢO TRÌ', sync.message); return; }
-    if (sync.status !== 'ok') { AppUI.toast(sync.message || 'Đăng nhập thất bại!'); return; }
-
-    AppState.profile = sync.profile;
-    AppState.studentName = (sync.profile && sync.profile.name) || (id === 'T11' ? 'Thầy Tiến (Admin)' : id);
+    applyInitPayload_(init, id);
+    AppState.profile = sync.profile; AppState.studentName = (sync.profile && sync.profile.name) || id;
     AppState.recentLogs = sync.recentLogs || []; AppState.totalLogs = sync.totalLogsCount || 0;
     AppState.dashboardCache = sync.dashboardCache || {}; AppState.pvpState = sync.pvpState || null;
+    AppState.loginNotice = { att: sync.attendance, tax: sync.tax };
 
-    var bKey = 'bank_' + AppState.grade + '_' + AppState.vocabVersion;
-    var cachedBank = await IDBStore.get(bKey);
-    if (cachedBank) { AppState.bank = cachedBank; }
+    var bKey = 'bank_' + AppState.grade + '_' + AppState.vocabVersion, cachedBank = await IDBStore.get(bKey);
+    if (cachedBank) { AppState.bank = cachedBank; AppState._bankPromise = null; }
     else {
-      ApiClient.get('getBank', {}).then(function (bRes) {
+      AppState._bankPromise = ApiClient.get('getBank', {}, 30000).then(function (bRes) {
         if (bRes && bRes.status === 'ok') { AppState.bank = bRes.bank || {}; IDBStore.set(bKey, AppState.bank); if (AppState.screen === 'dashboard' || AppState.screen === 'parent') renderCurrentScreen(); }
-      }).catch(function () {});
+      }).catch(function () {}).finally(function () { AppState._bankPromise = null; });
     }
+    AppState._pvpPromise = ApiClient.get('getPvpState', { studentId: id }, 25000).then(function (pv) {
+      if (pv && pv.status === 'ok') { AppState.pvpState = pv; if (AppState.screen === 'dashboard') renderCurrentScreen(); }
+    }).catch(function () {}).finally(function () { AppState._pvpPromise = null; });
 
     HeartbeatMgr.start();
-    if (id === 'T11') { if (typeof enterAdminSuite === 'function') enterAdminSuite(); return; }
-    openTuHuyetGate(sync.attendance, sync.tax);
+    if (Number(AppState.rules.TU_HUYET_GATE_ON) === 1) { openTuHuyetGate(sync.attendance, sync.tax); return; }
+    AppState.playGoldFx = true; AppState.screen = 'dashboard'; renderCurrentScreen(); checkPendingDraftAndGhost();
   } catch (e) { AppUI.toast('Lỗi kết nối: ' + e.message); }
   finally { if (btn) { btn.disabled = false; btn.textContent = 'TIẾP CHỈ LÊN ĐIỆN!'; } }
 }
 
-// BINH PHONG TU HUYET 5 GIAY (ZERO LAG — DUNG STYLE GOC XANH CYAN)
 function openTuHuyetGate(att, tax) {
   var thList = (AppState.dashboardCache && AppState.dashboardCache.tuHuyet) || [];
-  var banners = [];
-  if (att && att.awarded) banners.push('<div style="background:#fef08a;border:2px dashed #b45309;padding:8px;border-radius:8px;font-weight:900;color:#92400e;margin-bottom:8px;text-align:center;">ĐIỂM DANH NGÀY MỚI: +' + fmtGold(att.amount) + ' VÀNG!</div>');
-  if (tax && tax.taxed) banners.push('<div style="background:#fef2f2;border:2px dashed #dc2626;padding:8px;border-radius:8px;font-weight:900;color:#b91c1c;margin-bottom:8px;text-align:center;">THUẾ HÌNH BỘ HÔM NAY: -' + fmtGold(tax.amount) + ' VÀNG!</div>');
-  else if (tax && tax.floorProtected) banners.push('<div style="background:#dcfce7;border:2px dashed #16a34a;padding:8px;border-radius:8px;font-weight:900;color:#166534;margin-bottom:8px;text-align:center;">PHANH SÀN BẢO VỆ: Ngưng thu thuế ở mốc ' + fmtGold(tax.floorGold) + 'V!</div>');
-
-  var thHtml = thList.length ? thList.map(function (t) {
-    return '<div style="background:#fff;border:2px solid #cbd5e1;padding:10px;border-radius:8px;margin-bottom:8px;font-size:12px;font-weight:800;color:#b91c1c;line-height:1.5;">' + escapeHtml(t) + '</div>';
-  }).join('') : '<div style="background:#fff;border-radius:8px;font-size:13px;font-weight:800;color:#16a34a;padding:12px;text-align:center;">Chúc tiểu chủ một buổi ôn bài thật tập trung và đạt trọn 10 điểm!</div>';
-
+  var thHtml = thList.length ? thList.map(function (t) { return '<div style="background:#fff;border:2px solid #cbd5e1;padding:10px;border-radius:8px;margin-bottom:8px;font-size:12px;font-weight:800;color:#b91c1c;">' + escapeHtml(t) + '</div>'; }).join('') : '<div style="background:#fff;border-radius:8px;font-size:13px;font-weight:800;color:#16a34a;padding:12px;text-align:center;">Chúc tiểu chủ một buổi ôn bài thật tập trung!</div>';
   var sec = 5;
-  var wrapBody = '<div style="background:#0f172a;padding:14px;border-radius:10px;border:3px solid #38bdf8;">' +
-    '<div style="text-align:center;color:#94a3b8;font-size:12px;font-style:italic;margin-bottom:10px;">TOP TỪ VỰNG toàn lớp hay sai — tranh thủ liếc 5 giây trước khi vào sảnh:</div>' +
-    banners.join('') + thHtml + '</div>';
-  AppUI.openModal('HỒ SƠ TỬ HUYỆT', wrapBody, '#0f172a', '#38bdf8', '<button id="s16GateBtn" class="btn btn-dark" style="width:100%;" disabled>THÁI PHÓ THÁCH THUỘC HẾT TRONG: ' + sec + 'S</button>');
-
+  AppUI.openModal('HỒ SƠ TỬ HUYỆT', '<div style="background:#0f172a;padding:14px;border-radius:10px;border:3px solid #38bdf8;">' + thHtml + '</div>', '#0f172a', '#38bdf8', '<button id="s16GateBtn" class="btn btn-dark" style="width:100%;" disabled>ĐỌC TỬ HUYỆT TRONG: ' + sec + 'S</button>');
   var tid = setInterval(function () {
-    sec--;
-    var b = document.getElementById('s16GateBtn');
-    if (!b) { clearInterval(tid); return; }
-    if (sec <= 0) {
-      clearInterval(tid);
-      b.disabled = false; b.className = 'btn btn-green'; b.textContent = 'ĐÃ THÔNG HIỂU — XUẤT QUAN VÀO SẢNH!';
-      b.onclick = function () {
-        AppUI.closeModal();
-        AppState.playGoldFx = true;
-        AppState.screen = 'dashboard';
-        renderCurrentScreen();
-        checkPendingDraftAndGhost();
-      };
-    } else { b.textContent = 'THÁI PHÓ THÁCH THUỘC HẾT TRONG: ' + sec + 'S'; }
+    sec--; var b = document.getElementById('s16GateBtn'); if (!b) { clearInterval(tid); return; }
+    if (sec <= 0) { clearInterval(tid); b.disabled = false; b.className = 'btn btn-green'; b.textContent = 'XUẤT QUAN VÀO SẢNH!'; b.onclick = function () { AppUI.closeModal(); AppState.playGoldFx = true; AppState.screen = 'dashboard'; renderCurrentScreen(); checkPendingDraftAndGhost(); }; }
+    else b.textContent = 'ĐỌC TỬ HUYỆT TRONG: ' + sec + 'S';
   }, 1000);
 }
 
@@ -1126,7 +1134,14 @@ function renderDashboardScreen(root) {
   }
 
   var vst = calcBankVocabStats();
-  var liveCards = [];
+  var liveCards = [], ln = AppState.loginNotice;
+  if (ln && ((ln.att && ln.att.awarded) || (ln.tax && (ln.tax.taxed || ln.tax.floorProtected)))) {
+    var nb = [];
+    if (ln.att && ln.att.awarded) nb.push('🎉 ĐIỂM DANH NGÀY MỚI: +' + fmtGold(ln.att.amount) + ' VÀNG!');
+    if (ln.tax && ln.tax.taxed) nb.push('⚠️ THUẾ HÌNH BỘ HÔM NAY: -' + fmtGold(ln.tax.amount) + ' VÀNG!');
+    else if (ln.tax && ln.tax.floorProtected) nb.push('🛡️ PHANH SÀN BẢO VỆ: Ngưng thu thuế ở mốc ' + fmtGold(ln.tax.floorGold) + 'V!');
+    liveCards.push('<div class="neo-card" style="background:#fef9c3;border-color:#b45309;color:#78350f;display:flex;justify-content:space-between;align-items:center;gap:8px;"><div style="font-size:12px;font-weight:900;">' + nb.join(' &nbsp;|&nbsp; ') + '</div><button class="btn btn-sm" data-act="dismissLoginNotice">ẨN</button></div>');
+  }
   var hk2q = p.inventory && p.inventory._hk2Quest;
   if (hk2q && hk2q.active) {
     var g1 = getRuleNum('HK2_AMNESTY_STG1_GOLD', 1500), g2 = getRuleNum('HK2_AMNESTY_STG2_GOLD', 2500), g3 = getRuleNum('HK2_AMNESTY_STG3_GOLD', 2000);
@@ -1250,7 +1265,8 @@ function getQuestionsForUnit(subj, unit, part) {
   return list.slice();
 }
 
-function openPreTestOrFlashcard(unit, part) {
+async function openPreTestOrFlashcard(unit, part) {
+  if (AppState._bankPromise) { AppUI.toast('Đang nạp kho từ vựng...'); await AppState._bankPromise; }
   var subj = AppState.arenaSubj || 'vocab', mode = AppState.arenaMode || 'learn', qs = getQuestionsForUnit(subj, unit, part);
   if (!qs.length) { AppUI.toast('Unit ' + unit + ' (' + subj.toUpperCase() + ') chưa có câu hỏi!'); return; }
   var unitPart = 'Unit ' + unit + (part > 0 ? (' - P' + part) : '');
@@ -1602,6 +1618,7 @@ function syncGoldAndInvFromRes(res) {
 
 async function refreshPvpFromServer(silent) {
   if (!AppState.studentId || AppState.studentId === 'T11') return;
+  if (AppState._pvpPromise) { await AppState._pvpPromise; return; }
   try {
     var r = await ApiClient.get('getPvpState', { studentId: AppState.studentId });
     if (r && r.status === 'ok') { AppState.pvpState = r; if (!silent) AppUI.toast('Đã cập nhật dữ liệu mới nhất!'); }
@@ -3055,7 +3072,8 @@ async function openSocialModal() {
   AppUI.openModal('THỊ PHI CÁC & HUYỀN ÁN', html, '#60a5fa', '#111', '');
 }
 
-function openMailModal() {
+async function openMailModal() {
+  if (AppState._pvpPromise) await AppState._pvpPromise;
   var inbox = (AppState.pvpState && AppState.pvpState.inbox) || [];
   ApiClient.post({ mode: 'communityAction', action: 'markMailSeen', studentId: AppState.studentId }).catch(function () {});
   var list = inbox.map(function (m) {
@@ -3112,38 +3130,36 @@ function enterAdminSuite() {
 
 async function loadAdminTabData(force) {
   try {
+    var tasks = [], fFlag = force ? '1' : '0';
     if ((!AdminState.cockpit || force) && !AdminState.cockpitLoading) {
       AdminState.cockpitLoading = true;
-      var ck = await ApiClient.get('adminAction', { cmd: 'getCockpit' }).finally(function () { AdminState.cockpitLoading = false; });
-      if (ck && ck.authRequired) { AppState.adminToken = ''; localStorage.removeItem('s16_adm_tk'); enterAdminSuite(); return; }
-      if (ck && ck.status === 'ok') AdminState.cockpit = ck;
+      tasks.push(ApiClient.get('adminAction', { cmd: 'getCockpit', force: fFlag }).then(function (ck) {
+        if (ck && ck.authRequired) { AppState.adminToken = ''; localStorage.removeItem('s16_adm_tk'); enterAdminSuite(); return; }
+        if (ck && ck.status === 'ok') { AdminState.cockpit = ck; if (AppState.screen === 'admin') renderCurrentScreen(); }
+      }).finally(function () { AdminState.cockpitLoading = false; }));
     }
     if (AdminState.tab === 'cockpit' && (!AdminState.radar || force)) {
-      var rd = await ApiClient.get('adminAction', { cmd: 'getRadar', radarMode: AdminState.radarMode });
-      if (rd && rd.status === 'ok') AdminState.radar = rd;
+      tasks.push(ApiClient.get('adminAction', { cmd: 'getRadar', radarMode: AdminState.radarMode, force: fFlag }).then(function (rd) {
+        if (rd && rd.status === 'ok') { AdminState.radar = rd; if (AppState.screen === 'admin') renderCurrentScreen(); }
+      }));
     }
     if (AdminState.tab === 'rules' && (!AdminState.rulesSchema || force)) {
-      var rl = await ApiClient.get('adminAction', { cmd: 'getDynamicRules' });
-      if (rl && rl.status === 'ok') {
-        AdminState.rulesSchema = rl.groups || [];
-        AdminState.rulesOrig = Object.assign({}, rl.rules || {});
-        AdminState.rulesDraft = Object.assign({}, rl.rules || {});
-      }
+      tasks.push(ApiClient.get('adminAction', { cmd: 'getDynamicRules' }).then(function (rl) {
+        if (rl && rl.status === 'ok') { AdminState.rulesSchema = rl.groups || []; AdminState.rulesOrig = Object.assign({}, rl.rules || {}); AdminState.rulesDraft = Object.assign({}, rl.rules || {}); }
+      }));
     }
-    if (AdminState.tab === 'penalty' && typeof loadPenaltyMatrix === 'function') {
-      await loadPenaltyMatrix(force, 0);
-    }
+    if (AdminState.tab === 'penalty' && typeof loadPenaltyMatrix === 'function') tasks.push(loadPenaltyMatrix(force, 0));
     if (AdminState.tab === 'sim') {
-      var chkS = await ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'checkSimsExist' }, 15000);
-      if (chkS && chkS.status === 'ok') AdminState.simExists = !!chkS.exists;
-      if (typeof loadMigrationState_ === 'function') await loadMigrationState_(force);
-      if (typeof loadBetaAndCheckpoints_ === 'function') await loadBetaAndCheckpoints_(force);
+      tasks.push(ApiClient.post({ mode: 'simAction', grade: 'SANDBOX', cmd: 'checkSimsExist' }, 15000).then(function (chkS) { if (chkS && chkS.status === 'ok') AdminState.simExists = !!chkS.exists; }));
+      if (typeof loadMigrationState_ === 'function') tasks.push(loadMigrationState_(force));
+      if (typeof loadBetaAndCheckpoints_ === 'function') tasks.push(loadBetaAndCheckpoints_(force));
     }
     if (AdminState.tab === 'deploy') {
-      if (typeof loadMigrationState_ === 'function') await loadMigrationState_(force);
-      if (typeof loadBetaAndCheckpoints_ === 'function') await loadBetaAndCheckpoints_(force);
-      if (typeof loadSecretVault_ === 'function') await loadSecretVault_(force);
+      if (typeof loadMigrationState_ === 'function') tasks.push(loadMigrationState_(force));
+      if (typeof loadBetaAndCheckpoints_ === 'function') tasks.push(loadBetaAndCheckpoints_(force));
+      if (typeof loadSecretVault_ === 'function') tasks.push(loadSecretVault_(force));
     }
+    if (tasks.length) await Promise.all(tasks);
     if (AppState.screen === 'admin') renderCurrentScreen();
   } catch (e) { AppUI.toast('Lỗi nạp dữ liệu Admin: ' + e.message); }
 }
@@ -4843,7 +4859,8 @@ document.addEventListener('click', async function (ev) {
     if (v) localStorage.setItem('s16_api_url', v); else localStorage.removeItem('s16_api_url');
     AppUI.closeModal(); AppUI.toast('Đã lưu Link Master Brain!'); renderCurrentScreen(); return;
   }
-  if (act === 'pickGrade') { AppState.grade = el.getAttribute('data-val'); renderCurrentScreen(); return; }
+  if (act === 'pickGrade') { AppState.grade = el.getAttribute('data-val'); if (typeof prewarmGradeInit === 'function') prewarmGradeInit(AppState.grade); renderCurrentScreen(); return; }
+  if (act === 'dismissLoginNotice') { AppState.loginNotice = null; renderCurrentScreen(); return; }
   if (act === 'pickPet') { var p = PETS_S16[parseInt(el.getAttribute('data-idx'), 10)]; if (p) { AppState.petIcon = p.icon; AppState.petName = p.name; renderCurrentScreen(); } return; }
   if (act === 'doLogin') { performLogin(); return; }
   if (act === 'logout') { HeartbeatMgr.stop(); AppState.studentId = ''; AppState.profile = null; goScreen('login'); return; }
@@ -5102,6 +5119,8 @@ document.addEventListener('keydown', function (ev) {
 window.addEventListener('DOMContentLoaded', function () {
   document.body.classList.toggle('lite-mode', AppState.liteMode);
   renderCurrentScreen();
+  var warmG = localStorage.getItem('s16_last_grade') || (S16_CONFIG.ENV_MODE === 'SANDBOX' ? 'SANDBOX' : '');
+  if (warmG && typeof prewarmGradeInit === 'function') prewarmGradeInit(warmG);
 });
 document.addEventListener('input', function (ev) {
   if (typeof handlePenaltyInput === 'function' && handlePenaltyInput(ev.target)) return;
