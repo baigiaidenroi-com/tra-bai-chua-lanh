@@ -31,7 +31,8 @@ function openGiftItemModal() {
   var body = '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;font-size:13px;font-weight:800;color:#166534;">🎁 Phú Hào hào phóng! Chọn 1 vật phẩm cất thẳng vào Balo bạn thân + ghi danh lên Bản Tin Hóng Hớt toàn khối!</div>' +
     '<label style="font-size:12px;font-weight:900;">1. Chọn bạn nhận quà:</label><select id="s16GiftTarget" class="inp" style="margin:4px 0 10px 0;">' + sOpts + '</select>' +
     '<label style="font-size:12px;font-weight:900;">2. Chọn vật phẩm tặng (áp dụng giảm VIP của bạn + 10% phí gói quà):</label><select id="s16GiftItem" class="inp" style="margin:4px 0 10px 0;">' + iOpts + '</select>' +
-    '<label style="font-size:12px;font-weight:900;">3. Lời nhắn gửi bạn:</label><input id="s16GiftNote" class="inp" maxlength="80" style="margin-top:4px;" placeholder="Chúc bạn thi 10 điểm nhé!">';
+    '<label style="font-size:12px;font-weight:900;">3. Lời nhắn gửi bạn:</label><input id="s16GiftNote" class="inp" maxlength="80" style="margin-top:4px;margin-bottom:8px;" placeholder="Chúc bạn thi 10 điểm nhé!">' +
+    '<label style="display:flex;align-items:center;gap:6px;font-weight:900;font-size:12.5px;cursor:pointer;"><input type="checkbox" id="s16GiftAnon" style="width:17px;height:17px;"> 🕵️ Ẩn thông tin (Nhật Ký hiện "1 bạn X ẩn danh → 1 bạn Y bí ẩn")</label>';
   AppUI.openModal('🎁 MUA ĐỒ TẶNG BẠN THÂN', body, '#16a34a', '#fff', '<button class="btn btn-green" style="width:100%;" data-act="submitGiftItem">🎁 GÓI QUÀ &amp; GỬI NGAY!</button>');
 }
 function todayCompactVnFE_() {
@@ -218,7 +219,8 @@ function openPerkFormModal_(pkId) {
     var opts = stus.map(function (s) { return '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + '</option>'; }).join('');
     html = '<div style="font-size:12px;font-weight:800;margin-bottom:8px;">Chọn người bạn thân muốn giảm 50% số dòng viết phạt (phí: <b>' + fmtGold(getRuleNum('PERK_RESCUE_ALLY_COST', 60000)) + 'V</b>):</div>' +
       '<select id="s16PerkTarget" class="inp" style="margin-bottom:8px;">' + opts + '</select>' +
-      '<input id="s16PerkInp1" class="inp" maxlength="80" placeholder="Ghi chú Unit hoặc lời nhắn tặng bạn...">';
+      '<input id="s16PerkInp1" class="inp" maxlength="80" style="margin-bottom:8px;" placeholder="Ghi chú Unit hoặc lời nhắn tặng bạn...">' +
+      '<label style="display:flex;align-items:center;gap:6px;font-weight:900;font-size:12.5px;cursor:pointer;"><input type="checkbox" id="s16PerkAnon" style="width:17px;height:17px;"> 🕵️ Ẩn thông tin người cứu bồ (Hiện "1 bạn X ẩn danh → 1 bạn Y bí ẩn")</label>';
   } else {
     var isSeat = pkId === 'PERK_SEAT';
     title = isSeat ? 'CHỌN CHỖ NGỒI VIP 1 TUẦN' : 'GIẢM 50% SỐ DÒNG VIẾT PHẠT (1 UNIT)';
@@ -307,7 +309,7 @@ async function handleEconomyClick(act, el) {
   if (act === 'submitPerkForm') {
     var pk = el.getAttribute('data-pk'), inp1 = String((document.getElementById('s16PerkInp1') || {}).value || '').trim();
     var tgEl = document.getElementById('s16PerkTarget'), tgId = tgEl ? tgEl.value : '';
-    var payload = { mode: 'economyAction', action: 'buyPerk', studentId: AppState.studentId, perkId: pk, nickname: inp1, note: inp1, targetId: tgId };
+    var anP = document.getElementById('s16PerkAnon'), payload = { mode: 'economyAction', action: 'buyPerk', studentId: AppState.studentId, perkId: pk, nickname: inp1, note: inp1, targetId: tgId, anonymous: !!(anP && anP.checked) };
     var rPk = await ApiClient.post(payload);
     if (rPk && rPk.status === 'ok') {
       syncGoldAndInvFromRes(rPk);
@@ -318,9 +320,9 @@ async function handleEconomyClick(act, el) {
   }
   if (act === 'openGiftModal') { if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { showPreviewLockedNotice('Mua Đồ Tặng Bạn Thân'); return true; } openGiftItemModal(); return true; }
   if (act === 'submitGiftItem') {
-    var gTg = (document.getElementById('s16GiftTarget') || {}).value || '', gIt = (document.getElementById('s16GiftItem') || {}).value || '', gNt = (document.getElementById('s16GiftNote') || {}).value || '';
+    var gTg = (document.getElementById('s16GiftTarget') || {}).value || '', gIt = (document.getElementById('s16GiftItem') || {}).value || '', gNt = (document.getElementById('s16GiftNote') || {}).value || '', gAn = !!(document.getElementById('s16GiftAnon') && document.getElementById('s16GiftAnon').checked);
     el.disabled = true; el.textContent = '🎁 ĐANG GỬI QUÀ...';
-    try { var rGf = await ApiClient.post({ mode: 'economyAction', action: 'giftItemToFriend', studentId: AppState.studentId, targetId: gTg, itemId: gIt, note: gNt }); if (rGf && rGf.status === 'ok') { syncGoldAndInvFromRes(rGf); AppUI.closeModal(); await AppUI.alert('🎁 TẶNG QUÀ THÀNH CÔNG!', rGf.message); renderCurrentScreen(); } else AppUI.toast((rGf && rGf.message) || 'Không tặng được!'); } finally { el.disabled = false; el.textContent = '🎁 GÓI QUÀ & GỬI NGAY!'; }
+    try { var rGf = await ApiClient.post({ mode: 'economyAction', action: 'giftItemToFriend', studentId: AppState.studentId, targetId: gTg, itemId: gIt, note: gNt, anonymous: gAn }); if (rGf && rGf.status === 'ok') { syncGoldAndInvFromRes(rGf); AppUI.closeModal(); await AppUI.alert('🎁 TẶNG QUÀ THÀNH CÔNG!', rGf.message); renderCurrentScreen(); } else AppUI.toast((rGf && rGf.message) || 'Không tặng được!'); } finally { el.disabled = false; el.textContent = '🎁 GÓI QUÀ & GỬI NGAY!'; }
     return true;
   }
   if (act === 'openNickSwap') { _nickSwapCart = {}; openNickSwapModal(); return true; }

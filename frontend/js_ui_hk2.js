@@ -184,7 +184,9 @@ function renderTuBaoBonHtml() {
   var nextCap = [0, 15000, 40000, 80000, 150000, 150000][tier], prevCap = [0, 0, 15000, 40000, 80000, 150000][tier];
   var growPct = tier >= 5 ? 100 : Math.min(100, Math.max(4, Math.round(((pool - prevCap) / Math.max(1, nextCap - prevCap)) * 100)));
   var growTxt = tier >= 5 ? '👑 ĐẠT KÍCH CỠ KHỔNG LỒ TỐI ĐA — VÀNG BẠC CHÂU BÁU TRÀN KHẮP SÀN!' : ('Còn ' + fmtGold(nextCap - pool) + 'V nữa tiến hóa lên Cấp ' + (tier + 1) + ' (to hơn & phát sáng rực rỡ!)');
-  var maxHp = tr ? (tr.maxHp || 5) : getRuleNum('BOSS_LOCK_MAX_HP', 5), curHp = tr ? (tr.hp !== undefined ? tr.hp : maxHp) : maxHp;
+  var wb = (tr && tr.worldBoss) ? tr.worldBoss : null;
+  var maxHp = wb ? wb.maxHp : (tr ? (tr.maxHp || 5) : getRuleNum('BOSS_LOCK_MAX_HP', 5));
+  var curHp = wb ? wb.hp : (tr ? (tr.hp !== undefined ? tr.hp : maxHp) : maxHp);
   var hpPct = Math.round((curHp / Math.max(1, maxHp)) * 100), collapsed = !!AppState.tbbCollapsed;
   var head = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:' + (collapsed ? '0' : '8px') + ';">' +
     '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-size:16px;">🏺 TỤ BẢO BỒN HOÀNG GIA</b><span class="pill" style="background:' + (tier >= 4 ? '#b91c1c' : '#dc2626') + ';color:#fef08a;">' + tierNm + '</span></div>' +
@@ -200,13 +202,14 @@ function renderTuBaoBonHtml() {
           '<span class="gold-kpi-num" style="color:#dc2626;text-shadow:-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,2px 2px 0 #fff,0 3px 0 #111;font-size:clamp(30px,5.2vw,42px);line-height:1.08;">' + fmtGold(pool) + ' VÀNG</span>' + deltaBadge +
         '</div>' +
         '<div class="tbb-grow-box"><div style="font-size:11px;font-weight:900;color:#9a3412;">✨ ' + growTxt + '</div><div class="tbb-grow-track"><div class="tbb-grow-fill" style="width:' + growPct + '%;"></div></div></div>' +
-        '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:900;margin-top:6px;gap:6px;flex-wrap:wrap;"><span>' + (curHp <= 0 ? '🔓 CỔNG KHO SUY YẾU (TỶ LỆ RÚT 2X!)' : ('🔒 Lớp Khóa Cổng Kho: ' + curHp + '/' + maxHp)) + '</span><span style="color:#b91c1c;">Phá về 0 =&gt; Xác suất rút tăng 2x!</span></div>' +
+        '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:900;margin-top:6px;gap:6px;flex-wrap:wrap;"><span>' + (wb ? ('🐉 Máu Boss Thế Giới #' + wb.cycle + ': ' + fmtGold(curHp) + '/' + fmtGold(maxHp) + ' HP') : ('🔒 Lớp Khóa: ' + curHp + '/' + maxHp)) + '</span><span style="color:#b91c1c;">' + (wb ? ('Về 0 HP =&gt; Nổ chia 80% Hũ theo % công lao!' + (wb.myDmg ? (' (Bạn: ' + wb.myPct + '%)') : '')) : 'Phá về 0 =&gt; 2x!') + '</span></div>' +
         '<div class="boss-hp-track"><div class="boss-hp-fill" style="width:' + hpPct + '%;"></div></div>' +
       '</div></div>' +
     (function () {
+      var wbC = (wb && wb.topContributors && wb.topContributors.length) ? '<div style="margin-top:7px;padding:6px 10px;background:#fff1f2;border:2px dashed #dc2626;border-radius:9px;font-size:12px;font-weight:800;color:#991b1b;"><b>⚔️ BẢNG CÔNG LAO BOSS #' + wb.cycle + ' (CHIA 80% HŨ):</b> ' + wb.topContributors.map(function (c, i) { return '#' + (i + 1) + ' <b>' + escapeHtml(c.name) + '</b> (' + c.pct + '%)'; }).join(' · ') + '</div>' : '';
       var ws = (tr && Array.isArray(tr.recentWinners) && tr.recentWinners.length) ? tr.recentWinners : [];
-      if (!ws.length) return '';
-      return '<div style="margin-top:8px;padding:7px 10px;background:#fefce8;border:2px dashed #b45309;border-radius:9px;font-size:12.5px;font-weight:800;color:#78350f;"><b>🏆 TOP 3 ĐẠI HIỆP PHÁ KHO MỚI NHẤT:</b> ' +
+      if (!ws.length) return wbC;
+      return wbC + '<div style="margin-top:8px;padding:7px 10px;background:#fefce8;border:2px dashed #b45309;border-radius:9px;font-size:12.5px;font-weight:800;color:#78350f;"><b>🏆 TOP 3 ĐẠI HIỆP PHÁ KHO MỚI NHẤT:</b> ' +
         ws.map(function (w, i) { return '<span style="margin-right:8px;">#' + (i + 1) + ' <b style="color:#b91c1c;">' + escapeHtml(w.name) + '</b> (+' + fmtGold(w.loot) + 'V)</span>'; }).join('· ') + '</div>';
     })() +
     '<div class="grid-3" style="margin-top:8px;">' +
@@ -230,21 +233,21 @@ function renderHotNewsHtml() {
   }
   var sosItems = [];
   if (!muted) (AppState.pendingAlerts || []).forEach(function (a) { sosItems.push({ kind: a.kind || 'SOS', tag: a.kind === 'WIN' ? '🎉 TIN VUI' : '🚨 SOS LIVE', txt: a.title + ' — ' + a.body, time: String(a.time || '').slice(11, 16) }); });
-  (pv.mysteryInbox || []).forEach(function (m) { sosItems.push({ kind: 'MYST', tag: m.revealed ? ('👁️ ' + m.senderName) : '🕵️ KẺ GIẤU MẶT', txt: m.summary, time: String(m.time || '').slice(11, 16) }); });
-  (pv.sosList || []).forEach(function (s) { sosItems.push({ kind: 'HELP', tag: '🆘 CỨU BẠN', txt: s.name + ' kẹt ' + s.bbCount + ' từ Hình Bộ đang cầu cứu!', time: String(s.time || '').slice(11, 16) }); });
+  (pv.personalLog || []).forEach(function (pl) { sosItems.push({ kind: pl.kind === 'GIFT' || pl.kind === 'WIN' ? 'WIN' : (pl.kind === 'ATK_OUT' ? 'HELP' : 'SOS'), tag: pl.tag, txt: pl.txt + (pl.remH ? (' (còn ' + pl.remH + 'h)') : ''), time: String(pl.time || '').slice(11, 16) }); });
+  if (!sosItems.length) (pv.mysteryInbox || []).forEach(function (m) { sosItems.push({ kind: 'MYST', tag: m.revealed ? ('👁️ ' + m.senderName) : '🕵️ KẺ GIẤU MẶT', txt: m.summary, time: String(m.time || '').slice(11, 16) }); });
 
   var hasHidden = (pv.mysteryInbox || []).some(function (m) { return !m.revealed; });
   var hasLivePend = !muted && (AppState.pendingAlerts || []).length > 0;
 
   var col1 = '<div class="hot-news-box" style="margin:0;display:flex;flex-direction:column;">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;"><b style="font-size:13.5px;color:#facc15;display:inline-flex;align-items:center;gap:5px;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_loa_phuong', 'ev-mini-ic', 'Loa Phường', '📣') : '⚡') + 'BẢN TIN HÓNG HỚT HOÀNG CUNG</b><span class="pill" style="background:#ef4444;color:#fff;">TRỰC TIẾP</span></div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;"><b style="font-size:13.5px;color:#facc15;display:inline-flex;align-items:center;gap:5px;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_loa_phuong', 'ev-mini-ic', 'Loa Phường', '📣') : '⚡') + '🌍 NHẬT KÝ THẾ GIỚI (LIVE 72H)</b><span class="pill" style="background:#ef4444;color:#fff;">TRỰC TIẾP</span></div>' +
     '<div class="news-scroll">' + news.map(function (it) {
       return '<div class="hot-news-item"><span><b style="color:#38bdf8;">[' + escapeHtml(it.tag) + ']</b> ' + escapeHtml(it.txt) + '</span>' + (it.time ? '<small style="color:#94a3b8;white-space:nowrap;">' + escapeHtml(it.time) + '</small>' : '') + '</div>';
     }).join('') + '</div></div>';
 
   var col2 = '<div class="hot-news-box" style="margin:0;background:' + (hasLivePend ? '#450a0a' : '#1e1b4b') + ';border-color:' + (hasLivePend ? '#ef4444' : '#111') + ';display:flex;flex-direction:column;">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:6px;">' +
-      '<b style="font-size:13.5px;color:#fca5a5;">🚨 SOS LIVE &amp; MẬT ÁN (72H)</b>' +
+      '<b style="font-size:13.5px;color:#fca5a5;">👤 NHẬT KÝ CÁ NHÂN · SOS LIVE &amp; MẬT ÁN (72H)</b>' +
       '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
         '<button class="btn btn-sm" style="padding:3px 7px;font-size:10.5px;background:' + (muted ? '#475569;color:#fff;' : '#16a34a;color:#fff;') + '" data-act="toggleSosMute" title="Tắt sẽ không nhận cảnh báo tấn công Live">' + (muted ? '🔕 TẮT' : '🔔 BẬT') + '</button>' +
         (hasHidden ? '<button class="btn btn-sm btn-blue" style="padding:3px 7px;font-size:10.5px;" data-act="castSpell" data-id="SP_THUY1">🪞 SOI MẶT</button>' : '') +
@@ -276,7 +279,7 @@ function buildVipTabHtml(gold) {
         '<div style="font-size:13.5px;font-weight:700;margin-bottom:8px;">' + t.perks + '</div>' +
         '<div style="font-size:12.5px;font-weight:800;color:#b91c1c;background:#fff;border:2px dashed #111;border-radius:7px;padding:6px;">' + (isPvV ? ('🔥 Giảm thẳng -' + d + '% mọi đơn Chợ Đen! (Bấm XEM để đọc đủ quyền lợi)') : ('Giảm -' + d + '% mọi đơn • Điểm hòa vốn: ' + fmtGold(be) + 'V')) + '</div></div>' +
         '<div style="margin-top:10px;"><div style="font-size:17px;font-weight:900;color:#b45309;margin-bottom:6px;">' + (isPvV ? previewPriceBadgeHtml() : (fmtGold(c) + ' VÀNG')) + '</div>' +
-        '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="flex:1;background:#fff;" data-act="openItemDemo" data-k="' + t.id + '">XEM</button>' +
+        '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;" data-act="openItemDemo" data-k="' + t.id + '">XEM</button><button class="btn btn-sm btn-yellow" data-act="openRoiCalc" data-k="' + t.id + '">🧮 LỜI</button>' +
         (function () {
           if (isPvV) return '<button class="btn btn-sm btn-disabled" style="flex:1;" data-act="previewLockTip" data-feat="' + escapeHtml(t.name) + '">🔒 SẮP KHAI MỞ</button>';
           var tNum = t.id === 'VIP3' ? 3 : (t.id === 'VIP2' ? 2 : 1);
@@ -309,7 +312,7 @@ function buildPerksTabHtml(gold) {
     return '<div class="neo-card" style="margin:0;background:' + it.bg + ';color:#111;display:flex;flex-direction:column;justify-content:space-between;">' +
       '<div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px;"><span class="pill" style="background:#111;color:#facc15;">' + it.tag + '</span>' + (it.limit ? '<span class="pill" style="background:#dc2626;color:#fff;">' + it.limit + '</span>' : '') + '</div>' +
       '<div class="mkt-title-row">' + (typeof s16ItemIconHtml === 'function' ? s16ItemIconHtml(it.id, 'mkt-ic-img') : '') + '<b style="font-size:15px;line-height:1.3;">' + escapeHtml(it.name.replace(/^[^\w\u00C0-\u1EF9]+\s*/, '')) + '</b></div><div style="font-size:13px;margin:5px 0;color:#334155;font-weight:700;">' + escapeHtml(typeof scrubPreviewGold_ === 'function' ? scrubPreviewGold_(it.desc) : it.desc) + '</div></div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:8px;padding-top:7px;border-top:2px dashed rgba(0,0,0,0.15);flex-wrap:wrap;"><span>' + priceHtml + '</span><div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;" data-act="openItemDemo" data-k="' + it.id + '">XEM</button><button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-purple') + '" ' + actAttr + '>' + (isPvP ? '🔒 SẮP KHAI MỞ' : (lockVip ? ('🔒 CẦN VIP ' + it.minVip) : 'ĐỔI NGAY')) + '</button></div></div></div>';
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:8px;padding-top:7px;border-top:2px dashed rgba(0,0,0,0.15);flex-wrap:wrap;"><span>' + priceHtml + '</span><div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;" data-act="openItemDemo" data-k="' + it.id + '">XEM</button><button class="btn btn-sm btn-yellow" data-act="openRoiCalc" data-k="' + it.id + '">🧮</button><button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-purple') + '" ' + actAttr + '>' + (isPvP ? '🔒 SẮP KHAI MỞ' : (lockVip ? ('🔒 CẦN VIP ' + it.minVip) : 'ĐỔI NGAY')) + '</button></div></div></div>';
   }).join('') + '</div>';
 }
 

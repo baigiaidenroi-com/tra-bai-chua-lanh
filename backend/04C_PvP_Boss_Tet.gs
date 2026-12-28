@@ -284,8 +284,8 @@ var BossTetPvpS16 = (function () {
       if (act === 'startBossRaid') {
         if (PvPS16.isExamLocked(grade)) return { status: 'error', message: 'Đang khóa Tuần Thi — Tạm dừng Đột Kích Ngân Khố!' };
         if (!studiedHk2ThisWeek_(gSS, grade, sid)) return { status: 'error', message: 'Cần hoàn thành >= 1 bài Unit HK2 trong tuần mới được Đột Kích Tụ Bảo Bồn!' };
-        var raidedToday = events.some(function (e) { return e.type === 'BOSS_RAID' && e.sender === sid && e.timeMs && Utilities.formatDate(new Date(e.timeMs), S16_META.tz, 'yyyy-MM-dd') === todayVN; });
-        if (raidedToday && CoreHub.normalizeGrade(grade) !== 'SANDBOX') return { status: 'error', message: 'Hôm nay bạn đã Đột Kích 1 lần rồi! Hẹn quay lại ngày mai nhé.' };
+        var raidedCnt = events.filter(function (e) { return e.type === 'BOSS_RAID' && e.sender === sid && e.timeMs && Utilities.formatDate(new Date(e.timeMs), S16_META.tz, 'yyyy-MM-dd') === todayVN; }).length;
+        if (raidedCnt >= 2 && CoreHub.normalizeGrade(grade) !== 'SANDBOX') return { status: 'error', message: 'Hôm nay bạn đã Đột Kích đủ 2/2 lượt rồi! Hẹn quay lại ngày mai nhé.' };
         var isVipR = String(params.tier || 'STD').toUpperCase() === 'VIP';
         var baseC = isVipR ? (parseInt(rules.BOSS_RAID_VIP_COST, 10) || 6000) : (parseInt(rules.BOSS_RAID_STD_COST, 10) || 3000);
         var vipInfo = (typeof EconomyS16 !== 'undefined') ? EconomyS16.getVipInfo(me.inv, rules) : { tier: 0 };
@@ -304,9 +304,9 @@ var BossTetPvpS16 = (function () {
         var ans = Array.isArray(params.answers) ? params.answers : [], ws = evR.payload.words || [], okCnt = 0;
         ws.forEach(function (w, i) { if (StudyS16.matchSmartAnswer(ans[i], w.en)) okCnt++; });
         var aborted = params.aborted === true || !evR.expMs || nowMs > evR.expMs, allRight = !aborted && ws.length > 0 && ans.length === ws.length && okCnt === ws.length;
+        if (typeof BossWorldChestS16 !== 'undefined') return BossWorldChestS16.processWorldBossRaid(gSS, sid, me, rules, events, evR, okCnt, ws.length, aborted, nowMs);
         var stB = getTreasuryState(gSS, rules), feeR = parseInt(evR.payload.fee, 10) || 3000, isVip2 = evR.payload.tier === 'VIP';
-        var newHp = Math.max(0, stB.hp - 1);
-        writeCfgKey_(gSS, 'BOSS_LOCK_HP', newHp);
+        var newHp = Math.max(0, stB.hp - 1); writeCfgKey_(gSS, 'BOSS_LOCK_HP', newHp);
         var balNow = me.gold;
         if (!allRight) {
           var newPoolF = addTreasury(gSS, feeR, me.name, 'Bị Cẩm Y Vệ bắt sống khi Đột Kích (' + (aborted ? 'Rời Tab/Hết giờ' : (okCnt + '/' + ws.length + ' câu')) + ')');
@@ -396,6 +396,7 @@ var BossTetPvpS16 = (function () {
           var senderLbl = params.anonymous ? 'Người Bí Ẩn' : me.name, noteLx = String(params.message || 'Chúc bạn năm mới học giỏi 10 điểm!').trim().substring(0, 80);
           PvPS16.appendEvent(gSS, 'MAIL_INBOX', 'T11', tgId, 'CONG_KHAI', 'UNREAD', nowMs + 30 * 86400000, { msg: '🧧 BAO LÌ XÌ TẾT (+' + giftV + 'V)', reply: senderLbl + ' vừa lì xì bạn +' + giftV.toLocaleString('vi-VN') + ' Vàng! Lời chúc: "' + noteLx + '"' });
           pushAlert_(gSS, tgId, '🧧 NHẬN BAO LÌ XÌ TẾT!', senderLbl + ' vừa gửi tặng bạn +' + giftV.toLocaleString('vi-VN') + ' Vàng kèm lời chúc: "' + noteLx + '"', 'WIN');
+          postHotNews_(gSS, sid, '🧧 LÌ XÌ TẾT', params.anonymous ? ('🕵️ Một bạn X ẩn danh vừa gửi Bao Lì Xì Tết (+' + giftV.toLocaleString('vi-VN') + 'V) cho 1 bạn Y bí ẩn!') : (me.name + ' vừa gửi Bao Lì Xì Tết (+' + giftV.toLocaleString('vi-VN') + 'V) tới ' + tgL.name + '!'));
           return { status: 'ok', balance: rLx.balance, goldDelta: rLx.delta, message: 'Đã gửi Bao Lì Xì +' + giftV.toLocaleString('vi-VN') + 'V tới ' + tgL.name + '!' };
         }
         if (tId === 'TET_PA') {

@@ -249,12 +249,16 @@ var EconomyS16 = (function () {
         }
         if (bal < pkCfg.cost) return { status: 'error', message: 'Không đủ ' + pkCfg.cost.toLocaleString('vi-VN') + ' Vàng!' };
         var rPk = Ledger.commitInternal_(gSS, { txId: 'PK_' + pkId + '_' + sid + '_' + nowMs, studentId: sid, category: 'SHOP', description: 'Đổi Đặc Quyền: ' + pkCfg.title + (allyName ? (' cho ' + allyName) : ''), deltaGold: -pkCfg.cost });
-        var noteP = String(params.note || '').trim().substring(0, 120);
-        PvPS16.appendEvent(gSS, 'PERK_VOUCHER', sid, allyId || 'T11', 'CONG_KHAI', 'PENDING_TEACHER', nowMs + 45 * 86400000, {
-          perkId: pkId, title: pkCfg.title, cost: pkCfg.cost, studentName: sName, targetId: allyId, targetName: allyName, note: noteP
+        var noteP = String(params.note || '').trim().substring(0, 120), isAnonP = !!params.anonymous && pkId === 'PERK_ALLY';
+        PvPS16.appendEvent(gSS, 'PERK_VOUCHER', sid, allyId || 'T11', isAnonP ? 'AN_DANH' : 'CONG_KHAI', 'PENDING_TEACHER', nowMs + 45 * 86400000, {
+          perkId: pkId, title: pkCfg.title, cost: pkCfg.cost, studentName: sName, targetId: allyId, targetName: allyName, note: noteP, anonymous: isAnonP
         });
-        if (allyId) PvPS16.appendEvent(gSS, 'MAIL_INBOX', 'T11', allyId, 'CONG_KHAI', 'UNREAD', nowMs + 30 * 86400000, { msg: 'CỨU BỒ ĐỒNG ĐỘI', reply: sName + ' vừa chi ' + pkCfg.cost.toLocaleString('vi-VN') + ' Vàng đổi Phiếu Giảm 50% viết phạt tặng bạn!' });
-        postHotNews_(gSS, sid, '🌟 ĐẶC QUYỀN', sName + ' vừa chi ' + pkCfg.cost.toLocaleString('vi-VN') + 'V đổi [' + pkCfg.title + ']' + (allyName ? (' tặng ' + allyName) : '') + '!');
+        var giverP = isAnonP ? '🕵️ Một ân nhân giấu mặt' : sName;
+        if (allyId) {
+          PvPS16.appendEvent(gSS, 'MAIL_INBOX', 'T11', allyId, isAnonP ? 'AN_DANH' : 'CONG_KHAI', 'UNREAD', nowMs + 30 * 86400000, { msg: '🤝 CỨU BỒ ĐỒNG ĐỘI', reply: giverP + ' vừa chi ' + pkCfg.cost.toLocaleString('vi-VN') + ' Vàng đổi Phiếu Giảm 50% viết phạt tặng bạn!' + (noteP ? (' Lời nhắn: "' + noteP + '"') : '') });
+          if (typeof BossTetPvpS16 !== 'undefined') BossTetPvpS16.pushAlert_(gSS, allyId, '🤝 BẠN VỪA ĐƯỢC CỨU BỒ!', giverP + ' đã chi ' + pkCfg.cost.toLocaleString('vi-VN') + 'V tặng bạn Phiếu Giảm 50% viết phạt!', 'WIN');
+        }
+        postHotNews_(gSS, sid, '🌟 ĐẶC QUYỀN', isAnonP ? ('🕵️ Một bạn X ẩn danh vừa chi ' + pkCfg.cost.toLocaleString('vi-VN') + 'V Cứu Bồ (-50% phạt) tặng 1 bạn Y bí ẩn trong lớp!') : (sName + ' vừa chi ' + pkCfg.cost.toLocaleString('vi-VN') + 'V đổi [' + pkCfg.title + ']' + (allyName ? (' tặng ' + allyName) : '') + '!'));
         return { status: 'ok', balance: rPk.balance, goldDelta: rPk.delta, message: 'Đổi thành công [' + pkCfg.title + ']! Phiếu điện tử đã gửi về bảng Admin để Thầy duyệt trao.' };
       }
 
@@ -318,10 +322,11 @@ var EconomyS16 = (function () {
         if (bal < totalCost) return { status: 'error', message: 'Không đủ ' + totalCost.toLocaleString('vi-VN') + ' Vàng (gồm +10% phí đóng gói quà)!' };
         var rGf = Ledger.commitInternal_(gSS, { txId: 'GIFT_' + gItem + '_' + sid + '_' + nowMs, studentId: sid, category: 'SHOP', description: 'Tặng [' + gMeta.n + '] cho ' + tgName + ' (+10% gói quà)', deltaGold: -totalCost });
         StudyS16.modifyInvInLock(gSS, tgId, gItem, 1);
-        var noteG = String(params.note || 'Chúc bạn học tốt đạt 10 điểm nhé!').trim().substring(0, 80);
-        PvPS16.appendEvent(gSS, 'MAIL_INBOX', 'T11', tgId, 'CONG_KHAI', 'UNREAD', nowMs + 30 * 86400000, { msg: '🎁 QUÀ TẶNG TỪ ' + sName.toUpperCase(), reply: sName + ' vừa mua tặng 1 [' + gMeta.n + '] cất thẳng vào Balo của bạn! Lời nhắn: "' + noteG + '"' });
-        if (typeof BossTetPvpS16 !== 'undefined') BossTetPvpS16.pushAlert_(gSS, tgId, '🎁 NHẬN QUÀ PHÚ HÀO!', sName + ' vừa tặng bạn 1 [' + gMeta.n + '] vào Balo! Lời nhắn: "' + noteG + '"', 'WIN');
-        postHotNews_(gSS, sid, '🎁 PHÚ HÀO TẶNG QUÀ', sName + ' vừa chơi lớn tặng [' + gMeta.n + '] cho ' + tgName + '!');
+        var noteG = String(params.note || 'Chúc bạn học tốt đạt 10 điểm nhé!').trim().substring(0, 80), isAnonG = !!params.anonymous;
+        var giverG = isAnonG ? '🕵️ Một ân nhân giấu mặt' : sName;
+        PvPS16.appendEvent(gSS, 'MAIL_INBOX', 'T11', tgId, isAnonG ? 'AN_DANH' : 'CONG_KHAI', 'UNREAD', nowMs + 30 * 86400000, { msg: isAnonG ? '🎁 QUÀ TẶNG BÍ ẨN' : ('🎁 QUÀ TẶNG TỪ ' + sName.toUpperCase()), reply: giverG + ' vừa mua tặng 1 [' + gMeta.n + '] cất thẳng vào Balo của bạn! Lời nhắn: "' + noteG + '"' });
+        if (typeof BossTetPvpS16 !== 'undefined') BossTetPvpS16.pushAlert_(gSS, tgId, '🎁 NHẬN QUÀ TẶNG!', giverG + ' vừa tặng bạn 1 [' + gMeta.n + '] cất vào Balo! Lời nhắn: "' + noteG + '"', 'WIN');
+        postHotNews_(gSS, sid, '🎁 PHÚ HÀO TẶNG QUÀ', isAnonG ? ('🕵️ Một bạn X ẩn danh vừa âm thầm tặng [' + gMeta.n + '] cho 1 bạn Y bí ẩn trong lớp!') : (sName + ' vừa chơi lớn tặng [' + gMeta.n + '] cho ' + tgName + '!'));
         return { status: 'ok', balance: rGf.balance, goldDelta: rGf.delta, message: 'Đã gói & gửi tặng 1 [' + gMeta.n + '] tới Balo của ' + tgName + ' (-' + totalCost.toLocaleString('vi-VN') + 'V)!' };
       }
       return { status: 'error', message: 'Không hỗ trợ economyAction: ' + act };

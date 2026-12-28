@@ -270,7 +270,8 @@ function openBaloVltkModal(optTab) {
       '<div class="vltk-prog-row"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;"><span>🟡 2. Rương Nhiệm Vụ — 3 bài Thi L1 đạt &ge; 9.0đ</span><span>' + (cSt.l1HighStreak || 0) + '/3 bài</span></div><div class="vltk-prog-track"><div class="vltk-prog-fill" style="width:' + pL1 + '%;background:linear-gradient(90deg,#d97706,#facc15);"></div></div></div>' +
       '<div class="vltk-prog-row" style="margin-bottom:0;"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;"><span>🟡 3. Rương Nhiệm Vụ — Diệt 5 từ Hình Bộ trong tuần</span><span>' + (cSt.revFixWk || 0) + '/5 từ</span></div><div class="vltk-prog-track"><div class="vltk-prog-fill" style="width:' + pRev + '%;background:linear-gradient(90deg,#7c3aed,#c084fc);"></div></div></div>' +
     '</div>';
-    bodyHtml = keyStrip + '<div class="vltk-chest-grid">' + cDailyCard + cQuestCard + cVip2Card + cVip3Card + '</div>' + progHtml;
+    var bagExpandH = (typeof renderChestBagExpandCardHtml_ === 'function') ? renderChestBagExpandCardHtml_(cSt, gold) : '';
+    bodyHtml = bagExpandH + keyStrip + '<div class="vltk-chest-grid">' + (cSt.daily > 0 ? cDailyCard : '') + cQuestCard + cVip2Card + cVip3Card + '</div>' + progHtml;
   }
 
   var footBtn = (tab === 'chests')

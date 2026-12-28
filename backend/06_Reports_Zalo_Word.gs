@@ -44,7 +44,7 @@ var ReportsS16 = (function () {
       var sid = String(stus[i][S.ID] || '').trim().toUpperCase(), st = String(stus[i][S.STATUS] || 'ACTIVE').toUpperCase();
       if (!sid || sid === 'T11' || st === 'TEST' || CoreHub.isStealthTestId(sid) || (g !== 'SANDBOX' && st !== 'ACTIVE') || /^(PAUSED|INACTIVE|DELETED)$/.test(st)) continue;
       dict[sid] = {
-        id: sid, name: String(stus[i][S.NAME] || sid), gold: Math.round(parseFloat(stus[i][S.GOLD]) || 0),
+        id: sid, name: String(stus[i][S.NAME] || sid) + (function (iv) { return (iv._nickname && (parseInt(iv._nickExp, 10) || 0) > Date.now()) ? (' [' + iv._nickname + ']') : ''; })(CoreHub.safeJsonParse(stus[i][S.INV_JSON], {})), gold: Math.round(parseFloat(stus[i][S.GOLD]) || 0),
         l1Sum: 0, l1Sec: 0, perfCnt: 0, l1Wrong: 0, sessions: 0, totalQ: 0,
         trackedL1: {}, uErrs: {}, uFixed: {}
       };

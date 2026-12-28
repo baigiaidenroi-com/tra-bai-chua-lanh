@@ -156,5 +156,28 @@ var BaloShopS16 = (function () {
     };
   }
 
-  return { buyIntoBalo: buyIntoBalo, consumeOrCharge: consumeOrCharge, craftComboItem: craftComboItem, useSuperComboPvp: useSuperComboPvp };
+  function buildPersonalLog72h(events, stuMap, sid, nowMs, h72) {
+    var out = [];
+    (events || []).forEach(function (e) {
+      if (!e.timeMs || e.timeMs < h72) return;
+      var remH = Math.max(1, Math.ceil(((e.timeMs + 72 * 3600000) - nowMs) / 3600000));
+      if (e.target === sid && (e.type === 'SP_KIM1' || e.type === 'SP_BREAK' || e.type === 'SP_THO2')) {
+        var isHid = (e.anon === 'AN_DANH');
+        out.push({ kind: 'ATK_IN', time: e.timeStr, remH: remH, tag: isHid ? '🕵️ BỊ ĐÁNH LÉN' : ('👁️ ' + ((stuMap[e.sender] && stuMap[e.sender].name) || e.sender)), txt: e.payload.victimMsg || 'Đã tấn công bạn!' });
+      } else if (e.sender === sid && (e.type === 'SP_KIM1' || e.type === 'SP_BREAK')) {
+        var tgNm = (stuMap[e.target] && stuMap[e.target].name) || e.target;
+        var stL = e.anon === 'DA_LO_MAT' ? '👁️ ĐÃ LỘ MẶT!' : (e.anon === 'WIPED_24H' ? '💨 Đã Xóa Dấu 24h' : '🕵️ Chưa bị soi');
+        out.push({ kind: 'ATK_OUT', time: e.timeStr, remH: remH, tag: '🗡️ PHI VỤ → ' + tgNm, txt: (e.type === 'SP_BREAK' ? 'Phá Giáp Hỏa Tiễn' : 'Kim Châm Trích Lộc') + ' · Trạng thái: ' + stL });
+      } else if (e.target === sid && e.type === 'PERK_VOUCHER' && e.payload.perkId === 'PERK_ALLY') {
+        var gNm = (e.anon === 'AN_DANH' || e.payload.anonymous) ? '🕵️ Ân nhân giấu mặt' : (e.payload.studentName || 'Đồng môn');
+        out.push({ kind: 'GIFT', time: e.timeStr, remH: remH, tag: '🤝 ĐƯỢC CỨU BỒ', txt: gNm + ' đã chi ' + (parseInt(e.payload.cost, 10) || 60000).toLocaleString('vi-VN') + 'V giảm 50% phạt tặng bạn!' });
+      } else if (e.target === sid && e.type === 'MAIL_INBOX' && /QUÀ TẶNG|LÌ XÌ|CỨU BỒ|CỨU VIỆN/i.test(String(e.payload.msg || ''))) {
+        out.push({ kind: 'GIFT', time: e.timeStr, remH: remH, tag: String(e.payload.msg || '🎁 QUÀ TẶNG').slice(0, 26), txt: String(e.payload.reply || '') });
+      } else if (e.target === sid && e.type === 'PVP_ALERT') {
+        out.push({ kind: e.payload.kind === 'WIN' ? 'WIN' : 'SOS', time: e.timeStr, remH: remH, tag: e.payload.title || '⚡ THÔNG BÁO', txt: e.payload.body || '' });
+      }
+    });
+    return out.reverse().slice(0, 20);
+  }
+  return { buyIntoBalo: buyIntoBalo, consumeOrCharge: consumeOrCharge, craftComboItem: craftComboItem, useSuperComboPvp: useSuperComboPvp, buildPersonalLog72h: buildPersonalLog72h };
 })();

@@ -15,6 +15,7 @@ document.addEventListener('click', async function (ev) {
   if (typeof handlePenaltyToolsClick === 'function' && (await handlePenaltyToolsClick(act, el))) return;
   if (typeof handlePenaltyClick === 'function' && (await handlePenaltyClick(act, el))) return;
   if (typeof handleBossTetClick === 'function' && (await handleBossTetClick(act, el))) return;
+  if (typeof handleRoiAndHudClick === 'function' && (await handleRoiAndHudClick(act, el))) return;
   if (typeof handleComboClick === 'function' && handleComboClick(act, el)) return;
   if (typeof handleChestUiClick === 'function' && (await handleChestUiClick(act, el))) return;
   if (typeof handleEconomyClick === 'function' && (await handleEconomyClick(act, el))) return;
@@ -277,7 +278,7 @@ document.addEventListener('click', async function (ev) {
       if (rD && rD.status === 'ok') { syncGoldAndInvFromRes(rD); openDuelPlayModal('CHALLENGER', rD.eventId, rD.words); } else AppUI.toast((rD && rD.message) || 'Lỗi!');
       return;
     }
-    var rT = await ApiClient.post({ mode: 'pvpAction', action: 'castSpell', studentId: AppState.studentId, spellId: spT, targetId: tid, fromBalo: fbTg });
+    var isAnM = !!(document.getElementById('s16DuelAnon') && document.getElementById('s16DuelAnon').checked), rT = await ApiClient.post({ mode: 'pvpAction', action: 'castSpell', studentId: AppState.studentId, spellId: spT, targetId: tid, fromBalo: fbTg, anonymous: isAnM });
     if (rT && rT.status === 'ok') { syncGoldAndInvFromRes(rT); AppUI.closeModal(); renderCurrentScreen(); await AppUI.alert('KẾT QUẢ THI TRIỂN', rT.message); refreshPvpFromServer(true).then(function () { renderCurrentScreen(); }); }
     else AppUI.toast((rT && rT.message) || 'Không thi triển được với ' + tnm);
     return;

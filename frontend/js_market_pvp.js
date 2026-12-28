@@ -178,7 +178,7 @@ function renderMarketCard_(o) {
     '<div style="font-size:13px;color:#334155;font-weight:700;margin:5px 0 0 0;line-height:1.45;">' + escapeHtml(typeof scrubPreviewGold_ === 'function' ? scrubPreviewGold_(o.desc) : o.desc) + '</div></div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:2px dashed rgba(0,0,0,0.14);flex-wrap:wrap;">' +
       '<span style="font-size:15px;">' + pHtml + '</span>' +
-      '<div style="display:flex;gap:5px;"><button class="btn btn-sm" style="background:#fff;color:#111;" data-act="openItemDemo" data-k="' + o.id + '">XEM</button>' + actHtml + '</div></div></div>';
+      '<div style="display:flex;gap:4px;"><button class="btn btn-sm btn-yellow" data-act="openRoiCalc" data-k="' + o.id + '" title="Tính lời/lỗ 30 ngày">🧮 LỜI</button><button class="btn btn-sm" style="background:#fff;color:#111;" data-act="openItemDemo" data-k="' + o.id + '">XEM</button>' + actHtml + '</div></div></div>';
 }
 
 function renderMarketBody() {
@@ -281,7 +281,7 @@ function buildLotteryHtml(pv) { return (typeof buildNewChestAndLottoHtml === 'fu
 function openTargetPickerModal(spellId) {
   var sp = SPELLS_15_S16.find(function (x) { return x.id === spellId; }); if (!sp) return;
   AppState.pendingSpellId = spellId;
-  var anonBox = spellId === 'SP_HOA1' ? '<label style="display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:12px;font-weight:800;"><input type="checkbox" id="s16DuelAnon" checked> Gửi Chiến Thư dưới dạng Ẩn Danh (Kẻ Giấu Mặt)</label>' : '';
+  var anonBox = (spellId === 'SP_HOA1' || spellId === 'SP_MOC2') ? '<label style="display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:12px;font-weight:800;cursor:pointer;"><input type="checkbox" id="s16DuelAnon" ' + (spellId === 'SP_HOA1' ? 'checked' : '') + '> 🕵️ ' + (spellId === 'SP_MOC2' ? 'Ẩn thông tin (Nhật Ký hiện "1 bạn X ẩn danh → 1 bạn Y bí ẩn")' : 'Gửi Chiến Thư dưới dạng Ẩn Danh (Kẻ Giấu Mặt)') + '</label>' : '';
   var html = '<div style="font-size:12px;font-weight:700;margin-bottom:8px;">' + escapeHtml(sp.desc) + (AppState.usingFromBalo ? ' <span class="pill" style="background:#dcfce7;color:#166534;">🎒 Dùng từ Balo (0V)</span>' : '') + '</div>' + anonBox +
     '<input id="s16TargetSearch" class="inp" style="margin-bottom:10px;font-size:13px;" placeholder="Gõ tên bạn (không dấu cũng được) để tìm nhanh...">' +
     '<div id="s16TargetListBox"></div>';

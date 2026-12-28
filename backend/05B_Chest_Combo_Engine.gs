@@ -69,9 +69,12 @@ var ChestS16 = (function () {
       }
     });
     var dailyCnt = (parseInt(o._cDaily, 10) || 0) + (parseInt(o._freeChest, 10) || 0);
+    var vipT = (typeof EconomyS16 !== 'undefined') ? EconomyS16.getVipInfo(o, rules).tier : 0;
+    var bi = (typeof BossWorldChestS16 !== 'undefined') ? BossWorldChestS16.getChestBagInfo(o, vipT, rules) : { used: dailyCnt + (parseInt(o._cQuest, 10) || 0), cap: 5, extra: 0, extraMax: 15, vipBonus: 0, free: 5 };
     return {
       daily: dailyCnt, dailyCap: parseInt(rules.CHEST_DAILY_CAP, 10) || 5,
-      quest: parseInt(o._cQuest, 10) || 0, questCap: parseInt(rules.CHEST_QUEST_CAP, 10) || 3,
+      quest: parseInt(o._cQuest, 10) || 0, questCap: bi.cap,
+      bagUsed: bi.used, bagCap: bi.cap, bagExtra: bi.extra, bagExtraMax: bi.extraMax, vipBagBonus: bi.vipBonus,
       keys: parseInt(o._keys, 10) || 0,
       vip2Bag: parseInt(o._cVip2, 10) || 0, vip3Bag: parseInt(o._cVip3, 10) || 0,
       vip2Used: vip2Used, vip2Max: parseInt(rules.CHEST_VIP2_MAX_DAY, 10) || 2,
@@ -90,33 +93,30 @@ var ChestS16 = (function () {
     if (!f) return [];
     var inv = getInv_(f.data), tr = (inv._cTrack && typeof inv._cTrack === 'object') ? inv._cTrack : {};
     var todayC = CoreHub.todayKeyCompact(), yestC = yestKeyVN_(), wk = weekKeyVN_();
-    var dCap = parseInt(rules.CHEST_DAILY_CAP, 10) || 5, qCap = parseInt(rules.CHEST_QUEST_CAP, 10) || 3;
-    var msgs = [], changed = false;
-
-    // 1. Ruong Chuyen Can (Hoc >= 1 bai hop le/ngay + Chuoi 3 ngay)
+    var vipT0 = (typeof EconomyS16 !== 'undefined') ? EconomyS16.getVipInfo(inv, rules).tier : 0;
+    var bi0 = (typeof BossWorldChestS16 !== 'undefined') ? BossWorldChestS16.getChestBagInfo(inv, vipT0, rules) : { used: parseInt(inv._cQuest, 10) || 0, cap: 5 };
+    var bagUsed = bi0.used, qCap = bi0.cap, msgs = [], changed = false;
+    var giveQuest = function (reason) {
+      if (bagUsed < qCap) { addInv_(inv, '_cQuest', 1); bagUsed++; changed = true; msgs.push('🟡 +1 Rương Nhiệm Vụ (' + reason + ')!'); }
+      else { msgs.push('⚠️ Kho Rương đã đầy (' + bagUsed + '/' + qCap + ') — mở bớt bằng Chìa hoặc mở rộng Kho Rương!'); }
+    };
     if (tr.day !== todayC) {
-      tr.streak = (tr.day === yestC) ? ((parseInt(tr.streak, 10) || 0) + 1) : 1;
-      tr.day = todayC; changed = true;
-      if ((parseInt(inv._cDaily, 10) || 0) < dCap) {
-        addInv_(inv, '_cDaily', 1); msgs.push('🎁 +1 Rương Chuyên Cần (chăm học hôm nay)!');
-      }
-      if (tr.streak > 0 && tr.streak % 3 === 0 && (parseInt(inv._cDaily, 10) || 0) < dCap) {
-        addInv_(inv, '_cDaily', 1); msgs.push('🔥 Chuỗi ' + tr.streak + ' ngày: +1 Rương Chuyên Cần!');
-      }
+      tr.streak = (tr.day === yestC) ? ((parseInt(tr.streak, 10) || 0) + 1) : 1; tr.day = todayC; changed = true;
+      giveQuest('Chăm học hằng ngày');
+      if (tr.streak > 0 && tr.streak % 3 === 0) giveQuest('Chuỗi chuyên cần ' + tr.streak + ' ngày');
     }
-
-    // 2. Ruong Nhiem Vu (Chi tinh bai HK2 / Phuc Thu)
     if (tr.wk !== wk) { tr.wk = wk; tr.revFix = 0; tr.revAwarded = false; changed = true; }
     tr.cl = (tr.cl && typeof tr.cl === 'object') ? tr.cl : {};
-    var curQ = parseInt(inv._cQuest, 10) || 0;
-
+    var curQ = bagUsed;
+    if (actType === 'FLASHCARD' && unitPart) {
+      var fcK = 'FC_' + subj + '_' + unitPart;
+      if (!tr.cl[fcK]) { tr.cl[fcK] = 1; giveQuest('Hoàn thành Flashcard lần đầu'); }
+    }
     if (actType === 'TEST_L1') {
+      if (score >= 10) giveQuest('Đạt điểm tuyệt đối 10/10');
       if (score >= 9.0) {
         tr.l1High = (parseInt(tr.l1High, 10) || 0) + 1; changed = true;
-        if (tr.l1High >= 3) {
-          tr.l1High = 0;
-          if (curQ < qCap) { addInv_(inv, '_cQuest', 1); curQ++; msgs.push('🟡 Chuỗi 3 bài L1 >= 9.0đ: +1 Rương Nhiệm Vụ!'); }
-        }
+        if (tr.l1High >= 3) { tr.l1High = 0; giveQuest('Chuỗi 3 bài L1 >= 9.0đ'); }
       } else if (tr.l1High) { tr.l1High = 0; changed = true; }
       var um = String(unitPart || '').match(/Unit\s*(\d+)/i), semU = parseInt(SchemaManager.readGradeConfig(gSS).SEMESTER_START_UNIT, 10) || 7;
       if (um && parseInt(um[1], 10) >= semU && score >= 7.5) {
@@ -196,9 +196,14 @@ var ChestS16 = (function () {
         return { status: 'ok', balance: rK.balance, goldDelta: rK.delta, inventory: inv, chestState: getStudentChestState(inv, rules, events, sid), message: '🎒 Đã mua 🗝️ 1 Chìa Khóa Hoàng Gia (-' + prK.finalPrice.toLocaleString('vi-VN') + 'V) cất vào Balo!' };
       }
       // 1B. MUA RUONG NHIEM VU & RUONG VIP CAT BALO
+      if (act === 'expandChestBag' && typeof BossWorldChestS16 !== 'undefined') {
+        var rEx = BossWorldChestS16.buyChestBagExpand(gSS, stuSh, f, sid, inv, bal, params.packId, rules, nowMs);
+        if (rEx.status === 'ok') rEx.chestState = getStudentChestState(rEx.inventory, rules, events, sid);
+        return rEx;
+      }
       if (act === 'buyQuestChest') {
-        var qCapB = parseInt(rules.CHEST_QUEST_CAP, 10) || 3, curQB = parseInt(inv._cQuest, 10) || 0;
-        if (curQB >= qCapB) return { status: 'error', message: 'Túi Rương Nhiệm Vụ đã đầy (' + curQB + '/' + qCapB + ')! Hãy vào Balo mở bớt trước nhé.' };
+        var biQ = (typeof BossWorldChestS16 !== 'undefined') ? BossWorldChestS16.getChestBagInfo(inv, vip.tier, rules) : { used: parseInt(inv._cQuest, 10) || 0, cap: 5 };
+        if (biQ.used >= biQ.cap) return { status: 'error', message: 'Kho Rương đã đầy (' + biQ.used + '/' + biQ.cap + ' ô)! Hãy mở bớt bằng Chìa hoặc mua Gói Mở Rộng Kho Rương!' };
         var qBase = parseInt(rules.CHEST_QUEST_BUY_COST, 10) || 1500;
         var prQ = (typeof EconomyS16 !== 'undefined') ? EconomyS16.calcShopPrice(qBase, rules, inv, { allowVip: true, allowFlash: true, itemId: 'CHEST_QUEST' }) : { finalPrice: qBase, discPct: 0 };
         if (bal < prQ.finalPrice) return { status: 'error', message: 'Không đủ ' + prQ.finalPrice.toLocaleString('vi-VN') + ' Vàng để mua Rương Nhiệm Vụ!' };

@@ -137,7 +137,7 @@ body.dash-wide .app-shell { max-width: 1120px !important; width: 100%; padding: 
 /* V15.8-HOANG-CUNG: ICON BALO DONG BO + SIEU VAT PHAM GHEP 3 + TU BAO BON 5 CAP KHONG LO */
 .modal-head-ic { width: 28px; height: 28px; object-fit: contain; background: transparent !important; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); flex-shrink: 0; }
 .vltk-slot.el-super { border: 3.5px solid #dc2626 !important; background: radial-gradient(circle, #fef9c3 15%, #fed7aa 65%, #fecaca 100%) !important; box-shadow: 0 0 12px rgba(234, 88, 12, 0.65), 2px 2px 0 #111; }
-.combo-craft-btn { background: linear-gradient(135deg, #dc2626 0%, #ea580c 55%, #f59e0b 100%) !important; color: #fef08a !important; border-color: #111 !important; animation: s16PopNew 1.3s ease-in-out infinite; }
+.combo-craft-btn { background: linear-gradient(135deg, #dc2626 0%, #ea580c 55%, #f59e0b 100%) !important; color: #fef08a !important; border-color: #111 !important; animation: s16GlowPulse 1.4s ease-in-out infinite; }
 .tbb-hero-flex { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .tbb-pot-stage { position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 6px; transition: transform 0.35s ease; }
 .tbb-pot-stage.lv1 { width: 132px; min-height: 124px; }
@@ -187,3 +187,39 @@ body.lite-mode .tbb-pot-stage.lv5, body.lite-mode .combo-craft-btn { animation: 
   padding: 10px 13px; font-size: clamp(16px, 2.6vw, 18.5px); font-weight: 900;
   color: #111827; line-height: 1.48; word-break: break-word;
 }
+
+/* V16.16: THANH TOP MONG TOAN DIEN & TU BAO BON PHINH-XEP-LAC SAP NO */
+@keyframes s16GlowPulse { 0%, 100% { box-shadow: 0 0 0 2px #facc15, 3px 3px 0 #111; } 50% { box-shadow: 0 0 14px 4px #f59e0b, 3px 3px 0 #111; } }
+@keyframes tbbBreatheWobble {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.06, 0.96) rotate(-2.2deg); }
+  50% { transform: scale(1.09, 1.04) rotate(0deg); }
+  75% { transform: scale(0.97, 1.03) rotate(2.2deg); }
+}
+.tbb-pot-stage img { animation: tbbBreatheWobble 2.1s ease-in-out infinite; transform-origin: center bottom; will-change: transform; }
+.tbb-pot-stage.lv4 img, .tbb-pot-stage.lv5 img { animation-duration: 1.55s; }
+body.lite-mode .tbb-pot-stage img { animation: none !important; }
+.s16-top-hud-strip {
+  display: flex; align-items: center; gap: 6px; padding: 6px 12px;
+  background: #0f172a; border-bottom: 3px solid #111;
+  overflow-x: auto; white-space: nowrap; scrollbar-width: thin;
+}
+.hud-chip {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  padding: 3px 9px; border-radius: 99px; border: 2px solid #111;
+  font-size: 11.5px; font-weight: 900; line-height: 1.25; cursor: default;
+  box-shadow: 1.5px 1.5px 0 #000;
+}
+button.hud-chip { cursor: pointer; }
+button.hud-chip:hover { filter: brightness(1.08); }
+.hud-vip { background: linear-gradient(90deg, #facc15, #f59e0b); color: #111; }
+.hud-shield { background: #0284c7; color: #fff; }
+.hud-gold { background: #b45309; color: #fef08a; }
+.hud-purple { background: #6d28d9; color: #fef08a; }
+.hud-orange { background: #ea580c; color: #fff; }
+.hud-green { background: #15803d; color: #fef08a; }
+.hud-cyan { background: #0891b2; color: #fff; }
+.hud-slate { background: #475569; color: #f8fafc; }
+.hud-neutral { background: #334155; color: #e2e8f0; }
+.hud-clean { background: #dcfce7; color: #166534; }
+.hud-danger { background: #dc2626; color: #fef08a; }

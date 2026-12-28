@@ -188,9 +188,10 @@ function runNewChestAnimStage_(reqPayload, titleTxt) {
     '<div id="s16ChestDesc" style="font-size:14px;font-weight:800;color:#475569;margin:8px 0 14px 0;">Đang mở khóa kho báu...</div>' +
     '<div id="s16ChestFoot"></div></div>';
   document.body.appendChild(ov);
-  var tStart = Date.now();
+  var beatIdx = 0, beats = ['🔑 Đang tra Chìa & mở chốt khóa...', '⚡ Hào quang kho báu đang bùng sáng...', '💥 Sắp bung nắp Rương — Hồi hộp nào!'];
+  var beatTid = setInterval(function () { var d = document.getElementById('s16ChestDesc'); if (d) d.textContent = beats[(++beatIdx) % beats.length]; }, 420);
   ApiClient.post(reqPayload).then(function (res) {
-    var wait = Math.max(0, 750 - (Date.now() - tStart));
+    clearInterval(beatTid);
     setTimeout(function () {
       var bx = document.getElementById('s16ChestBox'), ic = document.getElementById('s16ChestIcon'), tt = document.getElementById('s16ChestTitle'), ds = document.getElementById('s16ChestDesc'), ft = document.getElementById('s16ChestFoot');
       if (!ic || !tt) return;
@@ -222,8 +223,8 @@ function runNewChestAnimStage_(reqPayload, titleTxt) {
       if (ft) ft.innerHTML = '<button id="s16ChestClose" class="btn btn-red" style="width:100%;padding:12px;">TUYỆT VỜI — CẤT VÀO BALO!</button>';
       var bc = document.getElementById('s16ChestClose');
       if (bc) bc.onclick = function () { if (ov.parentNode) ov.remove(); };
-    }, wait);
-  }).catch(function () { if (ov.parentNode) ov.remove(); AppUI.toast('Mạng yếu — vui lòng mở Rương lại nhé!'); });
+    }, 60);
+  }).catch(function () { clearInterval(beatTid); if (ov.parentNode) ov.remove(); AppUI.toast('Mạng yếu — vui lòng mở Rương lại nhé!'); });
 }
 
 // SO TAY THU VAT: CHI CHO XIN KHAT TOI DA 1 LAN (LAN SAU BAT BUOC TRA BAI NGAY!)

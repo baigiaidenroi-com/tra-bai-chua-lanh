@@ -300,7 +300,8 @@ function renderDashboardScreen(root) {
   var noteBody = AppState.noteManual || 'BÍ KÍP SINH TỒN MỖI NGÀY: Đăng nhập nhận +500 Vàng, ôn Flashcard nhận +1.000 Vàng lần đầu, nộp Thi Lần 1 sớm >= 24h đạt >= 8.0đ nhận ngay Early Bird +1.500 Vàng và nhớ dọn sạch Hình Bộ để không bị thu thuế!';
   var vipFrameCls = vipD.active && vipD.tier >= 2 ? (' vip-frame-' + vipD.tier) : '';
   var vipCrestHtml = vipD.active ? ('<span class="vip-crest vip-crest-' + vipD.tier + ' buff-pill-vltk">' + bIc('it_vip' + vipD.tier) + '<span>' + escapeHtml(vipD.label.replace(/^[^\w\u00C0-\u1EF9]+\s*/, '')) + ' (-' + vipD.discPct + '%)</span></span>') : '';
-  var buffsHtml = (vipCrestHtml || elixTag || peaceTag || hardTag || ref7Tag) ? ('<div class="buff-ribbon">' + vipCrestHtml + elixTag + peaceTag + hardTag + ref7Tag + '</div>') : '';
+  var buffsHtml = vipCrestHtml ? ('<div class="buff-ribbon">' + vipCrestHtml + '</div>') : '';
+  var topHudBar = (typeof renderTopUnifiedStatusBarHtml_ === 'function') ? renderTopUnifiedStatusBarHtml_(p, pv, bf, vipD, isPrev) : '';
 
   var dockIc = function (nm, fb) { return typeof s16ArtImg === 'function' ? s16ArtImg(nm, 'dock-art-img', nm, fb) : fb; };
   var cpL = typeof renderTallCoupletCol_ === 'function' ? renderTallCoupletCol_('left') : '';
@@ -328,6 +329,7 @@ function renderDashboardScreen(root) {
           '<button class="btn btn-sm dock-btn" style="background:' + (AppState.liteMode ? '#bbf7d0;color:#14532d;' : '#e0f2fe;color:#0c4a6e;') + '" data-act="toggleLite" title="' + (AppState.liteMode ? 'Máy Yếu: ĐANG BẬT' : 'Bật Chế Độ Máy Yếu') + '">' + dockIc('ic_lite', '⚡') + '<span class="dock-lbl">' + (AppState.liteMode ? 'NHẸ' : 'LITE') + '</span></button>' +
           '<button class="btn btn-sm dock-btn" style="background:#fef9c3;color:#111;" data-act="logout" title="Đăng Xuất">' + dockIc('ic_exit', '🚪') + '<span class="dock-lbl">THOÁT</span></button>' +
         '</div></div>' +
+      topHudBar +
       (typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '') +
       '<div class="royal-body">' + testBanner + t1Html + qtHtml + hk2Box + t2Html + t3Html + t4aHtml + t4bHtml + t5Html + '</div>' +
     '</div></div>' + cpR + '</div>' +

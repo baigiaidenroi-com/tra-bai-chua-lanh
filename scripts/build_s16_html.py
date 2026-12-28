@@ -21,6 +21,7 @@ JS_ORDER = [
     'js_balo_actions.js',
     'js_market_pvp.js',
     'js_ui_hk2.js',
+    'js_roi_and_hud.js',
     'js_item_encyclopedia.js',
     'js_pc_wings.js',
     'js_economy_ui.js',

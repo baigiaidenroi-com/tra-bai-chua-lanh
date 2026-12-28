@@ -60,9 +60,10 @@ var PvPS16 = (function () {
     for (var i = 1; i < vals.length; i++) {
       var r = vals[i], sid = String(r[S.ID] || '').trim().toUpperCase(), st = String(r[S.STATUS] || 'ACTIVE').trim().toUpperCase();
       if (!sid || sid === 'T11' || st === 'PAUSED') continue;
-      var bb = CoreHub.safeNormalizeBlackbook(r[S.BB_JSON]);
+      var bb = CoreHub.safeNormalizeBlackbook(r[S.BB_JSON]), invM = CoreHub.safeJsonParse(CoreHub.safeReadVault(r[S.INV_JSON]), {});
+      var nkM = (invM._nickname && (parseInt(invM._nickExp, 10) || 0) > Date.now()) ? (' [' + invM._nickname + ']') : '';
       map[sid] = {
-        row: i + 1, id: sid, name: String(r[S.NAME] || sid), status: st,
+        row: i + 1, id: sid, name: String(r[S.NAME] || sid) + nkM, status: st,
         gold: Math.round(parseFloat(r[S.GOLD]) || 0), bbCount: bb.errors.length,
         inv: CoreHub.safeJsonParse(CoreHub.safeReadVault(r[S.INV_JSON]), {})
       };
@@ -154,7 +155,7 @@ var PvPS16 = (function () {
         if ((e.type === 'SHIELD_AUTO' || e.type === 'SP_THO1') && e.expMs > activeBuffs.shieldUntil) activeBuffs.shieldUntil = e.expMs;
         if ((e.type === 'SP_THUY3' || e.type === 'SP_MOC2') && e.expMs > activeBuffs.taxFreezeUntil) activeBuffs.taxFreezeUntil = e.expMs;
         if (e.type === 'SP_THO2') activeBuffs.prankPet = { icon: e.payload.icon, title: e.payload.title, expMs: e.expMs };
-        if (e.type === 'SP_MOC2' && !e.payload.usedNoLoss) activeBuffs.rescueBuff = { eventId: e.id, fromName: (stuMap[e.sender] && stuMap[e.sender].name) || 'Đồng môn', expMs: e.expMs };
+        if (e.type === 'SP_MOC2' && !e.payload.usedNoLoss) activeBuffs.rescueBuff = { eventId: e.id, fromName: e.anon === 'AN_DANH' ? '🕵️ Ân nhân giấu mặt' : ((stuMap[e.sender] && stuMap[e.sender].name) || 'Đồng môn'), expMs: e.expMs };
         if (e.type === 'GHOST_QUEST' && Array.isArray(e.payload.words)) { var gTrig = parseInt(e.payload.triggerAtLogin, 10) || 0, gCnt = parseInt(e.payload.loginCount, 10) || 0; if (!gTrig || gCnt >= gTrig) { ghostWords = ghostWords.concat(e.payload.words); if (e.payload.deferredOnce) ghostDef = true; if (e.payload.mustForceNow) ghostMust = true; } }
         if (e.type === 'DUEL_1V1' && e.payload.stage === 'WAIT_VICTIM') {
           var hideD = (e.anon === 'AN_DANH');
@@ -202,16 +203,19 @@ var PvPS16 = (function () {
     }).sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); });
 
     var defMe = (typeof BossTetPvpS16 !== 'undefined') ? BossTetPvpS16.getDefenseInfo(events, sid, nowMs) : { peace: null, reflect7d: null, hardUntil: 0, hitsToday: 0 };
-    if (defMe.peace) activeBuffs.peaceShield = { hp: parseInt(defMe.peace.payload.hp, 10) || 0, maxHp: parseInt(defMe.peace.payload.maxHp, 10) || 2, blockPct: parseInt(defMe.peace.payload.blockPct, 10) || 70, expMs: defMe.peace.expMs };
+    activeBuffs.hitsToday = defMe.hitsToday || 0; activeBuffs.maxHitsProtect = parseInt(rules.PVP_MAX_HITS_PROTECT, 10) || 2;
+    if (defMe.peace) activeBuffs.peaceShield = { tier: defMe.peace.payload.tier || '', hp: parseInt(defMe.peace.payload.hp, 10) || 0, maxHp: parseInt(defMe.peace.payload.maxHp, 10) || 2, blockPct: parseInt(defMe.peace.payload.blockPct, 10) || 70, expMs: defMe.peace.expMs };
     if (defMe.hardUntil > nowMs) activeBuffs.hardProtectUntil = defMe.hardUntil;
     if (defMe.reflect7d) activeBuffs.reflect7dUntil = defMe.reflect7d.expMs;
+    var personalLog = (typeof BaloShopS16 !== 'undefined' && BaloShopS16.buildPersonalLog72h) ? BaloShopS16.buildPersonalLog72h(events, stuMap, sid, nowMs, h72) : [];
     var trSt = (typeof BossTetPvpS16 !== 'undefined') ? BossTetPvpS16.getTreasuryState(gSS, rules) : { pool: 0, hp: 5, maxHp: 5, weakened: false };
+    if (typeof BossWorldChestS16 !== 'undefined') trSt.worldBoss = BossWorldChestS16.getWorldBossState(gSS, rules, events, sid);
     trSt.recentWinners = events.filter(function (e) { return e.type === 'BOSS_RAID' && e.state === 'WON'; }).slice(-3).reverse().map(function (e) { return { name: (e.payload && e.payload.winnerName) || (stuMap[e.sender] && stuMap[e.sender].name) || e.sender, loot: parseInt(e.payload && e.payload.loot, 10) || 0, time: e.timeStr }; });
     var haiLocDoneToday = events.some(function (e) { return e.type === 'TET_HAILOC' && e.sender === sid && (e.state === 'DONE' || e.state === 'FAIL') && e.timeMs && Utilities.formatDate(new Date(e.timeMs), S16_META.tz, 'yyyy-MM-dd') === todayVN; });
     var unreadAl = (typeof BossTetPvpS16 !== 'undefined') ? BossTetPvpS16.getUnreadAlerts(grade, sid) : [];
     return {
       status: 'ok', examLocked: isExamLocked(grade), activeBuffs: activeBuffs, treasury: trSt, haiLocDoneToday: haiLocDoneToday, unreadAlerts: unreadAl,
-      mysteryInbox: mysteryInbox.reverse().slice(0, 15), pendingDuels: pendingDuels, activeRains: activeRains,
+      mysteryInbox: mysteryInbox.reverse().slice(0, 15), personalLog: personalLog, pendingDuels: pendingDuels, activeRains: activeRains,
       sosList: sosList, tickerMsgs: tickerMsgs, hotNews: hotNews.reverse().slice(0, 8), lottoPool: lottoPool, myTickets: myTickets,
       chestUsedToday: chestUsedToday, chestMaxToday: (parseInt(rules.CHEST_MAX_DAY, 10) || 3) + ((typeof EconomyS16 !== 'undefined') ? EconomyS16.getVipInfo(me.inv, rules).tier : 0), castsToday: castsToday, freeSpins: parseInt(me.inv._freeChest, 10) || 0, lastLottoDraw: lastLottoDraw,
       chestState: (typeof ChestS16 !== 'undefined') ? ChestS16.getStudentChestState(me.inv, rules, events, sid) : null, amnesty: amnesty, ghostCount: ghostWords.length, ghostDeferred: ghostDef, ghostMustTake: ghostMust, ghostWords: ghostWords.slice(0, 12), inbox: inbox.slice(-15), targets: targets,
@@ -280,7 +284,10 @@ var PvPS16 = (function () {
         if (tg.bbCount < 3 && tg.gold >= 0) return { status: 'error', message: 'Bạn này chưa âm Vàng và Hình Bộ < 3 từ!' };
         var rM2 = BaloShopS16.consumeOrCharge(gSS, sid, me, 'SP_MOC2', rules.SP_MOC2_COST, 'MOC2_' + sid + '_' + Date.now(), 'Mộc Diệp Cứu Viện cho ' + tg.name, fromBalo);
         if (!rM2.ok) return { status: 'error', message: rM2.message };
-        appendEvent(gSS, 'SP_MOC2', sid, targetId, 'CONG_KHAI', 'ACTIVE', nowMs + 48 * 3600000, { usedNoLoss: false, refunded: false });
+        var isAnM2 = !!params.anonymous, gM2 = isAnM2 ? '🕵️ Một ân nhân giấu mặt' : me.name;
+        appendEvent(gSS, 'SP_MOC2', sid, targetId, isAnM2 ? 'AN_DANH' : 'CONG_KHAI', 'ACTIVE', nowMs + 48 * 3600000, { usedNoLoss: false, refunded: false, anonymous: isAnM2 });
+        appendEvent(gSS, 'HOT_NEWS', sid, 'ALL', 'CONG_KHAI', 'ACTIVE', nowMs + 48 * 3600000, { tag: '🌿 CỨU VIỆN', msg: isAnM2 ? '🕵️ Một bạn X ẩn danh vừa gửi Mộc Diệp Cứu Viện (0 mất máu + 1 Thiên Nhãn) cho 1 bạn Y bí ẩn!' : (me.name + ' vừa gửi Mộc Diệp Cứu Viện giúp ' + tg.name + '!') });
+        if (typeof BossTetPvpS16 !== 'undefined') BossTetPvpS16.pushAlert_(gSS, targetId, '🌿 ĐƯỢC CỨU VIỆN!', gM2 + ' vừa gửi Mộc Diệp Cứu Viện giúp bạn Phục Thù 0 mất máu + tặng 1 Thiên Nhãn!', 'WIN');
         StudyS16.modifyInvInLock(gSS, targetId, 'SP_THUY2', 1);
         events.forEach(function (e) { if (e.type === 'SOS_CALL' && e.sender === targetId && e.state === 'ACTIVE') updateEvent(gSS, e.rowNum, 'RESCUED', null, null); });
         return { status: 'ok', balance: rM2.balance, goldDelta: rM2.delta, inventory: rM2.inventory, message: 'Đã tặng Gói Buff Cứu Viện cho ' + tg.name + '!' };

@@ -100,11 +100,13 @@ function s16ApiInit_(grade, fRec) {
   if (hit) { try { var cObj = JSON.parse(hit); if (cObj && cObj.fleetStatus === fRec.status && cObj.epochBoot === epNow) return cObj; } catch (e) {} }
   var gSS = CoreHub.getGradeSS(grade), stuSh = gSS.getSheetByName('Students'), S = COL_MAP.STUDENTS, students = [];
   if (stuSh && stuSh.getLastRow() > 1) {
-    var vals = stuSh.getRange(2, 1, stuSh.getLastRow() - 1, 8).getValues();
+    var vals = stuSh.getRange(2, 1, stuSh.getLastRow() - 1, 13).getValues(), isSb = (grade === 'SANDBOX'), nowS = Date.now();
     for (var i = 0; i < vals.length; i++) {
       var id = String(vals[i][S.ID] || '').trim().toUpperCase(), st = String(vals[i][S.STATUS] || 'ACTIVE').trim().toUpperCase();
-      if (!id || st === 'PAUSED' || st === 'TEST' || CoreHub.isStealthTestId(id)) continue;
-      students.push({ id: id, name: String(vals[i][S.NAME] || id), lop: String(vals[i][S.LOP] || ''), startUnit: parseInt(vals[i][S.START_UNIT], 10) || 1, status: st, gold: Math.round(parseFloat(vals[i][S.GOLD]) || 0) });
+      if (!id || st === 'PAUSED' || id === 'T11') continue;
+      if (!isSb && (st === 'TEST' || CoreHub.isStealthTestId(id))) continue;
+      var invS = CoreHub.safeJsonParse(vals[i][S.INV_JSON], {}), nk = (invS._nickname && (parseInt(invS._nickExp, 10) || 0) > nowS) ? (' [' + invS._nickname + ']') : '';
+      students.push({ id: id, name: String(vals[i][S.NAME] || id) + nk, lop: String(vals[i][S.LOP] || ''), startUnit: parseInt(vals[i][S.START_UNIT], 10) || 1, status: st, gold: Math.round(parseFloat(vals[i][S.GOLD]) || 0) });
     }
   }
   var cfg = SchemaManager.readGradeConfig(gSS);
