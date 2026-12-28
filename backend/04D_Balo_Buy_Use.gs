@@ -120,11 +120,11 @@ var BaloShopS16 = (function () {
     });
     inv[rec.outId] = (parseInt(inv[rec.outId], 10) || 0) + 1;
     CoreHub.safeWriteVault(stuSh, me.row, COL_MAP.STUDENTS.INV_JSON + 1, JSON.stringify(inv), sid + '_INV');
+    var nowC = Date.now();
     try {
-      PvPS16.appendEvent(gSS, 'HOT_NEWS', sid, 'ALL', 'CONG_KHAI', 'ACTIVE', Date.now() + 48 * 3600000, {
-        tag: '✨ RÈN THẦN KHÍ',
-        msg: me.name + ' vừa ghép thành công Siêu Vật Phẩm [' + rec.outName + '] trong Balo!'
-      });
+      Ledger.commitInternal_(gSS, { txId: 'CRAFT_' + cid + '_' + sid + '_' + nowC, studentId: sid, category: 'CRAFT', description: 'Ghép Siêu Combo: ' + rec.outName + ' (từ ' + picked.join(' + ') + ')', deltaGold: 0 });
+      PvPS16.appendEvent(gSS, 'CRAFT_COMBO', sid, sid, 'CONG_KHAI', 'DONE', nowC + 90 * 86400000, { craftedId: rec.outId, craftedName: rec.outName, consumed: picked });
+      PvPS16.appendEvent(gSS, 'HOT_NEWS', sid, 'ALL', 'CONG_KHAI', 'ACTIVE', nowC + 48 * 3600000, { tag: '✨ RÈN THẦN KHÍ', msg: me.name + ' vừa ghép thành công Siêu Vật Phẩm [' + rec.outName + '] trong Balo!' });
     } catch (e) {}
     return {
       status: 'ok', craftedId: rec.outId, craftedName: rec.outName, consumed: picked,
@@ -145,6 +145,7 @@ var BaloShopS16 = (function () {
     PvPS16.appendEvent(gSS, 'SP_THUY3', sid, sid, 'CONG_KHAI', 'ACTIVE', nowMs + hrs * 3600000, { fromSuperCombo: true });
     PvPS16.appendEvent(gSS, 'REFLECT_7D', sid, sid, 'CONG_KHAI', 'ACTIVE', nowMs + hrs * 3600000, { studentName: me.name, superBonus: 2500 });
     try {
+      Ledger.commitInternal_(gSS, { txId: 'USE_CPVP_' + sid + '_' + nowMs, studentId: sid, category: 'CRAFT', description: 'Kích hoạt [Thần Giáp Bất Bại Võ Lâm] (5 Giáp + Miễn Thuế 7N + Phản Chấn +2.500V)', deltaGold: 0 });
       PvPS16.appendEvent(gSS, 'HOT_NEWS', sid, 'ALL', 'CONG_KHAI', 'ACTIVE', nowMs + 48 * 3600000, {
         tag: '⚔️ THẦN GIÁP',
         msg: me.name + ' vừa kích hoạt [Thần Giáp Bất Bại Võ Lâm]: 5 Lớp Giáp Chí Tôn + Miễn Thuế 7 Ngày + Phản Chấn +2.500V/lần!'
@@ -173,6 +174,8 @@ var BaloShopS16 = (function () {
         out.push({ kind: 'GIFT', time: e.timeStr, remH: remH, tag: '🤝 ĐƯỢC CỨU BỒ', txt: gNm + ' đã chi ' + (parseInt(e.payload.cost, 10) || 60000).toLocaleString('vi-VN') + 'V giảm 50% phạt tặng bạn!' });
       } else if (e.target === sid && e.type === 'MAIL_INBOX' && /QUÀ TẶNG|LÌ XÌ|CỨU BỒ|CỨU VIỆN/i.test(String(e.payload.msg || ''))) {
         out.push({ kind: 'GIFT', time: e.timeStr, remH: remH, tag: String(e.payload.msg || '🎁 QUÀ TẶNG').slice(0, 26), txt: String(e.payload.reply || '') });
+      } else if (e.target === sid && e.type === 'CRAFT_COMBO') {
+        out.push({ kind: 'WIN', time: e.timeStr, remH: remH, tag: '🔥 RÈN SIÊU COMBO', txt: 'Đã ghép [' + (e.payload.craftedName || e.payload.craftedId) + '] từ ' + (e.payload.consumed || []).join(' + ') });
       } else if (e.target === sid && e.type === 'PVP_ALERT') {
         out.push({ kind: e.payload.kind === 'WIN' ? 'WIN' : 'SOS', time: e.timeStr, remH: remH, tag: e.payload.title || '⚡ THÔNG BÁO', txt: e.payload.body || '' });
       }
