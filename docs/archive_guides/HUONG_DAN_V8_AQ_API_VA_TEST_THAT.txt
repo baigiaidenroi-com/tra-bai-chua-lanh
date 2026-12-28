@@ -1,0 +1,27 @@
+HUONG DAN CAP NHAT BAN S16-V8 (HO TRO API KEY MOI AQ... + TU DO MODEL 500 RPD + HUT DATA LOI THAT DE TEST AI)
+================================================================================
+
+1. CAP NHAT 3 FILE BACKEND TREN MASTER BRAIN (90 GIAY):
+   Mo Apps Script cua TRA_BAI_S16_MASTER_BRAIN -> chi DAN DE dung 3 file tu thu muc /backend:
+   - 00_Core_Hub (them nhan dien bao mat khoa AQ...)
+   - 09_Penalty_And_VisionAI (ho tro ca AQ... & AIza..., tu do cong Vertex Express / AI Studio, tu do model Flash-Lite 500 luot/ngay & nut Test 1-Click)
+   - 09B_Student_Penalty_Submit (them cong cu Hut Loi L1 that tu Sheet HK1 cu, Nap Tu Phat Mau khop 5 anh vo ban gui, va Xoa Du Lieu Test 1-Click)
+   Bam Ctrl+S luu ca 3 file -> Trien khai -> Quan ly cac ban trien khai -> cay but chi -> Phien ban: "Phien ban moi" -> go S16 V8 AQ API -> Trien khai -> Xong (giu nguyen LINK_EXEC cu).
+
+2. CAP NHAT SANDBOX.HTML LEN GITHUB / VERCEL (1 PHUT):
+   - Chuot phai sandbox.html -> Open with -> Notepad -> Ctrl+H -> thay __MASTER_EXEC_URL__ bang LINK_EXEC -> Replace All -> Ctrl+S.
+   - Lam y het cho index.html (de danh san cho luc chot len Live).
+   - Tai DUY NHAT sandbox.html len kho GitHub baigiaidenroi-com/tra-bai-chua-lanh -> Commit changes -> doi 30 giay.
+
+3. GAN API KEY DANG MOI (AQ...) VA TEST NGON LANH TRONG 30 GIAY:
+   - Mo https://tra-bai-chua-lanh.vercel.app/sandbox.html -> Ctrl+F5 -> dang nhap Admin T11 -> chon Tab 2 "2. VIET PHAT & AI".
+   - Bam nut "CAI API KEY (AQ/AIza)" -> dan truc tiep khoa AQ.... (hoac AIza...) cua ban -> giu Model o muc AUTO -> bam nut xanh "LUU & TEST NGAY".
+   - Xem khung xanh hien ra: "API KEY CHAY NGON LANH! Cong: ... | Model: ... (xxx ms)" -> xac nhan 100% khoa cua ban da ket noi thanh cong!
+
+4. TEST THUC TE VOI VAI HOC SINH THAT & 5 ANH VO VIET PHAT CUA BAN (2 PHUT):
+   - Cach A (Hut loi L1 that tu file HK1 cu): Tren Tab 2 (chon Khoi L6, L7, L8 hoac L9) -> bam nut xanh duong "HUT LOI L1 TU HK1 CU" -> dan link file Sheet HK1 cu cua khoi do -> nhap 2-3 Ma HS that (hoac de ALL5) -> bam HUT NGAY.
+   - Cach B (Test ngay voi dung 5 tam anh vo ban vua chup): Bam nut vang "NAP TU TEST AI" -> chon 1 Ma HS that -> danh sach da dien san 10 tu khop y het 5 trang vo cua ban (interesting, interest, interested, fast, employee, sleepy, tasty, tasteless, popularity, easily) -> bam NAP LOI TEST.
+   - Sau do:
+     + Hoac bam nut tim "AI CHAM ANH" ngay tai Tab 2 Admin -> dan 5 anh vo (Ctrl+V) -> bam cham.
+     + Hoac dang xuat, dang nhap bang chinh Ma HS that do tren trang sandbox.html -> bam nut cam "NOP ANH VIET PHAT (AI TU CHAM)" -> up 5 anh vo -> xem AI tu xoay anh, dem tong so lan viet tren ca 5 trang, tu dong TICK Cong Phu Huynh, gui thu vao Hom Thu HS va day anh ve Hop Hau Kiem cua Admin!
+   - Test xong, bam nut do "XOA LOI TEST" tren Tab 2 de tra lai file HK2 sach tinh 100%!

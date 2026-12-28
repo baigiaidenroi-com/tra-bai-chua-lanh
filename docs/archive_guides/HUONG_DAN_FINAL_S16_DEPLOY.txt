@@ -1,0 +1,60 @@
+HUONG DAN CAI DAT & VAN HANH CHINH THUC — TRA BAI CHUA LANH S16 (BAN FINAL ALL-IN-ONE)
+Ma Build ID: BLD-20261214-S16-FINAL | Phien ban: V16.0.1
+================================================================================
+
+XAC NHAN GOI TONG HOP CUOI CUNG (ALL-IN-ONE):
+- Day la goi FINAL DAY DU 100% cua ca 5 Phase S16 (11 file Backend Master Brain + 9 file Frontend module + 2 file HTML bien dich san sandbox.html & index.html + 2 kich ban Python Build/QA + GEMINI.md + SPEC_CONTRACT.md).
+- Ban KHONG CAN tai lai 4 file ZIP cua Phase 1-4 nua!
+
+================================================================================
+BUOC 1: THUC HIEN 1 LAN DUY NHAT TREN GOOGLE APPS SCRIPT (MASTER BRAIN)
+================================================================================
+1. Mo file Google Sheets TRA_BAI_S16_MASTER_BRAIN (hoac tao moi neu chua tao) -> Tien ich mo rong -> Apps Script.
+2. Dam bao trong Apps Script co du dung 11 file .gs tu thu muc /backend (KHONG go duoi .gs khi tao file, dan du 100% noi dung -> Ctrl+S):
+   - 00_Core_Hub                 (372 dong)
+   - 01_Schema_And_Ledger        (416 dong)
+   - 02_API_Router               (404 dong)
+   - 03_Study_And_Revenge        (416 dong)
+   - 04_Rules_Catalog            (252 dong)
+   - 04B_PvP_Engine              (385 dong)
+   - 05_Community_Recovery       (376 dong)
+   - 06_Reports_Zalo_Word        (385 dong)
+   - 07_Admin_Deploy_HK2         (381 dong)
+   - 08_Visual_Sim_6Students     (287 dong)
+   - 08B_AI_Vocab_Tools          (110 dong)
+3. Quay sang Google Sheets -> bam F5 -> mo menu TRA BAI S16:
+   - Bam "1. Khoi tao 1-Click Master Brain & Kho Sandbox" (neu chua chay).
+   - Bam "3. Dat Mat Khau Admin (SHA-256) & GitHub Token" (de bao ve Admin 1A & bat 1-Click day GitHub).
+   - Bam "6. Cai Dat Lich Chay Ngam (Cache 10p & Don Kho 2h)" (chiu tai muot 300 HS).
+4. Trong Apps Script: Bam "Trien khai" -> "Tuy chon trien khai moi" -> Ung dung Web (Thuc thi: Toi | Truy cap: Bat ky ai) -> copy duong link /exec duy nhat nay!
+
+================================================================================
+BUOC 2: GAN LINK /exec VAO FILE HTML & DAY LEN GITHUB PAGES
+================================================================================
+Cach A (Nhanh nhat cho nguoi khong dung Python tren may):
+  - Mo file sandbox.html va index.html bang Notepad -> bam Ctrl+H (Tim & Thay the) -> Tim: __MASTER_EXEC_URL__ -> Thay bang: link /exec Master Brain cua ban -> Luu lai (Ctrl+S).
+  - Keo tha ca 2 file sandbox.html va index.html len kho GitHub Pages -> Commit changes.
+Cach B (Neu may co Python):
+  - Chay 1 lenh duy nhat: python scripts/build_s16_html.py "LINK_EXEC_CUA_BAN" -> tu dong bom link vao ca sandbox.html va index.html!
+
+================================================================================
+BUOC 3: NGHIEM THU TRUC QUAN 6 SI TU MAU TREN SANDBOX (KHONG TRONG TRON!)
+================================================================================
+1. Mo link .../sandbox.html -> chon SANDBOX -> nhap T11 -> dang nhap Mat Khau Admin 1 lan duy nhat.
+2. Mo Tab "4. LAB 6 SI TU E2E" -> bam nut xanh la "1. CHAY 28 KICH BAN (GIU DE XEM)".
+3. Xem bang doi chieu 28/28 DAT (6/6 Kiem Toan lech 0 Vang) -> bam cac nut tim "SIM_01" den "SIM_06" de HOA THAN XEM TRUC TIEP:
+   - SIM_01: Thay Hop Ky Uc co san 3 tu + loa, Balo, Loa Phuong, 4 Bieu Do Phu Huynh.
+   - SIM_03: Thay Hop Mat An da lat mat SIM_01 bang Thuy Kinh & So Thu Vat.
+   - SIM_05: Thay Phanh San Thue 0V, Phuc Thu 0 mat mau & An Xa Hoan Luong.
+4. Xem xong bam nut do "QUAY LAI ADMIN" -> bam "3. DON SACH 6 SI TU MAU" de tra lai Sandbox sach tinh.
+
+================================================================================
+BUOC 4: CHUYEN GIAO HOC KY 2 CLEAN SLATE CHO 4 KHOI 6-9 & 1-CLICK LEN LIVE
+================================================================================
+1. Mo Tab "5. GITHUB & HK2" -> muc "CHUYEN GIAO HOC KY 2 — CLEAN SLATE 1-CLICK":
+   - Lan luot chon Khoi 6, 7, 8, 9 -> dan link/ID file Sheet HK1 cu cua tung khoi -> nhap SEASON_ID (vd: HK2_2026_2027) -> bam khoi tao!
+   - He thong tu dong: Sao luu lanh HK1 sang Drive + tao file HK2 moi dung 6 Tab sach + giu nguyen Ten, PIN, Zalo, Vang >= 0 (keo am Vang ve 0) + XOA SACH Balo + tu ghi dong OPENING_HK2 khop so 100% + tu gan vao Fleet_Registry!
+   - Copy tab VocabBank tu file HK1 cu sang tab VocabBank cua file HK2 moi (va dan lich Bao Bai o Tab 2 Admin).
+2. Mo Tab "3. LUAT 7 ACCORDION" -> ra soat 133 thong so (xem thanh xanh chong lam phat EV = 83.3%) -> bam "LUU & AP DUNG NGAY".
+3. Mo Tab "5. GITHUB & HK2" -> nhap ten kho GitHub (vd: erjokoi-tech/app-tra-bai) -> bam "BUOC 1: KIEM DINH PRE-FLIGHT" -> den xanh bat sang -> bam "BUOC 2: 1-CLICK LEN LIVE"!
+   (Neu can quay lai ban cu bat ky luc nao, chi can bam "QUAY LUI BAN CU (10S)").

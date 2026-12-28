@@ -1,0 +1,34 @@
+HUONG DAN CAP NHAT BAN S16-V7 (HOC SINH TU NOP ANH VIET PHAT + AI TU CHAM + TU TICK + THONG BAO 2 CHIEU)
+================================================================================
+
+1. CAP NHAT BACKEND TREN MASTER BRAIN (2 PHUT):
+   Mo Apps Script cua TRA_BAI_S16_MASTER_BRAIN:
+   - TAO MOI 1 TEP LENH (khong go duoi .gs): 09B_Student_Penalty_Submit (301 dong)
+   - DAN DE 4 TEP LENH DA CO:
+     1. 02_API_Router
+     2. 04_Rules_Catalog
+     3. 07_Admin_Deploy_HK2
+     4. 09_Penalty_And_VisionAI
+   Bam Ctrl+S luu tat ca -> bam Trien khai -> Quan ly cac ban trien khai -> cay but chi -> Phien ban: "Phien ban moi" -> go S16 V7 Student AI Penalty -> Trien khai -> Xong (giu nguyen LINK_EXEC cu).
+
+2. CAP NHAT SANDBOX.HTML LEN GITHUB / VERCEL (1 PHUT):
+   - Chuot phai sandbox.html -> Open with -> Notepad -> Ctrl+H -> thay __MASTER_EXEC_URL__ bang LINK_EXEC cua ban -> Replace All -> Ctrl+S.
+   - Lam y het cho index.html (de danh san khi nao chot len Live).
+   - Tai DUY NHAT file sandbox.html len kho GitHub baigiaidenroi-com/tra-bai-chua-lanh -> Commit changes -> cho 30 giay.
+
+3. LUONG VAN HANH TU DONG KHONG CAN THAY COPY ANH THU CONG NUA:
+   A. PHIA HOC SINH:
+      - Vao Sanh Chinh bam nut cam "NOP ANH VIET PHAT (AI TU CHAM)" (hoac bam ngay trong Hinh Bo / Cong Phu Huynh o Unit dang no phat).
+      - Chon Unit -> xem ro danh sach tu can chep + so dong/tu (mac dinh 5 lan, chinh duoc o Tab 4 Luat).
+      - Chup 1-6 trang vo viet tay (hoac chon thu vien / Ctrl+V) -> bam "GUI ANH CHO AI CHAM NGAY".
+      - AI tu cham tung tu, kiem tra chu viet tay that & chong trung anh ban khac (SHA-256), luu anh vao thu muc Google Drive [app TRA BAI NEW 2k7 / 05_ANH_VIET_PHAT / Khoi_X / U_Y].
+      - Neu DAT 100%: Tu dong TICK hoan thanh tren Cong Phu Huynh + gui thu chuc mung vao HOM THU HS + day vao Hop Hau Kiem cua Admin!
+      - Neu THIEU/SAI: Hien ro bang tu thieu/sai chinh ta + gui thu nhac bo sung vao HOM THU HS + bao ve Admin!
+
+   B. PHIA ADMIN / GIAO VIEN (QUAN SAT TRUC QUAN 1-CLICK):
+      - Tab 1 (4 Khoi & Giam Sat): Cot "Thu / Phat Moi" bao ngay so bai viet phat HS vua nop cua tung khoi.
+      - Tab 2 (2. VIET PHAT & AI): Khung cam tren cung "HOP BAI VIET PHAT HOC SINH TU NOP" hien danh sach bai moi.
+      - Bam nut tim "XEM ANH & DUYET" -> xem truc tiep anh vo goc cua HS song song bang cham AI -> chon 1 trong 3 nut:
+        + DA XEM (XAC NHAN): Tat bao moi.
+        + DUYET & TICK HOAN THANH: Duyet tay & tu gui thu bao HS.
+        + HUY TICK & BAT VIET LAI: Go dau Tick ngay lap tuc & gui ly do vao Hom Thu HS!

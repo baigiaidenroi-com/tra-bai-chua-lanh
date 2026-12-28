@@ -1,0 +1,23 @@
+HUONG DAN CAP NHAT BAN V4 (CHAY CHIA CHANG SIEU NHANH 0 TIMEOUT + SUA VANG HOA THAN + DON FILE TRUNG 1-CLICK)
+================================================================================
+
+1. CAP NHAT 3 FILE BACKEND TREN MASTER BRAIN (90 GIAY):
+   Mo Apps Script cua TRA_BAI_S16_MASTER_BRAIN -> chi can DAN DE dung 3 file tu thu muc /backend:
+   - 02_API_Router
+   - 07_Admin_Deploy_HK2
+   - 08_Visual_Sim_6Students
+   Bam Ctrl+S -> Trien khai -> Quan ly cac ban trien khai -> cay but chi -> Phien ban moi -> Trien khai (giu nguyen LINK_EXEC cu).
+
+2. CAP NHAT SANDBOX.HTML LEN GITHUB (1 PHUT):
+   - Chuot phai sandbox.html -> Notepad -> Ctrl+H -> thay __MASTER_EXEC_URL__ bang LINK_EXEC cua ban -> Ctrl+S.
+   - Lam y het cho index.html (de san cho buoc len Live).
+   - Tai sandbox.html len kho GitHub -> Commit changes -> cho 30 giay.
+
+3. CHAY KIEM CHUNG & DON FILE TRUNG TRONG 1 PHUT:
+   - Mo https://tra-bai-chua-lanh.vercel.app/sandbox.html -> Ctrl+F5 -> vao Admin T11:
+   - Tab 5 (GITHUB & HK2): Bam nut vang "DON SACH FILE TRUNG TRONG DRIVE (1-CLICK)" de xoa ngay 4 file thua (giu dung 4 file dang noi tren Fleet_Registry!).
+   - Tab 4 (LAB 6 SI TU E2E):
+     + Bam "2. SMOKE TEST (8 MUC)" -> bao 8/8 DAT trong 6 giay!
+     + Bam "1. CHAY 28 KICH BAN" -> chay muot 5 chang (moi chang 8-10 giay, 0 bao gio timeout), do ra du 28/28 DAT!
+     + Bam 6 nut tim SIM_01..SIM_06 de Hoa Than xem thoai mai (KHONG bao gio bi vang ra man hinh Login nua!).
+     + Bam nut vang "3. COPY FULL LOG GUI AI" de copy tron bo ca 8 muc Smoke Test + 28 kich ban!

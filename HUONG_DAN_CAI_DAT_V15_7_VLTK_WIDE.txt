@@ -1,0 +1,13 @@
+=====================================================================================
+HUONG DAN CAP NHAT S16 V15.7-VLTK-WIDE (CAN XUNG THANH CHI + MO RONG NGANG TINH TE)
+=====================================================================================
+TIN VUI: KHONG CAN MO APPS SCRIPT! (1-Click .bat chi mat 15 giay — chi day 1 file HTML!)
+  1. Giai nen `FINAL_S16_V15_7_VLTK_WIDE_MASTER.zip` (hoac de file ZIP trong Downloads).
+  2. Bam dup chay `1_CLICK_UP_GITHUB_S16.bat` -> 141 anh WebP da co tren GitHub se duoc
+     BO QUA (0 can up lai!), chi day duy nhat `sandbox.html` moi trong 5 giay!
+  3. Doi 20 giay -> mo `https://tra-bai-chua-lanh.vercel.app/sandbox.html` -> `Ctrl + F5`!
+  4. Kiem tra:
+     - Chu trong Cuon Thanh Chi nam ngay CHINH GIUA khung giay nga (0 lech 1 pixel!).
+     - Khung Dang Nhap rong 940px sang trong: 4 Tu Linh Khoi Lop xep ngang 4 cot (92x92px)
+       + 24 Linh Ve Si xep ngang 8 cot x 3 hang (84x84px) gon dep trong 1 khung hinh PC!
+     - Sanh Chinh rong 1120px + Cho Den / Balo / 4 Sieu Ruong rong 960px thoang dep!

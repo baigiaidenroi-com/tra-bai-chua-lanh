@@ -1,0 +1,13 @@
+.git/
+dist/
+node_modules/
+__pycache__/
+.env
+.env.*
+.s16_gh_config.json
+*.pem
+*.key
+*.zip
+_BAN_GIAO_CHAT_MOI/
+_BAN_GIAO_AUDIT/
+audit/private/

@@ -1,0 +1,26 @@
+HUONG DAN CAP NHAT BAN VA S16-V2 (TANG TOC 4 LAN LAB 6 SI TU + FULL MAN HINH PC + GIAO DIEN HOANG GIA)
+================================================================================
+
+PHAN 1: NHUNG GI DA DUOC SUA TRIET DE TRONG BAN V2 NAY
+1. Sua dut diem loi bam "1. CHAY 28 KICH BAN" va "2. SMOKE TEST LOI" bi im bat:
+   - Nguyen nhan goc: Thoi gian cho (timeout) cu qua ngan (22 giay cho Smoke Test, 55 giay cho 28 kich ban) va moi giao dich Ledger goi 4 lenh dinh dang le khien Google Sheets xu ly lau => bi ngat ket noi ngam ma khong hien thong bao loi.
+   - Da va: Tang toc ghi So Cai gap 4 lan (giam 70% lenh thua), nang thoi gian cho len 60-120 giay, them thanh vang thong bao dang chay truc quan + boc try/catch hien ro moi thong bao loi neu co.
+2. Hien thi ro 6 nut tim HOA THAN (SIM_01..SIM_06) ngay trong Tab 4:
+   - Tab 1 chi hien 2 HS mau (91, 92) vi 6 Si Tu SIM duoc an khoi lop that va nam rieng trong Tab 4 (LAB 6 SI TU E2E). Sau khi bam nut xanh la so 1, ca 6 nut tim SIM_01..SIM_06 se sang len ngay phia tren bang de thay bam Hoa Than xem truc tiep.
+3. Nang cap giao dien:
+   - Man hinh Admin tren PC mo FULL 100% chieu ngang man hinh (het khoang trong hai ben), tren dien thoai tu dong xep gon 0 tran ngang.
+   - Man hinh Dang Nhap khoi phuc dung chat Neo-Brutalism Hoang Gia (nen kem cham bi, thanh vang TRA BAI CHUA LANH - Do tu khong quau, Gia dao binh an, bien BaiGiaiDenRoi.com, 4 Phẩm Giai Tuoc Dieu / Moc Lang / Hoa Ki Lan / Chan Long can doi 2x2).
+
+PHAN 2: 3 BUOC CAP NHAT SIEU NHANH (3 PHUT)
+Buoc 1 (Cap nhat 3 file .gs tren Master Brain de tang toc gap 4 lan):
+  - Mo Apps Script cua file TRA_BAI_S16_MASTER_BRAIN -> chi can DAN DE dung 3 file trong thu muc /backend:
+    1. 01_Schema_And_Ledger
+    2. 02_API_Router
+    3. 08_Visual_Sim_6Students
+  - Bam Ctrl+S luu ca 3 file -> bam Trien khai -> Quan ly cac ban trien khai -> cay but chi -> Phien ban: "Phien ban moi" -> bam Trien khai (giu nguyen 100% LINK_EXEC cu!).
+Buoc 2 (Gan LINK_EXEC vao sandbox.html & index.html moi):
+  - Chuot phai sandbox.html -> Notepad -> Ctrl+H -> thay __MASTER_EXEC_URL__ bang LINK_EXEC cua ban -> Replace All -> Ctrl+S.
+  - Lam y het cho file index.html.
+Buoc 3 (Tai sandbox.html len GitHub -> Vercel tu cap nhat sau 30 giay):
+  - Vao kho github.com/baigiaidenroi-com/tra-bai-chua-lanh -> Add file -> Upload files -> keo tha sandbox.html de len -> Commit changes.
+  - Cho 30-60 giay -> mo lai https://tra-bai-chua-lanh.vercel.app/sandbox.html -> bam Ctrl+F5 -> vao Tab 4 bam "1. CHAY 28 KICH BAN" va tan mat thay 28/28 DAT + 6 nut tim SIM_01..SIM_06 sang len!

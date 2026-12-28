@@ -1,0 +1,23 @@
+HUONG DAN CAP NHAT BAN S16-V6 (HK2 BAT DAU TU UNIT 7 + QUY HOACH SO VIET PHAT 12 UNIT + AI VISION CHAM ANH VIET PHAT)
+================================================================================
+
+1. CAP NHAT BACKEND TREN MASTER BRAIN (2 PHUT):
+   Mo Apps Script cua TRA_BAI_S16_MASTER_BRAIN:
+   - TAO MOI 1 FILE (.gs, khong go duoi .gs): 09_Penalty_And_VisionAI (277 dong)
+   - DAN DE 5 FILE DA CO: 00_Core_Hub, 01_Schema_And_Ledger, 02_API_Router, 06_Reports_Zalo_Word, 07_Admin_Deploy_HK2
+   Bam Ctrl+S -> Trien khai -> Quan ly cac ban trien khai -> cay but chi -> Phien ban moi -> Trien khai (giu nguyen LINK_EXEC cu).
+
+2. CAP NHAT SANDBOX.HTML LEN GITHUB (1 PHUT):
+   - Chuot phai sandbox.html -> Notepad -> Ctrl+H -> thay __MASTER_EXEC_URL__ bang LINK_EXEC -> Ctrl+S.
+   - Lam y het cho index.html (de danh san cho luc nao chot len Live).
+   - Tai DUY NHAT sandbox.html len kho GitHub -> Commit changes -> cho 30 giay.
+
+3. CAI GEMINI API KEY (MIEN PHI) & SU DUNG TAB 2 "VIET PHAT & AI CHAM ANH":
+   - Lay Gemini API Key tai: https://aistudio.google.com/apikey (tao 1 khoa mien phi trong 30 giay).
+   - Mo https://tra-bai-chua-lanh.vercel.app/sandbox.html -> Ctrl+F5 -> vao Admin T11 -> chon Tab 2 "2. VIET PHAT & AI CHAM".
+   - Bam nut do "CAI GEMINI API KEY" -> dan khoa vao -> bam LUU (khoa luu kin tren may chu Master Brain, 0 lo len GitHub).
+   - Chon Unit (HK1: U1..U6 | HK2: U7..U12 — mac dinh HK2 bat dau tu Unit 7, khong bao no ao U1-U6!).
+   - Khi Phu huynh gui anh viet phat qua Zalo:
+     + Bam nut tim "AI CHAM ANH" tren dong hoc sinh do.
+     + Tren Zalo PC, nhap chuot phai vao tung anh -> Sao chep hinh anh -> quay sang App bam Ctrl + V (dan lien tiep 1 den 8 anh, app tu nen sieu nhe).
+     + Chon so lan yeu cau (3 / 5 / 10 lan/tu) -> bam "AI CHAM ANH NGAY" -> AI Gemini Vision tu soi tung tu sai (ke ca anh xoay ngang), dem so dong, phat hien loi chinh ta, tu dong TICK HOAN THANH dong bo sang Cong Phu Huynh neu dat 100%, va soan san tin nhan Zalo lich su de ban bam 1 nut COPY gui lai Phu huynh!

@@ -1,0 +1,24 @@
+HUONG DAN CAP NHAT BAN S16-V5 (10 CHANG 0 TIMEOUT + GIAO DIEN FULL GOC + 5S LOGIN + MUA XU VANG + TEST DATA THAT 4 KHOI)
+================================================================================
+
+1. CAP NHAT 2 FILE BACKEND TREN MASTER BRAIN (60 GIAY):
+   Mo Apps Script cua TRA_BAI_S16_MASTER_BRAIN -> chi DAN DE dung 2 file tu thu muc /backend:
+   - 07_Admin_Deploy_HK2 (them nut 1-Click hut VocabBank + BaoBai tu file HK1 cu)
+   - 08_Visual_Sim_6Students (chia 10 chang sieu nhanh 0 timeout + xoa cache FCREW)
+   Bam Ctrl+S -> Trien khai -> Quan ly cac ban trien khai -> cay but chi -> Phien ban moi -> Trien khai (giu nguyen LINK_EXEC cu).
+
+2. CAP NHAT SANDBOX.HTML LEN GITHUB (1 PHUT):
+   - Chuot phai sandbox.html -> Notepad -> Ctrl+H -> thay __MASTER_EXEC_URL__ bang LINK_EXEC -> Ctrl+S.
+   - Lam y het cho index.html (de danh san cho sau nay khi nao muon len Live, CHUA tai index.html bay gio!).
+   - Tai DUY NHAT sandbox.html len kho GitHub -> Commit changes -> cho 30 giay.
+
+3. CHAY THU TRUC QUAN & TEST THU CONG 100% TREN SANDBOX + DATA THAT 4 KHOI:
+   - Mo https://tra-bai-chua-lanh.vercel.app/sandbox.html -> Ctrl+F5 -> dang nhap T11:
+   - Tab 4 (LAB 6 SI TU E2E):
+     + Bam "1. CHAY 28 KICH BAN (AUTO XOA CU)": Xem thanh tien do chay muot 10 chang (da xong X/28, con lai Y), 0 bao gio timeout, dat 28/28 DAT!
+     + Co 2 hop Log & 2 nut Copy rieng biet (Log 8 Smoke Test & Log 28 Kich Ban).
+     + Bam 6 nut tim SIM_01..SIM_06 -> Vao thang Sảnh Chính FULL giao diện gốc (Bổng Lộc nhảy số + Mưa xu vàng rơi, Kho Bạc Tổng, Top Phú Hào, Tiến Độ Tri Thức, 8 nút màu, Ghi Chú, Quân Tình Cấp Báo, 2 Sảnh Lớn) + Cổng Phụ Huynh đầy đủ 100% (Tuyên ngôn IELTS + Pie, 3 Biểu đồ, Sổ Phạt 4 trạng thái, Sao kê thời gian, Sa bàn 3 cảnh báo, Nhật ký 7 cột có nút XEM BÁO CÁO).
+     + Che do TEST THAT da bat san tren Sandbox + co thanh chuyen nhanh [SIM_01]..[SIM_06] ngay tren cung de ban tu tay mua do, nem bua chon ban, soi Thuy Kinh, dau Loi Dai 1v1!
+   - Test voi DATA THAT 4 KHOI TRUOC KHI LEN LIVE:
+     + Vao Tab 5 -> dan link 4 file Sheet HK1 cu vao 4 o Khoi 6-9 -> bam nut xanh duong "2. HUT TU VUNG & BAO BAI TU HK1 CU" de hut tron bo tu vung & lich bao bai sang 4 file DATA_KHOI_6/7/8/9_HK2_2026_2027.
+     + Sau do ban dang xuat va chon LOP 6 / 7 / 8 / 9 ngay tren trang sandbox.html de dang nhap bang Ma HS THAT cua hoc sinh va test thoai mai (trang Live cua HS van yen on 100%).

@@ -1,0 +1,14 @@
+{
+  "name": "s16-audit-r2",
+  "version": "16.15.10",
+  "private": true,
+  "description": "S16 Audit R2 — T11/T1/T2 passwordless, Vault hardened, SSOT Gateway & Full R2 fixes",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build_public.cjs",
+    "test": "node tests/security_runtime.cjs && node tests/integration_runtime.cjs && node tests/deployment_runtime.cjs",
+    "check": "node scripts/check_syntax.cjs"
+  }
+}

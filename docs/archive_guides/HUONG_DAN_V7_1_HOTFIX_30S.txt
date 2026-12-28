@@ -1,0 +1,16 @@
+HUONG DAN VA LOI MAN HINH TRANG TRONG 30 GIAY (BAN S16-V7.1 HOTFIX)
+================================================================================
+
+NGUYEN NHAN GOC:
+- Trong file frontend/js_admin_penalty.js cua ban V7 truoc do, ham addPenaltyImages_ bi thieu dung 1 tu khoa "async" truoc lenh "await", khien trinh duyet bao loi cu phap JS va dung truoc khi ve giao dien (chi hien nen kem cham bi).
+- Phan MAY CHU (13 file .gs trong Google Apps Script) KHONG BI LOI va KHONG CAN SUA HAY DAN DE LAI!
+
+CHỈ CAN CAP NHAT DUY NHAT FILE sandbox.html (30 GIAY):
+Buoc 1: Giai nen goi FINAL_S16_V7_1_HOTFIX_SANDBOX.zip.
+Buoc 2: Nhap chuot phai vao file sandbox.html -> Open with -> Notepad -> bam Ctrl + H:
+  - O tren (Find what): __MASTER_EXEC_URL__
+  - O duoi (Replace with): dan LINK_EXEC cua ban
+  - Bam Replace All -> Ctrl + S luu lai -> dong Notepad.
+  (Lam tuong tu cho file index.html de danh san cho luc nao chot len Live).
+Buoc 3: Vao kho GitHub baigiaidenroi-com/tra-bai-chua-lanh -> Add file -> Upload files -> keo tha DUY NHAT file sandbox.html vua luu de len -> Commit changes.
+Buoc 4: Doi 30 giay -> quay lai trang https://tra-bai-chua-lanh.vercel.app/sandbox.html -> bam Ctrl + F5 -> giao dien Hoang Gia S16-V7.1 se hien len day du ngay lap tuc!

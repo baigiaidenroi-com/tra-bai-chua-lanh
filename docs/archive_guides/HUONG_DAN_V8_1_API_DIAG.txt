@@ -1,0 +1,14 @@
+HUONG DAN CAP NHAT BAN S16-V8.1 (VA LOI TEST API KEY AQ... / AIza... & HIEN CHI TIET LOI TUNG CONG)
+================================================================================
+
+CHI CAN CAP NHAT DUNG 1 FILE BACKEND + 1 FILE SANDBOX.HTML (90 GIAY):
+1. Tren Google Apps Script cua TRA_BAI_S16_MASTER_BRAIN:
+   - DAN DE duy nhat 1 file: 09_Penalty_And_VisionAI (380 dong).
+   - Bam Ctrl + S -> Trien khai -> Quan ly cac ban trien khai -> cay but chi -> Phien ban moi -> go S16 V8.1 API Diag -> Trien khai -> Xong.
+2. Cap nhat sandbox.html len GitHub / Vercel:
+   - Chuot phai sandbox.html -> Notepad -> Ctrl + H -> thay __MASTER_EXEC_URL__ bang LINK_EXEC -> Ctrl + S.
+   - Tai file sandbox.html len GitHub baigiaidenroi-com/tra-bai-chua-lanh -> Commit changes -> cho 30 giay.
+3. Kiem tra lai API Key tren https://tra-bai-chua-lanh.vercel.app/sandbox.html (Ctrl + F5):
+   - Vao Tab 2 -> bam "API KEY & TEST".
+   - Bam nut vang "HIEN" ben canh o nhap de kiem tra lai chuoi khoa ban dan (xem co bi thieu ky tu, thua khoang trang hay copy nham ten du an khong; khoa AI Studio thuong dai 39 ky tu bat dau bang AIza..., khoa Vertex Express dai ~53 ky tu bat dau bang AQ....).
+   - Bam "LUU & TEST NGAY". Neu van bao do, bam nut vang "COPY LOI NAY GUI AI" roi dan 1 dong vao khung chat!

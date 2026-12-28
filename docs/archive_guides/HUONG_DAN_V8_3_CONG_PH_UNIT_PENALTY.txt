@@ -1,0 +1,20 @@
+HUONG DAN CAP NHAT BAN S16-V8.3 (NOP BAI VIET PHAT THEO TUNG UNIT TRONG CONG PHU HUYNH + TU HIEN UNIT CO LOI)
+================================================================================
+
+1. CAP NHAT 1 FILE BACKEND DUY NHAT TREN MASTER BRAIN (60 GIAY):
+   Mo Apps Script cua TRA_BAI_S16_MASTER_BRAIN -> chi DAN DE duy nhat 1 file tu thu muc /backend:
+   - 09B_Student_Penalty_Submit (cho phep HS nop phat cho bat ky Unit nao co loi sai L1, ke ca Unit 1 test khi HK2 dang dat tu Unit 7)
+   Bam Ctrl+S -> Trien khai -> Quan ly cac ban trien khai -> cay but chi -> Phien ban moi -> go S16 V8.3 Parent Unit Penalty -> Trien khai -> Xong.
+
+2. CAP NHAT SANDBOX.HTML LEN GITHUB / VERCEL (1 PHUT):
+   - Chuot phai sandbox.html -> Notepad -> Ctrl+H -> thay __MASTER_EXEC_URL__ bang LINK_EXEC -> Replace All -> Ctrl+S.
+   - Lam y het cho index.html (de danh san khi nao chot len Live).
+   - Tai DUY NHAT sandbox.html len kho GitHub baigiaidenroi-com/tra-bai-chua-lanh -> Commit changes -> cho 30 giay.
+
+3. KIEM CHUNG NGAY TREN TAI KHOAN HOC SINH TEST (116):
+   - Mo https://tra-bai-chua-lanh.vercel.app/sandbox.html -> Ctrl+F5 -> dang nhap HS 116:
+   - Ngoai Sanh Chinh (Home) da XOA SACH nut up anh phat (chi con nut xanh CONG PHU HUYNH gon dep nhu cu).
+   - Bam vao CONG PHU HUYNH -> keo xuong SO TAY VIET PHAT:
+     + Tu dong hien ngay the UNIT 1 (HK1 / Test) kem du 10 tu sai da nap luc nay (khong con bi an du HK2 bat dau tu Unit 7!).
+     + Ngay ben duoi danh sach tu sai cua Unit 1 co nut cam noi bat: "NOP BAI VIET PHAT UNIT 1 (10 TU — AI TU CHAM)".
+     + Bam vao nut do -> up 5 anh vo -> AI cham DAT -> tu dong TICK va cap nhat xanh ngay lap tuc tren the UNIT 1 cua Cong Phu Huynh + gui thu chuc mung vao Hom Thu HS + bao ve Tab 2 Admin!

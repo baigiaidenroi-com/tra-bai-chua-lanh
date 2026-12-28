@@ -1,0 +1,6 @@
+{
+    "sandbox_api_url":  "https://script.google.com/macros/s/AKfycbySPvsBdKfx1IIiEnaODNtrRqqFg40sfVOfYXZtZ8sRcNoiGfSY2fZ5WgY0zMetJQc1Nw/exec",
+    "live_api_url":  "https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec",
+    "sandbox_isolation_confirmed":  true,
+    "note":  "Da khoa cach ly SANDBOX qua 2_CLICK_BUILD_VA_UP_STAGING_R2.bat (giu nguyen live_api_url)."
+}
