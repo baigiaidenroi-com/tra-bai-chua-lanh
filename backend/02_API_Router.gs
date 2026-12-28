@@ -204,7 +204,7 @@ function s16ApiGetBank_(grade) {
     for (var i = 1; i < vals.length; i++) {
       var r = vals[i]; if (!r[B.VN]) continue;
       var u = String(r[B.UNIT] || '1').trim(), tp = String(r[B.TYPE] || 'vocab').trim().toLowerCase(), k = tp + '_U' + u;
-      (dict[k] = dict[k] || []).push({ part: parseInt(r[B.PART], 10) || 0, vn: String(r[B.VN]), en: String(r[B.EN] || ''), type: tp, meaning: String(r[B.MEANING] || ''), cefr: String(r[B.CEFR] || 'B1'), examples: String(r[B.EXAMPLES] || '') });
+      (dict[k] = dict[k] || []).push({ part: parseInt(r[B.PART], 10) || 0, vn: String(r[B.VN]), en: String(r[B.EN] || ''), type: tp, meaning: String(r[B.MEANING] || ''), cefr: String(r[B.CEFR] || 'B1'), examples: String(r[B.EXAMPLES] || ''), trap: String(r[8] || '').trim() });
     }
   }
   var out = { status: 'ok', version: ver, bank: dict };

@@ -67,7 +67,7 @@ var S16Gateway = (function () {
       // Server-side effect classification: a read envelope grants no write bypass.
       var cmd = String(p.cmd || p.action || '');
       var readCommands = {
-        adminAction: ['getCockpit','getRadar','getStudentDossier','exportZalo','exportWordOutline','getDynamicRules','getAdminPerks','lookupStudentAllGrades','getPinMessage','auditProperties','auditLedger'],
+        adminAction: ['getCockpit','getRadar','getStudentDossier','exportZalo','exportWordOutline','getDynamicRules','getAdminPerks','lookupStudentAllGrades','getPinMessage','auditProperties','auditLedger','getSheetLinks'],
         deployAction: ['getOldLinks','dryRunAuditGrade','getSandboxPersonas'],
         penaltyAction: ['getMatrix','exportUnitSheet','getSubmissions','testGeminiKey'],
         vaultAction: ['getVault','testGitHubToken'],

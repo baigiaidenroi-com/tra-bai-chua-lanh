@@ -93,6 +93,24 @@ var AdminS16 = (function () {
   function handleAction(grade, params) {
     var g = CoreHub.normalizeGrade(grade), cmd = String(params.cmd || '').trim();
     if (cmd === 'getCockpit') return getMultiGradeCockpit_(String(params.force || '') === '1');
+    if (cmd === 'getSheetLinks') {
+      var mSS = CoreHub.getMasterSS(), gSS = CoreHub.getGradeSS(g);
+      var packSS = function (ss) {
+        var tabs = {};
+        ss.getSheets().forEach(function (sh) {
+          var nm = sh.getName(), lr = Math.max(1, sh.getLastRow()), gid = sh.getSheetId();
+          var info = { gid: gid, lastRow: lr };
+          if (nm === 'Students' && lr >= 2) {
+            var ids = sh.getRange(2, 1, Math.min(lr - 1, 200), 1).getValues(), rMap = {};
+            for (var k = 0; k < ids.length; k++) { var idv = String(ids[k][0] || '').trim().toUpperCase(); if (idv) rMap[idv] = k + 2; }
+            info.rows = rMap;
+          }
+          tabs[nm] = info;
+        });
+        return { name: ss.getName(), url: ss.getUrl(), tabs: tabs };
+      };
+      return { status: 'ok', grade: g, master: packSS(mSS), gradeSheet: packSS(gSS) };
+    }
     if (cmd === 'getRadar') { var rc = CacheService.getScriptCache(), rk = 'S16_RAD_' + g + '_' + String(params.radarMode || 'DEADLINES'); if (String(params.force || '') !== '1') { var rh = rc.get(rk); if (rh) { try { return JSON.parse(rh); } catch (e) {} } } var rr = ReportsS16.buildLiveRadar(g, params.radarMode); try { var rs = JSON.stringify(rr); if (rs.length < 75000) rc.put(rk, rs, 45); } catch (eR) {} return rr; }
     if (cmd === 'getStudentDossier') return ReportsS16.getStudentFullDossier(g, params.studentId); if (cmd === 'updateCache') return ReportsS16.rebuildDashboardCache(g);
     if (cmd === 'rewardLeaderboard') return ReportsS16.rewardLeaderboard(g); if (cmd === 'exportWordOutline') return ReportsS16.exportReviewOutlinePlainText(g, params.limit);

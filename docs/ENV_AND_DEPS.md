@@ -25,7 +25,7 @@ Production cần chốt S16_ALLOW_PRODUCTION sau nghiệm thu. Mọi giới hạ
 | `S16_GITHUB_TOKEN` | GitHub PAT (quyền `repo`/`contents:write`) dùng cho 1-Click Promote Live & Rollback 10s. |
 | `S16_LAST_BACKUP_HTML` | Đường dẫn tệp `backup_index_YYYYMMDD_HHmm.html` mới nhất để Rollback 10s. |
 | `S16_EPOCH_BOOT` | Mốc Quét Cache 5 Tầng (bump 1-Click để ép toàn bộ trình duyệt/Zalo tải lại bản mới). |
-| `S16_ROOT_FOLDER_NAME` | Tên thư mục gốc Google Drive cách ly cho Staging/Lab (VD: `app TRA BAI STAGING LAB`; để trống dùng mặc định `app TRA BAI NEW 2k7`). |
+| `S16_ROOT_FOLDER_NAME` | Thư mục gốc Drive cách ly cho Staging. |
 | `S16_MASTER_SS_ID` | Spreadsheet ID của file `TRA_BAI_S16_MASTER_BRAIN`. |
 | `S16_VAULT_META_JSON` | Metadata ngày hết hạn (EXP) của GitHub/Gemini + các Token/API Key phụ trong Két Sắt Admin Tab 6 (giới hạn an toàn 8.2 KB). |
 | `S16_LATEST_ERR_DIGEST` | Metadata Push Notification bản tổng hợp lỗi 01h00 sáng mới nhất (File Drive, số lỗi Mới/Tái phát/Đã fix, danh sách Khối & ID). |

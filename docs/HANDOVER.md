@@ -16,7 +16,7 @@ Repo/project giữ nguyên, nhưng uploader tạo nhánh review; không có push
 ## Chỉ Số Sống (Tự Động Cập Nhật Bởi `scripts/build_s16_html.py`)
 - **Phiên bản hiện hành:** `V16.15.10-AUDIT-R2` (`BLD-20261226-S16-AUDIT-R2`)
 - **Quy mô mã nguồn:** `31` tệp Backend `.gs` (`<= 420L`) · `33` tệp Frontend (`<= 420L`)
-- **Dung lượng HTML biên dịch:** `sandbox.html` (`801.0 KB`) · `index.html` (`801.0 KB`)
+- **Dung lượng HTML biên dịch:** `sandbox.html` (`803.1 KB`) · `index.html` (`803.1 KB`)
 - **Cổng kiểm định:** 9-Gate QA Auditor + Neo-Brutalism CSS SHA-256 Lock + Static regression checks + GAS mock runtime tests (not cloud acceptance)
 <!-- S16_LIVE_TELEMETRY_END -->
 

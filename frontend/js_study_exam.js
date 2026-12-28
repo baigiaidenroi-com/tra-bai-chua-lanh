@@ -15,14 +15,28 @@ function buildStudyFrameHead_(rightHtml) {
       (rightHtml || '<div style="text-align:right;line-height:1.15;"><div style="font-size:11px;font-weight:900;color:#111;">MR. TIẾN</div><div style="font-size:10px;font-weight:900;color:#dc2626;">BAIGIAIDENROI.COM</div></div>') +
     '</div>';
 }
+function extractFcTrap_(q) {
+  var traps = [], peel = function (raw) {
+    var s = String(raw || '').trim(); if (!s) return '';
+    var rx = /(?:\|\||\r?\n|\s+|^)(?:⚡\s*)?(?:BẪY|BAY|TRAP|LỖI\s*HAY\s*NHẦM)\s*[:：]\s*([\s\S]+)$/i;
+    var m = s.match(rx);
+    if (!m) return s;
+    var t = String(m[1] || '').trim(); if (t) traps.push(t);
+    return s.slice(0, m.index).replace(/[\s\|;\-]+$/, '').trim();
+  };
+  var mClean = peel(q.meaning), exClean = peel(q.examples), explicitT = String(q.trap || '').trim();
+  if (explicitT) traps.unshift(explicitT.replace(/^(?:⚡\s*)?(?:BẪY|BAY|TRAP)\s*[:：]\s*/i, '').trim());
+  var trapHtml = traps.length ? ('<div class="fc-trap-box"><div class="fc-trap-head">⚡ BẪY HAY NHẦM — CẨN THẬN KẺO MẤT ĐIỂM!</div><div class="fc-trap-body">' + traps.map(function (t) { return escapeHtml(t).replace(/\n/g, '<br>'); }).join('<br>') + '</div></div>') : '';
+  return { meaning: mClean, examples: exClean, trapHtml: trapHtml };
+}
 function renderFlashcardScreen(root) {
   var ex = AppState.exam; if (!ex || !ex.qs.length) { goScreen('dashboard'); return; }
   var q = ex.qs[ex.idx], mem = (AppState.profile && AppState.profile.memoryBox && AppState.profile.memoryBox[ex.subj]) || [];
-  var saved = mem.some(function (x) { return x.vn === q.vn; });
+  var saved = mem.some(function (x) { return x.vn === q.vn; }), tpInfo = extractFcTrap_(q);
   var cleanVn = String(q.vn || '').replace(/[\*~]/g, '').trim(), cleanEn = String(q.en || '').replace(/[\*~]/g, '').trim(), frontTitle = cleanEn, backMainHtml = '', speakTarget = cleanEn;
   if (ex.subj === 'wordform' || cleanEn.indexOf('|') > -1) {
-    var segs = cleanEn.split('|'), meanParts = String(q.meaning || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean);
-    if (meanParts.length !== segs.length && String(q.meaning || '').indexOf(';') > -1) { var mSemi = String(q.meaning || '').split(/[|;]/).map(function (x) { return x.trim(); }).filter(Boolean); if (mSemi.length === segs.length) meanParts = mSemi; }
+    var segs = cleanEn.split('|'), meanParts = String(tpInfo.meaning || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (meanParts.length !== segs.length && String(tpInfo.meaning || '').indexOf(';') > -1) { var mSemi = String(tpInfo.meaning || '').split(/[|;]/).map(function (x) { return x.trim(); }).filter(Boolean); if (mSemi.length === segs.length) meanParts = mSemi; }
     var firstRaw = (segs[0].indexOf(':') > -1 ? segs[0].split(':')[1] : segs[0]).replace(/\([^)]*\)/g, '').trim();
     frontTitle = (/^[A-Za-z\s'-]+$/.test(cleanVn) ? cleanVn : firstRaw).toUpperCase();
     speakTarget = segs.map(function (s) { return (s.indexOf(':') > -1 ? s.split(':')[1] : s).replace(/\([^)]*\)/g, '').trim(); }).join(', ');
@@ -30,9 +44,9 @@ function renderFlashcardScreen(root) {
     backMainHtml = segs.map(function (s, idxW) {
       var p = s.split(':'), pos = p.length > 1 ? p[0].trim().toUpperCase() : 'WORD', rawWd = (p.length > 1 ? p[1] : p[0]).trim();
       var inM = rawWd.match(/\(([^)]+)\)/), wd = rawWd.replace(/\([^)]*\)/g, '').trim();
-      var lineVn = inM ? inM[1].trim() : (hasPerLine ? meanParts[idxW] : (meanParts[idxW] || (segs.length === 1 ? (q.meaning || cleanVn) : '')));
+      var lineVn = inM ? inM[1].trim() : (hasPerLine ? meanParts[idxW] : (meanParts[idxW] || (segs.length === 1 ? (tpInfo.meaning || cleanVn) : '')));
       return '<div style="margin:' + (compactWf ? '5px' : '9px') + ' 0;font-size:' + (compactWf ? '16.5px' : '21px') + ';font-weight:900;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;line-height:1.3;"><span style="background:#fff;color:#111;padding:2px 7px;border-radius:6px;font-size:12px;">[' + escapeHtml(pos) + ']</span><span style="color:#fff;">' + escapeHtml(wd) + '</span>' + (lineVn ? '<span style="color:#facc15;font-size:' + (compactWf ? '15px' : '18px') + ';">[' + escapeHtml(lineVn) + ']</span>' : '') + '</div>';
-    }).join('');
+    }).join('') + (tpInfo.examples ? '<div style="margin-top:8px;font-size:13.5px;color:#93c5fd;font-style:italic;">"' + escapeHtml(tpInfo.examples) + '"</div>' : '') + tpInfo.trapHtml;
   } else if (ex.subj === 'prep') {
     var hasGap = /(\.{3}|_{2,})/.test(cleanVn);
     frontTitle = hasGap ? cleanVn.replace(/(\.{3}|_{2,})/g, '___').toUpperCase() : (cleanVn.toUpperCase() + ' ___');
@@ -40,12 +54,13 @@ function renderFlashcardScreen(root) {
     var prepLine = hasGap ? escapeHtml(cleanVn).replace(/(\.{3}|_{2,})/g, '<span style="color:#60a5fa;text-decoration:underline;">' + escapeHtml(cleanEn) + '</span>')
       : (escapeHtml(cleanVn) + ' <span style="color:#60a5fa;text-decoration:underline;">' + escapeHtml(cleanEn) + '</span>');
     backMainHtml = '<div style="font-size:27px;font-weight:900;color:#fff;">' + prepLine + '</div>' +
-      (q.meaning ? '<div style="margin-top:12px;font-size:20px;font-weight:900;color:#facc15;">[' + escapeHtml(q.meaning) + ']</div>' : '');
+      (tpInfo.meaning ? '<div style="margin-top:10px;font-size:20px;font-weight:900;color:#facc15;">[' + escapeHtml(tpInfo.meaning) + ']</div>' : '') +
+      (tpInfo.examples ? '<div style="margin-top:8px;font-size:13.5px;color:#93c5fd;font-style:italic;">"' + escapeHtml(tpInfo.examples) + '"</div>' : '') + tpInfo.trapHtml;
   } else {
     frontTitle = cleanEn;
     backMainHtml = '<div style="font-size:28px;font-weight:900;color:#facc15;">' + escapeHtml(cleanVn) + '</div>' +
-      (q.meaning ? '<div style="margin-top:10px;font-size:16px;color:#e2e8f0;font-weight:700;">[' + escapeHtml(q.meaning) + ']</div>' : '') +
-      (q.examples ? '<div style="margin-top:12px;font-size:14px;color:#93c5fd;font-style:italic;max-width:460px;">"' + escapeHtml(q.examples) + '"</div>' : '');
+      (tpInfo.meaning ? '<div style="margin-top:8px;font-size:16px;color:#e2e8f0;font-weight:700;">[' + escapeHtml(tpInfo.meaning) + ']</div>' : '') +
+      (tpInfo.examples ? '<div style="margin-top:10px;font-size:14px;color:#93c5fd;font-style:italic;max-width:520px;margin-left:auto;margin-right:auto;">"' + escapeHtml(tpInfo.examples) + '"</div>' : '') + tpInfo.trapHtml;
   }
   AppState.fcSpeakText = speakTarget;
   var heartSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="' + (saved ? '#ef4444' : 'none') + '" stroke="' + (saved ? '#ef4444' : '#111') + '" stroke-width="2.2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';

@@ -16,13 +16,13 @@ var DemoSeedS16 = (function () {
   function buildDemoBankRows_() {
     var rows = [
       // UNIT 1..6 (HK1 — Ôn tập tự do 0V, mỗi Unit đủ 4 môn & P1/P2)
-      [1, 'vocab', 1, 'Nghệ nhân*', 'artisan', 'Người làm nghề thủ công', 'B2', 'He is a skilled artisan in Bat Trang village.'],
+      [1, 'vocab', 1, 'Nghệ nhân*', 'artisan', 'Người làm nghề thủ công', 'B2', 'He is a skilled artisan in Bat Trang village. || ⚡ BẪY: ARTISAN (nghệ nhân thủ công) ≠ ARTIST (họa sĩ/nghệ sĩ) => Đừng chọn nhầm artist khi nói thợ làng nghề!'],
       [1, 'vocab', 1, 'Di sản', 'heritage', 'Di sản văn hóa', 'B2', 'We must preserve our cultural heritage.'],
       [1, 'vocab', 2, 'Cộng đồng', 'community', 'Cộng đồng dân cư', 'B1', 'Our local community is very friendly.'],
       [1, 'vocab', 2, 'Đặc sản', 'speciality', 'Món đặc sản vùng miền', 'B2', 'Pho is a famous Vietnamese speciality.'],
-      [1, 'wordform', 1, 'BẢO TỒN', 'v:preserve|n:preservation', 'bảo tồn, gìn giữ|sự bảo tồn', 'B2', 'Preservation of ancient crafts is vital.'],
+      [1, 'wordform', 1, 'BẢO TỒN', 'v:preserve|n:preservation', 'bảo tồn, gìn giữ|sự bảo tồn', 'B2', 'Preservation of ancient crafts is vital. || ⚡ BẪY: PRESERVE (bảo tồn di sản) ≠ RESERVE (đặt chỗ trước) | N: preservation ≠ preservative (chất bảo quản)'],
       [1, 'wordform', 2, 'THU HÚT', 'v:attract|n:attraction|adj:attractive', 'thu hút|điểm thu hút, sự hấp dẫn|hấp dẫn, lôi cuốn', 'B1', 'This village is a major tourist attraction.'],
-      [1, 'prep', 1, 'Pass*', 'down', 'Truyền lại cho đời sau', 'B2', 'Skills are passed down from generation to generation.'],
+      [1, 'prep', 1, 'Pass*', 'down', 'Truyền lại cho đời sau', 'B2', 'Skills are passed down from generation to generation. || ⚡ BẪY: PASS OUT (ngất xỉu) | PASS AWAY (qua đời) => Truyền nghề phải dùng PASS DOWN!'],
       [1, 'prep', 2, 'Look*', 'around', 'Đi dạo tham quan xung quanh', 'B1', 'Let us look around the craft market.'],
       [1, 'grammar', 0, 'I do not know what ___ (do)', 'to do', 'Wh-word + to-V', 'B1', 'She asked me where to buy conical hats.'],
       [1, 'grammar', 0, 'She wondered where ___ (go)', 'to go', 'Wh-word + to-V', 'B1', 'We decided how to solve the problem.'],

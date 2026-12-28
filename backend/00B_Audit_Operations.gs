@@ -20,10 +20,29 @@ var S16Operations = (function () {
     CoreHub.safeWriteVault(sh, row, COL_MAP.EVENTS.PAYLOAD + 1, JSON.stringify(data), 'AUDIT_' + id);
     SpreadsheetApp.flush(); return row;
   }
-  function save(gSS, row, state, data) {
+  function findRowById_(sh, id) {
+    if (!id || !sh) return -1;
+    var lr = sh.getLastRow();
+    if (lr < 2) return -1;
+    var ids = sh.getRange(2, COL_MAP.EVENTS.ID + 1, lr - 1, 1).getValues();
+    for (var i = ids.length - 1; i >= 0; i--) {
+      if (String(ids[i][0] || '') === id) return i + 2;
+    }
+    return -1;
+  }
+  function save(gSS, row, state, data, optId, optSid) {
     var sh = gSS.getSheetByName(CoreHub.SHEET_NAMES.EVENTS);
-    CoreHub.safeWriteVault(sh, row, COL_MAP.EVENTS.PAYLOAD + 1, JSON.stringify(data), 'AUDIT_RESULT');
-    sh.getRange(row, COL_MAP.EVENTS.STATE + 1).setValue(state); SpreadsheetApp.flush();
+    var targetRow = row;
+    if (optId) {
+      var curId = (targetRow >= 2 && targetRow <= sh.getLastRow()) ? String(sh.getRange(targetRow, COL_MAP.EVENTS.ID + 1).getValue() || '') : '';
+      if (curId !== optId) {
+        var located = findRowById_(sh, optId);
+        if (located > 0) targetRow = located;
+        else { add(gSS, 'AUDIT_REQUEST', optId, optSid || 'ADMIN', state, data); return; }
+      }
+    }
+    CoreHub.safeWriteVault(sh, targetRow, COL_MAP.EVENTS.PAYLOAD + 1, JSON.stringify(data), 'AUDIT_RESULT');
+    sh.getRange(targetRow, COL_MAP.EVENTS.STATE + 1).setValue(state); SpreadsheetApp.flush();
   }
   function run(grade, p, fn, preflight, authorize) {
     return CoreHub.withGradeLock(grade, function () {
@@ -46,12 +65,12 @@ var S16Operations = (function () {
       try {
         var result = fn();
         data.result = result;
-        save(gSS, row, result && result.serverFailure ? 'IN_DOUBT' : 'DONE', data);
+        save(gSS, row, result && result.serverFailure ? 'IN_DOUBT' : 'DONE', data, id, sid);
         if (result && result.serverFailure) result.inDoubt = true;
         return result;
       } catch (err) {
         data.error = CoreHub.scrubSecrets(String(err && err.message || err));
-        try { save(gSS, row, 'IN_DOUBT', data); } catch (recordErr) {}
+        try { save(gSS, row, 'IN_DOUBT', data, id, sid); } catch (recordErr) {}
         return { status: 'error', inDoubt: true, requestId: key, message: 'Giao d\u1ecbch d\u1eebng gi\u1eefa ch\u1eebng; c\u1ea7n \u0111\u1ed1i so\u00e1t, kh\u00f4ng th\u1eed l\u1ea1i b\u1eb1ng m\u00e3 m\u1edbi.' };
       }
     }, 15000);
