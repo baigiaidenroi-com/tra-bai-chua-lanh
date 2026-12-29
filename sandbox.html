@@ -2402,6 +2402,122 @@ body.lite-mode .tbb-pot-stage .pot-art-img, body.lite-mode .tbb-fire-halo { anim
   .pet-sc-big { width: 76px; height: 76px; }
 }
 
+/* =========================================================================
+   v3.02 STUDIO PORTRAIT UPGRADE: FULL-BLEED HUGE PETS ON LOGIN + SANCTUARY,
+   INSTANT 5-LEVEL EVOLUTION SHOWCASE ON LOGIN & TRUE 1-ROW LOGIN INPUT
+   ========================================================================= */
+
+/* 1. True 1-Row Login Input (override legacy grid-column: 1 / -1 from css_v15_addons.css!) */
+.login-submit-row.login-one-row {
+  display: grid !important; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
+  gap: 8px !important; max-width: 680px !important; margin: 0 auto !important; align-items: stretch !important;
+}
+.login-submit-row.login-one-row #s16LoginId { grid-column: auto !important; width: 100% !important; height: 48px !important; }
+.login-submit-row.login-one-row #s16BtnLogin { grid-column: auto !important; width: 100% !important; height: 48px !important; }
+
+/* 2. Login Instant 5-Level Evolution Showcase (HUGE WOW Strip!) */
+.login-evo-showcase {
+  background: linear-gradient(155deg, #FFFDF5 0%, #FEF3C7 48%, #FEE2E2 100%);
+  border: 2.5px solid #B91C1C; border-radius: 16px; padding: 10px; margin: 8px 0 11px 0;
+  box-shadow: 0 8px 22px rgba(185, 28, 28, 0.14);
+}
+.login-evo-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 8px;
+}
+.login-evo-kicker { display: block; font-size: 11px; font-weight: 900; color: #9A3412; letter-spacing: 0.3px; }
+.login-evo-name { font-family: var(--font-cond); font-size: 26px; font-weight: 900; color: #7F1D1D; line-height: 1.05; }
+.login-evo-5 {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+}
+.login-evo-card {
+  position: relative; aspect-ratio: 1 / 1; border-radius: 13px; overflow: hidden;
+  border: 2px solid #D97706; background: #F5EFE2;
+  box-shadow: 0 4px 10px rgba(20, 18, 16, 0.12);
+}
+.login-evo-card.is-max {
+  border: 2.5px solid #DC2626;
+  box-shadow: 0 0 0 2px #FACC15, 0 6px 18px rgba(220, 38, 38, 0.38);
+}
+.login-evo-img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+.login-evo-lv {
+  position: absolute; left: 0; right: 0; bottom: 0; text-align: center;
+  padding: 4px 4px 3px 4px; font-family: var(--font-cond); font-size: 13.5px; font-weight: 900;
+  color: #FEF08A; background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.86) 45%);
+  letter-spacing: 0.3px;
+}
+.login-evo-card.is-max .login-evo-lv {
+  color: #FFFFFF; background: linear-gradient(180deg, transparent 0%, rgba(185, 28, 28, 0.94) 45%);
+}
+
+/* 3. Login 24-Pet Grid: 100% Full-Bleed Edge-to-Edge Portraits (Zero White Void!) */
+.pet-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
+.pet-btn.pet-card-full {
+  position: relative !important; padding: 0 !important; min-height: 0 !important;
+  aspect-ratio: 1 / 1 !important; overflow: hidden !important; border-radius: 13px !important;
+  border: 2px solid #D6C7A9 !important; background: #F5EFE2 !important; cursor: pointer;
+  display: block !important; width: 100% !important;
+}
+.pet-btn.pet-card-full.selected {
+  border: 3px solid #DC2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25), 0 6px 14px rgba(185, 28, 28, 0.22) !important;
+  transform: translateY(-2px);
+}
+.pet-btn.pet-card-full .pet-art-img {
+  width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important;
+}
+.pet-card-nm {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 4px 3px 4px;
+  font-size: 11px; font-weight: 900; color: #FFFFFF; text-align: center;
+  background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.84) 55%);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* 4. Sanctuary Modal: HUGE Hero (220px), FULL-BLEED 5-Stage Evolution Strip & FULL-BLEED 24-Pet Grid! */
+.pet-hero-stage { width: 220px !important; height: 220px !important; border-radius: 18px !important; }
+.pet-stg-strip { gap: 8px !important; }
+.pet-stg-btn {
+  position: relative !important; padding: 0 !important; overflow: hidden !important;
+  aspect-ratio: 1 / 1 !important; border-radius: 12px !important; display: block !important; width: 100% !important;
+}
+.pet-stg-thumb { width: 100% !important; height: 100% !important; border-radius: 0 !important; object-fit: cover !important; display: block !important; }
+.pet-stg-btn span {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 3px 3px 3px;
+  text-align: center; font-family: var(--font-cond); font-size: 13px; font-weight: 900;
+  color: #FEF08A; background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.86) 52%);
+}
+.pet-sanc-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
+.pet-sanc-cell {
+  position: relative !important; padding: 0 !important; overflow: hidden !important;
+  aspect-ratio: 1 / 1 !important; border-radius: 13px !important; display: block !important; width: 100% !important;
+}
+.pet-sanc-ic { width: 100% !important; height: 100% !important; border-radius: 0 !important; object-fit: cover !important; display: block !important; }
+.pet-sanc-nm {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 3px 4px;
+  color: #FFFFFF !important; font-size: 11.5px !important; font-weight: 900 !important;
+  background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.88) 55%);
+}
+.pet-sanc-lv {
+  position: absolute; top: 4px; right: 4px; z-index: 2; padding: 1px 6px; border-radius: 999px;
+  background: rgba(185, 28, 28, 0.92); color: #FEF08A !important; font-size: 11px !important; font-weight: 900;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+.pet-sanc-cell.locked .pet-sanc-lv { background: rgba(20, 18, 16, 0.78); color: #E2E8F0 !important; }
+
+@media (max-width: 640px) {
+  .login-evo-5 {
+    display: flex !important; overflow-x: auto !important; gap: 7px !important;
+    scroll-snap-type: x mandatory; padding-bottom: 4px; -webkit-overflow-scrolling: touch;
+  }
+  .login-evo-card { flex: 0 0 112px !important; width: 112px !important; height: 112px !important; scroll-snap-align: start; }
+  .login-evo-name { font-size: 21px; }
+  .pet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .pet-sanc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .pet-hero-stage { width: 168px !important; height: 168px !important; margin: 0 auto; }
+  .pet-stg-strip { gap: 5px !important; }
+  .login-submit-row.login-one-row { grid-template-columns: minmax(0, 1fr) auto !important; gap: 6px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -2447,7 +2563,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.01', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.02', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -2585,7 +2701,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.01',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.02',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -2744,8 +2860,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbySPvsBdKfx1IIiEnaODNtrRqqFg40sfVOfYXZtZ8sRcNoiGfSY2fZ5WgY0zMetJQc1Nw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'v3.01',
-  BUILD_ID: 'BLD-20261230-S16-v3.01'
+  CLIENT_VERSION: 'v3.02',
+  BUILD_ID: 'BLD-20261230-S16-v3.02'
 };
 var PETS_S16 = [
   { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
@@ -3657,10 +3773,7 @@ function renderLoginScreen(root) {
   var showSb = S16_CONFIG.ENV_MODE === 'SANDBOX' && (AppState.showSbBtn || /[?&](sb|admin)=1/i.test(window.location.search) || AppState.grade === 'SANDBOX');
   var sbBtn = showSb
     ? '<button class="btn btn-sm ' + (AppState.grade === 'SANDBOX' ? 'btn-purple' : 'btn-yellow') + '" style="width:100%;margin-top:8px;" data-act="pickGrade" data-val="SANDBOX">🧪 KHO THỬ NGHIỆM (SANDBOX GIÁO VIÊN)</button>' : '';
-  var petsHtml = PETS_S16.map(function (p, idx) {
-    var pArt = (typeof s16ArtImg === 'function' && p.img) ? s16ArtImg(p.img, 'pet-art-img', p.name, p.icon) : p.icon;
-    return '<div class="pet-btn ' + (AppState.petName === p.name ? 'selected' : '') + '" data-act="pickPet" data-idx="' + idx + '" title="' + escapeHtml(p.name) + '">' + pArt + '</div>';
-  }).join('');
+  var petBlockHtml = (typeof renderLoginPetShowcaseAndGridHtml_ === 'function') ? renderLoginPetShowcaseAndGridHtml_() : '';
   var storageTip = S16StorageUnavailable ? '<div class="neo-card">Trình duyệt đang chặn lưu trữ. Bản nháp chỉ còn trong thẻ này; không đóng thẻ khi chưa nộp bài.</div>' : '';
   var zaloTip = isZaloWebView() ? '<div class="neo-card" style="background:#fef3c7;border-color:#d97706;font-size:12px;font-weight:800;color:#92400e;">Mẹo máy yếu trên Zalo: Bấm dấu ba chấm góc trên chọn Mở bằng Chrome hoặc Safari để mượt gấp 3 lần!</div>' : '';
   root.innerHTML =
@@ -3678,8 +3791,7 @@ function renderLoginScreen(root) {
         '<div style="text-align:center;font-weight:900;font-size:13.5px;color:var(--ds-ink);margin-bottom:7px;letter-spacing:0.2px;">1. CHỌN KHỐI LỚP CỦA BẠN</div>' +
         '<div class="grade-grid-4">' + gBtns + '</div>' + sbBtn +
         '<div style="text-align:center;font-weight:900;font-size:13.5px;color:var(--ds-ink);margin:12px 0 6px 0;">2. CHỌN LINH VỆ SĨ HỘ MỆNH</div>' +
-        '<div class="pet-grid">' + petsHtml + '</div>' +
-        '<div class="login-pet-status' + (AppState.petName ? ' picked' : '') + '">' + (AppState.petName ? ('<div style="display:inline-flex;align-items:center;gap:8px;justify-content:center;">' + (typeof s16ArtImg === 'function' && AppState.petImg ? s16ArtImg(AppState.petImg, 'ev-mini-ic', AppState.petName, AppState.petIcon) : escapeHtml(AppState.petIcon)) + '<span>Đã chọn: <b>' + escapeHtml(AppState.petName) + '</b></span></div>') : 'Chạm vào 1 chân dung Linh Vệ Sĩ bên trên') + '</div>' +
+        petBlockHtml +
         '<div style="border-top:1px dashed var(--ds-border-strong);padding-top:10px;text-align:center;font-weight:900;font-size:13.5px;color:#991B1B;margin-bottom:7px;">3. NHẬP MÃ HỌC SINH VÀO SẢNH</div>' +
         '<div class="login-submit-row login-one-row"><input id="s16LoginId" class="inp" placeholder="Nhập Mã HS (VD: 91, 92...)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
         '<button id="s16BtnLogin" class="btn btn-red" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button></div>' +
@@ -3719,7 +3831,7 @@ async function performLogin() {
   if (!AppState.grade && (id === 'T11' || id === 'T1' || id === 'T2')) AppState.grade = 'SANDBOX';
   if (!AppState.grade) { AppUI.toast('Bước 1: Hãy chọn Khối Lớp trước!'); return; }
   if ((id === 'T11' || id === 'T1' || id === 'T2') && !AppState.petIcon) { AppState.petIcon = id === 'T11' ? '👑' : '🐉'; AppState.petImg = id === 'T11' ? 'av_tier4' : (id === 'T1' ? 'av_tier4' : 'av_tier2'); AppState.petName = id === 'T11' ? 'Thái Phó Admin' : (id === 'T1' ? 'Minh Chủ Đế Vương' : 'Thiếu Hiệp Giang Hồ'); }
-  if (!AppState.petIcon) { AppUI.toast('Bước 2: Hãy chọn 1 Linh Vệ Sĩ hộ mệnh!'); return; }
+  if (!AppState.petIcon && typeof PETS_S16 !== 'undefined' && PETS_S16[0]) { AppState.petIcon = PETS_S16[0].icon; AppState.petImg = PETS_S16[0].img; AppState.petName = PETS_S16[0].name; }
   try { S16Local.setItem('s16_last_grade', AppState.grade); } catch (e) {}
   var btn = document.getElementById('s16BtnLogin');
   if (btn) { btn.disabled = true; btn.textContent = id === 'T11' ? 'ĐANG VÀO ADMIN...' : 'ĐANG VÀO SẢNH CHÍNH...'; }
@@ -6678,6 +6790,29 @@ async function handlePetSanctuaryClick(act, el) {
     return true;
   }
   return false;
+}
+
+function renderLoginPetShowcaseAndGridHtml_() {
+  var list = (typeof PETS_S16 !== 'undefined' && Array.isArray(PETS_S16)) ? PETS_S16 : [];
+  if (!list.length) return '';
+  var selIdx = list.findIndex(function (x) { return x.name === AppState.petName; });
+  var showPet = list[selIdx >= 0 ? selIdx : 0], showPid = (showPet && showPet.id) || 1;
+  var lvTags = ['', 'Lv1 Sơ Sinh', 'Lv2 Học Việc', 'Lv3 Chiến Tướng', 'Lv4 Tông Sư', 'Lv5 Chí Tôn'];
+  var evoHtml = '<div class="login-evo-showcase">' +
+    '<div class="login-evo-head"><div><span class="login-evo-kicker">✨ LỘ TRÌNH TIẾN HÓA 5 CẤP — BẤM TỪNG LINH THÚ ĐỂ XEM!</span><b class="login-evo-name">' + escapeHtml(showPet.name) + '</b></div>' +
+      '<span class="pill" style="background:#dc2626;color:#fef08a;">LV1 SIÊU CUTE → LV5 CHÍ TÔN MAX</span></div>' +
+    '<div class="login-evo-5">' + [1, 2, 3, 4, 5].map(function (lv) {
+      return '<div class="login-evo-card' + (lv === 5 ? ' is-max' : '') + '">' +
+        s16ArtImg(petImgCode_(showPid, lv), 'login-evo-img', showPet.name + ' Lv' + lv, showPet.icon) +
+        '<span class="login-evo-lv">' + lvTags[lv] + '</span></div>';
+    }).join('') + '</div></div>';
+  var gridHtml = '<div class="pet-grid">' + list.map(function (p, idx) {
+    var isSel = (selIdx >= 0 ? idx === selIdx : idx === 0);
+    return '<button type="button" class="pet-btn pet-card-full' + (isSel ? ' selected' : '') + '" data-act="pickPet" data-idx="' + idx + '" title="' + escapeHtml(p.name) + '">' +
+      s16ArtImg(p.img || petImgCode_(p.id || (idx + 1), 1), 'pet-art-img', p.name, p.icon) +
+      '<span class="pet-card-nm">' + escapeHtml(p.name) + '</span></button>';
+  }).join('') + '</div>';
+  return evoHtml + gridHtml;
 }
 
 

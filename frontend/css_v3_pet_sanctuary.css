@@ -114,3 +114,119 @@
   .pet-ms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pet-sc-big { width: 76px; height: 76px; }
 }
+
+/* =========================================================================
+   v3.02 STUDIO PORTRAIT UPGRADE: FULL-BLEED HUGE PETS ON LOGIN + SANCTUARY,
+   INSTANT 5-LEVEL EVOLUTION SHOWCASE ON LOGIN & TRUE 1-ROW LOGIN INPUT
+   ========================================================================= */
+
+/* 1. True 1-Row Login Input (override legacy grid-column: 1 / -1 from css_v15_addons.css!) */
+.login-submit-row.login-one-row {
+  display: grid !important; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
+  gap: 8px !important; max-width: 680px !important; margin: 0 auto !important; align-items: stretch !important;
+}
+.login-submit-row.login-one-row #s16LoginId { grid-column: auto !important; width: 100% !important; height: 48px !important; }
+.login-submit-row.login-one-row #s16BtnLogin { grid-column: auto !important; width: 100% !important; height: 48px !important; }
+
+/* 2. Login Instant 5-Level Evolution Showcase (HUGE WOW Strip!) */
+.login-evo-showcase {
+  background: linear-gradient(155deg, #FFFDF5 0%, #FEF3C7 48%, #FEE2E2 100%);
+  border: 2.5px solid #B91C1C; border-radius: 16px; padding: 10px; margin: 8px 0 11px 0;
+  box-shadow: 0 8px 22px rgba(185, 28, 28, 0.14);
+}
+.login-evo-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 8px;
+}
+.login-evo-kicker { display: block; font-size: 11px; font-weight: 900; color: #9A3412; letter-spacing: 0.3px; }
+.login-evo-name { font-family: var(--font-cond); font-size: 26px; font-weight: 900; color: #7F1D1D; line-height: 1.05; }
+.login-evo-5 {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+}
+.login-evo-card {
+  position: relative; aspect-ratio: 1 / 1; border-radius: 13px; overflow: hidden;
+  border: 2px solid #D97706; background: #F5EFE2;
+  box-shadow: 0 4px 10px rgba(20, 18, 16, 0.12);
+}
+.login-evo-card.is-max {
+  border: 2.5px solid #DC2626;
+  box-shadow: 0 0 0 2px #FACC15, 0 6px 18px rgba(220, 38, 38, 0.38);
+}
+.login-evo-img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
+.login-evo-lv {
+  position: absolute; left: 0; right: 0; bottom: 0; text-align: center;
+  padding: 4px 4px 3px 4px; font-family: var(--font-cond); font-size: 13.5px; font-weight: 900;
+  color: #FEF08A; background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.86) 45%);
+  letter-spacing: 0.3px;
+}
+.login-evo-card.is-max .login-evo-lv {
+  color: #FFFFFF; background: linear-gradient(180deg, transparent 0%, rgba(185, 28, 28, 0.94) 45%);
+}
+
+/* 3. Login 24-Pet Grid: 100% Full-Bleed Edge-to-Edge Portraits (Zero White Void!) */
+.pet-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
+.pet-btn.pet-card-full {
+  position: relative !important; padding: 0 !important; min-height: 0 !important;
+  aspect-ratio: 1 / 1 !important; overflow: hidden !important; border-radius: 13px !important;
+  border: 2px solid #D6C7A9 !important; background: #F5EFE2 !important; cursor: pointer;
+  display: block !important; width: 100% !important;
+}
+.pet-btn.pet-card-full.selected {
+  border: 3px solid #DC2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25), 0 6px 14px rgba(185, 28, 28, 0.22) !important;
+  transform: translateY(-2px);
+}
+.pet-btn.pet-card-full .pet-art-img {
+  width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important;
+}
+.pet-card-nm {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 4px 3px 4px;
+  font-size: 11px; font-weight: 900; color: #FFFFFF; text-align: center;
+  background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.84) 55%);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* 4. Sanctuary Modal: HUGE Hero (220px), FULL-BLEED 5-Stage Evolution Strip & FULL-BLEED 24-Pet Grid! */
+.pet-hero-stage { width: 220px !important; height: 220px !important; border-radius: 18px !important; }
+.pet-stg-strip { gap: 8px !important; }
+.pet-stg-btn {
+  position: relative !important; padding: 0 !important; overflow: hidden !important;
+  aspect-ratio: 1 / 1 !important; border-radius: 12px !important; display: block !important; width: 100% !important;
+}
+.pet-stg-thumb { width: 100% !important; height: 100% !important; border-radius: 0 !important; object-fit: cover !important; display: block !important; }
+.pet-stg-btn span {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 3px 3px 3px;
+  text-align: center; font-family: var(--font-cond); font-size: 13px; font-weight: 900;
+  color: #FEF08A; background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.86) 52%);
+}
+.pet-sanc-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
+.pet-sanc-cell {
+  position: relative !important; padding: 0 !important; overflow: hidden !important;
+  aspect-ratio: 1 / 1 !important; border-radius: 13px !important; display: block !important; width: 100% !important;
+}
+.pet-sanc-ic { width: 100% !important; height: 100% !important; border-radius: 0 !important; object-fit: cover !important; display: block !important; }
+.pet-sanc-nm {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 3px 4px;
+  color: #FFFFFF !important; font-size: 11.5px !important; font-weight: 900 !important;
+  background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.88) 55%);
+}
+.pet-sanc-lv {
+  position: absolute; top: 4px; right: 4px; z-index: 2; padding: 1px 6px; border-radius: 999px;
+  background: rgba(185, 28, 28, 0.92); color: #FEF08A !important; font-size: 11px !important; font-weight: 900;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+.pet-sanc-cell.locked .pet-sanc-lv { background: rgba(20, 18, 16, 0.78); color: #E2E8F0 !important; }
+
+@media (max-width: 640px) {
+  .login-evo-5 {
+    display: flex !important; overflow-x: auto !important; gap: 7px !important;
+    scroll-snap-type: x mandatory; padding-bottom: 4px; -webkit-overflow-scrolling: touch;
+  }
+  .login-evo-card { flex: 0 0 112px !important; width: 112px !important; height: 112px !important; scroll-snap-align: start; }
+  .login-evo-name { font-size: 21px; }
+  .pet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .pet-sanc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .pet-hero-stage { width: 168px !important; height: 168px !important; margin: 0 auto; }
+  .pet-stg-strip { gap: 5px !important; }
+  .login-submit-row.login-one-row { grid-template-columns: minmax(0, 1fr) auto !important; gap: 6px !important; }
+}

@@ -29,8 +29,8 @@ def main() -> int:
     # T3: Compiled sandbox.html (SANDBOX) & index.html (LIVE) parity + synced V16.14.3-STRICT version
     sb = open(os.path.join(BASE, "sandbox.html"), encoding="utf-8").read()
     lv = open(os.path.join(BASE, "index.html"), encoding="utf-8").read()
-    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v3.01'" in sb, "T3 sandbox.html invalid ENV/Version"
-    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v3.01'" in lv, "T3 index.html invalid ENV/Version"
+    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v3.02'" in sb, "T3 sandbox.html invalid ENV/Version"
+    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v3.02'" in lv, "T3 index.html invalid ENV/Version"
     assert "ENV_MODE: 'SANDBOX'" not in lv, "T3 index.html leaked SANDBOX mode!"
 
     # T4: Simulate promoteSandboxToLive_ JS regex on real sandbox.html -> MUST convert to LIVE!
@@ -411,7 +411,7 @@ def main() -> int:
     # T70+T71: N-Pass Dot 4-5 (Market/Chest Sleek + Compact Mobile Login + Global Anti-Clip + 7 CSS SHA-256 Lock)
     assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_polish_global.css"), "rb").read()).hexdigest() == "cff76f5afdca262c626b1fa9f3567a3b0533c0babfc6038ff0dfba41f54a1f49", "T71 Global Polish CSS LOCK FAILED!"
     cm_css, cp_css = rd("frontend/css_v2_market_chest.css"), rd("frontend/css_v2_polish_global.css")
-    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_tbb_chest_pro.css"), "rb").read()).hexdigest() == "fa723856a92f1275ac53b8aad43be5fbc97bcf4a7efb51c7283c77ec33d5104c" and "renderDashThienCoCardHtml_" in rd("frontend/js_ui_hk2.js") and "getChestBagInfoFE_" in jbcp and "BAGALL_" in b04e and "PERSONAL_LOG" in rd("backend/04D_Balo_Buy_Use.gs") and hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_dot4_study_parent.css"), "rb").read()).hexdigest() == "e29a8d4066573065ac9c59bb1c3bd96a3cb9da0edc64518f06fcf1c58551fde5" and "ts10-para-pair" in rd("frontend/js_ts10_student.js") and hashlib.sha256(open(os.path.join(BASE, "frontend/css_v3_pet_sanctuary.css"), "rb").read()).hexdigest() == "4ad9cc88f8a96cc42654ca562bb75d85ece33988fea2f9cb26c9c07d783705c8" and "PetSanctuaryS16" in rd("backend/03E_Pet_Sanctuary.gs") and "assets.length<149" in rd("scripts/build_public.cjs") and "T1-17:" in t1_cjs, "T71+v3.01 missing!"
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_tbb_chest_pro.css"), "rb").read()).hexdigest() == "fa723856a92f1275ac53b8aad43be5fbc97bcf4a7efb51c7283c77ec33d5104c" and "renderDashThienCoCardHtml_" in rd("frontend/js_ui_hk2.js") and "getChestBagInfoFE_" in jbcp and "BAGALL_" in b04e and "PERSONAL_LOG" in rd("backend/04D_Balo_Buy_Use.gs") and hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_dot4_study_parent.css"), "rb").read()).hexdigest() == "e29a8d4066573065ac9c59bb1c3bd96a3cb9da0edc64518f06fcf1c58551fde5" and "ts10-para-pair" in rd("frontend/js_ts10_student.js") and hashlib.sha256(open(os.path.join(BASE, "frontend/css_v3_pet_sanctuary.css"), "rb").read()).hexdigest() == "c8aa3e2da82e5662684ed094b4e7b9a80ec203d5a585ce25fc1845864ab4bb71" and "PetSanctuaryS16" in rd("backend/03E_Pet_Sanctuary.gs") and "assets.length<149" in rd("scripts/build_public.cjs") and "T1-17:" in t1_cjs, "T71+v3.02 missing!"
     print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 7 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 7 CLEAN BATS | 71/71 Static Regression Groups PASS (not runtime)!")
     return 0
 

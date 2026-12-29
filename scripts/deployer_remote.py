@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import concurrent.futures
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -76,7 +77,7 @@ def push_github_rest_api(root, cfg, zip_names, ts_str, log_fn):
         remote_blobs = {t["path"]: t["sha"] for t in remote_tree if t.get("type") == "blob"}
 
         full_tree = []
-        uploaded_cnt = 0
+        to_upload = []
         deploy_set = set(deploy_files)
         removed_paths = sorted(p for p in remote_blobs if p not in deploy_set)
         for rel in deploy_files:
@@ -92,12 +93,24 @@ def push_github_rest_api(root, cfg, zip_names, ts_str, log_fn):
             git_sha = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
             if remote_blobs.get(rel) == git_sha:
                 full_tree.append({"path": rel, "mode": "100644", "type": "blob", "sha": git_sha})
-                continue
-            blob = gh_api("POST", f"{base_url}/git/blobs", token, {
-                "content": base64.b64encode(raw).decode("ascii"), "encoding": "base64"
-            })
-            full_tree.append({"path": rel, "mode": "100644", "type": "blob", "sha": blob["sha"]})
-            uploaded_cnt += 1
+            else:
+                to_upload.append((rel, raw))
+        uploaded_cnt = len(to_upload)
+        if uploaded_cnt:
+            log_fn(f"[6A/7 GITHUB] Dang tai len {uploaded_cnt} tep moi/thay doi (6 luong song song)...")
+            def _up_one(item):
+                rel_i, raw_i = item
+                b = gh_api("POST", f"{base_url}/git/blobs", token, {
+                    "content": base64.b64encode(raw_i).decode("ascii"), "encoding": "base64"
+                })
+                return {"path": rel_i, "mode": "100644", "type": "blob", "sha": b["sha"]}
+            done_u = 0
+            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+                for res_b in ex.map(_up_one, to_upload):
+                    full_tree.append(res_b)
+                    done_u += 1
+                    if done_u % 25 == 0 or done_u == uploaded_cnt:
+                        log_fn(f"  [6A/7] Tien do tai GitHub: {done_u}/{uploaded_cnt} tep ({int(done_u * 100 / uploaded_cnt)}%)...")
 
         if uploaded_cnt == 0 and not removed_paths:
             log_fn(f"[6A/7 GITHUB] Nhanh [{branch}] da sach va khop 100% ({len(deploy_files)} tep), khong co thay doi moi.")

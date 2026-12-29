@@ -1,9 +1,9 @@
 {
   "project": "TRA_BAI_CHUA_LANH_S16",
-  "clientVersion": "v3.01",
-  "buildId": "BLD-20261230-S16-v3.01",
+  "clientVersion": "v3.02",
+  "buildId": "BLD-20261230-S16-v3.02",
   "auditProtocol": 2,
-  "updatedAtVN": "2026-12-30 03:55:00 +07:00",
+  "updatedAtVN": "2026-12-30 04:15:00 +07:00",
   "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
   "policies": {
     "T11_passwordless": true,
@@ -37,7 +37,8 @@
     "v209_dot3_tbb_thienco_chest_full_personallog": true,
     "v210_dot4_ts10_flashcard_parent_ai": true,
     "v300_big_update_24_pets_3d_5lv_sanctuary": true,
-    "v301_dot6_build_public_271_assets_and_robot_sync": true
+    "v301_dot6_build_public_271_assets_and_robot_sync": true,
+    "v302_studio_closeup_pets_login_5lv_and_fast_git_upload": true
   },
   "versionPolicy": {
     "format": "vMAJOR.MINOR (2 chu so phan nho)",

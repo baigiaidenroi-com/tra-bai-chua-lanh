@@ -66,10 +66,7 @@ function renderLoginScreen(root) {
   var showSb = S16_CONFIG.ENV_MODE === 'SANDBOX' && (AppState.showSbBtn || /[?&](sb|admin)=1/i.test(window.location.search) || AppState.grade === 'SANDBOX');
   var sbBtn = showSb
     ? '<button class="btn btn-sm ' + (AppState.grade === 'SANDBOX' ? 'btn-purple' : 'btn-yellow') + '" style="width:100%;margin-top:8px;" data-act="pickGrade" data-val="SANDBOX">🧪 KHO THỬ NGHIỆM (SANDBOX GIÁO VIÊN)</button>' : '';
-  var petsHtml = PETS_S16.map(function (p, idx) {
-    var pArt = (typeof s16ArtImg === 'function' && p.img) ? s16ArtImg(p.img, 'pet-art-img', p.name, p.icon) : p.icon;
-    return '<div class="pet-btn ' + (AppState.petName === p.name ? 'selected' : '') + '" data-act="pickPet" data-idx="' + idx + '" title="' + escapeHtml(p.name) + '">' + pArt + '</div>';
-  }).join('');
+  var petBlockHtml = (typeof renderLoginPetShowcaseAndGridHtml_ === 'function') ? renderLoginPetShowcaseAndGridHtml_() : '';
   var storageTip = S16StorageUnavailable ? '<div class="neo-card">Trình duyệt đang chặn lưu trữ. Bản nháp chỉ còn trong thẻ này; không đóng thẻ khi chưa nộp bài.</div>' : '';
   var zaloTip = isZaloWebView() ? '<div class="neo-card" style="background:#fef3c7;border-color:#d97706;font-size:12px;font-weight:800;color:#92400e;">Mẹo máy yếu trên Zalo: Bấm dấu ba chấm góc trên chọn Mở bằng Chrome hoặc Safari để mượt gấp 3 lần!</div>' : '';
   root.innerHTML =
@@ -87,8 +84,7 @@ function renderLoginScreen(root) {
         '<div style="text-align:center;font-weight:900;font-size:13.5px;color:var(--ds-ink);margin-bottom:7px;letter-spacing:0.2px;">1. CHỌN KHỐI LỚP CỦA BẠN</div>' +
         '<div class="grade-grid-4">' + gBtns + '</div>' + sbBtn +
         '<div style="text-align:center;font-weight:900;font-size:13.5px;color:var(--ds-ink);margin:12px 0 6px 0;">2. CHỌN LINH VỆ SĨ HỘ MỆNH</div>' +
-        '<div class="pet-grid">' + petsHtml + '</div>' +
-        '<div class="login-pet-status' + (AppState.petName ? ' picked' : '') + '">' + (AppState.petName ? ('<div style="display:inline-flex;align-items:center;gap:8px;justify-content:center;">' + (typeof s16ArtImg === 'function' && AppState.petImg ? s16ArtImg(AppState.petImg, 'ev-mini-ic', AppState.petName, AppState.petIcon) : escapeHtml(AppState.petIcon)) + '<span>Đã chọn: <b>' + escapeHtml(AppState.petName) + '</b></span></div>') : 'Chạm vào 1 chân dung Linh Vệ Sĩ bên trên') + '</div>' +
+        petBlockHtml +
         '<div style="border-top:1px dashed var(--ds-border-strong);padding-top:10px;text-align:center;font-weight:900;font-size:13.5px;color:#991B1B;margin-bottom:7px;">3. NHẬP MÃ HỌC SINH VÀO SẢNH</div>' +
         '<div class="login-submit-row login-one-row"><input id="s16LoginId" class="inp" placeholder="Nhập Mã HS (VD: 91, 92...)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
         '<button id="s16BtnLogin" class="btn btn-red" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button></div>' +
@@ -128,7 +124,7 @@ async function performLogin() {
   if (!AppState.grade && (id === 'T11' || id === 'T1' || id === 'T2')) AppState.grade = 'SANDBOX';
   if (!AppState.grade) { AppUI.toast('Bước 1: Hãy chọn Khối Lớp trước!'); return; }
   if ((id === 'T11' || id === 'T1' || id === 'T2') && !AppState.petIcon) { AppState.petIcon = id === 'T11' ? '👑' : '🐉'; AppState.petImg = id === 'T11' ? 'av_tier4' : (id === 'T1' ? 'av_tier4' : 'av_tier2'); AppState.petName = id === 'T11' ? 'Thái Phó Admin' : (id === 'T1' ? 'Minh Chủ Đế Vương' : 'Thiếu Hiệp Giang Hồ'); }
-  if (!AppState.petIcon) { AppUI.toast('Bước 2: Hãy chọn 1 Linh Vệ Sĩ hộ mệnh!'); return; }
+  if (!AppState.petIcon && typeof PETS_S16 !== 'undefined' && PETS_S16[0]) { AppState.petIcon = PETS_S16[0].icon; AppState.petImg = PETS_S16[0].img; AppState.petName = PETS_S16[0].name; }
   try { S16Local.setItem('s16_last_grade', AppState.grade); } catch (e) {}
   var btn = document.getElementById('s16BtnLogin');
   if (btn) { btn.disabled = true; btn.textContent = id === 'T11' ? 'ĐANG VÀO ADMIN...' : 'ĐANG VÀO SẢNH CHÍNH...'; }

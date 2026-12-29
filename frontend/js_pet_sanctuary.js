@@ -230,3 +230,26 @@ async function handlePetSanctuaryClick(act, el) {
   }
   return false;
 }
+
+function renderLoginPetShowcaseAndGridHtml_() {
+  var list = (typeof PETS_S16 !== 'undefined' && Array.isArray(PETS_S16)) ? PETS_S16 : [];
+  if (!list.length) return '';
+  var selIdx = list.findIndex(function (x) { return x.name === AppState.petName; });
+  var showPet = list[selIdx >= 0 ? selIdx : 0], showPid = (showPet && showPet.id) || 1;
+  var lvTags = ['', 'Lv1 Sơ Sinh', 'Lv2 Học Việc', 'Lv3 Chiến Tướng', 'Lv4 Tông Sư', 'Lv5 Chí Tôn'];
+  var evoHtml = '<div class="login-evo-showcase">' +
+    '<div class="login-evo-head"><div><span class="login-evo-kicker">✨ LỘ TRÌNH TIẾN HÓA 5 CẤP — BẤM TỪNG LINH THÚ ĐỂ XEM!</span><b class="login-evo-name">' + escapeHtml(showPet.name) + '</b></div>' +
+      '<span class="pill" style="background:#dc2626;color:#fef08a;">LV1 SIÊU CUTE → LV5 CHÍ TÔN MAX</span></div>' +
+    '<div class="login-evo-5">' + [1, 2, 3, 4, 5].map(function (lv) {
+      return '<div class="login-evo-card' + (lv === 5 ? ' is-max' : '') + '">' +
+        s16ArtImg(petImgCode_(showPid, lv), 'login-evo-img', showPet.name + ' Lv' + lv, showPet.icon) +
+        '<span class="login-evo-lv">' + lvTags[lv] + '</span></div>';
+    }).join('') + '</div></div>';
+  var gridHtml = '<div class="pet-grid">' + list.map(function (p, idx) {
+    var isSel = (selIdx >= 0 ? idx === selIdx : idx === 0);
+    return '<button type="button" class="pet-btn pet-card-full' + (isSel ? ' selected' : '') + '" data-act="pickPet" data-idx="' + idx + '" title="' + escapeHtml(p.name) + '">' +
+      s16ArtImg(p.img || petImgCode_(p.id || (idx + 1), 1), 'pet-art-img', p.name, p.icon) +
+      '<span class="pet-card-nm">' + escapeHtml(p.name) + '</span></button>';
+  }).join('') + '</div>';
+  return evoHtml + gridHtml;
+}
