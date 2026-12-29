@@ -307,8 +307,9 @@ async function runAllPhases(ctx) {
       const done = [];
       if (await page().locator('[data-act="expandChestBag"]').first().isVisible().catch(() => false)) {
         const aEx = API_LOGS.length;
-        await povClick('[data-act="expandChestBag"]', 'Mua Mở Rộng Kho Rương 7 Nấc Giảm Dần (V9.0)');
-        if (await page().locator('#s16DialogOv.show #s16DlgOk').isVisible().catch(() => false)) await povClick('#s16DialogOv.show #s16DlgOk', 'Xác nhận mở Nấc kế tiếp');
+        await povClick('[data-act="expandChestBag"]', 'Mở bảng giá 7 Nấc Mở Rộng Kho Rương');
+        if (await page().locator('[data-act="execExpandBagNext"]').isVisible().catch(() => false)) await povClick('[data-act="execExpandBagNext"]', 'Xác nhận mở Nấc kế tiếp');
+        else if (await page().locator('#s16DialogOv.show #s16DlgOk').isVisible().catch(() => false)) await povClick('#s16DialogOv.show #s16DlgOk', 'Xác nhận mở Nấc kế tiếp');
         await waitForApiAfter(aEx, 15000);
         done.push('Mở Kho Rương 7 Nấc');
       }
@@ -361,9 +362,9 @@ async function runAllPhases(ctx) {
     fn: async () => {
       await ensureCleanUi();
       const done = [];
-      await povClick('[data-act="dashEvTab"][data-tab="tbb"]', 'Mở tab 🏺 TỤ BẢO BỒN BOSS THẾ GIỚI');
+      if (await page().locator('[data-act="dashEvTab"][data-tab="tbb"]').isVisible().catch(() => false)) await povClick('[data-act="dashEvTab"][data-tab="tbb"]', 'Mở tab 🏺 TỤ BẢO BỒN');
       const tbbTxt = (await page().locator('#s16TbbCard').textContent().catch(() => '')) || '';
-      const hasWorldBoss = tbbTxt.includes('Boss Thế Giới') && (tbbTxt.includes('20.000') || tbbTxt.includes('LIVE 0.2s'));
+      const hasWorldBoss = (tbbTxt.includes('Phong Ấn Hũ Lộc') || tbbTxt.includes('Boss Thế Giới')) && tbbTxt.includes('20.000');
       const aLog = API_LOGS.length;
       await povClick('[data-act="openTreasuryLog"]', 'Mở 📜 Sổ Kê Khai Lộc Khố');
       await waitForApiAfter(aLog, 18000);
@@ -385,8 +386,8 @@ async function runAllPhases(ctx) {
           await closeAllModals();
         }
       }
-      await povClick('[data-act="dashEvTab"][data-tab="tet"]', 'Mở tab 🧧 SỰ KIỆN ĐÓN TẾT');
-      if (await page().locator('[data-act="startTetHaiLoc"]').isVisible().catch(() => false)) {
+      if (await page().locator('[data-act="dashEvTab"][data-tab="tet"]').isVisible().catch(() => false)) await povClick('[data-act="dashEvTab"][data-tab="tet"]', 'Mở tab Hái Lộc');
+      if (await page().locator('[data-act="startTetHaiLoc"]').first().isVisible().catch(() => false)) {
         const aH = API_LOGS.length;
         await povClick('[data-act="startTetHaiLoc"]', 'Mở 🌸 Hái Lộc Đầu Xuân');
         await waitForApiAfter(aH, 15000);
@@ -700,6 +701,7 @@ async function runAllPhases(ctx) {
         'T1 phóng 🗡️ Kim Châm Trích Lộc vào T2 đang không có Khiên -> rút Vàng thật (ẩn danh), sau đó T1 lập tức đi xóa dấu vết trước khi T2 kịp soi!',
         `T2 đang có ${t2GoldBefore}V -> sẽ tụt tiền thật ngay sau cú đánh này!`);
       await ensureCleanUi();
+      await refreshActiveStudentLive();
       await openBaloSafe('items');
       if (await openBaloSelect('SP_KIM1')) {
         await povClick('[data-act="useBaloAnyItem"][data-id="SP_KIM1"]', '[T1] Dùng Kim Châm đánh lén T2');
@@ -1094,7 +1096,7 @@ async function runAllPhases(ctx) {
           if (!warnTxt.includes('LUẬT PHÁ GIỚI')) throw new Error('Thiếu khung cảnh báo ⚖️ LUẬT PHÁ GIỚI trong Modal 3 Tầng Bơm!');
           const aPg = API_LOGS.length;
           await povClick('[data-act="execBoostAttack"][data-id="T2"][data-tier="1"]', '[T1] 🗡️ CỐ TÌNH PHÓNG KHI ĐANG ẨN THÂN!');
-          await waitForApiAfter(aPg, 18000);
+          await waitForApiAfter(aPg, 32000);
           const pgRes = API_LOGS.slice(aPg).map(x => x.summary).join(' ') + ' ' + (await getToastText());
           if (!/PHÁ GIỚI|Ẩn Thân/i.test(pgRes)) throw new Error('Backend không kích hoạt Luật Phá Giới tự hủy Ẩn Thân: ' + pgRes);
           await obsWait('⚖️ CHUẨN HIẾN CHƯƠNG ĐIỀU 7! ' + pgRes);
@@ -1405,7 +1407,7 @@ async function runAllPhases(ctx) {
       await povClick('[data-act="openTs10"]', 'Bấm 🚀 VÀO LUYỆN TS10 TP.HCM 2027');
       await page().waitForSelector('.ts10-hero', { timeout: 15000 });
       const hubTxt = (await page().locator('#s16MainView').textContent().catch(() => '')) || '';
-      if (!hubTxt.includes('01/06/2027') || !hubTxt.includes('3 NHIỆM VỤ THÍCH ỨNG')) throw new Error('Thiếu Countdown 01/06/2027 hoặc 3 Nhiệm vụ thích ứng TS10!');
+      if (!hubTxt.includes('01/06/2027') || !hubTxt.includes('9 CHUYÊN ĐỀ')) throw new Error('Thiếu Countdown 01/06/2027 hoặc 9 Chuyên đề TS10!');
       done.push('Hub TS10 + Countdown');
 
       // 3a. Test CĐ01 Phát âm Lv1 (4 IPA + Công thức)

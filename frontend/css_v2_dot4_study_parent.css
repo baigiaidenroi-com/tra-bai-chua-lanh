@@ -1,0 +1,103 @@
+/* =========================================================================
+   FILE: css_v2_dot4_study_parent.css | S16 v2.10 (DOT 4)
+   TS10 Streamlined 9 Topics + Regular Full-Text Paraphrase +
+   Ultra-Eye-Catching Flashcard Trap Box + Parent Portal Mobile Cards
+   ========================================================================= */
+
+/* 1. Flashcard ⚡ BẪY HAY NHẦM — Maximum Visual Attention for Note-Taking */
+.fc-trap-box {
+  margin: 12px 0 6px 0 !important; padding: 12px 13px !important;
+  border-radius: 12px !important; text-align: left !important;
+  background: linear-gradient(135deg, #FEF9C3 0%, #FFEDD5 55%, #FEE2E2 100%) !important;
+  border: 2.5px solid #DC2626 !important;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35), 0 6px 16px rgba(220, 38, 38, 0.2) !important;
+}
+.fc-trap-head {
+  display: inline-block; background: #DC2626 !important; color: #FEF08A !important;
+  padding: 3px 10px !important; border-radius: 999px !important;
+  font-family: var(--font-cond); font-size: 16px !important; font-weight: 900 !important;
+  letter-spacing: 0.4px; margin-bottom: 6px !important;
+}
+.fc-trap-body {
+  font-size: 15.5px !important; font-weight: 800 !important;
+  color: #7F1D1D !important; line-height: 1.5 !important; overflow-wrap: anywhere;
+}
+
+/* 2. TS10 Unified 1-Bar Level Selector + Clean 9 Topic Grid (1 Slim Button / Card) */
+.ts10-grid9-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
+.ts10-lv-picker {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px;
+}
+.ts10-lv-tab {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  padding: 8px 6px; border-radius: 10px; cursor: pointer;
+  background: #F8FAFC; border: 1.5px solid #CBD5E1; color: #334155; transition: all 0.14s ease;
+}
+.ts10-lv-tab b { font-size: 13.5px; font-weight: 900; }
+.ts10-lv-tab span { font-size: 11.5px; font-weight: 700; opacity: 0.85; }
+.ts10-lv-tab.active {
+  background: linear-gradient(180deg, #1E3A8A 0%, #1D4ED8 100%);
+  border-color: #1E3A8A; color: #FEF08A; box-shadow: 0 4px 10px rgba(30, 58, 138, 0.24);
+}
+.ts10-topic-grid9 {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px;
+}
+.ts10-slim-card {
+  margin: 0 !important; padding: 10px !important; display: flex !important;
+  flex-direction: column !important; justify-content: space-between !important; gap: 8px;
+}
+.ts10-slim-meta {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--ds-ink-sub); margin-top: 6px;
+}
+.ts10-go-one-btn {
+  width: 100%; padding: 7px 10px !important; font-size: 13px !important;
+  border-radius: 9px !important;
+}
+.ts10-saved-tag {
+  font-size: 12px; font-weight: 800; color: #15803D; background: #F0FDF4;
+  border: 1px solid #BBF7D0; border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+}
+
+/* 3. TS10 Full-Text Regular-Weight Paraphrase Pairs (Zero Bold, Zero Clip PC & Mobile) */
+.ts10-para-wrap {
+  margin-top: 9px; border: 1.5px solid #CBD5E1; border-radius: 10px;
+  background: #FFFFFF; overflow: hidden;
+}
+.ts10-para-head {
+  background: #F1F5F9; color: #1E3A8A; padding: 6px 10px;
+  font-size: 13px; font-weight: 800; border-bottom: 1px solid #CBD5E1;
+}
+.ts10-para-pair {
+  padding: 8px 10px; border-bottom: 1px dashed #E2E8F0;
+  font-size: 14.5px; font-weight: 400 !important; line-height: 1.5;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.ts10-para-pair:last-child { border-bottom: none; }
+.ts10-para-q { color: #1E293B; font-weight: 400 !important; }
+.ts10-para-p { color: #15803D; font-weight: 400 !important; margin-top: 3px; }
+.ts10-para-lbl { color: #64748B; font-size: 12.5px; font-weight: 600; margin-right: 3px; }
+
+/* 4. Parent Portal Mobile Vertical Study Log Cards (Zero Right Clip!) */
+.parent-log-mob { display: none; }
+.parent-log-card {
+  background: #FFFFFF; border: 1.5px solid #CBD5E1; border-left: 4px solid #2563EB;
+  border-radius: 10px; padding: 9px 10px; margin-bottom: 8px;
+}
+.plog-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.plog-score { font-family: var(--font-cond); font-size: 22px; font-weight: 900; line-height: 1; flex-shrink: 0; }
+.plog-meta {
+  display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 5px;
+  font-size: 12.5px; color: #475569; font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .ts10-topic-grid9 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ts10-topic-grid9 { grid-template-columns: 1fr; gap: 7px; }
+  .ts10-lv-tab { padding: 7px 4px; }
+  .ts10-lv-tab b { font-size: 12.5px; }
+  .parent-log-pc { display: none !important; }
+  .parent-log-mob { display: block !important; }
+}

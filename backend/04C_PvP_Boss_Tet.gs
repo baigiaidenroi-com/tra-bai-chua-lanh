@@ -130,7 +130,7 @@ var BossTetPvpS16 = (function () {
     var g = CoreHub.normalizeGrade(grade), cKey = 'S16_TLOG_' + g;
     try { var hit = CacheService.getScriptCache().get(cKey); if (hit) return JSON.parse(hit); } catch (eC) {}
     var gSS = CoreHub.getGradeSS(g), rules = SchemaManager.readGlobalRules(false), st = getTreasuryState(gSS, rules);
-    var logs = PvPS16.readEvents(gSS).filter(function (e) { return e.type === 'TREASURY_LOG'; }).slice(-20).reverse().map(function (e) {
+    var logs = PvPS16.readEvents(gSS).filter(function (e) { return e.type === 'TREASURY_LOG'; }).slice(-50).reverse().map(function (e) {
       return { time: e.timeStr, actor: e.payload.actor || 'Hệ thống', delta: parseInt(e.payload.delta, 10) || 0, balAfter: parseInt(e.payload.balAfter, 10) || 0, reason: e.payload.reason || '' };
     });
     var res = { status: 'ok', treasury: st, logs: logs };

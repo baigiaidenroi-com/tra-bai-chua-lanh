@@ -2,7 +2,7 @@
 var S16Gateway = (function () {
   var publicReads = ['ping', 'init', 'getRules', 'getGlobalContent'];
   var adminModes = ['adminAction', 'simAction', 'deployAction', 'penaltyAction', 'vaultAction', 'runPhase1SmokeTest'];
-  var journalModes = ['studyAction', 'pvpAction', 'communityAction', 'chestAction', 'economyAction', 'bossTetAction', 'saveMemoryBox', 'studentPenaltyAction', 'ts10Action'];
+  var journalModes = ['studyAction', 'pvpAction', 'communityAction', 'chestAction', 'economyAction', 'bossTetAction', 'saveMemoryBox', 'studentPenaltyAction', 'ts10Action', 'petAction'];
   function validate(value, depth) {
     if (depth > 12) throw new Error('D\u1eef li\u1ec7u l\u1ed3ng qu\u00e1 s\u00e2u.');
     if (typeof value === 'number' && !isFinite(value)) throw new Error('S\u1ed1 kh\u00f4ng h\u1ee3p l\u1ec7.');
@@ -88,7 +88,7 @@ var S16Gateway = (function () {
         communityAction: ['getRainQuestion'],
         betaAction: ['listBugReports','listCheckpoints','getBetaCoverage'],
         telemetryAction: ['getLatestDigest','getDigestText'],
-        studentPenaltyAction: ['getTasks'], bossTetAction: ['getTreasuryLogs','getTreasury'], ts10Action: ['getState','getAdminRadar']
+        studentPenaltyAction: ['getTasks'], bossTetAction: ['getTreasuryLogs','getTreasury'], ts10Action: ['getState','getAdminRadar'], petAction: ['getState','getShowcase']
       };
       var reading = ['getLogsPage','getBank','getPvpState','heartbeat','livePulse'].indexOf(mode) >= 0 || !!(readCommands[mode] && readCommands[mode].indexOf(cmd) >= 0);
       var exclusive = /^(restoreCheckpoint|hk2CleanSlate|migrateGradeAutoAZ|mirrorRealToSandbox|organizeWorkspace|organizeSingleGrade|seedTestPair|seedDemoPenalty|clearDemoPenalty|beautifyVocabBank|importOldL1Errors)$/.test(cmd);

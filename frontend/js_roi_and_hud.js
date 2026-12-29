@@ -181,6 +181,7 @@ function openRoiCalcModal(itemKey) {
 }
 
 async function handleRoiAndHudClick(act, el) {
+  if (typeof handlePetSanctuaryClick === 'function' && (await handlePetSanctuaryClick(act, el))) return true;
   if (act === 'openDefenseCenter') { openDefenseCenterModal(); return true; }
   if (act === 'openRoiCalc') { openRoiCalcModal(el.getAttribute('data-k') || 'VIP2'); return true; }
   if (act === 'roiAdj') {
@@ -191,24 +192,60 @@ async function handleRoiAndHudClick(act, el) {
     openRoiCalcModal(RoiCalcState.key);
     return true;
   }
+  if (act === 'openTbbTierGuide') { if (typeof openTbbTierGuideModal_ === 'function') openTbbTierGuideModal_(); return true; }
+  if (act === 'randDashLotto') { var dI = document.getElementById('s16DashLottoNum'); if (dI) dI.value = String(Math.floor(Math.random() * 100)).padStart(2, '0'); return true; }
+  if (act === 'buyDashLotto') {
+    var dIn = document.getElementById('s16DashLottoNum'), numD = String((dIn && dIn.value) || '').trim().padStart(2, '0');
+    if (!/^\d{2}$/.test(numD)) { AppUI.toast('Hãy nhập đúng 2 chữ số từ 00 đến 99 (hoặc bấm 🎲 Ngẫu nhiên)!'); return true; }
+    var oldTxt = el.textContent; el.disabled = true; el.textContent = '⏳ ĐANG CHỐT #' + numD + '...';
+    try {
+      var rD = await ApiClient.post({ mode: 'communityAction', action: 'buyLotto', studentId: AppState.studentId, number: numD });
+      if (rD && rD.status === 'ok') {
+        syncGoldAndInvFromRes(rD);
+        AppState.pvpState = AppState.pvpState || {};
+        AppState.pvpState.myTickets = (AppState.pvpState.myTickets || []).concat([{ number: numD, time: new Date().toLocaleDateString('vi-VN') }]);
+        AppState.pvpState.lottoPool = (AppState.pvpState.lottoPool || 0) + Math.round(getRuleNum('LOTTO_COST', 1500) * 0.6);
+        if (typeof pushLocalPersonalLog_ === 'function') pushLocalPersonalLog_('🎫 THIÊN CƠ', 'Đã chốt Phiếu Thiên Cơ số [' + numD + ']!', 'WIN');
+        AppUI.toast('🎫 ' + rD.message); renderCurrentScreen();
+      } else AppUI.toast((rD && rD.message) || 'Chưa chốt được số!');
+    } finally { el.disabled = false; el.textContent = oldTxt; }
+    return true;
+  }
   if (act === 'expandChestBag') {
     if (AppState.impersonating && AppState.impReadOnly) { AppUI.toast('Đang khóa CHỈ ĐỌC!'); return true; }
-    var stp = el.getAttribute('data-step') || '1', addN = el.getAttribute('data-add') || '2', cst = parseInt(el.getAttribute('data-cost'), 10) || 8000;
-    if (!(await AppUI.confirm('MỞ RỘNG KHO RƯƠNG (NẤC ' + stp + '/7)', 'Mở thêm +' + addN + ' ô Rương vĩnh viễn với giá ' + fmtGold(cst) + 'V? (Càng về sau giá càng rẻ · Ngăn 1 Vật Phẩm luôn không giới hạn!)', 'MỞ NGAY', 'THÔI'))) return true;
+    var cSt = (typeof getChestStateFE_ === 'function') ? getChestStateFE_(AppState.pvpState) : {};
+    var bi = (typeof getChestBagInfoFE_ === 'function') ? getChestBagInfoFE_(cSt) : null;
+    if (!bi || !bi.nextExpand) { AppUI.toast('Kho Rương đã mở tối đa 7/7 nấc!'); return true; }
+    var gold = (AppState.profile && AppState.profile.gold) || 0, nxt = bi.nextExpand;
+    var rows = bi.steps.map(function (st, idx) {
+      var done = idx < bi.stepIdx, isNxt = idx === bi.stepIdx;
+      var eff = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(st.cost, true, false).finalPrice : st.cost;
+      return '<tr style="background:' + (done ? '#f0fdf4;' : (isNxt ? '#fef9c3;font-weight:900;' : '#fff;')) + '"><td>Nấc ' + st.step + '/7</td><td>+' + st.add + ' ô</td><td>' + (eff < st.cost ? ('<del style="color:#94a3b8;font-size:11px;">' + fmtGold(st.cost) + '</del> ') : '') + '<b>' + fmtGold(eff) + 'V</b></td><td>' + (done ? '✅ Đã mở' : (isNxt ? '🔥 Tiếp theo' : '⏳ Chưa mở')) + '</td></tr>';
+    }).join('');
+    var body = '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:13px;font-weight:800;color:#78350f;">Bảng giá <b>7 nấc giảm dần</b> (càng về sau càng rẻ · Ngăn 1 Vật Phẩm luôn không giới hạn!):</div>' +
+      '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Nấc</th><th>Thêm ô</th><th>Giá</th><th>Trạng thái</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      (bi.remCount >= 2 ? ('<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;font-size:13px;font-weight:900;color:#14532d;margin-top:8px;">⚡ Ưu đãi Mở FULL ' + bi.remCount + ' nấc còn lại (+' + bi.addAll + ' ô → 25 ô cơ bản): <del style="color:#64748b;">' + fmtGold(bi.rawAll) + 'V</del> → <b style="color:#dc2626;font-size:15px;">' + fmtGold(bi.allCost) + 'V</b> (Giảm thêm -1.000V!)</div>') : '');
+    var foot = '<button type="button" class="btn btn-sm ' + (gold < nxt.finalCost ? 'btn-disabled' : 'btn-yellow') + '" data-act="execExpandBagNext">🔓 MỞ NẤC ' + nxt.step + '/7 (+' + nxt.add + ' ô · ' + fmtGold(nxt.finalCost) + 'V)</button>' +
+      (bi.remCount >= 2 ? ('<button type="button" class="btn btn-sm ' + (gold < bi.allCost ? 'btn-disabled' : 'btn-green') + '" data-act="execExpandBagAll">⚡ MỞ FULL (-1.000V · ' + fmtGold(bi.allCost) + 'V)</button>') : '');
+    AppUI.openModal('🔓 MỞ RỘNG KHO RƯƠNG (7 NẤC GIẢM DẦN)', body, '#b45309', '#fef08a', foot);
+    return true;
+  }
+  if (act === 'execExpandBagNext' || act === 'execExpandBagAll') {
+    var pk = act === 'execExpandBagAll' ? 'ALL' : 'NEXT';
     el.disabled = true;
     try {
-      var rE = await ApiClient.post({ mode: 'chestAction', action: 'expandChestBag', studentId: AppState.studentId, packId: 'NEXT' });
+      var rE = await ApiClient.post({ mode: 'chestAction', action: 'expandChestBag', studentId: AppState.studentId, packId: pk });
       if (rE && rE.status === 'ok') {
         syncGoldAndInvFromRes(rE);
-        if (rE.chestState && AppState.pvpState) AppState.pvpState.chestState = rE.chestState;
+        AppState.pvpState = AppState.pvpState || {};
+        if (rE.chestState) AppState.pvpState.chestState = rE.chestState;
+        if (typeof pushLocalPersonalLog_ === 'function') pushLocalPersonalLog_('🎒 KHO RƯƠNG', rE.message || 'Đã mở rộng Kho Rương!', 'WIN');
         AppUI.toast(rE.message || 'Đã mở rộng Kho Rương!');
         renderCurrentScreen();
-        if (document.getElementById('s16ModalOv').classList.contains('show')) {
-          if (AppState.inMarketModal) renderMarketBody();
-          else if (typeof openBaloVltkModal === 'function') openBaloVltkModal('chests');
-        }
+        if (AppState.inMarketModal) renderMarketBody();
+        else if (typeof openBaloVltkModal === 'function') openBaloVltkModal('chests');
       } else AppUI.toast((rE && rE.message) || 'Không mở rộng được Kho Rương!');
-    } finally { el.disabled = false; }
+    } finally { if (el) el.disabled = false; }
     return true;
   }
   return false;

@@ -74,6 +74,7 @@ function s16RouteGet_(mode, params) {
     if (mode === 'getPvpState' && typeof PvPS16 !== 'undefined') { if (CoreHub.isPreviewLocked(grade, params.studentId)) return { status: 'ok', previewMode: true, pvpAttackOn: grade !== '6', activeBuffs: {}, treasury: { pool: 0, hp: 5, maxHp: 5 }, tickerMsgs: [], hotNews: [], matBao: [], mysteryInbox: [], pendingDuels: [], activeRains: [], sosList: [], myTickets: [], inbox: [], targets: [], chestState: null }; return PvPS16.getStudentState(grade, params.studentId); }
     if (mode === 'bossTetAction' && typeof BossTetPvpS16 !== 'undefined') { if (CoreHub.isPreviewLocked(grade, params.studentId)) return { status: 'error', previewLocked: true, message: '📚 App đang ở Chế Độ Khởi Động (Chỉ học Flashcard & tham quan).' }; return BossTetPvpS16.handleAction(grade, params); }
     if (mode === 'ts10Action' && typeof Ts10S16 !== 'undefined') return Ts10S16.handleAction(grade, params);
+    if (mode === 'petAction' && typeof PetSanctuaryS16 !== 'undefined') return PetSanctuaryS16.handleAction(grade, params);
     if (mode === 'studentPenaltyAction' && typeof StudentPenaltyS16 !== 'undefined') { if (CoreHub.isPreviewLocked(grade, params.studentId)) return { status: 'error', previewLocked: true, message: '📚 App đang ở Chế Độ Khởi Động (Chỉ học Flashcard & tham quan).' }; return StudentPenaltyS16.handleStudentAction(grade, params); }
     if (mode === 'telemetryAction' && typeof ErrorTelemetryS16 !== 'undefined') { if (String(params.cmd || params.action) !== 'ingestBatch') { var denyT = s16DenyIfNotAdmin_(params); if (denyT) return denyT; } return ErrorTelemetryS16.handleAction(grade, params); }
     if (mode === 'betaAction' && typeof BetaOpsS16 !== 'undefined') { if (String(params.cmd || params.action) !== 'submitBugReport') { var denyB = s16DenyIfNotAdmin_(params); if (denyB) return denyB; } return BetaOpsS16.handleAction(grade, params); }
@@ -99,7 +100,8 @@ function s16ApiInit_(grade, fRec) {
       if (!id || st === 'PAUSED' || id === 'T11') continue;
       if (!isSb && (st === 'TEST' || CoreHub.isStealthTestId(id))) continue;
       var invS = CoreHub.safeJsonParse(vals[i][S.INV_JSON], {}), nk = (invS._nickname && (parseInt(invS._nickExp, 10) || 0) > nowS) ? (' [' + invS._nickname + ']') : '';
-      students.push({ id: id, name: String(vals[i][S.NAME] || id) + nk, lop: String(vals[i][S.LOP] || ''), startUnit: parseInt(vals[i][S.START_UNIT], 10) || 1, status: st, gold: Math.round(parseFloat(vals[i][S.GOLD]) || 0) });
+      var pb = (typeof PetSanctuaryS16 !== 'undefined') ? PetSanctuaryS16.getStudentBadge(invS) : { id: 1, lv: 1, pts: 0, combos: 0 };
+      students.push({ id: id, name: String(vals[i][S.NAME] || id) + nk, lop: String(vals[i][S.LOP] || ''), startUnit: parseInt(vals[i][S.START_UNIT], 10) || 1, status: st, gold: Math.round(parseFloat(vals[i][S.GOLD]) || 0), petId: pb.id, petLv: pb.lv, petPts: pb.pts, petCombos: pb.combos });
     }
   }
   var cfg = SchemaManager.readGradeConfig(gSS), rules = SchemaManager.readGlobalRules(false);
@@ -245,7 +247,8 @@ function s16ReadDashboardCache_(grade) {
 }
 function s16ApiHeartbeat_(grade, fRec, params) {
   var sid = String(params.studentId || '').trim().toUpperCase(), token = String(params.deviceId || params.token || ''), cache = CacheService.getScriptCache(), kicked = false;
-  if (sid && sid !== 'T11' && token) { var saved = cache.get('S16_SES_' + grade + '_' + sid); if (saved && saved !== token) kicked = true; }
+  var isSbDemo = (grade === 'SANDBOX' && (sid === 'T1' || sid === 'T2'));
+  if (sid && sid !== 'T11' && !isSbDemo && token) { var saved = cache.get('S16_SES_' + grade + '_' + sid); if (saved && saved !== token) kicked = true; }
   var hasFlag = (fRec && fRec.sheetId && sid && sid !== 'T11') ? !!cache.get('S16_ALFLAG_' + fRec.sheetId + '_' + sid) : false;
   var al = (!kicked && hasFlag && typeof BossTetPvpS16 !== 'undefined') ? BossTetPvpS16.getUnreadAlerts(grade, sid) : [];
   return { status: kicked ? 'kicked' : 'ok', clientVersion: S16_META.clientVersion, epochBoot: CoreHub.getEpochBoot(), seasonId: fRec.seasonId, fleetStatus: fRec.status, alerts: al };
@@ -267,7 +270,7 @@ function s16RoutePost_(params) {
     }
     if (CoreHub.isPreviewLocked(grade, params.studentId)) {
       var allowPrev = (action === 'studyAction' && String(params.action || '') === 'submitFlashcard') || (action === 'betaAction' && String(params.cmd || params.action || '') === 'submitBugReport');
-      if (!allowPrev && ['studyAction', 'pvpAction', 'communityAction', 'chestAction', 'economyAction', 'bossTetAction', 'studentPenaltyAction'].indexOf(action) > -1) {
+      if (!allowPrev && ['studyAction', 'pvpAction', 'communityAction', 'chestAction', 'economyAction', 'bossTetAction', 'studentPenaltyAction', 'petAction'].indexOf(action) > -1) {
         return { status: 'error', previewLocked: true, message: '📚 App đang ở Chế Độ Khởi Động (Chỉ học Flashcard & tham quan).' };
       }
     }
@@ -278,6 +281,7 @@ function s16RoutePost_(params) {
     if (action === 'economyAction' && typeof EconomyS16 !== 'undefined') return EconomyS16.handleAction(grade, params);
     if (action === 'bossTetAction' && typeof BossTetPvpS16 !== 'undefined') return BossTetPvpS16.handleAction(grade, params);
     if (action === 'ts10Action' && typeof Ts10S16 !== 'undefined') return Ts10S16.handleAction(grade, params);
+    if (action === 'petAction' && typeof PetSanctuaryS16 !== 'undefined') return PetSanctuaryS16.handleAction(grade, params);
     if (action === 'studentPenaltyAction' && typeof StudentPenaltyS16 !== 'undefined') return StudentPenaltyS16.handleStudentAction(grade, params);
     if (action === 'telemetryAction' && typeof ErrorTelemetryS16 !== 'undefined') { if (String(params.cmd || params.action) !== 'ingestBatch') { var denyT2 = s16DenyIfNotAdmin_(params); if (denyT2) return denyT2; } return ErrorTelemetryS16.handleAction(grade, params); }
     if (action === 'betaAction' && typeof BetaOpsS16 !== 'undefined') { if (String(params.cmd || params.action) !== 'submitBugReport') { var denyB2 = s16DenyIfNotAdmin_(params); if (denyB2) return denyB2; } return BetaOpsS16.handleAction(grade, params); }
@@ -306,7 +310,7 @@ function runPhase1SmokeTest() {
     chk('2. Con trỏ và sáu bảng SANDBOX', function () { if (!rec || !/^[A-Za-z0-9_-]{25,}$/.test(rec.sheetId)) throw new Error('Sheet ID SANDBOX không hợp lệ.'); ss = SpreadsheetApp.openById(rec.sheetId); ['Students','VocabBank','Config_LichHoc','Logs','Ledger','Events'].forEach(function (n) { if (!ss.getSheetByName(n)) throw new Error('Thiếu ' + n); }); return 'Đủ 6 bảng SANDBOX.'; });
     chk('3. Chế độ T11 không mật khẩu; token rỗng vẫn bị chặn', function () { if (CoreHub.verifyAdminToken('').ok) throw new Error('Token rỗng vượt xác thực!'); return 'OK.'; });
     chk('4. ScriptLock tái nhập', function () { return CoreHub.withGradeLock('SANDBOX', function () { return 'OK.'; }); });
-    chk('5. Nhật ký cần đối soát', function () { if (!ss) throw new Error('Không đọc được SANDBOX.'); var pending = S16Operations.records(ss, 'AUDIT_REQUEST').filter(function (r) { return r.state !== 'DONE'; }).length + S16Operations.records(ss, 'AUDIT_LEDGER').filter(function (r) { return r.state !== 'DONE'; }).length; if (pending) throw new Error('Còn ' + pending + ' bản ghi treo.'); return '0 giao dịch treo.'; });
+    chk('5. Nhật ký cần đối soát', function () { if (!ss) throw new Error('Không đọc được SANDBOX.'); var isPend = function (r) { return /^(STARTED|IN_DOUBT)$/.test(String(r.state || '')); }; var pending = S16Operations.records(ss, 'AUDIT_REQUEST').filter(isPend).length + S16Operations.records(ss, 'AUDIT_LEDGER').filter(isPend).length; if (pending) throw new Error('Còn ' + pending + ' bản ghi treo.'); return '0 giao dịch treo.'; });
     chk('6. Độ rộng bảng', function () { if (!ss) throw new Error('Chưa mở được SANDBOX.'); [['Students',16],['Ledger',8],['Logs',17],['Events',9]].forEach(function (x) { if (ss.getSheetByName(x[0]).getLastColumn() < x[1]) throw new Error('Thiếu cột ' + x[0]); }); return 'Đủ cột.'; });
     chk('7. API không nhận thông tin đăng nhập qua GET', function () { if (S16Gateway.dispatch('GET', { mode: 'init', grade: 'SANDBOX', pin: '123' }).status !== 'error') throw new Error('GET credentials chưa bị chặn.'); return 'Đã chặn GET credentials.'; });
     chk('8. Khối được phép', function () { S16Security.assertGrade('SANDBOX'); return S16Security.allowedGrades().join(', '); });

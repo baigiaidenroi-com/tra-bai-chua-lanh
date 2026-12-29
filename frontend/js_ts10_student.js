@@ -7,7 +7,7 @@
 
 var Ts10State = {
   matrix: null, manifest: null, server: null, cache: {}, view: 'hub', mobTab: 'q',
-  session: null, loading: false, showTrans: false, savedKeys: {}
+  session: null, loading: false, showTrans: false, savedKeys: {}, selLv: 1
 };
 
 async function fetchTs10Json_(fileName) {
@@ -72,23 +72,20 @@ function renderTs10HubHtml_() {
       '<div class="ts10-kpi"><span>💰 Vàng TS10 hôm nay (Tổng: +' + fmtGold(sv.totalGold || 0) + 'V)</span><b>' + fmtGold(dGold) + ' / ' + fmtGold(dCap) + 'V</b><div class="vltk-prog-track"><div class="vltk-prog-fill" style="width:' + dPct + '%;"></div></div></div>' +
       '<div class="ts10-kpi"><span>🟡 Rương hôm nay</span><b>' + (sv.daily && sv.daily.chest ? '✅ Đã nhận 1/1' : 'Chưa nhận (0/1)') + '</b><small>Đạt &ge;60% 1 cụm để nhận!</small></div>' +
       '<div class="ts10-kpi"><span>📚 Tiến độ kho TS10</span><b>' + (sv.seenCount || 0) + ' / ' + totalBankQ + ' câu</b><small>Sổ Đen CĐ: ' + (sv.bbCount || 0) + ' câu cần ôn</small></div>' +
-    '</div></div>' + (typeof renderTs10WeakestBannerHtml_ === 'function' ? renderTs10WeakestBannerHtml_(sv.weakestTwo) : '');
+    '</div></div>';
 
-  var misHtml = '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;">' +
-    '<div style="font-weight:900;font-size:13.5px;color:#9a3412;margin-bottom:7px;">⚡ 3 NHIỆM VỤ THÍCH ỨNG HÔM NAY (ƯU TIÊN CHUYÊN ĐỀ YẾU NHẤT)</div>' +
-    '<div class="grid-3">' + ((sv.missions || []).map(function (m) {
-      return '<div class="neo-card" style="margin:0;background:' + (m.doneToday ? '#F0FDF4;border-color:#86EFAC;' : '#fff;') + 'padding:10px;display:flex;flex-direction:column;justify-content:space-between;height:100%;">' +
-        '<div><div style="display:flex;justify-content:space-between;gap:4px;"><span class="pill" style="background:#141210;color:#FACC15;">NV ' + m.slot + ' · Lv' + m.level + '</span>' + (m.doneToday ? '<span class="pill" style="background:#15803D;color:#fff;">✓ XONG</span>' : '') + '</div>' +
-        '<div style="font-weight:900;font-size:13.5px;margin:6px 0 3px 0;color:var(--ds-ink);">CĐ' + escapeHtml(m.topic) + ': ' + escapeHtml(m.topicName) + '</div>' +
-        '<div style="font-size:12.5px;font-weight:700;color:var(--ds-ink-sub);line-height:1.4;">' + escapeHtml(m.reason) + '</div></div>' +
-        '<button class="btn btn-sm btn-red" style="width:100%;margin-top:8px;" data-act="ts10Start" data-t="' + escapeHtml(m.topic) + '" data-lv="' + m.level + '">⚡ LUYỆN NGAY</button></div>';
-    }).join('') || '<div style="font-size:12.5px;color:var(--muted);">Đang tải 3 nhiệm vụ thích ứng...</div>') + '</div></div>';
+  var selLv = Math.max(1, Math.min(3, parseInt(Ts10State.selLv, 10) || 1));
+  var lvBar = '<div class="ts10-lv-picker" role="tablist" aria-label="Chọn mức độ luyện TS10">' +
+    [[1, 'Lv1 · Cơ bản', sv.rewards.lv1 || 80], [2, 'Lv2 · Thông hiểu', sv.rewards.lv2 || 120], [3, 'Lv3 · Vận dụng', sv.rewards.lv3 || 180]].map(function (lvIt) {
+      var active = selLv === lvIt[0];
+      return '<button type="button" class="ts10-lv-tab' + (active ? ' active' : '') + '" data-act="ts10PickLv" data-lv="' + lvIt[0] + '"><b>' + lvIt[1] + '</b><span>+' + lvIt[2] + 'V/câu</span></button>';
+    }).join('') + '</div>';
 
-  var grid9 = '<div class="neo-card"><div style="font-weight:900;font-size:14.5px;color:#1e3a8a;margin-bottom:8px;">📖 9 CHUYÊN ĐỀ CHUẨN SỞ GD TP.HCM 2027 (TIẾN ĐỘ &amp; VÀNG TỪNG CHUYÊN ĐỀ)</div>' +
-    '<div class="grid-3">' + (mx.topics || []).map(function (tp) {
+  var grid9 = '<div class="neo-card ts10-grid9-card"><div class="ts10-grid9-head"><b style="font-size:15.5px;color:#1e3a8a;">📖 9 CHUYÊN ĐỀ ÔN THI TS10 TP.HCM 2027</b><span class="pill" style="background:#EFF6FF;color:#1E40AF;">Chọn cấp bên dưới → bấm Luyện</span></div>' + lvBar +
+    '<div class="ts10-topic-grid9">' + (mx.topics || []).map(function (tp) {
       var st = statMap[tp.id] || { correct: 0, wrong: 0, total: 0, gold: 0, acc: -1 };
       var bTot = (m9[tp.id] && m9[tp.id].total) || 3;
-      return (typeof renderTs10TopicCardProHtml_ === 'function') ? renderTs10TopicCardProHtml_(tp, st, bTot) : '';
+      return (typeof renderTs10TopicCardProHtml_ === 'function') ? renderTs10TopicCardProHtml_(tp, st, bTot, selLv) : '';
     }).join('') + '</div></div>';
 
   var bbList = (sv.bb || []).slice(0, 12);
@@ -101,7 +98,7 @@ function renderTs10HubHtml_() {
 
   var crumbHub = typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'goDash' }, { lbl: '🎯 Chiến Dịch Ôn Thi TS10' }]) : '';
   var draftB = typeof renderTs10DraftBannerHtml_ === 'function' ? renderTs10DraftBannerHtml_() : '';
-  return crumbHub + draftB + hero + misHtml + grid9 + bbHtml;
+  return crumbHub + draftB + hero + grid9 + bbHtml;
 }
 
 function renderTs10PlayHtml_() {
@@ -113,8 +110,9 @@ function renderTs10PlayHtml_() {
   var crumbPlay = typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'ts10GoDashSafe' }, { lbl: '🎯 TS10', act: 'ts10BackHub' }, { lbl: 'CĐ' + s.topic + ' · Lv' + s.level + ' (Câu ' + (s.idx + 1) + '/' + s.items.length + ')' }], 'ts10-play-crumb') : '';
   var mobNav = typeof renderTs10NavMobileBarHtml_ === 'function' ? renderTs10NavMobileBarHtml_(s) : '';
   var topRow = crumbPlay + '<div class="ts10-play-toprow">' +
-    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="btn btn-sm" style="background:#fff;" data-act="ts10BackHub">← QUAY LẠI TS10</button>' +
-    (s.idx > 0 ? '<button class="btn btn-sm" style="background:#fff;" data-act="ts10JumpQ" data-idx="' + (s.idx - 1) + '">← Câu ' + s.idx + '</button>' : '') + '</div>' +
+    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="btn btn-sm" style="background:#fff;" data-act="ts10BackHub">⏸️ TẠM NGHỈ</button>' +
+    (s.idx > 0 ? '<button class="btn btn-sm" style="background:#fff;" data-act="ts10JumpQ" data-idx="' + (s.idx - 1) + '">← Câu ' + s.idx + '</button>' : '') +
+    '<span class="ts10-saved-tag">✓ Đã tự giữ tiến độ</span></div>' +
     '<span class="pill" style="background:#111;color:#facc15;">CĐ' + escapeHtml(s.topic) + ': ' + escapeHtml(s.topicName) + ' · Lv' + s.level + '</span>' +
     '<span class="pill" style="background:#2563eb;color:#fff;">Câu ' + (s.idx + 1) + '/' + s.items.length + ' · Đúng: ' + s.correctHashes.length + '</span></div>' + mobNav;
 
@@ -153,8 +151,11 @@ function renderTs10PlayHtml_() {
   var fbHtml = '';
   if (s.checked) {
     var paraHtml = (Array.isArray(q.paraphrase_table) && q.paraphrase_table.length)
-      ? '<div class="tbl-wrap" style="margin-top:7px;"><table class="s16-tbl"><thead><tr><th>Cụm trong Câu hỏi</th><th>Paraphrase trong Đoạn văn</th></tr></thead><tbody>' +
-        q.paraphrase_table.map(function (pr) { return '<tr><td>' + escapeHtml(pr.question_phrase) + '</td><td><b style="color:#15803d;">' + escapeHtml(pr.passage_phrase) + '</b></td></tr>'; }).join('') + '</tbody></table></div>'
+      ? '<div class="ts10-para-wrap"><div class="ts10-para-head">🔄 Đối chiếu Paraphrase (Câu hỏi → Đoạn văn)</div>' +
+        q.paraphrase_table.map(function (pr) {
+          return '<div class="ts10-para-pair"><div class="ts10-para-q"><span class="ts10-para-lbl">Câu hỏi:</span> ' + escapeHtml(pr.question_phrase) + '</div>' +
+            '<div class="ts10-para-p"><span class="ts10-para-lbl">Trong bài:</span> ' + escapeHtml(pr.passage_phrase) + '</div></div>';
+        }).join('') + '</div>'
       : '';
     var spkWord = (isMcq && Array.isArray(q.ipa)) ? q.options.join(', ') : (q.answer || '');
     var savedM = !!Ts10State.savedKeys[q.q_hash];
@@ -166,7 +167,7 @@ function renderTs10PlayHtml_() {
       '<div class="ts10-fb-acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">' +
         '<button class="btn btn-sm ' + (savedM ? 'btn-disabled' : 'btn-purple') + '" ' + (savedM ? 'disabled' : 'data-act="ts10SaveMem"') + '>' + (savedM ? '❤️ ĐÃ LƯU' : '❤️ LƯU KÝ ỨC') + '</button>' +
         (spkWord ? '<button class="btn btn-sm btn-yellow" data-act="speakText" data-txt="' + escapeHtml(spkWord) + '" data-acc="UK">🇬🇧 UK</button><button class="btn btn-sm btn-blue" data-act="speakText" data-txt="' + escapeHtml(spkWord) + '" data-acc="US">🇺🇸 US</button>' : '') +
-        '<button class="btn btn-sm btn-green ts10-next-btn" style="flex:1;" data-act="ts10Next">' + (s.idx + 1 < s.items.length ? 'CÂU TIẾP THEO →' : '🏁 NỘP CỤM &amp; NHẬN VÀNG') + '</button>' +
+        '<button class="btn btn-sm btn-green ts10-next-btn" style="flex:1;" data-act="ts10Next">' + (s.idx + 1 < s.items.length ? 'CÂU TIẾP THEO →' : '📊 XEM KẾT QUẢ &amp; NHẬN THƯỞNG') + '</button>' +
       '</div></div>';
   }
 
@@ -188,7 +189,7 @@ function renderTs10ResultHtml_() {
     '<h2 style="margin:0 0 6px 0;">KẾT QUẢ CỤM ÔN THI TS10 — CĐ' + escapeHtml(s.topic) + ' (Lv' + s.level + ')</h2>' +
     '<div style="font-size:36px;font-weight:900;color:' + (r.passed60 ? '#16a34a' : '#dc2626') + ';">' + s.correctHashes.length + ' / ' + s.items.length + ' (' + (r.pct || 0) + '%)</div>' +
     '<div class="neo-card" style="background:' + (r.passed60 ? '#f0fdf4;border-color:#16a34a;color:#14532d;' : '#fef2f2;border-color:#dc2626;color:#991b1b;') + 'font-size:13.5px;font-weight:900;margin:10px 0;">' + escapeHtml(r.message || 'Đã lưu kết quả!') + '</div>' +
-    '<div class="grid-2"><button class="btn btn-yellow" data-act="ts10Start" data-t="' + escapeHtml(s.topic) + '" data-lv="' + s.level + '">🔁 LUYỆN TIẾP CĐ' + escapeHtml(s.topic) + '</button><button class="btn btn-blue" data-act="ts10BackHub">🎯 VỀ TRUNG TÂM TS10</button></div></div>';
+    '<div class="grid-3"><button class="btn btn-sm" style="background:#fff;" data-act="ts10ReviewBack">🔍 XEM LẠI ĐÁP ÁN</button><button class="btn btn-sm btn-yellow" data-act="ts10Start" data-t="' + escapeHtml(s.topic) + '" data-lv="' + s.level + '">🔁 LUYỆN TIẾP CĐ' + escapeHtml(s.topic) + '</button><button class="btn btn-sm btn-blue" data-act="ts10BackHub">🎯 VỀ TRUNG TÂM TS10</button></div></div>';
 }
 
 function renderTs10Screen(root) {
@@ -265,7 +266,9 @@ async function finishTs10Batch_() {
 async function handleTs10Click(act, el) {
   if (act === 'openTs10') { await enterTs10Hub(); return true; }
   if (act === 'ts10BackHub') { if (typeof confirmLeaveTs10Session_ === 'function') await confirmLeaveTs10Session_('hub'); else { Ts10State.view = 'hub'; Ts10State.session = null; renderCurrentScreen(); } return true; }
-  if (act === 'ts10Start') { await startTs10Practice_(el.getAttribute('data-t'), el.getAttribute('data-lv')); return true; }
+  if (act === 'ts10PickLv') { Ts10State.selLv = Math.max(1, Math.min(3, parseInt(el.getAttribute('data-lv'), 10) || 1)); renderCurrentScreen(); return true; }
+  if (act === 'ts10ReviewBack') { if (Ts10State.session) { Ts10State.view = 'play'; renderCurrentScreen(); } return true; }
+  if (act === 'ts10Start') { await startTs10Practice_(el.getAttribute('data-t'), el.getAttribute('data-lv') || Ts10State.selLv); return true; }
   if (act === 'ts10MobTab') { Ts10State.mobTab = el.getAttribute('data-tab') || 'q'; renderCurrentScreen(); return true; }
   if (act === 'ts10ToggleTrans') { Ts10State.showTrans = !Ts10State.showTrans; renderCurrentScreen(); return true; }
   if (act === 'ts10ScrollEv') {
@@ -282,6 +285,7 @@ async function handleTs10Click(act, el) {
   if (act === 'ts10Next') {
     var s = Ts10State.session; if (!s) return true;
     if (s.idx + 1 < s.items.length) { if (typeof jumpTs10Question_ === 'function') jumpTs10Question_(s.idx + 1); else { s.idx++; s.checked = false; s.picked = ''; s.userText = ''; s.isRight = false; Ts10State.mobTab = 'q'; renderCurrentScreen(); } }
+    else if (s.serverRes) { Ts10State.view = 'result'; renderCurrentScreen(); }
     else await finishTs10Batch_();
     return true;
   }

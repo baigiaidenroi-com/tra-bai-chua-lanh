@@ -192,7 +192,7 @@ function renderMarketBody() {
   }).join('') + '</div>';
 
   var isPvM = typeof isStudentPreviewMode === 'function' && isStudentPreviewMode();
-  var body = (isPvM ? '<div class="neo-card" style="background:#EFF6FF;border-color:#93C5FD;font-size:13px;font-weight:800;color:#1E3A8A;padding:8px 10px;margin-bottom:7px;">👀 <b>THAM QUAN:</b> Bấm vào từng món để xem chi tiết &amp; bảng ROI 7N/15N/30N!</div>' : '<div class="mkt-util-row"><button class="btn btn-sm" style="background:#F0FDF4;color:#14532D;border-color:#86EFAC;" data-act="openCharter">🛡️ Hiến Chương 10 Điều</button><button class="btn btn-sm btn-green" data-act="openGiftModal">🎁 Tặng Quà Bạn (+10%)</button></div>') + (isPvM ? '' : (typeof renderFlashSaleBarHtml === 'function' ? renderFlashSaleBarHtml() : ''));
+  var body = (isPvM ? '<div class="neo-card" style="background:#EFF6FF;border-color:#93C5FD;font-size:13px;font-weight:800;color:#1E3A8A;padding:8px 10px;margin-bottom:7px;">👀 <b>THAM QUAN:</b> Bấm vào từng món để xem chi tiết &amp; bảng ROI 7N/15N/30N!</div>' : '<div class="mkt-util-row"><button class="btn btn-sm" style="background:#F0FDF4;color:#14532D;border-color:#86EFAC;" data-act="openCharter">🛡️ Hiến Chương 10 Điều</button><button class="btn btn-sm btn-green" data-act="openGiftModal">🎁 Tặng Quà Bạn (+10%)</button></div>');
   if (pv.examLocked) body += '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;font-size:12.5px;font-weight:900;color:#b91c1c;">ĐANG KHÓA TUẦN THI: Tạm khóa Bùa PvP &amp; Rương!</div>';
   if (pv.hasOverdue) body += '<div class="neo-card" style="background:#fef3c7;border-color:#d97706;font-size:12.5px;font-weight:900;color:#92400e;">Bạn đang có bài quá hạn Deadline! Hoàn thành bài thiếu để mở khóa PvP.</div>';
 

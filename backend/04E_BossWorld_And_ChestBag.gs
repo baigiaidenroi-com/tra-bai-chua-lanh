@@ -57,8 +57,32 @@ var BossWorldChestS16 = (function () {
 
   function buyChestBagExpand(gSS, stuSh, f, sid, inv, bal, packId, rules, nowMs) {
     var vip = (typeof EconomyS16 !== 'undefined') ? EconomyS16.getVipInfo(inv, rules) : { tier: 0 };
-    var info0 = getChestBagInfo(inv, vip.tier, rules);
+    var info0 = getChestBagInfo(inv, vip.tier, rules), wantAll = String(packId || '').toUpperCase() === 'ALL';
     if (!info0.nextExpand) return { status: 'error', message: 'Kho Rương đã mở tối đa 7/7 nấc (+20 ô -> 25 ô cơ bản)! Ngăn Vật Phẩm luôn không giới hạn.' };
+    if (wantAll) {
+      var remSteps = BAG_STEPS.slice(info0.stepIdx);
+      if (remSteps.length < 2) wantAll = false;
+      else {
+        var rawSum = 0, addSum = 0;
+        remSteps.forEach(function (st) {
+          var pOne = (typeof EconomyS16 !== 'undefined') ? EconomyS16.calcShopPrice(st.cost, rules, inv, { allowVip: true, allowFlash: false }).finalPrice : st.cost;
+          rawSum += pOne; addSum += st.add;
+        });
+        var allCost = Math.max(1000, rawSum - 1000);
+        if (bal < allCost) return { status: 'error', message: 'Không đủ ' + allCost.toLocaleString('vi-VN') + ' Vàng để Mở FULL ' + remSteps.length + ' nấc còn lại!' };
+        var rAll = Ledger.commitInternal_(gSS, {
+          txId: 'BAGALL_' + sid + '_' + nowMs, studentId: sid, category: 'SHOP',
+          description: 'Mở FULL Kho Rương (' + remSteps.length + ' nấc, +' + addSum + ' ô, ưu đãi -1.000V)',
+          deltaGold: -allCost
+        });
+        inv._cBagExtra = 20;
+        if (typeof GuardVaultS16 !== 'undefined') GuardVaultS16.trackVipSpend(inv, Math.abs(rAll.delta || 0), nowMs);
+        CoreHub.safeWriteVault(stuSh, f.row, COL_MAP.STUDENTS.INV_JSON + 1, JSON.stringify(inv), sid + '_INV');
+        var biA = getChestBagInfo(inv, vip.tier, rules);
+        if (typeof PvPS16 !== 'undefined') PvPS16.appendEvent(gSS, 'PERSONAL_LOG', 'SYS', sid, 'CONG_KHAI', 'DONE', nowMs + 72 * 3600000, { kind: 'WIN', tag: '🎒 MỞ FULL KHO RƯƠNG', txt: 'Mở trọn ' + remSteps.length + ' nấc (+' + addSum + ' ô → ' + biA.cap + ' ô, giảm thêm -1.000V)!' });
+        return { status: 'ok', balance: rAll.balance, goldDelta: rAll.delta, inventory: inv, bagInfo: biA, message: '⚡ Đã Mở FULL 7/7 nấc Kho Rương (+' + addSum + ' ô → ' + biA.cap + ' ô · giảm thêm -1.000V)!' };
+      }
+    }
     var nxt = info0.nextExpand;
     var pr = (typeof EconomyS16 !== 'undefined') ? EconomyS16.calcShopPrice(nxt.cost, rules, inv, { allowVip: true, allowFlash: false }) : { finalPrice: nxt.cost, discPct: 0 };
     if (bal < pr.finalPrice) return { status: 'error', message: 'Không đủ ' + pr.finalPrice.toLocaleString('vi-VN') + ' Vàng cho Nấc ' + nxt.step + ' (+' + nxt.add + ' ô Rương)!' };
@@ -71,6 +95,7 @@ var BossWorldChestS16 = (function () {
     if (typeof GuardVaultS16 !== 'undefined') GuardVaultS16.trackVipSpend(inv, Math.abs(rEx.delta || 0), nowMs);
     CoreHub.safeWriteVault(stuSh, f.row, COL_MAP.STUDENTS.INV_JSON + 1, JSON.stringify(inv), sid + '_INV');
     var bi = getChestBagInfo(inv, vip.tier, rules);
+    if (typeof PvPS16 !== 'undefined') PvPS16.appendEvent(gSS, 'PERSONAL_LOG', 'SYS', sid, 'CONG_KHAI', 'DONE', nowMs + 72 * 3600000, { kind: 'WIN', tag: '🎒 MỞ KHO RƯƠNG', txt: 'Đã mở Nấc ' + nxt.step + '/7 (+' + nxt.add + ' ô → sức chứa ' + bi.cap + ' ô)!' });
     return { status: 'ok', balance: rEx.balance, goldDelta: rEx.delta, inventory: inv, bagInfo: bi, message: '🎒 Đã mở Nấc ' + nxt.step + '/7 (+' + nxt.add + ' ô Rương)! Sức chứa: ' + bi.used + '/' + bi.cap + ' ô' + (bi.nextExpand ? (' · Nấc sau chỉ còn ' + bi.nextExpand.cost.toLocaleString('vi-VN') + 'V!') : ' (Đạt tối đa!)') };
   }
 

@@ -68,33 +68,25 @@ function renderTs10WeakestBannerHtml_(weakestTwo) {
     }).join('') + '</div></div>';
 }
 
-function renderTs10TopicCardProHtml_(tp, st, bankTotal) {
+function renderTs10TopicCardProHtml_(tp, st, bankTotal, selLv) {
+  var lv = Math.max(1, Math.min(3, parseInt(selLv, 10) || 1));
+  var lvGold = lv === 3 ? 180 : (lv === 2 ? 120 : 80);
+  var lvBtnCls = lv === 3 ? 'btn-purple' : (lv === 2 ? 'btn-blue' : 'btn-green');
   var c = parseInt(st.correct, 10) || 0, t = parseInt(st.total, 10) || 0;
   var w = parseInt(st.wrong, 10) || Math.max(0, t - c), gEarned = parseInt(st.gold, 10) || 0;
   var bTot = Math.max(1, parseInt(bankTotal, 10) || 3);
-  var doneCap = Math.min(bTot, t), rem = Math.max(0, bTot - doneCap);
   var okPct = Math.min(100, Math.round((Math.min(bTot, c) * 100) / bTot));
   var badPct = Math.min(100 - okPct, Math.round((Math.min(bTot, w) * 100) / bTot));
   var accTxt = t > 0 ? (Math.round((c * 100) / t) + '%') : '0%';
 
-  return '<div class="neo-card ts10-topic-card">' +
+  return '<div class="neo-card ts10-topic-card ts10-slim-card">' +
     '<div><div class="ts10-topic-head"><b class="ts10-topic-name">' + tp.id + '. ' + escapeHtml(tp.name) + '</b><span class="pill" style="background:#EFF6FF;color:#1E40AF;border-color:#BFDBFE;flex-shrink:0;">' + tp.exam_count + ' câu</span></div>' +
       '<div class="ts10-pbar-wrap" title="Xanh: Đúng | Đỏ: Sai | Xám: Còn lại">' +
         '<div class="ts10-pbar-ok" style="width:' + okPct + '%;"></div>' +
         '<div class="ts10-pbar-bad" style="width:' + badPct + '%;"></div>' +
       '</div>' +
-      '<div class="ts10-stat-grid">' +
-        '<span class="ts10-sc">Làm <b>' + t + '/' + bTot + '</b></span>' +
-        '<span class="ts10-sc ok">Đúng <b>' + c + '</b> (' + accTxt + ')</span>' +
-        '<span class="ts10-sc bad">Sai <b>' + w + '</b></span>' +
-        '<span class="ts10-sc span3">Còn lại: <b>' + rem + '</b> câu</span>' +
-        '<span class="ts10-sc span3 gold">Đã thu: <b>+' + fmtGold(gEarned) + 'V</b></span>' +
-      '</div></div>' +
-    '<div class="ts10-lv-row">' +
-      '<button class="btn btn-sm btn-green ts10-lv-btn" data-act="ts10Start" data-t="' + tp.id + '" data-lv="1">Lv1 · 80V</button>' +
-      '<button class="btn btn-sm btn-blue ts10-lv-btn" data-act="ts10Start" data-t="' + tp.id + '" data-lv="2">Lv2 · 120V</button>' +
-      '<button class="btn btn-sm btn-purple ts10-lv-btn" data-act="ts10Start" data-t="' + tp.id + '" data-lv="3">Lv3 · 180V</button>' +
-    '</div></div>';
+      '<div class="ts10-slim-meta"><span>Đã làm <b>' + t + '/' + bTot + '</b> · Đúng <b style="color:#15803d;">' + accTxt + '</b></span>' + (gEarned > 0 ? ('<span style="color:#b45309;font-weight:900;">+' + fmtGold(gEarned) + 'V</span>') : '') + '</div></div>' +
+    '<button type="button" class="btn btn-sm ' + lvBtnCls + ' ts10-go-one-btn" data-act="ts10Start" data-t="' + tp.id + '" data-lv="' + lv + '">▶ LUYỆN LV' + lv + ' (+' + lvGold + 'V)</button></div>';
 }
 
 function renderTs10FormulaFeedbackHtml_(q, s, isMcq) {

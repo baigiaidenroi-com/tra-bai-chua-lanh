@@ -4,15 +4,7 @@ var ApiClient = (function () {
     if (window.crypto && typeof window.crypto.randomUUID === 'function') return 'RQ_' + window.crypto.randomUUID();
     return 'RQ_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2) + '_' + Math.random().toString(36).slice(2);
   }
-  async function send(payload, timeoutMs) {
-    var mReq = String((payload && payload.mode) || '');
-    if (AppState._loginSyncPromise && !/^(ping|init|loginFast|loginSync|verifyAdminLogin|logoutSession)$/.test(mReq)) {
-      try { await AppState._loginSyncPromise; } catch (eSwr) {}
-    }
-    var url = getApiUrl();
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/(exec|dev)$/.test(url)) throw new Error('Link API ph\u1ea3i l\u00e0 Web App Google Apps Script /exec h\u1ee3p l\u1ec7.');
-    var body = Object.assign({ grade: AppState.grade || 'SANDBOX', studentId: AppState.studentId || '', deviceId: AppState.deviceId,
-      studentToken: AppState.studentToken || '', adminToken: AppState.adminToken || '', parentToken: AppState.parentToken || '' }, payload || {});
+  async function sendOnce_(url, body, mReq, payload, timeoutMs) {
     var ctrl = new AbortController(), start = Date.now(), tid = setTimeout(function () { ctrl.abort(); }, timeoutMs || 35000);
     try {
       var resp = await fetch(url, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctrl.signal, cache: 'no-store', credentials: 'omit' });
@@ -22,17 +14,39 @@ var ApiClient = (function () {
       if (res.auditProtocol !== 2) throw new Error('Backend GAS chưa là bản audit mới. Cần cập nhật GAS và frontend đồng bộ.');
       if (res.epochBoot && typeof EpochGuard !== 'undefined') EpochGuard.check(res.epochBoot);
       if (res.clientVersion && res.clientVersion !== S16_CONFIG.CLIENT_VERSION && typeof AppUI !== 'undefined') AppUI.showUpdateBanner(res.clientVersion);
-      if (res.inDoubt && typeof AppUI !== 'undefined') AppUI.toast('Giao d\u1ecbch c\u1ea7n th\u1ea7y \u0111\u1ed1i so\u00e1t. Kh\u00f4ng b\u1ea5m mua/n\u1ed9p l\u1ea1i b\u1eb1ng m\u00e3 m\u1edbi.', 9000);
-      if (typeof S16FlightLog !== 'undefined') {
-        var aTag = String(body.mode || '') + ':' + String(body.cmd || body.action || '') + ' (' + (Date.now() - start) + 'ms)';
-        if (res.status === 'error') S16FlightLog.record('API_ERR', aTag + ' -> ' + String(res.message || 'API error'), { inDoubt: !!res.inDoubt });
-        else S16FlightLog.record('API', aTag, { status: res.status });
-      }
-      return res;
+      return { res: res, ms: Date.now() - start };
     } catch (netErr) {
       if (typeof S16FlightLog !== 'undefined' && mReq !== 'telemetryAction') S16FlightLog.record('NET_ERR', mReq + ':' + String((payload && (payload.cmd || payload.action)) || '') + ' -> ' + (netErr && netErr.message || netErr));
       throw netErr;
     } finally { clearTimeout(tid); }
+  }
+  async function send(payload, timeoutMs) {
+    var mReq = String((payload && payload.mode) || '');
+    if (AppState._loginSyncPromise && !/^(ping|init|loginFast|loginSync|verifyAdminLogin|logoutSession)$/.test(mReq)) {
+      try { await AppState._loginSyncPromise; } catch (eSwr) {}
+    }
+    var url = getApiUrl();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/(exec|dev)$/.test(url)) throw new Error('Link API ph\u1ea3i l\u00e0 Web App Google Apps Script /exec h\u1ee3p l\u1ec7.');
+    var body = Object.assign({ grade: AppState.grade || 'SANDBOX', studentId: AppState.studentId || '', deviceId: AppState.deviceId,
+      studentToken: AppState.studentToken || '', adminToken: AppState.adminToken || '', parentToken: AppState.parentToken || '' }, payload || {});
+    var delays = [800, 1500], out = null;
+    for (var attempt = 0; attempt <= delays.length; attempt++) {
+      out = await sendOnce_(url, body, mReq, payload, timeoutMs);
+      var isLockBusy = out.res && out.res.status === 'error' && !out.res.inDoubt && /Kho đang bận/i.test(String(out.res.message || ''));
+      if (!isLockBusy || attempt === delays.length) {
+        if (isLockBusy) out.res.message = 'Hệ thống đang đồng bộ, bạn bấm lại sau 2 giây nhé — số dư vẫn an toàn 100%!';
+        break;
+      }
+      await new Promise(function (rs) { setTimeout(rs, delays[attempt]); });
+    }
+    var res = out.res;
+    if (res.inDoubt && typeof AppUI !== 'undefined') AppUI.toast('Hệ thống đang kiểm tra lại giao dịch. Bạn chờ vài giây, không bấm lại nhé!', 9000);
+    if (typeof S16FlightLog !== 'undefined') {
+      var aTag = String(body.mode || '') + ':' + String(body.cmd || body.action || '') + ' (' + out.ms + 'ms)';
+      if (res.status === 'error') S16FlightLog.record('API_ERR', aTag + ' -> ' + String(res.message || 'API error'), { inDoubt: !!res.inDoubt });
+      else S16FlightLog.record('API', aTag, { status: res.status });
+    }
+    return res;
   }
   function get(mode, params, timeoutMs) { return send(Object.assign({}, params || {}, { mode: mode, _request: 'GET', requestId: (params && params.requestId) || requestId() }), timeoutMs); }
   function post(payload, timeoutMs) {

@@ -175,6 +175,7 @@ async function handleStudentPenaltyClick(act, el) {
         if (tNew && tNew.status === 'ok') StuPenState.data = tNew;
         if (AppState.screen === 'parent') renderCurrentScreen();
         if (typeof refreshPvpFromServer === 'function') refreshPvpFromServer(true).then(function () { if (AppState.screen === 'dashboard' || AppState.screen === 'parent') renderCurrentScreen(); });
+        if (r.passed && typeof pushLocalPersonalLog_ === 'function') pushLocalPersonalLog_('📸 CHÉP PHẠT AI', 'Hoàn thành viết phạt Unit ' + StuPenState.unit + ' — AI đã tự tick Cổng Phụ Huynh!', 'WIN');
         AppUI.toast(r.passed ? 'ĐẠT 100%! Đã tự Tick Cổng Phụ Huynh & gửi thông báo vào Hòm Thư!' : 'AI đã chấm xong — Xem chi tiết kết quả & Hòm Thư!');
       } else { AppUI.alert('THÔNG BÁO NỘP PHẠT', (r && r.message) || 'Không thể chấm ảnh lúc này!'); }
     } finally { StuPenState.submitting = false; renderStudentPenaltyModal_(); }

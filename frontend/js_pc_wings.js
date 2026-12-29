@@ -28,6 +28,13 @@ function s16PetAvatarHtml(prankObj, cls) {
     var pImg = (typeof PRANK_IMG_MAP_S16 !== 'undefined' && PRANK_IMG_MAP_S16[prankObj.icon]) || '';
     return pImg ? s16ArtImg(pImg, cls || 'dash-pet-medallion', prankObj.title || 'Biến Hình', prankObj.icon) : ('<span style="font-size:32px;">' + escapeHtml(prankObj.icon) + '</span>');
   }
+  var invP = (AppState.profile && AppState.profile.inventory && AppState.profile.inventory._pets) || null;
+  if (invP && invP.m && invP.o && invP.o[String(invP.m)]) {
+    var apId = parseInt(invP.m, 10) || 1, apLv = Math.max(1, Math.min(5, parseInt(invP.o[String(apId)], 10) || 1));
+    var apImg = 'v3_pet_' + String(apId).padStart(2, '0') + '_lv' + apLv;
+    var apMeta = (typeof PETS_S16 !== 'undefined') ? PETS_S16[apId - 1] : null;
+    return s16ArtImg(apImg, (cls || 'dash-pet-medallion') + (apLv >= 5 ? ' pet-lv5-glow' : ''), (apMeta && apMeta.name) || 'Linh Vệ Sĩ', (apMeta && apMeta.icon) || '🐉');
+  }
   if (AppState.petImg) return s16ArtImg(AppState.petImg, cls || 'dash-pet-medallion', AppState.petName || 'Linh Vệ Sĩ', AppState.petIcon || '🐉');
   var hitP = (typeof PETS_S16 !== 'undefined') ? PETS_S16.find(function (x) { return x.name === AppState.petName || x.icon === AppState.petIcon; }) : null;
   if (hitP && hitP.img) return s16ArtImg(hitP.img, cls || 'dash-pet-medallion', hitP.name, hitP.icon);
@@ -50,57 +57,52 @@ function getFlashCountdownTextFE_() {
   return { live: false, lbl: 'CÒN ' + fmt((24 * 3600 - nowSec) + s1Start) + ' TỚI 17H30 MAI' };
 }
 
+function renderFlashSaleTickerHtml_() {
+  var fs = (typeof getFlashSaleStateFE_ === 'function') ? getFlashSaleStateFE_() : { active: false, deals: {}, nextDeals: {} };
+  var cd = getFlashCountdownTextFE_(), dm = fs.active ? fs.deals : fs.nextDeals;
+  var names = Object.keys(dm || {}).map(function (k) { var m = (typeof ITEM_DEMO_META_S16 !== 'undefined') ? ITEM_DEMO_META_S16[k] : null; return m ? m.n.split('(')[0].trim() : k; }).join(' · ');
+  return '<div class="ticker-flash-row' + (cd.live ? ' is-live' : '') + '" data-act="openMarket" title="Bấm mở Chợ Đen săn Giờ Vàng Flash Sale">' +
+    '<div class="ticker-flash-inner">🔥 <b>GIỜ VÀNG FLASH SALE (-35%):</b> <span id="s16DashFsClock">' + escapeHtml(cd.lbl) + '</span>' +
+    (names ? (' ✦ Đang giảm sốc: <b>' + escapeHtml(names) + '</b>') : '') + ' — <b>BẤM ĐỂ XEM NGAY TRONG CHỢ ĐEN!</b></div></div>';
+}
+
 function renderTallCoupletCol_(side) {
   if (Number(AppState.rules.TET_EVENT_ON) === 0 || AppState.liteMode) return '';
-  var isLeft = side === 'left';
-  var flower = s16ArtImg(isLeft ? 'mai' : 'dao', 'couplet-flower-img', isLeft ? 'Hoa Mai' : 'Hoa Đào', isLeft ? '🌼' : '🌸');
-  var lantern = s16ArtImg('lantern', 'couplet-lantern-img', 'Lồng Đèn Tết', '🏮');
+  var isLeft = side === 'left', pv = AppState.pvpState || {}, hlDone = !!(pv && pv.haiLocDoneToday);
+  var branch = s16ArtImg(isLeft ? 'v3_mai_full' : 'v3_dao_full', 'couplet-branch-full', isLeft ? 'Nhành Hoa Mai' : 'Nhành Hoa Đào', isLeft ? '🌼' : '🌸');
   var words = isLeft
     ? ['STUDY', 'SMART', 'GET', '10/10', '✦', 'ZERO', 'STRESS', 'ALL', 'WIN!']
     : ['NEW', 'WORDS', 'EVERY', 'DAY', '✦', 'TOP', 'SCORE', 'ALL', 'WAY!'];
   var vn = isLeft ? '🌼 Học thông minh<br>Thi 10/10 rạng danh!' : '🌸 Từ mới mỗi ngày<br>Top điểm cả năm!';
-  return '<aside class="pc-couplet-col ' + (isLeft ? 'pc-couplet-left' : 'pc-couplet-right') + '" aria-hidden="true">' +
+  var hlBtn = (AppState.screen === 'dashboard')
+    ? ('<button type="button" class="couplet-hailoc-btn' + (hlDone ? ' done' : '') + '" data-act="startTetHaiLoc" title="Hái Lộc Đầu Xuân nhận Vàng mỗi ngày">' + (isLeft ? '🌼 ' : '🌸 ') + (hlDone ? 'ĐÃ HÁI LỘC' : 'HÁI LỘC') + '</button>') : '';
+  return '<aside class="pc-couplet-col ' + (isLeft ? 'pc-couplet-left' : 'pc-couplet-right') + '">' +
     '<div class="couplet-rod"></div>' +
-    '<div class="couplet-body">' +
-      '<div class="couplet-flower-wrap">' + flower + '</div>' +
-      '<div class="pc-couplet-en">' + words.map(function (w) { return '<span' + (w === '✦' ? ' style="color:#fff;font-size:15px;"' : '') + '>' + w + '</span>'; }).join('') + '</div>' +
-      '<div class="pc-couplet-vn">' + vn + '</div>' +
+    '<div class="couplet-body couplet-full-v2">' + branch +
+      '<div class="couplet-scrim"></div>' +
+      '<div class="pc-couplet-en">' + words.map(function (w) { return '<span' + (w === '✦' ? ' class="cp-star"' : '') + '>' + w + '</span>'; }).join('') + '</div>' +
+      hlBtn + '<div class="pc-couplet-vn">' + vn + '</div>' +
     '</div>' +
-    '<div class="couplet-rod"></div>' +
-    '<div class="couplet-lantern-wrap">' + lantern + '</div></aside>';
+    '<div class="couplet-rod"></div></aside>';
 }
 
 // TANG 1: DAI TAI SAN (BONG LOC | GIO VANG FLASH SALE) + HOP VIEC CAN LAM NGAY
 function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
-  var fs = (typeof getFlashSaleStateFE_ === 'function') ? getFlashSaleStateFE_() : { active: false, deals: {}, nextDeals: {} };
-  var cd = getFlashCountdownTextFE_(), dealMap = fs.active ? fs.deals : fs.nextDeals;
-  var dealNames = Object.keys(dealMap || {}).map(function (k) {
-    var m = (typeof ITEM_DEMO_META_S16 !== 'undefined') ? ITEM_DEMO_META_S16[k] : null;
-    return m ? m.n.split('(')[0].trim() : k;
-  }).join(', ');
-
+  var hlDone = !!(pv && pv.haiLocDoneToday), tetOn = Number(AppState.rules.TET_EVENT_ON) !== 0;
+  var hlQuick = (!isPrev && tetOn)
+    ? '<button type="button" class="btn btn-sm ' + (hlDone ? 'btn-dark' : 'btn-yellow') + ' tier1-hl-btn" data-act="startTetHaiLoc">' + (hlDone ? '✓ ĐÃ HÁI LỘC' : '🌸 HÁI LỘC HÔM NAY') + '</button>' : '';
   var leftKpi = isPrev
-    ? '<div class="tier1-card tier1-gold mob-hide-prev">' +
+    ? '<div class="tier1-card tier1-gold tier1-single mob-hide-prev">' +
         '<div class="tier1-lbl" style="display:flex;align-items:center;">' + s16ArtImg('ic_bongloc', 'ev-mini-ic', 'Bổng Lộc', '💰') + 'BỔNG LỘC CỦA BẠN</div>' +
         '<div class="tier1-val-lock">🔒 •••</div>' +
         '<div class="tier1-sub">Niêm phong chờ Khai Trương · Đã ôn <b>' + (AppState.previewDoneCount || 0) + ' bài Flashcard</b></div></div>'
-    : '<div class="tier1-card tier1-gold">' +
-        '<div class="tier1-lbl" style="display:flex;align-items:center;">' + s16ArtImg('ic_bongloc', 'ev-mini-ic', 'Bổng Lộc', '💰') + 'BỔNG LỘC CỦA BẠN</div>' +
-        '<div id="s16GoldMain" class="gold-kpi-num" style="text-align:left;">' + fmtGold(p.gold) + '</div>' +
-        '<div class="tier1-sub">Sổ Cái đối soát tự động 100% · Khối ' + escapeHtml(AppState.grade) + '</div></div>';
-
-  var rightKpi = '<div class="tier1-card tier1-flash' + (isPrev ? ' mob-hide-prev' : '') + '">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
-      '<span class="tier1-lbl" style="color:#fef08a;display:flex;align-items:center;">' + s16ArtImg('ev_flash', 'ev-mini-ic', 'Flash Sale', '⏰') + ' GIỜ VÀNG FLASH SALE</span>' +
-      '<span id="s16DashFsClock" class="pill" style="background:#fff;color:' + (cd.live ? '#dc2626' : '#0f172a') + ';font-size:10.5px;">' + escapeHtml(cd.lbl) + '</span>' +
-    '</div>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;">' +
-      '<div style="min-width:0;flex:1;">' +
-        '<div style="font-size:12.5px;font-weight:900;color:#fff;">' + (cd.live ? '🔥 ĐANG CHÁY HÀNG' : '🔥 SẮP GIẢM SỐC') + ' <span class="pill" style="background:#facc15;color:#111;font-size:10px;">TỐI ĐA -35%</span></div>' +
-        '<div style="font-size:11.5px;font-weight:700;color:#fef9c3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(dealNames || 'Chìa Khóa, Gương Tiền Tri, Bùa Bình An') + '</div>' +
-      '</div>' +
-      '<button class="btn btn-sm btn-yellow" style="flex-shrink:0;" data-act="openMarket">' + (isPrev ? 'THAM QUAN' : 'SĂN NGAY') + '</button>' +
-    '</div></div>';
+    : '<div class="tier1-card tier1-gold tier1-single">' +
+        '<div class="tier1-gold-row"><div>' +
+          '<div class="tier1-lbl" style="display:flex;align-items:center;">' + s16ArtImg('ic_bongloc', 'ev-mini-ic', 'Bổng Lộc', '💰') + 'BỔNG LỘC CỦA BẠN</div>' +
+          '<div id="s16GoldMain" class="gold-kpi-num" style="text-align:left;">' + fmtGold(p.gold) + '</div>' +
+          '<div class="tier1-sub">Ví học tập của bạn · ' + (AppState.grade === 'SANDBOX' ? 'Phòng Trải Nghiệm' : ('Khối ' + escapeHtml(AppState.grade))) + '</div>' +
+        '</div>' + hlQuick + '</div></div>';
+  var rightKpi = '';
 
   var todoHtml = '';
   if (isPrev) {
@@ -135,7 +137,7 @@ function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
         }).join('') + '</div>';
     }
   }
-  return '<div class="tier1-grid">' + leftKpi + rightKpi + '</div>' + todoHtml;
+  return '<div class="tier1-grid tier1-solo">' + leftKpi + rightKpi + '</div>' + todoHtml;
 }
 
 // TANG 2: TRAM HOC & THI 1-CHAM (VAO THANG MON HOC TRONG 1 CLICK!)
@@ -168,7 +170,7 @@ function renderTier2StudyStationHtml_(isPrev) {
           '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="vocab">' + (isPrev ? '🔒 ' : s16ArtImg('sub_vocab', 'sub-ic-sm', 'Vocab', '')) + ' VOCAB</button>' +
           '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="wordform">' + (isPrev ? '🔒 ' : s16ArtImg('sub_wf', 'sub-ic-sm', 'WF', '')) + ' WF</button>' +
           '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="prep">' + (isPrev ? '🔒 ' : s16ArtImg('sub_prep', 'sub-ic-sm', 'Prep', '')) + ' PREP</button>' +
-          '<button class="btn btn-sm ' + gCls + '" data-act="goGrammarArena">' + (isPrev ? '🔒 ' : s16ArtImg('sub_grammar', 'sub-ic-sm', 'Grammar', '')) + ' GRAMMAR</button>' +
+          '<button class="btn btn-sm btn-disabled" data-act="goGrammarArena" title="Môn Ngữ Pháp đang tạm khóa để nâng cấp">🔒 GRAMMAR</button>' +
         '</div></div>' +
     '</div></div>';
 }
@@ -186,7 +188,7 @@ function renderTier3EightTilesHtml_(bbCnt, hotPvp, chestCnt, memCnt, isPrev, fsA
       '<div class="dash-tile-pro tile-pink" data-act="openMem">' + inner('ic_mem', '❤️', 'KÝ ỨC', 'Lưu từ khó ôn riêng', memCnt > 0 ? String(memCnt) : '') + '</div>' +
       '<div class="dash-tile-pro tile-red" data-act="openBB">' + inner('ic_bb', '⚖️', 'HÌNH BỘ', 'Phục thù xóa Sổ Đen', bbCnt > 0 ? String(bbCnt) : '') + '</div>' +
       '<div class="dash-tile-pro tile-dark-p" data-act="openMarket">' + inner('ic_market', '🏪', 'CHỢ ĐEN', 'Săn bùa, VIP & Sale', (!isPrev && fsActive) ? 'SALE' : '') + '</div>' +
-      '<div class="dash-tile-pro tile-gold" data-act="openMarketTab" data-tab="lottery">' + inner('ic_chest', '🎁', 'KHO RƯƠNG', '3 Rương · 1 Chìa Khóa', chestCnt > 0 ? String(chestCnt) : '') + '</div>' +
+      '<div class="dash-tile-pro tile-ph" data-act="goParent">' + inner('ic_ph', '🎓', 'PHỤ HUYNH', 'Học bạ & Chép phạt AI', '') + '</div>' +
       '<div class="dash-tile-pro tile-purple" data-act="openVoLamHub">' + inner('ic_volam', '⚔️', 'VÕ LÂM', 'Lôi Đài 1v1 & Mưa Lì Xì', hotPvp > 0 ? String(hotPvp) : '') + '</div>' +
       '<div class="dash-tile-pro tile-green" data-act="openLB">' + inner('ic_lb', '🏆', 'PHONG THẦN', '4 BXH & Thị Phi', '') + '</div>' +
       '<div class="dash-tile-pro tile-orange" data-act="openVaiPhu">' + inner('ic_vaiphu', '🎭', 'VAI PHỤ', 'Tiến độ nộp bài lớp', '') + '</div>' +
@@ -196,28 +198,18 @@ function renderTier3EightTilesHtml_(bbCnt, hotPvp, chestCnt, memCnt, isPrev, fsA
 
 // TANG 4A: SU KIEN HOANG CUNG 2-TAB (TU BAO BON | SU KIEN TET)
 function renderTier4EventCardHtml_(isPrev) {
-  var tetOn = Number(AppState.rules.TET_EVENT_ON) !== 0;
-  var curTab = (AppState.dashEvTab === 'tet' && tetOn) ? 'tet' : 'tbb';
   if (isPrev) {
     return '<div class="neo-card prev-compact-ev">' +
       '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
         s16ArtImg('pot_lv5', 'pot-mini-img', 'Tụ Bảo Bồn', '🏺') +
         '<div style="flex:1;min-width:190px;">' +
-          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-size:14.5px;color:#9a3412;">🏺 TỤ BẢO BỒN HOÀNG GIA &amp; 🧧 SỰ KIỆN TẾT</b><span class="pill" style="background:#111;color:#facc15;font-size:10px;">🔒 SẮP KHAI MỞ</span></div>' +
-          '<div style="font-size:12.5px;font-weight:700;color:#78350f;margin-top:3px;">Ngân khố tích tụ chung của cả khối (Đột Kích phá kho nhận thưởng lớn) + Hái Lộc Đầu Xuân mỗi ngày!</div>' +
-        '</div>' +
-        '<button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="perks">👀 XEM QUÀ TẾT</button>' +
-      '</div></div>';
+          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-size:14.5px;color:#9a3412;">🏺 TỤ BẢO BỒN HOÀNG GIA</b><span class="pill" style="background:#111;color:#facc15;font-size:10px;">🔒 SẮP KHAI MỞ</span></div>' +
+          '<div style="font-size:12.5px;font-weight:700;color:#78350f;margin-top:3px;">Ngân khố tích tụ chung của cả khối — tham gia phá Phong Ấn Hũ Lộc nhận thưởng lớn!</div>' +
+        '</div></div></div>';
   }
-  var body = curTab === 'tet'
-    ? (typeof renderTetBannerHtml === 'function' ? renderTetBannerHtml() : '')
-    : (typeof renderTuBaoBonHtml === 'function' ? renderTuBaoBonHtml() : '');
-  if (!tetOn) return body;
-  return '<div class="tier-tab-shell">' +
-    '<div class="tier-tab-bar">' +
-      '<button class="tier-tab-btn' + (curTab === 'tbb' ? ' active' : '') + '" data-act="dashEvTab" data-tab="tbb">🏺 TỤ BẢO BỒN HOÀNG GIA</button>' +
-      '<button class="tier-tab-btn' + (curTab === 'tet' ? ' active tet-act' : '') + '" data-act="dashEvTab" data-tab="tet">🧧 SỰ KIỆN ĐÓN TẾT</button>' +
-    '</div><div class="tier-tab-body">' + body + '</div></div>';
+  var tbbH = typeof renderTuBaoBonHtml === 'function' ? renderTuBaoBonHtml() : '';
+  var tcH = typeof renderDashThienCoCardHtml_ === 'function' ? renderDashThienCoCardHtml_() : '';
+  return '<div class="tbb-lotto-pair">' + tbbH + tcH + '</div>';
 }
 
 // TANG 4B: BANG HOANG CUNG 2-TAB (SAN KHAU TRUC TIEP | BXH & TRI THUC IELTS)

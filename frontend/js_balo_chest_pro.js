@@ -206,6 +206,30 @@ function buildChestInspectorHtml_(selK, cSt, gold, vipB) {
     '</div>' + probH + mainAct;
 }
 
+var CHEST_BAG_STEPS_FE_ = [
+  { step: 1, add: 2, cost: 8000 }, { step: 2, add: 2, cost: 7000 }, { step: 3, add: 2, cost: 6000 },
+  { step: 4, add: 3, cost: 4400 }, { step: 5, add: 3, cost: 3000 }, { step: 6, add: 3, cost: 2000 }, { step: 7, add: 5, cost: 1600 }
+];
+function getChestBagInfoFE_(cSt) {
+  var inv = (AppState.profile && AppState.profile.inventory) || {};
+  var vipT = (typeof getClientVipInfo === 'function') ? (getClientVipInfo().tier || 0) : 0;
+  var vipBonus = (cSt && cSt.vipBagBonus !== undefined) ? cSt.vipBagBonus : (vipT >= 3 ? 6 : (vipT === 2 ? 4 : (vipT === 1 ? 2 : 0)));
+  var extraInv = Math.max(0, Math.min(20, parseInt(inv._cBagExtra, 10) || 0));
+  var extra = Math.max(extraInv, parseInt(cSt && cSt.bagExtra, 10) || 0);
+  var baseCap = 5, cap = Math.max(baseCap + extra + vipBonus, parseInt(cSt && cSt.bagCap, 10) || 5);
+  var acc = 0, stepIdx = CHEST_BAG_STEPS_FE_.length;
+  for (var i = 0; i < CHEST_BAG_STEPS_FE_.length; i++) { if (extra <= acc) { stepIdx = i; break; } acc += CHEST_BAG_STEPS_FE_[i].add; }
+  var nxt = stepIdx < CHEST_BAG_STEPS_FE_.length ? Object.assign({}, CHEST_BAG_STEPS_FE_[stepIdx]) : null;
+  if (nxt) {
+    nxt.finalCost = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(nxt.cost, true, false).finalPrice : nxt.cost;
+    nxt.capAfter = Math.min(25 + vipBonus, cap + nxt.add);
+  }
+  var remSteps = CHEST_BAG_STEPS_FE_.slice(stepIdx), rawAll = 0, addAll = 0;
+  remSteps.forEach(function (st) { rawAll += ((typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(st.cost, true, false).finalPrice : st.cost); addAll += st.add; });
+  var allCost = remSteps.length >= 2 ? Math.max(1000, rawAll - 1000) : 0;
+  return { used: (cSt && cSt.bagUsed) || 0, cap: cap, baseCap: baseCap, extra: extra, extraMax: 20, vipBonus: vipBonus, stepIdx: stepIdx, nextExpand: nxt, steps: CHEST_BAG_STEPS_FE_, remCount: remSteps.length, addAll: addAll, rawAll: rawAll, allCost: allCost };
+}
+
 function renderChestVaultProHtml_(cSt, gold, vipB) {
   var bi = (typeof getChestBagInfoFE_ === 'function') ? getChestBagInfoFE_(cSt) : { used: 0, cap: 5, extra: 0, nextExpand: { step: 1, add: 2, cost: 8000 } };
   var keyBase = getRuleNum('KEY_ROYAL_COST', 2400), cashV = getRuleNum('CHEST_QUEST_CASH', 600);
@@ -237,7 +261,8 @@ function renderChestVaultProHtml_(cSt, gold, vipB) {
     if (idx < items.length) {
       var it = items[idx], isSel = it.kind === selK;
       var imgH = (typeof s16ArtImg === 'function') ? s16ArtImg(it.img, '', it.tag, '🎁') : '🎁';
-      cells.push('<div class="cg-slot ' + it.cls + (isSel ? ' sel' : '') + '" data-act="chestSlotPick" data-kind="' + it.kind + '" title="Bấm xem tỷ lệ rơi & mở rương">' + imgH + '<span class="cg-slot-tag">' + it.tag + '</span></div>');
+      var keyPin = (it.kind === 'quest') ? '<span class="cg-key-pin" title="Rương cần 1 Chìa Khóa để mở">🔑</span>' : '';
+      cells.push('<div class="cg-slot ' + it.cls + (isSel ? ' sel' : '') + '" data-act="chestSlotPick" data-kind="' + it.kind + '" title="Bấm xem tỷ lệ rơi & mở rương">' + keyPin + imgH + '<span class="cg-slot-tag">' + it.tag + '</span></div>');
     } else if (idx < unlocked) {
       cells.push('<div class="cg-slot empty"><span>Trống</span></div>');
     } else {

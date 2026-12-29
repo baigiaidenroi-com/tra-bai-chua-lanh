@@ -95,8 +95,8 @@ function renderTs10DraftBannerHtml_() {
     '<div style="flex:1;min-width:200px;"><div style="font-size:14px;font-weight:900;color:#9a3412;">📌 BÀI ÔN TS10 ĐANG LÀM DỞ — CĐ' + escapeHtml(d.topic) + ': ' + escapeHtml(d.topicName) + ' (Lv' + d.level + ')</div>' +
     '<div style="font-size:12.5px;font-weight:800;color:#78350f;margin-top:2px;">Đang ở Câu ' + ((d.idx || 0) + 1) + '/' + d.items.length + ' · Đã trả lời: <b>' + doneN + '/' + d.items.length + '</b>' + (flagN ? (' · ⚑ Đánh dấu: <b>' + flagN + '</b>') : '') + '</div></div>' +
     '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-      '<button class="btn btn-sm btn-green" data-act="ts10ResumeDraft">▶ TIẾP TỤC LÀM</button>' +
-      '<button class="btn btn-sm" style="background:#fff;" data-act="ts10DiscardDraft">✕ HỦY NHÁP</button>' +
+      '<button class="btn btn-sm btn-green" data-act="ts10ResumeDraft">▶ LÀM TIẾP NGAY</button>' +
+      '<button class="btn btn-sm" style="background:#fff;" data-act="ts10DiscardDraft">✕ BỎ QUA</button>' +
     '</div></div>';
 }
 
@@ -131,7 +131,7 @@ function renderTs10NavHorizBarHtml_(s) {
     '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1;"><b style="font-size:12.5px;color:var(--ds-ink);white-space:nowrap;">🗺️ Bản đồ (' + doneN + '/' + tot + '):</b><div class="ts10-qmap-horiz">' + buildTs10DotsHtml_(s, false) + '</div></div>' +
     '<div style="display:flex;gap:6px;flex-shrink:0;">' +
       '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ Bỏ cờ' : '⚐ Gắn cờ') + '</button>' +
-      '<button type="button" class="btn btn-sm btn-green" data-act="ts10SubmitNow">🏁 Nộp cụm (' + doneN + '/' + tot + ')</button>' +
+      '<button type="button" class="btn btn-sm btn-green" data-act="ts10SubmitNow">📊 Xem kết quả (' + doneN + '/' + tot + ')</button>' +
     '</div></div>';
 }
 
@@ -143,7 +143,7 @@ function renderTs10NavSidebarHtml_(s) {
     '<div class="ts10-qmap-grid">' + buildTs10DotsHtml_(s, false) + '</div>' +
     '<div class="qmap-legend"><span><i class="lg-dot ok"></i>Đúng</span><span><i class="lg-dot bad"></i>Sai</span><span><i class="lg-dot flag"></i>Cờ (' + flagN + ')</span><span><i class="lg-dot todo"></i>Chưa</span></div>' +
     '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="width:100%;margin-top:8px;' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ BỎ GẮN CỜ CÂU ' + (s.idx + 1) : '⚐ GẮN CỜ PHÂN VÂN') + '</button>' +
-    '<button type="button" class="btn btn-sm btn-green" style="width:100%;margin-top:6px;" data-act="ts10SubmitNow">🏁 NỘP CỤM (' + doneN + '/' + tot + ')</button>' +
+    '<button type="button" class="btn btn-sm btn-green" style="width:100%;margin-top:6px;" data-act="ts10SubmitNow">📊 XEM KẾT QUẢ (' + doneN + '/' + tot + ')</button>' +
     '<div class="qmap-keys-tip">⌨️ Phím tắt PC: <b>←/→</b> Chuyển câu · <b>1–4</b> Chọn A–D · <b>F</b> Cờ · <b>Enter</b> Tiếp</div>' +
   '</aside>';
 }
@@ -153,7 +153,7 @@ function openTs10NavSheet_() {
   var doneN = countTs10Answered_(s), flagN = countTs10Flags_(s);
   var body = '<div class="qmap-legend" style="margin-bottom:10px;"><span><i class="lg-dot ok"></i>Đúng (' + (s.correctHashes || []).length + ')</span><span><i class="lg-dot bad"></i>Sai (' + (s.wrongItems || []).length + ')</span><span><i class="lg-dot flag"></i>Gắn cờ (' + flagN + ')</span><span><i class="lg-dot todo"></i>Chưa (' + Math.max(0, s.items.length - doneN) + ')</span></div>' +
     '<div class="ts10-qmap-grid sheet-grid">' + buildTs10DotsHtml_(s, true) + '</div>';
-  var foot = '<button class="btn btn-sm btn-green" style="width:100%;" data-act="ts10SubmitNow">🏁 NỘP CỤM NGAY (' + doneN + '/' + s.items.length + ')</button>';
+  var foot = '<button class="btn btn-sm btn-green" style="width:100%;" data-act="ts10SubmitNow">📊 XEM KẾT QUẢ &amp; NHẬN THƯỞNG (' + doneN + '/' + s.items.length + ')</button>';
   if (typeof AppUI.openSheet === 'function') AppUI.openSheet('🗺️ BẢN ĐỒ CÂU HỎI TS10', body, '#1e3a8a', '#fff', foot, '', { group: 'TS10_NAV' });
   else AppUI.openModal('🗺️ BẢN ĐỒ CÂU HỎI TS10', body, '#1e3a8a', '#fff', foot);
 }
@@ -166,12 +166,12 @@ async function confirmLeaveTs10Session_(dest) {
     Ts10DraftMgr.save(s);
     var doneC = countTs10Answered_(s), allDone = doneC >= s.items.length;
     var leave = await AppUI.confirm(
-      allDone ? '🏁 CHƯA BẤM NỘP CỤM TS10!' : '📌 LƯU TẠM BÀI ÔN TS10?',
+      allDone ? '📊 CHƯA BẤM XEM KẾT QUẢ!' : '⏸️ TẠM NGHỈ LÀM BÀI?',
       allDone
-        ? ('Bạn đã hoàn thành ' + doneC + '/' + s.items.length + ' câu nhưng chưa bấm Nộp Cụm nhận Vàng. Tiến độ đã được LƯU NHÁP an toàn!')
-        : ('Bạn đã làm ' + doneC + '/' + s.items.length + ' câu. Tiến độ đã được TỰ ĐỘNG LƯU NHÁP — lần sau vào lại vẫn tiếp tục ngay câu ' + (s.idx + 1) + '!'),
-      'LƯU TẠM & RỜI ĐI',
-      allDone ? 'Ở LẠI NỘP BÀI' : 'Ở LẠI LÀM TIẾP'
+        ? ('Bạn đã làm xong ' + doneC + '/' + s.items.length + ' câu — nhớ bấm nút Xem Kết Quả để nhận Vàng nhé! Nếu cần tạm nghỉ, bài của bạn vẫn được giữ nguyên.')
+        : ('Bạn đang làm tới câu ' + (s.idx + 1) + '/' + s.items.length + '. Bài đang làm đã được tự động giữ lại — lát quay vào làm tiếp ngay không bị mất!'),
+      '⏸️ TẠM NGHỈ',
+      allDone ? 'Ở LẠI XEM KẾT QUẢ' : 'Ở LẠI LÀM TIẾP'
     );
     if (!leave) return;
   } else if (hasProg) {
@@ -297,7 +297,7 @@ document.addEventListener('keydown', function (ev) {
       if (bo && !bo.disabled) { ev.preventDefault(); bo.click(); }
       return;
     }
-    if (ev.key === 'Enter' && s.checked) {
+    if (ev.key === 'Enter' && s.checked && s.idx + 1 < s.items.length) {
       var bn = document.querySelector('[data-act="ts10Next"]');
       if (bn) { ev.preventDefault(); bn.click(); }
     }

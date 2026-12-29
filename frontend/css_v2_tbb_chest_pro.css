@@ -1,0 +1,111 @@
+/* =========================================================================
+   FILE: css_v2_tbb_chest_pro.css | S16 v2.09 (DOT 3)
+   Tụ Bảo Bồn 5 Cấp (Progressive Real Scaling + Rực Lửa Đỏ Lv4-5) +
+   Kim Bảng Thiên Cơ Ngang Hàng + Kho Rương 1 Hàng Nút & Icon Chìa 🔑
+   ========================================================================= */
+
+/* 1. Side-by-Side Tụ Bảo Bồn & Kim Bảng Thiên Cơ Tuần */
+.tbb-lotto-pair {
+  display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 12px; align-items: stretch; margin-bottom: 12px;
+}
+.tbb-lotto-pair > .tbb-card {
+  margin: 0 !important; height: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+
+/* 2. Kim Bảng Thiên Cơ Tuần (Equal Visual Weight + Large Icon + Quick Buy) */
+.tc-dash-card {
+  background: linear-gradient(160deg, #EFF6FF 0%, #FFFFFF 55%, #EEF2FF 100%) !important;
+  border: 2px solid #2563EB !important;
+}
+.tc-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.tc-hero-row { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px 0; }
+.tc-icon-stage {
+  width: 92px; height: 92px; flex-shrink: 0; border-radius: 16px;
+  background: radial-gradient(circle, #DBEAFE 0%, #EFF6FF 72%);
+  border: 2px solid #93C5FD; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.16);
+}
+.tc-big-icon { width: 78px !important; height: 78px !important; object-fit: contain !important; }
+.tc-pool-num { color: #1D4ED8 !important; font-size: clamp(26px, 4.2vw, 34px) !important; margin: 2px 0; }
+.tc-my-box {
+  background: #F8FAFC; border: 1.5px dashed #93C5FD; border-radius: 10px;
+  padding: 7px 9px; margin-bottom: 9px;
+}
+.tc-num-pill { background: #1E3A8A !important; color: #FEF08A !important; font-size: 13px !important; padding: 2px 8px !important; }
+.tc-buy-row { display: grid; grid-template-columns: 78px auto minmax(0, 1fr); gap: 6px; align-items: stretch; }
+.tc-num-inp {
+  text-align: center; font-weight: 900; font-size: 18px !important; padding: 6px 4px !important;
+  height: 38px !important; border: 2px solid #2563EB !important; border-radius: 9px !important;
+}
+
+/* 3. Tụ Bảo Bồn 5 Cấp: Real Progressive Size Growth + Fiery Red-Gold Aura on Lv4 & Lv5 */
+.tbb-lv-pill-btn {
+  background: #DC2626 !important; color: #FEF08A !important; border: none !important;
+  cursor: pointer; font-weight: 900;
+}
+.tbb-pot-stage {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-shrink: 0; border-radius: 16px; padding: 6px; min-width: 112px; min-height: 112px;
+}
+.tbb-pot-stage .pot-art-img { object-fit: contain !important; position: relative; z-index: 2; transition: transform 0.25s ease; }
+.tbb-pot-stage.lv1 .pot-art-img { width: 68px !important; height: 68px !important; filter: drop-shadow(0 3px 5px rgba(120, 53, 15, 0.25)); }
+.tbb-pot-stage.lv2 .pot-art-img { width: 84px !important; height: 84px !important; filter: drop-shadow(0 4px 8px rgba(180, 83, 9, 0.35)); }
+.tbb-pot-stage.lv3 .pot-art-img { width: 102px !important; height: 102px !important; filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.65)); }
+.tbb-pot-stage.lv4 .pot-art-img {
+  width: 122px !important; height: 122px !important;
+  filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.85)) drop-shadow(0 0 28px rgba(249, 115, 22, 0.6));
+  animation: tbbFirePulse 1.8s ease-in-out infinite;
+}
+.tbb-pot-stage.lv5 .pot-art-img {
+  width: 138px !important; height: 138px !important;
+  filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.95)) drop-shadow(0 0 38px rgba(250, 204, 21, 0.9));
+  animation: tbbSuperBlaze 1.35s ease-in-out infinite;
+}
+.tbb-fire-halo {
+  position: absolute; inset: -6px; border-radius: 50%; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.82) 0%, rgba(239, 68, 68, 0.42) 52%, transparent 74%);
+  animation: tbbHaloSpin 4.5s linear infinite;
+}
+.tbb-card.tbb-lv-4 {
+  border: 2px solid #EA580C !important;
+  box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.18), 0 8px 20px rgba(220, 38, 38, 0.16) !important;
+}
+.tbb-card.tbb-lv-5 {
+  border: 2.5px solid #DC2626 !important;
+  background: linear-gradient(155deg, #FFFBEB 0%, #FEF2F2 55%, #FFEDD5 100%) !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.24), 0 0 28px rgba(239, 68, 68, 0.34) !important;
+}
+@keyframes tbbFirePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes tbbSuperBlaze { 0%, 100% { transform: scale(1) rotate(-1deg); } 50% { transform: scale(1.09) rotate(1.5deg); } }
+@keyframes tbbHaloSpin { from { transform: rotate(0deg) scale(0.96); } 50% { transform: rotate(180deg) scale(1.08); } to { transform: rotate(360deg) scale(0.96); } }
+body.lite-mode .tbb-pot-stage .pot-art-img, body.lite-mode .tbb-fire-halo { animation: none !important; }
+
+/* 4. Kho Rương 30 Ô: Key Icon Inside Grid + Single Clean Action Row */
+.cg-slot { position: relative !important; }
+.cg-key-pin {
+  position: absolute; top: 2px; right: 2px; z-index: 3;
+  font-size: 11px; line-height: 1; background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #C4B5FD; border-radius: 5px; padding: 1px 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.chest-quick-strip {
+  display: flex !important; flex-wrap: nowrap !important; align-items: center !important;
+  gap: 6px !important; overflow-x: auto !important; padding: 8px 0 4px 0 !important;
+  -webkit-overflow-scrolling: touch;
+}
+.chest-quick-strip > .btn, .chest-quick-strip > .pill {
+  flex: 0 0 auto !important; white-space: nowrap !important;
+}
+
+@media (max-width: 960px) {
+  .tbb-lotto-pair { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .tc-icon-stage { width: 74px; height: 74px; }
+  .tc-big-icon { width: 62px !important; height: 62px !important; }
+  .tc-buy-row { grid-template-columns: 64px auto minmax(0, 1fr); gap: 5px; }
+  .tbb-pot-stage.lv4 .pot-art-img { width: 102px !important; height: 102px !important; }
+  .tbb-pot-stage.lv5 .pot-art-img { width: 114px !important; height: 114px !important; }
+}

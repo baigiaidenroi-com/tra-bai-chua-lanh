@@ -93,7 +93,7 @@ var PvPS16 = (function () {
     var cut = nowMs - (hours || 24) * 3600000;
     var types = String(channel || 'PVP').toUpperCase() === 'DUEL' ? { DUEL_1V1: 1 } : { SP_KIM1: 1, SP_BREAK: 1 };
     return events.some(function (e) {
-      return e.timeMs >= cut && types[e.type] && ((e.sender === sidA && e.target === sidB) || (e.sender === sidB && e.target === sidA));
+      return e.timeMs >= cut && types[e.type] && e.state !== 'CLEARED_DEMO' && ((e.sender === sidA && e.target === sidB) || (e.sender === sidB && e.target === sidA));
     });
   }
 
@@ -181,7 +181,7 @@ var PvPS16 = (function () {
     var trSt = (typeof BossTetPvpS16 !== 'undefined') ? BossTetPvpS16.getTreasuryState(gSS, rules) : { pool: 0, hp: 5, maxHp: 5, weakened: false };
     if (typeof BossWorldChestS16 !== 'undefined') trSt.worldBoss = BossWorldChestS16.getWorldBossState(gSS, rules, events, sid);
     trSt.recentWinners = events.filter(function (e) { return e.type === 'BOSS_RAID' && e.state === 'WON'; }).slice(-3).reverse().map(function (e) { return { name: (e.payload && e.payload.winnerName) || (stuMap[e.sender] && stuMap[e.sender].name) || e.sender, loot: parseInt(e.payload && e.payload.loot, 10) || 0, time: e.timeStr }; });
-    trSt.recentLogs = events.filter(function (e) { return e.type === 'TREASURY_LOG'; }).slice(-20).reverse().map(function (e) { return { time: e.timeStr, actor: e.payload.actor || 'Hệ thống', delta: parseInt(e.payload.delta, 10) || 0, balAfter: parseInt(e.payload.balAfter, 10) || 0, reason: e.payload.reason || '' }; });
+    trSt.recentLogs = events.filter(function (e) { return e.type === 'TREASURY_LOG'; }).slice(-50).reverse().map(function (e) { return { time: e.timeStr, actor: e.payload.actor || 'Hệ thống', delta: parseInt(e.payload.delta, 10) || 0, balAfter: parseInt(e.payload.balAfter, 10) || 0, reason: e.payload.reason || '' }; });
     var haiLocDoneToday = events.some(function (e) { return e.type === 'TET_HAILOC' && e.sender === sid && (e.state === 'DONE' || e.state === 'FAIL') && e.timeMs && Utilities.formatDate(new Date(e.timeMs), S16_META.tz, 'yyyy-MM-dd') === todayVN; });
     var vipT = (typeof EconomyS16 !== 'undefined') ? EconomyS16.getVipInfo(me.inv, rules).tier : 0;
     return {
@@ -189,6 +189,7 @@ var PvPS16 = (function () {
       unreadAlerts: (typeof BossTetPvpS16 !== 'undefined') ? BossTetPvpS16.getUnreadAlerts(grade, sid) : [],
       matBao: (typeof V9PvpS16 !== 'undefined') ? V9PvpS16.buildMatBaoList(gSS, stuMap, events, sid, rules, nowMs, pvpOn) : [],
       guardState: (typeof GuardVaultS16 !== 'undefined') ? GuardVaultS16.getGuardState(me.inv) : null,
+      petState: (typeof PetSanctuaryS16 !== 'undefined') ? PetSanctuaryS16.getPetState(gSS, sid, me.inv, rules) : null,
       tycoonState: (typeof GuardVaultS16 !== 'undefined') ? GuardVaultS16.getTycoonState(me.inv, nowMs) : null,
       vaultFeeQuote: (typeof GuardVaultS16 !== 'undefined') ? GuardVaultS16.calcVaultFeeQuote(me.gold, vipT, rules) : null,
       mysteryInbox: mysteryInbox.reverse().slice(0, 15), personalLog: (typeof BaloShopS16 !== 'undefined' && BaloShopS16.buildPersonalLog72h) ? BaloShopS16.buildPersonalLog72h(events, stuMap, sid, nowMs, h72) : [],

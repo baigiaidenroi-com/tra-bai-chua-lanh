@@ -39,7 +39,9 @@ function renderBxh5TabAndIeltsHtml_(isPrev, allStu, dc, p, vst) {
     var medals = ['👑', '🥈', '🥉', '4️⃣', '5️⃣'];
     rowsHtml = top5.map(function (u, idx) {
       var isMe = u.id === AppState.studentId;
-      return '<div class="bxh-row-pro' + (idx === 0 ? ' top1' : '') + (isMe ? ' me' : '') + (idx >= 3 ? ' bxh-mob-extra' : '') + '"><span>' + (medals[idx] || ('#' + (idx + 1))) + ' ' + escapeHtml(u.name || u.id) + (isMe ? ' (BẠN)' : '') + '</span><span style="color:#b91c1c;white-space:nowrap;">' + escapeHtml(fmt(u)) + '</span></div>';
+      var pId = parseInt(u.petId, 10) || ((idx % 24) + 1), pLv = Math.max(1, Math.min(5, parseInt(u.petLv, 10) || 1));
+      var pIc = (typeof s16ArtImg === 'function') ? s16ArtImg('v3_pet_' + String(pId).padStart(2, '0') + '_lv' + pLv, 'bxh-pet-mini', 'Linh Thú', '🐉') : '';
+      return '<div class="bxh-row-pro bxh-has-pet' + (idx === 0 ? ' top1' : '') + (isMe ? ' me' : '') + (idx >= 3 ? ' bxh-mob-extra' : '') + '" data-act="openPetShowcase" data-sid="' + escapeHtml(u.id || '') + '" title="Bấm xem Tủ Kính Vinh Quang của ' + escapeHtml(u.name || u.id) + '"><span class="bxh-name-wrap">' + (medals[idx] || ('#' + (idx + 1))) + pIc + '<span>' + escapeHtml(u.name || u.id) + (isMe ? ' (BẠN)' : '') + '</span></span><span style="color:#b91c1c;white-space:nowrap;">' + escapeHtml(fmt(u)) + '</span></div>';
     }).join('') || '<div style="padding:14px;text-align:center;font-size:13.5px;color:#64748b;font-weight:800;">Chưa có dữ liệu ở bảng này — hãy là người đầu tiên ghi danh nhé!</div>';
     if (top5.length > 3) {
       rowsHtml += '<button type="button" class="btn btn-sm bxh-more-mob" data-act="bxhToggleMore">' + (S16PhaBState.bxhMobOpen ? '▲ Thu gọn Top 3' : '▼ Xem đủ Top 5') + '</button>';
@@ -88,7 +90,7 @@ function openFreeChestGuideModal_() {
     ['🟡 5. Bộ Săn Điểm 10 (Combo 3/3 >= 9.5đ)', 'Hoàn thành chuỗi điểm cao nhận thêm +1 Rương Nhiệm Vụ.'],
     ['🟡 6. Học Chung 48h (Bùa Mộc SP_MOC1)', 'Cả 2 bạn ghép đôi cùng đạt >= 8.5đ nhận +1 Rương Nhiệm Vụ.'],
     ['🟡 7. Chiến dịch Ôn thi TS10 (Khối 9)', 'Luyện đạt yêu cầu cụm đề TS10 nhận +1 Rương Nhiệm Vụ/ngày.'],
-    ['🟡 8. Hạ gục Boss Thế Giới 20.000 HP', 'MVP sát thương cao nhất nhận +2 Rương, Đòn kết liễu (Last-Hit) nhận +2 Rương (cùng 1 người nhận +4 Rương).'],
+    ['🟡 8. Phá vỡ Phong Ấn Hũ Lộc (20.000 điểm)', 'Bạn đóng góp cao nhất nhận +2 Rương, đòn phá ấn cuối cùng nhận +2 Rương (cùng 1 bạn nhận +4 Rương).'],
     ['👑 9. Rương Đại Gia (Mở 0 Chìa)', 'Tự tặng khi chi tiêu 30 ngày đạt mốc 60k / 120k / 200kV — rơi Phiếu Co-Pay giảm 40–50% & mảnh Combo!']
   ];
   var html = '<div style="font-size:13.5px;font-weight:800;color:#14532d;background:#dcfce7;border:2.5px solid #16a34a;border-radius:10px;padding:9px 11px;margin-bottom:9px;">Rương Nhiệm Vụ KHÔNG bán bằng tiền — chỉ rơi khi bạn học thật &amp; tham gia sự kiện (có thể bán nhanh +600V nếu không muốn mua Chìa)!</div>' +

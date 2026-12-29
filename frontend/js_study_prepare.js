@@ -8,7 +8,8 @@ function getQuestionsForUnit(subj, unit, part) {
 async function openPreTestOrFlashcard(unit, part) {
   if (AppState._bankPromise) { AppUI.toast('Đang nạp kho từ vựng...'); await AppState._bankPromise; }
   var subj = AppState.arenaSubj || 'vocab', mode = AppState.arenaMode || 'learn';
-  if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode() && (mode !== 'learn' || subj === 'grammar')) { showPreviewLockedNotice('Phòng Thi Tính Điểm'); return; }
+  if (subj === 'grammar') { AppUI.toast('🔒 Môn Ngữ Pháp (Grammar) đang tạm khóa để nâng cấp!'); return; }
+  if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode() && mode !== 'learn') { showPreviewLockedNotice('Phòng Thi Tính Điểm'); return; }
   var qs = getQuestionsForUnit(subj, unit, part);
   if (!qs.length) { AppUI.toast('Unit ' + unit + ' (' + subj.toUpperCase() + ') chưa có câu hỏi! Hãy vào Admin Tab 5 bấm Nạp Full Data Demo.'); return; }
   var unitPart = 'Unit ' + unit + (part > 0 ? (' - P' + part) : '');

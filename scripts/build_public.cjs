@@ -13,7 +13,7 @@ function buildPublic() {
   const out=path.join(root,'dist');fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
   for(const file of ['index.html','sandbox.html'])fs.copyFileSync(path.join(root,file),path.join(out,file));
   const assets=Object.keys(manifest).filter(name=>/^assets\/[A-Za-z0-9_-]+\.webp$/.test(name));
-  if(assets.length!==149)throw Error('Danh m\u1ee5c \u1ea3nh kh\u00f4ng \u0111\u1ee7 149 t\u1ec7p.');
+  if(assets.length<149)throw Error('Danh m\u1ee5c \u1ea3nh kh\u00f4ng \u0111\u1ee7 149 t\u1ec7p g\u1ed1c.');
   fs.mkdirSync(path.join(out,'assets'));
   for(const name of assets){
     const source=path.join(root,name);

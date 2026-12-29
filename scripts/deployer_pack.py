@@ -111,7 +111,7 @@ def copy_clipboard_windows(text, prompt_file):
 
 
 def read_version_info():
-    ver, bld = "v2.06", "BLD-S16"
+    ver, bld = "v3.01", "BLD-S16"
     vp = ROOT / "version.json"
     if vp.exists():
         try:
@@ -169,7 +169,7 @@ def build_super_prompt(ver, zip_name, zip_kb, total_files, asset_cnt):
         "- TUYỆT ĐỐI CẤM in mã nguồn dài hoặc khung code ra khung chat. Toàn bộ việc giải nén, đọc, phân tích, sửa lỗi, chạy kiểm định 9 Cổng và xuất .ZIP chạy 100% qua Python.\n"
         "- Trình bày khung chat bằng 100% tiếng Việt có dấu đầy đủ, văn bản thuần gọn rõ.\n\n"
         "BƯỚC 1 BẮT BUỘC CHẠY PYTHON NGAY LẬP TỨC TRƯỚC KHI TRẢ LỜI:\n"
-        "Dùng Python (zipfile, os, glob) giải nén tệp .zip đính kèm vào /tmp/s16_ws, đọc ngay 3 tệp: /tmp/s16_ws/01_HO_SO_BAN_GIAO_TUC_THI.md, /tmp/s16_ws/GEMINI.md và /tmp/s16_ws/docs/HANDOVER.md, đếm lại số tệp và xác nhận đã nắm 100% cấu trúc phiên bản hiện hành.\n\n"
+        "Dùng Python (zipfile, os, glob) giải nén tệp .zip đính kèm vào /tmp/s16_ws, đọc ngay 4 tệp: /tmp/s16_ws/01_HO_SO_BAN_GIAO_TUC_THI.md, /tmp/s16_ws/GEMINI.md, /tmp/s16_ws/docs/HANDOVER.md và /tmp/s16_ws/docs/S16_MASTER_DESIGN_VAULT.md, đếm lại số tệp và xác nhận đã nắm 100% cấu trúc phiên bản hiện hành.\n\n"
         "QUY CHUẨN XUẤT BÀN GIAO:\n"
         "- Quy ước phiên bản bắt buộc: bắt đầu từ v1.00; cập nhật nhỏ/vá lỗi tăng phần lẻ (v1.01, v1.02...), CHỈ tăng số lớn (v2.00, v3.00...) khi có Big Update.\n"
         "- Mọi tệp backend/*.gs, frontend/*.js/.css, scripts/*.py bắt buộc <= 420 dòng.\n"

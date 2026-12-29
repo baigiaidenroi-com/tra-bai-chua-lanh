@@ -92,7 +92,7 @@ var LivePulseMgr = (function () {
     var poolEl = document.getElementById('s16TbbPoolNum'), hpFill = document.getElementById('s16BossHpFill'), hpTxt = document.getElementById('s16BossHpTxt');
     if (poolEl && tr.pool !== undefined) poolEl.textContent = fmtGold(tr.pool) + ' VÀNG';
     if (hpFill && wb.maxHp) hpFill.style.width = Math.max(0, Math.min(100, Math.round((wb.hp * 100) / Math.max(1, wb.maxHp)))) + '%';
-    if (hpTxt) hpTxt.textContent = '🐉 Máu Boss Thế Giới #' + wb.cycle + ': ' + fmtGold(wb.hp) + '/' + fmtGold(wb.maxHp) + ' HP';
+    if (hpTxt) hpTxt.textContent = '🔥 Phong Ấn Hũ Lộc #' + wb.cycle + ': ' + fmtGold(wb.hp) + '/' + fmtGold(wb.maxHp);
 
     var lh = live.lastHit;
     if (lh && lh.ts && lh.ts > _lastTs) {

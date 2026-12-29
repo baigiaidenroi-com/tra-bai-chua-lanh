@@ -55,7 +55,7 @@ document.addEventListener('click', async function (ev) {
   if (act === 'nextWingWord') { if (typeof pickSpotlightWordFE_ === 'function') pickSpotlightWordFE_(true); renderCurrentScreen(); return; }
   if (act === 'goDash') { goScreen('dashboard'); return; }
   if (act === 'goArena') { AppState.arenaStep = 'menu'; AppState.arenaSubj = 'vocab'; goScreen('arena'); return; }
-  if (act === 'goGrammarArena') { if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { showPreviewLockedNotice('Luận Kiếm Ngữ Pháp'); return; } AppState.arenaStep = 'units'; AppState.arenaSubj = 'grammar'; AppState.arenaMode = 'test'; goScreen('arena'); return; }
+  if (act === 'goGrammarArena') { AppUI.toast('🔒 Môn Ngữ Pháp (Grammar) đang tạm khóa để nâng cấp — bạn ôn Từ Vựng, Word Form & Giới Từ nhé!'); return; }
   if (act === 'pickArenaChoice') { var pm = el.getAttribute('data-mode') || 'learn', ps = el.getAttribute('data-subj') || 'vocab'; if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode() && pm !== 'learn') { showPreviewLockedNotice('Lôi Đài Thi Tính Điểm'); return; } AppUI.closeModal(); AppState.arenaMode = pm; AppState.arenaSubj = ps; AppState.arenaStep = 'units'; goScreen('arena'); return; }
   if (act === 'scrollTop') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (act === 'arenaBack') { if (AppState.arenaSubj === 'grammar') goScreen('dashboard'); else { AppState.arenaStep = 'menu'; renderCurrentScreen(); } return; }
@@ -331,6 +331,7 @@ document.addEventListener('click', async function (ev) {
       if (rLt && rLt.status === 'ok') {
         syncGoldAndInvFromRes(rLt);
         if (AppState.pvpState) { AppState.pvpState.myTickets = (AppState.pvpState.myTickets || []).concat([{ number: nL, time: new Date().toLocaleDateString('vi-VN') }]); AppState.pvpState.lottoPool = (AppState.pvpState.lottoPool || 0) + Math.round(getRuleNum('LOTTO_COST', 1500) * 0.6); }
+        if (typeof pushLocalPersonalLog_ === 'function') pushLocalPersonalLog_('🎫 THIÊN CƠ', 'Đã chốt Phiếu Thiên Cơ số [' + nL + ']!', 'WIN');
         AppUI.toast('🎫 ' + rLt.message + ' — Vé đã hiển thị ngay phía trên!');
         if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody(); renderCurrentScreen();
       } else AppUI.toast((rLt && rLt.message) || 'Lỗi chốt số!');
@@ -385,7 +386,7 @@ document.addEventListener('pointerdown', function (ev) {
   handleVkPress_(btn.getAttribute('data-k'));
 });
 document.addEventListener('focusin', function (ev) {
-  if (!AppState.liteMode && ev.target && ev.target.classList && ev.target.classList.contains('exam-inp')) openVK(ev.target);
+  if (ev.target && ev.target.classList && ev.target.classList.contains('exam-inp')) openVK(ev.target);
 });
 document.addEventListener('keydown', function (ev) {
   if (ev.key !== 'Enter') return;

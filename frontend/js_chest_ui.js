@@ -135,7 +135,8 @@ function runNewChestAnimStage_(reqPayload, titleTxt) {
       var bx = document.getElementById('s16ChestBox'), ic = document.getElementById('s16ChestIcon'), tt = document.getElementById('s16ChestTitle'), ds = document.getElementById('s16ChestDesc'), ft = document.getElementById('s16ChestFoot');
       if (!ic || !tt) return; ic.className = '';
       if (res && res.status === 'ok') {
-        syncGoldAndInvFromRes(res); if (res.chestState && AppState.pvpState) AppState.pvpState.chestState = res.chestState;
+        syncGoldAndInvFromRes(res); if (res.chestState) { AppState.pvpState = AppState.pvpState || {}; AppState.pvpState.chestState = res.chestState; }
+        if (typeof pushLocalPersonalLog_ === 'function') pushLocalPersonalLog_('🎁 MỞ RƯƠNG', (res.rewards && res.rewards.length) ? res.rewards.join(' · ') : (res.message || 'Mở Rương nhận quà!'), 'WIN');
         var rKey = res.rarity || 'COMMON';
         var th = { COMMON: { bg: 'linear-gradient(160deg,#eff6ff,#bfdbfe)', emo: '🎁', lbl: 'NHẬN QUÀ THÀNH CÔNG!' }, RARE: { bg: 'linear-gradient(160deg,#faf5ff,#d8b4fe)', emo: '💎', lbl: '✨ ĐỒ HIẾM!' }, EPIC: { bg: 'linear-gradient(160deg,#fefce8,#facc15)', emo: '👑', lbl: '🔥 SIÊU PHẨM HOÀNG KIM!' }, LEGEND: { bg: 'linear-gradient(160deg,#fef08a,#fb923c)', emo: '👑', lbl: '💥 ĐỘC QUYỀN CHÍ TÔN!' } }[rKey] || { bg: '#fff', emo: '🎁', lbl: 'NHẬN QUÀ!' };
         if (bx) bx.style.background = th.bg;

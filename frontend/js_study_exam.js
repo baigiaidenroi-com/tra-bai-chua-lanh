@@ -100,6 +100,7 @@ async function finishFlashcard(exitType) {
     if (!res || res.status !== 'ok') { AppUI.toast((res && res.message) || 'Chưa lưu được Flashcard.'); return; }
     if (res.previewMode && !exitType) AppState.previewDoneCount = (AppState.previewDoneCount || 0) + 1;
     if (AppState.profile && res.balance !== undefined && !res.previewMode) AppState.profile.gold = res.balance;
+    if (typeof pushLocalPersonalLog_ === 'function') pushLocalPersonalLog_('📚 FLASHCARD', res.message || ('Đã ôn ' + ex.unitPart + ' (' + flippedCnt + '/' + ex.qs.length + ' thẻ)!'), 'WIN');
     if (AppState.exam === ex) { AppState.exam = null; AppState.screen = 'dashboard'; renderCurrentScreen(); } AppUI.toast(res.message || 'Đã lưu tiến độ Flashcard!');
   } catch (e) { AppUI.toast('Mạng yếu: giữ nguyên bài. Bấm lại sẽ dùng cùng mã giao dịch.'); }
   finally { ex.submitting = false; }
@@ -156,7 +157,7 @@ function renderExamScreen(root) {
   if ((inv.SP_THO3 || 0) > ex.timeBoostUsed && ex.timeBoostUsed < 2) spBtns.push('<button class="btn btn-sm btn-yellow" data-act="useTimeBoost">+' + (rl.SP_THO3_ADD_SEC || 45) + 'S (x' + ((inv.SP_THO3 || 0) - ex.timeBoostUsed) + ')</button>');
   if (!ex.isOfficial && (ex.eyeLeft > 0 || (inv.SP_THUY2 || 0) > 0)) spBtns.push('<button class="btn btn-sm btn-blue" data-act="useEye">THIÊN NHÃN' + (ex.eyeLeft > 0 ? (' (' + ex.eyeLeft + ')') : '') + '</button>');
   if (ex.isOfficial && ex.mode !== 'revenge' && ex.hasComboSave) spBtns.push('<span class="pill" style="background:#ffedd5;color:#c2410c;">GIỮ COMBO: BẬT</span>');
-  var roAttr = AppState.liteMode ? '' : ' inputmode="none"';
+  var roAttr = ' inputmode="none"';
   var inpHtml = isWF ? parts.map(function (seg, i) {
     var sp = seg.split(':'), lb = sp.length > 1 ? sp[0].replace(/[\*~]/g, '').trim() : ('TỪ ' + (i + 1));
     var ans = (sp.length > 1 ? sp[1] : sp[0]).replace(/[\*~]/g, '').trim();
@@ -180,7 +181,7 @@ function renderExamScreen(root) {
       '</div><div id="s16ExamFb"></div>' +
     '</div></div></div>';
   var firstInp = root.querySelector('.exam-inp');
-  if (firstInp) { if (AppState.liteMode) firstInp.focus(); else openVK(firstInp); }
+  if (firstInp) openVK(firstInp);
   clearExamTimer();
   _examTimerId = setInterval(function () {
     var cur = AppState.exam; if (!cur || cur.finished) return;
@@ -315,7 +316,7 @@ async function submitExamPayloadToServer(payload) {
         secStatus: res.secStatus || 'OK', secLabel: res.secLabel || 'Hợp lệ', errors: (payload.errorEntries || []).join(';;'), anXa: false
       });
     }
-    if (AppState.exam === _snapEx) {
+    if (AppState.exam === _snapEx && AppState.screen === 'exam') {
       if (!AppState.exam) AppState.exam = { details: [], unitPart: payload.unitPart || 'Sổ Đen', subj: payload.subject || 'revenge', qs: [] };
       AppState.exam.serverRes = res; AppState.screen = 'result'; renderCurrentScreen();
     }
@@ -353,7 +354,7 @@ function renderResultScreen(root) {
       '<button class="btn btn-dark" style="width:100%;" data-act="goDash">🏠 VỀ SẢNH CHÍNH</button>' +
     '</div></div></div>';
 }
-function openVK(inp) { if (AppState.liteMode) return; AppState.activeVKInput = inp; var p = document.getElementById('s16VK'); if (p) p.classList.add('open'); }
+function openVK(inp) { AppState.activeVKInput = inp; var p = document.getElementById('s16VK'); if (p) p.classList.add('open'); }
 function closeVK() { AppState.activeVKInput = null; var p = document.getElementById('s16VK'); if (p) p.classList.remove('open'); }
 function maskHintFE(raw) {
   var w = String(raw || '').replace(/[\*~]/g, '').split('(')[0].split('/')[0].trim();

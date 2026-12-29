@@ -683,10 +683,12 @@ async function main() {
 
     async function waitForApiAfter(apiIndexBefore, timeoutMs = 20000) {
       const t0 = Date.now();
+      const isBg = x => /livePulse|heartbeat|telemetryAction/i.test(String((x && x.label) || ''));
       while (Date.now() - t0 < timeoutMs) {
         if (CTRL.abortRequested) throw new Error('__USER_ABORT__');
-      if (CTRL.jumpFilterNow) throw new Error('__JUMP_FILTER__');
-        if (API_LOGS.length > apiIndexBefore && IN_FLIGHT_APIS === 0) { await sleep(260); return true; }
+        if (CTRL.jumpFilterNow) throw new Error('__JUMP_FILTER__');
+        const hasReal = API_LOGS.slice(apiIndexBefore).some(x => !isBg(x));
+        if (hasReal && IN_FLIGHT_APIS === 0) { await sleep(280); return true; }
         await sleep(180);
       }
       return API_LOGS.length > apiIndexBefore;

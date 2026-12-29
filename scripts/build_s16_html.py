@@ -30,6 +30,7 @@ JS_ORDER = [
     'js_market_showcase.js',
     'js_market_pvp.js',
     'js_ui_hk2.js',
+    'js_pet_sanctuary.js',
     'js_roi_and_hud.js',
     'js_v9_charter_live.js',
     'js_ui_pha_b.js',
@@ -89,7 +90,7 @@ def compile_html(frontend_dir, out_path, env_mode='SANDBOX', api_url=''):
     if not api_url:
         raise ValueError('Thieu api_url: bat buoc doc tu build-config.json (khong dung URL cung)!')
     css = open(os.path.join(frontend_dir, 'css_theme.css'), encoding='utf-8').read()
-    for extra_css in ('css_v15_addons.css', 'css_v16_pro.css', 'css_v2_design_system.css', 'css_v2_market_chest.css', 'css_v2_study_pro.css', 'css_v2_polish_global.css'):
+    for extra_css in ('css_v15_addons.css', 'css_v16_pro.css', 'css_v2_design_system.css', 'css_v2_market_chest.css', 'css_v2_study_pro.css', 'css_v2_polish_global.css', 'css_v2_tbb_chest_pro.css', 'css_v2_dot4_study_parent.css', 'css_v3_pet_sanctuary.css'):
         ecp = os.path.join(frontend_dir, extra_css)
         if os.path.exists(ecp):
             css = css + '\n' + open(ecp, encoding='utf-8').read()
@@ -112,6 +113,9 @@ def compile_html(frontend_dir, out_path, env_mode='SANDBOX', api_url=''):
         '<meta charset="UTF-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<title>TRẢ BÀI CHỮA LÀNH S16 — MR. TIẾN</title>\n'
+        '<link rel="preconnect" href="https://fonts.googleapis.com">'
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+        '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet">\n'
         '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>\n'
         '<style>\n' + css + '\n</style>\n</head>\n<body>\n'
         '<div id="s16Toast" class="toast-bar"></div>\n'

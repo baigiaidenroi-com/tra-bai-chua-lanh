@@ -107,6 +107,9 @@ var Ledger = (function () {
         description: 'Điểm danh ngày mới (' + today + ')', deltaGold: reward
       });
       stuSh.getRange(found.row, S.LAST_ATTEND + 1).setValue("'" + today); try { CacheService.getScriptCache().put(aKey, '1', 21600); } catch (e) {}
+      if (!res.duplicate && res.delta > 0 && typeof PvPS16 !== 'undefined') {
+        try { PvPS16.appendEvent(gSS, 'PERSONAL_LOG', 'SYS', sid, 'CONG_KHAI', 'DONE', Date.now() + 72 * 3600000, { kind: 'WIN', tag: '🎉 ĐIỂM DANH', txt: 'Đăng nhập ngày mới nhận +' + res.delta.toLocaleString('vi-VN') + 'V!' }); } catch (ePl) {}
+      }
       return { awarded: (!res.duplicate && res.delta > 0), amount: res.delta || 0, balance: res.balance };
     }, 10000);
   }

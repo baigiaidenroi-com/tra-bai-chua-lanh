@@ -79,11 +79,12 @@ function renderShowcaseCardHtml_(it, isSel, isPrev) {
     : '<button type="button" class="btn btn-sm ' + (it.poor ? 'btn-disabled' : (it.btnCls || 'btn-purple')) + ' mkt-qbuy-btn" ' + (it.lockVip ? 'disabled' : it.actAttr) + '>' + (it.lockVip ? '🔒' : '🛒') + '</button>';
 
   var cleanName = String(it.name || '').replace(/^[^\w\u00C0-\u1EF9]+\s*/, '');
-  return '<div class="mkt-sc-card ' + it.rar.cls + (isSel ? ' sel' : '') + (justBought ? ' mkt-buy-flash' : '') + '" data-act="mktSelectCard" data-id="' + escapeHtml(it.id) + '">' +
+  var fsBar = it.usedFlash ? ('<div class="mkt-fire-bar"><div class="mkt-fire-fill" style="width:' + (68 + (String(it.id).charCodeAt(0) % 24)) + '%;"></div><span>🔥 ĐANG CHÁY HÀNG</span></div>') : '';
+  return '<div class="mkt-sc-card ' + it.rar.cls + (it.usedFlash ? ' flash-fire-card' : '') + (isSel ? ' sel' : '') + (justBought ? ' mkt-buy-flash' : '') + '" data-act="mktSelectCard" data-id="' + escapeHtml(it.id) + '">' +
     '<div>' +
       '<div class="mkt-sc-top"><span class="' + it.rar.badgeCls + '">' + escapeHtml(it.rar.label) + '</span>' + rightTag + '</div>' +
       '<div class="mkt-sc-art">' + renderMarketArtworkImg_(it.id, 'mkt-sc-img') + '</div>' +
-      '<div class="mkt-sc-name" title="' + escapeHtml(it.name) + '">' + escapeHtml(cleanName || it.name) + '</div>' +
+      '<div class="mkt-sc-name" title="' + escapeHtml(it.name) + '">' + escapeHtml(cleanName || it.name) + '</div>' + fsBar +
     '</div>' +
     '<div class="mkt-sc-foot"><div class="mkt-sc-price">' + priceStr + '</div>' + buyBtn + '</div>' +
   '</div>';

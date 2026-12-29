@@ -97,8 +97,9 @@ function renderParentScreen(root) {
       return '<div style="font-size:12px;padding:3px 0;border-bottom:1px dashed #f1f5f9;">' + (i + 1) + '. <b>[' + e.subj + '] ' + escapeHtml(e.vn) + ':</b> <span style="color:#dc2626;text-decoration:line-through;">' + escapeHtml(e.typed) + '</span> =&gt; <b style="color:#16a34a;">' + escapeHtml(e.en) + '</b></div>';
     }).join('') : '<div style="font-size:12px;color:#64748b;font-style:italic;">Chưa ghi nhận lỗi sai ở Unit ' + u + '.</div>';
     var submitBar = (!ticked && errs.length > 0)
-      ? '<div style="margin-top:10px;padding-top:8px;border-top:2px dashed #fdba74;"><button class="btn btn-red" style="width:100%;background:#ea580c;font-size:13px;" data-act="openStuPen" data-u="' + u + '">NỘP BÀI VIẾT PHẠT UNIT ' + u + ' (' + errs.length + ' TỪ — AI TỰ CHẤM)</button></div>'
-      : (ticked ? '<div style="margin-top:8px;font-size:12px;font-weight:900;color:#16a34a;">✓ Đã hoàn thành &amp; được nghiệm thu viết phạt Unit ' + u + '!</div>' : '');
+      ? '<div style="margin-top:10px;padding-top:8px;border-top:2px dashed #fdba74;"><button class="btn btn-red" style="width:100%;background:#ea580c;font-size:13.5px;" data-act="openStuPen" data-u="' + u + '">📸 CHỤP / TẢI ẢNH CHÉP PHẠT UNIT ' + u + ' (' + errs.length + ' TỪ — AI TỰ CHẤM)</button></div>'
+      : (ticked ? '<div style="margin-top:8px;font-size:12.5px;font-weight:900;color:#16a34a;">✓ Đã hoàn thành &amp; AI tự tick nghiệm thu viết phạt Unit ' + u + '!</div>'
+        : '<div style="margin-top:8px;"><button class="btn btn-sm" style="background:#FFF7ED;color:#C2410C;border-color:#FDBA74;width:100%;" data-act="openStuPen" data-u="' + u + '">📸 NỘP ẢNH CHÉP PHẠT UNIT ' + u + ' (AI TỰ CHẤM)</button></div>');
     penaltyCards += '<div style="background:#fff;border:2.5px solid ' + (ticked ? '#16a34a' : (errs.length ? '#ea580c' : '#fcd34d')) + ';border-radius:10px;padding:12px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><b style="font-size:14px;">UNIT ' + u + (u < semStart ? ' (HK1 / Test)' : '') + ':</b>' + stBadge + '</div>' + missWarn + errLines + submitBar + '</div>';
   });
 
@@ -125,6 +126,15 @@ function renderParentScreen(root) {
     return '<tr><td style="text-align:left;"><b>' + escapeHtml(lg.unit) + '</b> ' + (idx === 0 ? '<span class="pill" style="background:#facc15;font-size:9px;">NEW</span>' : '') + '<br>' + tag + ' <small style="color:var(--blue);font-weight:900;">' + escapeHtml(lg.subj.toUpperCase()) + '</small><br><button class="btn btn-sm btn-blue" style="margin-top:4px;padding:3px 8px;font-size:10px;" data-act="viewParentLog" data-idx="' + idx + '">XEM BÁO CÁO</button></td>' +
       '<td style="font-size:11px;">' + escapeHtml(lg.time || 'Không rõ') + '</td><td><b>Lần ' + lg.att + '</b></td><td style="font-size:11px;">' + durTxt + '</td><td style="color:' + (lg.score >= 8 ? '#16a34a' : '#dc2626') + ';font-weight:900;font-size:14px;">' + lg.score + '</td><td style="color:#16a34a;font-weight:900;">' + lg.c + '</td><td style="color:#dc2626;font-weight:900;">' + lg.w + '</td></tr>';
   }).join('') || '<tr><td colspan="7" style="padding:16px;">Chưa có dữ liệu bài kiểm tra nào.</td></tr>';
+  var mobLogCards = logs.map(function (lg, idx) {
+    var tag = lg.act === 'REVENGE' ? '<span class="pill" style="background:#111;color:#fff;font-size:10.5px;">PHỤC THÙ</span>' : (lg.act === 'TEST_L1' ? '<span class="pill" style="background:#ef4444;color:#fff;font-size:10.5px;">THI CHUẨN</span>' : '<span class="pill" style="background:#facc15;font-size:10.5px;">' + escapeHtml(lg.act) + '</span>');
+    var durTxt = Math.floor((lg.sec || 0) / 60) + 'p ' + ((lg.sec || 0) % 60) + 's';
+    return '<div class="parent-log-card">' +
+      '<div class="plog-top"><div><b>' + escapeHtml(lg.unit) + '</b> ' + (idx === 0 ? '<span class="pill" style="background:#facc15;font-size:9.5px;">NEW</span>' : '') + ' ' + tag + ' <span style="color:var(--blue);font-weight:900;font-size:12px;">' + escapeHtml(lg.subj.toUpperCase()) + '</span></div>' +
+      '<b class="plog-score" style="color:' + (lg.score >= 8 ? '#15803d' : '#dc2626') + ';">' + lg.score + 'đ</b></div>' +
+      '<div class="plog-meta"><span>🕒 ' + escapeHtml(lg.time || 'Không rõ') + '</span><span>Lần ' + lg.att + ' · ' + durTxt + '</span><span>Đúng <b style="color:#15803d;">' + lg.c + '</b> · Sai <b style="color:#dc2626;">' + lg.w + '</b></span></div>' +
+      '<button class="btn btn-sm btn-blue" style="width:100%;margin-top:6px;" data-act="viewParentLog" data-idx="' + idx + '">📄 XEM CHI TIẾT BÁO CÁO</button></div>';
+  }).join('') || '<div style="padding:14px;text-align:center;color:var(--muted);font-weight:700;">Chưa có dữ liệu bài kiểm tra nào.</div>';
   var moreBtn = logs.length < AppState.totalLogs ? '<button class="btn btn-sm btn-blue" style="width:100%;margin-top:8px;" data-act="loadMoreLogs">MỞ RỘNG TOÀN BỘ LỊCH SỬ (' + logs.length + '/' + AppState.totalLogs + ' BÀI)</button>' : '';
 
   root.innerHTML = buildImpersonateBarHtml() +
@@ -152,15 +162,16 @@ function renderParentScreen(root) {
             '<button class="btn btn-sm ' + (_activeChartTab === 'radar' ? 'btn-blue' : '') + '" data-act="swChart" data-val="radar">2. RADAR SO VỚI LỚP</button>' +
             '<button class="btn btn-sm ' + (_activeChartTab === 'line' ? 'btn-blue' : '') + '" data-act="swChart" data-val="line">3. TÍCH LŨY 7 NGÀY</button>' +
           '</div><div style="position:relative;width:100%;height:260px;"><canvas id="s16SingleChart"></canvas></div></div>' +
-        '<div class="neo-card" style="background:#fffbeb;border:2.5px dashed #b45309;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;"><b style="font-size:14px;color:#b45309;">SỔ TAY VIẾT PHẠT &amp; KHẮC PHỤC LỖI (TỪ UNIT ' + startU + ' ĐẾN UNIT ' + tgtU + ')</b>' + (semStart > 1 ? '<button class="btn btn-sm" data-act="toggleHk1Pen">' + (AppState.showHk1Penalty ? 'ẨN HK1 (U1-U6)' : 'XEM CẢ HK1 (U1-U6)') + '</button>' : '') + '</div>' + penaltyCards + '</div>' +
+        '<div class="neo-card" style="background:#fffbeb;border:2.5px dashed #b45309;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;"><b style="font-size:14.5px;color:#b45309;">📸 SỔ TAY VIẾT PHẠT &amp; AI TỰ CHẤM (UNIT ' + startU + ' – UNIT ' + tgtU + ')</b><div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm btn-red" style="background:#ea580c;" data-act="openStuPen" data-u="' + tgtU + '">📸 NỘP ẢNH VIẾT PHẠT (AI CHẤM)</button>' + (semStart > 1 ? '<button class="btn btn-sm" data-act="toggleHk1Pen">' + (AppState.showHk1Penalty ? 'ẨN HK1' : 'XEM HK1') + '</button>' : '') + '</div></div>' + penaltyCards + '</div>' +
         '<div class="neo-card"><div style="font-weight:900;font-size:14px;margin-bottom:6px;">SAO KÊ THỜI GIAN TƯƠNG TÁC (14 NGÀY GẦN NHẤT)</div><div style="font-size:13px;font-weight:800;margin-bottom:8px;">Tổng thời lượng: <b style="color:#dc2626;">' + totMins + ' PHÚT</b> (Trung bình: ' + avgMins + ' phút/ngày)</div><ul style="margin:0;padding-left:18px;max-height:220px;overflow-y:auto;">' + saoKeList + '</ul></div>' +
         '<div class="grid-3" style="margin-bottom:12px;">' +
           '<div class="neo-card" style="margin:0;background:' + (missDlCnt ? '#fffbeb;border-color:#d97706;' : '#f0fdf4;border-color:#16a34a;') + 'font-size:12px;font-weight:900;">' + (missDlCnt ? ('TRỄ TIẾN ĐỘ: Đang nợ ' + missDlCnt + ' bài Deadline!') : 'TIẾN ĐỘ: Đã nộp đủ bài tập!') + '</div>' +
           '<div class="neo-card" style="margin:0;background:' + (cheat7d ? '#fef2f2;border-color:#dc2626;' : '#f0fdf4;border-color:#16a34a;') + 'font-size:12px;font-weight:900;">' + (cheat7d ? ('AN NINH: ' + cheat7d + ' cảnh báo 7 ngày qua!') : 'AN NINH: Trung thực tuyệt đối!') + '</div>' +
           '<div class="neo-card" style="margin:0;background:' + (bbCnt >= 5 ? '#fff7ed;border-color:#ea580c;' : '#f0fdf4;border-color:#16a34a;') + 'font-size:12px;font-weight:900;">' + (bbCnt >= 5 ? ('SỔ ĐEN: Đang tồn ' + bbCnt + ' từ chưa Phục Thù!') : ('SỔ ĐEN: Sạch sẽ (' + bbCnt + ' từ).')) + '</div>' +
         '</div>' +
-        '<div class="neo-card"><div style="font-weight:900;font-size:14px;color:var(--blue);margin-bottom:8px;">NHẬT KÝ HỌC TẬP + KIỂM TRA + PHỤC THÙ HÌNH BỘ (' + AppState.totalLogs + ' BÀI)</div>' +
-          '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Nhiệm vụ</th><th>Làm bài lúc</th><th>Lần Thi</th><th>T.Gian</th><th>Điểm</th><th>Đúng</th><th>Sai</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' + moreBtn + '</div>' +
+        '<div class="neo-card"><div style="font-weight:900;font-size:14.5px;color:var(--blue);margin-bottom:8px;">NHẬT KÝ HỌC TẬP + KIỂM TRA + PHỤC THÙ HÌNH BỘ (' + AppState.totalLogs + ' BÀI)</div>' +
+          '<div class="tbl-wrap parent-log-pc"><table class="s16-tbl"><thead><tr><th>Nhiệm vụ</th><th>Làm bài lúc</th><th>Lần Thi</th><th>T.Gian</th><th>Điểm</th><th>Đúng</th><th>Sai</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+          '<div class="parent-log-mob">' + mobLogCards + '</div>' + moreBtn + '</div>' +
       '</div></div>';
 
   setTimeout(function () { drawParentCharts_(vst); }, 60);

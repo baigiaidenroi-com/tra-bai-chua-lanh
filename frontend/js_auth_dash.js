@@ -77,8 +77,9 @@ function renderLoginScreen(root) {
       '<div class="ticker-bar"><div class="ticker-inner">Đang hóng hớt tin tức thị phi từ Hoàng Cung... Chúc các sĩ tử Học Kỳ 2 học thật mượt, đạt trọn 10 điểm!</div></div>' +
       '<div class="royal-header">' +
         '<div><div style="font-size:18px;font-weight:900;line-height:1.1;">TRẢ BÀI CHỮA LÀNH</div><div style="font-size:11px;font-weight:800;color:#b91c1c;font-style:italic;">Dò từ không quạu, Gia đạo bình an</div></div>' +
-        '<div style="display:flex;gap:5px;align-items:center;">' +
+        '<div style="display:flex;gap:6px;align-items:center;flex-wrap:nowrap;">' +
           '<button class="btn btn-sm ' + (AppState.liteMode ? 'btn-green' : '') + '" data-act="toggleLite">' + (AppState.liteMode ? 'MÁY YẾU: BẬT' : 'MÁY YẾU') + '</button>' +
+          '<span class="login-ver-pill" data-act="toggleSbBtn" title="Khu vực Giáo viên">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span>' +
         '</div></div>' +
       (typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '') + '<div class="royal-body">' + zaloTip + storageTip +
         '<div class="thanhchi-hero">' + (typeof s16ArtImg === 'function' ? s16ArtImg('banner_thanhchi', 'thanhchi-img', 'Thánh Chỉ Khai Điện', '📜') : '') +
@@ -89,9 +90,8 @@ function renderLoginScreen(root) {
         '<div class="pet-grid">' + petsHtml + '</div>' +
         '<div class="login-pet-status' + (AppState.petName ? ' picked' : '') + '">' + (AppState.petName ? ('<div style="display:inline-flex;align-items:center;gap:8px;justify-content:center;">' + (typeof s16ArtImg === 'function' && AppState.petImg ? s16ArtImg(AppState.petImg, 'ev-mini-ic', AppState.petName, AppState.petIcon) : escapeHtml(AppState.petIcon)) + '<span>Đã chọn: <b>' + escapeHtml(AppState.petName) + '</b></span></div>') : 'Chạm vào 1 chân dung Linh Vệ Sĩ bên trên') + '</div>' +
         '<div style="border-top:1px dashed var(--ds-border-strong);padding-top:10px;text-align:center;font-weight:900;font-size:13.5px;color:#991B1B;margin-bottom:7px;">3. NHẬP MÃ HỌC SINH VÀO SẢNH</div>' +
-        '<div class="login-submit-row" style="grid-template-columns:1fr;"><input id="s16LoginId" class="inp" style="text-align:center;text-transform:uppercase;" placeholder="Nhập Mã HS (VD: 91, 92...)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
-        '<button id="s16BtnLogin" class="btn btn-red" style="width:100%;" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button></div>' +
-        '<div style="text-align:center;margin-top:8px;font-size:12px;font-weight:800;color:var(--ds-ink-sub);"><span data-act="toggleSbBtn" style="cursor:pointer;padding:2px 8px;" title="Khu vực Giáo viên">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div>' +
+        '<div class="login-submit-row login-one-row"><input id="s16LoginId" class="inp" placeholder="Nhập Mã HS (VD: 91, 92...)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
+        '<button id="s16BtnLogin" class="btn btn-red" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button></div>' +
       '</div></div>';
 }
 function openApiUrlModal() {
@@ -231,7 +231,10 @@ function renderDashboardScreen(root) {
   var isPrev = (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode());
   var p = AppState.profile || { gold: 0, blackbook: { errors: [] }, inventory: {}, memoryBox: { vocab: [], prep: [], wordform: [] } };
   var pv = AppState.pvpState || {}, bf = pv.activeBuffs || {}, dc = AppState.dashboardCache || {};
-  var avHtml = (typeof s16PetAvatarHtml === 'function') ? s16PetAvatarHtml(bf.prankPet, 'dash-pet-medallion') : ('<span style="font-size:28px;">' + escapeHtml((bf.prankPet && bf.prankPet.icon) || AppState.petIcon) + '</span>');
+  var psTop = (p.inventory && p.inventory._pets) || null, topPetLv = (psTop && psTop.m && psTop.o && psTop.o[String(psTop.m)]) ? parseInt(psTop.o[String(psTop.m)], 10) : 1;
+  var topPetMeta = (psTop && psTop.m && typeof PETS_S16 !== 'undefined') ? PETS_S16[(parseInt(psTop.m, 10) || 1) - 1] : null;
+  var rawAv = (typeof s16PetAvatarHtml === 'function') ? s16PetAvatarHtml(bf.prankPet, 'dash-pet-medallion') : ('<span style="font-size:28px;">' + escapeHtml((bf.prankPet && bf.prankPet.icon) || AppState.petIcon) + '</span>');
+  var avHtml = isPrev ? rawAv : ('<button type="button" class="dash-pet-btn" data-act="openPetSanctuary" title="Mở Thánh Điện 24 Linh Vệ Sĩ 3D (Lv1→Lv5)">' + rawAv + '<span class="dash-pet-lv-tag">Lv' + topPetLv + '</span></button>');
   var vipD = (typeof getClientVipInfo === 'function') ? getClientVipInfo() : { active: false };
   var myNick = (p.inventory && p.inventory._nickname && (parseInt(p.inventory._nickExp, 10) || 0) > Date.now()) ? (' [' + p.inventory._nickname + ']') : '';
   var elixExp = (p.farmState && (parseInt(p.farmState.elixirUntil, 10) || 0) > Date.now()) ? parseInt(p.farmState.elixirUntil, 10) : 0;
@@ -242,7 +245,7 @@ function renderDashboardScreen(root) {
   var peaceTag = (bf.peaceShield && bf.peaceShield.hp > 0 && bf.peaceShield.expMs > Date.now()) ? ('<span class="pill buff-chiu-chiu buff-pill-vltk" data-exp="' + bf.peaceShield.expMs + '" style="background:#0369a1;color:#fff;">' + bIc(pTierIc) + '<span>BÌNH AN ' + bf.peaceShield.hp + '/' + bf.peaceShield.maxHp + ' · <b class="s16-cd">' + fCd(bf.peaceShield.expMs) + '</b></span></span>') : '';
   var hardTag = (bf.hardProtectUntil && bf.hardProtectUntil > Date.now()) ? ('<span class="pill buff-chiu-chiu buff-pill-vltk" data-exp="' + bf.hardProtectUntil + '" style="background:#b45309;color:#fef08a;">' + bIc('buff_hard_protect') + '<span>HỘ PHÁP 100% · <b class="s16-cd">' + fCd(bf.hardProtectUntil) + '</b></span></span>') : '';
   var ref7Tag = (bf.reflect7dUntil && bf.reflect7dUntil > Date.now()) ? ('<span class="pill buff-chiu-chiu buff-pill-vltk" data-exp="' + bf.reflect7dUntil + '" style="background:#6d28d9;color:#fef08a;">' + bIc('it_sp_reflect7d') + '<span>PHẢN CHẤN · <b class="s16-cd">' + fCd(bf.reflect7dUntil) + '</b></span></span>') : '';
-  var petSub = (bf.prankPet && bf.prankPet.title) ? ('Đang bị hóa phép: ' + bf.prankPet.title) : ('Tùy tùng: ' + AppState.petName);
+  var petSub = (bf.prankPet && bf.prankPet.title) ? ('Đang bị hóa phép: ' + bf.prankPet.title) : (((topPetMeta && topPetMeta.name) || AppState.petName) + ' · Lv' + topPetLv);
 
   var bbCnt = isPrev ? 0 : ((p.blackbook && p.blackbook.errors) ? p.blackbook.errors.length : 0);
   var baloCnt = isPrev ? 0 : countBaloItems(p.inventory);
@@ -258,8 +261,9 @@ function renderDashboardScreen(root) {
   var tkLine1 = isPrev ? '🚀 CHẾ ĐỘ KHỞI ĐỘNG APP MỚI — Học sinh vào Tàng Kinh Các học Flashcard, lưu ❤️ Hộp Ký Ức & tham quan giao diện mới trước ngày Khai Trương!' : (thArr.length ? thArr.join('   ❖   ') : '📚 TOP TỬ HUYỆT TOÀN LỚP: Chưa có từ sai nào — giữ vững phong độ 10 điểm nhé!');
   var allSh = (pv.tickerMsgs || []).slice(-10).reverse(), shRow1 = [], shRow2 = [];
   allSh.forEach(function (m, i) { (i % 2 === 0 ? shRow1 : shRow2).push('📣 ✨ [' + m.senderName + ']: ' + m.msg + ' ✨'); });
-  var vipTickerHtml = isPrev ? '' : ((shRow1.length ? '<div class="ticker-vip-row"><div class="ticker-vip-inner">' + escapeHtml(shRow1.join('   ✦   ')) + '</div></div>' : '') +
-    (shRow2.length ? '<div class="ticker-vip-row row-alt"><div class="ticker-vip-inner">' + escapeHtml(shRow2.join('   ✦   ')) + '</div></div>' : ''));
+  var fsTickerHtml = (!isPrev && typeof renderFlashSaleTickerHtml_ === 'function') ? renderFlashSaleTickerHtml_() : '';
+  var vipTickerHtml = fsTickerHtml + (isPrev ? '' : ((shRow1.length ? '<div class="ticker-vip-row"><div class="ticker-vip-inner">' + escapeHtml(shRow1.join('   ✦   ')) + '</div></div>' : '') +
+    (shRow2.length ? '<div class="ticker-vip-row row-alt"><div class="ticker-vip-inner">' + escapeHtml(shRow2.join('   ✦   ')) + '</div></div>' : '')));
 
   var allStu = (AppState.students || []).filter(function (s) { return s.id !== 'T11' && s.status !== 'PAUSED'; }).slice().sort(function (a, b) { return b.gold - a.gold; });
   var top5 = allStu.length ? allStu.slice(0, 5) : (dc.topGold || []);
@@ -333,7 +337,6 @@ function renderDashboardScreen(root) {
       '<div class="royal-header dash-header">' +
         '<div class="dash-brand-col">' + avHtml + '<div style="min-width:0;flex:1;"><div style="font-size:clamp(14px,3.8vw,16px);font-weight:900;color:var(--ds-ink);line-height:1.2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>TRẢ BÀI CHỮA LÀNH</span><span style="font-size:10.5px;font-weight:900;background:#141210;color:#FACC15;padding:1px 6px;border-radius:6px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div><div style="font-size:12.5px;font-weight:800;color:var(--ds-ink-sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><b style="color:#991B1B;">' + escapeHtml(AppState.studentName + myNick) + '</b> (' + escapeHtml(AppState.studentId) + ') · ' + escapeHtml(petSub) + '</div>' + buffsHtml + '</div></div>' +
         '<div class="dash-action-dock">' +
-          '<button class="btn btn-sm dock-btn" data-act="goParent" title="Cổng Phụ Huynh — Học Bạ & Sổ Viết Phạt">' + dockIc('ic_ph', '🎓') + '<span class="dock-lbl">PH</span></button>' +
           '<button id="s16TopBaloBtn" class="btn btn-sm dock-btn dock-bag' + ((typeof BaloVltkState !== 'undefined' && BaloVltkState.justBoughtId) ? ' balo-pulse' : '') + '" data-act="openBalo" title="Túi Đồ Hành Trang: ' + baloCnt + ' món · ' + chestCnt + ' Rương">' + dockIc('ic_balo', '🎒') + '<span class="dock-lbl">TÚI ĐỒ</span>' + (chestCnt ? '<span class="dock-chest-dot">' + chestCnt + '</span>' : '') + '</button>' +
           '<button class="btn btn-sm dock-btn" data-act="openMail" title="Hòm Thư Bí Mật">' + dockIc('ic_mail', '✉️') + '<span class="dock-lbl">THƯ</span>' + (unreadMail ? '<span class="dock-badge">' + unreadMail + '</span>' : '') + '</button>' +
           '<button class="btn btn-sm dock-btn" data-act="openSettings" title="Cài Đặt, Máy Yếu, Báo Lỗi & Hiến Chương">' + dockIc('ic_lite', '⚙️') + '<span class="dock-lbl">CÀI ĐẶT</span></button>' +

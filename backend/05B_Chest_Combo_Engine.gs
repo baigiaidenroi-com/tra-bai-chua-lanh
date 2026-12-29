@@ -124,8 +124,10 @@ var ChestS16 = (function () {
     var bi0 = (typeof BossWorldChestS16 !== 'undefined') ? BossWorldChestS16.getChestBagInfo(inv, vipT0, rules) : { used: parseInt(inv._cQuest, 10) || 0, cap: 5 };
     var bagUsed = bi0.used, qCap = bi0.cap, msgs = [], changed = false;
     var giveQuest = function (reason) {
-      if (bagUsed < qCap) { addInv_(inv, '_cQuest', 1); bagUsed++; changed = true; msgs.push('🟡 +1 Rương Nhiệm Vụ (' + reason + ')!'); }
-      else msgs.push('⚠️ Kho Rương đầy (' + bagUsed + '/' + qCap + ') — mở bớt hoặc mở rộng Kho Rương!');
+      if (bagUsed < qCap) {
+        addInv_(inv, '_cQuest', 1); bagUsed++; changed = true; msgs.push('🟡 +1 Rương Nhiệm Vụ (' + reason + ')!');
+        try { PvPS16.appendEvent(gSS, 'PERSONAL_LOG', 'SYS', sid, 'CONG_KHAI', 'DONE', Date.now() + 72 * 3600000, { kind: 'WIN', tag: '🎁 NHẬN RƯƠNG', txt: '+1 🟡 Rương Nhiệm Vụ (' + reason + ')!' }); } catch (ePl) {}
+      } else msgs.push('⚠️ Kho Rương đầy (' + bagUsed + '/' + qCap + ') — mở bớt hoặc mở rộng Kho Rương!');
     };
     if (tr.day !== todayC) {
       tr.streak = (tr.day === yestC) ? ((parseInt(tr.streak, 10) || 0) + 1) : 1; tr.day = todayC; changed = true;

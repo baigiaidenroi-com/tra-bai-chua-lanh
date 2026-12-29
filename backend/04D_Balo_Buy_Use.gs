@@ -171,6 +171,8 @@ var BaloShopS16 = (function () {
         out.push({ kind: 'GIFT', time: e.timeStr, remH: remH, tag: String(e.payload.msg || '🎁 QUÀ TẶNG').slice(0, 26), txt: String(e.payload.reply || '') });
       } else if (e.target === sid && e.type === 'CRAFT_COMBO') {
         out.push({ kind: 'WIN', time: e.timeStr, remH: remH, tag: '🔥 RÈN SIÊU COMBO', txt: 'Đã ghép [' + (e.payload.craftedName || e.payload.craftedId) + '] từ ' + (e.payload.consumed || []).join(' + ') });
+      } else if (e.target === sid && e.type === 'PERSONAL_LOG') {
+        out.push({ kind: e.payload.kind || 'WIN', time: e.timeStr, remH: remH, tag: e.payload.tag || '✨ HOẠT ĐỘNG', txt: e.payload.txt || '' });
       } else if (e.target === sid && e.type === 'PVP_ALERT') {
         out.push({ kind: e.payload.kind === 'WIN' ? 'WIN' : 'SOS', time: e.timeStr, remH: remH, tag: e.payload.title || '⚡ THÔNG BÁO', txt: e.payload.body || '' });
       }

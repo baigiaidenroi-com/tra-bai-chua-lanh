@@ -179,6 +179,9 @@ var Ts10S16 = (function () {
             chestAwarded = true;
           }
         }
+        if ((goldDelta > 0 || chestAwarded) && typeof PvPS16 !== 'undefined') {
+          try { PvPS16.appendEvent(gSS, 'PERSONAL_LOG', 'SYS', sid, 'CONG_KHAI', 'DONE', Date.now() + 72 * 3600000, { kind: 'WIN', tag: '🎯 ÔN THI TS10', txt: 'Hoàn thành CĐ' + topic + ' (' + pct + '%): +' + goldDelta.toLocaleString('vi-VN') + 'V' + (chestAwarded ? ' + 1 🟡 Rương Nhiệm Vụ!' : '!') }); } catch (ePl) {}
+        }
       }
       writeInv_(stuSh, f.row, sid, inv);
 

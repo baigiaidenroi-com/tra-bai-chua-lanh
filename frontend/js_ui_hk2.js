@@ -97,25 +97,61 @@ function renderTuBaoBonHtml() {
   var hpPct = Math.round((wb.hp / Math.max(1, wb.maxHp)) * 100), collapsed = !!AppState.tbbCollapsed;
   var endNote = wb.cycleEndMs ? (' · Hạn 14N: <b class="s16-cd">' + fmtCountdownFE_(wb.cycleEndMs) + '</b>') : '';
   var head = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:' + (collapsed ? '0' : '8px') + ';">' +
-    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-size:16px;">🏺 TỤ BẢO BỒN LIVE</b><span class="pill" style="background:#dc2626;color:#fef08a;">' + tierNm + '</span><span class="pill" style="background:#16a34a;color:#fff;">● LIVE 0.2s</span></div>' +
+    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-size:16px;">🏺 TỤ BẢO BỒN HOÀNG GIA</b><button type="button" class="pill tbb-lv-pill-btn" data-act="openTbbTierGuide" title="Bấm xem chú thích 5 Cấp Tụ Bảo Bồn">' + tierNm + ' ⓘ</button></div>' +
     '<div style="display:flex;gap:5px;"><button id="s16TbbLogBtn" class="btn btn-sm" style="background:#fff;" data-act="openTreasuryLog">📜 SỔ KÊ KHAI LỘC KHỐ</button><button class="btn btn-sm btn-dark" data-act="toggleTbb">' + (collapsed ? 'MỞ RỘNG' : 'THU GỌN') + '</button></div></div>';
-  if (collapsed) return '<div class="tbb-card">' + head + '<div style="font-size:14px;font-weight:900;color:#b91c1c;margin-top:4px;">Tổng Ngân Khố: ' + fmtGold(pool) + 'V · Boss #' + wb.cycle + ': ' + fmtGold(wb.hp) + '/' + fmtGold(wb.maxHp) + ' HP</div></div>';
+  if (collapsed) return '<div class="tbb-card">' + head + '<div style="font-size:14px;font-weight:900;color:#b91c1c;margin-top:4px;">Tổng Hũ Lộc: ' + fmtGold(pool) + 'V · Phong Ấn Kỳ #' + wb.cycle + ': ' + fmtGold(wb.hp) + '/' + fmtGold(wb.maxHp) + '</div></div>';
 
   return '<div id="s16TbbCard" class="tbb-card tbb-lv-' + tier + fxCls + '" style="position:relative;">' + head +
-    '<div class="tbb-hero-flex"><div class="tbb-pot-stage lv' + tier + '">' + getTuBaoBonSvg_(tier) + '<span class="tbb-lv-tag">CẤP ' + tier + '/5</span></div>' +
+    '<div class="tbb-hero-flex"><div class="tbb-pot-stage lv' + tier + '" data-act="openTbbTierGuide" title="Bấm xem chú thích 5 Cấp Tụ Bảo Bồn" style="cursor:pointer;">' + (tier >= 4 ? '<div class="tbb-fire-halo"></div>' : '') + getTuBaoBonSvg_(tier) + '<span class="tbb-lv-tag">CẤP ' + tier + '/5 ⓘ</span></div>' +
       '<div style="flex:1;min-width:220px;">' +
         '<div style="font-size:11.5px;font-weight:900;color:#92400e;">100% THUẾ 15% PVP/1V1 + 50% PHÍ KHO + 25% THUẾ SỔ ĐEN + 10% CHỢ ĐEN/VIP</div>' +
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0;"><span id="s16TbbPoolNum" class="gold-kpi-num" style="color:#991B1B;font-size:clamp(24px,5vw,34px);line-height:1.1;letter-spacing:-0.4px;">' + fmtGold(pool) + ' VÀNG</span>' + deltaBadge + '</div>' +
         '<div class="tbb-grow-box"><div style="font-size:11px;font-weight:900;color:#9a3412;">✨ ' + growTxt + '</div><div class="tbb-grow-track"><div class="tbb-grow-fill" style="width:' + growPct + '%;"></div></div></div>' +
-        '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;margin-top:6px;gap:6px;flex-wrap:wrap;"' + (wb.cycleEndMs ? (' data-exp="' + wb.cycleEndMs + '"') : '') + '><span id="s16BossHpTxt">🐉 Máu Boss Thế Giới #' + wb.cycle + ': ' + fmtGold(wb.hp) + '/' + fmtGold(wb.maxHp) + ' HP</span><span style="color:#b91c1c;">Nổ chia 75% Hũ' + (wb.myDmg ? (' (Bạn: ' + wb.myPct + '%)') : '') + endNote + '</span></div>' +
+        '<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900;margin-top:6px;gap:6px;flex-wrap:wrap;"' + (wb.cycleEndMs ? (' data-exp="' + wb.cycleEndMs + '"') : '') + '><span id="s16BossHpTxt">🔥 Phong Ấn Hũ Lộc #' + wb.cycle + ': ' + fmtGold(wb.hp) + '/' + fmtGold(wb.maxHp) + '</span><span style="color:#b91c1c;">Vỡ Ấn chia 75% Hũ' + (wb.myDmg ? (' (Bạn: ' + wb.myPct + '%)') : '') + endNote + '</span></div>' +
         '<div class="boss-hp-track"><div id="s16BossHpFill" class="boss-hp-fill" style="width:' + hpPct + '%;"></div></div>' +
       '</div></div>' +
-    ((wb.topContributors && wb.topContributors.length) ? '<div style="margin-top:7px;padding:6px 10px;background:#fff1f2;border:2px dashed #dc2626;border-radius:9px;font-size:12px;font-weight:800;color:#991b1b;"><b>⚔️ TOP CÔNG LAO BOSS #' + wb.cycle + ' (TRẦN 4.000 HP/HS):</b> ' + wb.topContributors.map(function (c, i) { return '#' + (i + 1) + ' <b>' + escapeHtml(c.name) + '</b> (' + c.pct + '%)'; }).join(' · ') + '</div>' : '') +
-    '<div class="grid-3" style="margin-top:8px;">' +
+    ((wb.topContributors && wb.topContributors.length) ? '<div style="margin-top:7px;padding:6px 10px;background:#fff1f2;border:1.5px solid #fca5a5;border-radius:9px;font-size:12.5px;font-weight:800;color:#991b1b;"><b>⚔️ TOP CÔNG THẦN PHÁ ẤN #' + wb.cycle + ':</b> ' + wb.topContributors.map(function (c, i) { return '#' + (i + 1) + ' <b>' + escapeHtml(c.name) + '</b> (' + c.pct + '%)'; }).join(' · ') + '</div>' : '') +
+    '<div class="grid-2" style="margin-top:8px;">' +
       '<button class="btn btn-sm btn-red" data-act="openBossBuy" data-tier="STD">⚡ VÉ THƯỜNG (' + fmtGold(getRuleNum('BOSS_RAID_STD_COST', 6000)) + 'V · 3 từ)</button>' +
       '<button class="btn btn-sm btn-purple" data-act="openBossBuy" data-tier="VIP">🔥 VÉ ĐẠI GIA (' + fmtGold(getRuleNum('BOSS_RAID_VIP_COST', 11000)) + 'V · 5 từ)</button>' +
-      '<button class="btn btn-sm btn-blue" data-act="openMarketTab" data-tab="lottery">🎫 THIÊN CƠ (' + fmtGold(getRuleNum('LOTTO_COST', 1500)) + 'V)</button>' +
     '</div></div>';
+}
+
+function renderDashThienCoCardHtml_() {
+  var pv = AppState.pvpState || {}, cost = getRuleNum('LOTTO_COST', 1500), pool = parseInt(pv.lottoPool, 10) || 0;
+  var myT = Array.isArray(pv.myTickets) ? pv.myTickets : [], last = pv.lastLottoDraw || null;
+  var myPills = myT.length ? myT.map(function (t) { return '<span class="pill tc-num-pill">#' + escapeHtml(t.number) + '</span>'; }).join(' ') : '<span style="font-size:12.5px;color:#64748b;font-weight:700;">Tuần này bạn chưa chốt số nào</span>';
+  var lastTxt = last ? ('Kỳ trước: <b>#' + escapeHtml(last.winNum) + '</b> (' + fmtGold(last.pool || 0) + 'V)') : 'Quay thưởng định kỳ Chủ Nhật hàng tuần (00–99)';
+  return '<div class="tbb-card tc-dash-card">' +
+    '<div class="tc-head"><b style="font-size:16px;color:#1e3a8a;">🎫 KIM BẢNG THIÊN CƠ TUẦN (00–99)</b><span class="pill" style="background:#2563eb;color:#fff;">' + fmtGold(cost) + 'V / VÉ</span></div>' +
+    '<div class="tc-hero-row">' +
+      '<div class="tc-icon-stage">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ev_lotto', 'tc-big-icon', 'Kim Bảng Thiên Cơ', '🎫') : '🎫') + '</div>' +
+      '<div style="flex:1;min-width:0;">' +
+        '<div style="font-size:12px;font-weight:800;color:#475569;">QUỸ THƯỞNG THIÊN CƠ TUẦN NÀY</div>' +
+        '<div class="gold-kpi-num tc-pool-num">' + fmtGold(pool) + ' VÀNG</div>' +
+        '<div style="font-size:12.5px;font-weight:700;color:#334155;margin-top:2px;">✦ ' + lastTxt + '</div>' +
+      '</div></div>' +
+    '<div class="tc-my-box"><div style="font-size:12px;font-weight:900;color:#1e3a8a;margin-bottom:4px;">🎟️ SỐ BẠN ĐÃ CHỐT (' + myT.length + ' VÉ):</div><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' + myPills + '</div></div>' +
+    '<div class="tc-buy-row">' +
+      '<input id="s16DashLottoNum" class="inp tc-num-inp" maxlength="2" inputmode="numeric" placeholder="00–99">' +
+      '<button type="button" class="btn btn-sm btn-yellow" data-act="randDashLotto" title="Chọn số may mắn ngẫu nhiên">🎲 NGẪU NHIÊN</button>' +
+      '<button type="button" class="btn btn-sm btn-blue" data-act="buyDashLotto">🎫 CHỐT SỐ (' + fmtGold(cost) + 'V)</button>' +
+    '</div></div>';
+}
+
+function openTbbTierGuideModal_() {
+  var rows = [
+    ['Cấp 1/5 — Chậu Đồng', '0 – 19.999V', 'Khởi đầu tích tụ quỹ chung, hình hũ nhỏ gọn.'],
+    ['Cấp 2/5 — Bồn Bạc', '20.000 – 49.999V', 'Hũ lớn rõ rệt kèm ánh kim bạc lấp lánh.'],
+    ['Cấp 3/5 — Long Đỉnh', '50.000 – 99.999V', 'Đỉnh vàng chạm rồng phát sáng rực rỡ, quỹ chia bắt đầu rất lớn!'],
+    ['Cấp 4/5 — Đại Kim Khố', '100.000 – 199.999V', '🔥 Rực lửa đỏ-cam & vòng hào quang nóng! Phá ấn chia 75% Hũ cực khủng!'],
+    ['Cấp 5/5 — Siêu Bảo Khố', '≥ 200.000V', '💥 KÍCH CỠ KHỔNG LỒ TỐI ĐA + Hào quang rực lửa siêu mạnh! Vỡ Ấn chia thưởng siêu to!']
+  ];
+  var html = '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:13.5px;font-weight:800;color:#78350f;">Tụ Bảo Bồn tích tụ tự động từ các khoản phí trong khối. Khi tổng quỹ vượt mốc, Hũ Lộc sẽ <b>phình to kích cỡ &amp; bùng hiệu ứng rực lửa</b>. Vỡ Phong Ấn chia <b>75% Hũ</b> theo % đóng góp!</div>' +
+    rows.map(function (r, idx) {
+      return '<div style="padding:8px 10px;border:1.5px solid ' + (idx >= 3 ? '#dc2626;background:#fff5f5;' : '#cbd5e1;background:#fff;') + 'border-radius:10px;margin-bottom:6px;"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;"><b style="color:' + (idx >= 3 ? '#b91c1c' : '#1e3a8a') + ';">' + r[0] + '</b><span class="pill" style="background:#fef08a;color:#111;">' + r[1] + '</span></div><div style="font-size:13px;font-weight:700;color:#334155;margin-top:3px;">' + r[2] + '</div></div>';
+    }).join('');
+  AppUI.openModal('🏺 CHÚ THÍCH 5 CẤP TỤ BẢO BỒN HOÀNG GIA', html, '#b45309', '#fef08a', '<button class="btn btn-sm btn-yellow" data-act="closeModal">ĐÃ HIỂU</button>');
 }
 
 // TANG 2: NHAT KY THE GIOI | NHAT KY CA NHAN (72H · 30 DONG · NUT TRA DUA!)
@@ -195,7 +231,8 @@ function buildVipTabHtml(gold) {
         if (curV.active && curV.tier > tNum) return '<button class="btn btn-sm btn-disabled" style="flex:1;" disabled>ĐÃ CÓ CAO HƠN</button>';
         return '<button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-red') + '" style="flex:1;" data-act="buyVip" data-tier="' + t.id + '">' + (curV.active ? '⬆️ NÂNG CẤP' : 'KÍCH HOẠT') + '</button>';
       })() + '</div></div></div>';
-  }).join('') + '</div>' + guardCard;
+  }).join('') + '</div>' +
+    (!isPvV ? '<div class="neo-card pet-sanc-banner" data-act="openPetSanctuary" role="button" style="margin-top:10px;"><div><b style="font-size:15.5px;color:#FEF08A;">🏛️ THÁNH ĐIỆN 24 LINH VỆ SĨ 3D CỔ TRANG (LV1 → LV5)</b><div style="font-size:12.5px;color:#E0F2FE;font-weight:700;margin-top:2px;">Sưu tầm 24 Linh Thú · Tiến hóa 5 cấp siêu bá khí · 7 Bộ Combo Rương &amp; 4 Mốc Vinh Quang!</div></div><button type="button" class="btn btn-sm btn-yellow" data-act="openPetSanctuary">🐉 VÀO THÁNH ĐIỆN</button></div>' : '') + guardCard;
 }
 
 function buildPerksTabHtml(gold) {

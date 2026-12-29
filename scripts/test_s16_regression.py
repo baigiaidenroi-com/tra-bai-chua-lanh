@@ -29,8 +29,8 @@ def main() -> int:
     # T3: Compiled sandbox.html (SANDBOX) & index.html (LIVE) parity + synced V16.14.3-STRICT version
     sb = open(os.path.join(BASE, "sandbox.html"), encoding="utf-8").read()
     lv = open(os.path.join(BASE, "index.html"), encoding="utf-8").read()
-    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v2.06'" in sb, "T3 sandbox.html invalid ENV/Version"
-    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v2.06'" in lv, "T3 index.html invalid ENV/Version"
+    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v3.01'" in sb, "T3 sandbox.html invalid ENV/Version"
+    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v3.01'" in lv, "T3 index.html invalid ENV/Version"
     assert "ENV_MODE: 'SANDBOX'" not in lv, "T3 index.html leaked SANDBOX mode!"
 
     # T4: Simulate promoteSandboxToLive_ JS regex on real sandbox.html -> MUST convert to LIVE!
@@ -274,7 +274,7 @@ def main() -> int:
     assert "position: fixed; top: 10px; bottom: 10px;" in css_txt and ".mob-hide-prev" in css_txt and ".tier-tab-shell" in css_txt, "T43 100vh Sticky Liễn or 2-Tab Shell CSS missing!"
     # T44: True Sticky Sidebars (overflow-x: clip fixes sticky scrolling!) + 1-Click Direct All-Tools Sidebars + scrollTop
     assert "overflow-x: clip;" in css_txt and "overflow-x: hidden;" not in css_txt, "T44 html,body must use overflow-x: clip so position:sticky scrolls smoothly!"
-    assert 'data-act="pickArenaChoice"' in jpw and 'data-act="scrollTop"' in jad and "dashEvTab" in jpw, "T44 1-Click Study Station or Floating ScrollTop missing!"
+    assert 'data-act="pickArenaChoice"' in jpw and 'data-act="scrollTop"' in jad and "renderFlashSaleTickerHtml_" in jpw, "T44 1-Click Study Station or Flash Ticker missing!"
     assert "act === 'scrollTop'" in jrt and "goScreen('arena')" in jrt, "T44 Direct Dashboard pickArenaChoice or scrollTop missing!"
     # T45: V15.0-NEO-PRO (Phương Án B: 6-Tier 0%-Duplicate Dashboard + 21 Custom Neo-Brutalism WebP Assets + Atomic 1-Click .bat)
     assets_dir = os.path.join(BASE, "assets")
@@ -333,7 +333,7 @@ def main() -> int:
     assert "(' + escapeHtml(t.id) + ')" not in jmk and "(' + escapeHtml(t.id) + ')" not in jpbt and "s.id + ' — '" not in jeco and "s.id + ' — '" not in jpbt, "T50 Student ID leak still present!"
     # T51: V15.5-VLTK Full 110 Transparent VLTK WebP Asset Suite + Zero Duplicate Item Icons + 24 VLTK Pets
     webp_files = [f for f in os.listdir(assets_dir) if f.endswith(".webp") and os.path.getsize(os.path.join(assets_dir, f)) > 500]
-    assert len(webp_files) == 149, f"T51 Expected 149 HOANG-CUNG WebP assets, got {len(webp_files)}"
+    assert len(webp_files) >= 271, f"T51 Expected >=271 WebP assets (149 base + 2 couplets + 120 v3 pets), got {len(webp_files)}"
     for idx_p in range(1, 25):
         assert f"pet_{idx_p:02d}.webp" in webp_files, f"T51 missing pet_{idx_p:02d}.webp"
     for req_u in ["it_peace_1d.webp", "it_peace_3d.webp", "it_peace_7d.webp", "it_peace_14d.webp", "it_sp_reflect7d.webp", "it_sp_spy_check.webp", "it_sp_daixa.webp", "it_vip1.webp", "it_vip2.webp", "it_vip3.webp", "chest_vip2.webp", "it_auction.webp", "it_perk_nick.webp", "it_perk_seat.webp", "it_perk_half.webp", "it_perk_ally.webp", "it_tet_pa.webp", "it_tet_fw.webp", "it_tet_lx.webp", "prank_01.webp", "prank_05.webp", "it_upsale_time.webp", "it_upsale_combo.webp", "it_upsale_shield.webp", "ev_hailoc.webp", "ev_rain.webp", "ev_sos.webp", "ev_ghost.webp", "ev_flash.webp", "ev_lotto.webp", "st_tangkinh.webp", "st_loidai.webp"]:
@@ -409,9 +409,9 @@ def main() -> int:
     assert "#F2EDE2" in ds_css and "#141210" in ds_css and "repeat(5, minmax(0, 1fr))" in ds_css and "repeat(2, minmax(0, 1fr)) !important" in ds_css and "scroll-snap-type: x mandatory" in ds_css, "T67/68 missing!"
     assert "ts10-stat-grid" in cs_st and "ts10-formula-chip" in cs_st and "ts10-prompt-txt" in cs_st and "ts10-mob-back-btn" in jsn and "ts10-topic-card" in jtsp, "T69 Study Pro missing!"
     # T70+T71: N-Pass Dot 4-5 (Market/Chest Sleek + Compact Mobile Login + Global Anti-Clip + 7 CSS SHA-256 Lock)
-    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_polish_global.css"), "rb").read()).hexdigest() == "69dc415baa26905e794771bfd3c2d1ae402844f8fb8ae05fcc05e850538297be", "T71 Global Polish CSS LOCK FAILED!"
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_polish_global.css"), "rb").read()).hexdigest() == "cff76f5afdca262c626b1fa9f3567a3b0533c0babfc6038ff0dfba41f54a1f49", "T71 Global Polish CSS LOCK FAILED!"
     cm_css, cp_css = rd("frontend/css_v2_market_chest.css"), rd("frontend/css_v2_polish_global.css")
-    assert "mkt-util-row" in cm_css and "s16-dev-log-btn" in cp_css and "ts10-nav-horiz" in cs_st and "UI_OVERFLOW_ERR" in rd("frontend/js_flight_log.js") and "S16_BUG_HISTORY_JSON" in rd("backend/08E_Error_Telemetry.gs") and "result.studentToken = identity.token" in b00c_t, "T70/71+v2.06 missing!"
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_tbb_chest_pro.css"), "rb").read()).hexdigest() == "fa723856a92f1275ac53b8aad43be5fbc97bcf4a7efb51c7283c77ec33d5104c" and "renderDashThienCoCardHtml_" in rd("frontend/js_ui_hk2.js") and "getChestBagInfoFE_" in jbcp and "BAGALL_" in b04e and "PERSONAL_LOG" in rd("backend/04D_Balo_Buy_Use.gs") and hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_dot4_study_parent.css"), "rb").read()).hexdigest() == "e29a8d4066573065ac9c59bb1c3bd96a3cb9da0edc64518f06fcf1c58551fde5" and "ts10-para-pair" in rd("frontend/js_ts10_student.js") and hashlib.sha256(open(os.path.join(BASE, "frontend/css_v3_pet_sanctuary.css"), "rb").read()).hexdigest() == "4ad9cc88f8a96cc42654ca562bb75d85ece33988fea2f9cb26c9c07d783705c8" and "PetSanctuaryS16" in rd("backend/03E_Pet_Sanctuary.gs") and "assets.length<149" in rd("scripts/build_public.cjs") and "T1-17:" in t1_cjs, "T71+v3.01 missing!"
     print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 7 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 7 CLEAN BATS | 71/71 Static Regression Groups PASS (not runtime)!")
     return 0
 

@@ -111,8 +111,8 @@ function buildTreasuryModalHtml_(st, logs, syncing) {
   var rows = (logs || []).map(function (lg) {
     var pos = lg.delta >= 0;
     return '<tr><td style="font-size:11.5px;">' + escapeHtml(String(lg.time || '').substring(0, 16)) + '</td><td style="text-align:left;"><b>' + escapeHtml(lg.actor) + '</b></td><td style="text-align:left;font-size:11.5px;">' + escapeHtml(lg.reason) + '</td><td style="font-weight:900;color:' + (pos ? '#16a34a' : '#dc2626') + ';">' + (pos ? '+' : '') + fmtGold(lg.delta) + 'V</td><td><b>' + fmtGold(lg.balAfter) + 'V</b></td></tr>';
-  }).join('') || '<tr><td colspan="5" style="padding:12px;color:var(--muted);">' + (syncing ? '⚡ Đang đồng bộ 20 giao dịch mới nhất...' : 'Chưa có biến động quỹ nào.') + '</td></tr>';
-  return '<div id="s16TlogWrap"><div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:13px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span>Tụ Bảo Bồn: <b style="color:#dc2626;font-size:18px;">' + fmtGold(st.pool) + ' VÀNG</b>' + (syncing ? ' <span class="pill" style="background:#fef08a;color:#92400e;">⚡ Đang làm mới...</span>' : '') + '</span></div>' +
+  }).join('') || '<tr><td colspan="5" style="padding:12px;color:var(--muted);">' + (syncing ? '⚡ Đang đồng bộ 50 sự kiện mới nhất...' : 'Chưa có biến động quỹ nào.') + '</td></tr>';
+  return '<div id="s16TlogWrap"><div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:13px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span>Tụ Bảo Bồn: <b style="color:#dc2626;font-size:18px;">' + fmtGold(st.pool) + ' VÀNG</b> <span class="pill" style="background:#e0f2fe;color:#0369a1;">' + (logs ? logs.length : 0) + '/50 sự kiện mới nhất</span>' + (syncing ? ' <span class="pill" style="background:#fef08a;color:#92400e;">⚡ Đang làm mới...</span>' : '') + '</span></div>' +
     '<div class="tbl-wrap" style="max-height:340px;overflow-y:auto;"><table class="s16-tbl"><thead><tr><th>Lúc</th><th>Người Góp / Rút</th><th>Lý Do Công Khai</th><th>Biến Động</th><th>Số Dư Hũ</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
 }
 async function openPublicTreasuryModalLive() {
@@ -299,7 +299,7 @@ function openLiteModeInfoModal() {
     '<div style="font-size:14px;font-weight:700;line-height:1.65;">Khi <b>BẬT Chế Độ Máy Yếu (LITE)</b>, App sẽ tự động tinh giản <b>6 mục sau</b> để điện thoại RAM 2GB chạy siêu mượt &amp; tiết kiệm pin:<br>' +
     '1. <b>Tắt dòng chữ chạy (Ticker)</b> trên đỉnh màn hình.<br>' +
     '2. <b>Tắt toàn bộ hiệu ứng động:</b> lấp lánh huy hiệu VIP, mưa đồng xu vàng, hiệu ứng bay vật phẩm khi mua Chợ Đen &amp; rung Tụ Bảo Bồn.<br>' +
-    '3. <b>Tắt bàn phím ảo Neo-Brutalism</b> → dùng trực tiếp bàn phím gốc của máy (nhẹ RAM nhất khi làm bài thi).<br>' +
+    '3. <b>Giữ Bàn Phím Ảo Anti-Cheat ở chế độ phẳng siêu nhạy</b> (luôn bật trên cả PC và Mobile để công bằng 100%, bỏ đổ bóng nặng).<br>' +
     '4. <b>Tắt âm thanh còi báo động SOS</b> (Web Audio).<br>' +
     '5. <b>Tắt đổ bóng phức tạp &amp; chuyển động lật 3D nặng</b> trên các khung thẻ.<br>' +
     '6. <b>Giữ nguyên 100% tính năng học, thi, Chợ Đen, Balo &amp; đồng bộ máy chủ</b> (không mất bất kỳ quyền lợi nào!).</div>';

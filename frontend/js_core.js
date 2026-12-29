@@ -7,25 +7,35 @@
 var S16_CONFIG = {
   API_URL: '__MASTER_EXEC_URL__',
   ENV_MODE: '__ENV_MODE__',
-  CLIENT_VERSION: 'v2.06',
-  BUILD_ID: 'BLD-20261229-S16-v2.06'
+  CLIENT_VERSION: 'v3.01',
+  BUILD_ID: 'BLD-20261230-S16-v3.01'
 };
 var PETS_S16 = [
-  { icon: '🧲', img: 'pet_01', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', img: 'pet_02', name: 'Nhện Nhọ Quên Máy Tính' },
-  { icon: '⚡', img: 'pet_03', name: 'Thần Sấm Tịt Ngòi' }, { icon: '🐜', img: 'pet_04', name: 'Người Kiến Trốn Tiết' },
-  { icon: '🐺', img: 'pet_05', name: 'Người Sói Cáu Gắt' }, { icon: '☝️', img: 'pet_06', name: 'Thanos Búng Tay Bay Điểm' },
-  { icon: '🐎', img: 'pet_07', name: 'Phù Đổng Nước Đến Chân' }, { icon: '⛰️', img: 'pet_08', name: 'Sơn Tinh Dời Non Đội Sổ' },
-  { icon: '🌊', img: 'pet_09', name: 'Thủy Tinh Khóc Lụt Trường' }, { icon: '🦹', img: 'pet_10', name: 'Lý Thông Cướp Công Nhóm' },
-  { icon: '🪓', img: 'pet_11', name: 'Thạch Sanh Còng Lưng Gánh' }, { icon: '🍉', img: 'pet_12', name: 'An Tiêm Ra Đảo Ôn Bài' },
-  { icon: '🥥', img: 'pet_13', name: 'Sọ Dừa Lăn Lóc' }, { icon: '👹', img: 'pet_14', name: 'Ông Kẹ Trừ Điểm' },
-  { icon: '🌕', img: 'pet_15', name: 'Chị Hằng Vào Trễ' }, { icon: '🦎', img: 'pet_16', name: 'Thạch Sùng Tiếc Nửa Điểm' },
-  { icon: '🐸', img: 'pet_17', name: 'Cậu Ông Trời Kiện Cáo' }, { icon: '🐒', img: 'pet_18', name: 'Tề Thiên Phép Màu' },
-  { icon: '🐷', img: 'pet_19', name: 'Thiên Bồng Tiết 1' }, { icon: '🎅', img: 'pet_20', name: 'Ông Già Noel Quên Lịch' },
-  { icon: '🐂', img: 'pet_21', name: 'Ngưu Ma Vương Ngủ Ngáy' }, { icon: '👁️', img: 'pet_22', name: 'Nhị Lang Ba Mắt' },
-  { icon: '👻', img: 'pet_23', name: 'Vô Thường Sổ Đầu Bài' }, { icon: '🐢', img: 'pet_24', name: 'Kim Quy Nộp Bài Trễ' }
+  { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
+  { id: 3,  icon: '🐷', img: 'v3_pet_03_lv1', name: 'Trư Bát Giới' },         { id: 4,  icon: '🔱', img: 'v3_pet_04_lv1', name: 'Sa Tăng' },
+  { id: 5,  icon: '🐎', img: 'v3_pet_05_lv1', name: 'Phù Đổng Thiên Vương' }, { id: 6,  icon: '⛰️', img: 'v3_pet_06_lv1', name: 'Sơn Tinh' },
+  { id: 7,  icon: '🌊', img: 'v3_pet_07_lv1', name: 'Thủy Tinh' },            { id: 8,  icon: '🥥', img: 'v3_pet_08_lv1', name: 'Sọ Dừa' },
+  { id: 9,  icon: '🔥', img: 'v3_pet_09_lv1', name: 'Na Tra' },               { id: 10, icon: '🐉', img: 'v3_pet_10_lv1', name: 'Long Vương' },
+  { id: 11, icon: '🌕', img: 'v3_pet_11_lv1', name: 'Hằng Nga' },             { id: 12, icon: '🦊', img: 'v3_pet_12_lv1', name: 'Cửu Vĩ Hồ' },
+  { id: 13, icon: '☀️', img: 'v3_pet_13_lv1', name: 'Superman' },             { id: 14, icon: '🦇', img: 'v3_pet_14_lv1', name: 'Batman' },
+  { id: 15, icon: '🕷️', img: 'v3_pet_15_lv1', name: 'Người Nhện' },           { id: 16, icon: '🐺', img: 'v3_pet_16_lv1', name: 'Người Sói' },
+  { id: 17, icon: '💎', img: 'v3_pet_17_lv1', name: 'Thanos' },               { id: 18, icon: '🎀', img: 'v3_pet_18_lv1', name: 'Hello Kitty' },
+  { id: 19, icon: '⚡', img: 'v3_pet_19_lv1', name: 'Pikachu' },              { id: 20, icon: '🎅', img: 'v3_pet_20_lv1', name: 'Ông Già Noel' },
+  { id: 21, icon: '⛓️', img: 'v3_pet_21_lv1', name: 'Hắc Vô Thường' },        { id: 22, icon: '🪭', img: 'v3_pet_22_lv1', name: 'Bạch Vô Thường' },
+  { id: 23, icon: '🐲', img: 'v3_pet_23_lv1', name: 'Songoku' },              { id: 24, icon: '🏹', img: 'v3_pet_24_lv1', name: 'Vương Tiễn' }
 ];
 var PRANK_IMG_MAP_S16 = { '🥔': 'prank_01', '🦆': 'prank_02', '🐼': 'prank_03', '🤡': 'prank_04', '🐌': 'prank_05' };
 // TRANG THAI TAP TRUNG DUY NHAT (KHONG RAI BIEN GLOBAL)
+function pushLocalPersonalLog_(tag, txt, kind) {
+  if (!txt) return;
+  AppState.pvpState = AppState.pvpState || {};
+  var list = Array.isArray(AppState.pvpState.personalLog) ? AppState.pvpState.personalLog : [];
+  var d = new Date(), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  var tsFull = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear() + ' ' + hm;
+  if (list.length && list[0].tag === tag && list[0].txt === txt) return;
+  list.unshift({ kind: kind || 'WIN', time: tsFull, tag: tag || '✨ HOẠT ĐỘNG', txt: String(txt) });
+  AppState.pvpState.personalLog = list.slice(0, 30);
+}
 var AppState = {
   screen: 'login',
   grade: '',

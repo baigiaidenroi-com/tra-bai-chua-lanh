@@ -141,15 +141,16 @@ async function runTier1Matrix({ apiUrl, postGas, logT }) {
     const rLn = await pT1({ mode: 'communityAction', action: 'launchRain' });
     if (!rLn || rLn.status !== 'ok') throw new Error('launchRain loi: ' + (rLn && rLn.message));
     const st2 = await pT2({ mode: 'getPvpState', _request: 'GET' });
-    const rain = (st2 && st2.activeRains || []).find(x => x.senderId === 'T1' || x.id);
+    const rain = (st2 && st2.activeRains || []).find(x => x && (x.eventId || x.id));
     if (!rain) throw new Error('Khong thay Mua Li Xi tren getPvpState T2!');
-    const rSelf = await pT1({ mode: 'communityAction', action: 'getRainQuestion', eventId: rain.id });
+    const rEvId = rain.eventId || rain.id;
+    const rSelf = await pT1({ mode: 'communityAction', action: 'getRainQuestion', eventId: rEvId });
     if (rSelf && rSelf.status === 'ok') throw new Error('LO HONG: Nguoi tung Mua Li Xi tu nhat bao cua minh!');
-    const rQ = await pT2({ mode: 'communityAction', action: 'getRainQuestion', eventId: rain.id });
+    const rQ = await pT2({ mode: 'communityAction', action: 'getRainQuestion', eventId: rEvId });
     if (!rQ || rQ.status !== 'ok') throw new Error('T2 getRainQuestion loi');
-    const rCl = await pT2({ mode: 'communityAction', action: 'claimRain', eventId: rain.id, answer: 'test' });
+    const rCl = await pT2({ mode: 'communityAction', action: 'claimRain', eventId: rEvId, answer: 'test' });
     if (!rCl || rCl.status !== 'ok') throw new Error('T2 claimRain loi');
-    const rDup = await pT2({ mode: 'communityAction', action: 'claimRain', eventId: rain.id, answer: 'test' });
+    const rDup = await pT2({ mode: 'communityAction', action: 'claimRain', eventId: rEvId, answer: 'test' });
     if (rDup && rDup.status === 'ok') throw new Error('LO HONG: T2 nhat dup Mua Li Xi lan 2!');
     return 'Chan tu nhat + T2 tham gia + chan nhat dup OK!';
   });
@@ -183,6 +184,14 @@ async function runTier1Matrix({ apiUrl, postGas, logT }) {
     const rSell = await pT2({ mode: 'economyAction', action: 'sellBaloItem', itemId: 'LOUPE', qty: 1 });
     if (!rSell || rSell.status !== 'ok' || !(rSell.goldDelta > 0)) throw new Error('sellBaloItem loi: ' + (rSell && rSell.message));
     return `Boss 0-dame an danh OK + sellBaloItem (+${rSell.goldDelta}V) OK`;
+  });
+
+  await runApiCase('T1-17: Thanh Dien 24 Linh Ve Si 3D (getState + getShowcase + Khoa Cong)', async () => {
+    const rSt = await pT1({ mode: 'petAction', action: 'getState', _request: 'GET' });
+    if (!rSt || rSt.status !== 'ok' || !rSt.petState || !rSt.petState.gate) throw new Error('petAction:getState loi: ' + JSON.stringify(rSt).slice(0, 140));
+    const rSc = await pT2({ mode: 'petAction', action: 'getShowcase', _request: 'GET', targetId: 'T1' });
+    if (!rSc || rSc.status !== 'ok' || !Array.isArray(rSc.topPets)) throw new Error('petAction:getShowcase loi');
+    return `T1 owned=${rSt.petState.ownedCount}/24, pts=${rSt.petState.points}/96, showcase top=${rSc.topPets.length} OK`;
   });
 
   await runApiCase('T1-16: Doi Soat So Cai (Ledger Audit) lech 0V cho CA T1 & T2', async () => {
