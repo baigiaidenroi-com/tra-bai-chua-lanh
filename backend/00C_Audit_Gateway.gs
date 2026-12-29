@@ -71,7 +71,7 @@ var S16Gateway = (function () {
           return { status: 'maintenance', message: 'Hệ thống đang bảo trì.' };
         }
         var result = s16RouteGet_(mode, p);
-        if (result && result.status === 'ok') { var target = result.sync || result; target.studentToken = identity.token; }
+        if (result && result.status === 'ok') { var target = result.sync || result; target.studentToken = identity.token; result.studentToken = identity.token; }
         else S16Security.revoke(identity.token);
         return result;
       }
@@ -131,7 +131,8 @@ var S16Gateway = (function () {
         checkCurrent();
         return (reading && !/^(deployAction|simAction|communityAction)$/.test(mode)) || mode === 'runPhase1SmokeTest' ? s16RouteGet_(mode, p) : s16RoutePost_(p);
       }
-      if (!reading && (journalModes.indexOf(mode) >= 0 || (adminModes.indexOf(mode) >= 0 && !exclusive && mode !== 'vaultAction') || (mode === 'betaAction' && /^(submitBugReport|reviewBugReport|toggleBetaItem)$/.test(cmd)))) {
+      var sbAdminMaint = (grade === 'SANDBOX' && admin && mode === 'adminAction' && /^(prepDualDemo|setFleetStatus|resolveStaleAudits)$/.test(cmd));
+      if (!reading && !sbAdminMaint && (journalModes.indexOf(mode) >= 0 || (adminModes.indexOf(mode) >= 0 && !exclusive && mode !== 'vaultAction') || (mode === 'betaAction' && /^(submitBugReport|reviewBugReport|toggleBetaItem)$/.test(cmd)))) {
         if (mode === 'studyAction' && /^submit(Flashcard|Test|Revenge|GhostCheck)$/.test(cmd)) {
           var normalized;
           return S16Operations.run(grade, p, function () {
@@ -140,7 +141,7 @@ var S16Gateway = (function () {
         }
         return S16Operations.run(grade, p, invoke, null, checkCurrent);
       }
-      return CoreHub.withGradeLock(grade, invoke);
+      return reading ? invoke() : CoreHub.withGradeLock(grade, invoke);
     } catch (err) { return { status: 'error', message: CoreHub.scrubSecrets(String(err && err.message || err)) }; }
   }
   function dispatch(method, p) {

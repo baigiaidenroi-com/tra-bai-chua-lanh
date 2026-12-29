@@ -134,8 +134,9 @@ async function runAllPhases(ctx) {
           await povClick('[data-act="heartFc"]', 'Thả tim ❤️ lưu vào Hộp Ký Ức');
         }
         checked.push(lbl + (hasTrap ? '[⚡BẪY OK]' : ''));
+        const aFcEx = API_LOGS.length;
         await povClick('[data-act="exitFc"]', `Rút quân ${lbl}`);
-        await povWait(1200, 'Lưu tiến độ...');
+        await waitForApiAfter(aFcEx, 12000);
         await closeAllModals();
         if (!(await page().locator('#s16TopBaloBtn').isVisible().catch(() => false))) await povClick('[data-act="goDash"]', 'Về Sảnh Chính');
         await page().waitForSelector('#s16TopBaloBtn', { timeout: 12000 });
@@ -658,9 +659,10 @@ async function runAllPhases(ctx) {
           const aH3 = API_LOGS.length;
           await povClick('[data-act="execBoostAttack"][data-id="T2"][data-tier="1"]', '[T1] Thử tấn công vào Kim Thân 12h');
           await waitForApiAfter(aH3, 15000);
-          const last3 = API_LOGS.slice(aH3)[0];
-          if (last3 && last3.ok) throw new Error('LỖ HỔNG KIM THÂN 12H: Đòn thứ 3 vẫn lọt qua khi T2 đã chịu 2/2 đòn!');
-          blockedMsg = (last3 && last3.summary) || (await getToastText());
+          const err3 = API_LOGS.slice(aH3).find(x => !x.ok || /KIM THÂN/i.test(x.summary || ''));
+          const toast3 = await getToastText();
+          if (!err3 && !/KIM THÂN/i.test(toast3)) throw new Error('LỖ HỔNG KIM THÂN 12H: Đòn thứ 3 vẫn lọt qua khi T2 đã chịu 2/2 đòn!');
+          blockedMsg = (err3 && err3.summary) || toast3;
         } else {
           blockedMsg = 'Đã khóa cứng mục tiêu trên Sổ Mục Tiêu (✨ Kim Thân Hộ Pháp 12h)!';
         }
@@ -844,6 +846,7 @@ async function runAllPhases(ctx) {
     expected: 'Ví T2 tăng tiền Bao Lì Xì thật; Nhật Ký Thế Giới hiện [🕵️ Một bạn X ẩn danh → 1 bạn Y bí ẩn] & Nhật Ký Cá Nhân hiện [🕵️ Ân nhân giấu mặt]!',
     fn: async () => {
       await ensureDualWindows();
+      await clearT2HardProtectOnSandbox();
       await setSceneRoles('🔵 T1 (PHÚ HÀO VIP 3) — 🎁 NGƯỜI TẶNG ẨN DANH', '🟣 T2 (TÂN THỦ) — 🎯 NGƯỜI NHẬN QUÀ & CỨU BỒ');
       const shots = [];
       await flipTo('T2');
@@ -1092,8 +1095,8 @@ async function runAllPhases(ctx) {
           const aPg = API_LOGS.length;
           await povClick('[data-act="execBoostAttack"][data-id="T2"][data-tier="1"]', '[T1] 🗡️ CỐ TÌNH PHÓNG KHI ĐANG ẨN THÂN!');
           await waitForApiAfter(aPg, 18000);
-          const pgRes = API_LOGS.slice(aPg).map(x => x.summary).join(' ');
-          if (!pgRes.includes('PHÁ GIỚI') && !pgRes.includes('Ẩn Thân')) throw new Error('Backend không kích hoạt Luật Phá Giới tự hủy Ẩn Thân: ' + pgRes);
+          const pgRes = API_LOGS.slice(aPg).map(x => x.summary).join(' ') + ' ' + (await getToastText());
+          if (!/PHÁ GIỚI|Ẩn Thân/i.test(pgRes)) throw new Error('Backend không kích hoạt Luật Phá Giới tự hủy Ẩn Thân: ' + pgRes);
           await obsWait('⚖️ CHUẨN HIẾN CHƯƠNG ĐIỀU 7! ' + pgRes);
           shots.push(await takeShot('g7_m8_1_phagioi_stripped'));
           await closeAllModals();

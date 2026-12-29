@@ -23,8 +23,15 @@ var ApiClient = (function () {
       if (res.epochBoot && typeof EpochGuard !== 'undefined') EpochGuard.check(res.epochBoot);
       if (res.clientVersion && res.clientVersion !== S16_CONFIG.CLIENT_VERSION && typeof AppUI !== 'undefined') AppUI.showUpdateBanner(res.clientVersion);
       if (res.inDoubt && typeof AppUI !== 'undefined') AppUI.toast('Giao d\u1ecbch c\u1ea7n th\u1ea7y \u0111\u1ed1i so\u00e1t. Kh\u00f4ng b\u1ea5m mua/n\u1ed9p l\u1ea1i b\u1eb1ng m\u00e3 m\u1edbi.', 9000);
-      if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('API', String(body.mode || '') + ':' + String(body.cmd || body.action || '') + ' (' + (Date.now() - start) + 'ms)', { status: res.status });
+      if (typeof S16FlightLog !== 'undefined') {
+        var aTag = String(body.mode || '') + ':' + String(body.cmd || body.action || '') + ' (' + (Date.now() - start) + 'ms)';
+        if (res.status === 'error') S16FlightLog.record('API_ERR', aTag + ' -> ' + String(res.message || 'API error'), { inDoubt: !!res.inDoubt });
+        else S16FlightLog.record('API', aTag, { status: res.status });
+      }
       return res;
+    } catch (netErr) {
+      if (typeof S16FlightLog !== 'undefined' && mReq !== 'telemetryAction') S16FlightLog.record('NET_ERR', mReq + ':' + String((payload && (payload.cmd || payload.action)) || '') + ' -> ' + (netErr && netErr.message || netErr));
+      throw netErr;
     } finally { clearTimeout(tid); }
   }
   function get(mode, params, timeoutMs) { return send(Object.assign({}, params || {}, { mode: mode, _request: 'GET', requestId: (params && params.requestId) || requestId() }), timeoutMs); }

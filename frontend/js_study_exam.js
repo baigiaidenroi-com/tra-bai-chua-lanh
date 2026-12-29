@@ -65,7 +65,7 @@ function renderFlashcardScreen(root) {
   AppState.fcSpeakText = speakTarget;
   var heartSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="' + (saved ? '#ef4444' : 'none') + '" stroke="' + (saved ? '#ef4444' : '#111') + '" stroke-width="2.2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() +
-    '<div class="royal-body" style="background:var(--ds-canvas);justify-content:space-between;"><div class="s16-read-cap">' +
+    '<div class="royal-body fc-screen-body" style="background:var(--ds-canvas);"><div class="s16-read-cap">' +
       (typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'exitFc' }, { lbl: '📚 Flashcard' }, { lbl: ex.unitPart }], 'fc-play-crumb') : '') +
       '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ds-border-strong);padding-bottom:10px;margin-bottom:10px;">' +
         '<button class="btn btn-sm" style="background:#fff;" data-act="exitFc">← RÚT QUÂN</button>' +
@@ -100,7 +100,7 @@ async function finishFlashcard(exitType) {
     if (!res || res.status !== 'ok') { AppUI.toast((res && res.message) || 'Chưa lưu được Flashcard.'); return; }
     if (res.previewMode && !exitType) AppState.previewDoneCount = (AppState.previewDoneCount || 0) + 1;
     if (AppState.profile && res.balance !== undefined && !res.previewMode) AppState.profile.gold = res.balance;
-    AppState.exam = null; AppState.screen = 'dashboard'; renderCurrentScreen(); AppUI.toast(res.message || 'Đã lưu tiến độ Flashcard!');
+    if (AppState.exam === ex) { AppState.exam = null; AppState.screen = 'dashboard'; renderCurrentScreen(); } AppUI.toast(res.message || 'Đã lưu tiến độ Flashcard!');
   } catch (e) { AppUI.toast('Mạng yếu: giữ nguyên bài. Bấm lại sẽ dùng cùng mã giao dịch.'); }
   finally { ex.submitting = false; }
 }
@@ -283,6 +283,7 @@ async function finishExamSession(isSurrender) {
   await submitExamPayloadToServer(payload);
 }
 async function submitExamPayloadToServer(payload) {
+  var _snapEx = AppState.exam;
   DraftExamStore.save(payload);
   var root = document.getElementById('s16MainView');
   if (root) root.innerHTML = '<div class="royal-frame">' + buildStudyFrameHead_() + '<div class="royal-body" style="text-align:center;padding:38px 16px;background:#fff;"><div style="font-size:40px;margin-bottom:8px;">⏳</div><div style="font-size:17px;font-weight:900;color:#1e3a8a;">ĐANG CHẤM BÀI &amp; LƯU KẾT QUẢ LÊN MÁY CHỦ...</div><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:6px;">Vui lòng chờ 2–4 giây nhé!</div></div></div>';
@@ -314,13 +315,13 @@ async function submitExamPayloadToServer(payload) {
         secStatus: res.secStatus || 'OK', secLabel: res.secLabel || 'Hợp lệ', errors: (payload.errorEntries || []).join(';;'), anXa: false
       });
     }
-    if (!AppState.exam) AppState.exam = { details: [], unitPart: payload.unitPart || 'Sổ Đen', subj: payload.subject || 'revenge', qs: [] };
-    AppState.exam.serverRes = res; AppState.screen = 'result'; renderCurrentScreen();
+    if (AppState.exam === _snapEx) {
+      if (!AppState.exam) AppState.exam = { details: [], unitPart: payload.unitPart || 'Sổ Đen', subj: payload.subject || 'revenge', qs: [] };
+      AppState.exam.serverRes = res; AppState.screen = 'result'; renderCurrentScreen();
+    }
     ApiClient.get('getPvpState', { studentId: AppState.studentId }).then(function (pv) { if (pv && pv.status === 'ok') AppState.pvpState = pv; }).catch(function () {});
   } catch (e) {
-    AppState.exam = null;
-    await AppUI.alert('MẠNG ĐANG YẾU', 'Bài làm của bạn đã được lưu nháp an toàn! Hãy đợi có mạng rồi bấm GỬI LẠI ở Sảnh Chính.', 'ĐÃ HIỂU');
-    AppState.screen = 'dashboard'; renderCurrentScreen();
+    if (AppState.exam === _snapEx) { AppState.exam = null; await AppUI.alert('MẠNG ĐANG YẾU', 'Bài làm của bạn đã được lưu nháp an toàn! Hãy đợi có mạng rồi bấm GỬI LẠI ở Sảnh Chính.', 'ĐÃ HIỂU'); AppState.screen = 'dashboard'; renderCurrentScreen(); }
   }
 }
 function renderResultScreen(root) {

@@ -169,10 +169,10 @@ def run_tests():
     sb_html = read("sandbox.html")
     lv_html = read("index.html")
     b00 = read("backend/00_Core_Hub.gs")
-    check("DIFF-4: Synced v2.05 across version.json, 00_Core_Hub.gs, sandbox.html, index.html",
-          ver_obj["clientVersion"] == "v2.05"
-          and "v2.05" in b00
-          and "v2.05" in sb_html and "v2.05" in lv_html
+    check("DIFF-4: Synced v2.06 across version.json, 00_Core_Hub.gs, sandbox.html, index.html",
+          ver_obj["clientVersion"] == "v2.06"
+          and "v2.06" in b00
+          and "v2.06" in sb_html and "v2.06" in lv_html
           and "flushPendingPvpAlerts" not in sb_html and "renderHomeSosBannerHtml" not in lv_html)
 
     for doc in ("docs/BUG_LEDGER.md", "docs/CODE_MAP.md", "docs/PROGRESS_LOG.md", "docs/ACCEPTANCE_REPORT.md"):

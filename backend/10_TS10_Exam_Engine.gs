@@ -100,10 +100,10 @@ var Ts10S16 = (function () {
   function submitBatch(grade, params) {
     var g = assertAllowedGrade_(grade, params);
     var sid = String(params.studentId || '').trim().toUpperCase();
-    var topic = String(params.topic || '01').trim();
+    var topic = String(params.topic || params.topicId || '01').trim();
     if (topic.length === 1) topic = '0' + topic;
     var lv = Math.max(1, Math.min(3, parseInt(params.level, 10) || 1));
-    var total = Math.max(1, Math.min(40, parseInt(params.totalCount, 10) || 1));
+    var total = Math.max(1, Math.min(40, parseInt(params.totalCount || params.total, 10) || 1));
     var correctHashes = Array.isArray(params.correctHashes) ? params.correctHashes : [];
     var wrongItems = Array.isArray(params.wrongItems) ? params.wrongItems : [];
     var correct = Math.max(0, Math.min(total, parseInt(params.correctCount, 10) || correctHashes.length));
@@ -205,7 +205,7 @@ var Ts10S16 = (function () {
 
   function clearTopicError(grade, params) {
     var g = assertAllowedGrade_(grade, params);
-    var sid = String(params.studentId || '').trim().toUpperCase(), qh = String(params.qHash || '').trim();
+    var sid = String(params.studentId || '').trim().toUpperCase(), qh = String(params.qHash || params.q_hash || '').trim();
     if (!qh) return { status: 'error', message: 'Thiếu mã câu hỏi!' };
     return CoreHub.withGradeLock(g, function () {
       var gSS = CoreHub.getGradeSS(g), stuSh = gSS.getSheetByName('Students'), f = Ledger.findStudentRow_(stuSh, sid);

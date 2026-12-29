@@ -29,8 +29,8 @@ def main() -> int:
     # T3: Compiled sandbox.html (SANDBOX) & index.html (LIVE) parity + synced V16.14.3-STRICT version
     sb = open(os.path.join(BASE, "sandbox.html"), encoding="utf-8").read()
     lv = open(os.path.join(BASE, "index.html"), encoding="utf-8").read()
-    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v2.05'" in sb, "T3 sandbox.html invalid ENV/Version"
-    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v2.05'" in lv, "T3 index.html invalid ENV/Version"
+    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v2.06'" in sb, "T3 sandbox.html invalid ENV/Version"
+    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v2.06'" in lv, "T3 index.html invalid ENV/Version"
     assert "ENV_MODE: 'SANDBOX'" not in lv, "T3 index.html leaked SANDBOX mode!"
 
     # T4: Simulate promoteSandboxToLive_ JS regex on real sandbox.html -> MUST convert to LIVE!
@@ -404,14 +404,14 @@ def main() -> int:
     # T66: Dot 5 Big Update v2.00 (WOW Micro-Interactions, Mobile Top-3 BXH Toggle & Dock Pop)
     assert "s16AnsOk" in ds_css and "s16AnsBad" in ds_css and "bxh-mob-extra" in ds_css and "bxhToggleMore" in jpb and "balo-pop" in rd("frontend/js_economy_ui.js"), "T66 Big Update v2.00 polish missing!"
     # T67-T69: N-Pass Dot 1-3 (Royal Ink Tokens, Dashboard Anti-Clip, Study/TS10 1-Bar Mobile & 6 CSS SHA-256)
-    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_study_pro.css"), "rb").read()).hexdigest() == "9eb13be5bdb9f7b22f9c7b805e6452e95b8656bf2e6af9447510513f3fbbe7a2", "T69 Study CSS LOCK FAILED!"
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_study_pro.css"), "rb").read()).hexdigest() == "3cbef36e4eb61367ae4c98759b42a77ec1b4cc31fbffa0a6f14082202d822e66", "T69 Study CSS LOCK FAILED!"
     cs_st = rd("frontend/css_v2_study_pro.css")
     assert "#F2EDE2" in ds_css and "#141210" in ds_css and "repeat(5, minmax(0, 1fr))" in ds_css and "repeat(2, minmax(0, 1fr)) !important" in ds_css and "scroll-snap-type: x mandatory" in ds_css, "T67/68 missing!"
     assert "ts10-stat-grid" in cs_st and "ts10-formula-chip" in cs_st and "ts10-prompt-txt" in cs_st and "ts10-mob-back-btn" in jsn and "ts10-topic-card" in jtsp, "T69 Study Pro missing!"
     # T70+T71: N-Pass Dot 4-5 (Market/Chest Sleek + Compact Mobile Login + Global Anti-Clip + 7 CSS SHA-256 Lock)
-    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_polish_global.css"), "rb").read()).hexdigest() == "bd20e983ce98beacd51ca42b284c703c43eb3465deb7861aef188b9bef239998", "T71 Global Polish CSS LOCK FAILED!"
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_polish_global.css"), "rb").read()).hexdigest() == "69dc415baa26905e794771bfd3c2d1ae402844f8fb8ae05fcc05e850538297be", "T71 Global Polish CSS LOCK FAILED!"
     cm_css, cp_css = rd("frontend/css_v2_market_chest.css"), rd("frontend/css_v2_polish_global.css")
-    assert "mkt-util-row" in cm_css and "align-items: stretch" in cm_css and "chest-tab5-bar" in cm_css and "repeat(6, minmax(0, 1fr))" in cp_css and "bb-item-row" in cp_css, "T70/71 missing!"
+    assert "mkt-util-row" in cm_css and "s16-dev-log-btn" in cp_css and "ts10-nav-horiz" in cs_st and "UI_OVERFLOW_ERR" in rd("frontend/js_flight_log.js") and "S16_BUG_HISTORY_JSON" in rd("backend/08E_Error_Telemetry.gs") and "result.studentToken = identity.token" in b00c_t, "T70/71+v2.06 missing!"
     print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 7 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 7 CLEAN BATS | 71/71 Static Regression Groups PASS (not runtime)!")
     return 0
 

@@ -22,7 +22,7 @@ function renderErrorDigestBannerHtml() {
       '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sm btn-yellow" data-act="teleRunNow">🔄 TỔNG HỢP &amp; XEM NGAY</button></div></div>';
   }
 
-  var breakdown = '🔴 Mới: <b>' + (lt.newCount || 0) + '</b> · 🚨 Tái phát: <b>' + (lt.reopenCount || 0) + '</b> · 🟡 Bản cũ đã fix: <b>' + (lt.fixedOldCount || 0) + '</b>';
+  var breakdown = '🔴 Mới: <b>' + (lt.newCount || 0) + '</b> · 🚨 Tái phát: <b>' + (lt.reopenCount || 0) + '</b> · 🟠 Tồn đọng: <b>' + (lt.knownCount || 0) + '</b> · 🟡 Bản cũ: <b>' + (lt.fixedOldCount || 0) + '</b>';
   var title = hasAlert
     ? ('🔔 LOG LỖI TỔNG HỢP (' + escapeHtml(lt.dateLabel) + '): ' + (lt.totalEvents || 0) + ' lượt lỗi!')
     : ('✅ BÁO CÁO LỖI 01:00 SÁNG (' + escapeHtml(lt.dateLabel) + '): ' + (lt.acknowledged ? 'ĐÃ XỬ LÝ' : '0 LỖI HỆ THỐNG TRÊN CẢ 4 KHỐI'));

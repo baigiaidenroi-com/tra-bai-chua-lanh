@@ -125,6 +125,16 @@ function renderTs10NavMobileBarHtml_(s) {
   '</div>';
 }
 
+function renderTs10NavHorizBarHtml_(s) {
+  var tot = s.items.length, doneN = countTs10Answered_(s), curFlg = !!(s.flags && s.flags[s.idx]);
+  return '<div class="ts10-nav-horiz">' +
+    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1;"><b style="font-size:12.5px;color:var(--ds-ink);white-space:nowrap;">🗺️ Bản đồ (' + doneN + '/' + tot + '):</b><div class="ts10-qmap-horiz">' + buildTs10DotsHtml_(s, false) + '</div></div>' +
+    '<div style="display:flex;gap:6px;flex-shrink:0;">' +
+      '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ Bỏ cờ' : '⚐ Gắn cờ') + '</button>' +
+      '<button type="button" class="btn btn-sm btn-green" data-act="ts10SubmitNow">🏁 Nộp cụm (' + doneN + '/' + tot + ')</button>' +
+    '</div></div>';
+}
+
 function renderTs10NavSidebarHtml_(s) {
   var tot = s.items.length, doneN = countTs10Answered_(s), flagN = countTs10Flags_(s);
   var curFlg = !!(s.flags && s.flags[s.idx]);
@@ -154,19 +164,23 @@ async function confirmLeaveTs10Session_(dest) {
   var isBot = typeof navigator !== 'undefined' && !!navigator.webdriver;
   if (hasProg && !isBot) {
     Ts10DraftMgr.save(s);
+    var doneC = countTs10Answered_(s), allDone = doneC >= s.items.length;
     var leave = await AppUI.confirm(
-      '📌 LƯU TẠM BÀI ÔN TS10?',
-      'Bạn đã làm ' + countTs10Answered_(s) + '/' + s.items.length + ' câu. Tiến độ đã được TỰ ĐỘNG LƯU NHÁP — lần sau vào lại vẫn tiếp tục ngay câu ' + (s.idx + 1) + '!',
+      allDone ? '🏁 CHƯA BẤM NỘP CỤM TS10!' : '📌 LƯU TẠM BÀI ÔN TS10?',
+      allDone
+        ? ('Bạn đã hoàn thành ' + doneC + '/' + s.items.length + ' câu nhưng chưa bấm Nộp Cụm nhận Vàng. Tiến độ đã được LƯU NHÁP an toàn!')
+        : ('Bạn đã làm ' + doneC + '/' + s.items.length + ' câu. Tiến độ đã được TỰ ĐỘNG LƯU NHÁP — lần sau vào lại vẫn tiếp tục ngay câu ' + (s.idx + 1) + '!'),
       'LƯU TẠM & RỜI ĐI',
-      'Ở LẠI LÀM TIẾP'
+      allDone ? 'Ở LẠI NỘP BÀI' : 'Ở LẠI LÀM TIẾP'
     );
     if (!leave) return;
   } else if (hasProg) {
     Ts10DraftMgr.save(s);
   }
+  Ts10State.view = 'hub';
   Ts10State.session = null;
   if (dest === 'dash') { goScreen('dashboard'); }
-  else { Ts10State.view = 'hub'; renderCurrentScreen(); }
+  else { renderCurrentScreen(); }
 }
 
 // Flashcard Smart Navigator (PC compact bar + Mobile Bottom Sheet)

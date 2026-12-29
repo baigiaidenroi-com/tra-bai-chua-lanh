@@ -1714,6 +1714,21 @@ body.lite-mode .mkt-buy-flash { animation: none !important; }
   .ts10-fb-acts .ts10-next-btn { grid-column: 1 / -1; min-height: 40px !important; font-size: 14px !important; }
 }
 
+/* v2.06: Flashcard Sleek Border + Reading Horizontal Mini-Map (Zero 3-Col Squish!) */
+.fc-screen-body { justify-content: flex-start !important; gap: 10px; }
+.fc-face {
+  border: 1.5px solid var(--ds-border-strong) !important;
+  box-shadow: var(--ds-shadow-md) !important;
+}
+.ts10-nav-horiz {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 10px;
+  padding: 7px 10px; margin-bottom: 10px; box-shadow: var(--ds-shadow-sm);
+}
+.ts10-qmap-horiz { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.ts10-qmap-horiz .qmap-dot { min-width: 30px; min-height: 30px; padding: 0 6px; font-size: 12.5px; }
+@media (max-width: 900px) { .ts10-nav-horiz { display: none !important; } }
+
 /* =========================================================================
    FILE: css_v2_polish_global.css | S16 v2.05 (DOT 5: COMPACT MOBILE LOGIN & GLOBAL ANTI-CLIPPING)
    6-Col Sleek Mobile Pet Grid (-250px scroll), High-Contrast Login/Blackbook/VoLam/Parent/Settings,
@@ -1823,6 +1838,19 @@ body.lite-mode .mkt-buy-flash { animation: none !important; }
   .set-row > .btn { width: 100%; }
 }
 
+/* v2.06: Floating 2-Type All-Log Button (ONLY rendered on T1/T2 — 0 DOM on real students!) */
+.s16-dev-log-btn {
+  position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 82; display: inline-flex; align-items: center; gap: 5px;
+  height: 34px; padding: 0 11px; border-radius: 999px; cursor: pointer;
+  background: rgba(20, 18, 16, 0.90); color: #FACC15; border: 1.5px solid #FACC15;
+  box-shadow: 0 4px 12px rgba(20, 18, 16, 0.25); font-size: 12px; font-weight: 900;
+}
+.s16-dev-log-btn.has-err { background: #991B1B; color: #FEF08A; border-color: #FEF08A; }
+.s16-dev-log-btn .dev-err-dot {
+  background: #FACC15; color: #141210; border-radius: 999px; padding: 0 6px; font-size: 11px; font-weight: 900;
+}
+
 </style>
 </head>
 <body>
@@ -1851,26 +1879,25 @@ S16Local.removeItem('s16_adm_tk');
 
 
 // =========================================================================
-// FILE: js_flight_log.js | DU AN: TRA BAI CHUA LANH S16 (V16.15.2-PURE)
-// MO TA: Hop Den Ghi Nhat Ky Toan He Thong (Black-Box + ACK-Purge Telemetry):
-//        - Ghi nhan 100% su kien (ca hien thi lan am tham) & giu 5 thao tac gan nhat.
-//        - Tu dong bat sach 100% LOI (JS runtime, Promise, Tai nguyen, Console,
-//          Render, Mang/HTTP, API server) — loc sach thong bao nghiep vu binh thuong.
-//        - Day ngam theo lo ve Master Brain -> CHI XOA SACH LOG CU TREN MAY HS
-//          NGAY SAU KHI MAY CHU TRA ACK (acceptedBatchId), dam bao luon ghi loi moi!
+// FILE: js_flight_log.js | S16 v2.06 — HE THONG ALL LOG 2 LOAI + AUTO TELEMETRY NGAM
+// LOAI 1 (BEHAVIOR): Ghi 100% hanh vi tren app (Click, Screen, Modal, API, Filter, Anti-Cheat).
+// LOAI 2 (ERROR)   : Ghi 100% loi phat sinh (hien thi & ngam: JS, Promise, Render, Resource,
+//                    Console, Net, API, UI_OVERFLOW) kem 10 hanh vi Loai 1 ngay truoc loi!
+// QUYEN HIEN NUT   : Nut tai ALL LOG chi hien duy nhat o T1, T2 va T11 — AN 100% voi HS that,
+//                    nhung may HS that van chay ngam giong het & auto gui ve he thong gom 1 FILE TONG!
 // =========================================================================
 
 var S16FlightLog = (function () {
-  var STORE_KEY = 's16_flight_log_v1';
+  var STORE_KEY = 's16_flight_log_v2';
   var QUEUE_KEY = 'S16_ERR_QUEUE_V1';
-  var MAX_MEM = 450, MAX_PERSIST = 120, MAX_QUEUE = 40;
+  var MAX_MEM = 600, MAX_PERSIST = 160, MAX_QUEUE = 50;
   var entries = [], errQueue = [], flushTid = null, flushing = false;
-  var BIZ_IGNORE_RX = /(Không đủ.*Vàng|Sai mã PIN|Hết lượt|Chế Độ Khởi Động|đã dùng lượt|quá hạn Deadline|Chưa chọn|đã mở đủ|không tồn tại trong lớp|Chỉ phát SOS|đăng ký đủ tối đa|chỉ mua tối đa|Bạn chưa có Rương|đã dùng hết 1 lượt|chỉ dành riêng cho VIP|đã sở hữu gói VIP|Hãy nhập đáp án|Mạng yếu|Không tìm thấy Mã HS|chưa tạo tài khoản|trùng ở nhiều Khối|không có Mã HS)/i;
+  var BIZ_IGNORE_RX = /(Không đủ.*Vàng|Sai mã PIN|Hết lượt|Chế Độ Khởi Động|đã dùng lượt|quá hạn Deadline|Chưa chọn|đã mở đủ|không tồn tại trong lớp|Chỉ phát SOS|đăng ký đủ tối đa|chỉ mua tối đa|Bạn chưa có Rương|đã dùng hết 1 lượt|chỉ dành riêng cho VIP|đã sở hữu gói VIP|Hãy nhập đáp án|Mạng yếu|Không tìm thấy Mã HS|chưa tạo tài khoản|trùng ở nhiều Khối|không có Mã HS|Hai bạn đã giao chiến|đang có ✨ KIM THÂN|Ví Bảo Hộ)/i;
+  var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'V16.15.9-AUDIT-R1', oldV = S16Session.getItem('s16_flight_ver');
-    if (oldV !== curV) { S16Session.removeItem(STORE_KEY); }
-    S16Session.setItem('s16_flight_ver', curV);
+    var curV = 'v2.06', oldV = S16Session.getItem('s16_flight_ver');
+    if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
   } catch (e) {}
@@ -1885,7 +1912,6 @@ var S16FlightLog = (function () {
     return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' +
       String(d.getSeconds()).padStart(2, '0') + '.' + String(d.getMilliseconds()).padStart(3, '0');
   }
-
   function nowVnFull_() {
     var d = new Date(Date.now() + 7 * 3600000);
     return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + d.getUTCFullYear() + ' ' +
@@ -1907,9 +1933,11 @@ var S16FlightLog = (function () {
         });
       } catch (e) { s = String(val); }
     }
-    s = s.replace(/github_pat_[0-9A-Za-z_]{18,}/g, '[MASKED_GH]');
-    s = s.replace(/AIza[0-9A-Za-z_\-]{18,}/g, '[MASKED_KEY]').replace(/AQ\.[0-9A-Za-z_\-\.]{15,}/g, '[MASKED_AQ]').replace(/gh[pousr]_[0-9A-Za-z]{12,}/g, '[MASKED_GH]');
-    return s.length > 360 ? (s.substring(0, 360) + '...') : s;
+    s = s.replace(/github_pat_[0-9A-Za-z_]{18,}/g, '[MASKED_GH]')
+      .replace(/AIza[0-9A-Za-z_\-]{18,}/g, '[MASKED_KEY]')
+      .replace(/AQ\.[0-9A-Za-z_\-\.]{15,}/g, '[MASKED_AQ]')
+      .replace(/gh[pousr]_[0-9A-Za-z]{12,}/g, '[MASKED_GH]');
+    return s.length > 400 ? (s.substring(0, 400) + '...') : s;
   }
 
   function persist_() { try { S16Session.setItem(STORE_KEY, JSON.stringify(entries.slice(-MAX_PERSIST))); } catch (e) {} }
@@ -1922,29 +1950,50 @@ var S16FlightLog = (function () {
 
   function getBreadcrumbs_() {
     var out = [];
-    for (var i = entries.length - 1; i >= 0 && out.length < 5; i--) {
+    for (var i = entries.length - 1; i >= 0 && out.length < 10; i--) {
       var e = entries[i];
-      if (e.c === 'CLICK' || e.c === 'SCREEN' || e.c === 'MODAL' || e.c === 'API_GET' || e.c === 'API_POST') {
-        out.unshift(e.c + ':' + e.m.substring(0, 40));
-      }
+      if (e.k === 'BEHAVIOR') out.unshift(e.c + ':' + e.m.substring(0, 38));
     }
-    return out.join(' -> ').substring(0, 280);
+    return out.join(' -> ').substring(0, 480);
   }
-
   function makeFp_(cat, msg) {
     var clean = String(msg || '').toLowerCase().replace(/\b\d{4,}\b/g, '#').replace(/['"][^'"]{1,40}['"]/g, '"*"').replace(/\s+/g, ' ').trim().substring(0, 90);
     return String(cat || 'ERR').toUpperCase() + '|' + clean;
   }
-
   function getDeviceTag_() {
     var ua = navigator.userAgent || '';
     var env = /Zalo/i.test(ua) ? 'ZaloWV' : (/Mobi|Android|iPhone|iPad/i.test(ua) ? 'Mobile' : 'PC');
     return env + ' ' + window.innerWidth + 'x' + window.innerHeight;
   }
 
+  function isLogBtnAllowed_() {
+    var st = (typeof AppState !== 'undefined') ? AppState : {};
+    if (st.impersonating) return false;
+    var sid = String(st.studentId || '').trim().toUpperCase();
+    return sid === 'T1' || sid === 'T2' || sid === 'T11';
+  }
+
+  function syncTesterLogButton() {
+    var btn = document.getElementById('s16DevLogBtn');
+    var st = (typeof AppState !== 'undefined') ? AppState : {};
+    var show = isLogBtnAllowed_() && st.screen && st.screen !== 'login' && st.screen !== 'admin';
+    if (!show) { if (btn) btn.remove(); return; }
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.id = 's16DevLogBtn';
+      btn.type = 'button';
+      btn.setAttribute('data-act', 'dlFullLog');
+      btn.title = 'Tải All Log 2 Loại (Loại 1: Hành vi · Loại 2: Lỗi hiện & ngầm) — Chỉ hiện ở T1, T2, T11';
+      document.body.appendChild(btn);
+    }
+    var ec = getErrorCount();
+    btn.className = 's16-dev-log-btn' + (ec > 0 ? ' has-err' : '');
+    btn.innerHTML = '📋 LOG' + (ec > 0 ? (' <span class="dev-err-dot">' + ec + '</span>') : '');
+  }
+
   function enqueueError_(cat, msg, detail) {
     var cUp = String(cat || '').toUpperCase();
-    if (cUp !== 'JS_ERR' && cUp !== 'PROMISE_ERR' && cUp !== 'RES_ERR' && cUp !== 'RENDER_ERR' && cUp !== 'CONSOLE_ERR' && cUp !== 'API_ERR' && cUp !== 'NET_ERR') return;
+    if (!ERR_CATS[cUp]) return;
     var fullTxt = String(msg || '') + (detail ? (' | ' + detail) : '');
     if (!fullTxt || fullTxt.indexOf('telemetryAction') > -1) return;
     if (cUp === 'API_ERR' && BIZ_IGNORE_RX.test(fullTxt)) return;
@@ -1952,14 +2001,12 @@ var S16FlightLog = (function () {
     var hit = errQueue.find(function (x) { return x.fp === fp; });
     if (hit) {
       hit.count = Math.min(999, (hit.count || 1) + 1);
-      hit.ts = nowVnFull_();
-      hit.screen = scr;
-      hit.breadcrumbs = getBreadcrumbs_();
+      hit.ts = nowVnFull_(); hit.screen = scr; hit.breadcrumbs = getBreadcrumbs_();
     } else {
       errQueue.push({
         qid: Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
         ts: nowVnFull_(), cat: cUp, screen: scr, fp: fp,
-        msg: String(msg || '').substring(0, 220), detail: String(detail || '').substring(0, 240),
+        msg: String(msg || '').substring(0, 240), detail: String(detail || '').substring(0, 260),
         count: 1, breadcrumbs: getBreadcrumbs_()
       });
       if (errQueue.length > MAX_QUEUE) errQueue.shift();
@@ -1973,7 +2020,6 @@ var S16FlightLog = (function () {
     flushTid = setTimeout(function () { flushTid = null; flushErrorsNow(false); }, delayMs || 8000);
   }
 
-  // DAY LOI NGAM & TU XOA SACH LOG CU NGAY SAU KHI MAY CHU XAC NHAN ACK (acceptedBatchId)
   function flushErrorsNow(keepAliveMode) {
     if (flushing || !errQueue.length) return;
     if (typeof getApiUrl !== 'function') return;
@@ -1988,7 +2034,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v2.05',
+      clientVersion: cfg.CLIENT_VERSION || 'v2.06',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -1999,7 +2045,6 @@ var S16FlightLog = (function () {
       body: JSON.stringify(body)
     }).then(function (resp) { return resp.ok ? resp.json() : null; }).then(function (res) {
       if (res && res.status === 'ok' && res.acceptedBatchId === batchId) {
-        // ACK XAC NHAN -> XOA SACH TOAN BO LOI DA GUI KHOI MAY HS NGAY LAP TUC!
         errQueue = errQueue.filter(function (x) {
           var sentC = snapCounts[x.qid];
           if (!sentC) return true;
@@ -2013,11 +2058,37 @@ var S16FlightLog = (function () {
 
   function record(cat, msg, detail) {
     var cUp = String(cat || 'INFO').toUpperCase(), mSc = scrub_(msg), dSc = detail !== undefined ? scrub_(detail) : '';
-    var item = { t: nowTs_(), c: cUp, m: mSc, d: dSc };
+    var isErr = !!(ERR_CATS[cUp] || cUp.indexOf('ERR') > -1 || cUp === 'CONSOLE_WARN');
+    var scr = (typeof AppState !== 'undefined' && AppState.screen) ? AppState.screen : 'boot';
+    var item = { t: nowTs_(), k: isErr ? 'ERROR' : 'BEHAVIOR', c: cUp, s: scr, m: mSc, d: dSc };
     entries.push(item);
     if (entries.length > MAX_MEM) entries.shift();
-    if (cUp.indexOf('ERR') > -1 || cUp === 'WARN' || entries.length % 5 === 0) persist_();
-    if (cUp.indexOf('ERR') > -1) enqueueError_(cUp, mSc, dSc);
+    if (isErr || entries.length % 5 === 0) persist_();
+    if (ERR_CATS[cUp]) { enqueueError_(cUp, mSc, dSc); syncTesterLogButton(); }
+  }
+
+  function auditCurrentUiLayout_() {
+    try {
+      var st = (typeof AppState !== 'undefined') ? AppState : {};
+      var mv = document.getElementById('s16MainView');
+      if (st.screen && mv && !mv.innerHTML.trim()) {
+        record('RENDER_ERR', 'Màn hình trống bất thường tại screen=' + st.screen);
+        return;
+      }
+      var diff = (document.documentElement.scrollWidth || 0) - (window.innerWidth || 0);
+      if (diff > 8 && st.screen !== 'admin') {
+        var culprit = '';
+        var nodes = document.querySelectorAll('#s16MainView *, #s16ModalOv.show *');
+        for (var i = 0; i < nodes.length && i < 240; i++) {
+          var r = nodes[i].getBoundingClientRect ? nodes[i].getBoundingClientRect() : null;
+          if (r && r.right > window.innerWidth + 8 && nodes[i].offsetWidth > 0) {
+            culprit = nodes[i].tagName.toLowerCase() + (nodes[i].id ? ('#' + nodes[i].id) : '') + (nodes[i].className && typeof nodes[i].className === 'string' ? ('.' + nodes[i].className.trim().split(/\s+/).slice(0, 2).join('.')) : '');
+            break;
+          }
+        }
+        record('UI_OVERFLOW_ERR', 'Tràn ngang +' + Math.round(diff) + 'px tại [' + (st.screen || '?') + ']', { vp: window.innerWidth + 'x' + window.innerHeight, el: culprit || 'unknown' });
+      }
+    } catch (e) {}
   }
 
   window.addEventListener('error', function (ev) {
@@ -2027,14 +2098,14 @@ var S16FlightLog = (function () {
     }
     record('JS_ERR', (ev && ev.message) || 'Unknown JS error', {
       file: (ev && ev.filename) || '', line: (ev && ev.lineno) || 0, col: (ev && ev.colno) || 0,
-      stack: (ev && ev.error && ev.error.stack) ? String(ev.error.stack).substring(0, 260) : ''
+      stack: (ev && ev.error && ev.error.stack) ? String(ev.error.stack).substring(0, 280) : ''
     });
   }, true);
 
   window.addEventListener('unhandledrejection', function (ev) {
     var r = ev && ev.reason;
     record('PROMISE_ERR', (r && r.message) ? r.message : String(r || 'Unhandled rejection'), {
-      stack: (r && r.stack) ? String(r.stack).substring(0, 260) : ''
+      stack: (r && r.stack) ? String(r.stack).substring(0, 280) : ''
     });
   });
 
@@ -2052,72 +2123,64 @@ var S16FlightLog = (function () {
 
   document.addEventListener('visibilitychange', function () { if (document.hidden && errQueue.length) flushErrorsNow(true); });
   window.addEventListener('pagehide', function () { if (errQueue.length) flushErrorsNow(true); });
+  setInterval(function () { if (errQueue.length) flushErrorsNow(false); }, 180000);
   if (errQueue.length) setTimeout(function () { flushErrorsNow(false); }, 4000);
 
-  record('BOOT', 'S16 Flight Recorder khởi động', { url: window.location.href, vp: window.innerWidth + 'x' + window.innerHeight });
+  record('BOOT', 'S16 2-Type Flight Recorder khởi động', { url: window.location.href, vp: window.innerWidth + 'x' + window.innerHeight });
 
   function getErrorCount() {
     var n = 0;
-    for (var i = 0; i < entries.length; i++) if (entries[i].c.indexOf('ERR') > -1) n++;
+    for (var i = 0; i < entries.length; i++) if (entries[i].k === 'ERROR') n++;
     return n;
   }
 
   function buildFullReportText() {
     var cfg = (typeof S16_CONFIG !== 'undefined') ? S16_CONFIG : {}, st = (typeof AppState !== 'undefined') ? AppState : {};
-    var adm = (typeof AdminState !== 'undefined') ? AdminState : {}, beta = (typeof BetaState !== 'undefined') ? BetaState : {};
+    var adm = (typeof AdminState !== 'undefined') ? AdminState : {};
+    var errs = entries.filter(function (e) { return e.k === 'ERROR'; });
+    var behs = entries.filter(function (e) { return e.k === 'BEHAVIOR'; });
     var lines = [
       '========================================================================',
-      'S16 FULL DIAGNOSTIC FLIGHT LOG (BLACK-BOX REPORT)',
+      'S16 FULL DIAGNOSTIC LOG — PHAN 2 LOAI (1: HANH VI | 2: LOI HIEN & NGAM)',
       '========================================================================',
       'Thoi gian xuat : ' + new Date().toLocaleString('vi-VN'),
       'Build / Ver    : ' + (cfg.BUILD_ID || '?') + ' | ' + (cfg.CLIENT_VERSION || '?') + ' | ENV=' + (cfg.ENV_MODE || '?'),
       'URL            : ' + window.location.href,
-      'Khoi / TK / Tab: Grade=' + (st.grade || '?') + ' | User=' + (st.studentId || '?') + ' | Screen=' + (st.screen || '?') + ' | AdminTab=' + (adm.tab || '-'),
-      'Thiet bi       : Viewport=' + window.innerWidth + 'x' + window.innerHeight + ' | DPR=' + (window.devicePixelRatio || 1) + ' | Online=' + navigator.onLine + ' | Lite=' + (!!st.liteMode),
-      'Hang doi loi   : ' + errQueue.length + ' loi dang cho ACK-Purge', ''
+      'Khoi / TK / Man: Grade=' + (st.grade || '?') + ' | User=' + (st.studentId || '?') + ' | Screen=' + (st.screen || '?') + ' | AdminTab=' + (adm.tab || '-'),
+      'Thiet bi       : ' + getDeviceTag_() + ' | DPR=' + (window.devicePixelRatio || 1) + ' | Online=' + navigator.onLine + ' | Lite=' + (!!st.liteMode),
+      'Thong ke       : Loai 2 (Loi)=' + errs.length + ' | Loai 1 (Hanh vi)=' + behs.length + ' | Dang cho gui server=' + errQueue.length,
+      '',
+      '------------------------------------------------------------------------',
+      '[PHAN 1 — LOAI 2] TOAN BO LOI PHAT SINH (HIEN THI & CHAY NGAM) (' + errs.length + ' MUC)',
+      '------------------------------------------------------------------------'
     ];
-    var errs = entries.filter(function (e) { return e.c.indexOf('ERR') > -1 || e.c === 'CONSOLE_WARN'; });
-    lines.push('[1] TONG HOP LOI & CANH BAO PHIEN NAY (' + errs.length + ' MUC)');
-    if (!errs.length) lines.push('Khong ghi nhan loi JS/API/Render nao trong phien nay.');
-    errs.forEach(function (e, i) { lines.push((i + 1) + '. [' + e.t + '] [' + e.c + '] ' + e.m + (e.d ? (' | ' + e.d) : '')); });
-    lines.push('');
-    if (adm.simResult && adm.simResult.steps && adm.simResult.steps.length) {
-      var sr = adm.simResult;
-      lines.push('[2] KET QUA LAB 48: ' + sr.passed + '/' + sr.total + ' DAT (' + Math.round((sr.durationMs || 0) / 1000) + 's)');
-      sr.steps.forEach(function (s, idx) { lines.push((idx + 1) + '. [' + (s.ok ? 'DAT' : 'LOI') + '] [' + s.actor + '] ' + s.name + ' => ' + s.result); });
-      lines.push('');
-    }
-    if (adm.p1Result && adm.p1Result.checks) {
-      lines.push('[3] SMOKE TEST 8 MUC: ' + adm.p1Result.passed + '/' + adm.p1Result.total + ' DAT');
-      adm.p1Result.checks.forEach(function (c) { lines.push('[' + (c.ok ? 'DAT' : 'LOI') + '] ' + c.name + ' => ' + c.detail); });
-      lines.push('');
-    }
-    if (beta.coverage && beta.coverage.items) {
-      lines.push('[4] DO PHU BETA 16 (KHOI ' + beta.coverage.grade + '): ' + beta.coverage.coveredCount + '/' + beta.coverage.total);
-      beta.coverage.items.forEach(function (it) { lines.push(it.id + '. [' + (it.done ? (it.autoOk ? 'AUTO_PASS' : 'MANUAL_OK') : 'PENDING') + '] ' + it.name); });
-      lines.push('');
-    }
-    lines.push('[5] NHAT KY SU KIEN & API CHAY NGAM (' + entries.length + ' DONG)');
-    entries.forEach(function (e) { lines.push('[' + e.t + '] [' + e.c + '] ' + e.m + (e.d ? (' | ' + e.d) : '')); });
+    if (!errs.length) lines.push('Khong ghi nhan loi JS/Render/API/Net/UI-Overflow nao trong phien nay.');
+    errs.forEach(function (e, i) { lines.push((i + 1) + '. [' + e.t + '] [' + e.s + '] [' + e.c + '] ' + e.m + (e.d ? (' | ' + e.d) : '')); });
+    lines.push('', '------------------------------------------------------------------------', '[PHAN 2 — LOAI 1] TOAN BO HANH VI TREN APP (' + behs.length + ' DONG)', '------------------------------------------------------------------------');
+    behs.forEach(function (e) { lines.push('[' + e.t + '] [' + e.s + '] [' + e.c + '] ' + e.m + (e.d ? (' | ' + e.d) : '')); });
     return lines.join('\n');
   }
 
   function downloadTxt() {
-    var txt = buildFullReportText(), d = new Date();
+    var txt = buildFullReportText(), d = new Date(), st = (typeof AppState !== 'undefined') ? AppState : {};
     var stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '_' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + String(d.getSeconds()).padStart(2, '0');
-    var fname = 'S16_FULL_LOG_' + stamp + '.txt';
+    var fname = 'S16_ALL_LOG_' + (st.studentId || 'APP') + '_' + stamp + '.txt';
     try {
       var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = url; a.download = fname; a.style.display = 'none';
       document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
-      if (typeof AppUI !== 'undefined' && AppUI.toast) AppUI.toast('Đã tải tệp ' + fname + ' (' + Math.round(txt.length / 1024) + ' KB)!');
+      if (typeof AppUI !== 'undefined' && AppUI.toast) AppUI.toast('📥 Đã tải ' + fname + ' (' + Math.round(txt.length / 1024) + ' KB — đủ 2 loại Log)!');
     } catch (e) {
-      if (typeof copyPlainText === 'function') copyPlainText(txt, 'Đã copy toàn bộ Log vào khay nhớ tạm!');
+      if (typeof copyPlainText === 'function') copyPlainText(txt, 'Đã copy toàn bộ Log 2 loại vào khay nhớ tạm!');
     }
   }
 
-  return { record: record, getErrorCount: getErrorCount, getPendingQueueCount: function () { return errQueue.length; }, flushErrorsNow: flushErrorsNow, buildFullReportText: buildFullReportText, downloadTxt: downloadTxt };
+  return {
+    record: record, getErrorCount: getErrorCount, getPendingQueueCount: function () { return errQueue.length; },
+    flushErrorsNow: flushErrorsNow, buildFullReportText: buildFullReportText, downloadTxt: downloadTxt,
+    syncTesterLogButton: syncTesterLogButton, auditCurrentUiLayout: auditCurrentUiLayout_, isLogBtnAllowed: isLogBtnAllowed_
+  };
 })();
 
 
@@ -2130,8 +2193,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbySPvsBdKfx1IIiEnaODNtrRqqFg40sfVOfYXZtZ8sRcNoiGfSY2fZ5WgY0zMetJQc1Nw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'v2.05',
-  BUILD_ID: 'BLD-20261229-S16-v2.05'
+  CLIENT_VERSION: 'v2.06',
+  BUILD_ID: 'BLD-20261229-S16-v2.06'
 };
 var PETS_S16 = [
   { icon: '🧲', img: 'pet_01', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', img: 'pet_02', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -2735,8 +2798,15 @@ var ApiClient = (function () {
       if (res.epochBoot && typeof EpochGuard !== 'undefined') EpochGuard.check(res.epochBoot);
       if (res.clientVersion && res.clientVersion !== S16_CONFIG.CLIENT_VERSION && typeof AppUI !== 'undefined') AppUI.showUpdateBanner(res.clientVersion);
       if (res.inDoubt && typeof AppUI !== 'undefined') AppUI.toast('Giao d\u1ecbch c\u1ea7n th\u1ea7y \u0111\u1ed1i so\u00e1t. Kh\u00f4ng b\u1ea5m mua/n\u1ed9p l\u1ea1i b\u1eb1ng m\u00e3 m\u1edbi.', 9000);
-      if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('API', String(body.mode || '') + ':' + String(body.cmd || body.action || '') + ' (' + (Date.now() - start) + 'ms)', { status: res.status });
+      if (typeof S16FlightLog !== 'undefined') {
+        var aTag = String(body.mode || '') + ':' + String(body.cmd || body.action || '') + ' (' + (Date.now() - start) + 'ms)';
+        if (res.status === 'error') S16FlightLog.record('API_ERR', aTag + ' -> ' + String(res.message || 'API error'), { inDoubt: !!res.inDoubt });
+        else S16FlightLog.record('API', aTag, { status: res.status });
+      }
       return res;
+    } catch (netErr) {
+      if (typeof S16FlightLog !== 'undefined' && mReq !== 'telemetryAction') S16FlightLog.record('NET_ERR', mReq + ':' + String((payload && (payload.cmd || payload.action)) || '') + ' -> ' + (netErr && netErr.message || netErr));
+      throw netErr;
     } finally { clearTimeout(tid); }
   }
   function get(mode, params, timeoutMs) { return send(Object.assign({}, params || {}, { mode: mode, _request: 'GET', requestId: (params && params.requestId) || requestId() }), timeoutMs); }
@@ -2969,9 +3039,10 @@ function renderCurrentScreen() {
     else if (AppState.screen === 'ts10' && typeof renderTs10Screen === 'function') renderTs10Screen(root);
     else if (AppState.screen === 'admin' && typeof renderAdminSuiteScreen === 'function') renderAdminSuiteScreen(root);
     else renderDashboardScreen(root);
+    if (typeof S16FlightLog !== 'undefined') { S16FlightLog.syncTesterLogButton(); setTimeout(S16FlightLog.auditCurrentUiLayout, 180); }
   } catch (err) {
-    if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('RENDER_ERR', 'Lỗi hiển thị màn hình ' + AppState.screen, err && (err.stack || err.message));
-    root.innerHTML = '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;"><b>LỖI HIỂN THỊ MÀN HÌNH (' + escapeHtml(AppState.screen) + '):</b> ' + escapeHtml(err && err.message) + '<div style="margin-top:8px;display:flex;gap:6px;"><button class="btn btn-sm btn-yellow" data-act="reloadApp">TẢI LẠI TRANG</button></div></div>';
+    if (typeof S16FlightLog !== 'undefined') { S16FlightLog.record('RENDER_ERR', 'Lỗi hiển thị màn hình ' + AppState.screen, err && (err.stack || err.message)); S16FlightLog.syncTesterLogButton(); }
+    root.innerHTML = '<div class="neo-card" style="background:#FFF5F5;border-color:#DC2626;color:#991B1B;"><b>LỖI HIỂN THỊ MÀN HÌNH (' + escapeHtml(AppState.screen) + '):</b> ' + escapeHtml(err && err.message) + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-sm btn-blue" data-act="safeResetDash">🏠 VỀ SẢNH CHÍNH AN TOÀN</button><button class="btn btn-sm btn-yellow" data-act="reloadApp">🔄 TẢI LẠI TRANG</button></div></div>';
   }
 }
 function goScreen(name) {
@@ -3425,7 +3496,7 @@ function renderFlashcardScreen(root) {
   AppState.fcSpeakText = speakTarget;
   var heartSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="' + (saved ? '#ef4444' : 'none') + '" stroke="' + (saved ? '#ef4444' : '#111') + '" stroke-width="2.2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() +
-    '<div class="royal-body" style="background:var(--ds-canvas);justify-content:space-between;"><div class="s16-read-cap">' +
+    '<div class="royal-body fc-screen-body" style="background:var(--ds-canvas);"><div class="s16-read-cap">' +
       (typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'exitFc' }, { lbl: '📚 Flashcard' }, { lbl: ex.unitPart }], 'fc-play-crumb') : '') +
       '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ds-border-strong);padding-bottom:10px;margin-bottom:10px;">' +
         '<button class="btn btn-sm" style="background:#fff;" data-act="exitFc">← RÚT QUÂN</button>' +
@@ -3460,7 +3531,7 @@ async function finishFlashcard(exitType) {
     if (!res || res.status !== 'ok') { AppUI.toast((res && res.message) || 'Chưa lưu được Flashcard.'); return; }
     if (res.previewMode && !exitType) AppState.previewDoneCount = (AppState.previewDoneCount || 0) + 1;
     if (AppState.profile && res.balance !== undefined && !res.previewMode) AppState.profile.gold = res.balance;
-    AppState.exam = null; AppState.screen = 'dashboard'; renderCurrentScreen(); AppUI.toast(res.message || 'Đã lưu tiến độ Flashcard!');
+    if (AppState.exam === ex) { AppState.exam = null; AppState.screen = 'dashboard'; renderCurrentScreen(); } AppUI.toast(res.message || 'Đã lưu tiến độ Flashcard!');
   } catch (e) { AppUI.toast('Mạng yếu: giữ nguyên bài. Bấm lại sẽ dùng cùng mã giao dịch.'); }
   finally { ex.submitting = false; }
 }
@@ -3643,6 +3714,7 @@ async function finishExamSession(isSurrender) {
   await submitExamPayloadToServer(payload);
 }
 async function submitExamPayloadToServer(payload) {
+  var _snapEx = AppState.exam;
   DraftExamStore.save(payload);
   var root = document.getElementById('s16MainView');
   if (root) root.innerHTML = '<div class="royal-frame">' + buildStudyFrameHead_() + '<div class="royal-body" style="text-align:center;padding:38px 16px;background:#fff;"><div style="font-size:40px;margin-bottom:8px;">⏳</div><div style="font-size:17px;font-weight:900;color:#1e3a8a;">ĐANG CHẤM BÀI &amp; LƯU KẾT QUẢ LÊN MÁY CHỦ...</div><div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:6px;">Vui lòng chờ 2–4 giây nhé!</div></div></div>';
@@ -3674,13 +3746,13 @@ async function submitExamPayloadToServer(payload) {
         secStatus: res.secStatus || 'OK', secLabel: res.secLabel || 'Hợp lệ', errors: (payload.errorEntries || []).join(';;'), anXa: false
       });
     }
-    if (!AppState.exam) AppState.exam = { details: [], unitPart: payload.unitPart || 'Sổ Đen', subj: payload.subject || 'revenge', qs: [] };
-    AppState.exam.serverRes = res; AppState.screen = 'result'; renderCurrentScreen();
+    if (AppState.exam === _snapEx) {
+      if (!AppState.exam) AppState.exam = { details: [], unitPart: payload.unitPart || 'Sổ Đen', subj: payload.subject || 'revenge', qs: [] };
+      AppState.exam.serverRes = res; AppState.screen = 'result'; renderCurrentScreen();
+    }
     ApiClient.get('getPvpState', { studentId: AppState.studentId }).then(function (pv) { if (pv && pv.status === 'ok') AppState.pvpState = pv; }).catch(function () {});
   } catch (e) {
-    AppState.exam = null;
-    await AppUI.alert('MẠNG ĐANG YẾU', 'Bài làm của bạn đã được lưu nháp an toàn! Hãy đợi có mạng rồi bấm GỬI LẠI ở Sảnh Chính.', 'ĐÃ HIỂU');
-    AppState.screen = 'dashboard'; renderCurrentScreen();
+    if (AppState.exam === _snapEx) { AppState.exam = null; await AppUI.alert('MẠNG ĐANG YẾU', 'Bài làm của bạn đã được lưu nháp an toàn! Hãy đợi có mạng rồi bấm GỬI LẠI ở Sảnh Chính.', 'ĐÃ HIỂU'); AppState.screen = 'dashboard'; renderCurrentScreen(); }
   }
 }
 function renderResultScreen(root) {
@@ -6538,6 +6610,16 @@ function renderTs10NavMobileBarHtml_(s) {
   '</div>';
 }
 
+function renderTs10NavHorizBarHtml_(s) {
+  var tot = s.items.length, doneN = countTs10Answered_(s), curFlg = !!(s.flags && s.flags[s.idx]);
+  return '<div class="ts10-nav-horiz">' +
+    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1;"><b style="font-size:12.5px;color:var(--ds-ink);white-space:nowrap;">🗺️ Bản đồ (' + doneN + '/' + tot + '):</b><div class="ts10-qmap-horiz">' + buildTs10DotsHtml_(s, false) + '</div></div>' +
+    '<div style="display:flex;gap:6px;flex-shrink:0;">' +
+      '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ Bỏ cờ' : '⚐ Gắn cờ') + '</button>' +
+      '<button type="button" class="btn btn-sm btn-green" data-act="ts10SubmitNow">🏁 Nộp cụm (' + doneN + '/' + tot + ')</button>' +
+    '</div></div>';
+}
+
 function renderTs10NavSidebarHtml_(s) {
   var tot = s.items.length, doneN = countTs10Answered_(s), flagN = countTs10Flags_(s);
   var curFlg = !!(s.flags && s.flags[s.idx]);
@@ -6567,19 +6649,23 @@ async function confirmLeaveTs10Session_(dest) {
   var isBot = typeof navigator !== 'undefined' && !!navigator.webdriver;
   if (hasProg && !isBot) {
     Ts10DraftMgr.save(s);
+    var doneC = countTs10Answered_(s), allDone = doneC >= s.items.length;
     var leave = await AppUI.confirm(
-      '📌 LƯU TẠM BÀI ÔN TS10?',
-      'Bạn đã làm ' + countTs10Answered_(s) + '/' + s.items.length + ' câu. Tiến độ đã được TỰ ĐỘNG LƯU NHÁP — lần sau vào lại vẫn tiếp tục ngay câu ' + (s.idx + 1) + '!',
+      allDone ? '🏁 CHƯA BẤM NỘP CỤM TS10!' : '📌 LƯU TẠM BÀI ÔN TS10?',
+      allDone
+        ? ('Bạn đã hoàn thành ' + doneC + '/' + s.items.length + ' câu nhưng chưa bấm Nộp Cụm nhận Vàng. Tiến độ đã được LƯU NHÁP an toàn!')
+        : ('Bạn đã làm ' + doneC + '/' + s.items.length + ' câu. Tiến độ đã được TỰ ĐỘNG LƯU NHÁP — lần sau vào lại vẫn tiếp tục ngay câu ' + (s.idx + 1) + '!'),
       'LƯU TẠM & RỜI ĐI',
-      'Ở LẠI LÀM TIẾP'
+      allDone ? 'Ở LẠI NỘP BÀI' : 'Ở LẠI LÀM TIẾP'
     );
     if (!leave) return;
   } else if (hasProg) {
     Ts10DraftMgr.save(s);
   }
+  Ts10State.view = 'hub';
   Ts10State.session = null;
   if (dest === 'dash') { goScreen('dashboard'); }
-  else { Ts10State.view = 'hub'; renderCurrentScreen(); }
+  else { renderCurrentScreen(); }
 }
 
 // Flashcard Smart Navigator (PC compact bar + Mobile Bottom Sheet)
@@ -6974,8 +7060,8 @@ function renderTs10HubHtml_() {
 }
 
 function renderTs10PlayHtml_() {
-  var s = Ts10State.session, q = s && s.items[s.idx];
-  if (!q) return '<div class="neo-card">Không có câu hỏi!</div>';
+  var s = Ts10State.session, q = s && s.items && s.items[s.idx];
+  if (!s || !q) { Ts10State.view = 'hub'; Ts10State.session = null; return renderTs10HubHtml_(); }
   var hasPass = !!q.passage, isMcq = Array.isArray(q.options) && q.options.length > 0;
   var letters = ['A', 'B', 'C', 'D'];
 
@@ -7041,12 +7127,17 @@ function renderTs10PlayHtml_() {
 
   var qCol = '<div class="neo-card ts10-q-col' + (!hasPass ? ' s16-read-cap' : '') + (hasPass && Ts10State.mobTab === 'p' ? ' mob-hide-ts' : '') + '">' + signBox + promptHtml + ansArea + fbHtml + '</div>';
   var mainBody = mobFlip + (hasPass ? ('<div class="ts10-read-split">' + passCol + qCol + '</div>') : qCol);
+  if (hasPass) {
+    var horizNav = typeof renderTs10NavHorizBarHtml_ === 'function' ? renderTs10NavHorizBarHtml_(s) : '';
+    return topRow + horizNav + mainBody;
+  }
   var sideNav = typeof renderTs10NavSidebarHtml_ === 'function' ? renderTs10NavSidebarHtml_(s) : '';
   return topRow + (sideNav ? ('<div class="ts10-play-shell"><div>' + mainBody + '</div>' + sideNav + '</div>') : mainBody);
 }
 
 function renderTs10ResultHtml_() {
   var s = Ts10State.session, r = (s && s.serverRes) || {};
+  if (!s) { Ts10State.view = 'hub'; return renderTs10HubHtml_(); }
   return '<div class="neo-card" style="text-align:center;background:#fff;">' +
     '<div style="font-size:44px;margin-bottom:4px;">' + (r.passed60 ? '🏆' : '💪') + '</div>' +
     '<h2 style="margin:0 0 6px 0;">KẾT QUẢ CỤM ÔN THI TS10 — CĐ' + escapeHtml(s.topic) + ' (Lv' + s.level + ')</h2>' +
@@ -11088,7 +11179,7 @@ function renderErrorDigestBannerHtml() {
       '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sm btn-yellow" data-act="teleRunNow">🔄 TỔNG HỢP &amp; XEM NGAY</button></div></div>';
   }
 
-  var breakdown = '🔴 Mới: <b>' + (lt.newCount || 0) + '</b> · 🚨 Tái phát: <b>' + (lt.reopenCount || 0) + '</b> · 🟡 Bản cũ đã fix: <b>' + (lt.fixedOldCount || 0) + '</b>';
+  var breakdown = '🔴 Mới: <b>' + (lt.newCount || 0) + '</b> · 🚨 Tái phát: <b>' + (lt.reopenCount || 0) + '</b> · 🟠 Tồn đọng: <b>' + (lt.knownCount || 0) + '</b> · 🟡 Bản cũ: <b>' + (lt.fixedOldCount || 0) + '</b>';
   var title = hasAlert
     ? ('🔔 LOG LỖI TỔNG HỢP (' + escapeHtml(lt.dateLabel) + '): ' + (lt.totalEvents || 0) + ' lượt lỗi!')
     : ('✅ BÁO CÁO LỖI 01:00 SÁNG (' + escapeHtml(lt.dateLabel) + '): ' + (lt.acknowledged ? 'ĐÃ XỬ LÝ' : '0 LỖI HỆ THỐNG TRÊN CẢ 4 KHỐI'));
@@ -11263,6 +11354,7 @@ document.addEventListener('click', async function (ev) {
   if (AppState.impersonating && AppState.impReadOnly && WRITE_ACTS[act]) { AppUI.toast('Đang khóa CHỈ ĐỌC để bảo vệ HS thật! Bấm nút [CHỈ ĐỌC] trên thanh vàng nếu muốn mở Test.'); return; }
 
   if (act === 'closeModal') { AppUI.closeModal(); return; }
+  if (act === 'safeResetDash') { if (typeof Ts10State !== 'undefined') { Ts10State.view = 'hub'; Ts10State.session = null; } AppState.exam = null; AppUI.closeModal(); goScreen('dashboard'); return; }
   if (act === 'reloadApp') { try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (e) {} var uR = new URL(window.location.href); uR.searchParams.set('_v', String(Date.now())); window.location.replace(uR.toString()); return; }
   if (act === 'toggleLite') { toggleLiteMode(); return; }
   if (act === 'confirmToggleLite') { AppUI.closeModal(); applyLiteModeToggle(); return; }
@@ -11562,7 +11654,7 @@ document.addEventListener('click', async function (ev) {
         syncGoldAndInvFromRes(rLt);
         if (AppState.pvpState) { AppState.pvpState.myTickets = (AppState.pvpState.myTickets || []).concat([{ number: nL, time: new Date().toLocaleDateString('vi-VN') }]); AppState.pvpState.lottoPool = (AppState.pvpState.lottoPool || 0) + Math.round(getRuleNum('LOTTO_COST', 1500) * 0.6); }
         AppUI.toast('🎫 ' + rLt.message + ' — Vé đã hiển thị ngay phía trên!');
-        renderMarketBody(); renderCurrentScreen();
+        if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody(); renderCurrentScreen();
       } else AppUI.toast((rLt && rLt.message) || 'Lỗi chốt số!');
     } finally { el.disabled = false; el.textContent = oldLt; }
     return;

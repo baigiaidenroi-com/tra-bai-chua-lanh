@@ -29,7 +29,7 @@ Production cần chốt S16_ALLOW_PRODUCTION sau nghiệm thu. Mọi giới hạ
 | `S16_MASTER_SS_ID` | Spreadsheet ID của file `TRA_BAI_S16_MASTER_BRAIN`. |
 | `S16_VAULT_META_JSON` | Metadata ngày hết hạn (EXP) của GitHub/Gemini + các Token/API Key phụ trong Két Sắt Admin Tab 6 (giới hạn an toàn 8.2 KB). |
 | `S16_LATEST_ERR_DIGEST` | Metadata Push Notification bản tổng hợp lỗi 01h00 sáng mới nhất (File Drive, số lỗi Mới/Tái phát/Đã fix, danh sách Khối & ID). |
-| `S16_FIXED_BUGS_JSON` | Sổ đăng ký bổ sung các lỗi đã fix kèm ngày/giờ GMT+7 và phiên bản đã vá để tự gắn nhãn khi máy HS gửi log cũ. |
+| `S16_FIXED_BUGS_JSON`, `S16_BUG_HISTORY_JSON` | Sổ đăng ký bổ sung các lỗi đã fix kèm ngày/giờ GMT+7 và phiên bản đã vá để tự gắn nhãn khi máy HS gửi log cũ. |
 
 ## 2. Biến Thay Thế Khi Biên Dịch HTML (`scripts/build_s16_html.py`)
 | Placeholder | Ý Nghĩa |

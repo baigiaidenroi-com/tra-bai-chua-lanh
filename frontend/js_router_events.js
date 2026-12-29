@@ -32,6 +32,7 @@ document.addEventListener('click', async function (ev) {
   if (AppState.impersonating && AppState.impReadOnly && WRITE_ACTS[act]) { AppUI.toast('Đang khóa CHỈ ĐỌC để bảo vệ HS thật! Bấm nút [CHỈ ĐỌC] trên thanh vàng nếu muốn mở Test.'); return; }
 
   if (act === 'closeModal') { AppUI.closeModal(); return; }
+  if (act === 'safeResetDash') { if (typeof Ts10State !== 'undefined') { Ts10State.view = 'hub'; Ts10State.session = null; } AppState.exam = null; AppUI.closeModal(); goScreen('dashboard'); return; }
   if (act === 'reloadApp') { try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (e) {} var uR = new URL(window.location.href); uR.searchParams.set('_v', String(Date.now())); window.location.replace(uR.toString()); return; }
   if (act === 'toggleLite') { toggleLiteMode(); return; }
   if (act === 'confirmToggleLite') { AppUI.closeModal(); applyLiteModeToggle(); return; }
@@ -331,7 +332,7 @@ document.addEventListener('click', async function (ev) {
         syncGoldAndInvFromRes(rLt);
         if (AppState.pvpState) { AppState.pvpState.myTickets = (AppState.pvpState.myTickets || []).concat([{ number: nL, time: new Date().toLocaleDateString('vi-VN') }]); AppState.pvpState.lottoPool = (AppState.pvpState.lottoPool || 0) + Math.round(getRuleNum('LOTTO_COST', 1500) * 0.6); }
         AppUI.toast('🎫 ' + rLt.message + ' — Vé đã hiển thị ngay phía trên!');
-        renderMarketBody(); renderCurrentScreen();
+        if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody(); renderCurrentScreen();
       } else AppUI.toast((rLt && rLt.message) || 'Lỗi chốt số!');
     } finally { el.disabled = false; el.textContent = oldLt; }
     return;

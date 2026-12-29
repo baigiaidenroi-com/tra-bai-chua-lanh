@@ -159,16 +159,17 @@ var AdminS16 = (function () {
             var evH = evSh.getDataRange().getValues();
             for (var h = 1; h < evH.length; h++) {
               var th = String(evH[h][E.TYPE] || ''), tgh = String(evH[h][E.TARGET] || '').toUpperCase(), sth = String(evH[h][E.STATE] || '').toUpperCase();
-              if ((th === 'HARD_PROTECT' || th === 'PEACE_SHIELD' || th === 'SHIELD_AUTO' || th === 'SP_THO1') && tgh === 'T2' && sth === 'ACTIVE') evSh.getRange(h + 1, E.STATE + 1).setValue('CLEARED_DEMO');
+              if (((th === 'HARD_PROTECT' || th === 'PEACE_SHIELD' || th === 'SHIELD_AUTO' || th === 'SP_THO1') && tgh === 'T2' && sth === 'ACTIVE') || ((th === 'SP_KIM1' || th === 'SP_BREAK') && tgh === 'T2' && String(evH[h][E.VIS] || '') === 'AN_DANH')) evSh.getRange(h + 1, E.STATE + 1).setValue('CLEARED_DEMO');
             }
           }
           return { status: 'ok', message: 'Đã gỡ Kim Thân & Khiên T2 trên SANDBOX!' };
         }
         if (evSh && evSh.getLastRow() > 1) {
-          var evs = evSh.getDataRange().getValues(), clearTypes = { HARD_PROTECT: 1, PEACE_SHIELD: 1, REFLECT_7D: 1, SHIELD_AUTO: 1, SP_THO1: 1, SP_THO2: 1, SP_MOC1: 1, SP_MOC2: 1, PVP_ALERT: 1, SP_KIM1: 1, SP_BREAK: 1 }; if (params.clearGhost !== false) clearTypes.GHOST_QUEST = 1;
+          var evs = evSh.getDataRange().getValues(), clearTypes = { HARD_PROTECT: 1, PEACE_SHIELD: 1, REFLECT_7D: 1, SHIELD_AUTO: 1, SP_THO1: 1, SP_THO2: 1, SP_MOC1: 1, SP_MOC2: 1, PVP_ALERT: 1, SP_KIM1: 1, SP_BREAK: 1, DUEL_1V1: 1 }; if (params.clearGhost !== false) clearTypes.GHOST_QUEST = 1;
           for (var j = 1; j < evs.length; j++) {
             var tp = String(evs[j][E.TYPE] || ''), sd = String(evs[j][E.SENDER] || '').toUpperCase(), tg = String(evs[j][E.TARGET] || '').toUpperCase(), stE = String(evs[j][E.STATE] || '').toUpperCase();
-            if (clearTypes[tp] && (sd === 'T1' || sd === 'T2' || tg === 'T1' || tg === 'T2') && /^(ACTIVE|UNREAD|PENDING|DONE|BLOCKED)$/.test(stE)) evSh.getRange(j + 1, E.STATE + 1).setValue('CLEARED_DEMO');
+            if (tp === 'AUDIT_REQUEST' && /^(ADMIN|T1|T2|T11)$/.test(sd) && /^(STARTED|IN_DOUBT)$/.test(stE)) { evSh.getRange(j + 1, E.STATE + 1).setValue('RESOLVED_DEMO'); continue; }
+            if (clearTypes[tp] && (sd === 'T1' || sd === 'T2' || tg === 'T1' || tg === 'T2') && /^(ACTIVE|UNREAD|PENDING|DONE|BLOCKED|WAITING_VICTIM)$/.test(stE)) evSh.getRange(j + 1, E.STATE + 1).setValue('CLEARED_DEMO');
           }
         }
         var nowMs = Date.now(), expVip = nowMs + 30 * 86400000;

@@ -105,8 +105,8 @@ function renderTs10HubHtml_() {
 }
 
 function renderTs10PlayHtml_() {
-  var s = Ts10State.session, q = s && s.items[s.idx];
-  if (!q) return '<div class="neo-card">Không có câu hỏi!</div>';
+  var s = Ts10State.session, q = s && s.items && s.items[s.idx];
+  if (!s || !q) { Ts10State.view = 'hub'; Ts10State.session = null; return renderTs10HubHtml_(); }
   var hasPass = !!q.passage, isMcq = Array.isArray(q.options) && q.options.length > 0;
   var letters = ['A', 'B', 'C', 'D'];
 
@@ -172,12 +172,17 @@ function renderTs10PlayHtml_() {
 
   var qCol = '<div class="neo-card ts10-q-col' + (!hasPass ? ' s16-read-cap' : '') + (hasPass && Ts10State.mobTab === 'p' ? ' mob-hide-ts' : '') + '">' + signBox + promptHtml + ansArea + fbHtml + '</div>';
   var mainBody = mobFlip + (hasPass ? ('<div class="ts10-read-split">' + passCol + qCol + '</div>') : qCol);
+  if (hasPass) {
+    var horizNav = typeof renderTs10NavHorizBarHtml_ === 'function' ? renderTs10NavHorizBarHtml_(s) : '';
+    return topRow + horizNav + mainBody;
+  }
   var sideNav = typeof renderTs10NavSidebarHtml_ === 'function' ? renderTs10NavSidebarHtml_(s) : '';
   return topRow + (sideNav ? ('<div class="ts10-play-shell"><div>' + mainBody + '</div>' + sideNav + '</div>') : mainBody);
 }
 
 function renderTs10ResultHtml_() {
   var s = Ts10State.session, r = (s && s.serverRes) || {};
+  if (!s) { Ts10State.view = 'hub'; return renderTs10HubHtml_(); }
   return '<div class="neo-card" style="text-align:center;background:#fff;">' +
     '<div style="font-size:44px;margin-bottom:4px;">' + (r.passed60 ? '🏆' : '💪') + '</div>' +
     '<h2 style="margin:0 0 6px 0;">KẾT QUẢ CỤM ÔN THI TS10 — CĐ' + escapeHtml(s.topic) + ' (Lv' + s.level + ')</h2>' +

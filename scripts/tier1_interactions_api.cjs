@@ -47,9 +47,11 @@ async function runTier1Matrix({ apiUrl, postGas, logT }) {
     await pAdm({ mode: 'adminAction', cmd: 'prepDualDemo' });
     const r1 = await postGas(apiUrl, { mode: 'loginFast', grade: 'SANDBOX', studentId: 'T1', deviceId: 'AUTO_SILENT_T1' });
     const r2 = await postGas(apiUrl, { mode: 'loginFast', grade: 'SANDBOX', studentId: 'T2', deviceId: 'AUTO_SILENT_T2' });
-    if (!r1 || r1.status !== 'ok' || !r1.studentToken) throw new Error('loginFast T1 loi');
-    if (!r2 || r2.status !== 'ok' || !r2.studentToken) throw new Error('loginFast T2 loi');
-    t1Token = r1.studentToken; t2Token = r2.studentToken;
+    const tk1 = r1 && (r1.studentToken || (r1.sync && r1.sync.studentToken));
+    const tk2 = r2 && (r2.studentToken || (r2.sync && r2.sync.studentToken));
+    if (!r1 || r1.status !== 'ok' || !tk1) throw new Error('loginFast T1 loi');
+    if (!r2 || r2.status !== 'ok' || !tk2) throw new Error('loginFast T2 loi');
+    t1Token = tk1; t2Token = tk2;
     const t0 = Date.now();
     const rP = await pT1({ mode: 'livePulse', _request: 'GET' });
     if (!rP || rP.status !== 'ok' || !rP.live) throw new Error('livePulse loi');

@@ -58,6 +58,12 @@ var S16Operations = (function () {
         if (old.state === 'DONE') return Object.assign({}, old.data.result, { duplicateRequest: true });
         return { status: 'error', inDoubt: true, requestId: key, message: 'Giao d\u1ecbch ch\u01b0a r\u00f5 k\u1ebft qu\u1ea3. Kh\u00f4ng g\u1eedi l\u1ea1i v\u1edbi m\u00e3 m\u1edbi; b\u00e1o th\u1ea7y \u0111\u1ed1i so\u00e1t.' };
       }
+      var nowMs = Date.now();
+      all.forEach(function (x) {
+        if (x.sid === sid && x.state === 'STARTED' && x.data && x.data.at && (nowMs - x.data.at) > 480000) {
+          try { save(gSS, x.row, 'STALE_TIMEOUT', Object.assign({}, x.data, { autoClearedAt: nowMs }), x.id, sid); x.state = 'STALE_TIMEOUT'; } catch (eSt) {}
+        }
+      });
       if (all.some(function (x) { return x.sid === sid && /^(STARTED|IN_DOUBT)$/.test(x.state); })) return { status: 'error', inDoubt: true, message: 'T\u00e0i kho\u1ea3n c\u00f3 giao d\u1ecbch c\u1ea7n \u0111\u1ed1i so\u00e1t. Th\u1ea7y c\u1ea7n ki\u1ec3m tra Events tr\u01b0\u1edbc khi ti\u1ebfp t\u1ee5c.' };
       if (preflight) preflight();
       var data = { hash: hash, mode: p.mode, action: p.action || p.cmd || '', requestId: key, at: Date.now() };

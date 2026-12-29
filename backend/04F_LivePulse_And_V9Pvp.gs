@@ -50,7 +50,7 @@ var V9PvpS16 = (function () {
       PvPS16.appendEvent(gSS, 'HOCUS_BROKEN', sid, sid, 'CONG_KHAI', 'DONE', now + 24 * 3600000, { reason: 'Phá Giới chủ động tấn công' });
       stripped.push('Kim Thân Học Bá 24h');
     }
-    return { stripped: stripped.length > 0, labels: stripped, note: stripped.length ? (' ⚖️ Luật Phá Giới: Đã tự hủy [' + stripped.join(', ') + '] của bạn!') : '' };
+    return { stripped: stripped.length > 0, labels: stripped, note: stripped.length ? ('⚖️ PHÁ GIỚI (tự hủy ' + stripped.join(', ') + ')! ') : '' };
   }
 
   // 3 Tang Bom Xac Suat (ap dung giam VIP cho ca tien bom!)
@@ -132,12 +132,12 @@ var V9PvpS16 = (function () {
       var cbP = (onReflectCb && defT.peace && trap.isSuper) ? onReflectCb(defT.peace) : '';
       PvPS16.appendEvent(gSS, 'SP_KIM1', sid, targetId, 'DA_LO_MAT', 'REFLECTED', nowMs + 72 * 3600000, { victimMsg: '⚡ Phản Đòn bẻ gãy [' + boost.label + '] của ' + me.name + ' & thu +' + trap.netDefender.toLocaleString('vi-VN') + 'V (thuế ' + trap.taxToPool + 'V vào Hũ)!' + cbP });
       if (typeof BossTetPvpS16 !== 'undefined') BossTetPvpS16.pushAlert_(gSS, targetId, '⚡ PHẢN ĐÒN THÀNH CÔNG!', 'Bạn chặn đòn của ' + me.name + ' & thu +' + trap.netDefender.toLocaleString('vi-VN') + 'V!' + cbP, 'WIN');
-      return { status: 'ok', reflected: true, balance: rRA.balance, goldDelta: spentDelta - trap.penalty, inventory: rCast.inventory, message: '⚡ ' + tg.name + ' gài sẵn BÙA PHẢN ĐÒN! Hủy toàn bộ đòn, lật mặt ngay & phạt -' + trap.penalty.toLocaleString('vi-VN') + 'V!' + pg.note };
+      return { status: 'ok', reflected: true, phaGioi: pg.stripped, balance: rRA.balance, goldDelta: spentDelta - trap.penalty, inventory: rCast.inventory, message: pg.note + '⚡ ' + tg.name + ' gài sẵn BÙA PHẢN ĐÒN! Hủy toàn bộ đòn, lật mặt ngay & phạt -' + trap.penalty.toLocaleString('vi-VN') + 'V!' };
     }
     // 2) KIM THAN HOC BA 24H
     if (getHocusProtectUntil(gSS, events, targetId, rules, nowMs) > nowMs) {
       PvPS16.appendEvent(gSS, 'SP_KIM1', sid, targetId, 'AN_DANH', 'BLOCKED_HOCUS', nowMs + 72 * 3600000, { victimMsg: '🎓 Kim Thân Học Bá 24h (>=9.5đ L1) đã đánh bật đòn Rút Vàng của Kẻ Giấu Mặt!' });
-      return { status: 'ok', blocked: true, balance: balAfter, goldDelta: spentDelta, inventory: rCast.inventory, message: '🎓 THẤT BẠI! ' + tg.name + ' có Kim Thân Học Bá 24h (>= 9.5đ L1) miễn nhiễm 100% PvP!' + pg.note };
+      return { status: 'ok', blocked: true, phaGioi: pg.stripped, balance: balAfter, goldDelta: spentDelta, inventory: rCast.inventory, message: pg.note + '🎓 THẤT BẠI! ' + tg.name + ' có Kim Thân Học Bá 24h (>= 9.5đ L1) miễn nhiễm 100% PvP!' };
     }
     // 3) KHIEN BINH AN + 3 TANG BOM
     var shieldNote = '';
@@ -152,7 +152,7 @@ var V9PvpS16 = (function () {
       if (rollP >= pierceChance) {
         PvPS16.appendEvent(gSS, 'SP_KIM1', sid, targetId, 'AN_DANH', 'BLOCKED', nowMs + 72 * 3600000, { drained: 0, tier: boost.tier, victimMsg: '🛡️ Khiên chặn thành công [' + boost.label + '] của Kẻ Giấu Mặt (0 mất Vàng, bào -' + boost.erodeHp + ' Giáp, còn ' + nHp + ')!' });
         if (typeof BossTetPvpS16 !== 'undefined') BossTetPvpS16.pushAlert_(gSS, targetId, nHp <= 0 ? '💥 KHIÊN BÌNH AN VỠ VỤN!' : '🛡️ KHIÊN ĐỠ ĐÒN!', 'Chặn đòn Rút Vàng (0 mất Vàng, còn ' + nHp + ' Giáp)!', 'SOS');
-        return { status: 'ok', blocked: true, boostTier: boost.tier, pierceChance: pierceChance, balance: balAfter, goldDelta: spentDelta, inventory: rCast.inventory, message: '🛡️ Khiên của ' + tg.name + ' ĐÃ CHẶN ĐÒN (tỉ lệ xuyên ' + pierceChance + '%)!' + shieldNote + pg.note };
+        return { status: 'ok', blocked: true, phaGioi: pg.stripped, boostTier: boost.tier, pierceChance: pierceChance, balance: balAfter, goldDelta: spentDelta, inventory: rCast.inventory, message: pg.note + '🛡️ Khiên của ' + tg.name + ' ĐÃ CHẶN ĐÒN (tỉ lệ xuyên ' + pierceChance + '%)!' + shieldNote };
       }
     }
     // 4) RUT VANG + 100% THUE 15% VAO TU BAO BON
@@ -168,7 +168,7 @@ var V9PvpS16 = (function () {
       BossTetPvpS16.pushAlert_(gSS, targetId, '🚨 BỊ RÚT VÀNG ẨN DANH!', 'Kẻ Giấu Mặt vừa rút ' + drain.toLocaleString('vi-VN') + 'V! Dùng 🪞 Bùa Thủy - Soi Mặt để vạch trần!', 'SOS');
       if (defT.hitsToday + 1 >= (parseInt(rules.PVP_MAX_HITS_PROTECT, 10) || 2)) PvPS16.appendEvent(gSS, 'HARD_PROTECT', 'SYS', targetId, 'CONG_KHAI', 'ACTIVE', BossTetPvpS16.calcHardProtectExp_(rules, nowMs), {});
     }
-    return { status: 'ok', boostTier: boost.tier, balance: rGain.balance, goldDelta: netGain + spentDelta, inventory: rCast.inventory, drained: drain, gained: netGain, taxToPool: taxPool, message: '🗡️ RÚT VÀNG THÀNH CÔNG (' + boost.label + ')! Đối thủ -' + drain.toLocaleString('vi-VN') + 'V · Bạn +' + netGain.toLocaleString('vi-VN') + 'V · 🏺 Hũ +' + taxPool.toLocaleString('vi-VN') + 'V!' + shieldNote + pg.note };
+    return { status: 'ok', phaGioi: pg.stripped, boostTier: boost.tier, balance: rGain.balance, goldDelta: netGain + spentDelta, inventory: rCast.inventory, drained: drain, gained: netGain, taxToPool: taxPool, message: pg.note + '🗡️ RÚT VÀNG THÀNH CÔNG (' + boost.label + ')! Đối thủ -' + drain.toLocaleString('vi-VN') + 'V · Bạn +' + netGain.toLocaleString('vi-VN') + 'V · 🏺 Hũ +' + taxPool.toLocaleString('vi-VN') + 'V!' + shieldNote };
   }
 
   // Mat Bao Giang Ho (Khoi 7-9): Top 3 dai gia >= 100.000V dang 0 Giap & 0 Bat Tu

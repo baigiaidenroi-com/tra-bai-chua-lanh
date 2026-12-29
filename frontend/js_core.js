@@ -7,8 +7,8 @@
 var S16_CONFIG = {
   API_URL: '__MASTER_EXEC_URL__',
   ENV_MODE: '__ENV_MODE__',
-  CLIENT_VERSION: 'v2.05',
-  BUILD_ID: 'BLD-20261229-S16-v2.05'
+  CLIENT_VERSION: 'v2.06',
+  BUILD_ID: 'BLD-20261229-S16-v2.06'
 };
 var PETS_S16 = [
   { icon: '🧲', img: 'pet_01', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', img: 'pet_02', name: 'Nhện Nhọ Quên Máy Tính' },
