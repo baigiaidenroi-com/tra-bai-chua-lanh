@@ -26,12 +26,7 @@ var BossWorldChestS16 = (function () {
     for (var i = 0; i < vs.length; i++) if (String(vs[i][0] || '').trim() === key) { var n = parseFloat(vs[i][1]); return isNaN(n) ? fb : n; }
     return fb;
   }
-  function writeCfg_(gSS, key, val) {
-    var sh = gSS.getSheetByName('Config_LichHoc'); if (!sh) return;
-    var lr = sh.getLastRow(), vs = lr > 1 ? sh.getRange(2, 1, lr - 1, 2).getValues() : [];
-    for (var i = 0; i < vs.length; i++) if (String(vs[i][0] || '').trim() === key) { sh.getRange(i + 2, 2).setValue(val); return; }
-    sh.getRange(lr + 1, 1, 1, 2).setValues([[key, val]]);
-  }
+  function writeCfg_(gSS, key, val) { SchemaManager.upsertGradeConfigKey(gSS, key, val); }
   function getGradeCode_(gSS) { return String(SchemaManager.readGradeConfig(gSS).GRADE_CODE || 'SANDBOX').trim().toUpperCase(); }
 
   // 1. KHO RUONG 7 NAC GIAM DAN (NGAN 1 VAT PHAM LUON KHONG GIOI HAN!)
@@ -107,6 +102,7 @@ var BossWorldChestS16 = (function () {
   }
 
   function settleBossCycle_(gSS, cycle, maxHp, poolNow, dmgAll, nmAll, lastHitSid, lastHitName, expired14d, nowMs) {
+    return CoreHub.withGradeLock(getGradeCode_(gSS), function () {
     var splitPct = expired14d ? 0.45 : 0.75;
     var sumDmg = 0, ids = Object.keys(dmgAll).filter(function (k) { return (dmgAll[k] || 0) > 0; });
     ids.forEach(function (k) { sumDmg += dmgAll[k]; });
@@ -134,10 +130,7 @@ var BossWorldChestS16 = (function () {
       if (topLines.length < 3) topLines.push((nmAll[cid] || cid) + ' (+' + share.toLocaleString('vi-VN') + 'V)');
     });
 
-    writeCfg_(gSS, 'TREASURY_POOL', seedKeep);
-    writeCfg_(gSS, 'BOSS_WORLD_CYCLE', cycle + 1);
-    writeCfg_(gSS, 'BOSS_WORLD_HP', maxHp);
-    writeCfg_(gSS, 'BOSS_CYCLE_START_MS', nowMs);
+    SchemaManager.upsertGradeConfigBatch(gSS, { TREASURY_POOL: seedKeep, BOSS_WORLD_CYCLE: cycle + 1, BOSS_WORLD_HP: maxHp, BOSS_CYCLE_START_MS: nowMs });
     var reasonL = expired14d
       ? ('⏳ Hết hạn 14N Boss #' + cycle + ': rơi 45% (' + splitPool.toLocaleString('vi-VN') + 'V), giữ 55% (' + seedKeep.toLocaleString('vi-VN') + 'V) mồi Boss #' + (cycle + 1))
       : ('💥 BOSS #' + cycle + ' NỔ TUNG! Chia 75% (' + splitPool.toLocaleString('vi-VN') + 'V) cho ' + ids.length + ' HS, giữ 25% (' + seedKeep.toLocaleString('vi-VN') + 'V) mồi Boss #' + (cycle + 1));
@@ -146,15 +139,18 @@ var BossWorldChestS16 = (function () {
       PvPS16.appendEvent(gSS, 'HOT_NEWS', lastHitSid || 'SYS', 'ALL', 'CONG_KHAI', 'ACTIVE', nowMs + 72 * 3600000, { tag: expired14d ? '⏳ BOSS 14N' : '💥 BOSS NỔ!', msg: (expired14d ? ('Chu kỳ 14 ngày Boss #' + cycle + ' kết thúc! Chia 45% Hũ: ') : (lastHitName + ' KẾT LIỄU Boss #' + cycle + '! Chia 75% Hũ: ')) + topLines.join(', ') + '!' });
     }
     return { splitPool: splitPool, seedKeep: seedKeep, myReward: myReward, participantCount: ids.length, nextCycle: cycle + 1 };
+    }, 15000);
   }
 
   function getWorldBossState(gSS, rules, events, sid) {
     var maxHp = Math.max(5000, parseInt((rules && rules.BOSS_WORLD_MAX_HP) || 20000, 10));
     var userCapHp = Math.max(1000, parseInt((rules && rules.BOSS_USER_CAP_HP) || 4000, 10));
     var cycleDays = Math.max(7, parseInt((rules && rules.BOSS_CYCLE_DAYS) || 14, 10));
-    var cycle = Math.max(1, Math.round(readCfg_(gSS, 'BOSS_WORLD_CYCLE', 1)));
-    var hp = Math.max(0, Math.min(maxHp, Math.round(readCfg_(gSS, 'BOSS_WORLD_HP', maxHp))));
-    var nowMs = Date.now(), startMs = Math.round(readCfg_(gSS, 'BOSS_CYCLE_START_MS', 0));
+    var cfgM = SchemaManager.readGradeConfig(gSS);
+    var cVal = parseFloat(cfgM.BOSS_WORLD_CYCLE), hVal = parseFloat(cfgM.BOSS_WORLD_HP), sVal = parseFloat(cfgM.BOSS_CYCLE_START_MS);
+    var cycle = Math.max(1, Math.round(isNaN(cVal) ? 1 : cVal));
+    var hp = Math.max(0, Math.min(maxHp, Math.round(isNaN(hVal) ? maxHp : hVal)));
+    var nowMs = Date.now(), startMs = Math.round(isNaN(sVal) ? 0 : sVal);
     if (!startMs) { startMs = nowMs; writeCfg_(gSS, 'BOSS_CYCLE_START_MS', startMs); }
     var endMs = startMs + cycleDays * 86400000;
     var agg = collectCycleDmg_(events, cycle);
@@ -242,12 +238,14 @@ var BossWorldChestS16 = (function () {
     try {
       var tp = String(type || '').toUpperCase();
       if (!tp || tp.indexOf('AUDIT_') === 0 || tp === 'HOT_NEWS') return;
-      var sh = ensureHumanLogSheet_(gSS), nmMap = getNameMapQuick_(gSS), p = payloadObj || {};
-      var sLbl = nmMap[String(sender || '').toUpperCase()] || sender || 'Hệ thống', tLbl = nmMap[String(target || '').toUpperCase()] || target || '—';
-      var desc = p.msg || p.victimMsg || p.reason || p.reply || (tp === 'BOSS_DMG' ? ('Chém Boss #' + (p.cycle || 1) + ' -' + (p.dmg || 0) + ' HP') : JSON.stringify(p).slice(0, 140));
-      var rIdx = sh.getLastRow() + 1;
-      sh.getRange(rIdx, 1, 1, 8).setValues([[CoreHub.nowVN(), tp, sLbl, tLbl, String(anon || 'CONG_KHAI'), desc, String(state || ''), expVal || '—']]);
-      sh.getRange(rIdx, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
+      CoreHub.withGradeLock(getGradeCode_(gSS), function () {
+        var sh = ensureHumanLogSheet_(gSS), nmMap = getNameMapQuick_(gSS), p = payloadObj || {};
+        var sLbl = nmMap[String(sender || '').toUpperCase()] || sender || 'Hệ thống', tLbl = nmMap[String(target || '').toUpperCase()] || target || '—';
+        var desc = p.msg || p.victimMsg || p.reason || p.reply || (tp === 'BOSS_DMG' ? ('Chém Boss #' + (p.cycle || 1) + ' -' + (p.dmg || 0) + ' HP') : JSON.stringify(p).slice(0, 140));
+        var rIdx = sh.getLastRow() + 1;
+        sh.getRange(rIdx, 1, 1, 8).setValues([[CoreHub.nowVN(), tp, sLbl, tLbl, String(anon || 'CONG_KHAI'), desc, String(state || ''), expVal || '—']]);
+        sh.getRange(rIdx, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
+      }, 8000);
     } catch (eLog) {}
   }
 

@@ -36,3 +36,8 @@ Không dùng lời kết luận “hết lỗi” của lịch sử bên dưới
 - Khóa `revealSecret` vĩnh viễn trên Két Sắt `07D_Secret_Vault.gs`, bảo vệ ghi/xóa bằng `verifyVaultPassword`.
 - Xóa bỏ hàm mồ côi `flushPendingPvpAlerts`, `renderHomeSosBannerHtml`, `openTreasuryLedgerModal`.
 - Xem chi tiết 11 nhóm lỗi `R2-01..R2-11` trong `BUG_LEDGER.md` và `ACCEPTANCE_REPORT.md`.
+
+## Cập Nhật ADR & Vá Lỗi Ẩn Final V3 (29/12/2026)
+<!-- FINAL-V3-ADR -->
+- **ADR-FINAL-01:** Toàn bộ 35 Backend `.gs`, 37 Frontend và 15 Scripts `.py` đạt chuẩn `<= 420` dòng; giữ nguyên 3 tệp Robot Playwright cục bộ (`pov_scenarios_full.cjs`, `robot_pov_s16.cjs`, `pov_director_ui.cjs`) để bảo toàn ngữ cảnh `addInitScript`.
+- **ADR-FINAL-02:** Đã vá dứt điểm và khóa hồi quy `T55` toàn bộ 8 lỗi ẩn ứng dụng + 7 lỗi 1-Click Deployer.

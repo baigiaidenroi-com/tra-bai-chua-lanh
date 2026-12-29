@@ -6,6 +6,12 @@
 #        (sandbox.html / index.html) & tu chay kiem dinh 6 chot QA/Bao mat.
 # =========================================================================
 import os, re, sys, json, hashlib
+if hasattr(sys.stdout, 'reconfigure'):
+    try: sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
+if hasattr(sys.stderr, 'reconfigure'):
+    try: sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
 
 JS_ORDER = [
     'js_storage_safe.js',
@@ -73,7 +79,9 @@ def build_vk_html():
         '</div>' + ''.join(r_html) + '</div>'
     )
 
-def compile_html(frontend_dir, out_path, env_mode='SANDBOX', api_url='https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec'):
+def compile_html(frontend_dir, out_path, env_mode='SANDBOX', api_url=''):
+    if not api_url:
+        raise ValueError('Thieu api_url: bat buoc doc tu build-config.json (khong dung URL cung)!')
     css = open(os.path.join(frontend_dir, 'css_theme.css'), encoding='utf-8').read()
     addon_css_p = os.path.join(frontend_dir, 'css_v15_addons.css')
     if os.path.exists(addon_css_p):
@@ -121,7 +129,7 @@ def compile_html(frontend_dir, out_path, env_mode='SANDBOX', api_url='https://sc
 
 if __name__ == '__main__':
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    cfg = json.loads(open(os.path.join(base, 'build-config.json'), encoding='utf-8').read())
+    cfg = json.loads(open(os.path.join(base, 'build-config.json'), encoding='utf-8-sig').read())
     if len(sys.argv) > 1:
         raise SystemExit('Use scripts/configure_sandbox.py; shared CLI endpoint override is disabled.')
     pattern = r'https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec'

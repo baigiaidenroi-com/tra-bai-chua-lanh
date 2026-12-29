@@ -289,7 +289,11 @@ var RulesS16 = (function () {
       sh.getRange(1, 1, 1, 7).setFontWeight('bold').setBackground('#1e3a8a').setFontColor('#ffffff');
       sh.setFrozenRows(1);
       SpreadsheetApp.flush();
-      try { CacheService.getScriptCache().put('S16_GLOBAL_RULES_V1', JSON.stringify(rulesMap), 600); } catch (e) {}
+      try {
+        var scC = CacheService.getScriptCache();
+        scC.put('S16_GLOBAL_RULES_V1', JSON.stringify(rulesMap), 600);
+        scC.removeAll(['S16_COCKPIT_V1'].concat(S16_META.validGrades.map(function (vg) { return 'S16_INIT_' + vg; })));
+      } catch (e) {}
       return { count: rows.length - 1, version: 'V_' + Date.now() };
     }, 12000);
   }

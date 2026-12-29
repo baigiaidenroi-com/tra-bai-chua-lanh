@@ -1,0 +1,46 @@
+================================================================================
+  HƯỚNG DẪN 1-CLICK CẬP NHẬT TỰ ĐỘNG 100% GIT + VERCEL + APPS SCRIPT (S16 V3.1)
+  Dành cho thầy Nguyễn Tiến (MR.TIEN) - KHÔNG CẦN GÕ LỆNH, KHÔNG CẦN COPY TAY!
+================================================================================
+
+PHẦN 1: CÀI ĐẶT 1 LẦN DUY NHẤT (TỰ LƯU SẴN 100% DỮ LIỆU - KHÔNG HỎI GÕ LẠI!)
+--------------------------------------------------------------------------------
+1. Giải nén tệp S16_V9_MASTER_FULL_FINAL.zip ra 1 thư mục cố định sạch
+   (ví dụ: D:\S16_MASTER_FINAL\). Mọi thông số thật của thầy đã được điền sẵn
+   trong config_deploy.json (Repo baigiaidenroi-com/tra-bai-chua-lanh, nhánh
+   staging, GAS Script ID và Deployment ID giữ nguyên link /exec).
+2. Bấm đúp tệp: 1_CAI_DAT_LAN_DAU.bat
+   => Tự động lưu toàn bộ dữ liệu sẵn có, tự kế thừa GitHub Token đã lưu trên
+      máy (.gh_universal_token.json hoặc .s16_gh_config.json), tự kiểm tra và
+      cài @google/clasp nếu thiếu. Chỉ mở đăng nhập nếu máy chưa từng lưu.
+
+PHẦN 2: CẬP NHẬT 1-CLICK TẤT CẢ GIT + VERCEL + APPS SCRIPT (KHÔNG UPDATE TAY!)
+--------------------------------------------------------------------------------
+- Ngay lần đầu vừa giải nén xong bản Master Full Final:
+  => Bấm đúp thẳng 2_CAP_NHAT_1_CLICK.bat (không cần thả ZIP, không cần mở CMD)
+     để tự động đẩy toàn bộ bản mới nhất lên CẢ GitHub [staging] (Vercel tự
+     build) VÀ Google Apps Script (35 tệp .gs + cập nhật Deployment ID cố định)!
+- Từ mọi lần về sau khi AI xuất tệp .ZIP mới:
+  1. Kéo thả tệp .ZIP vào thư mục: DROP_ZIP_HERE\
+  2. Bấm đúp tệp: 2_CAP_NHAT_1_CLICK.bat
+     Hệ thống tự chạy trọn gói 7 bước:
+     - Bước 1: Sao lưu an toàn vào BACKUPS\backup_<giờ>.zip.
+     - Bước 2: Giải nén thông minh từ DROP_ZIP_HERE\ (khóa bảo vệ không ghi đè
+       config_deploy.json, build-config.json, .s16_gas_staging_id.txt).
+     - Bước 3: Đồng bộ 100% 35 tệp backend/*.gs sang GS_CAN_EDIT/.
+     - Bước 4: Bắt buộc build lại sandbox.html, index.html, BUILD_MANIFEST.json.
+     - Bước 5: Bắt buộc chạy QA 9 Cổng + Check Package + Unit Test R2
+       (nếu có 1 lỗi => TỰ QUAY LUI từ backup và DỪNG NGAY, không đẩy bản lỗi).
+     - Bước 6: Tự động đẩy CẢ HAI:
+       + GitHub nhánh [staging] => Vercel tự build bản Preview trong 30-60 giây.
+       + Google Apps Script => đẩy đủ 35 tệp .gs và cập nhật đúng Deployment ID
+         cố định để GIỮ NGUYEN 100% đường link /exec.
+     - Bước 7: Kiểm tra HTTP 200 cho Vercel Staging & GAS /exec, rồi cất gọn
+       tệp ZIP đã xử lý vào ARCHIVE_ZIPS\.
+
+PHẦN 3: CÁC NÚT 1-CLICK HỖ TRỢ KHÁC
+--------------------------------------------------------------------------------
+- 0_GOM_CODE_GUI_AI.bat : Gom sạch 100% mã nguồn mới nhất thành
+  S16_FULL_CODE_FOR_AI.zip (0 rác Chrome, 0 bí mật) + copy sẵn Super Prompt.
+- 3_KHOI_PHUC_BACKUP.bat: Quay lui bản cũ trong 15 giây, tự build + QA và đẩy
+  đồng bộ lại cả GitHub [staging] & Apps Script.

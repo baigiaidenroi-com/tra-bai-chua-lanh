@@ -4623,9 +4623,23 @@ function openRichItemDemoModal(itemKey) {
 // =========================================================================
 
 function s16ArtImg(name, cls, alt, fbEmoji) {
+  var safeName = String(name || '').replace(/[^A-Za-z0-9_-]/g, '');
+  var safeCls = escapeHtml(cls || 's16-ic');
   var fb = escapeHtml(fbEmoji || '✨');
-  return '<img src="assets/' + name + '.webp?v=158" class="' + (cls || 's16-ic') + '" alt="' + escapeHtml(alt || '') + '" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=\\\'s16-fb-ico\\\'>' + fb + '</span>\'">';
+  return '<img src="assets/' + safeName + '.webp?v=158" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
 }
+(function () {
+  if (typeof document === 'undefined' || window.__s16ImgErrBound) return;
+  window.__s16ImgErrBound = true;
+  document.addEventListener('error', function (ev) {
+    var t = ev && ev.target;
+    if (!t || t.tagName !== 'IMG' || !t.hasAttribute('data-s16-fb')) return;
+    var sp = document.createElement('span');
+    sp.className = 's16-fb-ico';
+    sp.textContent = t.getAttribute('data-s16-fb') || '✨';
+    if (t.parentNode) t.parentNode.replaceChild(sp, t);
+  }, true);
+})();
 function s16PetAvatarHtml(prankObj, cls) {
   if (prankObj && prankObj.icon) {
     var pImg = (typeof PRANK_IMG_MAP_S16 !== 'undefined' && PRANK_IMG_MAP_S16[prankObj.icon]) || '';

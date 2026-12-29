@@ -1,0 +1,19 @@
+{
+  "project": "TRA_BAI_CHUA_LANH_S16",
+  "clientVersion": "V16.15.10-AUDIT-R2",
+  "buildId": "BLD-20261226-S16-AUDIT-R2",
+  "auditProtocol": 2,
+  "updatedAtVN": "2026-12-26 13:20:00 +07:00",
+  "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
+  "policies": {
+    "T11_passwordless": true,
+    "T1_T2_passwordless": true,
+    "vault_revealSecret_locked": true,
+    "vault_write_requires_password": true,
+    "orphan_functions_deleted": [
+      "flushPendingPvpAlerts",
+      "renderHomeSosBannerHtml",
+      "openTreasuryLedgerModal"
+    ]
+  }
+}

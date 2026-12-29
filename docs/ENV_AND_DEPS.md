@@ -54,3 +54,9 @@ Production cần chốt S16_ALLOW_PRODUCTION sau nghiệm thu. Mọi giới hạ
 - `build-config.json` tách URL SANDBOX/LIVE. Không chứa mật khẩu hoặc token.
 - Build/kiểm thử cần Python 3.10+ và Node.js 22+. Uploader cần Git; không cài thư viện npm ngoài.
 - `S16_ALLOW_PRODUCTION` trên Vercel: chỉ đặt `I_HAVE_COMPLETED_S16_ACCEPTANCE` sau nghiệm thu thật. Đây là chốt thao tác, không phải bằng chứng hệ thống an toàn.
+
+## Cập Nhật Cấu Hình 1-Click V3.0 (29/12/2026)
+<!-- FINAL-V3-ENV -->
+- `config_deploy.json`: Lưu cấu hình không chứa bí mật (`github_repo`, `github_branch=staging`, `gas_script_id`, `gas_deploy_id`, `vercel_staging_url`), được bảo vệ tự động khi giải nén ZIP.
+- `%USERPROFILE%\.gh_universal_token.json` & `%USERPROFILE%\.clasprc.json`: Lưu token GitHub và phiên đăng nhập Google ngoài thư mục dự án.
+- `scripts/build_s16_html.py`: Xóa hoàn toàn URL GAS mặc định cứng; bắt buộc đọc duy nhất từ `build-config.json`.

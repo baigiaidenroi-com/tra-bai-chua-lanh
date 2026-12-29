@@ -77,7 +77,9 @@ var S16Checkpoints = (function () {
           if (JSON.stringify(encode(check)) !== JSON.stringify(encode(rows))) throw new Error('Sai l\u1ec7ch sau ghi b\u1ea3ng ' + name);
         });
         CoreHub.invalidateFleetCache();
-        CacheService.getScriptCache().removeAll(['S16_INIT_'+grade,'S16_DASH_'+grade,'S16_RULES_V1','S16_COCKPIT_V1']);
+        var rmKs = ['S16_INIT_' + grade, 'S16_DASH_' + grade, 'S16_GLOBAL_RULES_V1', 'S16_COCKPIT_V1'];
+        if (sc !== 'GRADE') S16_META.validGrades.forEach(function (vg) { rmKs.push('S16_INIT_' + vg); });
+        CacheService.getScriptCache().removeAll(rmKs);
         return { status: 'ok', backupId: backup.fileId, message: 'Kh\u00f4i ph\u1ee5c \u0111\u00e3 ghi v\u00e0 \u0111\u1ed1i chi\u1ebfu. V\u1eabn GI\u1eee MAINTENANCE; th\u1ea7y \u0111\u1ed1i so\u00e1t v\u00e0 \u0111\u0103ng nh\u1eadp l\u1ea1i tr\u01b0\u1edbc khi m\u1edf.' };
       } catch (err) { throw new Error('KH\u00d4I PH\u1ee4C CH\u01afA HO\u00c0N T\u1ea4T. Gi\u1eef MAINTENANCE, d\u1eebng trigger. B\u1ea3n tr\u01b0\u1edbc ghi: ' + backup.fileId + '. ' + err.message); }
     }, 15000);

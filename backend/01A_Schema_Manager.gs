@@ -16,6 +16,11 @@ var SchemaManager = (function () {
     { name: 'Events', bg: '#7c3aed', headers: ['Event_ID', 'Timestamp', 'Event_Type', 'Sender_ID', 'Target_ID', 'Anon_Status', 'State', 'Expires_At', 'Payload_JSON'] }
   ];
 
+  var EXTRA_GRADE_TABS = [
+    { name: 'Nhat_Ky_Su_Kien', bg: '#1e3a8a', headers: ['Thời Gian', 'Loại Sự Kiện', 'Người Thực Hiện', 'Người Nhận / Tác Động', 'Chế Độ', 'Diễn Giải Chi Tiết', 'Trạng Thái', 'Hiệu Lực Đến'] },
+    { name: 'CHU_THICH_TRA_CUU', bg: '#0f172a', headers: ['Mục', 'Diễn Giải'] }
+  ];
+
   var CORE_DEFAULT_RULES = {
     EXCHANGE_GOLD_PER_1K_VND: 10000,
     BASE_GOLD_CORRECT: 700, DAILY_ATTENDANCE: 0, FLASHCARD_REWARD: 0,
@@ -51,6 +56,7 @@ var SchemaManager = (function () {
   }
 
   function ensureMasterTabs(masterSS) {
+    return CoreHub.withGradeLock('SANDBOX', function () {
     var ss = masterSS || CoreHub.getMasterSS();
     MASTER_TABS.forEach(function (spec) { ensureTab_(ss, spec); });
     removeDefaultBlankSheet_(ss);
@@ -81,9 +87,11 @@ var SchemaManager = (function () {
       ]);
     }
     return ss;
+    }, 12000);
   }
 
   function ensureGradeTabs(gradeSS, gradeCode, seasonId) {
+    return CoreHub.withGradeLock(gradeCode || 'SANDBOX', function () {
     GRADE_TABS.forEach(function (spec) { ensureTab_(gradeSS, spec); });
     removeDefaultBlankSheet_(gradeSS);
     var cfgSh = gradeSS.getSheetByName('Config_LichHoc');
@@ -109,6 +117,39 @@ var SchemaManager = (function () {
     }
     try { if (typeof DemoSeedS16 !== 'undefined' && DemoSeedS16.installSheetGuides) DemoSeedS16.installSheetGuides(gradeSS); } catch (eG) {}
     return gradeSS;
+    }, 12000);
+  }
+
+  function upsertGradeConfigBatch(gradeSS, updatesObj) {
+    if (!gradeSS || !updatesObj) return 0;
+    var keys = Object.keys(updatesObj);
+    if (!keys.length) return 0;
+    var sh = gradeSS.getSheetByName('Config_LichHoc');
+    if (!sh) return 0;
+    var lr = sh.getLastRow(), rowMap = {}, lastKeyIdx = -1;
+    var colVals = lr > 1 ? sh.getRange(2, 1, lr - 1, 2).getValues() : [];
+    for (var i = 0; i < colVals.length; i++) {
+      var k = String(colVals[i][0] || '').trim();
+      if (k) { lastKeyIdx = i; if (rowMap[k] === undefined) rowMap[k] = i; }
+    }
+    var dirty = false, appends = [];
+    keys.forEach(function (k) {
+      if (rowMap[k] !== undefined) { colVals[rowMap[k]][1] = updatesObj[k]; dirty = true; }
+      else appends.push([k, updatesObj[k]]);
+    });
+    if (appends.length) {
+      appends.forEach(function (pair) {
+        lastKeyIdx++;
+        if (lastKeyIdx < colVals.length) { colVals[lastKeyIdx] = pair; dirty = true; }
+        else { colVals.push(pair); dirty = true; }
+      });
+    }
+    if (dirty && colVals.length) sh.getRange(2, 1, colVals.length, 2).setValues(colVals);
+    return keys.length;
+  }
+
+  function upsertGradeConfigKey(gradeSS, key, val) {
+    var o = {}; o[key] = val; return upsertGradeConfigBatch(gradeSS, o);
   }
 
   function readGradeConfig(gradeSS) {
@@ -168,8 +209,9 @@ var SchemaManager = (function () {
   }
 
   return {
-    MASTER_TABS: MASTER_TABS, GRADE_TABS: GRADE_TABS, CORE_DEFAULT_RULES: CORE_DEFAULT_RULES,
+    MASTER_TABS: MASTER_TABS, GRADE_TABS: GRADE_TABS, EXTRA_GRADE_TABS: EXTRA_GRADE_TABS, CORE_DEFAULT_RULES: CORE_DEFAULT_RULES,
     ensureMasterTabs: ensureMasterTabs, ensureGradeTabs: ensureGradeTabs,
+    upsertGradeConfigKey: upsertGradeConfigKey, upsertGradeConfigBatch: upsertGradeConfigBatch,
     readGradeConfig: readGradeConfig, readDeadlines: readDeadlines, readGlobalRules: readGlobalRules
   };
 })();

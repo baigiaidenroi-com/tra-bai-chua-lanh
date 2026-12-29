@@ -58,3 +58,8 @@ Không có ACID đa Sheet. Khóa chung có thể là nút thắt. Master/Fleet v
 ## 4. Trách Nhiệm 20 Tệp Backend & 20 Tệp Frontend
 - **Backend (`backend/`):** `00_Core_Hub` (Schema/Lock/Vault/Auth/Props Audit) · `01_Schema_And_Ledger` (Init/Ledger/Điểm danh/Thuế) · `02_API_Router` (`doGet`/`doPost`/SmokeTest P1) · `03_Study_And_Revenge` (Thi L1/Farm/Phục thù/Vật phẩm) · `04_Rules_Catalog` (133 luật/EV) · `04B_PvP_Engine` (15 Bùa Ngũ Hành) · `05_Community_Recovery` (Lôi Đài 1v1/Mưa Lì Xì/Rương/Ân Xá) · `06_Reports_Zalo_Word` (Báo cáo Zalo/Word/Cache 10p) · `07_Admin_Deploy_HK2` (Cockpit/GitHub 1-Click/HK2 Clean Slate/Cron 2h) · `08_Visual_Sim_6Students` (Lab 6 Sĩ Tử 28 kịch bản 10 chặng) · `08B_AI_Vocab_Tools` (Prompt IELTS/Đũa Thần/Lọc từ) · `09_Penalty_And_VisionAI` (Sổ Phạt 12 Unit + Gemini Vision 3 Tầng `AQ.`/`AIza`) · `09B_Student_Penalty_Submit` (Cổng HS tự nộp ảnh + SHA-256 chống trùng + Admin Hậu kiểm).
 - **Frontend (`frontend/`):** `css_theme.css` (Neo-Brutalism khóa cứng) + 12 tệp JS biên dịch thành `sandbox.html` & `index.html` qua `scripts/build_s16_html.py`.
+
+## Cập Nhật Chuẩn Hóa Final V3 (29/12/2026)
+<!-- FINAL-V3-HARDENING -->
+- Hợp nhất Schema & Ghi Lô: `01A_Schema_Manager.gs` bổ sung `EXTRA_GRADE_TABS`, bọc `withGradeLock` cho `ensureMasterTabs`/`ensureGradeTabs`, và cung cấp `upsertGradeConfigBatch`/`upsertGradeConfigKey` thay 4 vòng lặp rời rạc ở `04C`, `04E`, `06`, `07`.
+- Bộ 1-Click Auto-Deployer V3.0 (mọi tệp `<= 420` dòng): `scripts/setup_wizard.py`, `scripts/deployer_pack.py`, `scripts/deployer_remote.py`, `scripts/auto_deployer.py`, `scripts/s16_1click_deployer.py`.

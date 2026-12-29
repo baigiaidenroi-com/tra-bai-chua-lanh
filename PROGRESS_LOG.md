@@ -22,3 +22,6 @@
 - **PHA 4A + 4B (Ôn Thi TS10 TP.HCM 2027):** 11 tệp `data/ts10/*.json` (27 câu chuẩn 9×3, 27/27 `q_hash`), `scripts/ts10_ocr_pipeline.py` + `1_CLICK_XU_LY_OCR_TS10.bat` (3 ngăn + SHA-256), `backend/10_TS10_Exam_Engine.gs`, `frontend/js_ts10_student.js`, `frontend/js_admin_ts10.js` (Admin Tab 7 `🎯 KHO TS10`).
 - **PHA 5A + 5B + 5C (Robot 2 Chế Độ + All-In-One + Handoff V3):** `robot_pov_s16.cjs` (VISUAL 2 cửa sổ + SILENT HEADLESS 1 Chromium ~280MB RAM), `pov_director_ui.cjs` (9 Nhóm `G1..G9` + `RESULTS.json`), `pov_scenarios_full.cjs` (phủ 18/18 luật V9.0, 9 Màn 2 chiều), `robot_auto_silent.cjs` (Auto-Test Ngầm 3 tầng), `1_CLICK_AUTO_TEST_NGAM_A_Z.bat`, `1_CLICK_ROBOT_POV_TEST_S16.bat`, cập nhật `DEPLOY_FILES.json`, `scripts/s16_1click_deployer.py` (Super Prompt bàn giao V9.0), `HUONG_DAN_CAP_NHAT_V9_A_Z.txt`, `CHECKLIST_TINH_NANG_V9_FULL_A_Z.md`.
 - **Gói cài đặt duy nhất:** `BO_V9_FULL_ALL_IN_ONE.zip` (thả vào `DROP_ZIP_HERE\` → bấm đúp `2_CAP_NHAT_1_CLICK.bat`).
+
+## 2026-12-29 — MASTER FULL FINAL (GD1 + GD2 + GD3)
+- Hoàn tất vá 8 lỗi ẩn ứng dụng + xây lại bộ 1-Click Auto-Deployer V3.0 + nâng cấp QA 9 Cổng (`T55`) + xuất gói chuẩn cuối cùng `S16_V9_MASTER_FULL_FINAL.zip`.

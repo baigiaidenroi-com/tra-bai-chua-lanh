@@ -25,3 +25,9 @@ Mỗi mục cần bằng chứng và người chịu trách nhiệm. Dùng NGHIE
 1. **[DONE — V9.0]** Chuẩn hóa trọn bộ 9 Tệp Sống + QA 9 Cổng + Regression Suite + Vá 4 lỗi ngầm trước khi lên Live + Soi Bộ Nhớ GAS Properties.
 2. **[NEXT — Lên Live HK2]** Chạy Lab 6 Sĩ Tử (28/28 ĐẠT) trên `sandbox.html` → Hút `VocabBank` & Báo Bài HK2 cho 4 Khối 6–9 → Bấm Pre-Flight Gate → **1-Click Lên Live** (đã vá triệt để lỗi `ENV_MODE`).
 3. **[BACKLOG HK2 — Khi cần]** Tách `07_Admin_Deploy_HK2.gs` (`418L`) thành `07_Admin_Cockpit.gs` + `07B_Deploy_And_Cron.gs` trước khi thêm tính năng Admin mới (VD: Thưởng Vàng tự động khi AI chấm viết phạt đạt 100%, Form nhập lô HS đầu năm).
+
+## Hạng Mục Đã Khóa Cứng Ở Bản Master Full Final (29/12/2026)
+<!-- FINAL-V3-CHECKLIST -->
+- [x] Hợp nhất 100% 35 `.gs` + 37 Frontend + 149 WebP + 11 data TS10, lọc sạch 913 mục rác Chrome/pycache/bản sao trùng.
+- [x] Vá trọn 8 lỗi ẩn ứng dụng + 7 lỗi 1-Click Auto-Deployer + nâng cấp QA 9 Cổng (`T55`).
+- [ ] Nghiệm thu cloud thực tế trên nhánh `[staging]` + GAS Staging trước khi cấu hình `S16_ALLOW_PRODUCTION` mở khóa LIVE.

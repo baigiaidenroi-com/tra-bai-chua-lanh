@@ -11,3 +11,7 @@ __pycache__/
 _BAN_GIAO_CHAT_MOI/
 _BAN_GIAO_AUDIT/
 audit/private/
+config_deploy.json
+.s16_gas_deploy_id
+.s16_gas_staging_id.txt
+DEPLOY_LOG.txt

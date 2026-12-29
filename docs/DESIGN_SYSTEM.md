@@ -26,3 +26,8 @@ Thêm ô mã học sinh vì yêu cầu xác thực, không thay chủ đề gố
 - Khi xuất đề ôn / báo cáo dán MS Word (`06_Reports_Zalo_Word.gs`): 100% Plain Text sạch không markdown (`**`, `*`, `#`), chỉ dùng mũi tên `=>`.
 
 - **Ngôn từ học đường chuẩn mực (Gate 5):** Cấm tuyệt đối các từ bài bạc (`Nổ Hũ`, `Vé số`, `Độc đắc`, `Cược`) — thay bằng `Khai Mở Kim Khố`, `Phiếu Thiên Cơ`, `Trạng Nguyên Thiên Cơ`, `Lập Cam Kết`.
+
+## Khóa Bảo Toàn Giao Diện V3.0 (29/12/2026)
+<!-- FINAL-V3-DESIGN -->
+- Khóa cứng SHA-256 0 byte thay đổi ở Gate 9 (`T55`) cho CẢ HAI tệp CSS: `frontend/css_theme.css` và `frontend/css_v15_addons.css` cùng 149/149 ảnh `assets/*.webp`.
+- `s16ArtImg` (`frontend/js_pc_wings.js`) gỡ bỏ hoàn toàn inline `onerror=`, chuyển sang `data-s16-fb` + bắt lỗi ảnh pha capture an toàn CSP.

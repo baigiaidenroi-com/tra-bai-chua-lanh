@@ -1,0 +1,31 @@
+================================================================================
+HUONG DAN CHAY ROBOT POV TEST 1-CLICK + VA LOI KET DONG EVENTS (S16 R2)
+================================================================================
+
+GOI NAY GOM 2 PHAN:
+
+PHAN 1 — CHAY ROBOT POV TEST 1-CLICK (XEM TRUC QUAN + PAUSE F8 + BAO CAO ANH):
+  1. Giai nen file ZIP nay vao 1 thu muc rieng (hoac tha thang vao S16_AUDIT_R2_FULL).
+  2. Bam dup:  1_CLICK_ROBOT_POV_TEST_S16.bat
+  3. Lan dau duy nhat: tu cai playwright-core (~5MB), dung chinh Edge/Chrome co san
+     tren may thay (KHONG tai them trinh duyet nang may).
+  4. Trinh duyet tu bat len link Staging R2 kem Bang Dieu Khien POV goc duoi phai:
+     - [⏸ TAM DUNG (F8)] : Dung ngay lap tuc de thay soi giao dien / mo Sheet doi chieu!
+     - [▶ TIEP TUC (F8)] : Chay tiep dung buoc dang dung.
+     - [⏭ 1 BUOC]        : Chay dung 1 buoc roi tu dung lai cho thay kiem tra ky.
+     - [🐢 Cham / 🚶 Vua / ⚡ Nhanh] : Chinh toc do con tro luot & bam nut.
+     - [📸 CHUP]         : Chup them anh man hinh thu cong bat ky luc nao.
+     - [⏹ DUNG]          : Dung som va xuat ngay Bao Cao cac buoc da chay.
+  5. Chay xong tu dong mo file Bao Cao HTML truc quan (kem anh chup tung buoc) va
+     luu file LOG_CHI_TIET_*.txt trong thu muc `_BAO_CAO_ROBOT_POV\`.
+
+PHAN 2 — VA LOI KET DONG "STARTED" KHI CHAY 48 KICH BAN (00B_Audit_Operations.gs):
+  - Neu thay muon sua luon loi nut [1. CHAY 48 KICH BAN (AUTO)] bi ket o chang 2/14:
+    1. Chep de 3 file trong goi nay (`backend/00B_Audit_Operations.gs` + 2 file trong
+       `GS_CAN_EDIT/`) vao thu muc `S16_AUDIT_R2_FULL\`.
+    2. Bam dup `1_CLICK_DAY_31_GS_LEN_GAS.bat` de day ban va len GAS Staging.
+    3. Vao Google Sheet `DATA_SANDBOX_S16` -> tab `Events` -> sua dong `AUDIT_REQUEST`
+       dang co cot G = `STARTED` thanh `DONE` (lam 1 lan duy nhat de go dong ket cu).
+    4. Sang Apps Script -> Trien khai -> Quan ly cac ban trien khai -> Chinh sua ->
+       Phien ban moi -> Trien khai!
+================================================================================

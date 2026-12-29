@@ -268,7 +268,7 @@ var AdminS16 = (function () {
     }
     if (cmd === 'saveGradeConfig') {
       return CoreHub.withGradeLock(g, function () {
-        var gSS = CoreHub.getGradeSS(g), sh = gSS.getSheetByName('Config_LichHoc'), vals = sh.getDataRange().getValues(), updates = {};
+        var gSS = CoreHub.getGradeSS(g), sh = gSS.getSheetByName('Config_LichHoc'), updates = {};
         if (params.semesterStartUnit) updates.SEMESTER_START_UNIT = parseInt(params.semesterStartUnit, 10) || 7;
         if (params.maxUnit) updates.MAX_UNIT = parseInt(params.maxUnit, 10) || 1;
         if (params.targetUnit) updates.REPORT_TARGET_UNIT = parseInt(params.targetUnit, 10) || 1;
@@ -277,11 +277,7 @@ var AdminS16 = (function () {
         if (params.pvpAttackOn !== undefined) updates.PVP_ATTACK_ON = (params.pvpAttackOn === false || Number(params.pvpAttackOn) === 0) ? 0 : 1;
         if (params.openUnitNum) updates['UNIT_OPEN_' + (parseInt(params.openUnitNum, 10) || 1)] = CoreHub.formatDateVN(CoreHub.nowVN(), true);
         if (params.bumpVocab) updates.VOCAB_VERSION = 'V16_' + Date.now();
-        Object.keys(updates).forEach(function (k) {
-          var found = false;
-          for (var i = 1; i < vals.length; i++) if (String(vals[i][0] || '').trim() === k) { sh.getRange(i + 1, 2).setValue(updates[k]); found = true; break; }
-          if (!found) sh.getRange(Math.max(2, sh.getLastRow() + 1), 1, 1, 2).setValues([[k, updates[k]]]);
-        });
+        SchemaManager.upsertGradeConfigBatch(gSS, updates);
         if (params.baoBai !== undefined) {
           var dRows = parseBaoBaiToDeadlines_(params.baoBai);
           if (sh.getLastRow() > 1) sh.getRange(2, 4, sh.getLastRow() - 1, 5).clearContent();

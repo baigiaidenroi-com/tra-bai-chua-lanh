@@ -199,3 +199,9 @@ Quay lui phải phối hợp frontend, GAS version, trigger/code hiện hành, P
 ### B. Lùi Máy Chủ Google Apps Script (10 giây — KHÔNG đổi link `/exec`)
 1. Mở Apps Script của `TRA_BAI_S16_MASTER_BRAIN` → **Triển khai → Quản lý các bản triển khai**.
 2. Bấm biểu tượng **cây bút chì** → ở ô **Phiên bản**, chọn lại phiên bản `S16 V8.3` ổn định ngay trước đó → bấm **Triển khai**.
+
+## Nhật Ký Bản Chuẩn Hóa Master Full Final — 29/12/2026
+<!-- FINAL-V3-CHANGELOG -->
+- Vá 8 lỗi ẩn ứng dụng trên 8 tệp `.gs` + `frontend/js_pc_wings.js` + `scripts/build_s16_html.py`; khóa 0 byte thay đổi cho 163 tệp.
+- Xây mới bộ 1-Click Auto-Deployer V3.0 (4 nút chuẩn `0/1/2/3_*.bat`, 4 mô-đun Python `<= 307L`), nâng cấp QA 9 Cổng (`T55`), cập nhật 9 Tệp Sống và xuất `S16_V9_MASTER_FULL_FINAL.zip`.
+- Quay lui 15 giây: bấm đúp `3_KHOI_PHUC_BACKUP.bat` => chọn bản sao lưu => tự rebuild + QA + hỏi đẩy đồng bộ Git/GAS.

@@ -2,7 +2,7 @@
 > Phần lịch sử bên dưới được giữ để đối chiếu. Khi mâu thuẫn, ưu tiên hướng dẫn AUDIT R1 và báo cáo kiểm toán.
 
 ### Quy tắc hiện hành bổ sung
-Giữ khóa CSS, assets, schema, giới hạn 420 dòng và tiếng Việt có dấu. R1 dùng ScriptLock chung thật, không còn hứa per-grade độc lập. Mọi entrypoint HTTP đi qua S16Gateway; API riêng POST, auditProtocol 2, phiên theo vai trò. Học sinh có mã riêng, PIN phụ huynh riêng; không PIN mặc định. Đề thi được cấp/chấm trên máy chủ. Chạy `python scripts/check_all.py` trước bàn giao. PASS cục bộ không duyệt LIVE. Không dùng các hướng dẫn promote/rollback/xóa lịch sử cũ.
+Giữ khóa CSS, assets, schema, giới hạn 420 dòng và tiếng Việt có dấu. R1 dùng ScriptLock chung thật, không còn hứa per-grade độc lập. Mọi entrypoint HTTP đi qua S16Gateway; API riêng POST, auditProtocol 2, phiên theo vai trò. Học sinh có mã riêng, PIN phụ huynh riêng; không PIN mặc định. Đề thi được cấp/chấm trên máy chủ. Chạy `python scripts/check_all.py` + `2_CAP_NHAT_1_CLICK.bat` (QA 9 Cổng + Rebuild Manifest + Khóa 2 tệp CSS + Tách Deployer `<=420L`) trước bàn giao. PASS cục bộ không duyệt LIVE. Không dùng các hướng dẫn promote/rollback/xóa lịch sử cũ.
 
 ---
 

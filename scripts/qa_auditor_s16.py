@@ -5,7 +5,13 @@
 # MO TA: Cong Kiem Dinh Tu Dong 6 Chot (Senior QA & Security Auditor) cho
 #        toan bo 11 file Backend .gs + 9 file Frontend + sandbox.html / index.html.
 # =========================================================================
-import os, re, subprocess, sys
+import json, os, re, subprocess, sys
+if hasattr(sys.stdout, 'reconfigure'):
+    try: sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
+if hasattr(sys.stderr, 'reconfigure'):
+    try: sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
 
 def strip_comments(txt, is_css=False):
     txt = re.sub(r'/\*[\s\S]*?\*/', '', txt)
@@ -137,6 +143,16 @@ def run_full_audit(base_dir):
         re.compile(r'sk-[0-9A-Za-z]{20,}')
     ]
 
+    # 0. Audit scripts/*.py <= 420 lines & no hardcoded GAS URL in build_s16_html.py
+    sc_dir = os.path.join(base_dir, 'scripts')
+    for sfn in sorted(os.listdir(sc_dir)):
+        if sfn.endswith('.py'):
+            stxt = open(os.path.join(sc_dir, sfn), encoding='utf-8').read()
+            sln = len(stxt.splitlines())
+            if sln > 420: errors.append(f"[GATE 1 SCRIPTS] scripts/{sfn} exceeds 420 lines: {sln}")
+            if sfn == 'build_s16_html.py' and 'AKfycb' in stxt:
+                errors.append('[GATE 4 BUILD] Hardcoded GAS URL AKfycb found in scripts/build_s16_html.py')
+
     # 1. Audit GEMINI.md <= 40 lines
     gem_path = os.path.join(base_dir, 'GEMINI.md')
     if os.path.exists(gem_path):
@@ -172,6 +188,8 @@ def run_full_audit(base_dir):
         for pm in re.finditer(r"\bPROP_[A-Z0-9_]+\s*=\s*['\"]([^'\"]+)['\"]", txt):
             all_props.add(pm.group(1))
         # GATE 7a: Exclusive Ledger Guard — ZERO direct writes to STUDENTS.GOLD outside 01_Schema_And_Ledger.gs!
+        if 'S16_RULES_V1' in txt:
+            errors.append(f"[GATE 7 CACHE] Stale cache key 'S16_RULES_V1' (must be S16_GLOBAL_RULES_V1) in {fn}")
         if fn != '01_Schema_And_Ledger.gs':
             for li, ltxt in enumerate(txt.splitlines(), 1):
                 if 'STUDENTS.GOLD' in ltxt and ('setValue' in ltxt or 'setValues' in ltxt):
@@ -204,8 +222,8 @@ def run_full_audit(base_dir):
             errors.extend(check_await_in_async(raw, 'frontend/' + fn))
             if re.search(r'(?<![\.\w])(alert|confirm|prompt)\s*\(', code):
                 errors.append(f"[GATE 5 FE] Native alert/confirm/prompt in {fn}")
-            if 'onclick="' in code or 'oninput="' in code or 'onchange="' in code:
-                errors.append(f"[GATE 4 XSS] Inline event attribute found in {fn}")
+            if re.search(r'\bon(?:click|input|change|error|load|submit)\s*=\s*"', code, re.I):
+                errors.append(f"[GATE 4 XSS/CSP] Inline HTML event attribute found in {fn}")
             if re.search(r'\bbé\b', code, re.I):
                 errors.append(f"[GATE 5 COPY] Forbidden word 'bé' in frontend/{fn}")
             if re.search(r'(nổ hũ|vé số|độc đắc|thắng cược|cược trạng nguyên)', code, re.I):
@@ -254,6 +272,15 @@ def run_full_audit(base_dir):
     if "KEEP_ALL" not in b07_raw:
         errors.append("[GATE 7 CRON] 07B_Deploy_HK2_Cron.gs missing non-destructive history retention guard!")
 
+    # GATE 7c: 100% BUILD_MANIFEST.json keys MUST exist in DEPLOY_FILES.json (prevents Vercel build_public.cjs failure!)
+    bm_p, df_p = os.path.join(base_dir, 'BUILD_MANIFEST.json'), os.path.join(base_dir, 'DEPLOY_FILES.json')
+    if os.path.isfile(bm_p) and os.path.isfile(df_p):
+        bm_keys = set(json.loads(open(bm_p, encoding='utf-8').read()).keys())
+        df_keys = set(json.loads(open(df_p, encoding='utf-8').read()))
+        miss_df = sorted(bm_keys - df_keys)
+        if miss_df:
+            errors.append(f"[GATE 7 VERCEL-SYNC] Files in BUILD_MANIFEST missing from DEPLOY_FILES.json: {miss_df}")
+
     # GATE 8: All 9 Living Docs + 100% S16_* ScriptProperties documented!
     req_docs = [
         'GEMINI.md', 'docs/ARCHITECTURE.md', 'docs/FLOWS.md', 'docs/ENV_AND_DEPS.md',
@@ -275,7 +302,8 @@ def run_full_audit(base_dir):
     reg_p = os.path.join(base_dir, 'scripts/test_s16_regression.py')
     reg_msg = ""
     if os.path.isfile(reg_p):
-        rr = subprocess.run([sys.executable, reg_p], cwd=base_dir, capture_output=True, text=True)
+        u_env = dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
+        rr = subprocess.run([sys.executable, reg_p], cwd=base_dir, env=u_env, capture_output=True, text=True, encoding='utf-8', errors='replace')
         if rr.returncode != 0:
             errors.append(f"[GATE 9 REGRESSION] FAILED:\n{rr.stdout}\n{rr.stderr}")
         else:

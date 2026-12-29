@@ -24,8 +24,9 @@ var Ledger = (function () {
     return null;
   }
   function cellText_(raw) { var s = String(raw || ''); return /^[=+@\-\t\r]/.test(s) ? "'" + s : s; }
-  function commitInternal_(gradeSS, entry) {
-    return CoreHub.withGradeLock('SANDBOX', function () { return commitLocked_(gradeSS, entry); }, 15000);
+  function commitInternal_(gradeSS, entry, rawGrade) {
+    var lkG = rawGrade || (entry && entry.grade) || 'SANDBOX';
+    return CoreHub.withGradeLock(lkG, function () { return commitLocked_(gradeSS, entry); }, 15000);
   }
   function commitLocked_(gradeSS, entry) {
     var S = COL_MAP.STUDENTS, stuSh = gradeSS.getSheetByName('Students'), ledSh = gradeSS.getSheetByName('Ledger');
@@ -79,7 +80,7 @@ var Ledger = (function () {
   }
 
   function commit(grade, entry) {
-    return CoreHub.withGradeLock(grade, function () { return commitInternal_(CoreHub.getGradeSS(grade), entry); }, 12000);
+    return CoreHub.withGradeLock(grade, function () { return commitInternal_(CoreHub.getGradeSS(grade), entry, grade); }, 12000);
   }
 
   // DIEM DANH V9.0: 0V TIEN MAT -> +1 RUONG NHIEM VU KHI CO HOC THAT >=1 BAI/NGAY
@@ -199,7 +200,9 @@ var Ledger = (function () {
 })();
 
 function setupMasterAndSandbox1Click() {
-  var ui = SpreadsheetApp.getUi(), mSS = CoreHub.getMasterSS();
+  var ui = SpreadsheetApp.getUi();
+  var info = CoreHub.withGradeLock('SANDBOX', function () {
+  var mSS = CoreHub.getMasterSS();
   SchemaManager.ensureMasterTabs(mSS);
   var flSh = mSS.getSheetByName('Fleet_Registry'), F = COL_MAP.FLEET, vals = flSh.getDataRange().getValues(), sbRow = -1, sbId = '';
   for (var i = 1; i < vals.length; i++) {
@@ -241,5 +244,7 @@ function setupMasterAndSandbox1Click() {
     ]);
   }
   CoreHub.invalidateFleetCache();
-  ui.alert('KHỞI TẠO THÀNH CÔNG!\n- Master Brain (4 Tab): ' + mSS.getName() + '\n- Kho Sandbox (6 Tab): ' + sbSS.getName());
+  return { masterName: mSS.getName(), sbName: sbSS.getName() };
+  }, 15000);
+  ui.alert('KHỞI TẠO THÀNH CÔNG!\n- Master Brain (4 Tab): ' + info.masterName + '\n- Kho Sandbox (6 Tab): ' + info.sbName);
 }

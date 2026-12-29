@@ -140,17 +140,16 @@ var ReportsS16 = (function () {
       classSummary: { topScoresByUnit: topScores, attendanceDoneMap: attDone }
     };
 
-    // Ghi vao Fleet_Registry + Cache RAM 10 phut
-    var mSS = CoreHub.getMasterSS(), flSh = mSS.getSheetByName('Fleet_Registry'), F = COL_MAP.FLEET;
-    if (flSh && flSh.getLastRow() > 1) {
-      var fv = flSh.getDataRange().getValues();
-      for (var f = 1; f < fv.length; f++) {
-        if (CoreHub.normalizeGrade(fv[f][F.GRADE]) === g) {
-          CoreHub.safeWriteVault(flSh, f + 1, F.DASH_CACHE + 1, JSON.stringify(payload), 'DASH_' + g);
-          break;
+    // Ghi vao Fleet_Registry + Cache RAM 10 phut (co khoa bao ve dong bo)
+    CoreHub.withGradeLock(g, function () {
+      var mSS = CoreHub.getMasterSS(), flSh = mSS.getSheetByName('Fleet_Registry'), F = COL_MAP.FLEET;
+      if (flSh && flSh.getLastRow() > 1) {
+        var fv = flSh.getDataRange().getValues();
+        for (var f = 1; f < fv.length; f++) {
+          if (CoreHub.normalizeGrade(fv[f][F.GRADE]) === g) { CoreHub.safeWriteVault(flSh, f + 1, F.DASH_CACHE + 1, JSON.stringify(payload), 'DASH_' + g); break; }
         }
       }
-    }
+    }, 12000);
     try { CacheService.getScriptCache().put('S16_DASH_' + g, JSON.stringify(payload), 600); if (!gSS.getSheetByName('CHU_THICH_TRA_CUU') && typeof DemoSeedS16 !== 'undefined') DemoSeedS16.installSheetGuides(gSS); } catch (e2) {}
     return { status: 'ok', data: payload, message: 'Đã cập nhật 4 Bảng Phong Thần, Kho Bạc & Tử Huyệt khối ' + g + '!' };
   }
@@ -369,9 +368,7 @@ var ReportsS16 = (function () {
         if (r.delta > 0) { paid++; sumGold += r.delta; }
       });
       rewarded.push('U' + tgtU);
-      var cfgSh = gSS.getSheetByName('Config_LichHoc'), cVals = cfgSh.getDataRange().getValues(), saved = false;
-      for (var i = 1; i < cVals.length; i++) if (String(cVals[i][0]).trim() === 'REWARDED_UNITS') { cfgSh.getRange(i + 1, 2).setValue(rewarded.join(',')); saved = true; break; }
-      if (!saved) cfgSh.appendRow(['REWARDED_UNITS', rewarded.join(',')]);
+      SchemaManager.upsertGradeConfigKey(gSS, 'REWARDED_UNITS', rewarded.join(','));
       return { status: 'ok', paidStudents: paid, totalGold: sumGold, message: 'Đã phát ' + sumGold.toLocaleString('vi-VN') + ' Vàng cho ' + paid + ' sĩ tử và khóa chống phát đúp Unit ' + tgtU + '!' };
     }, 15000);
   }

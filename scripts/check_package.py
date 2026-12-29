@@ -1,6 +1,12 @@
 """Ki\u1ec3m tra b\u1ea3o to\u00e0n c\u1ea5u tr\u00fac, giao di\u1ec7n v\u00e0 b\u1ea3n sao GAS."""
 from pathlib import Path
-import hashlib, json
+import hashlib, json, sys
+if hasattr(sys.stdout, 'reconfigure'):
+    try: sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
+if hasattr(sys.stderr, 'reconfigure'):
+    try: sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
 ROOT=Path(__file__).resolve().parents[1]
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():

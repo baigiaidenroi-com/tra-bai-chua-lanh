@@ -15,12 +15,7 @@ var BossTetPvpS16 = (function () {
   var PEACE_RANK = { PEACE_1D: 1, TET_PA: 2, PEACE_3D: 2, COMBO_PVP: 3, PEACE_7D: 3, PEACE_14D: 4 };
 
   function readCfgNum_(gSS, key, fb) { var v = parseFloat(SchemaManager.readGradeConfig(gSS)[key]); return isNaN(v) ? fb : v; }
-  function writeCfgKey_(gSS, key, val) {
-    var sh = gSS.getSheetByName('Config_LichHoc'); if (!sh) return;
-    var vals = sh.getDataRange().getValues();
-    for (var i = 1; i < vals.length; i++) if (String(vals[i][0] || '').trim() === key) { sh.getRange(i + 1, 2).setValue(val); return; }
-    sh.getRange(Math.max(2, sh.getLastRow() + 1), 1, 1, 2).setValues([[key, val]]);
-  }
+  function writeCfgKey_(gSS, key, val) { SchemaManager.upsertGradeConfigKey(gSS, key, val); }
   function postHotNews_(gSS, sid, tag, msg) {
     try { PvPS16.appendEvent(gSS, 'HOT_NEWS', sid, 'ALL', 'CONG_KHAI', 'ACTIVE', Date.now() + 48 * 3600000, { tag: tag, msg: msg }); } catch (e) {}
   }

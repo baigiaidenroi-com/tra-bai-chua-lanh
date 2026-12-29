@@ -1,0 +1,37 @@
+================================================================================
+BO 1-CLICK STAGING R2 (S16 V16.15.10-AUDIT-R2) — CAM TAY CHI VIEC 3 PHUT
+================================================================================
+
+CACH CAI DAT:
+  Giai nen toan bo 7 tep trong file ZIP nay va CHON GHI DE (Replace) vao dung
+  thu muc:   ...\S16_AUDIT_R2_FULL\
+
+TRINH TU CHAY (TU TREN XUONG DUOI):
+
+BUOC 1 — DAY 31 FILE .GS LEN GOOGLE APPS SCRIPT STAGING (1-CLICK):
+  - Bam dup: 1_CLICK_DAY_31_GS_LEN_GAS.bat
+  - Da dien san Script ID du an S16_STAGING_LAB:
+      19FJV_E_YmaHsn-nm28Cu1R9A_pocy0A63qZcsaShz2KtmmguJeVRwW2A
+  - Lan dau se tu mo trinh duyet -> chon Gmail thay -> bam Cho phep (Allow).
+  - 5 giay sau ca 31 file .gs (da co khoa S16_ROOT_FOLDER_NAME) tu bay len GAS!
+
+BUOC 2 — KHOI TAO 5 KHO GIA LAP & LAY LINK /exec STAGING (TREN TRINH DUYET):
+  - Quay lai tab Google Sheet [MASTER_S16_STAGING] -> Bam F5.
+  - Tren thanh menu bam: TRA BAI S16 -> 1. To Chuc Cay Thu Muc & Du 5 Kho.
+    (Chay lan dau Google hoi cap quyen -> Bam Nang cao -> Di toi du an -> Cho phep).
+  - Sang tab Apps Script -> Bam [Trien khai] -> [Trien khai moi] -> Banh rang chon
+    [Ung dung web] -> Thuc thi duoi danh nghia: Toi | Quyen truy cap: Bat ky ai
+    -> Bam [Trien khai] -> Copy duong link /exec.
+
+BUOC 3 — BUILD + KIEM DINH + DAY NHANH [staging] LEN GITHUB/VERCEL (1-CLICK):
+  - Bam dup: 2_CLICK_BUILD_VA_UP_STAGING_R2.bat
+  - Dan link /exec Staging vua copy o Buoc 2 -> Bam Enter.
+  - Tool tu Build HTML + cap nhat BUILD_MANIFEST + chay QA + day len nhanh
+    [staging] (0 dung 1 byte vao nhanh main LIVE cua hoc sinh!).
+
+BUOC 4 — MO LINK TEST TREN VERCEL:
+  - Vao https://vercel.com -> Du an [tra-bai-chua-lanh] -> Tab [Deployments]
+  - Bam dong Preview moi nhat cua nhanh [staging] -> Bam [Visit]
+  - Them duoi:  /sandbox.html?sb=1  vao cuoi link
+  - Chon nut tim [KHO THU NGHIEM (SANDBOX)] -> Go T11 (Admin) hoac T1/T2 (HS Test)!
+================================================================================

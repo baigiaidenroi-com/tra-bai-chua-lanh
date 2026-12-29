@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """TRẢ BÀI CHỮA LÀNH S16 V14.3-STRICT — Persistent Regression & Visual Lock Suite (Gate 9)."""
-import hashlib, os, py_compile, re, sys
+import hashlib, json, os, py_compile, re, sys
+if hasattr(sys.stdout, 'reconfigure'):
+    try: sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
+if hasattr(sys.stderr, 'reconfigure'):
+    try: sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPECTED_CSS_SHA256 = "ec042894ffd756a50fabf524db2e97dcc5066cf11cdb3c1f46fbfceb21b8566b"
+EXPECTED_CSS_ADDONS_SHA256 = "815008486232b4fcafd8535932d9d9c179a1493abd50ebfcd54f63e8015f0697"
 
 
 def main() -> int:
@@ -356,7 +363,28 @@ def main() -> int:
     assert "pot_lv" in jhk and "tbb-pot-stage" in jhk and "tbb-grow-fill" in jhk, "T54 5-Tier Giant Tu Bao Bon missing!"
     assert 'data-act="openMarketTab" data-tab="lottery"' in jbl, "T54 Balo Chest Tab5 jump missing!"
     assert "BALO VLTK" not in sb and "Võ Lâm Truyền Kỳ" not in sb and "VLTK-WIDE" not in sb, "T54 forbidden VLTK UI text leaked!"
-    print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 0 DUPLICATES | 54/54 Static Regression Groups PASS (not runtime)!")
+    # T55: GD1+GD2+GD3 Final Hardening Lock (CSS2 SHA-256, Cache Parity, CSP Image Fallback, Schema Batch, 1-Click Deployer V3)
+    css2_sha = hashlib.sha256(open(os.path.join(BASE, "frontend/css_v15_addons.css"), "rb").read()).hexdigest()
+    assert css2_sha == EXPECTED_CSS_ADDONS_SHA256, f"T55 CSS_ADDONS LOCK FAILED: {css2_sha}"
+    b08f = open(os.path.join(BASE, "backend/08F_Checkpoint_Integrity.gs"), encoding="utf-8").read()
+    b01a = open(os.path.join(BASE, "backend/01A_Schema_Manager.gs"), encoding="utf-8").read()
+    b04e = open(os.path.join(BASE, "backend/04E_BossWorld_And_ChestBag.gs"), encoding="utf-8").read()
+    b_py = open(os.path.join(BASE, "scripts/build_s16_html.py"), encoding="utf-8").read()
+    ad_py = open(os.path.join(BASE, "scripts/auto_deployer.py"), encoding="utf-8").read()
+    dr_py = open(os.path.join(BASE, "scripts/deployer_remote.py"), encoding="utf-8").read()
+    assert "S16_GLOBAL_RULES_V1" in b08f and "S16_RULES_V1" not in b08f, "T55 08F stale cache key!"
+    assert "S16_COCKPIT_V1" in b04 and "S16_INIT_" in b04, "T55 04_Rules_Catalog cache invalidation missing!"
+    assert "onerror=" not in jpc and "data-s16-fb" in jpc and "window.__s16ImgErrBound" in jpc, "T55 CSP image fallback missing!"
+    assert "EXTRA_GRADE_TABS" in b01a and "upsertGradeConfigBatch" in b01a and "withGradeLock" in b01a, "T55 01A schema guard missing!"
+    assert "upsertGradeConfigBatch" in b04e and "withGradeLock(getGradeCode_(gSS)" in b04e, "T55 04E batch/lock missing!"
+    assert "AKfycb" not in b_py, "T55 Hardcoded GAS URL leaked into build_s16_html.py!"
+    assert "PROTECTED_LOCAL_FILES" in ad_py and "qa_auditor_s16.py" in ad_py and "FORBIDDEN_BRANCHES" in dr_py, "T55 1-Click Auto-Deployer guards missing!"
+    bm_k = set(json.loads(open(os.path.join(BASE, "BUILD_MANIFEST.json"), encoding="utf-8").read()).keys())
+    df_k = set(json.loads(open(os.path.join(BASE, "DEPLOY_FILES.json"), encoding="utf-8").read()))
+    assert bm_k.issubset(df_k), f"T55 BUILD_MANIFEST files missing from DEPLOY_FILES.json: {sorted(bm_k - df_k)}"
+    for req_1c in ("0_GOM_CODE_GUI_AI.bat", "1_CAI_DAT_LAN_DAU.bat", "2_CAP_NHAT_1_CLICK.bat", "3_KHOI_PHUC_BACKUP.bat", "HUONG_DAN_1_CLICK_S16_FINAL.txt"):
+        assert os.path.isfile(os.path.join(BASE, req_1c)), f"T55 missing 1-click file: {req_1c}"
+    print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 2 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 0 DUPLICATES | 55/55 Static Regression Groups PASS (not runtime)!")
     return 0
 
 

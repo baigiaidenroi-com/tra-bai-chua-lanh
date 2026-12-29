@@ -41,3 +41,7 @@ Phát hành: cấu hình sandbox cách ly → check_all → nhánh review → Pr
 1. Admin mở Tab 5 → bấm **Kiểm Định Pre-Flight** (`preflightGate`: Phase 1 + Phase 2 Smoke Test + EV an toàn).
 2. Bấm **1-Click Lên Live** (`promoteLive`): đọc `sandbox.html` trên GitHub, quét chống lộ khóa, tự sao lưu `index.html` cũ thành `backup_index_YYYYMMDD_HHmm.html`, chuyển sạch `ENV_MODE: 'SANDBOX'` → `'LIVE'` và ghi đè `index.html` + ghi `Release_Log`.
 3. Nếu cần lùi bản: bấm **Quay Lùi Bản Cũ (10s)** (`rollbackLive`) khôi phục tức thì từ `S16_LAST_BACKUP_HTML`.
+
+## Luồng 1-Click Auto-Update V3.0 (29/12/2026)
+<!-- FINAL-V3-FLOWS -->
+`DROP_ZIP_HERE/*.zip` => `2_CAP_NHAT_1_CLICK.bat` => Backup vào `BACKUPS/` => Giải nén có lá chắn bảo vệ tệp cấu hình máy => Đồng bộ 35 tệp `GS_CAN_EDIT/` => Bắt buộc chạy `build_s16_html.py` tính lại `BUILD_MANIFEST.json` => Bắt buộc chạy QA 9 Cổng (lỗi => tự quay lui backup) => Đẩy nhánh `[staging]` GitHub/Vercel + Đẩy GAS (`clasp push --force` & `clasp deploy -i <id>`) => Kiểm tra HTTP 200 => Chuyển ZIP vào `ARCHIVE_ZIPS/`.
