@@ -167,17 +167,17 @@ function renderMarketShowcaseTab_(rawItems, opts) {
     ['COMBO', '👑 Mảnh Combo']
   ];
   var sortOpts = [
-    ['DEFAULT', 'Sắp xếp: Đề xuất'],
-    ['RARITY_DESC', 'Độ hiếm: Cao → Thấp'],
-    ['PRICE_ASC', 'Giá: Thấp → Cao'],
-    ['PRICE_DESC', 'Giá: Cao → Thấp']
+    ['DEFAULT', '↕ Đề xuất'],
+    ['RARITY_DESC', '✦ Độ hiếm ↓'],
+    ['PRICE_ASC', '💰 Giá ↑'],
+    ['PRICE_DESC', '💰 Giá ↓']
   ];
 
   var extraBar = o.extraFilterHtml || '';
   var smartBar = '<div class="mkt-smart-bar">' +
     '<div class="mkt-search-row">' +
       '<div class="mkt-search-wrap">' +
-        '<input id="s16MktSearch" class="mkt-search-inp" type="search" value="' + escapeHtml(MarketShowcaseState.search) + '" placeholder="🔎 Tìm nhanh bùa, vật phẩm, công dụng..." autocomplete="off">' +
+        '<input id="s16MktSearch" class="mkt-search-inp" type="search" value="' + escapeHtml(MarketShowcaseState.search) + '" placeholder="🔎 Tìm bùa, vật phẩm..." autocomplete="off">' +
         (MarketShowcaseState.search ? '<button type="button" class="mkt-search-clr" data-act="mktClearSearch" title="Xóa tìm kiếm">✕</button>' : '') +
       '</div>' +
       '<select id="s16MktSort" class="mkt-sort-sel" aria-label="Sắp xếp vật phẩm">' +

@@ -1,0 +1,108 @@
+/* =========================================================================
+   FILE: css_v2_polish_global.css | S16 v2.05 (DOT 5: COMPACT MOBILE LOGIN & GLOBAL ANTI-CLIPPING)
+   6-Col Sleek Mobile Pet Grid (-250px scroll), High-Contrast Login/Blackbook/VoLam/Parent/Settings,
+   Global Flex min-w-0 & Readable Floor (>=12.5px) across all 9 Screens & 74 Modals.
+   ========================================================================= */
+
+/* 1. LOGIN SCREEN POLISH (SLEEK ROYAL CRAFT ON PC & COMPACT 1-SCREEN FEEL ON MOBILE) */
+.grade-btn-vltk {
+  background: var(--ds-surface) !important; color: var(--ds-ink) !important;
+  border: 1.5px solid var(--ds-border-strong) !important; border-radius: var(--ds-radius-md) !important;
+  box-shadow: var(--ds-shadow-sm) !important; padding: 10px 8px !important;
+}
+.grade-btn-vltk.btn-red {
+  background: linear-gradient(180deg, #B91C1C 0%, #991B1B 100%) !important;
+  color: #FEF08A !important; border-color: #7F1D1D !important;
+  box-shadow: 0 4px 12px rgba(153, 27, 27, 0.28) !important;
+}
+.grade-title { font-size: 13.5px; font-weight: 900; line-height: 1.2; }
+.grade-sub { font-size: 11.5px; font-weight: 800; opacity: 0.9; margin-top: 1px; }
+.pet-btn {
+  background: var(--ds-surface) !important; border: 1.5px solid var(--ds-border) !important;
+  border-radius: 10px !important; box-shadow: none !important;
+}
+.pet-btn.selected {
+  background: #FFFBEB !important; border: 2px solid #B91C1C !important;
+  box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.18) !important;
+}
+.login-pet-status {
+  margin: 8px 0 10px 0; padding: 7px 10px; border: 1px dashed var(--ds-border-strong);
+  border-radius: 10px; text-align: center; font-size: 13px; font-weight: 800;
+  background: var(--ds-surface); color: var(--ds-ink-sub);
+}
+.login-pet-status.picked { border-color: #B91C1C; background: #FFF5F5; color: #991B1B; }
+#s16LoginId {
+  height: 44px !important; border: 1.5px solid var(--ds-border-strong) !important;
+  border-radius: 10px !important; background: #fff !important; color: var(--ds-ink) !important;
+  font-weight: 900; letter-spacing: 0.5px;
+}
+#s16LoginId:focus { border-color: var(--ds-accent-blue) !important; outline: none; box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14); }
+#s16BtnLogin { height: 44px !important; font-size: 15px !important; }
+
+/* 2. BLACKBOOK, VO LAM, SETTINGS, CHARTER & PARENT GLOBAL POLISH */
+.bb-item-row {
+  background: var(--ds-surface); color: var(--ds-ink);
+  border: 1px solid var(--ds-border); border-left: 4px solid #B91C1C;
+  border-radius: 10px; padding: 9px 11px; margin-bottom: 7px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
+  box-shadow: var(--ds-shadow-sm);
+}
+.bb-item-row.reviewed { border-left-color: #15803D; background: #F0FDF4; }
+.bb-item-txt { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.bb-item-vn { font-size: 14px; font-weight: 900; color: var(--ds-ink); line-height: 1.35; }
+.bb-item-en { font-size: 13px; font-weight: 700; color: var(--ds-ink-sub); margin-top: 2px; }
+
+.set-row {
+  border: 1px solid var(--ds-border) !important; border-radius: 11px !important;
+  box-shadow: var(--ds-shadow-sm); padding: 10px 12px !important; gap: 10px !important;
+  flex-wrap: nowrap !important;
+}
+.set-row > div { min-width: 0; flex: 1; }
+.set-row > .btn { flex-shrink: 0; }
+.set-row-title { font-size: 14px; font-weight: 900; color: var(--ds-ink); line-height: 1.3; }
+.set-row-sub { font-size: 12.5px; font-weight: 700; color: var(--ds-ink-sub); margin-top: 2px; line-height: 1.38; }
+
+.charter-card, .note-acc-item {
+  border: 1px solid var(--ds-border) !important; box-shadow: var(--ds-shadow-sm) !important;
+}
+.charter-head { border-bottom: 1px solid var(--ds-border) !important; color: #14532D !important; font-size: 13.5px !important; }
+.charter-body { color: var(--ds-ink) !important; font-size: 13.5px !important; line-height: 1.55 !important; }
+
+/* 3. GLOBAL ANTI-CLIPPING & READABLE FLOOR ACROSS ALL 74 MODALS & TABLES */
+.modal-body > *, .modal-body .neo-card, .modal-body details {
+  min-width: 0; overflow-wrap: anywhere;
+}
+.modal-body details {
+  border: 1px solid var(--ds-border-strong) !important; border-radius: 10px !important;
+  background: var(--ds-surface);
+}
+.modal-body details summary { color: var(--ds-ink); font-size: 13.5px; line-height: 1.4; }
+.tbl-wrap {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--ds-border); border-radius: 10px; background: var(--ds-surface);
+}
+.s16-tbl { font-size: 13px !important; font-variant-numeric: tabular-nums; }
+.s16-tbl th { background: var(--ds-recessed) !important; color: var(--ds-ink) !important; border-bottom: 1.5px solid var(--ds-border-strong) !important; white-space: nowrap; }
+.s16-tbl td { color: var(--ds-ink); border-color: var(--ds-border) !important; }
+.vl-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 10px; border: 1px solid var(--ds-border); border-radius: 9px;
+  margin-bottom: 6px; background: var(--ds-surface); color: var(--ds-ink); font-size: 13px;
+}
+.vl-row > div:first-child, .vl-row > span:first-child { min-width: 0; flex: 1 1 170px; overflow-wrap: anywhere; }
+
+/* 4. MOBILE COMPACT LOGIN (SAVES ~250PX SO ID INPUT APPEARS FAST!) & CLEAN SETTINGS */
+@media (max-width: 640px) {
+  .thanhchi-hero { max-width: 300px !important; margin-bottom: 6px !important; }
+  .grade-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .grade-btn-vltk { flex-direction: row !important; justify-content: flex-start !important; padding: 6px 8px !important; gap: 7px !important; text-align: left !important; min-height: 46px !important; }
+  .grade-beast-ic { width: 34px !important; height: 34px !important; }
+  .grade-title { font-size: 12.5px !important; }
+  .grade-sub { font-size: 11px !important; }
+  .pet-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 5px !important; }
+  .pet-btn { min-height: 48px !important; padding: 2px !important; }
+  .pet-art-img { width: 38px !important; height: 38px !important; }
+  .login-pet-status { margin: 6px 0 8px 0; padding: 5px 8px; font-size: 12.5px; }
+  .set-row { flex-wrap: wrap !important; }
+  .set-row > .btn { width: 100%; }
+}

@@ -114,9 +114,9 @@ function renderBaloItemsProHtml_(ownedRaw) {
     ['COMBO', '🔥 Siêu Ghép 3']
   ];
   var sortOpts = [
-    ['RARITY_DESC', 'Sắp xếp: Độ hiếm'],
-    ['QTY_DESC', 'Số lượng: Nhiều → Ít'],
-    ['NAME_ASC', 'Tên: A → Z']
+    ['RARITY_DESC', '✦ Độ hiếm ↓'],
+    ['QTY_DESC', '📦 Số lượng ↓'],
+    ['NAME_ASC', '🔤 Tên A–Z']
   ];
 
   var smartBar = '<div class="mkt-smart-bar">' +
@@ -256,13 +256,13 @@ function renderChestVaultProHtml_(cSt, gold, vipB) {
   var expBtn = nxt ? ('<button type="button" class="btn btn-sm ' + (gold < (nxt.finalCost || nxt.cost) ? 'btn-disabled' : 'btn-yellow') + '" data-act="expandChestBag">🔓 MỞ NẤC ' + nxt.step + '/7 (+' + nxt.add + ' ô · ' + fmtGold(nxt.finalCost || nxt.cost) + 'V)</button>') : '<span class="pill" style="background:#16a34a;color:#fff;">✅ MAX 7/7 NẤC</span>';
 
   var topBar = '<div class="cg-top-bar">' +
-    '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.5px;font-weight:900;">' +
-      '<span>📦 KHO RƯƠNG: <b style="color:#dc2626;">' + items.length + '/' + bi.cap + ' Ô</b></span>' +
-      '<span class="pill" style="background:#581c87;color:#fef08a;">🗝️ Chìa: x' + (cSt.keys || 0) + '</span>' +
+    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:900;color:var(--ds-ink);">' +
+      '<span>📦 Rương: <b style="color:#B91C1C;">' + items.length + '/' + bi.cap + '</b></span>' +
+      '<span class="pill" style="background:#F5F3FF;color:#5B21B6;border-color:#C4B5FD;">🗝️ x' + (cSt.keys || 0) + '</span>' +
     '</div>' +
-    '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
-      '<button type="button" class="btn btn-sm ' + (gold < keyPr ? 'btn-disabled' : 'btn-purple') + '" data-act="buyRoyalKey">🛒 MUA CHÌA (' + fmtGold(keyPr) + 'V)</button>' +
-      '<button type="button" class="btn btn-sm btn-green" data-act="openFreeChestGuide">🎁 9 CÁCH NHẬN FREE</button>' +
+    '<div style="display:flex;gap:5px;flex-wrap:nowrap;">' +
+      '<button type="button" class="btn btn-sm ' + (gold < keyPr ? 'btn-disabled' : 'btn-purple') + '" data-act="buyRoyalKey">🛒 Chìa ' + fmtGold(keyPr) + 'V</button>' +
+      '<button type="button" class="btn btn-sm btn-green" data-act="openFreeChestGuide">🎁 Rương Free</button>' +
     '</div></div>';
 
   // Quick 1-click action strip below grid (keeps all owned chest triggers + VIP buy reachable on both Mobile & POV tests!)

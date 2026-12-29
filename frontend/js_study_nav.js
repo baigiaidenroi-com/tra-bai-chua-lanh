@@ -43,9 +43,9 @@ var Ts10DraftMgr = (function () {
   return { save: save, load: load, clear: clear };
 })();
 
-function renderStudyBreadcrumbHtml_(crumbs) {
+function renderStudyBreadcrumbHtml_(crumbs, extraCls) {
   if (!Array.isArray(crumbs) || !crumbs.length) return '';
-  return '<nav class="s16-crumb-bar" aria-label="Vị trí hiện tại">' + crumbs.map(function (c, i) {
+  return '<nav class="s16-crumb-bar' + (extraCls ? (' ' + extraCls) : '') + '" aria-label="Vị trí hiện tại">' + crumbs.map(function (c, i) {
     var sep = i > 0 ? '<span class="s16-crumb-sep">›</span>' : '';
     if (c.act) {
       return sep + '<button type="button" class="s16-crumb-link" data-act="studyCrumbNav" data-to="' + escapeHtml(c.act) + '">' + escapeHtml(c.lbl) + '</button>';
@@ -114,13 +114,14 @@ function renderTs10NavMobileBarHtml_(s) {
   var pct = Math.round((doneN * 100) / Math.max(1, tot));
   var curFlg = !!(s.flags && s.flags[s.idx]);
   return '<div class="ts10-nav-mob-bar">' +
+    '<button type="button" class="btn btn-sm ts10-mob-back-btn" data-act="ts10BackHub" title="Quay lại TS10">←</button>' +
     '<button type="button" class="ts10-nav-prog-btn" data-act="ts10OpenNavSheet">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;font-weight:900;">' +
-        '<span>🗺️ Câu ' + (s.idx + 1) + '/' + tot + ' · Đã làm ' + doneN + '/' + tot + (flagN ? (' · ⚑ ' + flagN) : '') + '</span>' +
-        '<span style="color:var(--ds-accent-blue);">Bản đồ ▼</span></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:12px;font-weight:900;">' +
+        '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">CĐ' + escapeHtml(s.topic) + '·L' + s.level + ' · Câu ' + (s.idx + 1) + '/' + tot + ' · Đúng ' + (s.correctHashes || []).length + (flagN ? (' · ⚑' + flagN) : '') + '</span>' +
+        '<span style="color:var(--ds-accent-blue);flex-shrink:0;">Bản đồ ▼</span></div>' +
       '<div class="ts10-mini-track"><div class="ts10-mini-fill" style="width:' + pct + '%;"></div></div>' +
     '</button>' +
-    '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="flex-shrink:0;' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ" title="Đánh dấu câu phân vân (Phím F)">' + (curFlg ? '⚑ ĐÃ GẮN CỜ' : '⚐ GẮN CỜ') + '</button>' +
+    '<button type="button" class="btn btn-sm ts10-mob-flag-btn ' + (curFlg ? 'btn-yellow' : '') + '" style="' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ" title="Đánh dấu câu phân vân">' + (curFlg ? '⚑' : '⚐') + '</button>' +
   '</div>';
 }
 

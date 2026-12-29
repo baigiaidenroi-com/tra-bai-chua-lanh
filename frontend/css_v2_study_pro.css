@@ -1,0 +1,159 @@
+/* =========================================================================
+   FILE: css_v2_study_pro.css | S16 v2.03 (DOT 3: STUDY, TS10, FLASHCARD & EXAM PRECISION)
+   Compact 1-bar Mobile Study Header (-65px chrome), Fluid Prompt Typography clamp(),
+   Anti-Overflow IPA/Word-Form Chips, High-Contrast Explanations & Aligned 5-Metric Progress.
+   ========================================================================= */
+
+/* 1. TS10 HUB: REFINED HERO, WEAKEST-2 & EQUAL-HEIGHT 9 TOPIC CARDS WITH 5 ALIGNED METRICS */
+.ts10-hero {
+  background: linear-gradient(135deg, #1E293B 0%, #1E3A8A 58%, #312E81 100%) !important;
+  border: 1.5px solid #1E3A8A !important; border-radius: var(--ds-radius-md) !important;
+  box-shadow: var(--ds-shadow-md) !important;
+}
+.ts10-kpi {
+  border: 1px solid rgba(20, 18, 16, 0.14) !important; border-radius: 10px !important;
+  padding: 8px 10px !important; color: var(--ds-ink) !important;
+}
+.ts10-kpi span, .ts10-kpi small { color: var(--ds-ink-sub) !important; font-size: 12px !important; font-weight: 800; }
+.ts10-kpi b { color: var(--ds-accent-blue) !important; font-size: 15px !important; font-variant-numeric: tabular-nums; }
+
+.ts10-topic-card {
+  margin: 0 !important; background: var(--ds-surface) !important;
+  border: 1px solid var(--ds-border) !important; border-radius: var(--ds-radius-md) !important;
+  padding: 11px 12px !important; display: flex; flex-direction: column; justify-content: space-between;
+  height: 100%; min-width: 0;
+}
+.ts10-topic-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; min-width: 0;
+}
+.ts10-topic-name {
+  font-size: 14px; font-weight: 900; color: var(--ds-ink); line-height: 1.3;
+  min-width: 0; flex: 1; overflow-wrap: anywhere;
+}
+.ts10-pbar-wrap {
+  height: 8px !important; border: 1px solid rgba(20, 18, 16, 0.25) !important;
+  border-radius: 999px !important; margin: 7px 0 !important; background: #E7E2D8 !important;
+}
+
+/* Aligned 5-Metric Progress Grid (Row 1: 3 cols | Row 2: 2 balanced cols -> Zero ragged wrap!) */
+.ts10-stat-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px;
+}
+.ts10-sc {
+  grid-column: span 2; display: flex; align-items: center; justify-content: center; gap: 3px;
+  background: var(--ds-recessed) !important; color: var(--ds-ink-sub) !important;
+  border: 1px solid var(--ds-border) !important; border-radius: 7px !important;
+  padding: 3px 4px !important; font-size: 11.5px !important; font-weight: 800;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.ts10-sc.span3 { grid-column: span 3; }
+.ts10-sc b { color: var(--ds-ink); font-weight: 900; }
+.ts10-sc.ok { background: #ECFDF5 !important; border-color: #A7F3D0 !important; color: #065F46 !important; }
+.ts10-sc.ok b { color: #065F46; }
+.ts10-sc.bad { background: #FEF2F2 !important; border-color: #FECACA !important; color: #991B1B !important; }
+.ts10-sc.bad b { color: #991B1B; }
+.ts10-sc.gold { background: #FFFBEB !important; border-color: #FDE68A !important; color: #92400E !important; }
+.ts10-sc.gold b { color: #92400E; }
+
+.ts10-lv-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: auto;
+}
+.ts10-lv-btn {
+  height: 34px !important; min-height: 34px !important; padding: 2px 4px !important;
+  font-size: 12px !important; font-weight: 900 !important; line-height: 1.15 !important;
+  white-space: nowrap !important; font-variant-numeric: tabular-nums;
+}
+
+/* 2. TS10 PLAY SCREEN: FLUID PROMPT, CLEAN OPTIONS & ANTI-OVERFLOW FORMULA KEY */
+.ts10-play-toprow {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--ds-border-strong);
+}
+.ts10-prompt-txt {
+  font-size: clamp(15.5px, 4.1vw, 17.5px); font-weight: 900; color: var(--ds-ink);
+  line-height: 1.55; margin-bottom: 12px; overflow-wrap: anywhere;
+}
+.ts10-pass-text {
+  font-size: clamp(14.5px, 3.8vw, 15.5px) !important; line-height: 1.72 !important;
+  color: var(--ds-ink) !important; overflow-wrap: anywhere;
+}
+.ts10-opt-btn {
+  width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 9px;
+  min-height: 42px; padding: 9px 12px !important; margin-bottom: 7px !important;
+  background: var(--ds-surface) !important; color: var(--ds-ink) !important;
+  border: 1.5px solid var(--ds-border-strong) !important; border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(20, 18, 16, 0.05) !important;
+  font-size: clamp(14.5px, 3.8vw, 15.5px) !important; font-weight: 800; line-height: 1.4;
+}
+.ts10-opt-btn > b { flex-shrink: 0; color: var(--ds-accent-blue); }
+.ts10-opt-btn > span { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.ts10-opt-btn.ts10-opt-ok { background: #ECFDF5 !important; border-color: #15803D !important; color: #064E3B !important; }
+.ts10-opt-btn.ts10-opt-bad { background: #FEF2F2 !important; border-color: #B91C1C !important; color: #7F1D1D !important; }
+.ts10-ipa-inline {
+  display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 6px;
+  background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D;
+  font-size: 12px; font-weight: 800; white-space: normal; overflow-wrap: anywhere;
+}
+
+/* Key Formula Cards (High-Contrast Ink + Zero IPA/Formula Horizontal Overflow on 360px!) */
+.ts10-fbox {
+  background: var(--ds-surface) !important; border: 1px solid var(--ds-border) !important;
+  border-left: 4px solid #334155 !important; border-radius: 9px !important;
+  padding: 8px 10px !important; margin-bottom: 7px !important;
+  font-size: 13.5px !important; font-weight: 700; color: var(--ds-ink) !important;
+  line-height: 1.55 !important; min-width: 0; overflow-wrap: anywhere;
+}
+.ts10-fbox b { color: var(--ds-ink); font-weight: 900; }
+.ts10-fbox.f-cue { border-left-color: #B91C1C !important; background: #FFF5F5 !important; }
+.ts10-fbox.f-pos { border-left-color: #1E40AF !important; background: #EFF6FF !important; color: #1E3A8A !important; font-weight: 800; }
+.ts10-fbox.f-morph { border-left-color: #15803D !important; background: #F0FDF4 !important; color: #14532D !important; }
+.ts10-fbox.f-fam { border-left-color: #6D28D9 !important; background: #F5F3FF !important; }
+.ts10-chip-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; min-width: 0; }
+.ts10-formula-chip {
+  display: inline-block; max-width: 100%; padding: 3px 8px; border-radius: 7px;
+  border: 1px solid var(--ds-border-strong); background: #fff; color: var(--ds-ink);
+  font-size: 12.5px; font-weight: 800; line-height: 1.35; white-space: normal; overflow-wrap: anywhere;
+}
+.ts10-formula-chip.hit { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+.ts10-formula-chip.wf { background: #F3E8FF; border-color: #C4B5FD; color: #5B21B6; }
+.ts10-deep-box {
+  border: 1px dashed #2563EB !important; border-radius: 9px !important;
+  padding: 8px 10px !important; background: var(--ds-recessed) !important;
+  color: var(--ds-ink) !important; overflow-wrap: anywhere;
+}
+.ts10-deep-box summary { color: var(--ds-accent-blue) !important; font-size: 13px !important; font-weight: 900; }
+.ts10-trap-box {
+  background: #FEF3C7; border: 1.5px solid #D97706; border-radius: 9px;
+  padding: 7px 10px; font-size: 13px; font-weight: 800; color: #78350F;
+  margin-top: 6px; line-height: 1.45; overflow-wrap: anywhere;
+}
+
+/* 3. FLASHCARD, EXAM & ARENA POLISH */
+.fc-wrap { min-height: clamp(290px, 46dvh, 400px) !important; }
+.fc-card { min-height: clamp(290px, 46dvh, 400px) !important; }
+.exam-prompt-main { font-size: clamp(19px, 5vw, 24px); font-weight: 900; color: var(--ds-ink); text-transform: uppercase; line-height: 1.35; overflow-wrap: anywhere; }
+.exam-sub-hint { font-size: 13.5px; color: var(--ds-ink-sub); font-weight: 800; margin: 4px 0 12px 0; }
+.arena-sec-card {
+  background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-sm); padding: 14px; margin-bottom: 12px; text-align: center;
+}
+.arena-sec-card.fc-top { border-top: 3px solid var(--ds-accent-blue); }
+.arena-sec-card.ex-top { border-top: 3px solid var(--ds-accent-red); }
+
+/* 4. MOBILE COMPACT 1-BAR STUDY CHROME (SAVES ~65PX VERTICAL SPACE!) */
+@media (max-width: 900px) {
+  .ts10-play-crumb, .ts10-play-toprow { display: none !important; }
+  .ts10-nav-mob-bar {
+    display: flex !important; align-items: center; gap: 6px; margin-bottom: 9px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--ds-border-strong);
+  }
+  .ts10-mob-back-btn { min-width: 36px !important; min-height: 36px !important; padding: 0 9px !important; background: #fff !important; color: var(--ds-ink) !important; flex-shrink: 0; }
+  .ts10-nav-prog-btn { min-height: 36px !important; padding: 5px 9px !important; }
+  .ts10-mob-flag-btn { min-width: 36px !important; min-height: 36px !important; padding: 0 9px !important; flex-shrink: 0; }
+}
+@media (max-width: 768px) {
+  .fc-play-crumb { display: none !important; }
+  .ts10-q-col { padding: 12px !important; }
+  .ts10-fb-acts { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px !important; }
+  .ts10-fb-acts .ts10-next-btn { grid-column: 1 / -1; min-height: 40px !important; font-size: 14px !important; }
+}

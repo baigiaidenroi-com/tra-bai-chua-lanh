@@ -77,3 +77,33 @@
 - Bổ sung Micro-interactions 60fps (`s16AnsOk` nảy xanh chọn đúng, `s16AnsBad` rung nhẹ 4px chọn sai, `s16TabFade` chuyển danh sách mượt, `#s16TopBaloBtn.balo-pop` nảy xác nhận khi cất đồ vào Túi, tự tắt ở `lite-mode`).
 - Tinh giản BXH 5 Tab trên Mobile (`<= 640px`): mặc định hiện gọn Top 3 + nút `▼ Xem đủ Top 5` (`bxhToggleMore`) và luôn ghim Hạng của Bạn ở đáy bảng.
 - Khóa cứng 5 tệp CSS SHA-256 + 66/66 nhóm kiểm định Regression (`T66`), xuất song song gói vá `S16_PATCH_v2_00_BIG_UPDATE.zip` và bản Master đầy đủ `S16_v2_00_MASTER_FULL_FINAL.zip`.
+
+## 2026-12-29 — v2.01 — ĐỢT 1 HẬU KỲ: GLOBAL TOKENS, HIGH-CONTRAST INK & SLEEK SHELL (`BLD-20261229-S16-v2.01`)
+- Tái cấu trúc `frontend/css_v2_design_system.css` theo chuẩn Royal Ink Craft: nền giấy ấm `#F2EDE2` tách lớp rõ với thẻ `#FFFFFF` (viền hairline `1px #DDD5C7`), 100% tiêu đề khóa màu mực sâu `#141210`, chữ phụ `#44403C`, bật `tabular-nums` cho mọi con số.
+- Thu mảnh toàn bộ nút và thanh công cụ Mobile (`.btn-sm` & tab cao mảnh `32px`, CTA `40px`, thanh đầu Modal `44px`, bỏ ép `44–48px` gây nặng nề).
+- Sửa triệt để lỗi lệch cột Header Dock trên Mobile từ `repeat(6, 1fr)` sang `repeat(5, minmax(0, 1fr))` cao `38px`, chuyển Header sang nền kem ngà thanh lịch, tinh giản Top HUD 4 ô sang nền sáng `#F8F5EE` tương phản cao và xóa nền 5 màu cầu vồng ở 5 nút Dock (`js_auth_dash.js`).
+
+## 2026-12-29 — v2.02 — ĐỢT 2 HẬU KỲ: SẢNH CHÍNH KHOA HỌC, KHỬ NEON & CHỐNG CẮT CHỮ MOBILE (`BLD-20261229-S16-v2.02`)
+- Khử hoàn toàn 8 màu neon ở 8 Đại Chức Năng về nền trắng sạch `#FFFFFF` + huy hiệu icon pastel dịu, đồng thời đổi Mobile (`<= 768px`) sang lưới **2 cột ngang mảnh** (cao `48px`, hiện đủ tên & mô tả 0 cắt chữ).
+- Đổi thanh **5 Tab BXH** trên Mobile (`<= 640px`) sang **cuộn ngang mượt** (`scroll-snap`, `white-space: nowrap`) hết cắt nhãn, làm dịu thẻ BXH & IELTS về nền trắng viền hairline + vạch nhấn đỉnh.
+- Chuẩn hóa Trạm Học & Thi 1-Chạm (nền trắng vạch nhấn Lam/Đỏ, đồng chiều cao nút `36px` thẳng hàng tuyệt đối), hài hòa màu Hero TS10, Ví Bổng Lộc, Flash Sale, Quân Tình, Tụ Bảo Bồn (bỏ viền chữ dày) và Sân Khấu Trực Tiếp (`T68`).
+
+## 2026-12-29 — v2.03 — ĐỢT 3 HẬU KỲ: NHÓM HỌC TẬP, TS10, FLASHCARD & THI L1 (`BLD-20261229-S16-v2.03`)
+- Dựng `frontend/css_v2_study_pro.css` (giữ 0 byte cho 5 tệp CSS trước) + tinh chỉnh `js_study_nav.js`, `js_ts10_pro.js`, `js_ts10_student.js`, `js_study_exam.js`:
+  + Gộp 3 thanh đầu màn hình TS10 trên Mobile (`<= 900px`) thành duy nhất 1 thanh mảnh (`←` | `CĐ·Câu·Đúng + Thanh tiến độ + Bản đồ ▼` | `⚐`) tiết kiệm `~65px` chiều dọc; thu gọn Breadcrumb thừa ở Flashcard Mobile.
+  + Nâng cỡ chữ đề bài & đáp án bằng `clamp(15.5px, 4.1vw, 17.5px)`, chuẩn hóa toàn bộ chữ giải thích sang `#141210` / `#44403C` (xóa chữ xám nhạt).
+  + Chống tràn ngang IPA & Word Family trên `360px` bằng `.ts10-formula-chip` (`white-space: normal; overflow-wrap: anywhere`).
+  + Căn thẳng hàng tuyệt đối 5 chỉ số Progress Bar của 9 chuyên đề TS10 (`.ts10-stat-grid` 3+2 cân xứng, đồng chiều cao thẻ, nút `Lv1 · 80V` 1 hàng gọn `34px`) và làm sạch Sa Trường / Kết Quả Thi L1 (`T69`).
+
+## 2026-12-29 — v2.04 — ĐỢT 4 HẬU KỲ: CHỢ ĐEN, TÚI ĐỒ & KHO RƯƠNG 30 Ô TINH GỌN (`BLD-20261229-S16-v2.04`)
+- Tối ưu mạnh tỷ lệ nội dung trên thanh công cụ Chợ Đen & Túi Đồ (`frontend/css_v2_market_chest.css`, `js_market_pvp.js`, `js_market_showcase.js`, `js_balo_vltk.js`, `js_balo_chest_pro.js`, `js_chest_ui.js`):
+  + Nén thanh 5 Tab Chợ Đen (`30–32px`), dải Hiến Chương / Tặng Quà (1 hàng mảnh không rớt dòng), và giữ Tìm kiếm + Sắp xếp nằm gọn trên **1 hàng duy nhất** (`1fr 114px`) ngay cả trên Mobile `360px` => đưa đồ họa vật phẩm lên ngay tầm nhìn đầu tiên.
+  + Chuẩn hóa đồng chiều cao tuyệt đối cho lưới thẻ Showcase 2 cột & 3 cột (`align-items: stretch`, `height: 100%`, `margin-top: auto`, chân giá cố định `min-height: 30px` + `tabular-nums`, tên cố định 2 dòng `height: 36px`).
+  + Tinh chỉnh Kho Rương 30 ô viền mảnh sắc nét (xóa chữ xám nhạt ở ô trống/khóa), chuyển dải thao tác nhanh Mobile thành 1 hàng vuốt ngang mượt bảo toàn bố cục 0 cuộn, và làm sáng thanh tổng hợp Tab 5 Rương & Quỹ (`T70`).
+
+## 2026-12-29 — v2.05 — ĐỢT 5 HẬU KỲ HOÀN THIỆN: LOGIN MOBILE GỌN, QUÉT ANTI-CLIPPING TOÀN CỤC & CHỐT MASTER (`BLD-20261229-S16-v2.05`)
+- Dựng `frontend/css_v2_polish_global.css` (giữ 0 byte cho cả 6 tệp CSS trước) + tinh chỉnh `js_auth_dash.js`, `js_market_pvp.js`, `js_ui_pha_b.js`, `js_parent_social.js`:
+  + Màn hình Đăng nhập Mobile (`<= 640px`): thu gọn lưới 24 Linh Vệ Sĩ sang **6 cột mảnh (`48px`)** + thẻ Khối ngang gọn `46px`, tiết kiệm ~250px cuộn dọc để thấy ngay ô nhập Mã HS & nút đăng nhập.
+  + Hình Bộ Sổ Đen: thay thẻ nền đen chữ xám `#94a3b8` bằng thẻ sáng tương phản cao (`.bb-item-row`, viền nhấn trái Đỏ/Xanh, chữ `#141210`/`#44403C`).
+  + Quét đồng bộ Võ Lâm, Cài Đặt, Phong Thần, Cẩm Nang, Bảng Phụ Huynh & 74 Modal (`min-width: 0`, `overflow-wrap: anywhere`, `tabular-nums`, tiêu đề đen mực `#141210`, chốt hồi quy `T71` khóa đủ 7 tệp CSS SHA-256).
+- Xuất song song gói vá `S16_PATCH_v2_05_DOT5_FINAL_POLISH.zip` và bản Master hoàn chỉnh `S16_v2_05_MASTER_FULL_FINAL.zip`.

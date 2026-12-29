@@ -52,28 +52,28 @@ function renderBxh5TabAndIeltsHtml_(isPrev, allStu, dc, p, vst) {
   }
 
   var bxhCol = '<div class="neo-card bxh-5tab-card' + (S16PhaBState.bxhMobOpen ? ' bxh-expanded' : '') + '">' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:2.5px dashed #111;padding-bottom:6px;margin-bottom:8px;">' +
-      '<b style="font-size:15.5px;color:#be123c;">🏆 BẢNG VÀNG VINH DANH (5 BẢNG)</b>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--ds-border);padding-bottom:7px;margin-bottom:8px;">' +
+      '<b style="font-size:15px;color:var(--ds-ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🏆 BẢNG VÀNG VINH DANH</b>' +
       '<button class="btn btn-sm" style="background:#fff;padding:4px 8px !important;font-size:11.5px !important;" data-act="openLB">XEM ĐẦY ĐỦ</button>' +
     '</div>' + tabBar + '<div style="flex:1;">' + rowsHtml + '</div></div>';
 
   var totV = vst.total || 0;
   var totalLbl = totV > 0 ? (totV + ' TỪ VỰNG') : (AppState._bankPromise ? '⏳ ĐANG NẠP KHO TỪ...' : '0 TỪ VỰNG');
   var ieltsCol = '<div class="neo-card ielts-card-pro">' +
-    '<div><div style="display:flex;align-items:center;gap:6px;border-bottom:2.5px dashed #111;padding-bottom:6px;margin-bottom:8px;">' +
+    '<div><div style="display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--ds-border);padding-bottom:7px;margin-bottom:8px;">' +
       (typeof s16ArtImg === 'function' ? s16ArtImg('ic_ielts_tower', 'ev-mini-ic', 'IELTS', '📊') : '📊') +
-      '<b style="font-size:15.5px;color:#1e3a8a;">TIẾN ĐỘ DUNG NẠP TRI THỨC IELTS</b></div>' +
-      '<div style="font-size:13.5px;font-weight:800;color:#334155;margin-bottom:7px;">Tính đến <b style="color:#dc2626;">Unit ' + AppState.maxUnit + '</b>, thầy đã truyền thụ cho bạn:</div>' +
+      '<b style="font-size:15px;color:var(--ds-ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">TIẾN ĐỘ TRI THỨC IELTS</b></div>' +
+      '<div style="font-size:13px;font-weight:800;color:var(--ds-ink-sub);margin-bottom:7px;">Tính đến <b style="color:#B91C1C;">Unit ' + AppState.maxUnit + '</b>, thầy đã truyền thụ cho bạn:</div>' +
       '<div class="ielts-total-box">' + totalLbl + '</div>' +
-      '<div class="ielts-prog-row" style="border-color:#64748b;color:#334155;"><span>🛡️ Tương đương IELTS &le; 5.0 (A1–B1)</span><b style="font-size:15px;">' + (vst.b1 || 0) + '</b></div>' +
-      '<div class="ielts-prog-row" style="border-color:#2563eb;color:#1d4ed8;"><span>📘 Tương đương IELTS 5.5–6.5 (B2)</span><b style="font-size:15px;">' + (vst.b2 || 0) + '</b></div>' +
-      '<div class="ielts-prog-row" style="border-color:#d97706;color:#b45309;"><span>👑 Tương đương IELTS &ge; 7.0+ (C Level)</span><b style="font-size:15px;">' + (vst.c || 0) + '</b></div>' +
+      '<div class="ielts-prog-row" style="color:var(--ds-ink);"><span>🛡️ IELTS &le; 5.0 (A1–B1)</span><b style="font-size:14.5px;">' + (vst.b1 || 0) + '</b></div>' +
+      '<div class="ielts-prog-row" style="border-color:#93C5FD;color:#1E40AF;"><span>📘 IELTS 5.5–6.5 (B2)</span><b style="font-size:14.5px;">' + (vst.b2 || 0) + '</b></div>' +
+      '<div class="ielts-prog-row" style="border-color:#FCD34D;color:#9A3412;"><span>👑 IELTS &ge; 7.0+ (C Level)</span><b style="font-size:14.5px;">' + (vst.c || 0) + '</b></div>' +
     '</div>' +
     '<div><div class="grid-2" style="margin-top:8px;">' +
       '<button class="btn btn-sm btn-yellow" data-act="openCefr">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_dict_b2c1', 'sub-ic-sm', 'B2-C1', '') : '') + ' B2 - C LEVEL</button>' +
       '<button class="btn btn-sm btn-blue" data-act="openPhrasal">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_dict_phrasal', 'sub-ic-sm', 'Phrasal', '') : '') + ' PHRASAL VERB</button>' +
     '</div>' +
-    '<div style="margin-top:7px;padding:6px 8px;border:2px dashed #f87171;border-radius:8px;background:#fef2f2;font-size:12.5px;font-weight:800;color:#b91c1c;text-align:center;">Học nghiêm chỉnh mỗi ngày thì toàn bộ <b>' + totV + ' từ vựng</b> này chắc chắn nằm gọn trong đầu bạn!</div></div>' +
+    '<div style="margin-top:7px;padding:6px 8px;border:1px solid var(--ds-border);border-radius:8px;background:var(--ds-recessed);font-size:12.5px;font-weight:800;color:var(--ds-ink-sub);text-align:center;">Học nghiêm chỉnh mỗi ngày thì toàn bộ <b style="color:var(--ds-ink);">' + totV + ' từ vựng</b> này chắc chắn nằm gọn trong đầu bạn!</div></div>' +
   '</div>';
 
   return '<div class="bxh-ielts-grid">' + bxhCol + ieltsCol + '</div>';
@@ -177,11 +177,11 @@ function renderChestGrid30Html_(cSt, gold, vipB) {
 function openSettingsModal_() {
   var muted = S16Local.getItem('s16_mute_sos') === '1';
   var html =
-    '<div class="set-row"><div><b style="font-size:14.5px;">⚡ Chế Độ Máy Yếu (LITE)</b><div style="font-size:12.5px;color:#475569;">Tắt hiệu ứng động cho điện thoại RAM 2GB mượt hơn.</div></div><button class="btn btn-sm ' + (AppState.liteMode ? 'btn-green' : 'btn-blue') + '" data-act="toggleLite">' + (AppState.liteMode ? 'ĐANG BẬT (TẮT)' : 'ĐANG TẮT (BẬT)') + '</button></div>' +
-    '<div class="set-row"><div><b style="font-size:14.5px;">🔔 Thông Báo Khẩn (SOS PvP)</b><div style="font-size:12.5px;color:#475569;">Tắt hoặc bật thông báo khi có bạn tương tác PvP.</div></div><button class="btn btn-sm ' + (muted ? 'btn-dark' : 'btn-green') + '" data-act="toggleSosMute">' + (muted ? 'ĐANG TẮT (BẬT LẠI)' : 'ĐANG BẬT (TẮT)') + '</button></div>' +
-    '<div class="set-row"><div><b style="font-size:14.5px;">🐞 Báo Lỗi 1 Chạm (Thợ Săn Lỗi)</b><div style="font-size:12.5px;color:#475569;">Gửi lỗi cho thầy để nhận thưởng Vàng nếu phát hiện lỗi thật.</div></div><button class="btn btn-sm btn-yellow" data-act="openBugReport">GỬI BÁO LỖI</button></div>' +
-    '<div class="set-row"><div><b style="font-size:14.5px;">🛡️ Hiến Chương Nhân Văn (10 Cam Kết)</b><div style="font-size:12.5px;color:#475569;">Xem trọn bộ 10 cam kết bảo vệ &amp; công bằng học sinh.</div></div><button class="btn btn-sm btn-green" data-act="openCharter">ĐỌC 10 CAM KẾT</button></div>' +
-    '<div class="set-row" style="background:#fef2f2;border-color:#dc2626;"><div><b style="font-size:14.5px;color:#991b1b;">🚪 Đăng Xuất Tài Khoản</b><div style="font-size:12.5px;color:#7f1d1d;">Phiên bản hiện hành: ' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</div></div><button class="btn btn-sm btn-red" data-act="logout">ĐĂNG XUẤT</button></div>';
+    '<div class="set-row"><div><div class="set-row-title">⚡ Chế Độ Máy Yếu (LITE)</div><div class="set-row-sub">Tắt hiệu ứng động cho điện thoại RAM 2GB mượt hơn.</div></div><button class="btn btn-sm ' + (AppState.liteMode ? 'btn-green' : 'btn-blue') + '" data-act="toggleLite">' + (AppState.liteMode ? 'ĐANG BẬT (TẮT)' : 'ĐANG TẮT (BẬT)') + '</button></div>' +
+    '<div class="set-row"><div><div class="set-row-title">🔔 Thông Báo Khẩn (SOS PvP)</div><div class="set-row-sub">Tắt hoặc bật thông báo khi có bạn tương tác PvP.</div></div><button class="btn btn-sm ' + (muted ? 'btn-dark' : 'btn-green') + '" data-act="toggleSosMute">' + (muted ? 'ĐANG TẮT (BẬT LẠI)' : 'ĐANG BẬT (TẮT)') + '</button></div>' +
+    '<div class="set-row"><div><div class="set-row-title">🐞 Báo Lỗi 1 Chạm (Thợ Săn Lỗi)</div><div class="set-row-sub">Gửi lỗi cho thầy để nhận thưởng Vàng nếu phát hiện lỗi thật.</div></div><button class="btn btn-sm btn-yellow" data-act="openBugReport">GỬI BÁO LỖI</button></div>' +
+    '<div class="set-row"><div><div class="set-row-title">🛡️ Hiến Chương Nhân Văn (10 Cam Kết)</div><div class="set-row-sub">Xem trọn bộ 10 cam kết bảo vệ &amp; công bằng học sinh.</div></div><button class="btn btn-sm btn-green" data-act="openCharter">ĐỌC 10 CAM KẾT</button></div>' +
+    '<div class="set-row" style="background:#FFF5F5;border-color:#FCA5A5;"><div><div class="set-row-title" style="color:#991B1B;">🚪 Đăng Xuất Tài Khoản</div><div class="set-row-sub" style="color:#7F1D1D;">Phiên bản hiện hành: <b>' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</b></div></div><button class="btn btn-sm btn-red" data-act="logout">ĐĂNG XUẤT</button></div>';
   AppUI.openModal('⚙️ CÀI ĐẶT & TIỆN ÍCH', html, '#0f172a', '#facc15', '');
 }
 

@@ -57,14 +57,14 @@ function renderDashTs10HeroHtml_(isPrev) {
 function renderTs10WeakestBannerHtml_(weakestTwo) {
   var arr = Array.isArray(weakestTwo) ? weakestTwo.slice(0, 2) : [];
   if (!arr.length) return '';
-  return '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;padding:10px 12px;">' +
-    '<div style="font-size:13.5px;font-weight:900;color:#991b1b;margin-bottom:7px;">🩺 TỰ CHẨN ĐOÁN 2 CHUYÊN ĐỀ YẾU NHẤT (ƯU TIÊN ÔN TRƯỚC)</div>' +
+  return '<div class="neo-card" style="background:#FFF5F5;border-color:#FCA5A5;padding:11px 12px;">' +
+    '<div style="font-size:13.5px;font-weight:900;color:#991B1B;margin-bottom:7px;">🩺 TỰ CHẨN ĐOÁN 2 CHUYÊN ĐỀ YẾU NHẤT (ƯU TIÊN ÔN TRƯỚC)</div>' +
     '<div class="grid-2">' + arr.map(function (w) {
       var lv = w.acc >= 80 ? 3 : (w.acc >= 60 ? 2 : 1);
       var lbl = w.total > 0 ? ('Đúng ' + w.correct + '/' + w.total + ' (' + w.acc + '%) · Sai ' + (w.wrong || 0)) : 'Chưa làm câu nào — khởi động ngay!';
-      return '<div style="background:#fff;border:2.5px solid #111;border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-        '<div><b style="font-size:13.5px;color:#0f172a;">CĐ' + escapeHtml(w.id) + ': ' + escapeHtml(w.name) + '</b><div style="font-size:12px;font-weight:800;color:#dc2626;margin-top:2px;">' + escapeHtml(lbl) + '</div></div>' +
-        '<button class="btn btn-sm btn-red" data-act="ts10Start" data-t="' + escapeHtml(w.id) + '" data-lv="' + lv + '">ÔN NGAY</button></div>';
+      return '<div style="background:#fff;border:1px solid var(--ds-border-strong);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+        '<div style="min-width:0;flex:1;"><b style="font-size:13.5px;color:var(--ds-ink);display:block;overflow-wrap:anywhere;">CĐ' + escapeHtml(w.id) + ': ' + escapeHtml(w.name) + '</b><div style="font-size:12px;font-weight:800;color:#B91C1C;margin-top:2px;">' + escapeHtml(lbl) + '</div></div>' +
+        '<button class="btn btn-sm btn-red" style="flex-shrink:0;" data-act="ts10Start" data-t="' + escapeHtml(w.id) + '" data-lv="' + lv + '">ÔN NGAY</button></div>';
     }).join('') + '</div></div>';
 }
 
@@ -77,23 +77,23 @@ function renderTs10TopicCardProHtml_(tp, st, bankTotal) {
   var badPct = Math.min(100 - okPct, Math.round((Math.min(bTot, w) * 100) / bTot));
   var accTxt = t > 0 ? (Math.round((c * 100) / t) + '%') : '0%';
 
-  return '<div class="neo-card" style="margin:0;background:#fff;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;">' +
-    '<div><div style="display:flex;justify-content:space-between;align-items:center;gap:5px;"><b style="font-size:14px;color:#0f172a;">' + tp.id + '. ' + escapeHtml(tp.name) + '</b><span class="pill" style="background:#e0f2fe;color:#0369a1;font-size:10.5px;">' + tp.exam_count + ' câu đề</span></div>' +
+  return '<div class="neo-card ts10-topic-card">' +
+    '<div><div class="ts10-topic-head"><b class="ts10-topic-name">' + tp.id + '. ' + escapeHtml(tp.name) + '</b><span class="pill" style="background:#EFF6FF;color:#1E40AF;border-color:#BFDBFE;flex-shrink:0;">' + tp.exam_count + ' câu</span></div>' +
       '<div class="ts10-pbar-wrap" title="Xanh: Đúng | Đỏ: Sai | Xám: Còn lại">' +
         '<div class="ts10-pbar-ok" style="width:' + okPct + '%;"></div>' +
         '<div class="ts10-pbar-bad" style="width:' + badPct + '%;"></div>' +
       '</div>' +
-      '<div class="ts10-stat-chips">' +
-        '<span class="ts10-sc">Đã làm: <b>' + t + '/' + bTot + '</b></span>' +
-        '<span class="ts10-sc ok">Đúng: <b>' + c + '</b> (' + accTxt + ')</span>' +
-        '<span class="ts10-sc bad">Sai: <b>' + w + '</b></span>' +
-        '<span class="ts10-sc">Còn: <b>' + rem + '</b></span>' +
-        '<span class="ts10-sc gold">Thu: <b>+' + fmtGold(gEarned) + 'V</b></span>' +
+      '<div class="ts10-stat-grid">' +
+        '<span class="ts10-sc">Làm <b>' + t + '/' + bTot + '</b></span>' +
+        '<span class="ts10-sc ok">Đúng <b>' + c + '</b> (' + accTxt + ')</span>' +
+        '<span class="ts10-sc bad">Sai <b>' + w + '</b></span>' +
+        '<span class="ts10-sc span3">Còn lại: <b>' + rem + '</b> câu</span>' +
+        '<span class="ts10-sc span3 gold">Đã thu: <b>+' + fmtGold(gEarned) + 'V</b></span>' +
       '</div></div>' +
-    '<div class="grid-3" style="gap:5px;margin-top:7px;">' +
-      '<button class="btn btn-sm btn-green" style="padding:5px 3px;font-size:11.5px !important;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="1">Lv1<br>+80V</button>' +
-      '<button class="btn btn-sm btn-blue" style="padding:5px 3px;font-size:11.5px !important;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="2">Lv2<br>+120V</button>' +
-      '<button class="btn btn-sm btn-purple" style="padding:5px 3px;font-size:11.5px !important;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="3">Lv3<br>+180V</button>' +
+    '<div class="ts10-lv-row">' +
+      '<button class="btn btn-sm btn-green ts10-lv-btn" data-act="ts10Start" data-t="' + tp.id + '" data-lv="1">Lv1 · 80V</button>' +
+      '<button class="btn btn-sm btn-blue ts10-lv-btn" data-act="ts10Start" data-t="' + tp.id + '" data-lv="2">Lv2 · 120V</button>' +
+      '<button class="btn btn-sm btn-purple ts10-lv-btn" data-act="ts10Start" data-t="' + tp.id + '" data-lv="3">Lv3 · 180V</button>' +
     '</div></div>';
 }
 
@@ -105,8 +105,8 @@ function renderTs10FormulaFeedbackHtml_(q, s, isMcq) {
     if (q.pos_formula || q.formula) blocks.push('<div class="ts10-fbox f-pos"><b>2. CÔNG THỨC VỊ TRÍ TỪ LOẠI:</b> ' + escapeHtml(q.pos_formula || q.formula) + '</div>');
     if (q.morph_formula) blocks.push('<div class="ts10-fbox f-morph"><b>3. CÔNG THỨC CẤU TẠO TỪ:</b> ' + escapeHtml(q.morph_formula) + '</div>');
     if (q.word_family) {
-      var wfPills = String(q.word_family).split('|').map(function (x) { return '<span class="pill" style="background:#f3e8ff;color:#581c87;margin:2px;">' + escapeHtml(x.trim()) + '</span>'; }).join('');
-      blocks.push('<div class="ts10-fbox f-fam"><b>4. HỌ TỪ (WORD FAMILY):</b><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:3px;">' + wfPills + '</div></div>');
+      var wfPills = String(q.word_family).split('|').map(function (x) { return '<span class="ts10-formula-chip wf">' + escapeHtml(x.trim()) + '</span>'; }).join('');
+      blocks.push('<div class="ts10-fbox f-fam"><b>4. HỌ TỪ (WORD FAMILY):</b><div class="ts10-chip-wrap">' + wfPills + '</div></div>');
     }
     if (q.explain_vi && !q.pos_formula) blocks.push('<div class="ts10-fbox"><b>💡 Giải thích:</b> ' + escapeHtml(q.explain_vi) + '</div>');
     if (q.mirror_drill && q.mirror_drill.q) {
@@ -118,9 +118,9 @@ function renderTs10FormulaFeedbackHtml_(q, s, isMcq) {
       var spHtml = q.split_words.map(function (sw, i) {
         var isA = String(q.answer).toUpperCase() === lts[i];
         var ipaS = (Array.isArray(q.ipa) && q.ipa[i]) ? (' ' + q.ipa[i]) : '';
-        return '<span class="pill" style="background:' + (isA ? '#dcfce7;color:#14532d;border-color:#16a34a;' : '#fff;color:#0f172a;') + 'margin:2px;"><b>' + lts[i] + '.</b> ' + escapeHtml(sw + ipaS) + '</span>';
+        return '<span class="ts10-formula-chip' + (isA ? ' hit' : '') + '"><b>' + lts[i] + '.</b> ' + escapeHtml(sw + ipaS) + '</span>';
       }).join('');
-      blocks.push('<div class="ts10-fbox f-cue"><b>TÁCH ÂM / DẤU + &amp; IPA:</b><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">' + spHtml + '</div></div>');
+      blocks.push('<div class="ts10-fbox f-cue"><b>TÁCH ÂM / DẤU + &amp; IPA:</b><div class="ts10-chip-wrap">' + spHtml + '</div></div>');
     }
     if (q.formula) blocks.push('<div class="ts10-fbox f-pos"><b>📐 Công thức:</b> ' + escapeHtml(q.formula) + '</div>');
     if (q.physical_note || q.explain_vi) blocks.push('<div class="ts10-fbox f-morph"><b>🔊 Bản chất vật lý &amp; Lý do:</b> ' + escapeHtml(q.physical_note || q.explain_vi) + '</div>');

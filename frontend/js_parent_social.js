@@ -55,9 +55,9 @@ function openVocabDictModal(mode) {
 async function openLeaderboardModal(tabName) {
   var tab = tabName || 'bxh';
   var dc = AppState.dashboardCache || {}, isPv = typeof isStudentPreviewMode === 'function' && isStudentPreviewMode();
-  var bar = '<div class="grid-2" style="margin-bottom:10px;">' +
-    '<button class="btn btn-sm ' + (tab === 'bxh' ? 'btn-yellow' : 'btn-dark') + '" data-act="lbTab" data-tab="bxh">🏆 4 BẢNG PHONG THẦN</button>' +
-    '<button class="btn btn-sm ' + (tab === 'social' ? 'btn-blue' : 'btn-dark') + '" data-act="lbTab" data-tab="social">🗞️ THỊ PHI &amp; HUYỀN ÁN</button></div>';
+  var bar = '<div class="grid-2" style="margin-bottom:9px;">' +
+    '<button class="btn btn-sm ' + (tab === 'bxh' ? 'btn-dark' : '') + '" style="' + (tab === 'bxh' ? '' : 'background:#fff;color:var(--ds-ink);') + '" data-act="lbTab" data-tab="bxh">🏆 4 BẢNG PHONG THẦN</button>' +
+    '<button class="btn btn-sm ' + (tab === 'social' ? 'btn-dark' : '') + '" style="' + (tab === 'social' ? '' : 'background:#fff;color:var(--ds-ink);') + '" data-act="lbTab" data-tab="social">🗞️ THỊ PHI &amp; HUYỀN ÁN</button></div>';
   var body = '';
   if (tab === 'social') {
     if (!AppState.globalContent) { try { var r = await ApiClient.get('getGlobalContent', {}); if (r && r.status === 'ok') AppState.globalContent = r; } catch (e) {} }
@@ -68,9 +68,9 @@ async function openLeaderboardModal(tabName) {
     body = '<div class="neo-card" style="background:#fef9c3;border-color:#d97706;text-align:center;font-size:13.5px;font-weight:800;color:#9a3412;">🔒 4 Bảng Phong Thần (Học Bá · Bộ Não 10đ · Kiên Trì · Chữa Lành) sẽ mở công khai vào ngày Khai Trương!<br><span style="font-size:12px;color:#475569;">Bạn có thể bấm Tab <b>🗞️ THỊ PHI &amp; HUYỀN ÁN</b> ở trên để đọc cốt truyện Hoàng Cung nhé!</span></div>';
   } else {
     var sec = function (imgN, title, arr, fmt) {
-      return '<div class="neo-card"><div style="display:flex;align-items:center;gap:7px;margin-bottom:4px;">' + (typeof s16ArtImg === 'function' ? s16ArtImg(imgN, 'bxh-med-ic', title, '🏆') : '') + '<b style="color:var(--blue);">' + title + '</b></div>' + ((arr && arr.length) ? arr.map(function (u, i) {
-        return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px dashed #cbd5e1;font-size:12px;font-weight:800;"><span>#' + (i + 1) + ' ' + escapeHtml(u.name) + '</span><span style="color:var(--red);">' + escapeHtml(fmt(u)) + '</span></div>';
-      }).join('') : '<div style="font-size:12px;color:var(--muted);margin-top:4px;">Chưa có dữ liệu.</div>') + '</div>';
+      return '<div class="neo-card"><div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;">' + (typeof s16ArtImg === 'function' ? s16ArtImg(imgN, 'bxh-med-ic', title, '🏆') : '') + '<b style="color:var(--ds-ink);font-size:14px;">' + title + '</b></div>' + ((arr && arr.length) ? arr.map(function (u, i) {
+        return '<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed var(--ds-border);font-size:13.5px;font-weight:800;color:var(--ds-ink);"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">#' + (i + 1) + ' ' + escapeHtml(u.name) + '</span><span style="color:#B91C1C;flex-shrink:0;font-variant-numeric:tabular-nums;">' + escapeHtml(fmt(u)) + '</span></div>';
+      }).join('') : '<div style="font-size:13px;color:var(--ds-ink-sub);margin-top:4px;">Chưa có dữ liệu.</div>') + '</div>';
     };
     body = sec('bxh_1_hocba', '1. HỌC BÁ HOÀNG GIA (TỔNG ĐIỂM L1)', dc.bxh1, function (u) { return u.l1Sum + 'đ'; }) +
       sec('bxh_2_bonao', '2. BỘ NÃO HOÀN MỸ (SỐ BÀI 10Đ)', dc.bxh2, function (u) { return u.perfCnt + ' bài 10đ'; }) +

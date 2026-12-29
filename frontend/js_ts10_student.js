@@ -77,10 +77,10 @@ function renderTs10HubHtml_() {
   var misHtml = '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;">' +
     '<div style="font-weight:900;font-size:13.5px;color:#9a3412;margin-bottom:7px;">⚡ 3 NHIỆM VỤ THÍCH ỨNG HÔM NAY (ƯU TIÊN CHUYÊN ĐỀ YẾU NHẤT)</div>' +
     '<div class="grid-3">' + ((sv.missions || []).map(function (m) {
-      return '<div class="neo-card" style="margin:0;background:' + (m.doneToday ? '#f0fdf4;border-color:#16a34a;' : '#fff;border-color:#111;') + 'padding:9px;display:flex;flex-direction:column;justify-content:space-between;">' +
-        '<div><div style="display:flex;justify-content:space-between;gap:4px;"><span class="pill" style="background:#111;color:#facc15;">NV ' + m.slot + ' · Lv' + m.level + '</span>' + (m.doneToday ? '<span class="pill" style="background:#16a34a;color:#fff;">✓ XONG</span>' : '') + '</div>' +
-        '<div style="font-weight:900;font-size:13px;margin:5px 0 3px 0;color:#0f172a;">CĐ' + escapeHtml(m.topic) + ': ' + escapeHtml(m.topicName) + '</div>' +
-        '<div style="font-size:11.5px;font-weight:700;color:#475569;">' + escapeHtml(m.reason) + '</div></div>' +
+      return '<div class="neo-card" style="margin:0;background:' + (m.doneToday ? '#F0FDF4;border-color:#86EFAC;' : '#fff;') + 'padding:10px;display:flex;flex-direction:column;justify-content:space-between;height:100%;">' +
+        '<div><div style="display:flex;justify-content:space-between;gap:4px;"><span class="pill" style="background:#141210;color:#FACC15;">NV ' + m.slot + ' · Lv' + m.level + '</span>' + (m.doneToday ? '<span class="pill" style="background:#15803D;color:#fff;">✓ XONG</span>' : '') + '</div>' +
+        '<div style="font-weight:900;font-size:13.5px;margin:6px 0 3px 0;color:var(--ds-ink);">CĐ' + escapeHtml(m.topic) + ': ' + escapeHtml(m.topicName) + '</div>' +
+        '<div style="font-size:12.5px;font-weight:700;color:var(--ds-ink-sub);line-height:1.4;">' + escapeHtml(m.reason) + '</div></div>' +
         '<button class="btn btn-sm btn-red" style="width:100%;margin-top:8px;" data-act="ts10Start" data-t="' + escapeHtml(m.topic) + '" data-lv="' + m.level + '">⚡ LUYỆN NGAY</button></div>';
     }).join('') || '<div style="font-size:12.5px;color:var(--muted);">Đang tải 3 nhiệm vụ thích ứng...</div>') + '</div></div>';
 
@@ -110,9 +110,9 @@ function renderTs10PlayHtml_() {
   var hasPass = !!q.passage, isMcq = Array.isArray(q.options) && q.options.length > 0;
   var letters = ['A', 'B', 'C', 'D'];
 
-  var crumbPlay = typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'ts10GoDashSafe' }, { lbl: '🎯 TS10', act: 'ts10BackHub' }, { lbl: 'CĐ' + s.topic + ' · Lv' + s.level + ' (Câu ' + (s.idx + 1) + '/' + s.items.length + ')' }]) : '';
+  var crumbPlay = typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'ts10GoDashSafe' }, { lbl: '🎯 TS10', act: 'ts10BackHub' }, { lbl: 'CĐ' + s.topic + ' · Lv' + s.level + ' (Câu ' + (s.idx + 1) + '/' + s.items.length + ')' }], 'ts10-play-crumb') : '';
   var mobNav = typeof renderTs10NavMobileBarHtml_ === 'function' ? renderTs10NavMobileBarHtml_(s) : '';
-  var topRow = crumbPlay + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px solid var(--ds-border-strong);">' +
+  var topRow = crumbPlay + '<div class="ts10-play-toprow">' +
     '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="btn btn-sm" style="background:#fff;" data-act="ts10BackHub">← QUAY LẠI TS10</button>' +
     (s.idx > 0 ? '<button class="btn btn-sm" style="background:#fff;" data-act="ts10JumpQ" data-idx="' + (s.idx - 1) + '">← Câu ' + s.idx + '</button>' : '') + '</div>' +
     '<span class="pill" style="background:#111;color:#facc15;">CĐ' + escapeHtml(s.topic) + ': ' + escapeHtml(s.topicName) + ' · Lv' + s.level + '</span>' +
@@ -134,14 +134,14 @@ function renderTs10PlayHtml_() {
   '</div>') : '';
 
   var signBox = q.sign_text ? ('<div class="ts10-sign-box">⚠️ ' + escapeHtml(q.sign_text) + '</div>') : '';
-  var promptHtml = '<div style="font-size:15.5px;font-weight:900;color:#0f172a;line-height:1.5;margin-bottom:10px;">' + escapeHtml(q.prompt).replace(/&lt;u&gt;/g, '<u style="color:#dc2626;text-decoration-thickness:2.5px;">').replace(/&lt;\/u&gt;/g, '</u>').replace(/\n/g, '<br>') + '</div>';
+  var promptHtml = '<div class="ts10-prompt-txt">' + escapeHtml(q.prompt).replace(/&lt;u&gt;/g, '<u style="color:#B91C1C;text-decoration-thickness:2.5px;">').replace(/&lt;\/u&gt;/g, '</u>').replace(/\n/g, '<br>') + '</div>';
 
   var ansArea = '';
   if (isMcq) {
     ansArea = q.options.map(function (opt, i) {
       var lt = letters[i] || String(i + 1), isAns = String(q.answer).toUpperCase() === lt, isPicked = s.picked === lt;
       var cls = !s.checked ? '' : (isAns ? 'ts10-opt-ok' : (isPicked ? 'ts10-opt-bad' : ''));
-      var ipaTag = (s.checked && Array.isArray(q.ipa) && q.ipa[i]) ? (' <span class="pill" style="background:#fef08a;color:#9a3412;font-size:11px;">' + escapeHtml(q.ipa[i]) + '</span>') : '';
+      var ipaTag = (s.checked && Array.isArray(q.ipa) && q.ipa[i]) ? (' <span class="ts10-ipa-inline">' + escapeHtml(q.ipa[i]) + '</span>') : '';
       return '<button type="button" class="ts10-opt-btn ' + cls + '" ' + (s.checked ? 'disabled' : ('data-act="ts10PickOpt" data-lt="' + lt + '"')) + '><b>' + lt + '.</b> <span>' + escapeHtml(opt) + ipaTag + '</span></button>';
     }).join('');
   } else {
@@ -161,12 +161,12 @@ function renderTs10PlayHtml_() {
     fbHtml = '<div class="neo-card" style="margin-top:10px;background:' + (s.isRight ? '#f0fdf4;border-color:#16a34a;' : '#fef2f2;border-color:#dc2626;') + '">' +
       '<div style="font-size:15px;font-weight:900;color:' + (s.isRight ? '#15803d' : '#b91c1c') + ';margin-bottom:5px;">' + (s.isRight ? '✅ CHÍNH XÁC TUYỆT VỜI!' : ('❌ CHƯA ĐÚNG — Đáp án chuẩn: ' + escapeHtml(q.answer))) + '</div>' +
       (typeof renderTs10FormulaFeedbackHtml_ === 'function' ? renderTs10FormulaFeedbackHtml_(q, s, isMcq) : ((q.formula ? ('<div>📐 <b>Công thức:</b> ' + escapeHtml(q.formula) + '</div>') : '') + (q.explain_vi ? ('<div>💡 ' + escapeHtml(q.explain_vi) + '</div>') : ''))) +
-      (q.trap_note ? ('<div style="background:#fef08a;border:2px solid #dc2626;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:900;color:#991b1b;margin-top:5px;">⚡ BẪY SỞ GD: ' + escapeHtml(q.trap_note) + '</div>') : '') +
+      (q.trap_note ? ('<div class="ts10-trap-box">⚡ BẪY SỞ GD: ' + escapeHtml(q.trap_note) + '</div>') : '') +
       paraHtml +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">' +
-        '<button class="btn btn-sm ' + (savedM ? 'btn-disabled' : 'btn-purple') + '" ' + (savedM ? 'disabled' : 'data-act="ts10SaveMem"') + '>' + (savedM ? '❤️ ĐÃ LƯU KÝ ỨC' : '❤️ LƯU VÀO KÝ ỨC') + '</button>' +
+      '<div class="ts10-fb-acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">' +
+        '<button class="btn btn-sm ' + (savedM ? 'btn-disabled' : 'btn-purple') + '" ' + (savedM ? 'disabled' : 'data-act="ts10SaveMem"') + '>' + (savedM ? '❤️ ĐÃ LƯU' : '❤️ LƯU KÝ ỨC') + '</button>' +
         (spkWord ? '<button class="btn btn-sm btn-yellow" data-act="speakText" data-txt="' + escapeHtml(spkWord) + '" data-acc="UK">🇬🇧 UK</button><button class="btn btn-sm btn-blue" data-act="speakText" data-txt="' + escapeHtml(spkWord) + '" data-acc="US">🇺🇸 US</button>' : '') +
-        '<button class="btn btn-sm btn-green" style="flex:1;" data-act="ts10Next">' + (s.idx + 1 < s.items.length ? 'CÂU TIẾP THEO →' : '🏁 NỘP CỤM &amp; NHẬN VÀNG') + '</button>' +
+        '<button class="btn btn-sm btn-green ts10-next-btn" style="flex:1;" data-act="ts10Next">' + (s.idx + 1 < s.items.length ? 'CÂU TIẾP THEO →' : '🏁 NỘP CỤM &amp; NHẬN VÀNG') + '</button>' +
       '</div></div>';
   }
 
@@ -190,7 +190,7 @@ function renderTs10Screen(root) {
   var inner = Ts10State.loading ? '<div class="neo-card" style="text-align:center;padding:28px;font-weight:900;">⏳ Đang tải kho chuyên đề TS10 TP.HCM 2027...</div>'
     : (Ts10State.view === 'play' ? renderTs10PlayHtml_() : (Ts10State.view === 'result' ? renderTs10ResultHtml_() : renderTs10HubHtml_()));
   root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_('<span class="pill" style="background:#dc2626;color:#fef08a;">🎯 TS10 TP.HCM 2027</span>') +
-    '<div class="royal-body" style="background:#FFF8E6;">' + inner + '</div></div>';
+    '<div class="royal-body" style="background:var(--ds-canvas);">' + inner + '</div></div>';
   if (Ts10State.view === 'play' && Ts10State.session && Ts10State.session.checked) {
     setTimeout(function () { var mk = document.getElementById('s16Ts10EvMark'); if (mk && mk.scrollIntoView) mk.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
   }

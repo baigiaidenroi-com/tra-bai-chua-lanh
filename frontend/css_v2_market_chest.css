@@ -1,241 +1,257 @@
 /* =========================================================================
-   FILE: css_v2_market_chest.css | S16 v1.03 (DOT 3: SMART MARKET + PC SPLIT-VIEW + MOBILE 2-COL SHOWCASE)
+   FILE: css_v2_market_chest.css | S16 v2.04 (DOT 4: ULTRA-SLEEK MARKET, BALO & 30-SLOT CHEST PRO)
+   Compact <=82px Tab+Search+Filter chrome on Mobile, Equal-Height 2-Col Showcase Cards,
+   Hairline 1px Borders, Tabular Prices, Crisp 30-Slot Chest Grid & Single-Row Quick Strip.
    ========================================================================= */
 
-/* Widen Modal cleanly on PC when hosting Split-View Market/Showcase */
-.modal-box:has(.mkt-split-shell) {
+.modal-box:has(.mkt-split-shell),
+.modal-box:has(.chest-split-shell) {
   max-width: min(96vw, 1080px) !important;
 }
 
-/* 1. SMART SEARCH + SORT + QUICK FILTER TOOLBAR */
+/* 1. ULTRA-SLEEK MARKET TABS + UTILITY STRIP + SMART BAR (<=82PX TOTAL ON MOBILE!) */
+.mkt-tabs-5 {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 7px;
+}
+.mkt-tabs-5 .btn {
+  min-height: 32px !important; padding: 4px 6px !important; font-size: 12px !important;
+  border-radius: 8px !important;
+}
+.mkt-util-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  margin-bottom: 6px; flex-wrap: nowrap;
+}
+.mkt-util-row .btn {
+  min-height: 30px !important; padding: 3px 9px !important; font-size: 12px !important;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis;
+}
+
 .mkt-smart-bar {
-  display: flex; flex-direction: column; gap: 8px;
-  background: var(--ds-recessed); border: 1.5px solid var(--ds-border);
-  border-radius: var(--ds-radius-md); padding: 9px 10px; margin-bottom: 10px;
+  display: flex; flex-direction: column; gap: 5px;
+  background: var(--ds-recessed); border: 1px solid var(--ds-border);
+  border-radius: 10px; padding: 6px 8px; margin-bottom: 8px;
 }
 .mkt-search-row {
-  display: grid; grid-template-columns: minmax(0, 1fr) 172px; gap: 8px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) 152px; gap: 6px; align-items: center;
 }
-.mkt-search-wrap { position: relative; display: flex; align-items: center; }
+.mkt-search-wrap { position: relative; display: flex; align-items: center; min-width: 0; }
 .mkt-search-inp {
-  width: 100%; padding: 8px 34px 8px 12px !important; border-radius: 10px !important;
-  border: 1.5px solid var(--ds-border-strong) !important; background: #fff !important;
-  font-size: 15px; font-weight: 700; min-height: 40px;
+  width: 100%; height: 34px; min-height: 34px !important;
+  padding: 4px 28px 4px 10px !important; border-radius: 8px !important;
+  border: 1px solid var(--ds-border-strong) !important; background: #fff !important;
+  color: var(--ds-ink) !important; font-size: 14px; font-weight: 700;
 }
 .mkt-search-clr {
-  position: absolute; right: 6px; width: 28px; height: 28px; border-radius: 50%;
-  border: none; background: #e2e8f0; color: #334155; font-size: 13px; font-weight: 900;
+  position: absolute; right: 5px; width: 22px; height: 22px; border-radius: 50%;
+  border: none; background: #E7E2D8; color: var(--ds-ink); font-size: 11px; font-weight: 900;
   cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
 .mkt-sort-sel {
-  width: 100%; padding: 8px 10px; border-radius: 10px;
-  border: 1.5px solid var(--ds-border-strong); background: #fff; color: var(--ds-ink);
-  font-size: 13.5px; font-weight: 800; min-height: 40px; cursor: pointer;
+  width: 100%; height: 34px; min-height: 34px !important; padding: 4px 8px; border-radius: 8px;
+  border: 1px solid var(--ds-border-strong); background: #fff; color: var(--ds-ink);
+  font-size: 12.5px; font-weight: 800; cursor: pointer; min-width: 0;
 }
 .mkt-filter-row {
-  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+  display: flex; align-items: center; gap: 5px; overflow-x: auto; padding-bottom: 1px;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .mkt-filter-row::-webkit-scrollbar { display: none; }
 .mkt-chip {
-  flex-shrink: 0; border: 1.5px solid var(--ds-border-strong); background: #fff; color: var(--ds-ink);
-  border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 800;
-  cursor: pointer; white-space: nowrap; transition: background 0.1s ease, border-color 0.1s ease;
+  flex-shrink: 0; min-height: 28px; display: inline-flex; align-items: center;
+  border: 1px solid var(--ds-border-strong); background: #fff; color: var(--ds-ink-sub);
+  border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 800;
+  cursor: pointer; white-space: nowrap; transition: background 0.1s ease, color 0.1s ease;
 }
-.mkt-chip.active {
-  background: #1C1917; color: #FACC15; border-color: #1C1917;
-}
+.mkt-chip.active { background: #141210; color: #FACC15; border-color: #141210; }
 
-/* 2. PC SPLIT-VIEW MASTER-DETAIL (LEFT GRID 62% | RIGHT LIVE INSPECTOR 38%) */
+/* 2. PC SPLIT-VIEW MASTER-DETAIL & STRICT EQUAL-HEIGHT SHOWCASE GRID */
 .mkt-split-shell {
-  display: grid; grid-template-columns: minmax(0, 1.58fr) 338px; gap: 14px; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1.58fr) 338px; gap: 12px; align-items: start;
 }
 .mkt-showcase-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; align-items: stretch;
 }
-
-/* 3. PROGRESSIVE DISCLOSURE SHOWCASE CARD (ARTWORK FIRST!) */
 .mkt-sc-card {
-  position: relative; display: flex; flex-direction: column; justify-content: space-between;
-  border-radius: var(--ds-radius-md); padding: 10px 9px 9px 9px;
-  cursor: pointer; user-select: none; overflow: hidden;
-  transition: transform 0.12s ease, box-shadow 0.14s ease, border-color 0.12s ease;
+  position: relative; display: flex; flex-direction: column; height: 100%; min-width: 0;
+  border-radius: var(--ds-radius-md); padding: 8px 9px; cursor: pointer; user-select: none;
+  overflow: hidden; transition: transform 0.12s ease, box-shadow 0.14s ease;
 }
 .mkt-sc-card.sel {
-  box-shadow: 0 0 0 2.5px #1D4ED8, 0 8px 20px rgba(29, 78, 216, 0.18) !important;
-  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px var(--ds-accent-blue), 0 6px 16px rgba(30, 64, 175, 0.16) !important;
+  transform: translateY(-1px);
 }
 @media (hover: hover) {
-  .mkt-sc-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(28, 25, 23, 0.12); }
+  .mkt-sc-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(20, 18, 16, 0.10); }
 }
 .mkt-sc-top {
   display: flex; justify-content: space-between; align-items: center; gap: 4px;
-  min-height: 22px; margin-bottom: 4px;
+  min-height: 20px; margin-bottom: 4px;
 }
 .mkt-sc-tag {
   display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 6px;
-  font-size: 10.5px; font-weight: 900; line-height: 1.3; white-space: nowrap;
+  font-size: 10px; font-weight: 900; line-height: 1.3; white-space: nowrap; flex-shrink: 0;
 }
-.mkt-sc-tag.sale { background: #DC2626; color: #FEF08A; }
+.mkt-sc-tag.sale { background: #B91C1C; color: #FEF08A; }
 .mkt-sc-tag.qty { background: #15803D; color: #fff; }
-.mkt-sc-tag.lock { background: #475569; color: #fff; }
+.mkt-sc-tag.lock { background: #44403C; color: #fff; }
 
 .mkt-sc-art {
   display: flex; align-items: center; justify-content: center;
-  height: 92px; margin: 2px 0 6px 0; position: relative;
+  height: 86px; margin: 2px 0 6px 0; position: relative;
 }
 .mkt-sc-img {
-  width: 86px !important; height: 86px !important; object-fit: contain;
+  width: 82px !important; height: 82px !important; object-fit: contain;
   background: transparent !important; border: none !important; padding: 0 !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.24));
-  transition: transform 0.16s ease;
+  box-shadow: none !important; filter: drop-shadow(0 4px 6px rgba(20, 18, 16, 0.22));
+  transition: transform 0.14s ease;
 }
 .mkt-sc-card:hover .mkt-sc-img { transform: scale(1.06); }
 
 .mkt-sc-name {
   font-size: 13.5px; font-weight: 900; color: var(--ds-ink); line-height: 1.32;
-  text-align: center; min-height: 36px; margin-bottom: 7px;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  text-align: center; height: 36px; margin-bottom: 6px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
 }
 .mkt-sc-foot {
-  display: flex; justify-content: space-between; align-items: center; gap: 5px;
-  padding-top: 7px; border-top: 1px dashed rgba(28, 25, 23, 0.15);
+  margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 5px;
+  padding-top: 6px; border-top: 1px dashed rgba(20, 18, 16, 0.14); min-height: 36px;
 }
 .mkt-sc-price {
-  font-size: 13px; font-weight: 900; color: #B45309; line-height: 1.2;
-  display: flex; flex-direction: column; min-width: 0;
+  font-size: 13px; font-weight: 900; color: #9A3412; line-height: 1.15;
+  display: flex; flex-direction: column; justify-content: center; min-height: 30px; min-width: 0;
+  white-space: nowrap; font-variant-numeric: tabular-nums;
 }
-.mkt-sc-price del { font-size: 10.5px; color: #94a3b8; font-weight: 700; }
+.mkt-sc-price del { font-size: 10.5px; color: #78716C; font-weight: 700; }
 .mkt-qbuy-btn {
-  padding: 5px 9px !important; font-size: 11.5px !important; min-height: 32px !important;
-  flex-shrink: 0; white-space: nowrap;
+  padding: 4px 9px !important; font-size: 12px !important;
+  min-height: 30px !important; height: 30px !important; flex-shrink: 0; white-space: nowrap;
+}
+.balo-qty-pill {
+  position: absolute; right: 4px; bottom: 2px;
+  background: #141210; color: #FACC15; border: 1.5px solid #fff;
+  border-radius: 7px; padding: 0 6px; font-size: 11.5px; font-weight: 900;
+  font-variant-numeric: tabular-nums;
 }
 
-/* 4. PC LIVE INSPECTOR PANEL (STICKY RIGHT SHOWCASE) */
-.mkt-inspector-panel {
-  position: sticky; top: 0; border-radius: var(--ds-radius-lg);
-  background: var(--ds-surface); border: 2px solid var(--ds-border-strong);
-  box-shadow: var(--ds-shadow-md); padding: 14px; display: flex; flex-direction: column; gap: 10px;
-}
-.mkt-insp-stage {
-  border-radius: var(--ds-radius-md); padding: 14px 12px; text-align: center;
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-}
-.mkt-insp-hero-img {
-  width: 136px !important; height: 136px !important; object-fit: contain;
-  background: transparent !important; border: none !important; padding: 0 !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.28));
-}
-.mkt-insp-title { font-size: 17px; font-weight: 900; color: var(--ds-ink); line-height: 1.25; }
-.mkt-insp-desc {
-  font-size: 13.5px; font-weight: 700; color: #334155; line-height: 1.5;
-  background: var(--ds-recessed); border-radius: 10px; padding: 9px 11px;
-}
-.mkt-insp-meta { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-.mkt-insp-price-row {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding: 8px 11px; background: #FFFBEB; border: 1.5px solid rgba(217, 119, 6, 0.35);
-  border-radius: 10px; font-size: 14px; font-weight: 900;
-}
-.mkt-insp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.mkt-insp-cta { width: 100%; padding: 12px !important; font-size: 15px !important; min-height: 46px; }
-
-/* Mobile Showcase Sheet Artwork */
-.mkt-sheet-hero-img {
-  width: 128px !important; height: 128px !important; object-fit: contain;
-  background: transparent !important; border: none !important; padding: 0 !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 7px 12px rgba(15, 23, 42, 0.28));
-}
-
-@keyframes s16BuyPop {
-  0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.55); }
-  70% { box-shadow: 0 0 0 10px rgba(21, 128, 61, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
-}
-.mkt-buy-flash { animation: s16BuyPop 0.65s ease-out; }
-body.lite-mode .mkt-buy-flash { animation: none !important; }
-
-/* 5. RESPONSIVE BREAKPOINTS (TABLET & MOBILE 360px-430px) */
-@media (max-width: 1040px) {
-  .mkt-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 899px) {
-  .mkt-split-shell { grid-template-columns: 1fr; }
-  .mkt-inspector-panel { display: none; }
-  .mkt-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .mkt-sc-card { padding: 9px 8px 8px 8px; }
-  .mkt-sc-art { height: 86px; }
-  .mkt-sc-img { width: 80px !important; height: 80px !important; }
-  .mkt-sc-name { font-size: 13.5px; min-height: 36px; }
-  .mkt-qbuy-btn { min-height: 38px !important; padding: 5px 10px !important; }
-}
-@media (max-width: 640px) {
-  .mkt-tabs-5 {
-    display: flex !important; overflow-x: auto; gap: 6px; padding-bottom: 4px;
-    scroll-snap-type: x mandatory; scrollbar-width: none;
-  }
-  .mkt-tabs-5::-webkit-scrollbar { display: none; }
-  .mkt-tabs-5 .btn { flex-shrink: 0; scroll-snap-align: start; padding: 8px 12px !important; }
-  .mkt-search-row { grid-template-columns: 1fr; gap: 6px; }
-  .mkt-chip { min-height: 38px; display: inline-flex; align-items: center; }
-}
-
-/* DOT 4 (v1.04): BALO SMART SHOWCASE + CHEST 30-SLOT PC SPLIT-VIEW & MOBILE 0-SCROLL */
-.modal-box:has(.chest-split-shell) {
-  max-width: min(96vw, 1080px) !important;
-}
-.chest-split-shell {
-  display: grid; grid-template-columns: minmax(0, 1.38fr) 338px; gap: 14px; align-items: start;
-}
-.chest-insp-panel {
-  position: sticky; top: 0; border-radius: var(--ds-radius-lg);
-  background: var(--ds-surface); border: 2px solid var(--ds-border-strong);
+/* 3. PC LIVE INSPECTOR PANEL (MARKET & BALO) */
+.mkt-inspector-panel, .chest-insp-panel {
+  position: sticky; top: 0; border-radius: var(--ds-radius-md);
+  background: var(--ds-surface); border: 1.5px solid var(--ds-border-strong);
   box-shadow: var(--ds-shadow-md); padding: 13px; display: flex; flex-direction: column; gap: 9px;
 }
-.chest-insp-stage {
-  border-radius: var(--ds-radius-md); padding: 11px 10px; text-align: center;
+.mkt-insp-stage, .chest-insp-stage {
+  border-radius: 11px; padding: 12px 10px; text-align: center;
   display: flex; flex-direction: column; align-items: center; gap: 5px;
 }
-.chest-insp-img {
-  width: 108px !important; height: 108px !important; object-fit: contain;
-  background: transparent !important; border: none !important;
-  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.28));
+.mkt-insp-hero-img {
+  width: 132px !important; height: 132px !important; object-fit: contain;
+  background: transparent !important; border: none !important; padding: 0 !important;
+  box-shadow: none !important; filter: drop-shadow(0 7px 12px rgba(20, 18, 16, 0.25));
 }
+.mkt-sheet-hero-img {
+  width: 122px !important; height: 122px !important; object-fit: contain;
+  background: transparent !important; border: none !important; padding: 0 !important;
+  box-shadow: none !important; filter: drop-shadow(0 6px 10px rgba(20, 18, 16, 0.25));
+}
+.mkt-insp-title { font-size: 16.5px; font-weight: 900; color: var(--ds-ink); line-height: 1.25; }
+.mkt-insp-desc {
+  font-size: 13.5px; font-weight: 700; color: var(--ds-ink-sub); line-height: 1.5;
+  background: var(--ds-recessed); border: 1px solid var(--ds-border); border-radius: 9px; padding: 8px 10px;
+}
+.mkt-insp-meta { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.mkt-insp-price-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 7px 10px; background: #FFFBEB; border: 1px solid #FCD34D;
+  border-radius: 9px; font-size: 14px; font-weight: 900; color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+}
+.mkt-insp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mkt-insp-cta { width: 100%; padding: 10px !important; font-size: 14.5px !important; min-height: 42px !important; }
+
+/* 4. SLEEK BALO TABS & CRISP 30-SLOT CHEST VAULT (0 SCROLL MOBILE!) */
+.vltk-tabs { gap: 6px !important; margin-bottom: 7px !important; }
+.vltk-tabs .btn { min-height: 34px !important; padding: 5px 8px !important; font-size: 12.5px !important; }
+.chest-split-shell {
+  display: grid; grid-template-columns: minmax(0, 1.38fr) 338px; gap: 12px; align-items: start;
+}
+.cg-top-bar {
+  background: var(--ds-recessed) !important; border: 1px solid var(--ds-border) !important;
+  border-radius: 10px !important; padding: 6px 9px !important; margin-bottom: 7px !important; gap: 6px !important;
+}
+.chest-grid-30 {
+  background: var(--ds-surface) !important; border: 1px solid var(--ds-border-strong) !important;
+  border-radius: 11px !important; box-shadow: var(--ds-shadow-sm) !important;
+  padding: 7px !important; gap: 5px !important; margin-bottom: 7px !important;
+}
+.cg-slot {
+  height: 56px; border-radius: 8px !important; border-width: 1.5px !important;
+}
+.cg-slot.empty { background: #FFFFFF !important; border: 1px dashed #CBD5E1 !important; color: #57534E !important; font-size: 10.5px; }
+.cg-slot.locked { background: #EFECE4 !important; border: 1px dashed #A8A29E !important; color: #44403C !important; font-size: 10.5px; }
+.cg-slot.locked-vip { background: #F5F3FF !important; border: 1px dashed #A78BFA !important; color: #5B21B6 !important; font-size: 10px; }
+.cg-slot.sel { box-shadow: 0 0 0 2px var(--ds-accent-blue) !important; transform: translateY(-1px); }
+.chest-insp-img { width: 104px !important; height: 104px !important; object-fit: contain; background: transparent !important; border: none !important; filter: drop-shadow(0 5px 9px rgba(20, 18, 16, 0.25)); }
 .chest-prob-mini {
-  background: var(--ds-recessed); border: 1.5px solid var(--ds-border);
-  border-radius: 10px; padding: 8px 9px; display: flex; flex-direction: column; gap: 5px;
+  background: var(--ds-recessed); border: 1px solid var(--ds-border);
+  border-radius: 9px; padding: 8px 9px; display: flex; flex-direction: column; gap: 5px;
 }
 .chest-prob-row {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 7px;
-  font-size: 12px; font-weight: 700; color: #334155; line-height: 1.35;
-  padding-bottom: 4px; border-bottom: 1px dashed rgba(28, 25, 23, 0.12);
+  font-size: 12px; font-weight: 700; color: var(--ds-ink-sub); line-height: 1.38;
+  padding-bottom: 4px; border-bottom: 1px dashed rgba(20, 18, 16, 0.12);
 }
 .chest-prob-row:last-child { padding-bottom: 0; border-bottom: none; }
 .chest-prob-pct {
   flex-shrink: 0; font-weight: 900; color: var(--ds-accent-blue);
-  background: #eff6ff; padding: 1px 6px; border-radius: 6px; font-size: 11px;
+  background: #EFF6FF; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-variant-numeric: tabular-nums;
 }
 .chest-quick-strip {
   display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
-  background: #fff; border: 1.5px solid var(--ds-border-strong);
-  border-radius: 11px; padding: 8px 10px; margin-top: 8px;
+  background: var(--ds-recessed); border: 1px solid var(--ds-border);
+  border-radius: 10px; padding: 7px 8px; margin-top: 6px;
 }
-.balo-qty-pill {
-  position: absolute; right: 7px; bottom: 7px;
-  background: #1C1917; color: #FACC15; border: 1.5px solid #fff;
-  border-radius: 7px; padding: 1px 7px; font-size: 12px; font-weight: 900;
-}
-.balo-use-quick {
-  width: 100%; padding: 6px 8px !important; font-size: 12px !important; min-height: 34px !important;
+.chest-tab5-bar {
+  background: var(--ds-recessed) !important; color: var(--ds-ink) !important;
+  border: 1px solid var(--ds-border-strong) !important; padding: 8px 10px !important;
+  margin-bottom: 8px !important; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
 }
 
+@keyframes s16BuyPop {
+  0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.50); }
+  70% { box-shadow: 0 0 0 9px rgba(21, 128, 61, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+}
+.mkt-buy-flash { animation: s16BuyPop 0.6s ease-out; }
+body.lite-mode .mkt-buy-flash { animation: none !important; }
+
+/* 5. MOBILE SLEEK RESPONSIVE (<=899px & <=640px) */
+@media (max-width: 1040px) {
+  .mkt-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 899px) {
-  .chest-split-shell { grid-template-columns: 1fr; }
-  .chest-insp-panel { display: none; }
-  .chest-grid-30 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 5px !important; padding: 6px !important; }
-  .cg-slot { height: 50px !important; }
-  .cg-slot img { width: 34px !important; height: 34px !important; }
+  .mkt-split-shell, .chest-split-shell { grid-template-columns: 1fr; }
+  .mkt-inspector-panel, .chest-insp-panel { display: none; }
+  .mkt-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mkt-sc-card { padding: 8px; }
+  .mkt-sc-art { height: 80px; }
+  .mkt-sc-img { width: 76px !important; height: 76px !important; }
+  .chest-grid-30 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 4px !important; padding: 5px !important; }
+  .cg-slot { height: 48px !important; }
+  .cg-slot img { width: 32px !important; height: 32px !important; }
+}
+@media (max-width: 640px) {
+  .mkt-tabs-5 {
+    display: flex !important; overflow-x: auto; gap: 5px; padding-bottom: 2px; margin-bottom: 5px;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .mkt-tabs-5::-webkit-scrollbar { display: none; }
+  .mkt-tabs-5 .btn { flex-shrink: 0; scroll-snap-align: start; min-height: 30px !important; padding: 4px 10px !important; font-size: 12px !important; }
+  .mkt-search-row { grid-template-columns: minmax(0, 1fr) 114px; gap: 5px; }
+  .mkt-search-inp, .mkt-sort-sel { height: 34px !important; min-height: 34px !important; }
+  .mkt-sort-sel { font-size: 12px !important; padding: 3px 6px !important; }
+  .mkt-chip { min-height: 28px !important; padding: 2px 8px !important; font-size: 11.5px !important; }
+  .chest-quick-strip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 6px; }
+  .chest-quick-strip::-webkit-scrollbar { display: none; }
+  .chest-quick-strip .btn, .chest-quick-strip .pill { flex-shrink: 0; }
 }

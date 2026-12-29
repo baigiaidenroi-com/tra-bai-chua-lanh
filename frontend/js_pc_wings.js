@@ -149,7 +149,7 @@ function renderTier2StudyStationHtml_(isPrev) {
     '<div class="station-grid-2">' +
       '<div class="station-box station-fc">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-          '<div style="display:flex;align-items:center;gap:7px;">' + s16ArtImg('st_tangkinh', 'station-art-img', 'Tàng Kinh Các', '📚') + '<b style="font-size:15px;color:#0c4a6e;">TÀNG KINH CÁC (FLASHCARD)</b></div>' +
+          '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' + s16ArtImg('st_tangkinh', 'station-art-img', 'Tàng Kinh Các', '📚') + '<b style="font-size:14.5px;color:var(--ds-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">TÀNG KINH CÁC (FLASHCARD)</b></div>' +
           '<span class="pill" style="background:#16a34a;color:#fff;font-size:10px;">ĐANG MỞ</span>' +
         '</div>' +
         '<div style="font-size:12px;font-weight:700;color:#334155;margin:3px 0 9px 0;">Lật thẻ Tiếng Anh → Tiếng Việt, nghe loa UK/US &amp; lưu ❤️ Ký Ức</div>' +
@@ -160,7 +160,7 @@ function renderTier2StudyStationHtml_(isPrev) {
         '</div></div>' +
       '<div class="station-box station-exam' + (isPrev ? ' mob-hide-prev' : '') + '">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-          '<div style="display:flex;align-items:center;gap:7px;">' + s16ArtImg('st_loidai', 'station-art-img', 'Lôi Đài Quyết Tử', '⚔️') + '<b style="font-size:15px;color:#991b1b;">LÔI ĐÀI QUYẾT TỬ (THI L1)</b></div>' +
+          '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' + s16ArtImg('st_loidai', 'station-art-img', 'Lôi Đài Quyết Tử', '⚔️') + '<b style="font-size:14.5px;color:var(--ds-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">LÔI ĐÀI QUYẾT TỬ (THI L1)</b></div>' +
           (isPrev ? '<span class="pill" style="background:#fef08a;color:#111;font-size:10px;">🔒 KHỞI ĐỘNG</span>' : '<span class="pill" style="background:#dc2626;color:#fff;font-size:10px;">TÍNH ĐIỂM</span>') +
         '</div>' +
         '<div style="font-size:12px;font-weight:700;color:#475569;margin:3px 0 9px 0;">' + (isPrev ? 'Phòng thi tính điểm &amp; Bảng Vàng sẽ mở khóa ngày Khai Trương' : 'Huyết chiến Thi Lần 1 (PIN riêng), săn Combo &amp; Early Bird!') + '</div>' +
@@ -241,7 +241,7 @@ function renderTier4RoyalBoardHtml_(isPrev, topHtml, vst) {
 
   var liveStage = typeof renderHotNewsHtml === 'function' ? renderHotNewsHtml() : '';
   if (typeof renderBxh5TabAndIeltsHtml_ === 'function') {
-    return '<div class="neo-card" style="padding:11px;margin-bottom:12px;background:#fffbeb;"><div class="sec-kicker" style="display:flex;justify-content:space-between;align-items:center;"><span>⚡ SÂN KHẤU TRỰC TIẾP (LIVE 72H)</span>' + (hasSosAlert ? '<span class="pill" style="background:#dc2626;color:#fff;">SOS!</span>' : '') + '</div>' + liveStage + '</div>';
+    return '<div class="neo-card" style="padding:12px;margin-bottom:12px;"><div class="sec-kicker" style="display:flex;justify-content:space-between;align-items:center;"><span>⚡ SÂN KHẤU TRỰC TIẾP (LIVE 72H)</span>' + (hasSosAlert ? '<span class="pill" style="background:#B91C1C;color:#fff;">SOS!</span>' : '') + '</div>' + liveStage + '</div>';
   }
   return '<div class="tier-tab-shell">' +
     '<div class="tier-tab-bar">' +

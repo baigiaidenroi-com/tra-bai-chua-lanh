@@ -57,13 +57,13 @@ function buildNewChestAndLottoHtml(pv) {
   var v2Rem = Math.max(0, st.vip2Max - st.vip2Used - v2Bag), v3Rem = Math.max(0, st.vip3Max - st.vip3Used - v3Bag);
   var totChests = (st.daily || 0) + (st.quest || 0) + v2Bag + v3Bag + tyBag;
 
-  var bagBar = '<div class="neo-card" style="background:#0f172a;color:#fff;padding:10px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-    '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
-      '<span class="pill" style="background:#eab308;color:#111;">🟡 Nhiệm Vụ: ' + st.quest + '</span>' +
-      (tyBag > 0 ? '<span class="pill" style="background:#dc2626;color:#fef08a;">👑 Đại Gia: ' + tyBag + '</span>' : '') +
-      '<span class="pill" style="background:#9333ea;color:#fef08a;">💎 VIP: ' + (v2Bag + v3Bag) + '</span>' +
-      '<span class="pill" style="background:#1e40af;color:#fef08a;">🗝️ Chìa: ' + st.keys + '</span></div>' +
-    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-size:12px;">' + keyTag + '</span><button class="btn btn-sm ' + (gold < keyPr.finalPrice ? 'btn-disabled' : 'btn-yellow') + '" data-act="buyRoyalKey">🛒 MUA CHÌA</button><button class="btn btn-sm btn-purple" data-act="openBaloChests">🎒 BALO (' + totChests + ')</button></div></div>';
+  var bagBar = '<div class="neo-card chest-tab5-bar">' +
+    '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+      '<span class="pill" style="background:#FEF3C7;color:#92400E;border-color:#FCD34D;">🟡 NV: ' + st.quest + '</span>' +
+      (tyBag > 0 ? '<span class="pill" style="background:#FEE2E2;color:#991B1B;border-color:#FCA5A5;">👑 ĐG: ' + tyBag + '</span>' : '') +
+      '<span class="pill" style="background:#F5F3FF;color:#5B21B6;border-color:#C4B5FD;">💎 VIP: ' + (v2Bag + v3Bag) + '</span>' +
+      '<span class="pill" style="background:#EFF6FF;color:#1E40AF;border-color:#BFDBFE;">🗝️ Chìa: ' + st.keys + '</span></div>' +
+    '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span style="font-size:12.5px;font-weight:900;">' + keyTag + '</span><button class="btn btn-sm ' + (gold < keyPr.finalPrice ? 'btn-disabled' : 'btn-yellow') + '" data-act="buyRoyalKey">🛒 MUA CHÌA</button><button class="btn btn-sm btn-purple" data-act="openBaloChests">🎒 TÚI RƯƠNG (' + totChests + ')</button></div></div>';
 
   var chImg = function (nm, mega, alt, fb) { return typeof s16ArtImg === 'function' ? s16ArtImg(nm, 'chest-hero-img' + (mega ? ' mega' : ''), alt, fb) : ('<div style="font-size:56px;">' + fb + '</div>'); };
 

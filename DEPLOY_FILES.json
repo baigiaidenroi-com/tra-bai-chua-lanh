@@ -250,6 +250,8 @@
   "frontend/css_v16_pro.css",
   "frontend/css_v2_design_system.css",
   "frontend/css_v2_market_chest.css",
+  "frontend/css_v2_polish_global.css",
+  "frontend/css_v2_study_pro.css",
   "frontend/js_admin_mig_ui.js",
   "frontend/js_admin_penalty.js",
   "frontend/js_admin_penalty_tools.js",

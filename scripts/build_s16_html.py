@@ -89,7 +89,7 @@ def compile_html(frontend_dir, out_path, env_mode='SANDBOX', api_url=''):
     if not api_url:
         raise ValueError('Thieu api_url: bat buoc doc tu build-config.json (khong dung URL cung)!')
     css = open(os.path.join(frontend_dir, 'css_theme.css'), encoding='utf-8').read()
-    for extra_css in ('css_v15_addons.css', 'css_v16_pro.css', 'css_v2_design_system.css', 'css_v2_market_chest.css'):
+    for extra_css in ('css_v15_addons.css', 'css_v16_pro.css', 'css_v2_design_system.css', 'css_v2_market_chest.css', 'css_v2_study_pro.css', 'css_v2_polish_global.css'):
         ecp = os.path.join(frontend_dir, extra_css)
         if os.path.exists(ecp):
             css = css + '\n' + open(ecp, encoding='utf-8').read()

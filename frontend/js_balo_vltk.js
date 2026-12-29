@@ -120,8 +120,8 @@ function openBaloVltkModal(optTab) {
     ((parseInt(inv._nickSwapCredit, 10) || 0) > 0 ? '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;"><b style="font-size:12px;color:#991b1b;">🔄 Phiếu Đổi Ngang: ' + fmtGold(inv._nickSwapCredit) + 'V</b><button class="btn btn-sm btn-red" data-act="openNickSwap">ĐỔI NGAY</button></div>' : '');
 
   var tabsHtml = '<div class="vltk-tabs">' +
-    '<button class="btn btn-sm ' + (tab === 'items' ? 'btn-purple' : 'btn-dark') + '" data-act="baloTab" data-tab="items">' + baloSm + ' NGĂN 1: BÙA &amp; VẬT PHẨM (' + totItems + ' · ∞ Ô)</button>' +
-    '<button class="btn btn-sm ' + (tab === 'chests' ? 'btn-yellow' : 'btn-dark') + '" data-act="baloTab" data-tab="chests">🎁 NGĂN 2: RƯƠNG (' + totalChests + ') &amp; CHÌA (' + (cSt.keys || 0) + ')</button></div>';
+    '<button class="btn btn-sm ' + (tab === 'items' ? 'btn-dark' : '') + '" style="' + (tab === 'items' ? '' : 'background:#fff;color:var(--ds-ink);') + '" data-act="baloTab" data-tab="items">' + baloSm + ' NGĂN 1: ĐỒ (' + totItems + ')</button>' +
+    '<button class="btn btn-sm ' + (tab === 'chests' ? 'btn-dark' : '') + '" style="' + (tab === 'chests' ? '' : 'background:#fff;color:var(--ds-ink);') + '" data-act="baloTab" data-tab="chests">🎁 NGĂN 2: RƯƠNG (' + totalChests + ')</button></div>';
 
   var bodyHtml = '';
   if (tab === 'items' && typeof renderBaloItemsProHtml_ === 'function') {

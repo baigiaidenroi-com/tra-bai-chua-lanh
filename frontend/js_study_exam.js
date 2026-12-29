@@ -66,7 +66,7 @@ function renderFlashcardScreen(root) {
   var heartSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="' + (saved ? '#ef4444' : 'none') + '" stroke="' + (saved ? '#ef4444' : '#111') + '" stroke-width="2.2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() +
     '<div class="royal-body" style="background:var(--ds-canvas);justify-content:space-between;"><div class="s16-read-cap">' +
-      (typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'exitFc' }, { lbl: '📚 Flashcard' }, { lbl: ex.unitPart }]) : '') +
+      (typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'exitFc' }, { lbl: '📚 Flashcard' }, { lbl: ex.unitPart }], 'fc-play-crumb') : '') +
       '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ds-border-strong);padding-bottom:10px;margin-bottom:10px;">' +
         '<button class="btn btn-sm" style="background:#fff;" data-act="exitFc">← RÚT QUÂN</button>' +
         '<span class="pill" style="background:#111;color:#fff;padding:5px 14px;">Thẻ ' + (ex.idx + 1) + ' / ' + ex.qs.length + '</span>' +
@@ -173,8 +173,8 @@ function renderExamScreen(root) {
       '<div id="s16HotTimeBox" style="text-align:center;margin-bottom:6px;"></div>' +
       (spBtns.length ? '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;">' + spBtns.join('') + '</div>' : '') +
       '<div class="neo-card" style="text-align:center;background:#fff;">' +
-        '<div style="font-size:22px;font-weight:900;color:var(--blue);text-transform:uppercase;">' + escapeHtml(String(q.vn || '').replace(/[\*~]/g, '')) + '</div>' +
-        '<div id="s16SubHint" style="font-size:12px;color:var(--muted);font-weight:700;margin:4px 0 12px 0;">' + (q.meaning ? '[' + escapeHtml(q.meaning) + ']' : '') + '</div>' +
+        '<div class="exam-prompt-main">' + escapeHtml(String(q.vn || '').replace(/[\*~]/g, '')) + '</div>' +
+        '<div id="s16SubHint" class="exam-sub-hint">' + (q.meaning ? '[' + escapeHtml(q.meaning) + ']' : '') + '</div>' +
         '<div id="s16InpBox">' + inpHtml + '</div>' +
         '<button id="s16BtnCheck" class="btn btn-green" style="width:100%;margin-top:10px;padding:13px;" data-act="checkAns">HẠ BÚT ĐIỂM NHÃN</button>' +
       '</div><div id="s16ExamFb"></div>' +
@@ -332,7 +332,7 @@ function renderResultScreen(root) {
   var extraBtns = r.isSpy ? '<button class="btn btn-yellow" style="width:100%;margin-bottom:8px;" data-act="promoteFromSpy">🚀 TIẾN VÀO THI THẬT TÍNH VÀNG</button>'
     : '<button class="btn btn-blue" style="width:100%;margin-bottom:8px;" data-act="copyZaloRes">📋 COPY BÁO CÁO GỬI ZALO PHỤ HUYNH</button>';
   root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() +
-    '<div class="royal-body" style="background:#FFF8E6;">' +
+    '<div class="royal-body" style="background:var(--ds-canvas);"><div class="s16-read-cap">' +
       '<div class="neo-card" style="text-align:center;background:#fff;">' +
         (typeof s16ArtImg === 'function' ? s16ArtImg(r.isSpy ? 'it_itm1' : (sc >= 9 ? 'res_gold' : (sc >= 7 ? 'res_silver' : 'res_retry')), 'res-hero-img', 'Kết Quả', '🏆') : '') + '<h2 style="margin:0 0 6px 0;">' + (r.isSpy ? 'KẾT QUẢ SOI NHÁP GƯƠNG TIỀN TRI' : 'KẾT QUẢ KHẢO HẠCH') + '</h2>' +
         '<div style="font-size:48px;font-weight:900;color:' + (sc >= 8 ? '#16a34a' : (sc >= 5 ? '#d97706' : '#dc2626')) + ';">' + sc + '/10</div>' +
@@ -350,7 +350,7 @@ function renderResultScreen(root) {
         '<div style="text-align:left;margin-top:14px;background:#f8fafc;border:2px solid #111;border-radius:8px;padding:10px;font-size:13px;">' + errHtml + '</div>' +
       '</div>' + extraBtns +
       '<button class="btn btn-dark" style="width:100%;" data-act="goDash">🏠 VỀ SẢNH CHÍNH</button>' +
-    '</div></div>';
+    '</div></div></div>';
 }
 function openVK(inp) { if (AppState.liteMode) return; AppState.activeVKInput = inp; var p = document.getElementById('s16VK'); if (p) p.classList.add('open'); }
 function closeVK() { AppState.activeVKInput = null; var p = document.getElementById('s16VK'); if (p) p.classList.remove('open'); }
@@ -374,17 +374,17 @@ function renderArenaScreen(root) {
   if (step === 'menu') {
     var bodyMenu =
       '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:3px solid #111;margin-bottom:16px;"><div style="font-size:17px;font-weight:900;color:#2563eb;">♞ SA TRƯỜNG VÕ LÂM</div><button class="btn btn-sm" style="width:34px;height:32px;padding:0;font-size:16px;background:#fff;color:#111;" data-act="goDash">×</button></div>' +
-      '<div style="background:#fff;border:3.5px solid #facc15;border-radius:14px;box-shadow:6px 6px 0 #facc15;padding:18px 14px;margin-bottom:18px;text-align:center;"><div style="font-size:18px;font-weight:900;color:#9a3412;">TÀNG KINH CÁC</div><div style="font-size:12px;font-weight:700;color:#475569;margin:3px 0 14px 0;">(Lật thẻ lĩnh ngộ võ công — Mặt trước Tiếng Anh)</div><div class="grid-3">' +
+      '<div class="arena-sec-card fc-top"><div style="font-size:17px;font-weight:900;color:var(--ds-ink);">📚 TÀNG KINH CÁC</div><div style="font-size:13px;font-weight:700;color:var(--ds-ink-sub);margin:3px 0 12px 0;">Lật thẻ lĩnh ngộ từ vựng — Mặt trước Tiếng Anh</div><div class="grid-3">' +
         '<button class="btn" style="background:#fffbeb;color:#111;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="learn" data-subj="wordform">WORD FORM</button>' +
         '<button class="btn" style="background:#fffbeb;color:#111;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="learn" data-subj="vocab">VOCAB</button>' +
         '<button class="btn" style="background:#fffbeb;color:#111;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="learn" data-subj="prep">PREP</button></div></div>' +
       (function () {
         var pvA = typeof isStudentPreviewMode === 'function' && isStudentPreviewMode();
         if (pvA) return '<div style="background:#f8fafc;border:3px dashed #94a3b8;border-radius:14px;padding:16px 14px;text-align:center;opacity:0.85;"><div style="font-size:17px;font-weight:900;color:#64748b;">🔒 LÔI ĐÀI QUYẾT TỬ (SẮP KHAI MỞ)</div><div style="font-size:12.5px;font-weight:700;color:#64748b;margin:4px 0 10px 0;">Phòng thi tính điểm sẽ mở ngày Khai Trương — hiện tại hãy ôn Flashcard ở Tàng Kinh Các phía trên nhé!</div><button class="btn btn-sm btn-disabled" data-act="previewLockTip" data-feat="Lôi Đài Quyết Tử">🔒 CHỜ NGÀY KHAI TRƯƠNG</button></div>';
-        return '<div style="background:#fff;border:3.5px solid #ef4444;border-radius:14px;box-shadow:6px 6px 0 #ef4444;padding:18px 14px;text-align:center;"><div style="font-size:18px;font-weight:900;color:#b91c1c;">LÔI ĐÀI QUYẾT TỬ</div><div style="font-size:12px;font-weight:700;color:#475569;margin:3px 0 14px 0;">(Huyết chiến leo Bảng vàng)</div><div class="grid-3">' +
-          '<button class="btn btn-red" style="background:#ff4d6d;color:#fff;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="test" data-subj="wordform">TEST WF</button>' +
-          '<button class="btn btn-red" style="background:#ff4d6d;color:#fff;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="test" data-subj="vocab">TEST VOCAB</button>' +
-          '<button class="btn btn-red" style="background:#ff4d6d;color:#fff;padding:14px 8px;font-size:13px;" data-act="pickArenaChoice" data-mode="test" data-subj="prep">TEST PREP</button></div></div>';
+        return '<div class="arena-sec-card ex-top"><div style="font-size:17px;font-weight:900;color:var(--ds-ink);">⚔️ LÔI ĐÀI QUYẾT TỬ</div><div style="font-size:13px;font-weight:700;color:var(--ds-ink-sub);margin:3px 0 12px 0;">Thi Lần 1 tính điểm — Săn Combo &amp; Early Bird</div><div class="grid-3">' +
+          '<button class="btn btn-red" data-act="pickArenaChoice" data-mode="test" data-subj="wordform">TEST WF</button>' +
+          '<button class="btn btn-red" data-act="pickArenaChoice" data-mode="test" data-subj="vocab">TEST VOCAB</button>' +
+          '<button class="btn btn-red" data-act="pickArenaChoice" data-mode="test" data-subj="prep">TEST PREP</button></div></div>';
       })();
     root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() + '<div class="royal-body" style="background:#fff;">' + bodyMenu + '</div></div>';
     return;
