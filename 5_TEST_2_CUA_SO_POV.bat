@@ -1,11 +1,13 @@
 @echo off
 chcp 65001 >nul
+set "PYTHONUTF8=1"
+set "PYTHONIOENCODING=utf-8"
 title S16 V9.0 - ROBOT POV 2 CHE DO SONG SONG - TRUC QUAN VA AUTO NGAM
 color 0B
 cd /d "%~dp0"
 echo ================================================================================
 echo   S16 V9.0 - ROBOT KIEM DINH 2 CHE DO SONG SONG - COVER 100 PERCENT A-Z
-echo   - [D] Mac dinh 4s: TRUC QUAN 2 CUA SO T1-T2 - FULL 9 MAN TUONG TAC V9.0
+echo   - [D] Mac dinh 4s: TRUC QUAN 2 CUA SO T1-T2 - FULL 12 MAN TUONG TAC V9+VER6
 echo   - [A] TRUC QUAN  : CHAY FULL 9 NHOM G1..G9 TU A DEN Z
 echo   - [N] AUTO NGAM  : CHAY NGAM FULL 3 TANG A-Z - 0 CUA SO - SIEU NHE RAM
 echo   - [L] LOC NHOM   : MO BANG LOC 9 NHOM G1..G9 TREN TRINH DUYET

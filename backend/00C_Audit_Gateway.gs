@@ -65,11 +65,12 @@ var S16Gateway = (function () {
       }
       if (mode === 'loginSync' || mode === 'loginFast') {
         var identity = S16Security.login(grade, p);
-        var result = CoreHub.withGradeLock(grade, function () {
-          var current = CoreHub.getFleetMap(true)[grade];
-          if (!current || (current.status === 'MAINTENANCE' && !S16Security.isAdmin(p.adminToken))) throw new Error('Hệ thống đang bảo trì.');
-          return s16RouteGet_(mode, p);
-        });
+        var current = CoreHub.getFleetMap(false)[grade];
+        if (!current || (current.status === 'MAINTENANCE' && !S16Security.isAdmin(p.adminToken))) {
+          S16Security.revoke(identity.token);
+          return { status: 'maintenance', message: 'Hệ thống đang bảo trì.' };
+        }
+        var result = s16RouteGet_(mode, p);
         if (result && result.status === 'ok') { var target = result.sync || result; target.studentToken = identity.token; }
         else S16Security.revoke(identity.token);
         return result;

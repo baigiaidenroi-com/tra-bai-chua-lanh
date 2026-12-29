@@ -190,6 +190,7 @@ function openBoostAttackModal_(targetId, targetName) {
 }
 
 async function handleV9UiClick(act, el) {
+  if (typeof handlePhaBUiClick === 'function' && handlePhaBUiClick(act, el)) return true;
   if (typeof handleTs10Click === 'function' && (await handleTs10Click(act, el))) return true;
   if (typeof handleAdminTs10Click === 'function' && (await handleAdminTs10Click(act, el))) return true;
   if (act === 'openCharter') { openHumanCharterModal(); return true; }

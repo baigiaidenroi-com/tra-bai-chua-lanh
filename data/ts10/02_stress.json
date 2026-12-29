@@ -23,7 +23,23 @@
       "formula": "Từ tận cùng đuôi -tion / -sion nhận trọng âm ngay TRƯỚC nó (âm 2); danh từ 3 âm tiết đuôi -age thường rơi vào âm 1.",
       "explain_vi": "pollution, decision, tradition nhấn âm 2; heritage nhấn âm 1.",
       "trap_note": "Chú ý hậu tố -tion/-sion luôn kéo trọng âm về âm tiết liền trước.",
-      "q_hash": "c7d0bdfae9e380ab"
+      "q_hash": "c7d0bdfae9e380ab",
+      "split_words": [
+        "pol+LU+tion",
+        "de+CI+sion",
+        "tra+DI+tion",
+        "HE+ri+tage"
+      ],
+      "physical_note": "Hậu tố -tion/-sion (/ʃn, ʒn/) có nguyên âm suy giảm /ə/ hoặc âm mũi vần yếu nên đẩy toàn bộ năng lượng luồng hơi dồn về âm tiết liền trước.",
+      "examples_5": [
+        "na+TION -> NA+tion /ˈneɪʃn/",
+        "so+LU+tion /səˈluːʃn/",
+        "de+CI+sion /dɪˈsɪʒn/",
+        "PA+ssage /ˈpæsɪdʒ/",
+        "VI+llage /ˈvɪlɪdʒ/"
+      ],
+      "exceptions": "Một số từ đuôi -age gốc Pháp nhấn âm cuối => ga+RAGE /ˈɡærɑːʒ/ (AmE /ɡəˈrɑːʒ/), ma+SSAGE /ˈmæsɑːʒ/ (AmE /məˈsɑːʒ/), ca+MOU+flage /ˈkæməflɑːʒ/ [ngụy trang].",
+      "bre_ame": "Không có sự khác biệt."
     },
     {
       "id": "TS02_L2_01",
@@ -46,7 +62,23 @@
       "formula": "Đuôi -eer, -ee thường nhận trọng âm ngay trên CHÍNH NÓ (âm cuối), TRỪ ngoại lệ quan trọng: committee (/kəˈmɪti/ — âm 2), coffee (/ˈkɒfi/ — âm 1).",
       "explain_vi": "engineer, volunteer, refugee đều nhấn âm 3; riêng committee là ngoại lệ nhấn âm 2.",
       "trap_note": "Bẫy Sở kinh điển: thấy đuôi -ee ở 'committee' tưởng nhấn âm 3 giống 'refugee'.",
-      "q_hash": "0779ca8c6a27bbd9"
+      "q_hash": "0779ca8c6a27bbd9",
+      "split_words": [
+        "en+gi+NEER",
+        "vo+lun+TEER",
+        "re+fu+GEE",
+        "com+MIT+tee"
+      ],
+      "physical_note": "Hậu tố gốc Pháp -eer (/ɪə/) và -ee (/iː/) chứa nguyên âm dài/đôi căng mạnh nên tự hút trọng âm chính vào cuối từ. Riêng 'committee' giữ trọng âm theo động từ gốc com+MIT.",
+      "examples_5": [
+        "pi+o+NEER /ˌpaɪəˈnɪə(r)/ [người tiên phong]",
+        "ca+REER /kəˈrɪə(r)/",
+        "trai+NEE /ˌtreɪˈniː/",
+        "em+ploy+EE /ɪmˌplɔɪˈiː/",
+        "guaran+TEE /ˌɡærənˈtiː/ [bảo đảm]"
+      ],
+      "exceptions": "Ngoại lệ đuôi -ee KHÔNG nhấn cuối => com+MIT+tee /kəˈmɪti/ [ủy ban], COF+fee /ˈkɒfi/, JUB+i+lee /ˈdʒuːbɪliː/ [lễ kỷ niệm], PE+di+gree /ˈpedɪɡriː/ [phả hệ], BA+nshee /ˈbænʃiː/.",
+      "bre_ame": "BrE: engineer /ˌendʒɪˈnɪə/ (bỏ /r/) vs AmE: /ˌendʒɪˈnɪr/ (đọc /r/). Trọng âm đều ở âm 3."
     },
     {
       "id": "TS02_L3_01",
@@ -69,7 +101,23 @@
       "formula": "Đuôi -ic kéo trọng âm vào âm liền trước nó (âm 3 ở 4 âm tiết), TRỪ bộ ngoại lệ: politic, Catholic, Arabic, lunatic, arithmetic (nhấn âm 1/2).",
       "explain_vi": "economic, scientific, academic nhấn âm 3; politic là ngoại lệ đuôi -ic nhấn âm 1.",
       "trap_note": "Cẩn thận phân biệt 'politic' (âm 1) với 'political' (âm 2) và 'politics' (âm 1).",
-      "q_hash": "7dbbe52e2f0728c2"
+      "q_hash": "7dbbe52e2f0728c2",
+      "split_words": [
+        "e+co+NO+mic",
+        "sci+en+TI+fic",
+        "a+ca+DE+mic",
+        "PO+li+tic"
+      ],
+      "physical_note": "Hậu tố -ic ngắn và yếu luôn kéo luồng hơi mạnh vào đúng âm tiết liền trước nó. 'Politic' là ngoại lệ lịch sử giữ nhịp nhấn âm 1.",
+      "examples_5": [
+        "fan+TAS+tic /fænˈtæstɪk/",
+        "e+lec+TRO+nic /ɪˌlekˈtrɒnɪk/",
+        "his+TO+ric /hɪˈstɒrɪk/",
+        "ar+TIS+tic /ɑːˈtɪstɪk/",
+        "re+a+LIS+tic /ˌrɪəˈlɪstɪk/"
+      ],
+      "exceptions": "Bộ 5 ngoại lệ đuôi -ic KHÔNG nhấn trước -ic => PO+li+tic /ˈpɒlətɪk/ [khôn ngoan], CA+tho+lic /ˈkæθlɪk/, A+ra+bic /ˈærəbɪk/, LU+na+tic /ˈluːnətɪk/ [điên rồ], a+RITH+me+tic /əˈrɪθmətɪk/ [số học].",
+      "bre_ame": "Không có sự khác biệt."
     }
   ]
 }

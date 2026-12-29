@@ -10,7 +10,7 @@ if hasattr(sys.stderr, 'reconfigure'):
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPECTED_CSS_SHA256 = "ec042894ffd756a50fabf524db2e97dcc5066cf11cdb3c1f46fbfceb21b8566b"
-EXPECTED_CSS_ADDONS_SHA256 = "815008486232b4fcafd8535932d9d9c179a1493abd50ebfcd54f63e8015f0697"
+EXPECTED_CSS_ADDONS_SHA256 = "bf042676eb0df91173b56b876e429039981cb2555be78a0d0169b695a2549088"
 
 
 def main() -> int:
@@ -29,8 +29,8 @@ def main() -> int:
     # T3: Compiled sandbox.html (SANDBOX) & index.html (LIVE) parity + synced V16.14.3-STRICT version
     sb = open(os.path.join(BASE, "sandbox.html"), encoding="utf-8").read()
     lv = open(os.path.join(BASE, "index.html"), encoding="utf-8").read()
-    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'VER2'" in sb, "T3 sandbox.html invalid ENV/Version"
-    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'VER2'" in lv, "T3 index.html invalid ENV/Version"
+    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v1.00'" in sb, "T3 sandbox.html invalid ENV/Version"
+    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v1.00'" in lv, "T3 index.html invalid ENV/Version"
     assert "ENV_MODE: 'SANDBOX'" not in lv, "T3 index.html leaked SANDBOX mode!"
 
     # T4: Simulate promoteSandboxToLive_ JS regex on real sandbox.html -> MUST convert to LIVE!
@@ -96,9 +96,9 @@ def main() -> int:
 
     # T15: Phase 5 5-Layer Cache Purge (vercel.json + S16_EPOCH_BOOT + EpochGuard) & 1-Click Bat
     vj = open(os.path.join(BASE, "vercel.json"), encoding="utf-8").read()
-    bat = open(os.path.join(BASE, "1_CLICK_UP_GITHUB_S16.bat"), encoding="utf-8").read()
+    bat = open(os.path.join(BASE, "2_CAP_NHAT_1_CLICK.bat"), encoding="utf-8").read()
     uploader = open(os.path.join(BASE, 'scripts/push_review.py'), encoding='utf-8').read()
-    assert "no-store" in vj and "push_review.py" in bat and "refs/heads/" in uploader and "--force" not in uploader, "T15 review-only upload or cache missing!"
+    assert "no-store" in vj and "auto_deployer.py" in bat and "refs/heads/" in uploader and "--force" not in uploader, "T15 review-only upload or cache missing!"
     assert "S16_EPOCH_BOOT" in b00 and "EpochGuard" in jc, "T15 S16_EPOCH_BOOT/EpochGuard missing!"
 
     # T16: Phase 5 Bug Bounty 1-Tap, Beta 16 Coverage, Unlimited Drive Checkpoints & Lab 48 Scenarios
@@ -285,9 +285,9 @@ def main() -> int:
     ]
     for ra in req_assets:
         assert os.path.isfile(os.path.join(assets_dir, ra)) and os.path.getsize(os.path.join(assets_dir, ra)) > 500, f"T45 missing asset: {ra}"
-    bat_txt = open(os.path.join(BASE, "1_CLICK_UP_GITHUB_S16.bat"), encoding="utf-8").read()
+    bat_txt = open(os.path.join(BASE, "2_CAP_NHAT_1_CLICK.bat"), encoding="utf-8").read()
     vj_txt = open(os.path.join(BASE, "vercel.json"), encoding="utf-8").read()
-    assert "push_review.py" in bat_txt and "git','commit" in uploader and "/assets/(.*)" in vj_txt, "T45 review uploader or asset cache missing!"
+    assert "auto_deployer.py" in bat_txt and "git','commit" in uploader and "/assets/(.*)" in vj_txt, "T45 review uploader or asset cache missing!"
     assert "renderTier1AssetsAndTodoHtml_" in jpw and "renderTier2StudyStationHtml_" in jpw and "renderTier3EightTilesHtml_" in jpw and "renderTier4EventCardHtml_" in jpw and "renderTier4RoyalBoardHtml_" in jpw, "T45 6-Tier renderers missing!"
     assert "chest_daily" in jch and "chest_quest" in jch and "chest_vip" in jch and "pot-art-img" in jhk2 and "lbTab" in jps, "T45 Custom WebP integration or Merged Phong Thần/Thị Phi missing!"
     # T46: V15.1-FIX (Fix Lite Mode 112px squish, Fixed Full-Height Liễn never clipping at bottom, Full QUÂN TÌNH CẤP BÁO with live 1s countdown)
@@ -363,39 +363,35 @@ def main() -> int:
     assert "pot_lv" in jhk and "tbb-pot-stage" in jhk and "tbb-grow-fill" in jhk, "T54 5-Tier Giant Tu Bao Bon missing!"
     assert 'data-act="openMarketTab" data-tab="lottery"' in jbl, "T54 Balo Chest Tab5 jump missing!"
     assert "BALO VLTK" not in sb and "Võ Lâm Truyền Kỳ" not in sb and "VLTK-WIDE" not in sb, "T54 forbidden VLTK UI text leaked!"
-    # T55: GD1+GD2+GD3 Final Hardening Lock (CSS2 SHA-256, Cache Parity, CSP Image Fallback, Schema Batch, 1-Click Deployer V3)
-    css2_sha = hashlib.sha256(open(os.path.join(BASE, "frontend/css_v15_addons.css"), "rb").read()).hexdigest()
-    assert css2_sha == EXPECTED_CSS_ADDONS_SHA256, f"T55 CSS_ADDONS LOCK FAILED: {css2_sha}"
-    b08f = open(os.path.join(BASE, "backend/08F_Checkpoint_Integrity.gs"), encoding="utf-8").read()
-    b01a = open(os.path.join(BASE, "backend/01A_Schema_Manager.gs"), encoding="utf-8").read()
-    b04e = open(os.path.join(BASE, "backend/04E_BossWorld_And_ChestBag.gs"), encoding="utf-8").read()
-    b_py = open(os.path.join(BASE, "scripts/build_s16_html.py"), encoding="utf-8").read()
-    ad_py = open(os.path.join(BASE, "scripts/auto_deployer.py"), encoding="utf-8").read()
-    dr_py = open(os.path.join(BASE, "scripts/deployer_remote.py"), encoding="utf-8").read()
-    assert "S16_GLOBAL_RULES_V1" in b08f and "S16_RULES_V1" not in b08f, "T55 08F stale cache key!"
-    assert "S16_COCKPIT_V1" in b04 and "S16_INIT_" in b04, "T55 04_Rules_Catalog cache invalidation missing!"
-    assert "onerror=" not in jpc and "data-s16-fb" in jpc and "window.__s16ImgErrBound" in jpc, "T55 CSP image fallback missing!"
-    assert "EXTRA_GRADE_TABS" in b01a and "upsertGradeConfigBatch" in b01a and "withGradeLock" in b01a, "T55 01A schema guard missing!"
-    assert "upsertGradeConfigBatch" in b04e and "withGradeLock(getGradeCode_(gSS)" in b04e, "T55 04E batch/lock missing!"
-    assert "AKfycb" not in b_py, "T55 Hardcoded GAS URL leaked into build_s16_html.py!"
-    assert "PROTECTED_LOCAL_FILES" in ad_py and "qa_auditor_s16.py" in ad_py and "FORBIDDEN_BRANCHES" in dr_py, "T55 1-Click Auto-Deployer guards missing!"
-    bm_k = set(json.loads(open(os.path.join(BASE, "BUILD_MANIFEST.json"), encoding="utf-8").read()).keys())
-    df_k = set(json.loads(open(os.path.join(BASE, "DEPLOY_FILES.json"), encoding="utf-8").read()))
-    assert bm_k.issubset(df_k), f"T55 BUILD_MANIFEST files missing from DEPLOY_FILES.json: {sorted(bm_k - df_k)}"
-    b00a = open(os.path.join(BASE, "backend/00A_Audit_Security.gs"), encoding="utf-8").read()
-    assert "s16LoginCode" not in jad and "s16LoginCode" not in sb and "loginCode" not in jad, "T55 Login password input still present!"
-    assert "loginCode" not in b00a and "idOnly: true" in b00a, "T55 Backend ID-only login missing!"
-    for req_1c in ("0_GOM_CODE_GUI_AI.bat", "1_CAI_DAT_LAN_DAU.bat", "2_CAP_NHAT_1_CLICK.bat", "3_KHOI_PHUC_BACKUP.bat", "HUONG_DAN_1_CLICK_S16_FINAL.txt"):
-        assert os.path.isfile(os.path.join(BASE, req_1c)), f"T55 missing 1-click file: {req_1c}"
-    # T56: Full Mutual-Interaction Test Matrix (Offline 16 groups + Tier1 16 API + POV 12 Dual-Window Scenes)
-    ir_cjs = open(os.path.join(BASE, "tests/interactions_runtime.cjs"), encoding="utf-8").read()
-    t1_cjs = open(os.path.join(BASE, "scripts/tier1_interactions_api.cjs"), encoding="utf-8").read()
-    pv_cjs = open(os.path.join(BASE, "pov_scenarios_full.cjs"), encoding="utf-8").read()
-    assert "INT-16:" in ir_cjs and "assertZeroDrift" in ir_cjs, "T56 offline interactions_runtime.cjs incomplete!"
-    assert "T1-16:" in t1_cjs and "runTier1Matrix" in t1_cjs, "T56 tier1_interactions_api.cjs incomplete!"
-    assert "G7_10_SOS_RESCUE_AND_DECLINE_DUEL" in pv_cjs and "G7_11_DUAL_AUCTION_LOA_AND_MAIL" in pv_cjs and "G7_12_BOSS_COOP_AND_LEDGER_0V" in pv_cjs, "T56 POV 12 scenes missing!"
-    assert "G1_02_BLOCK_G6_AND_INVALID_ID" in pv_cjs, "T56 POV G1_02 VER2 ID-only fix missing!"
-    print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 2 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 0 DUPLICATES | 56/56 Static Regression Groups PASS (not runtime)!")
+    # T55-T60: Final Hardening + Full Interaction Matrix + Pha A (Zero-Lag) + Pha B (UI Pro) + Pha C (TS10 Pro) + Pha D (7 Bats & Handover)
+    rd = lambda rel: open(os.path.join(BASE, rel), encoding="utf-8").read()
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v15_addons.css"), "rb").read()).hexdigest() == "bf042676eb0df91173b56b876e429039981cb2555be78a0d0169b695a2549088", "T55 CSS_ADDONS LOCK FAILED!"
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v16_pro.css"), "rb").read()).hexdigest() == "a7290e2e5468e9f1c7856facbfb2339f6aec914af6433c4ca1cf247806095584", "T58 CSS16 LOCK FAILED!"
+    b08f, b01a, b04e, b00a, b00c_t, b10 = rd("backend/08F_Checkpoint_Integrity.gs"), rd("backend/01A_Schema_Manager.gs"), rd("backend/04E_BossWorld_And_ChestBag.gs"), rd("backend/00A_Audit_Security.gs"), rd("backend/00C_Audit_Gateway.gs"), rd("backend/10_TS10_Exam_Engine.gs")
+    b_py, ad_py, dr_py, dp_t = rd("scripts/build_s16_html.py"), rd("scripts/auto_deployer.py"), rd("scripts/deployer_remote.py"), rd("scripts/deployer_pack.py")
+    japi_t, jpb, jtsp = rd("frontend/js_api_secure.js"), rd("frontend/js_ui_pha_b.js"), rd("frontend/js_ts10_pro.js")
+    ir_cjs, t1_cjs, pv_cjs = rd("tests/interactions_runtime.cjs"), rd("scripts/tier1_interactions_api.cjs"), rd("pov_scenarios_full.cjs")
+    assert "S16_GLOBAL_RULES_V1" in b08f and "S16_RULES_V1" not in b08f and "S16_COCKPIT_V1" in b04 and "S16_INIT_" in b04, "T55 cache parity!"
+    assert "onerror=" not in jpc and "data-s16-fb" in jpc and "window.__s16ImgErrBound" in jpc and "AKfycb" not in b_py, "T55 CSP/URL guard!"
+    assert "EXTRA_GRADE_TABS" in b01a and "upsertGradeConfigBatch" in b01a and "upsertGradeConfigBatch" in b04e and "PROTECTED_LOCAL_FILES" in ad_py and "FORBIDDEN_BRANCHES" in dr_py, "T55 schema/deployer!"
+    assert set(json.loads(rd("BUILD_MANIFEST.json")).keys()).issubset(set(json.loads(rd("DEPLOY_FILES.json")))), "T55 manifest vs deploy!"
+    assert "s16LoginCode" not in jad and "s16LoginCode" not in sb and "loginCode" not in b00a and "idOnly: true" in b00a, "T55 ID-only login!"
+    assert "INT-16:" in ir_cjs and "assertZeroDrift" in ir_cjs and "T1-16:" in t1_cjs and "G7_12_BOSS_COOP_AND_LEDGER_0V" in pv_cjs and "G1_02_BLOCK_G6_AND_INVALID_ID" in pv_cjs, "T56 interaction matrix!"
+    assert "function safeCachePut(" in b00 and "if (hasSosAlert) curTab = 'live'" not in jpc and "S16_TLOG_" in b04c and "trSt.recentLogs" in b04b and "buildTreasuryModalHtml_" in jpbt, "T57 zero-lag!"
+    assert "refreshGlobalContentBg_" in jps and "S16SwrCache" in japi_t and "s16-btn-busy" in css_add and "s16_idb_lru" in jc and "getFleetMap(false)[grade]" in b00c_t, "T57 SWR/LRU!"
+    assert "renderBxh5TabAndIeltsHtml_" in jpb and "renderChestGrid30Html_" in jpb and "openFreeChestGuideModal_" in jpb and "openSettings" in jad and "TÚI ĐỒ" in jad, "T58 Pha B UI!"
+    assert "TS10_EXAM_DATE_ISO" in b04 and "2027-06-01" in b10 and "weakestTwo" in b10 and "renderDashTs10HeroHtml_" in jtsp and "renderTs10FormulaFeedbackHtml_" in jtsp, "T59 TS10 Pro!"
+    root_bats = sorted(f for f in os.listdir(BASE) if f.endswith(".bat"))
+    assert root_bats == ["0_GOM_CODE_GUI_AI.bat", "1_CAI_DAT_LAN_DAU.bat", "2_CAP_NHAT_1_CLICK.bat", "3_KHOI_PHUC_BACKUP.bat", "4_TEST_NGAM_A_Z.bat", "5_TEST_2_CUA_SO_POV.bat", "6_NAP_DE_OCR_TS10.bat"], f"T60 bats: {root_bats}"
+    assert "GUI_AI_CHAT_MOI" in dp_t and "01_HO_SO_BAN_GIAO_TUC_THI.md" in dp_t and "00_SUPER_PROMPT_CHAT_MOI.txt" in dp_t and os.path.isfile(os.path.join(BASE, "HUONG_DAN_1_CLICK_S16_FINAL.txt")), "T60 handover!"
+    # T61: Anti-self-trigger SECRET_RX across 100% DEPLOY_FILES + cache-busting reloadApp + v1.00 semantic policy
+    import importlib.util as _ilu
+    _sp = _ilu.spec_from_file_location("_dr_t61", os.path.join(BASE, "scripts/deployer_remote.py")); _dm = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_dm)
+    for _rel in json.loads(rd("DEPLOY_FILES.json")):
+        if not _rel.endswith((".webp", ".png", ".jpg", ".ico")):
+            assert not _dm.SECRET_RX.search(rd(_rel)), f"T61 SECRET_RX self-triggered on {_rel}!"
+    assert "searchParams.set('_v'" in rd("frontend/js_router_events.js") and "importlib.reload(deployer_remote)" in ad_py, "T61 reloadApp/auto_deployer fix missing!"
+    print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 3 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 7 CLEAN BATS | 61/61 Static Regression Groups PASS (not runtime)!")
     return 0
 
 

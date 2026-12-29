@@ -6,7 +6,7 @@
 // =========================================================================
 
 var Ts10State = {
-  matrix: null, server: null, cache: {}, view: 'hub', mobTab: 'q',
+  matrix: null, manifest: null, server: null, cache: {}, view: 'hub', mobTab: 'q',
   session: null, loading: false, showTrans: false, savedKeys: {}
 };
 
@@ -30,6 +30,7 @@ async function enterTs10Hub() {
   try {
     var tasks = [
       fetchTs10Json_('matrix_hcm_2027.json').then(function (m) { Ts10State.matrix = m; }),
+      fetchTs10Json_('MANIFEST_TS10.json').then(function (mf) { Ts10State.manifest = mf; }).catch(function () {}),
       ApiClient.get('ts10Action', { action: 'getState', studentId: AppState.studentId }, 20000).then(function (r) {
         if (r && r.status === 'ok') Ts10State.server = r;
       })
@@ -59,17 +60,19 @@ function renderTs10HubHtml_() {
   var dGold = (sv.daily && sv.daily.gold) || 0, dPct = Math.min(100, Math.round((dGold * 100) / Math.max(1, dCap)));
   var statMap = {}; (sv.topicSummary || []).forEach(function (x) { statMap[x.id] = x; });
 
+  var cd = (typeof calcTs10CountdownFE_ === 'function') ? calcTs10CountdownFE_() : { displayDate: '01/06/2027', days: sv.daysLeft || 0, hours: '00', mins: '00', secs: '00' };
+  var m9 = (Ts10State.manifest && Ts10State.manifest.matrix_9x3) || {}, totalBankQ = (Ts10State.manifest && Ts10State.manifest.total_questions) || 27;
   var hero = '<div class="neo-card ts10-hero">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
-      '<div><div style="font-size:16.5px;font-weight:900;color:#fef08a;">🎯 CHIẾN DỊCH TUYỂN SINH 10 TP.HCM 2027 (KHỐI 9)</div>' +
-      '<div style="font-size:12.5px;font-weight:800;color:#e0f2fe;margin-top:3px;">Cụm câu mới đạt &ge; 60% nhận <b>+' + (sv.rewards.lv1 || 80) + ' / +' + (sv.rewards.lv2 || 120) + ' / +' + (sv.rewards.lv3 || 180) + 'V</b> (trần ' + fmtGold(dCap) + 'V/ngày) + <b>1 🟡 Rương Nhiệm Vụ</b>!</div></div>' +
-      '<div class="ts10-cd-pill"><div style="font-size:10px;font-weight:900;">ĐẾM NGƯỢC 06/06/2027</div><div style="font-size:22px;font-weight:900;line-height:1.1;">⏳ ' + (sv.daysLeft || 0) + ' NGÀY</div></div>' +
+      '<div><div style="font-size:17px;font-weight:900;color:#fef08a;">🎯 CHIẾN DỊCH TUYỂN SINH 10 — TIẾNG ANH (' + escapeHtml(cd.displayDate) + ')</div>' +
+      '<div style="font-size:13px;font-weight:800;color:#e0f2fe;margin-top:3px;">Cụm câu mới đạt &ge; 60% nhận <b>+' + (sv.rewards.lv1 || 80) + ' / +' + (sv.rewards.lv2 || 120) + ' / +' + (sv.rewards.lv3 || 180) + 'V</b> (trần ' + fmtGold(dCap) + 'V/N) + <b>1 🟡 Rương Nhiệm Vụ</b>!</div></div>' +
+      '<div class="ts10-cd-grid"><div class="ts10-cd-box"><b id="s16Ts10HubD">' + cd.days + '</b><span>NGÀY</span></div><div class="ts10-cd-box"><b id="s16Ts10HubH">' + cd.hours + '</b><span>GIỜ</span></div><div class="ts10-cd-box"><b id="s16Ts10HubM">' + cd.mins + '</b><span>PHÚT</span></div><div class="ts10-cd-box"><b id="s16Ts10HubS">' + cd.secs + '</b><span>GIÂY</span></div></div>' +
     '</div>' +
     '<div class="grid-3" style="margin-top:10px;">' +
-      '<div class="ts10-kpi"><span>💰 Vàng TS10 hôm nay</span><b>' + fmtGold(dGold) + ' / ' + fmtGold(dCap) + 'V</b><div class="vltk-prog-track"><div class="vltk-prog-fill" style="width:' + dPct + '%;"></div></div></div>' +
+      '<div class="ts10-kpi"><span>💰 Vàng TS10 hôm nay (Tổng: +' + fmtGold(sv.totalGold || 0) + 'V)</span><b>' + fmtGold(dGold) + ' / ' + fmtGold(dCap) + 'V</b><div class="vltk-prog-track"><div class="vltk-prog-fill" style="width:' + dPct + '%;"></div></div></div>' +
       '<div class="ts10-kpi"><span>🟡 Rương hôm nay</span><b>' + (sv.daily && sv.daily.chest ? '✅ Đã nhận 1/1' : 'Chưa nhận (0/1)') + '</b><small>Đạt &ge;60% 1 cụm để nhận!</small></div>' +
-      '<div class="ts10-kpi"><span>📚 Đã chinh phục</span><b>' + (sv.seenCount || 0) + ' câu mới</b><small>Sổ Đen CĐ: ' + (sv.bbCount || 0) + ' câu</small></div>' +
-    '</div></div>';
+      '<div class="ts10-kpi"><span>📚 Tiến độ kho TS10</span><b>' + (sv.seenCount || 0) + ' / ' + totalBankQ + ' câu</b><small>Sổ Đen CĐ: ' + (sv.bbCount || 0) + ' câu cần ôn</small></div>' +
+    '</div></div>' + (typeof renderTs10WeakestBannerHtml_ === 'function' ? renderTs10WeakestBannerHtml_(sv.weakestTwo) : '');
 
   var misHtml = '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;">' +
     '<div style="font-weight:900;font-size:13.5px;color:#9a3412;margin-bottom:7px;">⚡ 3 NHIỆM VỤ THÍCH ỨNG HÔM NAY (ƯU TIÊN CHUYÊN ĐỀ YẾU NHẤT)</div>' +
@@ -81,19 +84,11 @@ function renderTs10HubHtml_() {
         '<button class="btn btn-sm btn-red" style="width:100%;margin-top:8px;" data-act="ts10Start" data-t="' + escapeHtml(m.topic) + '" data-lv="' + m.level + '">⚡ LUYỆN NGAY</button></div>';
     }).join('') || '<div style="font-size:12.5px;color:var(--muted);">Đang tải 3 nhiệm vụ thích ứng...</div>') + '</div></div>';
 
-  var grid9 = '<div class="neo-card"><div style="font-weight:900;font-size:13.5px;color:#1e3a8a;margin-bottom:8px;">📖 9 CHUYÊN ĐỀ CHUẨN SỞ GD TP.HCM 2027 (3 LEVEL)</div>' +
+  var grid9 = '<div class="neo-card"><div style="font-weight:900;font-size:14.5px;color:#1e3a8a;margin-bottom:8px;">📖 9 CHUYÊN ĐỀ CHUẨN SỞ GD TP.HCM 2027 (TIẾN ĐỘ &amp; VÀNG TỪNG CHUYÊN ĐỀ)</div>' +
     '<div class="grid-3">' + (mx.topics || []).map(function (tp) {
-      var st = statMap[tp.id] || { correct: 0, total: 0, acc: -1 };
-      var accTxt = st.acc < 0 ? 'Chưa luyện' : (st.acc + '% (' + st.correct + '/' + st.total + ')');
-      var accClr = st.acc < 0 ? '#64748b' : (st.acc >= 80 ? '#15803d' : (st.acc >= 60 ? '#d97706' : '#dc2626'));
-      return '<div class="neo-card" style="margin:0;background:#f8fafc;padding:9px 10px;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;"><b style="font-size:13px;color:#0f172a;">' + tp.id + '. ' + escapeHtml(tp.name) + '</b><span class="pill" style="background:#e0f2fe;color:#0369a1;font-size:10px;">' + tp.exam_count + ' câu đề</span></div>' +
-        '<div style="font-size:11.5px;font-weight:800;color:' + accClr + ';margin:4px 0 7px 0;">Độ vững: ' + accTxt + '</div>' +
-        '<div class="grid-3" style="gap:4px;">' +
-          '<button class="btn btn-sm btn-green" style="padding:5px 3px;font-size:11px;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="1">Lv1<br>+80V</button>' +
-          '<button class="btn btn-sm btn-blue" style="padding:5px 3px;font-size:11px;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="2">Lv2<br>+120V</button>' +
-          '<button class="btn btn-sm btn-purple" style="padding:5px 3px;font-size:11px;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="3">Lv3<br>+180V</button>' +
-        '</div></div>';
+      var st = statMap[tp.id] || { correct: 0, wrong: 0, total: 0, gold: 0, acc: -1 };
+      var bTot = (m9[tp.id] && m9[tp.id].total) || 3;
+      return (typeof renderTs10TopicCardProHtml_ === 'function') ? renderTs10TopicCardProHtml_(tp, st, bTot) : '';
     }).join('') + '</div></div>';
 
   var bbList = (sv.bb || []).slice(0, 12);
@@ -160,9 +155,7 @@ function renderTs10PlayHtml_() {
     var savedM = !!Ts10State.savedKeys[q.q_hash];
     fbHtml = '<div class="neo-card" style="margin-top:10px;background:' + (s.isRight ? '#f0fdf4;border-color:#16a34a;' : '#fef2f2;border-color:#dc2626;') + '">' +
       '<div style="font-size:15px;font-weight:900;color:' + (s.isRight ? '#15803d' : '#b91c1c') + ';margin-bottom:5px;">' + (s.isRight ? '✅ CHÍNH XÁC TUYỆT VỜI!' : ('❌ CHƯA ĐÚNG — Đáp án chuẩn: ' + escapeHtml(q.answer))) + '</div>' +
-      (q.formula ? ('<div style="font-size:12.5px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">📐 <b>Công thức:</b> ' + escapeHtml(q.formula) + '</div>') : '') +
-      (q.word_family ? ('<div style="font-size:12.5px;font-weight:800;color:#6b21a8;margin-bottom:4px;">🧬 <b>Word Family:</b> ' + escapeHtml(q.word_family) + '</div>') : '') +
-      (q.explain_vi ? ('<div style="font-size:12.5px;font-weight:700;color:#1e293b;margin-bottom:4px;">💡 <b>Giải thích:</b> ' + escapeHtml(q.explain_vi) + '</div>') : '') +
+      (typeof renderTs10FormulaFeedbackHtml_ === 'function' ? renderTs10FormulaFeedbackHtml_(q, s, isMcq) : ((q.formula ? ('<div>📐 <b>Công thức:</b> ' + escapeHtml(q.formula) + '</div>') : '') + (q.explain_vi ? ('<div>💡 ' + escapeHtml(q.explain_vi) + '</div>') : ''))) +
       (q.trap_note ? ('<div style="background:#fef08a;border:2px solid #dc2626;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:900;color:#991b1b;margin-top:5px;">⚡ BẪY SỞ GD: ' + escapeHtml(q.trap_note) + '</div>') : '') +
       paraHtml +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">' +
@@ -242,6 +235,8 @@ async function finishTs10Batch_() {
     if (Ts10State.server) {
       Ts10State.server.daily = res.daily; Ts10State.server.bbCount = res.bbCount; Ts10State.server.bb = res.bb;
       Ts10State.server.missions = res.missions; Ts10State.server.topicSummary = res.topicSummary;
+      if (res.totalGold !== undefined) Ts10State.server.totalGold = res.totalGold;
+      if (res.weakestTwo) Ts10State.server.weakestTwo = res.weakestTwo;
     }
     s.serverRes = res; Ts10State.view = 'result';
     if (res.goldDelta > 0 && typeof spawnGoldCoinRain === 'function') spawnGoldCoinRain(12);

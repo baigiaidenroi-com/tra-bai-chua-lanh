@@ -28,3 +28,8 @@ Giữ khóa CSS, assets, schema, giới hạn 420 dòng và tiếng Việt có d
 - Luôn chạy `python3 scripts/build_s16_html.py` → `python3 scripts/qa_auditor_s16.py` (9 Cổng + Regression Suite = `0` lỗi) trước khi xuất `.zip`.
 - Khi có sửa tệp `.gs` backend: xuất đầy đủ gói `.zip` KÈM từng tệp `.gs.txt` đã sửa đặt rời ngay bên ngoài để mở copy thẳng trên Mobile.
 - Đọc đủ bộ 9 Tệp Sống trong `/docs/`: `ARCHITECTURE.md`, `FLOWS.md`, `ENV_AND_DEPS.md`, `DESIGN_SYSTEM.md`, `DECISIONS_AND_BUGS.md`, `ROADMAP_CHECKLIST.md`, `CHANGELOG_ROLLBACK.md`, `HANDOVER.md`.
+
+## Quy Ước Đánh Số Phiên Bản (`version.json`, `00_Core_Hub.gs`, `js_core.js`)
+- Bắt đầu chuẩn hóa từ **`v1.00`**.
+- Cập nhật nhỏ / sửa lỗi / tinh chỉnh giao diện: tăng số lẻ 2 chữ số (`v1.01`, `v1.02`, ..., `v1.99`).
+- Chỉ nhảy số lớn (`v2.00`, `v3.00`...) khi có **Big Update** tính năng lớn.

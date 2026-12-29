@@ -107,18 +107,31 @@ document.addEventListener('visibilitychange', function () {
   }
 });
 
-async function openPublicTreasuryModalLive() {
-  AppUI.openModal('📜 SỔ KÊ KHAI LỘC KHỐ TỤ BẢO BỒN', '<div style="text-align:center;padding:22px;font-weight:800;">Đang tải 20 giao dịch mới nhất từ máy chủ...</div>', '#b45309', '#fff', '');
-  var r = await ApiClient.get('bossTetAction', { action: 'getTreasuryLogs' }, 20000);
-  if (!r || r.status !== 'ok') { AppUI.toast('Không tải được Sổ Quỹ!'); return; }
-  var st = r.treasury || { pool: 0, hp: 5, maxHp: 5 };
-  var rows = (r.logs || []).map(function (lg) {
+function buildTreasuryModalHtml_(st, logs, syncing) {
+  var rows = (logs || []).map(function (lg) {
     var pos = lg.delta >= 0;
-    return '<tr><td style="font-size:11px;">' + escapeHtml(lg.time.substring(0, 16)) + '</td><td style="text-align:left;"><b>' + escapeHtml(lg.actor) + '</b></td><td style="text-align:left;font-size:11px;">' + escapeHtml(lg.reason) + '</td><td style="font-weight:900;color:' + (pos ? '#16a34a' : '#dc2626') + ';">' + (pos ? '+' : '') + fmtGold(lg.delta) + 'V</td><td><b>' + fmtGold(lg.balAfter) + 'V</b></td></tr>';
-  }).join('') || '<tr><td colspan="5" style="padding:12px;color:var(--muted);">Chưa có biến động quỹ nào.</td></tr>';
-  var html = '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:13px;font-weight:800;">Tụ Bảo Bồn hiện tại: <b style="color:#dc2626;font-size:18px;">' + fmtGold(st.pool) + ' VÀNG</b> | Lớp Khóa: <b>' + st.hp + '/' + st.maxHp + '</b>' + (st.weakened ? ' <span class="pill" style="background:#dc2626;color:#fff;">CỔNG SUY YẾU (2X)</span>' : '') + '</div>' +
-    '<div class="tbl-wrap" style="max-height:320px;overflow-y:auto;"><table class="s16-tbl"><thead><tr><th>Lúc</th><th>Người Góp / Rút</th><th>Lý Do Công Khai</th><th>Biến Động</th><th>Số Dư Hũ</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-  AppUI.openModal('📜 SỔ KÊ KHAI LỘC KHỐ TỤ BẢO BỒN (KHỚP 100% LEDGER)', html, '#b45309', '#fff', '');
+    return '<tr><td style="font-size:11.5px;">' + escapeHtml(String(lg.time || '').substring(0, 16)) + '</td><td style="text-align:left;"><b>' + escapeHtml(lg.actor) + '</b></td><td style="text-align:left;font-size:11.5px;">' + escapeHtml(lg.reason) + '</td><td style="font-weight:900;color:' + (pos ? '#16a34a' : '#dc2626') + ';">' + (pos ? '+' : '') + fmtGold(lg.delta) + 'V</td><td><b>' + fmtGold(lg.balAfter) + 'V</b></td></tr>';
+  }).join('') || '<tr><td colspan="5" style="padding:12px;color:var(--muted);">' + (syncing ? '⚡ Đang đồng bộ 20 giao dịch mới nhất...' : 'Chưa có biến động quỹ nào.') + '</td></tr>';
+  return '<div id="s16TlogWrap"><div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:13px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span>Tụ Bảo Bồn: <b style="color:#dc2626;font-size:18px;">' + fmtGold(st.pool) + ' VÀNG</b>' + (syncing ? ' <span class="pill" style="background:#fef08a;color:#92400e;">⚡ Đang làm mới...</span>' : '') + '</span></div>' +
+    '<div class="tbl-wrap" style="max-height:340px;overflow-y:auto;"><table class="s16-tbl"><thead><tr><th>Lúc</th><th>Người Góp / Rút</th><th>Lý Do Công Khai</th><th>Biến Động</th><th>Số Dư Hũ</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+}
+async function openPublicTreasuryModalLive() {
+  var tr0 = (AppState.pvpState && AppState.pvpState.treasury) || { pool: 0, hp: 5, maxHp: 5 };
+  var cKey = 's16_tlog_' + (AppState.grade || 'SANDBOX'), cached = null;
+  try { cached = JSON.parse(S16Local.getItem(cKey) || 'null'); } catch (e) {}
+  var initLogs = (Array.isArray(tr0.recentLogs) && tr0.recentLogs.length) ? tr0.recentLogs : ((cached && Array.isArray(cached.logs)) ? cached.logs : []);
+  var initSt = (cached && cached.treasury && !tr0.pool) ? cached.treasury : tr0;
+  var needFetch = !cached || (Date.now() - (cached.ts || 0)) > 30000 || !initLogs.length;
+  AppUI.openModal('📜 SỔ KÊ KHAI LỘC KHỐ TỤ BẢO BỒN', buildTreasuryModalHtml_(initSt, initLogs, needFetch), '#b45309', '#fff', '');
+  if (!needFetch) return;
+  try {
+    var r = await ApiClient.get('bossTetAction', { action: 'getTreasuryLogs' }, 18000);
+    if (!r || r.status !== 'ok') return;
+    try { S16Local.setItem(cKey, JSON.stringify({ ts: Date.now(), treasury: r.treasury, logs: r.logs || [] })); } catch (eS) {}
+    if (AppState.pvpState && AppState.pvpState.treasury) AppState.pvpState.treasury.recentLogs = r.logs || [];
+    var host = document.getElementById('s16TlogWrap');
+    if (host && host.parentNode) host.parentNode.innerHTML = buildTreasuryModalHtml_(r.treasury || initSt, r.logs || [], false);
+  } catch (e) {}
 }
 
 function renderSpyCheckReportModal_(r) {

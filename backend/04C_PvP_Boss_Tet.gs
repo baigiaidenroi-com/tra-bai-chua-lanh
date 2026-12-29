@@ -34,7 +34,7 @@ var BossTetPvpS16 = (function () {
     var cur = Math.max(0, Math.round(readCfgNum_(gSS, 'TREASURY_POOL', 15000))), next = Math.max(0, cur + d);
     writeCfgKey_(gSS, 'TREASURY_POOL', next);
     try { PvPS16.appendEvent(gSS, 'TREASURY_LOG', 'SYS', 'POOL', 'CONG_KHAI', 'DONE', Date.now() + 30 * 86400000, { actor: String(actorName || 'Hệ thống'), delta: d, balAfter: next, reason: String(reason || '') }); } catch (e) { throw e; }
-    try { var gCode = String(SchemaManager.readGradeConfig(gSS).GRADE_CODE || 'SANDBOX'); if (typeof V9PvpS16 !== 'undefined') V9PvpS16.publishLivePulse(gCode, { pool: next, lastLog: { actor: String(actorName || 'Hệ thống'), delta: d, reason: String(reason || '') } }); } catch (eP) {}
+    try { var gCode = String(SchemaManager.readGradeConfig(gSS).GRADE_CODE || 'SANDBOX').trim().toUpperCase(); CacheService.getScriptCache().remove('S16_TLOG_' + gCode); if (typeof V9PvpS16 !== 'undefined') V9PvpS16.publishLivePulse(gCode, { pool: next, lastLog: { actor: String(actorName || 'Hệ thống'), delta: d, reason: String(reason || '') } }); } catch (eP) {}
     return next;
   }
   // Phan bo V9.0: SHOP 90% dot / 10% Hu | TAX & PENALTY 75% dot / 25% Hu | VAULT_FEE 50% dot / 50% Hu
@@ -127,11 +127,15 @@ var BossTetPvpS16 = (function () {
     return out.slice(-5);
   }
   function getTreasuryLogs(grade) {
-    var gSS = CoreHub.getGradeSS(grade), rules = SchemaManager.readGlobalRules(false), st = getTreasuryState(gSS, rules);
-    var logs = PvPS16.readEvents(gSS).filter(function (e) { return e.type === 'TREASURY_LOG'; }).reverse().slice(0, 20).map(function (e) {
+    var g = CoreHub.normalizeGrade(grade), cKey = 'S16_TLOG_' + g;
+    try { var hit = CacheService.getScriptCache().get(cKey); if (hit) return JSON.parse(hit); } catch (eC) {}
+    var gSS = CoreHub.getGradeSS(g), rules = SchemaManager.readGlobalRules(false), st = getTreasuryState(gSS, rules);
+    var logs = PvPS16.readEvents(gSS).filter(function (e) { return e.type === 'TREASURY_LOG'; }).slice(-20).reverse().map(function (e) {
       return { time: e.timeStr, actor: e.payload.actor || 'Hệ thống', delta: parseInt(e.payload.delta, 10) || 0, balAfter: parseInt(e.payload.balAfter, 10) || 0, reason: e.payload.reason || '' };
     });
-    return { status: 'ok', treasury: st, logs: logs };
+    var res = { status: 'ok', treasury: st, logs: logs };
+    CoreHub.safeCachePut(cKey, res, 300);
+    return res;
   }
   function isTetClosed_(rules) {
     if (Number(rules.TET_EVENT_ON) === 0) return 'Sự kiện Đón Tết hiện đang tắt!';

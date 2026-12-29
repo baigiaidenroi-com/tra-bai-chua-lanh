@@ -142,9 +142,8 @@ function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
 function renderTier2StudyStationHtml_(isPrev) {
   var tCls = isPrev ? 'btn-disabled' : 'btn-red';
   var gCls = isPrev ? 'btn-disabled' : 'btn-green';
-  var ts10Card = (!isPrev && (AppState.grade === '9' || AppState.grade === 'SANDBOX'))
-    ? '<div class="ts10-dash-banner"><div><b style="font-size:14.5px;color:#fef08a;">🎯 CHIẾN DỊCH ÔN THI TUYỂN SINH 10 TP.HCM 2027 (KHỐI 9)</b><div style="font-size:12px;font-weight:800;color:#e0f2fe;margin-top:2px;">9 Chuyên đề × 3 Level · Reading tô sáng dẫn chứng · +80/+120/+180V/câu mới (trần 1.200V/N) + 1 🟡 Rương!</div></div><button class="btn btn-sm btn-yellow" data-act="openTs10">🚀 VÀO LUYỆN TS10</button></div>'
-    : '';
+  var ts10Card = (typeof renderDashTs10HeroHtml_ === 'function') ? '' : ((!isPrev && (AppState.grade === '9' || AppState.grade === 'SANDBOX'))
+    ? '<div class="ts10-dash-banner"><div><b style="font-size:14.5px;color:#fef08a;">🎯 CHIẾN DỊCH ÔN THI TUYỂN SINH 10 TP.HCM 2027 (KHỐI 9)</b></div><button class="btn btn-sm btn-yellow" data-act="openTs10">🚀 VÀO LUYỆN TS10</button></div>' : '');
   return '<div class="neo-card station-wrap">' + ts10Card +
     '<div class="sec-kicker">🎯 TRẠM HỌC &amp; THI 1-CHẠM (HÀNH TRÌNH TRI THỨC)</div>' +
     '<div class="station-grid-2">' +
@@ -226,14 +225,13 @@ function renderTier4RoyalBoardHtml_(isPrev, topHtml, vst) {
   var muted = S16Local.getItem('s16_mute_sos') === '1';
   var hasSosAlert = !isPrev && !muted && (AppState.pendingAlerts || []).length > 0;
   var curTab = AppState.dashBoardTab || (isPrev ? 'board' : 'live');
-  if (hasSosAlert) curTab = 'live';
 
   var bxhAndIelts = '<div class="stack-mob-2">' +
     '<div class="neo-card' + (isPrev ? ' mob-hide-prev' : '') + '" style="background:#fce7f3;margin:0;"><div style="font-weight:900;font-size:14px;color:#be123c;border-bottom:2px dashed #111;padding-bottom:6px;margin-bottom:8px;">🏆 TOP 5 PHÚ HÀO</div>' + topHtml + '</div>' +
     '<div class="neo-card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">' +
       '<div><div style="font-weight:900;font-size:14px;color:#1e3a8a;border-bottom:2px dashed #111;padding-bottom:6px;margin-bottom:8px;">' + s16ArtImg('ic_ielts_tower', 'ev-mini-ic', 'IELTS', '📊') + 'TIẾN ĐỘ DUNG NẠP TRI THỨC</div>' +
         '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">Tính đến <b style="color:#dc2626;">Unit ' + AppState.maxUnit + '</b>, Thái Phó đã truyền thụ:</div>' +
-        '<div style="background:#eff6ff;border:2px dashed #3b82f6;border-radius:8px;padding:7px;text-align:center;font-size:17px;font-weight:900;color:#1d4ed8;margin-bottom:8px;">' + vst.total + ' TỪ VỰNG</div>' +
+        '<div style="background:#eff6ff;border:2px dashed #3b82f6;border-radius:8px;padding:7px;text-align:center;font-size:17px;font-weight:900;color:#1d4ed8;margin-bottom:8px;">' + (vst.total > 0 ? (vst.total + ' TỪ VỰNG') : (AppState._bankPromise ? '⏳ ĐANG NẠP KHO TỪ...' : '0 TỪ VỰNG')) + '</div>' +
         '<div class="ielts-bars">' +
           '<div class="ielts-pill" style="border-color:#64748b;color:#334155;"><span>A1–B1</span><b>' + vst.b1 + '</b></div>' +
           '<div class="ielts-pill" style="border-color:#2563eb;color:#1d4ed8;"><span>B2 (5.5–6.5)</span><b>' + vst.b2 + '</b></div>' +
@@ -242,6 +240,9 @@ function renderTier4RoyalBoardHtml_(isPrev, topHtml, vst) {
     '</div></div>';
 
   var liveStage = typeof renderHotNewsHtml === 'function' ? renderHotNewsHtml() : '';
+  if (typeof renderBxh5TabAndIeltsHtml_ === 'function') {
+    return '<div class="neo-card" style="padding:11px;margin-bottom:12px;background:#fffbeb;"><div class="sec-kicker" style="display:flex;justify-content:space-between;align-items:center;"><span>⚡ SÂN KHẤU TRỰC TIẾP (LIVE 72H)</span>' + (hasSosAlert ? '<span class="pill" style="background:#dc2626;color:#fff;">SOS!</span>' : '') + '</div>' + liveStage + '</div>';
+  }
   return '<div class="tier-tab-shell">' +
     '<div class="tier-tab-bar">' +
       '<button class="tier-tab-btn' + (curTab === 'live' ? ' active' : '') + '" data-act="dashBoardTab" data-tab="live">⚡ SÂN KHẤU TRỰC TIẾP' + (hasSosAlert ? ' <span class="pill" style="background:#dc2626;color:#fff;font-size:9.5px;">SOS!</span>' : '') + '</button>' +
@@ -273,6 +274,7 @@ function renderQuanTinhCapBaoHtml_(missDl, isPrev) {
 }
 
 function updateWingClockTick_() {
+  if (typeof updateTs10CountdownTick_ === 'function') updateTs10CountdownTick_();
   var el = document.getElementById('s16DashFsClock');
   if (el) {
     var cd = getFlashCountdownTextFE_();

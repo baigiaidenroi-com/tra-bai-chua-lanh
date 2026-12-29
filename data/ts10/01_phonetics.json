@@ -23,7 +23,23 @@
       "formula": "Đuôi -ed đọc /t/ sau âm vô thanh (/k, tʃ, ʃ, s, f, p/); đọc /ɪd/ sau /t, d/; đọc /d/ sau các âm hữu thanh còn lại (nguyên âm /eɪ/ hữu thanh => /d/).",
       "explain_vi": "worked, watched, washed tận cùng âm vô thanh (/k, tʃ, ʃ/) nên -ed đọc /t/. Riêng played tận cùng nguyên âm /eɪ/ (hữu thanh) nên -ed đọc /d/.",
       "trap_note": "Bẫy Sở hay gài: nhầm chữ cái 'y' ở 'played' là phụ âm vô thanh; thực tế 'ay' phát âm là nguyên âm đôi /eɪ/.",
-      "q_hash": "69f483fabf291f6e"
+      "q_hash": "69f483fabf291f6e",
+      "split_words": [
+        "work+ED",
+        "watch+ED",
+        "play+ED",
+        "wash+ED"
+      ],
+      "physical_note": "Âm cuối vô thanh (/k, tʃ, ʃ/) không làm rung dây thanh quản => đồng hóa đuôi -ed thành âm vô thanh /t/. Riêng nguyên âm đôi /eɪ/ luôn làm rung dây thanh (hữu thanh) => kéo đuôi -ed đọc thành /d/.",
+      "examples_5": [
+        "look+ED /lʊkt/",
+        "stopp+ED /stɒpt/",
+        "miss+ED /mɪst/",
+        "stay+ED /steɪd/",
+        "enjoy+ED /ɪnˈdʒɔɪd/"
+      ],
+      "exceptions": "Tính từ đuôi -ed đọc /ɪd/ bất chấp âm trước => nak+ED /ˈneɪkɪd/, wick+ED /ˈwɪkɪd/ [độc ác], sacr+ED /ˈseɪkrɪd/ [linh thiêng], ag+ED /ˈeɪdʒɪd/ [cao tuổi], crook+ED /ˈkrʊkɪd/ [cong vẹo].",
+      "bre_ame": "Không có sự khác biệt."
     },
     {
       "id": "TS01_L2_01",
@@ -46,7 +62,23 @@
       "formula": "Cụm 'ch' gốc Hy Lạp (chemistry, character, school, chorus, architect) đọc là /k/; từ gốc Anh-Pháp thông dụng (charity, check, church) đọc /tʃ/.",
       "explain_vi": "A, B, D đều đọc là /k/. Chỉ có charity đọc là /tʃ/.",
       "trap_note": "Bẫy Sở: học sinh hay đọc nhầm 'character' thành /tʃ/ vì mặt chữ giống 'charity'.",
-      "q_hash": "dc3c9b30bb216f99"
+      "q_hash": "dc3c9b30bb216f99",
+      "split_words": [
+        "CH+emistry",
+        "CH+aracter",
+        "CH+arity",
+        "s+CH+ool"
+      ],
+      "physical_note": "Từ mượn gốc Hy Lạp (chữ chi χ) đóng hoàn toàn gốc lưỡi vào ngạc mềm tạo âm tắc vô thanh /k/. Riêng 'charity' gốc Anh-Pháp dùng đầu lưỡi chạm lợi tạo âm tắc-xát /tʃ/.",
+      "examples_5": [
+        "CH+orus /ˈkɔːrəs/ [điệp khúc]",
+        "archi+CH+ect -> ar+CH+itect /ˈɑːkɪtekt/",
+        "me+CH+anic /məˈkænɪk/",
+        "CH+urch /tʃɜːtʃ/",
+        "CH+eck /tʃek/"
+      ],
+      "exceptions": "Từ mượn gốc Pháp giữ âm xát /ʃ/ => CH+ef /ʃef/, ma+CH+ine /məˈʃiːn/, bro+CH+ure /ˈbrəʊʃə(r)/ [tờ rơi], CH+ampagne /ʃæmˈpeɪn/, para+CH+ute /ˈpærəʃuːt/ [cái dù].",
+      "bre_ame": "BrE: character /ˈkærəktə(r)/ (non-rhotic bỏ /r/ cuối) vs AmE: /ˈkærəktər/ (cuốn lưỡi đọc rõ /r/). Chốt SGK VN: ưu tiên BrE."
     },
     {
       "id": "TS01_L3_01",
@@ -69,7 +101,23 @@
       "formula": "Ngoại lệ tính từ đuôi -ed luôn đọc /ɪd/ bất chấp âm trước: naked, sacred, wicked, aged, learned, crooked, rugged. Động từ thường 'baked' theo quy tắc âm vô thanh /k/ => /t/.",
       "explain_vi": "naked, sacred, wicked là các tính từ đặc biệt đuôi -ed đọc /ɪd/. Riêng baked (/k/ vô thanh) đọc /t/.",
       "trap_note": "Bẫy phân loại 9+ TP.HCM: nhiều bạn thấy 'k' trước 'ed' trong naked/wicked nên áp quy tắc thường chọn /t/ là dính bẫy!",
-      "q_hash": "e4ee7696f3c91fdc"
+      "q_hash": "e4ee7696f3c91fdc",
+      "split_words": [
+        "nak+ED",
+        "sacr+ED",
+        "wick+ED",
+        "bak+ED"
+      ],
+      "physical_note": "Các tính từ cổ gốc Anh giữ nguyên âm tiết phụ /ɪd/ để tách nghĩa tính từ. Riêng động từ 'baked' kết thúc bằng âm tắc vô thanh /k/ => đồng hóa đọc nhanh thành /t/.",
+      "examples_5": [
+        "ag+ED /ˈeɪdʒɪd/ [cao tuổi]",
+        "learn+ED /ˈlɜːnɪd/ [uyên bác]",
+        "crook+ED /ˈkrʊkɪd/ [cong vẹo]",
+        "rugg+ED /ˈrʌɡɪd/ [gồ ghề]",
+        "cook+ED /kʊkt/"
+      ],
+      "exceptions": "Khi 'learned' hoặc 'aged' dùng làm ĐỘNG TỪ (không phải tính từ đứng trước danh từ) thì trở lại quy tắc thường => learn+ED /lɜːnd/, ag+ED /eɪdʒd/.",
+      "bre_ame": "Không có sự khác biệt."
     }
   ]
 }

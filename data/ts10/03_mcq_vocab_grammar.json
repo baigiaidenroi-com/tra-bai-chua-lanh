@@ -16,7 +16,20 @@
       "answer": "A",
       "explain_vi": "conserve energy = tiết kiệm / bảo tồn năng lượng (collocation chuẩn Unit 7-9 Global Success).",
       "trap_note": "Không nhầm 'conserve' (bảo tồn tài nguyên) với 'preserve' (bảo quản di sản/thực phẩm).",
-      "q_hash": "bbdf5d81367ae6f2"
+      "q_hash": "bbdf5d81367ae6f2",
+      "signal_cue": "TURN OFF THE LIGHTS ... TO _____ ENERGY",
+      "formula": "TO + V0 (chỉ mục đích) + COLLOCATION: CONSERVE + ENERGY / WATER / WILDLIFE => bảo tồn, tiết kiệm tài nguyên",
+      "distractors": [
+        "A. conserve (v: tiết kiệm/bảo tồn) => ĐÚNG ngữ cảnh tắt đèn giữ điện.",
+        "B. pollute (v: làm ô nhiễm) => LOẠI (ngược nghĩa).",
+        "C. waste (v: lãng phí) => LOẠI (ngược mục đích tắt đèn).",
+        "D. destroy (v: phá hủy) => LOẠI (sai nghĩa)."
+      ],
+      "related_items": [
+        "conserve energy/water (tiết kiệm tài nguyên)",
+        "preserve heritage/food (bảo quản di sản/thực phẩm)",
+        "save electricity (tiết kiệm điện)"
+      ]
     },
     {
       "id": "TS03_L2_01",
@@ -32,7 +45,20 @@
       "answer": "B",
       "explain_vi": "Mệnh đề chính dùng 'would drop' => Câu điều kiện loại 2 (giả định trái hiện tại): If + S + V2/ed, S + would + V0.",
       "trap_note": "Bẫy Sở: thấy 'our city' số ít nên hay vội chọn A (installs) mà quên nhìn 'would drop' ở vế sau.",
-      "q_hash": "7b018b1cf0936de1"
+      "q_hash": "7b018b1cf0936de1",
+      "signal_cue": "IF OUR CITY _____ ..., ELECTRICITY BILLS WOULD DROP",
+      "formula": "CÂU ĐIỀU KIỆN LOẠI 2: IF + S + V2/ED, S + WOULD/COULD + V0 (giả định trái hiện tại)",
+      "distractors": [
+        "A. installs (Hiện tại đơn — Loại 1) => LOẠI vì vế sau là WOULD DROP.",
+        "B. installed (Quá khứ đơn V2/ed) => ĐÚNG công thức Điều kiện Loại 2.",
+        "C. will install (Tương lai đơn) => LOẠI (không dùng will trong mệnh đề If loại 1/2).",
+        "D. has installed (Hiện tại hoàn thành) => LOẠI (sai thì điều kiện)."
+      ],
+      "related_items": [
+        "Loại 1: If + V(s/es), will + V0",
+        "Loại 2: If + V2/ed (were), would + V0",
+        "Loại 3: If + had + V3/ed, would have + V3/ed"
+      ]
     },
     {
       "id": "TS03_L3_01",
@@ -48,7 +74,20 @@
       "answer": "C",
       "explain_vi": "Sau chỗ trống là cụm danh từ 'traditional pottery techniques' (kỹ thuật gốm truyền thống CỦA nghệ nhân) => dùng đại từ quan hệ sở hữu 'whose'.",
       "trap_note": "Thấy danh từ chỉ người 'The artisan' liền chọn 'who' là sập bẫy; luôn nhìn liền sau chỗ trống xem có danh từ sở hữu không!",
-      "q_hash": "f5c0e6d6cdec8d28"
+      "q_hash": "f5c0e6d6cdec8d28",
+      "signal_cue": "THE ARTISAN _____ TRADITIONAL POTTERY TECHNIQUES WERE FEATURED",
+      "formula": "N (người/vật) + WHOSE + CỤM DANH TỪ (N sở hữu) + V => đại từ quan hệ sở hữu",
+      "distractors": [
+        "A. who (+ V làm chủ ngữ) => LOẠI vì liền sau là cụm danh từ 'traditional pottery techniques'.",
+        "B. whom (+ S + V làm tân ngữ) => LOẠI vì thiếu quan hệ sở hữu 'của nghệ nhân'.",
+        "C. whose (+ N sở hữu) => ĐÚNG: kỹ thuật gốm CỦA nghệ nhân.",
+        "D. which (thay cho vật) => LOẠI vì tiền ngữ là người (The artisan)."
+      ],
+      "related_items": [
+        "N(người) + WHO + V",
+        "N(người) + WHOM + S + V",
+        "N(người/vật) + WHOSE + N + V"
+      ]
     }
   ]
 }

@@ -6,10 +6,11 @@
 
 // BO DINH TUYEN SU KIEN TAP TRUNG (100% EVENT DELEGATION — 0 INLINE ONCLICK!)
 document.addEventListener('click', async function (ev) {
-  var el = ev.target.closest('[data-act]'); if (!el) return;
+  var el = ev.target.closest('[data-act]'); if (!el || el.getAttribute('data-s16-busy') === '1') return;
   var act = el.getAttribute('data-act');
   if (act === 'dlFullLog' && typeof S16FlightLog !== 'undefined') { S16FlightLog.downloadTxt(); return; }
   if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('CLICK', act, { val: el.getAttribute('data-val') || el.getAttribute('data-id') || el.getAttribute('data-cmd') || '' });
+  if (act !== 'vkKey' && typeof s16MarkClickBusy_ === 'function') s16MarkClickBusy_(el, true);
   try {
   if (typeof handleStudentPenaltyClick === 'function' && (await handleStudentPenaltyClick(act, el))) return;
   if (typeof handlePenaltyToolsClick === 'function' && (await handlePenaltyToolsClick(act, el))) return;
@@ -31,7 +32,7 @@ document.addEventListener('click', async function (ev) {
   if (AppState.impersonating && AppState.impReadOnly && WRITE_ACTS[act]) { AppUI.toast('Đang khóa CHỈ ĐỌC để bảo vệ HS thật! Bấm nút [CHỈ ĐỌC] trên thanh vàng nếu muốn mở Test.'); return; }
 
   if (act === 'closeModal') { AppUI.closeModal(); return; }
-  if (act === 'reloadApp') { window.location.reload(); return; }
+  if (act === 'reloadApp') { try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (e) {} var uR = new URL(window.location.href); uR.searchParams.set('_v', String(Date.now())); window.location.replace(uR.toString()); return; }
   if (act === 'toggleLite') { toggleLiteMode(); return; }
   if (act === 'confirmToggleLite') { AppUI.closeModal(); applyLiteModeToggle(); return; }
   if (act === 'openVoLamHub') { if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { showPreviewLockedNotice('Võ Lâm Giao Chiến & Lôi Đài 1v1'); return; } openVoLamHubModal(); return; }
@@ -351,7 +352,7 @@ document.addEventListener('click', async function (ev) {
   if (act === 'vkKey') { return; }
   } catch (err) {
     AppUI.alert('THÔNG BÁO KẾT NỐI', (err && err.name === 'AbortError') ? 'Máy chủ Google đang phản hồi hơi chậm (hết thời gian chờ). Vui lòng thử bấm lại lần nữa!' : ('Lỗi: ' + (err && err.message ? err.message : String(err))));
-  }
+  } finally { if (typeof s16MarkClickBusy_ === 'function') s16MarkClickBusy_(el, false); }
 });
 
 function handleVkPress_(k) {

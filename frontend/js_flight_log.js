@@ -136,7 +136,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'VER2',
+      clientVersion: cfg.CLIENT_VERSION || 'v1.00',
       device: getDeviceTag_(),
       errors: snap
     };

@@ -14,9 +14,9 @@ Repo/project giữ nguyên, nhưng uploader tạo nhánh review; không có push
 
 <!-- S16_LIVE_TELEMETRY_START -->
 ## Chỉ Số Sống (Tự Động Cập Nhật Bởi `scripts/build_s16_html.py`)
-- **Phiên bản hiện hành:** `VER2` (`BLD-20261229-S16-VER2`)
-- **Quy mô mã nguồn:** `35` tệp Backend `.gs` (`<= 420L`) · `37` tệp Frontend (`<= 420L`)
-- **Dung lượng HTML biên dịch:** `sandbox.html` (`829.4 KB`) · `index.html` (`829.4 KB`)
+- **Phiên bản hiện hành:** `v1.00` (`BLD-20261229-S16-v1.00`)
+- **Quy mô mã nguồn:** `35` tệp Backend `.gs` (`<= 420L`) · `40` tệp Frontend (`<= 420L`)
+- **Dung lượng HTML biên dịch:** `sandbox.html` (`879.3 KB`) · `index.html` (`879.3 KB`)
 - **Cổng kiểm định:** 9-Gate QA Auditor + Neo-Brutalism CSS SHA-256 Lock + Static regression checks + GAS mock runtime tests (not cloud acceptance)
 <!-- S16_LIVE_TELEMETRY_END -->
 

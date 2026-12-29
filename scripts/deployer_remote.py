@@ -15,7 +15,7 @@ from pathlib import Path
 FORBIDDEN_BRANCHES = {"main", "master", "production", "prod"}
 TOKEN_STORE = Path.home() / ".gh_universal_token.json"
 SECRET_RX = re.compile(
-    r"(?:AIza[0-9A-Za-z_\-]{30,}|github_pat_[0-9A-Za-z_]{30,}|gh[pousr]_[0-9A-Za-z]{20,}|gsk_[0-9A-Za-z]{25,}|-----BEGIN )"
+    r"(?:AIza[0-9A-Za-z_\-]{30,}|github_pat_[0-9A-Za-z_]{30,}|gh[pousr]_[0-9A-Za-z]{20,}|gsk_[0-9A-Za-z]{25,}|-{5}BEGIN [A-Z ]+PRIVATE KEY-{5})"
 )
 
 
@@ -134,10 +134,7 @@ def auto_push_github(root, cfg, zip_names, ts_str, log_fn):
 
     if push_github_rest_api(root, cfg, zip_names, ts_str, log_fn):
         return True
-    bat = root / "2_CLICK_BUILD_VA_UP_STAGING_R2.bat"
-    if os.name == "nt" and bat.exists():
-        log_fn("[6A/7 GITHUB] Chuyen sang du phong 2_CLICK_BUILD_VA_UP_STAGING_R2.bat...")
-        return subprocess.run(["cmd", "/c", str(bat)], cwd=str(root)).returncode == 0
+    # Direct GitHub REST API / Git only (legacy .bat removed in Pha D)
     log_fn("[6A/7 GITHUB] THAT BAI: Hay chay 1_CAI_DAT_LAN_DAU.bat de luu GitHub Token.")
     return False
 
@@ -232,10 +229,7 @@ def auto_deploy_gas(root, cfg, ts_str, log_fn):
         finally:
             shutil.rmtree(stage, ignore_errors=True)
 
-    bat = root / "1_CLICK_DAY_31_GS_LEN_GAS.bat"
-    if os.name == "nt" and bat.exists():
-        log_fn("[6B/7 GAS] Chuyen sang du phong 1_CLICK_DAY_31_GS_LEN_GAS.bat...")
-        return subprocess.run(["cmd", "/c", str(bat)], cwd=str(root)).returncode == 0
+    # Direct Google clasp push + deploy only (legacy .bat removed in Pha D)
     log_fn("[6B/7 GAS] THAT BAI: Hay bam 1_CAI_DAT_LAN_DAU.bat de dang nhap clasp 1 lan.")
     return False
 

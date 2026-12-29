@@ -17,7 +17,13 @@
       "formula": "S + last + V2/ed + thời gian + ago <=> S + have/has not + V3/ed + for + khoảng thời gian.",
       "explain_vi": "Đổi quá khứ đơn 'last visited ... ago' sang hiện tại hoàn thành phủ định 'haven't visited ... for three years'.",
       "trap_note": "Bẫy hay mất 0.25đ: quên bỏ 'last' hoặc quên đổi 'ago' thành 'for'.",
-      "q_hash": "a33df3b628c6cdd8"
+      "q_hash": "a33df3b628c6cdd8",
+      "signal_cue": "I LAST VISITED Da Lat THREE YEARS AGO",
+      "steps": [
+        "Bước 1: Xác định thì câu gốc Quá khứ đơn có 'last' + 'ago' => chuyển sang Hiện tại hoàn thành phủ định.",
+        "Bước 2: Đổi 'last visited' => 'haven't visited' (giữ nguyên tân ngữ 'Da Lat').",
+        "Bước 3: Bỏ 'ago' ở cuối câu và thêm 'for' trước khoảng thời gian => 'for three years'."
+      ]
     },
     {
       "id": "TS09_L2_01",
@@ -33,7 +39,13 @@
       "formula": "Although + S + be + Adj <=> Despite + the + Adj + N (cụm danh từ).",
       "explain_vi": "Biến mệnh đề 'the traffic was heavy' thành cụm danh từ 'the heavy traffic' sau giới từ Despite.",
       "trap_note": "Không bao giờ dùng 'Despite of' — chỉ dùng 'Despite' hoặc 'In spite of'.",
-      "q_hash": "45bd7130732d6fd8"
+      "q_hash": "45bd7130732d6fd8",
+      "signal_cue": "ALTHOUGH THE TRAFFIC WAS HEAVY, we arrived on time",
+      "steps": [
+        "Bước 1: Sau 'Despite' bắt buộc là Cụm Danh Từ (N-phrase) hoặc V-ing (không dùng mệnh đề S+V).",
+        "Bước 2: Biến 'the traffic (N) was heavy (Adj)' thành cụm danh từ 'the + Adj + N' => 'the heavy traffic'.",
+        "Bước 3: Giữ nguyên dấu phẩy và mệnh đề chính phía sau."
+      ]
     },
     {
       "id": "TS09_L3_01",
@@ -49,7 +61,13 @@
       "formula": "Câu ước trái hiện tại: S + wish + S + V2/ed (đổi phủ định 'don't know' thành khẳng định quá khứ 'knew').",
       "explain_vi": "Ước cho hiện tại lùi 1 thì và đảo thể phủ định -> khẳng định: don't know => knew.",
       "trap_note": "Bẫy 9+: giữ nguyên 'didn't know' (ngược nghĩa) hoặc quên lùi thì.",
-      "q_hash": "a1087af91c15b70f"
+      "q_hash": "a1087af91c15b70f",
+      "signal_cue": "IT IS A PITY THAT I DON'T KNOW how to fix this laptop",
+      "steps": [
+        "Bước 1: 'It is a pity that + Hiện tại đơn' => dùng câu ước trái hiện tại (S + wish + S + V2/ed).",
+        "Bước 2: Đảo ngược thể phủ định 'don't know' sang khẳng định và lùi 1 thì => 'knew'.",
+        "Bước 3: Ghép trọn vế còn lại 'how to fix this laptop' (không lặp lại 'It is a pity')."
+      ]
     }
   ]
 }

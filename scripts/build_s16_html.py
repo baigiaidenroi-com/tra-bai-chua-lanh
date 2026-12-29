@@ -29,6 +29,8 @@ JS_ORDER = [
     'js_ui_hk2.js',
     'js_roi_and_hud.js',
     'js_v9_charter_live.js',
+    'js_ui_pha_b.js',
+    'js_ts10_pro.js',
     'js_ts10_student.js',
     'js_item_encyclopedia.js',
     'js_pc_wings.js',
@@ -83,9 +85,10 @@ def compile_html(frontend_dir, out_path, env_mode='SANDBOX', api_url=''):
     if not api_url:
         raise ValueError('Thieu api_url: bat buoc doc tu build-config.json (khong dung URL cung)!')
     css = open(os.path.join(frontend_dir, 'css_theme.css'), encoding='utf-8').read()
-    addon_css_p = os.path.join(frontend_dir, 'css_v15_addons.css')
-    if os.path.exists(addon_css_p):
-        css = css + '\n' + open(addon_css_p, encoding='utf-8').read()
+    for extra_css in ('css_v15_addons.css', 'css_v16_pro.css'):
+        ecp = os.path.join(frontend_dir, extra_css)
+        if os.path.exists(ecp):
+            css = css + '\n' + open(ecp, encoding='utf-8').read()
     js_parts = []
     loaded = []
     for fn in JS_ORDER:

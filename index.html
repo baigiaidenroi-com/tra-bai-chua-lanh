@@ -698,6 +698,202 @@ body.lite-mode .boss-hp-shake, body.lite-mode .boss-dmg-float { animation: none 
   .mob-hide-ts { display: none !important; }
 }
 
+/* PHA A (VER3): 16MS TACTILE PRESS FEEDBACK + ANTI-DOUBLE-CLICK BUSY + SWR SYNC BAR */
+.btn, .dash-tile-pro, .tier-tab-btn, .dock-btn, .arena-card, .qt-row, .ts10-opt-btn, .grade-btn-4, .pet-btn {
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active:not(:disabled), .dash-tile-pro:active, .dock-btn:active, .arena-card:active, .qt-row:active, .ts10-opt-btn:active:not(:disabled), .grade-btn-4:active, .pet-btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 #111 !important;
+  filter: brightness(0.95);
+}
+.tier-tab-btn:active { filter: brightness(0.9); transform: scale(0.985); }
+.s16-btn-busy { opacity: 0.72 !important; cursor: wait !important; transform: translate(2px, 2px) !important; box-shadow: 1px 1px 0 #111 !important; pointer-events: none; }
+.s16-sync-pill { background: #fef9c3; color: #854d0e; border: 2px solid #ca8a04; border-radius: 9px; padding: 6px 10px; margin-bottom: 8px; font-size: 12px; font-weight: 900; text-align: center; }
+
+/* =========================================================================
+   FILE: css_v16_pro.css | S16 VER4 (PHA B: BRIGHT TICKER + BIG ART + BIG TEXT + 5-TAB BXH + 30-SLOT CHEST GRID)
+   Giu nguyen 0 byte frontend/css_theme.css & css_v15_addons.css; tinh gon tuyet doi cho ca PC & Mobile 2GB RAM.
+   ========================================================================= */
+
+/* 1. CHU CHAY TONG SANG AM HOANG CUNG (HET CAM GIAC TOI!) */
+.ticker-bar {
+  background: linear-gradient(90deg, #fef9c3 0%, #ffedd5 50%, #fef9c3 100%) !important;
+  color: #991b1b !important;
+  border-bottom: 3px solid #111 !important;
+  padding: 7px 0 !important;
+}
+.ticker-inner {
+  color: #7f1d1d !important;
+  font-size: 14.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.2px;
+}
+.ticker-vip-row {
+  background: linear-gradient(90deg, #fde047, #fb923c, #fde047) !important;
+  color: #7f1d1d !important;
+  border-bottom: 2.5px solid #111 !important;
+}
+.ticker-vip-row.row-alt {
+  background: linear-gradient(90deg, #e0f2fe, #ddd6fe, #e0f2fe) !important;
+  color: #1e3a8a !important;
+}
+.ticker-vip-inner {
+  color: inherit !important;
+  text-shadow: none !important;
+  font-size: 14.5px !important;
+}
+
+/* 2. NANG CO CHU TOAN APP (DE DOC HON HAN TREN PC & MOBILE, KHONG CAT CHU) */
+body { font-size: 15px !important; }
+.neo-card { font-size: 14px; }
+.sec-kicker { font-size: 14px !important; letter-spacing: 0.3px; }
+.tile-pro-t { font-size: 14.5px !important; }
+.tile-pro-s { font-size: 12.5px !important; line-height: 1.3; }
+.btn { font-size: 14px; }
+.btn-sm { font-size: 13px !important; padding: 7px 11px !important; }
+.pill { font-size: 12px !important; }
+.modal-head b { font-size: 16px !important; }
+.modal-body { font-size: 14px; line-height: 1.5; }
+.dock-lbl { font-size: 11px !important; font-weight: 900 !important; }
+
+/* 3. PHONG TO HINH ANH BUA & VAT PHAM TRONG CHO DEN & TUI DO (78PX - 92PX DA MAT!) */
+.mkt-title-row { align-items: center !important; gap: 12px !important; }
+.mkt-ic-img {
+  width: 78px !important; height: 78px !important;
+  background: radial-gradient(circle, #ffffff 35%, #fef9c3 100%) !important;
+  border: 2.5px solid #111 !important; border-radius: 12px !important; padding: 4px !important;
+  box-shadow: 2.5px 2.5px 0 #111;
+  transition: transform 0.12s ease;
+}
+.mkt-ic-img:hover { transform: scale(1.07); }
+.mkt-ic-lg { width: 84px !important; height: 84px !important; }
+.vltk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 9px !important; }
+.vltk-slot { padding: 6px !important; border-width: 3px !important; }
+.vltk-slot-img { width: 100% !important; height: 100% !important; }
+.vltk-insp-art { width: 96px !important; height: 96px !important; }
+.vltk-insp-img { width: 84px !important; height: 84px !important; }
+.vltk-qty { font-size: 12.5px !important; padding: 1px 6px !important; }
+
+/* 4. BXH 5 TAB SONG SONG TRI THUC IELTS (TANG 2) */
+.bxh-ielts-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 12px; margin-bottom: 12px; align-items: stretch; }
+.bxh-5tab-card { background: linear-gradient(160deg, #fff1f2 0%, #fffbeb 100%) !important; border-color: #111 !important; margin: 0 !important; display: flex; flex-direction: column; }
+.bxh-5tab-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 9px; }
+.bxh-5tab-btn {
+  border: 2.5px solid #111; border-radius: 8px; padding: 6px 4px; background: #fff; color: #1e293b;
+  font-size: 12px; font-weight: 900; cursor: pointer; text-align: center; line-height: 1.15;
+  box-shadow: 2px 2px 0 #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bxh-5tab-btn.active { background: #facc15; color: #111; border-color: #111; }
+.bxh-row-pro {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px 11px; border: 2.5px solid #111; border-radius: 10px; margin-bottom: 6px;
+  background: #fff; color: #111; font-size: 14px; font-weight: 900;
+}
+.bxh-row-pro.top1 { background: linear-gradient(90deg, #fef08a, #fde047); }
+.bxh-row-pro.me { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+.ielts-card-pro { background: linear-gradient(160deg, #eff6ff 0%, #ffffff 100%) !important; margin: 0 !important; display: flex; flex-direction: column; justify-content: space-between; }
+.ielts-total-box { background: #fff; border: 3px dashed #2563eb; border-radius: 11px; padding: 9px; text-align: center; font-size: 21px; font-weight: 900; color: #1d4ed8; margin-bottom: 9px; }
+.ielts-prog-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 9px; border: 2.5px solid #111; border-radius: 9px; margin-bottom: 6px; background: #fff; font-size: 13.5px; font-weight: 900; }
+
+/* 5. KHO RUONG DANG LUOI 30 O (1 MAN HINH 0 SCROLL: PC 6x5 | MOBILE 5x6) */
+.cg-top-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: #fffbeb; border: 3px solid #111; border-radius: 11px; padding: 7px 10px; margin-bottom: 8px;
+}
+.chest-grid-30 {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px;
+  background: #fefce8; border: 3px solid #111; border-radius: 12px; padding: 8px;
+  box-shadow: 4px 4px 0 #111; margin-bottom: 8px;
+}
+.cg-slot {
+  position: relative; height: 58px; border-radius: 9px; border: 2.5px solid #111;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; user-select: none; overflow: hidden; padding: 2px;
+  transition: transform 0.08s ease;
+}
+.cg-slot img { width: 40px; height: 40px; object-fit: contain; display: block; background: transparent !important; }
+.cg-slot.filled-daily { background: linear-gradient(145deg, #dcfce7, #bbf7d0); border-color: #16a34a; }
+.cg-slot.filled-quest { background: linear-gradient(145deg, #fef9c3, #fde047); border-color: #ca8a04; }
+.cg-slot.filled-tycoon { background: linear-gradient(145deg, #fee2e2, #fed7aa); border-color: #dc2626; }
+.cg-slot.filled-vip2 { background: linear-gradient(145deg, #e0f2fe, #bae6fd); border-color: #0284c7; }
+.cg-slot.filled-vip3 { background: linear-gradient(145deg, #fef08a, #fbbf24); border-color: #b45309; }
+.cg-slot.sel { box-shadow: 0 0 0 2.5px #dc2626, 3px 3px 0 #111; transform: translateY(-2px); }
+.cg-slot.empty { background: #ffffff; border: 2px dashed #94a3b8; color: #94a3b8; font-size: 10.5px; font-weight: 800; cursor: default; }
+.cg-slot.locked { background: #e2e8f0; border: 2px dashed #64748b; color: #475569; font-size: 10.5px; font-weight: 900; }
+.cg-slot.locked-vip { background: #faf5ff; border: 2px dashed #9333ea; color: #6b21a8; font-size: 10px; font-weight: 900; }
+.cg-slot-tag { position: absolute; bottom: 1px; right: 2px; background: rgba(17,17,17,0.85); color: #fef08a; font-size: 9px; font-weight: 900; padding: 0 4px; border-radius: 4px; line-height: 1.3; }
+.cg-act-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: #ffffff; border: 3px solid #111; border-radius: 11px; padding: 8px 10px;
+}
+
+/* 6. SETTING MODAL & MOBILE RESPONSIVE (360px-390px TINH GIAN, 0 CHE CHU, 0 TRAN NGANG) */
+.set-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: #fff; border: 2.5px solid #111; border-radius: 11px; padding: 10px 12px; margin-bottom: 8px;
+}
+@media (max-width: 820px) {
+  .bxh-ielts-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 14px !important; }
+  .ticker-inner { font-size: 13.5px !important; }
+  .mkt-ic-img { width: 66px !important; height: 66px !important; }
+  .vltk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .vltk-insp-art { width: 82px !important; height: 82px !important; }
+  .vltk-insp-img { width: 72px !important; height: 72px !important; }
+  .bxh-5tab-bar { gap: 4px; }
+  .bxh-5tab-btn { font-size: 11px; padding: 7px 2px; }
+  .bxh-row-pro { font-size: 13px; padding: 7px 9px; }
+  .chest-grid-30 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding: 6px; }
+  .cg-slot { height: 50px; }
+  .cg-slot img { width: 34px; height: 34px; }
+  .cg-top-bar { padding: 6px 8px; font-size: 12.5px; }
+  .cg-act-bar { padding: 7px 8px; }
+  .dash-action-dock { gap: 4px !important; }
+  .dock-btn { padding: 5px 6px !important; min-width: 44px !important; }
+}
+
+/* PHA C (VER5): HERO COUNTDOWN TS10 01/06/2027 + PROGRESS BAR 2 MAU + KEY CONG THUC */
+.ts10-hero-dash {
+  display: grid; grid-template-columns: 1.35fr auto auto; gap: 12px; align-items: center;
+  background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b45309 100%);
+  color: #fff; border: 3.5px solid #111; border-radius: 14px; padding: 12px 14px;
+  margin-bottom: 12px; box-shadow: 5px 5px 0 #111; cursor: pointer;
+}
+.ts10-hd-kicker { font-size: 16px; font-weight: 900; color: #fef08a; letter-spacing: 0.2px; line-height: 1.2; }
+.ts10-hd-sub { font-size: 13px; font-weight: 800; color: #fff7ed; margin-top: 4px; line-height: 1.4; }
+.ts10-cd-grid { display: grid; grid-template-columns: repeat(4, minmax(54px, 1fr)); gap: 6px; }
+.ts10-cd-box {
+  background: #111; color: #facc15; border: 2.5px solid #fef08a; border-radius: 10px;
+  padding: 5px 6px; text-align: center; box-shadow: 2px 2px 0 rgba(0,0,0,0.45);
+}
+.ts10-cd-box b { display: block; font-size: 20px; font-weight: 900; line-height: 1.05; }
+.ts10-cd-box span { display: block; font-size: 9.5px; font-weight: 900; color: #fff; letter-spacing: 0.5px; margin-top: 2px; }
+.ts10-hd-cta { padding: 11px 14px !important; font-size: 14px !important; white-space: nowrap; }
+.ts10-pbar-wrap { display: flex; width: 100%; height: 11px; background: #e2e8f0; border: 2px solid #111; border-radius: 7px; overflow: hidden; margin: 6px 0 6px 0; }
+.ts10-pbar-ok { height: 100%; background: linear-gradient(90deg, #16a34a, #4ade80); }
+.ts10-pbar-bad { height: 100%; background: linear-gradient(90deg, #ef4444, #f97316); }
+.ts10-stat-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
+.ts10-sc { background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 2px 6px; font-size: 11.5px; font-weight: 800; }
+.ts10-sc.ok { background: #dcfce7; color: #14532d; border-color: #86efac; }
+.ts10-sc.bad { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.ts10-sc.gold { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+.ts10-fbox { background: #fff; border: 2px solid #cbd5e1; border-left: 5px solid #334155; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; font-size: 13.5px; font-weight: 700; color: #0f172a; line-height: 1.48; }
+.ts10-fbox.f-cue { border-left-color: #dc2626; background: #fff1f2; }
+.ts10-fbox.f-pos { border-left-color: #2563eb; background: #eff6ff; color: #1e3a8a; font-weight: 800; }
+.ts10-fbox.f-morph { border-left-color: #16a34a; background: #f0fdf4; color: #14532d; }
+.ts10-fbox.f-fam { border-left-color: #7c3aed; background: #faf5ff; }
+.ts10-deep-box { border: 2px dashed #2563eb; border-radius: 9px; padding: 7px 9px; background: #f8fafc; margin-bottom: 6px; }
+.ts10-deep-box summary { cursor: pointer; font-size: 12.5px; font-weight: 900; color: #1d4ed8; }
+@media (max-width: 820px) {
+  .ts10-hero-dash { grid-template-columns: 1fr; text-align: center; padding: 11px; gap: 8px; }
+  .ts10-cd-grid { max-width: 310px; margin: 0 auto; width: 100%; }
+  .ts10-hd-cta { width: 100%; }
+}
+
 </style>
 </head>
 <body>
@@ -863,7 +1059,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'VER2',
+      clientVersion: cfg.CLIENT_VERSION || 'v1.00',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -1005,8 +1201,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'LIVE',
-  CLIENT_VERSION: 'VER2',
-  BUILD_ID: 'BLD-20261229-S16-VER2'
+  CLIENT_VERSION: 'v1.00',
+  BUILD_ID: 'BLD-20261229-S16-v1.00'
 };
 var PETS_S16 = [
   { icon: '🧲', img: 'pet_01', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', img: 'pet_02', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -1040,7 +1236,7 @@ var AppState = {
   pendingAlerts: [],
   kickStrikes: 0,
   adminToken: S16Session.getItem('s16_adm_tk') || '',
-  adminAuthRequired: true, studentToken: '', parentToken: '',
+  adminAuthRequired: true, studentToken: '', parentToken: '', _syncingLogin: false, _loginSyncPromise: null,
   liteMode: S16Local.getItem('s16_lite_mode') === '1',
   semesterStartUnit: 7,
   maxUnit: 7,
@@ -1128,8 +1324,15 @@ var IDBStore = (function () {
       return open().then(function (db) {
         if (!db) return true;
         return new Promise(function (r) {
-          try { var tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = function () { r(true); }; tx.onerror = function () { r(false); }; }
-          catch (e) { r(false); }
+          try {
+            var tx = db.transaction('kv', 'readwrite'), st = tx.objectStore('kv'); st.put(v, k);
+            var lru = []; try { lru = JSON.parse(S16Local.getItem('s16_idb_lru') || '[]'); } catch (eL) { lru = []; }
+            if (!Array.isArray(lru)) lru = [];
+            lru = lru.filter(function (x) { return x && x.k !== k; }); lru.push({ k: k, ts: Date.now() });
+            while (lru.length > 12) { var old = lru.shift(); if (old && old.k) { delete mem[old.k]; try { st.delete(old.k); } catch (eD) {} } }
+            S16Local.setItem('s16_idb_lru', JSON.stringify(lru));
+            tx.oncomplete = function () { r(true); }; tx.onerror = function () { r(false); };
+          } catch (e) { r(false); }
         });
       });
     },
@@ -1379,6 +1582,10 @@ var ApiClient = (function () {
     return 'RQ_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2) + '_' + Math.random().toString(36).slice(2);
   }
   async function send(payload, timeoutMs) {
+    var mReq = String((payload && payload.mode) || '');
+    if (AppState._loginSyncPromise && !/^(ping|init|loginFast|loginSync|verifyAdminLogin|logoutSession)$/.test(mReq)) {
+      try { await AppState._loginSyncPromise; } catch (eSwr) {}
+    }
     var url = getApiUrl();
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/(exec|dev)$/.test(url)) throw new Error('Link API ph\u1ea3i l\u00e0 Web App Google Apps Script /exec h\u1ee3p l\u1ec7.');
     var body = Object.assign({ grade: AppState.grade || 'SANDBOX', studentId: AppState.studentId || '', deviceId: AppState.deviceId,
@@ -1425,10 +1632,64 @@ function s16Logout() {
   if (AppState.exam && !AppState.exam.finished) { AppUI.toast('H\u00e3y n\u1ed9p ho\u1eb7c k\u1ebft th\u00fac b\u00e0i tr\u01b0\u1edbc khi \u0111\u0103ng xu\u1ea5t.'); return; }
   ApiClient.post({ mode: 'logoutSession' }).catch(function () {});
   HeartbeatMgr.stop(); if (typeof clearExamTimer === 'function') clearExamTimer();
+  AppState._syncingLogin = false; AppState._loginSyncPromise = null;
   AppState.studentToken = ''; AppState.parentToken = ''; AppState.adminToken = ''; S16Session.removeItem('s16_adm_tk');
   AppState.studentId = ''; AppState.profile = null; AppState.exam = null; AppState.recentLogs = []; AppState.students = [];
   AppState.dashboardCache = {}; AppState.pvpState = null; AppState.impersonating = false; AppState.impReadOnly = false;
   AppState.fleetStatus = 'LIVE'; AppState.previewDoneCount = 0; AppUI.closeModal(); goScreen('login');
+}
+
+var S16SwrCache = (function () {
+  function key(g, sid) { return 's16_swr_' + String(g || '').toUpperCase() + '_' + String(sid || '').toUpperCase(); }
+  function save(g, sid) {
+    if (!g || !sid || sid === 'T11' || !AppState.profile) return;
+    try {
+      var snap = {
+        ts: Date.now(), ver: S16_CONFIG.CLIENT_VERSION, seasonId: AppState.seasonId || '',
+        fleetStatus: AppState.fleetStatus || 'LIVE', semesterStartUnit: AppState.semesterStartUnit || 7,
+        maxUnit: AppState.maxUnit || 7, targetUnit: AppState.targetUnit || 7, vocabVersion: AppState.vocabVersion || 'V16_1',
+        baoBai: AppState.baoBai || '', noteManual: AppState.noteManual || '', deadlines: AppState.deadlines || [],
+        rules: AppState.rules || {}, pvpAttackOn: AppState.pvpAttackOn !== false, goldPerVnd: AppState.goldPerVnd || 10,
+        profile: AppState.profile, dashboardCache: AppState.dashboardCache || {},
+        pvpState: AppState.pvpState ? {
+          pvpAttackOn: AppState.pvpState.pvpAttackOn, activeBuffs: AppState.pvpState.activeBuffs,
+          treasury: AppState.pvpState.treasury, chestState: AppState.pvpState.chestState,
+          pendingDuels: AppState.pvpState.pendingDuels, activeRains: AppState.pvpState.activeRains,
+          hotNews: AppState.pvpState.hotNews, personalLog: AppState.pvpState.personalLog,
+          tickerMsgs: AppState.pvpState.tickerMsgs, matBao: AppState.pvpState.matBao,
+          guardState: AppState.pvpState.guardState, tycoonState: AppState.pvpState.tycoonState,
+          vaultFeeQuote: AppState.pvpState.vaultFeeQuote, ghostCount: AppState.pvpState.ghostCount
+        } : null
+      };
+      var raw = JSON.stringify(snap);
+      if (raw.length < 180000) S16Local.setItem(key(g, sid), raw);
+    } catch (e) {}
+  }
+  function load(g, sid) {
+    if (!g || !sid || sid === 'T11' || (typeof navigator !== 'undefined' && navigator.webdriver)) return null;
+    try {
+      var raw = S16Local.getItem(key(g, sid));
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.profile || s.ver !== S16_CONFIG.CLIENT_VERSION || (Date.now() - (s.ts || 0)) > 86400000) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function apply(s, id) {
+    AppState.fleetStatus = s.fleetStatus || 'LIVE'; AppState.seasonId = s.seasonId || '';
+    AppState.semesterStartUnit = s.semesterStartUnit || 7; AppState.maxUnit = s.maxUnit || 7; AppState.targetUnit = s.targetUnit || 7;
+    AppState.vocabVersion = s.vocabVersion || 'V16_1'; AppState.baoBai = s.baoBai || ''; AppState.noteManual = s.noteManual || '';
+    AppState.deadlines = s.deadlines || []; AppState.rules = s.rules || {}; AppState.pvpAttackOn = s.pvpAttackOn !== false;
+    AppState.goldPerVnd = s.goldPerVnd || 10; AppState.studentId = id; AppState.profile = s.profile;
+    AppState.studentName = (s.profile && s.profile.name) || id; AppState.dashboardCache = s.dashboardCache || {};
+    AppState.pvpState = s.pvpState || null; AppState.recentLogs = []; AppState.totalLogs = 0;
+  }
+  return { save: save, load: load, apply: apply };
+})();
+function s16MarkClickBusy_(el, busy) {
+  if (!el || !el.classList) return;
+  if (busy) { el.classList.add('s16-btn-busy'); el.setAttribute('data-s16-busy', '1'); }
+  else { el.classList.remove('s16-btn-busy'); el.removeAttribute('data-s16-busy'); }
 }
 
 
@@ -1694,47 +1955,53 @@ async function performLogin() {
       if (typeof enterAdminSuite === 'function') await enterAdminSuite();
       return;
     }
-    if (hasWarm) {
-      init = slot.data || (await slot.pending);
+    var swr = (typeof S16SwrCache !== 'undefined') ? S16SwrCache.load(AppState.grade, id) : null;
+    if (swr && Number((swr.rules || {}).TU_HUYET_GATE_ON) !== 1 && swr.fleetStatus === 'LIVE') {
+      S16SwrCache.apply(swr, id); AppState._syncingLogin = true;
+      IDBStore.get('bank_' + AppState.grade + '_' + AppState.vocabVersion).then(function (cb) { if (cb) { AppState.bank = cb; if (AppState.screen === 'dashboard') renderCurrentScreen(); } });
+      AppState.screen = 'dashboard'; renderCurrentScreen();
+    }
+    var runSync = async function () {
+      if (hasWarm) {
+        init = slot.data || (await slot.pending);
+        if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
+        if (init && init.status === 'maintenance') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.alert('THÔNG BÁO BẢO TRÌ', init.message); return; }
+        if (!init || init.status !== 'ok') init = null;
+      }
+      if (init) sync = await ApiClient.get('loginSync', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', fast: '1' }, 35000);
+      else {
+        var bun = await ApiClient.get('loginFast', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '' }, 35000);
+        if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
+        if (bun && bun.status === 'maintenance') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.alert('THÔNG BÁO BẢO TRÌ', bun.message); return; }
+        if (!bun || bun.status !== 'ok') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.toast((bun && bun.message) || 'Đăng nhập thất bại!'); return; }
+        init = bun.init; sync = bun.sync;
+      }
       if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
-      if (init && init.status === 'maintenance') { AppUI.alert('THÔNG BÁO BẢO TRÌ', init.message); return; }
-      if (!init || init.status !== 'ok') init = null;
-    }
-    if (init) {
-      sync = await ApiClient.get('loginSync', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', fast: '1' }, 35000);
-    } else {
-      var bun = await ApiClient.get('loginFast', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '' }, 35000);
-      if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
-      if (bun && bun.status === 'maintenance') { AppUI.alert('THÔNG BÁO BẢO TRÌ', bun.message); return; }
-      if (!bun || bun.status !== 'ok') { AppUI.toast((bun && bun.message) || 'Đăng nhập thất bại!'); return; }
-      init = bun.init; sync = bun.sync;
-    }
-    if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
-    if (sync && sync.status === 'maintenance') { AppUI.alert('THÔNG BÁO BẢO TRÌ', sync.message); return; }
-    if (!sync || sync.status !== 'ok') { AppUI.toast((sync && sync.message) || 'Đăng nhập thất bại!'); return; }
-    await SeasonGuard.check(AppState.grade, init.seasonId);
-    applyInitPayload_(init, id);
-    AppState.studentToken = sync.studentToken || ''; AppState.parentToken = '';
-    AppState.profile = sync.profile; AppState.studentName = (sync.profile && sync.profile.name) || id;
-    AppState.recentLogs = sync.recentLogs || []; AppState.totalLogs = sync.totalLogsCount || 0;
-    AppState.dashboardCache = sync.dashboardCache || {}; AppState.pvpState = sync.pvpState || null; AppState.previewDoneCount = parseInt(sync.previewDoneCount, 10) || 0;
-    AppState.loginNotice = { att: sync.attendance, tax: sync.tax };
-    var bKey = 'bank_' + AppState.grade + '_' + AppState.vocabVersion, cachedBank = await IDBStore.get(bKey);
-    if (cachedBank) { AppState.bank = cachedBank; AppState._bankPromise = null; }
-    else {
-      AppState._bankPromise = ApiClient.get('getBank', {}, 30000).then(function (bRes) {
-        if (bRes && bRes.status === 'ok') { AppState.bank = bRes.bank || {}; IDBStore.set(bKey, AppState.bank); if (AppState.screen === 'dashboard' || AppState.screen === 'parent') renderCurrentScreen(); }
-      }).catch(function () {}).finally(function () { AppState._bankPromise = null; });
-    }
-    var isPrevIn = !!(sync.previewMode || (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()));
-    if (!isPrevIn) {
-      AppState._pvpPromise = ApiClient.get('getPvpState', { studentId: id }, 25000).then(function (pv) {
-        if (pv && pv.status === 'ok') { AppState.pvpState = pv; if (pv.pvpAttackOn !== undefined) AppState.pvpAttackOn = pv.pvpAttackOn !== false; if (Array.isArray(pv.targets) && pv.targets.length && (!AppState.students || !AppState.students.length)) { AppState.students = pv.targets.map(function (t) { return { id: t.id, name: t.name, status: 'ACTIVE', gold: 0 }; }); } if (AppState.screen === 'dashboard') renderCurrentScreen(); }
-      }).catch(function () {}).finally(function () { AppState._pvpPromise = null; });
-    } else { AppState._pvpPromise = null; }
-    HeartbeatMgr.start(); if (!isPrevIn && typeof LivePulseMgr !== 'undefined') LivePulseMgr.start();
-    if (!isPrevIn && Number(AppState.rules.TU_HUYET_GATE_ON) === 1) { openTuHuyetGate(sync.attendance, sync.tax); return; }
-    AppState.playGoldFx = !isPrevIn; AppState.screen = 'dashboard'; renderCurrentScreen(); if (!isPrevIn) checkPendingDraftAndGhost();
+      if (sync && sync.status === 'maintenance') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.alert('THÔNG BÁO BẢO TRÌ', sync.message); return; }
+      if (!sync || sync.status !== 'ok') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.toast((sync && sync.message) || 'Đăng nhập thất bại!'); return; }
+      await SeasonGuard.check(AppState.grade, init.seasonId); applyInitPayload_(init, id);
+      AppState.studentToken = sync.studentToken || ''; AppState.parentToken = ''; AppState._syncingLogin = false;
+      AppState.profile = sync.profile; AppState.studentName = (sync.profile && sync.profile.name) || id;
+      AppState.recentLogs = sync.recentLogs || []; AppState.totalLogs = sync.totalLogsCount || 0;
+      AppState.dashboardCache = sync.dashboardCache || {}; if (sync.pvpState) AppState.pvpState = sync.pvpState; AppState.previewDoneCount = parseInt(sync.previewDoneCount, 10) || 0;
+      AppState.loginNotice = { att: sync.attendance, tax: sync.tax };
+      if (typeof S16SwrCache !== 'undefined') S16SwrCache.save(AppState.grade, id);
+      var bKey = 'bank_' + AppState.grade + '_' + AppState.vocabVersion, cachedBank = await IDBStore.get(bKey);
+      if (cachedBank) { AppState.bank = cachedBank; AppState._bankPromise = null; }
+      else { AppState._bankPromise = ApiClient.get('getBank', {}, 30000).then(function (bRes) { if (bRes && bRes.status === 'ok') { AppState.bank = bRes.bank || {}; IDBStore.set(bKey, AppState.bank); if (AppState.screen === 'dashboard' || AppState.screen === 'parent') renderCurrentScreen(); } }).catch(function () {}).finally(function () { AppState._bankPromise = null; }); }
+      var isPrevIn = !!(sync.previewMode || (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()));
+      if (!isPrevIn) {
+        AppState._pvpPromise = ApiClient.get('getPvpState', { studentId: id }, 25000).then(function (pv) {
+          if (pv && pv.status === 'ok') { AppState.pvpState = pv; if (pv.pvpAttackOn !== undefined) AppState.pvpAttackOn = pv.pvpAttackOn !== false; if (Array.isArray(pv.targets) && pv.targets.length && (!AppState.students || !AppState.students.length)) { AppState.students = pv.targets.map(function (t) { return { id: t.id, name: t.name, status: 'ACTIVE', gold: 0 }; }); } if (typeof S16SwrCache !== 'undefined') S16SwrCache.save(AppState.grade, id); if (AppState.screen === 'dashboard') renderCurrentScreen(); }
+        }).catch(function () {}).finally(function () { AppState._pvpPromise = null; });
+      } else { AppState._pvpPromise = null; }
+      HeartbeatMgr.start(); if (!isPrevIn && typeof LivePulseMgr !== 'undefined') LivePulseMgr.start();
+      if (!swr && !isPrevIn && Number(AppState.rules.TU_HUYET_GATE_ON) === 1) { openTuHuyetGate(sync.attendance, sync.tax); return; }
+      AppState.playGoldFx = !swr && !isPrevIn; AppState.screen = 'dashboard'; renderCurrentScreen(); if (!isPrevIn) checkPendingDraftAndGhost();
+    };
+    var pSync = runSync().finally(function () { AppState._loginSyncPromise = null; AppState._syncingLogin = false; });
+    AppState._loginSyncPromise = pSync;
+    if (!swr) await pSync;
   } catch (e) { AppUI.toast('Lỗi kết nối: ' + e.message); }
   finally { if (btn) { btn.disabled = false; btn.textContent = 'TIẾP CHỈ LÊN ĐIỆN!'; } }
 }
@@ -1863,6 +2130,7 @@ function renderDashboardScreen(root) {
   var qtHtml = typeof renderQuanTinhCapBaoHtml_ === 'function' ? renderQuanTinhCapBaoHtml_(missDl, isPrev) : '';
   var t2Html = typeof renderTier2StudyStationHtml_ === 'function' ? renderTier2StudyStationHtml_(isPrev) : '';
   var t3Html = typeof renderTier3EightTilesHtml_ === 'function' ? renderTier3EightTilesHtml_(bbCnt, hotPvp, chestCnt, memCnt, isPrev, !!fsNow.active) : '';
+  var bxhIeltsHtml = typeof renderBxh5TabAndIeltsHtml_ === 'function' ? renderBxh5TabAndIeltsHtml_(isPrev, allStu, dc, p, vst) : '';
   var t4aHtml = typeof renderTier4EventCardHtml_ === 'function' ? renderTier4EventCardHtml_(isPrev) : '';
   var t4bHtml = typeof renderTier4RoyalBoardHtml_ === 'function' ? renderTier4RoyalBoardHtml_(isPrev, topHtml, vst) : '';
   var t5Html = (isPrev && typeof renderPreviewEducateCardHtml === 'function')
@@ -1876,15 +2144,14 @@ function renderDashboardScreen(root) {
         '<div class="dash-brand-col">' + avHtml + '<div style="min-width:0;flex:1;"><div style="font-size:15.5px;font-weight:900;line-height:1.15;display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span>TRẢ BÀI CHỮA LÀNH</span><span style="font-size:9.5px;font-weight:900;background:#111;color:#facc15;padding:2px 6px;border-radius:5px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div><div style="font-size:12px;font-weight:800;color:#b91c1c;margin-top:2px;">' + escapeHtml(AppState.studentName + myNick) + ' (' + escapeHtml(AppState.studentId) + ') — ' + escapeHtml(petSub) + '</div>' + buffsHtml + '</div></div>' +
         '<div class="dash-action-dock">' +
           '<button class="btn btn-sm dock-btn" style="background:#dcfce7;color:#14532d;" data-act="goParent" title="Cổng Phụ Huynh — Học Bạ & Sổ Viết Phạt">' + dockIc('ic_ph', '🎓') + '<span class="dock-lbl">PH</span></button>' +
-          '<button id="s16TopBaloBtn" class="btn btn-sm dock-btn' + ((typeof BaloVltkState !== 'undefined' && BaloVltkState.justBoughtId) ? ' balo-pulse' : '') + '" style="background:#f3e8ff;color:#581c87;" data-act="openBalo" title="Balo Hành Trang: ' + baloCnt + ' Pháp Bảo · ' + chestCnt + ' Rương">' + dockIc('ic_balo', '🎒') + '<span class="dock-lbl">BALO</span>' + (baloCnt ? '<span class="dock-badge">' + baloCnt + '</span>' : '') + (chestCnt ? '<span class="dock-chest-dot">' + chestCnt + '</span>' : '') + '</button>' +
+          '<button id="s16TopBaloBtn" class="btn btn-sm dock-btn' + ((typeof BaloVltkState !== 'undefined' && BaloVltkState.justBoughtId) ? ' balo-pulse' : '') + '" style="background:#f3e8ff;color:#581c87;" data-act="openBalo" title="Túi Đồ Hành Trang: ' + baloCnt + ' món · ' + chestCnt + ' Rương">' + dockIc('ic_balo', '🎒') + '<span class="dock-lbl">TÚI ĐỒ</span>' + (chestCnt ? '<span class="dock-chest-dot">' + chestCnt + '</span>' : '') + '</button>' +
           '<button class="btn btn-sm dock-btn" style="background:#ffe4e6;color:#9f1239;" data-act="openMail" title="Hòm Thư Bí Mật">' + dockIc('ic_mail', '✉️') + '<span class="dock-lbl">THƯ</span>' + (unreadMail ? '<span class="dock-badge">' + unreadMail + '</span>' : '') + '</button>' +
-          '<button class="btn btn-sm dock-btn" style="background:#ffedd5;color:#9a3412;" data-act="openBugReport" title="Báo Lỗi 1 Chạm">' + dockIc('ic_bug', '🐞') + '<span class="dock-lbl">LỖI</span></button>' +
-          '<button class="btn btn-sm dock-btn" style="background:' + (AppState.liteMode ? '#bbf7d0;color:#14532d;' : '#e0f2fe;color:#0c4a6e;') + '" data-act="toggleLite" title="' + (AppState.liteMode ? 'Máy Yếu: ĐANG BẬT' : 'Bật Chế Độ Máy Yếu') + '">' + dockIc('ic_lite', '⚡') + '<span class="dock-lbl">' + (AppState.liteMode ? 'NHẸ' : 'LITE') + '</span></button>' +
+          '<button class="btn btn-sm dock-btn" style="background:#e0f2fe;color:#0c4a6e;" data-act="openSettings" title="Cài Đặt, Máy Yếu, Báo Lỗi & Hiến Chương">' + dockIc('ic_lite', '⚙️') + '<span class="dock-lbl">CÀI ĐẶT</span></button>' +
           '<button class="btn btn-sm dock-btn" style="background:#fef9c3;color:#111;" data-act="logout" title="Đăng Xuất">' + dockIc('ic_exit', '🚪') + '<span class="dock-lbl">THOÁT</span></button>' +
         '</div></div>' +
       topHudBar +
       (typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '') +
-      '<div class="royal-body">' + testBanner + (typeof renderMatBaoBannerHtml_ === 'function' ? renderMatBaoBannerHtml_(pv, isPrev) : '') + t1Html + qtHtml + hk2Box + t2Html + t3Html + t4aHtml + t4bHtml + t5Html + '<div class="charter-foot-link"><button class="btn btn-sm" style="background:#f0fdf4;color:#14532d;border-color:#16a34a;" data-act="openCharter">🛡️ Hiến Chương Nhân Văn — 10 Cam Kết Bảo Vệ &amp; Công Bằng Học Sinh</button></div></div>' +
+      '<div class="royal-body">' + (AppState._syncingLogin ? '<div class="s16-sync-pill">⚡ Đang đồng bộ số dư &amp; dữ liệu mới nhất...</div>' : '') + (typeof renderDashTs10HeroHtml_ === 'function' ? renderDashTs10HeroHtml_(isPrev) : '') + testBanner + qtHtml + hk2Box + t2Html + bxhIeltsHtml + (typeof renderMatBaoBannerHtml_ === 'function' ? renderMatBaoBannerHtml_(pv, isPrev) : '') + t1Html + t3Html + t4aHtml + t4bHtml + t5Html + '<div class="charter-foot-link"><button class="btn btn-sm" style="background:#f0fdf4;color:#14532d;border-color:#16a34a;" data-act="openCharter">🛡️ Hiến Chương Nhân Văn — 10 Cam Kết Bảo Vệ &amp; Công Bằng Học Sinh</button></div></div>' +
     '</div></div>' + cpR + '</div>' +
     '<button id="s16FloatTopBtn" class="float-top-btn" data-act="scrollTop" title="Lên đầu trang">▲</button>';
 
@@ -2910,10 +3177,10 @@ function openBaloVltkModal(optTab) {
       (vipB.tier >= 3 && v3Rem > 0 ? '<button class="btn btn-sm ' + (gold < cV3 ? 'btn-disabled' : 'btn-yellow') + '" style="width:100%;" data-act="buyVipChest" data-tier="VIP3">🛒 MUA (' + fmtGold(cV3) + 'V)</button>' : '<button class="btn btn-sm btn-dark" style="width:100%;" data-act="openMarketTab" data-tab="lottery">' + (vipB.tier < 3 ? '🔒 ĐỘC QUYỀN VIP 3' : 'HẾT SUẤT HÔM NAY') + '</button>') + '</div>';
 
     var bagExpandH = (typeof renderChestBagExpandCardHtml_ === 'function') ? renderChestBagExpandCardHtml_(cSt, gold) : '';
-    bodyHtml = bagExpandH + keyStrip + '<div class="vltk-chest-grid">' + cQuestCard + cTyCard + cVip2Card + cVip3Card + '</div>';
+    bodyHtml = (typeof renderChestGrid30Html_ === 'function') ? renderChestGrid30Html_(cSt, gold, vipB) : (bagExpandH + keyStrip + '<div class="vltk-chest-grid">' + cQuestCard + cTyCard + cVip2Card + cVip3Card + '</div>');
   }
   var footBtn = (tab === 'chests') ? '<button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="lottery">🎁 SANG TAB 5 RƯƠNG &amp; QUỸ</button>' : '<button class="btn btn-sm btn-yellow" data-act="openMarket">🏪 SANG CHỢ ĐEN MUA THÊM</button>';
-  AppUI.openModal('BALO HÀNH TRANG (' + totItems + ' MÓN · ' + totalChests + ' RƯƠNG)', topStrip + tabsHtml + bodyHtml, '#581c87', '#fef08a', footBtn, 'ic_balo');
+  AppUI.openModal('TÚI ĐỒ HÀNH TRANG (' + totItems + ' MÓN · ' + totalChests + ' RƯƠNG)', topStrip + tabsHtml + bodyHtml, '#581c87', '#fef08a', footBtn, 'ic_balo');
   BaloVltkState.justBoughtId = '';
 }
 
@@ -4141,6 +4408,7 @@ function openBoostAttackModal_(targetId, targetName) {
 }
 
 async function handleV9UiClick(act, el) {
+  if (typeof handlePhaBUiClick === 'function' && handlePhaBUiClick(act, el)) return true;
   if (typeof handleTs10Click === 'function' && (await handleTs10Click(act, el))) return true;
   if (typeof handleAdminTs10Click === 'function' && (await handleAdminTs10Click(act, el))) return true;
   if (act === 'openCharter') { openHumanCharterModal(); return true; }
@@ -4209,6 +4477,356 @@ async function handleV9UiClick(act, el) {
 
 
 // =========================================================================
+// FILE: js_ui_pha_b.js | S16 VER4 (PHA B: BXH 5 TAB + IELTS, CHEST GRID 30 O 0 SCROLL, CAI DAT & FULL RUONG FREE)
+// =========================================================================
+
+var S16PhaBState = { bxhTab: 'gold', chestSelKind: '' };
+
+function renderBxh5TabAndIeltsHtml_(isPrev, allStu, dc, p, vst) {
+  var tab = S16PhaBState.bxhTab || 'gold';
+  var tabs = [
+    ['gold', '💰 Phú Hào'],
+    ['bxh1', '🎓 Học Bá'],
+    ['bxh2', '🧠 10/10'],
+    ['bxh3', '🔥 Kiên Trì'],
+    ['bxh4', '💚 Sổ Đen']
+  ];
+  var tabBar = '<div class="bxh-5tab-bar">' + tabs.map(function (t) {
+    return '<button type="button" class="bxh-5tab-btn' + (tab === t[0] ? ' active' : '') + '" data-act="bxhDashTab" data-tab="' + t[0] + '">' + t[1] + '</button>';
+  }).join('') + '</div>';
+
+  var rowsHtml = '';
+  if (isPrev) {
+    rowsHtml = '<div style="padding:18px 10px;text-align:center;font-size:14px;font-weight:800;color:#9f1239;">🔒 5 Bảng Vinh Danh (Phú Hào · Học Bá · 10/10 · Kiên Trì · Chữa Lành) sẽ mở công khai vào ngày Khai Trương chính thức!</div>';
+  } else {
+    var list = [], fmt = null, myVal = '';
+    if (tab === 'gold') {
+      list = (allStu && allStu.length) ? allStu : (dc.topGold || []);
+      fmt = function (u) { return fmtGold(u.gold) + 'V'; };
+      myVal = fmtGold((p && p.gold) || 0) + 'V';
+    } else if (tab === 'bxh1') {
+      list = dc.bxh1 || []; fmt = function (u) { return (u.l1Sum || 0) + 'đ'; };
+    } else if (tab === 'bxh2') {
+      list = dc.bxh2 || []; fmt = function (u) { return (u.perfCnt || 0) + ' bài 10đ'; };
+    } else if (tab === 'bxh3') {
+      list = dc.bxh3 || []; fmt = function (u) { return (u.sessions || 0) + ' lượt'; };
+    } else {
+      list = dc.bxh4 || []; fmt = function (u) { return (u.fixedCnt || 0) + ' từ'; };
+    }
+    var top5 = list.slice(0, 5);
+    var medals = ['👑', '🥈', '🥉', '4️⃣', '5️⃣'];
+    rowsHtml = top5.map(function (u, idx) {
+      var isMe = u.id === AppState.studentId;
+      return '<div class="bxh-row-pro' + (idx === 0 ? ' top1' : '') + (isMe ? ' me' : '') + '"><span>' + (medals[idx] || ('#' + (idx + 1))) + ' ' + escapeHtml(u.name || u.id) + (isMe ? ' (BẠN)' : '') + '</span><span style="color:#b91c1c;white-space:nowrap;">' + escapeHtml(fmt(u)) + '</span></div>';
+    }).join('') || '<div style="padding:14px;text-align:center;font-size:13.5px;color:#64748b;font-weight:800;">Chưa có dữ liệu ở bảng này — hãy là người đầu tiên ghi danh nhé!</div>';
+
+    var myIdx = list.findIndex(function (u) { return u.id === AppState.studentId; });
+    if (tab === 'gold' && (myIdx < 0 || myIdx >= 5)) {
+      rowsHtml += '<div style="border-top:2px dashed #111;margin:7px 0;"></div><div class="bxh-row-pro me"><span>🎯 ' + (myIdx >= 0 ? ('Hạng ' + (myIdx + 1) + ': ') : '') + escapeHtml(AppState.studentName) + ' (BẠN)</span><span>' + escapeHtml(myVal) + '</span></div>';
+    }
+  }
+
+  var bxhCol = '<div class="neo-card bxh-5tab-card">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:2.5px dashed #111;padding-bottom:6px;margin-bottom:8px;">' +
+      '<b style="font-size:15.5px;color:#be123c;">🏆 BẢNG VÀNG VINH DANH (5 BẢNG)</b>' +
+      '<button class="btn btn-sm" style="background:#fff;padding:4px 8px !important;font-size:11.5px !important;" data-act="openLB">XEM ĐẦY ĐỦ</button>' +
+    '</div>' + tabBar + '<div style="flex:1;">' + rowsHtml + '</div></div>';
+
+  var totV = vst.total || 0;
+  var totalLbl = totV > 0 ? (totV + ' TỪ VỰNG') : (AppState._bankPromise ? '⏳ ĐANG NẠP KHO TỪ...' : '0 TỪ VỰNG');
+  var ieltsCol = '<div class="neo-card ielts-card-pro">' +
+    '<div><div style="display:flex;align-items:center;gap:6px;border-bottom:2.5px dashed #111;padding-bottom:6px;margin-bottom:8px;">' +
+      (typeof s16ArtImg === 'function' ? s16ArtImg('ic_ielts_tower', 'ev-mini-ic', 'IELTS', '📊') : '📊') +
+      '<b style="font-size:15.5px;color:#1e3a8a;">TIẾN ĐỘ DUNG NẠP TRI THỨC IELTS</b></div>' +
+      '<div style="font-size:13.5px;font-weight:800;color:#334155;margin-bottom:7px;">Tính đến <b style="color:#dc2626;">Unit ' + AppState.maxUnit + '</b>, thầy đã truyền thụ cho bạn:</div>' +
+      '<div class="ielts-total-box">' + totalLbl + '</div>' +
+      '<div class="ielts-prog-row" style="border-color:#64748b;color:#334155;"><span>🛡️ Tương đương IELTS &le; 5.0 (A1–B1)</span><b style="font-size:15px;">' + (vst.b1 || 0) + '</b></div>' +
+      '<div class="ielts-prog-row" style="border-color:#2563eb;color:#1d4ed8;"><span>📘 Tương đương IELTS 5.5–6.5 (B2)</span><b style="font-size:15px;">' + (vst.b2 || 0) + '</b></div>' +
+      '<div class="ielts-prog-row" style="border-color:#d97706;color:#b45309;"><span>👑 Tương đương IELTS &ge; 7.0+ (C Level)</span><b style="font-size:15px;">' + (vst.c || 0) + '</b></div>' +
+    '</div>' +
+    '<div><div class="grid-2" style="margin-top:8px;">' +
+      '<button class="btn btn-sm btn-yellow" data-act="openCefr">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_dict_b2c1', 'sub-ic-sm', 'B2-C1', '') : '') + ' B2 - C LEVEL</button>' +
+      '<button class="btn btn-sm btn-blue" data-act="openPhrasal">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_dict_phrasal', 'sub-ic-sm', 'Phrasal', '') : '') + ' PHRASAL VERB</button>' +
+    '</div>' +
+    '<div style="margin-top:7px;padding:6px 8px;border:2px dashed #f87171;border-radius:8px;background:#fef2f2;font-size:12.5px;font-weight:800;color:#b91c1c;text-align:center;">Học nghiêm chỉnh mỗi ngày thì toàn bộ <b>' + totV + ' từ vựng</b> này chắc chắn nằm gọn trong đầu bạn!</div></div>' +
+  '</div>';
+
+  return '<div class="bxh-ielts-grid">' + bxhCol + ieltsCol + '</div>';
+}
+
+function openFreeChestGuideModal_() {
+  var rows = [
+    ['🟢 1. Rương Chuyên Cần (Mở 0 Chìa)', 'Rơi tự động theo chuỗi ngày học thật chuyên cần (tối đa tích 5 Rương).'],
+    ['🟡 2. Học thật mỗi ngày', 'Hoàn thành >= 1 bài học hoặc thi thật trong ngày sau khi điểm danh nhận ngay +1 Rương Nhiệm Vụ.'],
+    ['🟡 3. Lật thẻ Flashcard lần đầu', 'Hoàn thành trọn bộ Flashcard lần đầu của mỗi phần nhận +1 Rương Nhiệm Vụ.'],
+    ['🟡 4. Thi Lần 1 đạt tuyệt đối 10/10', 'Thưởng +2.000V kèm +1 Rương Nhiệm Vụ.'],
+    ['🟡 5. Bộ Săn Điểm 10 (Combo 3/3 >= 9.5đ)', 'Hoàn thành chuỗi điểm cao nhận thêm +1 Rương Nhiệm Vụ.'],
+    ['🟡 6. Học Chung 48h (Bùa Mộc SP_MOC1)', 'Cả 2 bạn ghép đôi cùng đạt >= 8.5đ nhận +1 Rương Nhiệm Vụ.'],
+    ['🟡 7. Chiến dịch Ôn thi TS10 (Khối 9)', 'Luyện đạt yêu cầu cụm đề TS10 nhận +1 Rương Nhiệm Vụ/ngày.'],
+    ['🟡 8. Hạ gục Boss Thế Giới 20.000 HP', 'MVP sát thương cao nhất nhận +2 Rương, Đòn kết liễu (Last-Hit) nhận +2 Rương (cùng 1 người nhận +4 Rương).'],
+    ['👑 9. Rương Đại Gia (Mở 0 Chìa)', 'Tự tặng khi chi tiêu 30 ngày đạt mốc 60k / 120k / 200kV — rơi Phiếu Co-Pay giảm 40–50% & mảnh Combo!']
+  ];
+  var html = '<div style="font-size:13.5px;font-weight:800;color:#14532d;background:#dcfce7;border:2.5px solid #16a34a;border-radius:10px;padding:9px 11px;margin-bottom:9px;">Rương Nhiệm Vụ KHÔNG bán bằng tiền — chỉ rơi khi bạn học thật &amp; tham gia sự kiện (có thể bán nhanh +600V nếu không muốn mua Chìa)!</div>' +
+    rows.map(function (r) {
+      return '<div style="padding:8px 10px;border:2px solid #111;border-radius:9px;margin-bottom:6px;background:#fff;"><b style="font-size:14px;color:#1e3a8a;">' + r[0] + '</b><div style="font-size:13px;font-weight:700;color:#334155;margin-top:2px;">' + r[1] + '</div></div>';
+    }).join('');
+  AppUI.openModal('🎁 9 CÁCH NHẬN RƯƠNG MIỄN PHÍ TRONG S16', html, '#16a34a', '#fff', '<button class="btn btn-sm btn-yellow" data-act="openBaloChests">QUAY LẠI KHO RƯƠNG</button>');
+}
+
+function renderChestGrid30Html_(cSt, gold, vipB) {
+  var bi = (typeof getChestBagInfoFE_ === 'function') ? getChestBagInfoFE_(cSt) : { used: 0, cap: 5, baseCap: 5, extra: 0, vipBonus: 0, nextExpand: { step: 1, add: 2, cost: 8000 } };
+  var keyBase = getRuleNum('KEY_ROYAL_COST', 2400), cashV = getRuleNum('CHEST_QUEST_CASH', 600);
+  var keyPr = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(keyBase, true, true, 'KEY_ROYAL').finalPrice : keyBase;
+  var cV2 = getRuleNum('CHEST_VIP2_COST', 9000), cV3 = getRuleNum('CHEST_VIP3_COST', 20000);
+  var v2Bag = cSt.vip2Bag || 0, v3Bag = cSt.vip3Bag || 0, tyBag = cSt.tycoon || 0;
+  var v2Rem = Math.max(0, (cSt.vip2Max || 2) - (cSt.vip2Used || 0) - v2Bag), v3Rem = Math.max(0, (cSt.vip3Max || 1) - (cSt.vip3Used || 0) - v3Bag);
+
+  // Build individual chest items for the 30-slot grid (1 chest = 1 visual slot!)
+  var items = [];
+  var pushN = function (n, kind, img, cls, tag) { for (var i = 0; i < (n || 0); i++) items.push({ kind: kind, img: img, cls: cls, tag: tag }); };
+  pushN(tyBag, 'tycoon', 'chest_vip', 'filled-tycoon', 'ĐG');
+  pushN(v3Bag, 'vip3', 'chest_vip', 'filled-vip3', 'V3');
+  pushN(v2Bag, 'vip2', 'chest_vip2', 'filled-vip2', 'V2');
+  pushN(cSt.quest || 0, 'quest', 'chest_quest', 'filled-quest', 'NV');
+  pushN(cSt.daily || 0, 'daily', 'chest_daily', 'filled-daily', 'CC');
+
+  if (!S16PhaBState.chestSelKind || !items.some(function (x) { return x.kind === S16PhaBState.chestSelKind; })) {
+    S16PhaBState.chestSelKind = items.length ? items[0].kind : 'quest';
+  }
+  var selK = S16PhaBState.chestSelKind;
+
+  // Map 25 base+expand slots + 5 VIP display slots = 30 clean grid cells (6x5 PC / 5x6 Mobile)
+  var totalGrid = 30, unlocked = Math.min(totalGrid, Math.max(items.length, bi.cap || 5));
+  var stepLabels = [];
+  [2, 2, 2, 3, 3, 3, 5].forEach(function (cnt, idx) { for (var k = 0; k < cnt; k++) stepLabels.push('N' + (idx + 1)); });
+  var cells = [];
+  for (var idx = 0; idx < totalGrid; idx++) {
+    if (idx < items.length) {
+      var it = items[idx], isSel = it.kind === selK;
+      var imgH = (typeof s16ArtImg === 'function') ? s16ArtImg(it.img, '', it.tag, '🎁') : '🎁';
+      cells.push('<div class="cg-slot ' + it.cls + (isSel ? ' sel' : '') + '" data-act="chestSlotPick" data-kind="' + it.kind + '" title="Bấm để mở hoặc bán rương">' + imgH + '<span class="cg-slot-tag">' + it.tag + '</span></div>');
+    } else if (idx < unlocked) {
+      cells.push('<div class="cg-slot empty"><span>Trống</span></div>');
+    } else {
+      var lockPos = idx - unlocked;
+      var expRem = Math.max(0, 20 - (bi.extra || 0));
+      if (lockPos < expRem) {
+        var nLbl = stepLabels[(bi.extra || 0) + lockPos] || 'Mở';
+        cells.push('<div class="cg-slot locked" data-act="expandChestBag" title="Bấm để mở rộng thêm ô Kho Rương"><span>🔒</span><span>' + nLbl + '</span></div>');
+      } else {
+        var vTag = (idx >= 28) ? 'VIP3' : ((idx >= 26) ? 'VIP2' : 'VIP1');
+        cells.push('<div class="cg-slot locked-vip" data-act="openMarketTab" data-tab="vip" title="Tự mở rộng khi kích hoạt ' + vTag + '"><span>👑</span><span>' + vTag + '</span></div>');
+      }
+    }
+  }
+
+  var nxt = bi.nextExpand;
+  var expBtn = nxt ? ('<button class="btn btn-sm ' + (gold < (nxt.finalCost || nxt.cost) ? 'btn-disabled' : 'btn-yellow') + '" data-act="expandChestBag">🔓 MỞ NẤC ' + nxt.step + '/7 (+' + nxt.add + ' ô · ' + fmtGold(nxt.finalCost || nxt.cost) + 'V)</button>') : '<span class="pill" style="background:#16a34a;color:#fff;">✅ MAX 7/7 NẤC</span>';
+
+  var topBar = '<div class="cg-top-bar">' +
+    '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.5px;font-weight:900;">' +
+      '<span>📦 KHO RƯƠNG: <b style="color:#dc2626;">' + items.length + '/' + bi.cap + ' Ô</b></span>' +
+      '<span class="pill" style="background:#581c87;color:#fef08a;">🗝️ Chìa: x' + (cSt.keys || 0) + '</span>' +
+    '</div>' +
+    '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+      '<button class="btn btn-sm ' + (gold < keyPr ? 'btn-disabled' : 'btn-purple') + '" data-act="buyRoyalKey">🛒 MUA CHÌA (' + fmtGold(keyPr) + 'V)</button>' +
+      '<button class="btn btn-sm btn-green" data-act="openFreeChestGuide">🎁 CÁCH NHẬN RƯƠNG FREE</button>' +
+    '</div></div>';
+
+  var actBtns = '';
+  if (selK === 'tycoon' && tyBag > 0) actBtns = '<button class="btn btn-sm btn-red" data-act="openTycoonChest">👑 MỞ RƯƠNG ĐẠI GIA (x' + tyBag + ' · 0 CHÌA)</button>';
+  else if (selK === 'vip3' && v3Bag > 0) actBtns = '<button class="btn btn-sm btn-red" data-act="openVipChestFromBalo" data-tier="VIP3">👑 MỞ SIÊU RƯƠNG VIP 3 (x' + v3Bag + ')</button>';
+  else if (selK === 'vip2' && v2Bag > 0) actBtns = '<button class="btn btn-sm btn-purple" data-act="openVipChestFromBalo" data-tier="VIP2">💎 MỞ RƯƠNG PHÚ HÀO VIP 2 (x' + v2Bag + ')</button>';
+  else if (selK === 'daily' && (cSt.daily || 0) > 0) actBtns = '<button class="btn btn-sm btn-green" data-act="openDailyChest">🟢 MỞ RƯƠNG CHUYÊN CẦN (x' + cSt.daily + ' · 0 CHÌA)</button>';
+  else if ((cSt.quest || 0) > 0) actBtns = '<button class="btn btn-sm btn-yellow" data-act="openQuestChestKey">🗝️ MỞ RƯƠNG NHIỆM VỤ (x' + cSt.quest + ')</button><button class="btn btn-sm" style="background:#fff;" data-act="openQuestChestCash">♻️ Bán nhanh (+' + fmtGold(cashV) + 'V)</button>';
+  else actBtns = '<span style="font-size:13px;font-weight:800;color:#78350f;">Kho đang trống rương — học >=1 bài/ngày để nhận Rương miễn phí!</span>';
+
+  var vipBuy = '';
+  if (vipB && vipB.tier >= 2 && v2Rem > 0) vipBuy += '<button class="btn btn-sm ' + (gold < cV2 ? 'btn-disabled' : 'btn-blue') + '" data-act="buyVipChest" data-tier="VIP2">💎 MUA VIP 2 (' + fmtGold(cV2) + 'V)</button>';
+  if (vipB && vipB.tier >= 3 && v3Rem > 0) vipBuy += '<button class="btn btn-sm ' + (gold < cV3 ? 'btn-disabled' : 'btn-red') + '" data-act="buyVipChest" data-tier="VIP3">👑 MUA VIP 3 (' + fmtGold(cV3) + 'V)</button>';
+
+  var actBar = '<div class="cg-act-bar"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' + actBtns + '</div><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' + expBtn + vipBuy + '</div></div>';
+  return topBar + '<div class="chest-grid-30">' + cells.join('') + '</div>' + actBar;
+}
+
+function openSettingsModal_() {
+  var muted = S16Local.getItem('s16_mute_sos') === '1';
+  var html =
+    '<div class="set-row"><div><b style="font-size:14.5px;">⚡ Chế Độ Máy Yếu (LITE)</b><div style="font-size:12.5px;color:#475569;">Tắt hiệu ứng động cho điện thoại RAM 2GB mượt hơn.</div></div><button class="btn btn-sm ' + (AppState.liteMode ? 'btn-green' : 'btn-blue') + '" data-act="toggleLite">' + (AppState.liteMode ? 'ĐANG BẬT (TẮT)' : 'ĐANG TẮT (BẬT)') + '</button></div>' +
+    '<div class="set-row"><div><b style="font-size:14.5px;">🔔 Thông Báo Khẩn (SOS PvP)</b><div style="font-size:12.5px;color:#475569;">Tắt hoặc bật thông báo khi có bạn tương tác PvP.</div></div><button class="btn btn-sm ' + (muted ? 'btn-dark' : 'btn-green') + '" data-act="toggleSosMute">' + (muted ? 'ĐANG TẮT (BẬT LẠI)' : 'ĐANG BẬT (TẮT)') + '</button></div>' +
+    '<div class="set-row"><div><b style="font-size:14.5px;">🐞 Báo Lỗi 1 Chạm (Thợ Săn Lỗi)</b><div style="font-size:12.5px;color:#475569;">Gửi lỗi cho thầy để nhận thưởng Vàng nếu phát hiện lỗi thật.</div></div><button class="btn btn-sm btn-yellow" data-act="openBugReport">GỬI BÁO LỖI</button></div>' +
+    '<div class="set-row"><div><b style="font-size:14.5px;">🛡️ Hiến Chương Nhân Văn (10 Cam Kết)</b><div style="font-size:12.5px;color:#475569;">Xem trọn bộ 10 cam kết bảo vệ &amp; công bằng học sinh.</div></div><button class="btn btn-sm btn-green" data-act="openCharter">ĐỌC 10 CAM KẾT</button></div>' +
+    '<div class="set-row" style="background:#fef2f2;border-color:#dc2626;"><div><b style="font-size:14.5px;color:#991b1b;">🚪 Đăng Xuất Tài Khoản</b><div style="font-size:12.5px;color:#7f1d1d;">Phiên bản hiện hành: ' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</div></div><button class="btn btn-sm btn-red" data-act="logout">ĐĂNG XUẤT</button></div>';
+  AppUI.openModal('⚙️ CÀI ĐẶT & TIỆN ÍCH', html, '#0f172a', '#facc15', '');
+}
+
+function handlePhaBUiClick(act, el) {
+  if (act === 'openSettings') { openSettingsModal_(); return true; }
+  if (act === 'bxhDashTab') { S16PhaBState.bxhTab = el.getAttribute('data-tab') || 'gold'; renderCurrentScreen(); return true; }
+  if (act === 'chestSlotPick') { S16PhaBState.chestSelKind = el.getAttribute('data-kind') || 'quest'; if (typeof openBaloVltkModal === 'function') openBaloVltkModal('chests'); return true; }
+  if (act === 'openFreeChestGuide') { openFreeChestGuideModal_(); return true; }
+  if (act === 'toggleSosMute') { var m = S16Local.getItem('s16_mute_sos') === '1'; S16Local.setItem('s16_mute_sos', m ? '0' : '1'); AppUI.toast(m ? '🔔 Đã bật lại thông báo SOS!' : '🔕 Đã tắt thông báo SOS!'); openSettingsModal_(); return true; }
+  return false;
+}
+
+
+// =========================================================================
+// FILE: js_ts10_pro.js | S16 VER5 (PHA C: HERO COUNTDOWN 01/06/2027 + PROGRESS 5 CHI SO + KEY CONG THUC)
+// =========================================================================
+
+function getTs10ExamIsoFE_() {
+  var rIso = String((AppState.rules && AppState.rules.TS10_EXAM_DATE_ISO) || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(rIso)) return rIso;
+  var sIso = String((typeof Ts10State !== 'undefined' && Ts10State.server && Ts10State.server.examDateIso) || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(sIso)) return sIso;
+  return '2027-06-01';
+}
+
+function calcTs10CountdownFE_() {
+  var iso = getTs10ExamIsoFE_(), parts = iso.split('-');
+  var disp = parts.length === 3 ? (parts[2] + '/' + parts[1] + '/' + parts[0]) : '01/06/2027';
+  var targetMs = Date.parse(iso + 'T07:30:00+07:00');
+  var diff = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
+  var d = Math.floor(diff / 86400), h = Math.floor((diff % 86400) / 3600), m = Math.floor((diff % 3600) / 60), s = diff % 60;
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  return { iso: iso, displayDate: disp, days: d, hours: pad(h), mins: pad(m), secs: pad(s) };
+}
+
+function updateTs10CountdownTick_() {
+  var cd = calcTs10CountdownFE_();
+  [['s16Ts10CdD', String(cd.days)], ['s16Ts10CdH', cd.hours], ['s16Ts10CdM', cd.mins], ['s16Ts10CdS', cd.secs],
+   ['s16Ts10HubD', String(cd.days)], ['s16Ts10HubH', cd.hours], ['s16Ts10HubM', cd.mins], ['s16Ts10HubS', cd.secs]].forEach(function (pair) {
+    var el = document.getElementById(pair[0]);
+    if (el) el.textContent = pair[1];
+  });
+}
+
+function renderDashTs10HeroHtml_(isPrev) {
+  var g = String(AppState.grade || '').toUpperCase();
+  if (isPrev || (g !== '9' && g !== 'SANDBOX')) return '';
+  var cd = calcTs10CountdownFE_();
+  var inv = (AppState.profile && AppState.profile.inventory) || {}, ts = inv._ts10 || {};
+  var stObj = ts.stats || {}, totC = 0, totT = 0;
+  Object.keys(stObj).forEach(function (k) { totC += parseInt(stObj[k].c, 10) || 0; totT += parseInt(stObj[k].t, 10) || 0; });
+  var seenN = ts.seen ? Object.keys(ts.seen).length : 0, goldN = parseInt(ts.totalGold, 10) || 0;
+  var accPct = totT > 0 ? Math.round((totC * 100) / totT) : 0;
+
+  return '<div class="ts10-hero-dash" data-act="openTs10" role="button" title="Bấm vào mở phòng Chiến Dịch Ôn Thi TS10">' +
+    '<div class="ts10-hd-left">' +
+      '<div class="ts10-hd-kicker">🎯 CHIẾN DỊCH TUYỂN SINH 10 — MÔN TIẾNG ANH (' + escapeHtml(cd.displayDate) + ')</div>' +
+      '<div class="ts10-hd-sub">9 Chuyên đề chuẩn Sở GD · Key Công Thức 3 giây hiểu bản chất · <b>Đã chinh phục: ' + seenN + ' câu</b>' + (totT > 0 ? (' · Đúng <b>' + totC + '/' + totT + '</b> (' + accPct + '%)') : '') + ' · Đã thu <b style="color:#fef08a;">+' + fmtGold(goldN) + 'V</b></div>' +
+    '</div>' +
+    '<div class="ts10-cd-grid">' +
+      '<div class="ts10-cd-box"><b id="s16Ts10CdD">' + cd.days + '</b><span>NGÀY</span></div>' +
+      '<div class="ts10-cd-box"><b id="s16Ts10CdH">' + cd.hours + '</b><span>GIỜ</span></div>' +
+      '<div class="ts10-cd-box"><b id="s16Ts10CdM">' + cd.mins + '</b><span>PHÚT</span></div>' +
+      '<div class="ts10-cd-box"><b id="s16Ts10CdS">' + cd.secs + '</b><span>GIÂY</span></div>' +
+    '</div>' +
+    '<button type="button" class="btn btn-yellow ts10-hd-cta" data-act="openTs10">🚀 VÀO ÔN THI NGAY</button>' +
+  '</div>';
+}
+
+function renderTs10WeakestBannerHtml_(weakestTwo) {
+  var arr = Array.isArray(weakestTwo) ? weakestTwo.slice(0, 2) : [];
+  if (!arr.length) return '';
+  return '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;padding:10px 12px;">' +
+    '<div style="font-size:13.5px;font-weight:900;color:#991b1b;margin-bottom:7px;">🩺 TỰ CHẨN ĐOÁN 2 CHUYÊN ĐỀ YẾU NHẤT (ƯU TIÊN ÔN TRƯỚC)</div>' +
+    '<div class="grid-2">' + arr.map(function (w) {
+      var lv = w.acc >= 80 ? 3 : (w.acc >= 60 ? 2 : 1);
+      var lbl = w.total > 0 ? ('Đúng ' + w.correct + '/' + w.total + ' (' + w.acc + '%) · Sai ' + (w.wrong || 0)) : 'Chưa làm câu nào — khởi động ngay!';
+      return '<div style="background:#fff;border:2.5px solid #111;border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+        '<div><b style="font-size:13.5px;color:#0f172a;">CĐ' + escapeHtml(w.id) + ': ' + escapeHtml(w.name) + '</b><div style="font-size:12px;font-weight:800;color:#dc2626;margin-top:2px;">' + escapeHtml(lbl) + '</div></div>' +
+        '<button class="btn btn-sm btn-red" data-act="ts10Start" data-t="' + escapeHtml(w.id) + '" data-lv="' + lv + '">ÔN NGAY</button></div>';
+    }).join('') + '</div></div>';
+}
+
+function renderTs10TopicCardProHtml_(tp, st, bankTotal) {
+  var c = parseInt(st.correct, 10) || 0, t = parseInt(st.total, 10) || 0;
+  var w = parseInt(st.wrong, 10) || Math.max(0, t - c), gEarned = parseInt(st.gold, 10) || 0;
+  var bTot = Math.max(1, parseInt(bankTotal, 10) || 3);
+  var doneCap = Math.min(bTot, t), rem = Math.max(0, bTot - doneCap);
+  var okPct = Math.min(100, Math.round((Math.min(bTot, c) * 100) / bTot));
+  var badPct = Math.min(100 - okPct, Math.round((Math.min(bTot, w) * 100) / bTot));
+  var accTxt = t > 0 ? (Math.round((c * 100) / t) + '%') : '0%';
+
+  return '<div class="neo-card" style="margin:0;background:#fff;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;">' +
+    '<div><div style="display:flex;justify-content:space-between;align-items:center;gap:5px;"><b style="font-size:14px;color:#0f172a;">' + tp.id + '. ' + escapeHtml(tp.name) + '</b><span class="pill" style="background:#e0f2fe;color:#0369a1;font-size:10.5px;">' + tp.exam_count + ' câu đề</span></div>' +
+      '<div class="ts10-pbar-wrap" title="Xanh: Đúng | Đỏ: Sai | Xám: Còn lại">' +
+        '<div class="ts10-pbar-ok" style="width:' + okPct + '%;"></div>' +
+        '<div class="ts10-pbar-bad" style="width:' + badPct + '%;"></div>' +
+      '</div>' +
+      '<div class="ts10-stat-chips">' +
+        '<span class="ts10-sc">Đã làm: <b>' + t + '/' + bTot + '</b></span>' +
+        '<span class="ts10-sc ok">Đúng: <b>' + c + '</b> (' + accTxt + ')</span>' +
+        '<span class="ts10-sc bad">Sai: <b>' + w + '</b></span>' +
+        '<span class="ts10-sc">Còn: <b>' + rem + '</b></span>' +
+        '<span class="ts10-sc gold">Thu: <b>+' + fmtGold(gEarned) + 'V</b></span>' +
+      '</div></div>' +
+    '<div class="grid-3" style="gap:5px;margin-top:7px;">' +
+      '<button class="btn btn-sm btn-green" style="padding:5px 3px;font-size:11.5px !important;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="1">Lv1<br>+80V</button>' +
+      '<button class="btn btn-sm btn-blue" style="padding:5px 3px;font-size:11.5px !important;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="2">Lv2<br>+120V</button>' +
+      '<button class="btn btn-sm btn-purple" style="padding:5px 3px;font-size:11.5px !important;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="3">Lv3<br>+180V</button>' +
+    '</div></div>';
+}
+
+function renderTs10FormulaFeedbackHtml_(q, s, isMcq) {
+  var tp = String(q.topic || ''), blocks = [];
+  if (tp === '07') {
+    var cue = q.signal_cue || String(q.prompt || '').replace(/\([^)]*\)\s*$/, '').trim();
+    blocks.push('<div class="ts10-fbox f-cue"><b>1. TÍN HIỆU TRONG CÂU:</b> ' + escapeHtml(cue) + '</div>');
+    if (q.pos_formula || q.formula) blocks.push('<div class="ts10-fbox f-pos"><b>2. CÔNG THỨC VỊ TRÍ TỪ LOẠI:</b> ' + escapeHtml(q.pos_formula || q.formula) + '</div>');
+    if (q.morph_formula) blocks.push('<div class="ts10-fbox f-morph"><b>3. CÔNG THỨC CẤU TẠO TỪ:</b> ' + escapeHtml(q.morph_formula) + '</div>');
+    if (q.word_family) {
+      var wfPills = String(q.word_family).split('|').map(function (x) { return '<span class="pill" style="background:#f3e8ff;color:#581c87;margin:2px;">' + escapeHtml(x.trim()) + '</span>'; }).join('');
+      blocks.push('<div class="ts10-fbox f-fam"><b>4. HỌ TỪ (WORD FAMILY):</b><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:3px;">' + wfPills + '</div></div>');
+    }
+    if (q.explain_vi && !q.pos_formula) blocks.push('<div class="ts10-fbox"><b>💡 Giải thích:</b> ' + escapeHtml(q.explain_vi) + '</div>');
+    if (q.mirror_drill && q.mirror_drill.q) {
+      blocks.push('<details class="ts10-deep-box"><summary>🔁 THỬ NGAY 1 CÂU GƯƠNG CÙNG CÔNG THỨC (BẤM XEM ĐÁP ÁN)</summary><div style="margin-top:6px;font-size:13.5px;font-weight:800;">' + escapeHtml(q.mirror_drill.q) + '<div style="margin-top:4px;color:#15803d;">=> Đáp án chuẩn: <b>' + escapeHtml(q.mirror_drill.a || '') + '</b></div></div></details>');
+    }
+  } else if (tp === '01' || tp === '02') {
+    if (Array.isArray(q.split_words) && q.split_words.length === 4) {
+      var lts = ['A', 'B', 'C', 'D'];
+      var spHtml = q.split_words.map(function (sw, i) {
+        var isA = String(q.answer).toUpperCase() === lts[i];
+        var ipaS = (Array.isArray(q.ipa) && q.ipa[i]) ? (' ' + q.ipa[i]) : '';
+        return '<span class="pill" style="background:' + (isA ? '#dcfce7;color:#14532d;border-color:#16a34a;' : '#fff;color:#0f172a;') + 'margin:2px;"><b>' + lts[i] + '.</b> ' + escapeHtml(sw + ipaS) + '</span>';
+      }).join('');
+      blocks.push('<div class="ts10-fbox f-cue"><b>TÁCH ÂM / DẤU + &amp; IPA:</b><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">' + spHtml + '</div></div>');
+    }
+    if (q.formula) blocks.push('<div class="ts10-fbox f-pos"><b>📐 Công thức:</b> ' + escapeHtml(q.formula) + '</div>');
+    if (q.physical_note || q.explain_vi) blocks.push('<div class="ts10-fbox f-morph"><b>🔊 Bản chất vật lý &amp; Lý do:</b> ' + escapeHtml(q.physical_note || q.explain_vi) + '</div>');
+    var hasDeep = (Array.isArray(q.examples_5) && q.examples_5.length) || q.exceptions || (q.bre_ame && q.bre_ame !== 'Không có sự khác biệt.');
+    if (hasDeep) {
+      var dIn = (Array.isArray(q.examples_5) && q.examples_5.length ? ('<div><b>5 VÍ DỤ CÙNG QUY LUẬT:</b> ' + escapeHtml(q.examples_5.join('  |  ')) + '</div>') : '') +
+        (q.exceptions ? ('<div style="margin-top:5px;"><b>NGOẠI LỆ CẦN NHỚ:</b> ' + escapeHtml(q.exceptions) + '</div>') : '') +
+        (q.bre_ame && q.bre_ame !== 'Không có sự khác biệt.' ? ('<div style="margin-top:5px;"><b>BrE vs AmE:</b> ' + escapeHtml(q.bre_ame) + '</div>') : '');
+      blocks.push('<details class="ts10-deep-box"><summary>📖 XEM SÂU: 5 VÍ DỤ DẤU + · NGOẠI LỆ · BrE vs AmE</summary><div style="margin-top:6px;font-size:13px;line-height:1.55;">' + dIn + '</div></details>');
+    }
+  } else if (tp === '09') {
+    if (q.signal_cue) blocks.push('<div class="ts10-fbox f-cue"><b>1. TÍN HIỆU CÂU GỐC:</b> ' + escapeHtml(q.signal_cue) + '</div>');
+    if (q.formula) blocks.push('<div class="ts10-fbox f-pos"><b>2. CẦU NỐI CÔNG THỨC:</b> ' + escapeHtml(q.formula) + '</div>');
+    if (Array.isArray(q.steps) && q.steps.length) {
+      blocks.push('<div class="ts10-fbox f-morph"><b>3. CÁC BƯỚC CHUYỂN ĐỔI:</b>' + q.steps.map(function (st) { return '<div style="margin-top:3px;">=> ' + escapeHtml(st) + '</div>'; }).join('') + '</div>');
+    } else if (q.explain_vi) blocks.push('<div class="ts10-fbox"><b>💡 Giải thích:</b> ' + escapeHtml(q.explain_vi) + '</div>');
+    if (Array.isArray(q.accepted_answers) && q.accepted_answers.length > 1) {
+      blocks.push('<div class="ts10-fbox f-fam"><b>✓ Đáp án tương đương được tính điểm:</b> ' + escapeHtml(q.accepted_answers.join('  |  ')) + '</div>');
+    }
+  } else {
+    if (q.signal_cue) blocks.push('<div class="ts10-fbox f-cue"><b>1. TÍN HIỆU:</b> ' + escapeHtml(q.signal_cue) + '</div>');
+    if (q.formula) blocks.push('<div class="ts10-fbox f-pos"><b>2. CÔNG THỨC:</b> ' + escapeHtml(q.formula) + '</div>');
+    if (Array.isArray(q.distractors) && q.distractors.length) {
+      blocks.push('<div class="ts10-fbox f-morph"><b>3. LOẠI NHIỄU A/B/C/D:</b>' + q.distractors.map(function (d) { return '<div style="margin-top:2px;">- ' + escapeHtml(d) + '</div>'; }).join('') + '</div>');
+    } else if (q.explain_vi) blocks.push('<div class="ts10-fbox"><b>💡 Giải thích:</b> ' + escapeHtml(q.explain_vi) + '</div>');
+    if (Array.isArray(q.related_items) && q.related_items.length) {
+      blocks.push('<div class="ts10-fbox f-fam"><b>📚 Học 1 biết 3 (Cùng họ):</b> ' + escapeHtml(q.related_items.join('  |  ')) + '</div>');
+    }
+  }
+  return blocks.join('');
+}
+
+
+// =========================================================================
 // FILE: js_ts10_student.js | S16 V9.0 — ON THI TS10 TP.HCM 2027 (KHOI 9)
 // MO TA: Countdown 2027, 3 Nhiem vu thich ung, 9 Chuyen de x 3 Level,
 //        Reading 2 cot PC / lat nhanh Mobile to sang evidence_quote nguyen van
@@ -4216,7 +4834,7 @@ async function handleV9UiClick(act, el) {
 // =========================================================================
 
 var Ts10State = {
-  matrix: null, server: null, cache: {}, view: 'hub', mobTab: 'q',
+  matrix: null, manifest: null, server: null, cache: {}, view: 'hub', mobTab: 'q',
   session: null, loading: false, showTrans: false, savedKeys: {}
 };
 
@@ -4240,6 +4858,7 @@ async function enterTs10Hub() {
   try {
     var tasks = [
       fetchTs10Json_('matrix_hcm_2027.json').then(function (m) { Ts10State.matrix = m; }),
+      fetchTs10Json_('MANIFEST_TS10.json').then(function (mf) { Ts10State.manifest = mf; }).catch(function () {}),
       ApiClient.get('ts10Action', { action: 'getState', studentId: AppState.studentId }, 20000).then(function (r) {
         if (r && r.status === 'ok') Ts10State.server = r;
       })
@@ -4269,17 +4888,19 @@ function renderTs10HubHtml_() {
   var dGold = (sv.daily && sv.daily.gold) || 0, dPct = Math.min(100, Math.round((dGold * 100) / Math.max(1, dCap)));
   var statMap = {}; (sv.topicSummary || []).forEach(function (x) { statMap[x.id] = x; });
 
+  var cd = (typeof calcTs10CountdownFE_ === 'function') ? calcTs10CountdownFE_() : { displayDate: '01/06/2027', days: sv.daysLeft || 0, hours: '00', mins: '00', secs: '00' };
+  var m9 = (Ts10State.manifest && Ts10State.manifest.matrix_9x3) || {}, totalBankQ = (Ts10State.manifest && Ts10State.manifest.total_questions) || 27;
   var hero = '<div class="neo-card ts10-hero">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
-      '<div><div style="font-size:16.5px;font-weight:900;color:#fef08a;">🎯 CHIẾN DỊCH TUYỂN SINH 10 TP.HCM 2027 (KHỐI 9)</div>' +
-      '<div style="font-size:12.5px;font-weight:800;color:#e0f2fe;margin-top:3px;">Cụm câu mới đạt &ge; 60% nhận <b>+' + (sv.rewards.lv1 || 80) + ' / +' + (sv.rewards.lv2 || 120) + ' / +' + (sv.rewards.lv3 || 180) + 'V</b> (trần ' + fmtGold(dCap) + 'V/ngày) + <b>1 🟡 Rương Nhiệm Vụ</b>!</div></div>' +
-      '<div class="ts10-cd-pill"><div style="font-size:10px;font-weight:900;">ĐẾM NGƯỢC 06/06/2027</div><div style="font-size:22px;font-weight:900;line-height:1.1;">⏳ ' + (sv.daysLeft || 0) + ' NGÀY</div></div>' +
+      '<div><div style="font-size:17px;font-weight:900;color:#fef08a;">🎯 CHIẾN DỊCH TUYỂN SINH 10 — TIẾNG ANH (' + escapeHtml(cd.displayDate) + ')</div>' +
+      '<div style="font-size:13px;font-weight:800;color:#e0f2fe;margin-top:3px;">Cụm câu mới đạt &ge; 60% nhận <b>+' + (sv.rewards.lv1 || 80) + ' / +' + (sv.rewards.lv2 || 120) + ' / +' + (sv.rewards.lv3 || 180) + 'V</b> (trần ' + fmtGold(dCap) + 'V/N) + <b>1 🟡 Rương Nhiệm Vụ</b>!</div></div>' +
+      '<div class="ts10-cd-grid"><div class="ts10-cd-box"><b id="s16Ts10HubD">' + cd.days + '</b><span>NGÀY</span></div><div class="ts10-cd-box"><b id="s16Ts10HubH">' + cd.hours + '</b><span>GIỜ</span></div><div class="ts10-cd-box"><b id="s16Ts10HubM">' + cd.mins + '</b><span>PHÚT</span></div><div class="ts10-cd-box"><b id="s16Ts10HubS">' + cd.secs + '</b><span>GIÂY</span></div></div>' +
     '</div>' +
     '<div class="grid-3" style="margin-top:10px;">' +
-      '<div class="ts10-kpi"><span>💰 Vàng TS10 hôm nay</span><b>' + fmtGold(dGold) + ' / ' + fmtGold(dCap) + 'V</b><div class="vltk-prog-track"><div class="vltk-prog-fill" style="width:' + dPct + '%;"></div></div></div>' +
+      '<div class="ts10-kpi"><span>💰 Vàng TS10 hôm nay (Tổng: +' + fmtGold(sv.totalGold || 0) + 'V)</span><b>' + fmtGold(dGold) + ' / ' + fmtGold(dCap) + 'V</b><div class="vltk-prog-track"><div class="vltk-prog-fill" style="width:' + dPct + '%;"></div></div></div>' +
       '<div class="ts10-kpi"><span>🟡 Rương hôm nay</span><b>' + (sv.daily && sv.daily.chest ? '✅ Đã nhận 1/1' : 'Chưa nhận (0/1)') + '</b><small>Đạt &ge;60% 1 cụm để nhận!</small></div>' +
-      '<div class="ts10-kpi"><span>📚 Đã chinh phục</span><b>' + (sv.seenCount || 0) + ' câu mới</b><small>Sổ Đen CĐ: ' + (sv.bbCount || 0) + ' câu</small></div>' +
-    '</div></div>';
+      '<div class="ts10-kpi"><span>📚 Tiến độ kho TS10</span><b>' + (sv.seenCount || 0) + ' / ' + totalBankQ + ' câu</b><small>Sổ Đen CĐ: ' + (sv.bbCount || 0) + ' câu cần ôn</small></div>' +
+    '</div></div>' + (typeof renderTs10WeakestBannerHtml_ === 'function' ? renderTs10WeakestBannerHtml_(sv.weakestTwo) : '');
 
   var misHtml = '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;">' +
     '<div style="font-weight:900;font-size:13.5px;color:#9a3412;margin-bottom:7px;">⚡ 3 NHIỆM VỤ THÍCH ỨNG HÔM NAY (ƯU TIÊN CHUYÊN ĐỀ YẾU NHẤT)</div>' +
@@ -4291,19 +4912,11 @@ function renderTs10HubHtml_() {
         '<button class="btn btn-sm btn-red" style="width:100%;margin-top:8px;" data-act="ts10Start" data-t="' + escapeHtml(m.topic) + '" data-lv="' + m.level + '">⚡ LUYỆN NGAY</button></div>';
     }).join('') || '<div style="font-size:12.5px;color:var(--muted);">Đang tải 3 nhiệm vụ thích ứng...</div>') + '</div></div>';
 
-  var grid9 = '<div class="neo-card"><div style="font-weight:900;font-size:13.5px;color:#1e3a8a;margin-bottom:8px;">📖 9 CHUYÊN ĐỀ CHUẨN SỞ GD TP.HCM 2027 (3 LEVEL)</div>' +
+  var grid9 = '<div class="neo-card"><div style="font-weight:900;font-size:14.5px;color:#1e3a8a;margin-bottom:8px;">📖 9 CHUYÊN ĐỀ CHUẨN SỞ GD TP.HCM 2027 (TIẾN ĐỘ &amp; VÀNG TỪNG CHUYÊN ĐỀ)</div>' +
     '<div class="grid-3">' + (mx.topics || []).map(function (tp) {
-      var st = statMap[tp.id] || { correct: 0, total: 0, acc: -1 };
-      var accTxt = st.acc < 0 ? 'Chưa luyện' : (st.acc + '% (' + st.correct + '/' + st.total + ')');
-      var accClr = st.acc < 0 ? '#64748b' : (st.acc >= 80 ? '#15803d' : (st.acc >= 60 ? '#d97706' : '#dc2626'));
-      return '<div class="neo-card" style="margin:0;background:#f8fafc;padding:9px 10px;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;"><b style="font-size:13px;color:#0f172a;">' + tp.id + '. ' + escapeHtml(tp.name) + '</b><span class="pill" style="background:#e0f2fe;color:#0369a1;font-size:10px;">' + tp.exam_count + ' câu đề</span></div>' +
-        '<div style="font-size:11.5px;font-weight:800;color:' + accClr + ';margin:4px 0 7px 0;">Độ vững: ' + accTxt + '</div>' +
-        '<div class="grid-3" style="gap:4px;">' +
-          '<button class="btn btn-sm btn-green" style="padding:5px 3px;font-size:11px;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="1">Lv1<br>+80V</button>' +
-          '<button class="btn btn-sm btn-blue" style="padding:5px 3px;font-size:11px;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="2">Lv2<br>+120V</button>' +
-          '<button class="btn btn-sm btn-purple" style="padding:5px 3px;font-size:11px;" data-act="ts10Start" data-t="' + tp.id + '" data-lv="3">Lv3<br>+180V</button>' +
-        '</div></div>';
+      var st = statMap[tp.id] || { correct: 0, wrong: 0, total: 0, gold: 0, acc: -1 };
+      var bTot = (m9[tp.id] && m9[tp.id].total) || 3;
+      return (typeof renderTs10TopicCardProHtml_ === 'function') ? renderTs10TopicCardProHtml_(tp, st, bTot) : '';
     }).join('') + '</div></div>';
 
   var bbList = (sv.bb || []).slice(0, 12);
@@ -4370,9 +4983,7 @@ function renderTs10PlayHtml_() {
     var savedM = !!Ts10State.savedKeys[q.q_hash];
     fbHtml = '<div class="neo-card" style="margin-top:10px;background:' + (s.isRight ? '#f0fdf4;border-color:#16a34a;' : '#fef2f2;border-color:#dc2626;') + '">' +
       '<div style="font-size:15px;font-weight:900;color:' + (s.isRight ? '#15803d' : '#b91c1c') + ';margin-bottom:5px;">' + (s.isRight ? '✅ CHÍNH XÁC TUYỆT VỜI!' : ('❌ CHƯA ĐÚNG — Đáp án chuẩn: ' + escapeHtml(q.answer))) + '</div>' +
-      (q.formula ? ('<div style="font-size:12.5px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">📐 <b>Công thức:</b> ' + escapeHtml(q.formula) + '</div>') : '') +
-      (q.word_family ? ('<div style="font-size:12.5px;font-weight:800;color:#6b21a8;margin-bottom:4px;">🧬 <b>Word Family:</b> ' + escapeHtml(q.word_family) + '</div>') : '') +
-      (q.explain_vi ? ('<div style="font-size:12.5px;font-weight:700;color:#1e293b;margin-bottom:4px;">💡 <b>Giải thích:</b> ' + escapeHtml(q.explain_vi) + '</div>') : '') +
+      (typeof renderTs10FormulaFeedbackHtml_ === 'function' ? renderTs10FormulaFeedbackHtml_(q, s, isMcq) : ((q.formula ? ('<div>📐 <b>Công thức:</b> ' + escapeHtml(q.formula) + '</div>') : '') + (q.explain_vi ? ('<div>💡 ' + escapeHtml(q.explain_vi) + '</div>') : ''))) +
       (q.trap_note ? ('<div style="background:#fef08a;border:2px solid #dc2626;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:900;color:#991b1b;margin-top:5px;">⚡ BẪY SỞ GD: ' + escapeHtml(q.trap_note) + '</div>') : '') +
       paraHtml +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">' +
@@ -4452,6 +5063,8 @@ async function finishTs10Batch_() {
     if (Ts10State.server) {
       Ts10State.server.daily = res.daily; Ts10State.server.bbCount = res.bbCount; Ts10State.server.bb = res.bb;
       Ts10State.server.missions = res.missions; Ts10State.server.topicSummary = res.topicSummary;
+      if (res.totalGold !== undefined) Ts10State.server.totalGold = res.totalGold;
+      if (res.weakestTwo) Ts10State.server.weakestTwo = res.weakestTwo;
     }
     s.serverRes = res; Ts10State.view = 'result';
     if (res.goldDelta > 0 && typeof spawnGoldCoinRain === 'function') spawnGoldCoinRain(12);
@@ -4757,9 +5370,8 @@ function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
 function renderTier2StudyStationHtml_(isPrev) {
   var tCls = isPrev ? 'btn-disabled' : 'btn-red';
   var gCls = isPrev ? 'btn-disabled' : 'btn-green';
-  var ts10Card = (!isPrev && (AppState.grade === '9' || AppState.grade === 'SANDBOX'))
-    ? '<div class="ts10-dash-banner"><div><b style="font-size:14.5px;color:#fef08a;">🎯 CHIẾN DỊCH ÔN THI TUYỂN SINH 10 TP.HCM 2027 (KHỐI 9)</b><div style="font-size:12px;font-weight:800;color:#e0f2fe;margin-top:2px;">9 Chuyên đề × 3 Level · Reading tô sáng dẫn chứng · +80/+120/+180V/câu mới (trần 1.200V/N) + 1 🟡 Rương!</div></div><button class="btn btn-sm btn-yellow" data-act="openTs10">🚀 VÀO LUYỆN TS10</button></div>'
-    : '';
+  var ts10Card = (typeof renderDashTs10HeroHtml_ === 'function') ? '' : ((!isPrev && (AppState.grade === '9' || AppState.grade === 'SANDBOX'))
+    ? '<div class="ts10-dash-banner"><div><b style="font-size:14.5px;color:#fef08a;">🎯 CHIẾN DỊCH ÔN THI TUYỂN SINH 10 TP.HCM 2027 (KHỐI 9)</b></div><button class="btn btn-sm btn-yellow" data-act="openTs10">🚀 VÀO LUYỆN TS10</button></div>' : '');
   return '<div class="neo-card station-wrap">' + ts10Card +
     '<div class="sec-kicker">🎯 TRẠM HỌC &amp; THI 1-CHẠM (HÀNH TRÌNH TRI THỨC)</div>' +
     '<div class="station-grid-2">' +
@@ -4841,14 +5453,13 @@ function renderTier4RoyalBoardHtml_(isPrev, topHtml, vst) {
   var muted = S16Local.getItem('s16_mute_sos') === '1';
   var hasSosAlert = !isPrev && !muted && (AppState.pendingAlerts || []).length > 0;
   var curTab = AppState.dashBoardTab || (isPrev ? 'board' : 'live');
-  if (hasSosAlert) curTab = 'live';
 
   var bxhAndIelts = '<div class="stack-mob-2">' +
     '<div class="neo-card' + (isPrev ? ' mob-hide-prev' : '') + '" style="background:#fce7f3;margin:0;"><div style="font-weight:900;font-size:14px;color:#be123c;border-bottom:2px dashed #111;padding-bottom:6px;margin-bottom:8px;">🏆 TOP 5 PHÚ HÀO</div>' + topHtml + '</div>' +
     '<div class="neo-card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">' +
       '<div><div style="font-weight:900;font-size:14px;color:#1e3a8a;border-bottom:2px dashed #111;padding-bottom:6px;margin-bottom:8px;">' + s16ArtImg('ic_ielts_tower', 'ev-mini-ic', 'IELTS', '📊') + 'TIẾN ĐỘ DUNG NẠP TRI THỨC</div>' +
         '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">Tính đến <b style="color:#dc2626;">Unit ' + AppState.maxUnit + '</b>, Thái Phó đã truyền thụ:</div>' +
-        '<div style="background:#eff6ff;border:2px dashed #3b82f6;border-radius:8px;padding:7px;text-align:center;font-size:17px;font-weight:900;color:#1d4ed8;margin-bottom:8px;">' + vst.total + ' TỪ VỰNG</div>' +
+        '<div style="background:#eff6ff;border:2px dashed #3b82f6;border-radius:8px;padding:7px;text-align:center;font-size:17px;font-weight:900;color:#1d4ed8;margin-bottom:8px;">' + (vst.total > 0 ? (vst.total + ' TỪ VỰNG') : (AppState._bankPromise ? '⏳ ĐANG NẠP KHO TỪ...' : '0 TỪ VỰNG')) + '</div>' +
         '<div class="ielts-bars">' +
           '<div class="ielts-pill" style="border-color:#64748b;color:#334155;"><span>A1–B1</span><b>' + vst.b1 + '</b></div>' +
           '<div class="ielts-pill" style="border-color:#2563eb;color:#1d4ed8;"><span>B2 (5.5–6.5)</span><b>' + vst.b2 + '</b></div>' +
@@ -4857,6 +5468,9 @@ function renderTier4RoyalBoardHtml_(isPrev, topHtml, vst) {
     '</div></div>';
 
   var liveStage = typeof renderHotNewsHtml === 'function' ? renderHotNewsHtml() : '';
+  if (typeof renderBxh5TabAndIeltsHtml_ === 'function') {
+    return '<div class="neo-card" style="padding:11px;margin-bottom:12px;background:#fffbeb;"><div class="sec-kicker" style="display:flex;justify-content:space-between;align-items:center;"><span>⚡ SÂN KHẤU TRỰC TIẾP (LIVE 72H)</span>' + (hasSosAlert ? '<span class="pill" style="background:#dc2626;color:#fff;">SOS!</span>' : '') + '</div>' + liveStage + '</div>';
+  }
   return '<div class="tier-tab-shell">' +
     '<div class="tier-tab-bar">' +
       '<button class="tier-tab-btn' + (curTab === 'live' ? ' active' : '') + '" data-act="dashBoardTab" data-tab="live">⚡ SÂN KHẤU TRỰC TIẾP' + (hasSosAlert ? ' <span class="pill" style="background:#dc2626;color:#fff;font-size:9.5px;">SOS!</span>' : '') + '</button>' +
@@ -4888,6 +5502,7 @@ function renderQuanTinhCapBaoHtml_(missDl, isPrev) {
 }
 
 function updateWingClockTick_() {
+  if (typeof updateTs10CountdownTick_ === 'function') updateTs10CountdownTick_();
   var el = document.getElementById('s16DashFsClock');
   if (el) {
     var cd = getFlashCountdownTextFE_();
@@ -5632,18 +6247,31 @@ document.addEventListener('visibilitychange', function () {
   }
 });
 
-async function openPublicTreasuryModalLive() {
-  AppUI.openModal('📜 SỔ KÊ KHAI LỘC KHỐ TỤ BẢO BỒN', '<div style="text-align:center;padding:22px;font-weight:800;">Đang tải 20 giao dịch mới nhất từ máy chủ...</div>', '#b45309', '#fff', '');
-  var r = await ApiClient.get('bossTetAction', { action: 'getTreasuryLogs' }, 20000);
-  if (!r || r.status !== 'ok') { AppUI.toast('Không tải được Sổ Quỹ!'); return; }
-  var st = r.treasury || { pool: 0, hp: 5, maxHp: 5 };
-  var rows = (r.logs || []).map(function (lg) {
+function buildTreasuryModalHtml_(st, logs, syncing) {
+  var rows = (logs || []).map(function (lg) {
     var pos = lg.delta >= 0;
-    return '<tr><td style="font-size:11px;">' + escapeHtml(lg.time.substring(0, 16)) + '</td><td style="text-align:left;"><b>' + escapeHtml(lg.actor) + '</b></td><td style="text-align:left;font-size:11px;">' + escapeHtml(lg.reason) + '</td><td style="font-weight:900;color:' + (pos ? '#16a34a' : '#dc2626') + ';">' + (pos ? '+' : '') + fmtGold(lg.delta) + 'V</td><td><b>' + fmtGold(lg.balAfter) + 'V</b></td></tr>';
-  }).join('') || '<tr><td colspan="5" style="padding:12px;color:var(--muted);">Chưa có biến động quỹ nào.</td></tr>';
-  var html = '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:13px;font-weight:800;">Tụ Bảo Bồn hiện tại: <b style="color:#dc2626;font-size:18px;">' + fmtGold(st.pool) + ' VÀNG</b> | Lớp Khóa: <b>' + st.hp + '/' + st.maxHp + '</b>' + (st.weakened ? ' <span class="pill" style="background:#dc2626;color:#fff;">CỔNG SUY YẾU (2X)</span>' : '') + '</div>' +
-    '<div class="tbl-wrap" style="max-height:320px;overflow-y:auto;"><table class="s16-tbl"><thead><tr><th>Lúc</th><th>Người Góp / Rút</th><th>Lý Do Công Khai</th><th>Biến Động</th><th>Số Dư Hũ</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-  AppUI.openModal('📜 SỔ KÊ KHAI LỘC KHỐ TỤ BẢO BỒN (KHỚP 100% LEDGER)', html, '#b45309', '#fff', '');
+    return '<tr><td style="font-size:11.5px;">' + escapeHtml(String(lg.time || '').substring(0, 16)) + '</td><td style="text-align:left;"><b>' + escapeHtml(lg.actor) + '</b></td><td style="text-align:left;font-size:11.5px;">' + escapeHtml(lg.reason) + '</td><td style="font-weight:900;color:' + (pos ? '#16a34a' : '#dc2626') + ';">' + (pos ? '+' : '') + fmtGold(lg.delta) + 'V</td><td><b>' + fmtGold(lg.balAfter) + 'V</b></td></tr>';
+  }).join('') || '<tr><td colspan="5" style="padding:12px;color:var(--muted);">' + (syncing ? '⚡ Đang đồng bộ 20 giao dịch mới nhất...' : 'Chưa có biến động quỹ nào.') + '</td></tr>';
+  return '<div id="s16TlogWrap"><div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:13px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span>Tụ Bảo Bồn: <b style="color:#dc2626;font-size:18px;">' + fmtGold(st.pool) + ' VÀNG</b>' + (syncing ? ' <span class="pill" style="background:#fef08a;color:#92400e;">⚡ Đang làm mới...</span>' : '') + '</span></div>' +
+    '<div class="tbl-wrap" style="max-height:340px;overflow-y:auto;"><table class="s16-tbl"><thead><tr><th>Lúc</th><th>Người Góp / Rút</th><th>Lý Do Công Khai</th><th>Biến Động</th><th>Số Dư Hũ</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+}
+async function openPublicTreasuryModalLive() {
+  var tr0 = (AppState.pvpState && AppState.pvpState.treasury) || { pool: 0, hp: 5, maxHp: 5 };
+  var cKey = 's16_tlog_' + (AppState.grade || 'SANDBOX'), cached = null;
+  try { cached = JSON.parse(S16Local.getItem(cKey) || 'null'); } catch (e) {}
+  var initLogs = (Array.isArray(tr0.recentLogs) && tr0.recentLogs.length) ? tr0.recentLogs : ((cached && Array.isArray(cached.logs)) ? cached.logs : []);
+  var initSt = (cached && cached.treasury && !tr0.pool) ? cached.treasury : tr0;
+  var needFetch = !cached || (Date.now() - (cached.ts || 0)) > 30000 || !initLogs.length;
+  AppUI.openModal('📜 SỔ KÊ KHAI LỘC KHỐ TỤ BẢO BỒN', buildTreasuryModalHtml_(initSt, initLogs, needFetch), '#b45309', '#fff', '');
+  if (!needFetch) return;
+  try {
+    var r = await ApiClient.get('bossTetAction', { action: 'getTreasuryLogs' }, 18000);
+    if (!r || r.status !== 'ok') return;
+    try { S16Local.setItem(cKey, JSON.stringify({ ts: Date.now(), treasury: r.treasury, logs: r.logs || [] })); } catch (eS) {}
+    if (AppState.pvpState && AppState.pvpState.treasury) AppState.pvpState.treasury.recentLogs = r.logs || [];
+    var host = document.getElementById('s16TlogWrap');
+    if (host && host.parentNode) host.parentNode.innerHTML = buildTreasuryModalHtml_(r.treasury || initSt, r.logs || [], false);
+  } catch (e) {}
 }
 
 function renderSpyCheckReportModal_(r) {
@@ -6330,30 +6958,47 @@ function openVaiPhuModal() {
   AppUI.openModal('BẢNG VAI PHỤ MỜ NHẠT (UNIT ' + tgtU + ')', html, '#f97316', '#111', '');
 }
 
-async function openBaoBaiBiTichModal() {
-  if (!AppState.globalContent) {
-    try { var r = await ApiClient.get('getGlobalContent', {}); if (r && r.status === 'ok') AppState.globalContent = r; } catch (e) {}
-  }
-  var faqs = (AppState.globalContent && AppState.globalContent.faq) || [];
+function loadCachedGlobalContent_() {
+  if (AppState.globalContent) return AppState.globalContent;
+  try { var c = JSON.parse(S16Local.getItem('s16_gc_v1') || 'null'); if (c && c.status === 'ok') { AppState.globalContent = c; return c; } } catch (e) {}
+  return null;
+}
+function renderFaqListHtml_(faqs) {
+  return (faqs || []).map(function (f) {
+    return '<details style="margin-top:8px;border:2px solid #111;border-radius:8px;padding:8px;"><summary style="font-weight:900;cursor:pointer;font-size:13px;">' + escapeHtml(f.title) + '</summary><div style="margin-top:6px;font-size:12.5px;">' + escapeHtml(f.body).replace(/\n/g, '<br>') + '</div></details>';
+  }).join('') || '<div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Đang đồng bộ câu hỏi thường gặp...</div>';
+}
+function refreshGlobalContentBg_() {
+  if (AppState._gcFetched) return;
+  AppState._gcFetched = true;
+  ApiClient.get('getGlobalContent', {}, 15000).then(function (r) {
+    if (!r || r.status !== 'ok') return;
+    AppState.globalContent = r;
+    try { S16Local.setItem('s16_gc_v1', JSON.stringify(r)); } catch (e) {}
+    var faqEl = document.getElementById('s16FaqDynBody');
+    if (faqEl) faqEl.innerHTML = renderFaqListHtml_(r.faq || []);
+    var stEl = document.getElementById('s16StoryDynBody');
+    if (stEl) stEl.innerHTML = (r.stories || []).map(function (s) { return '<div style="margin-top:6px;padding:8px;background:#fffbeb;border:2px solid #b45309;border-radius:8px;font-size:12.5px;"><b>' + escapeHtml(s.group + ' — ' + s.title) + ':</b> ' + escapeHtml(s.body) + '</div>'; }).join('') || '<div style="font-size:12px;">Chưa có chương mới.</div>';
+  }).catch(function () { AppState._gcFetched = false; });
+}
+function openBaoBaiBiTichModal() {
+  var gc = loadCachedGlobalContent_(), faqs = (gc && gc.faq) || [];
   var guideAtoZ = (typeof renderFullGuideAtoZHtml === 'function') ? renderFullGuideAtoZHtml() : '';
   var charterBtn = '<div class="neo-card" style="background:linear-gradient(135deg,#dcfce7,#fef9c3);border-color:#16a34a;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:13px;font-weight:900;color:#14532d;">🛡️ HIẾN CHƯƠNG NHÂN VĂN — 10 CAM KẾT BẢO VỆ &amp; CÔNG BẰNG HỌC SINH</div><button class="btn btn-sm btn-green" data-act="openCharter">🛡️ ĐỌC 10 CAM KẾT</button></div>';
   var html = charterBtn + '<div class="neo-card" style="background:#eff6ff;"><b>LỊCH BÁO BÀI LỚP ' + escapeHtml(AppState.grade) + '</b><div style="white-space:pre-wrap;font-size:13px;margin-top:6px;">' + escapeHtml(AppState.baoBai || 'Chưa có thông báo.') + '</div></div>' + guideAtoZ +
-    '<div class="neo-card"><b>CẨM NANG BÍ TÍCH PHỤ HUYNH &amp; HỌC SINH</b>' + faqs.map(function (f) {
-      return '<details style="margin-top:8px;border:2px solid #111;border-radius:8px;padding:8px;"><summary style="font-weight:900;cursor:pointer;font-size:13px;">' + escapeHtml(f.title) + '</summary><div style="margin-top:6px;font-size:12px;">' + escapeHtml(f.body).replace(/\n/g, '<br>') + '</div></details>';
-    }).join('') + '</div>';
+    '<div class="neo-card"><b>CẨM NANG BÍ TÍCH PHỤ HUYNH &amp; HỌC SINH</b><div id="s16FaqDynBody">' + renderFaqListHtml_(faqs) + '</div></div>';
   AppUI.openModal('BÁO BÀI & CẨM NANG BÍ TÍCH', html, '#14b8a6', '#111', '');
+  refreshGlobalContentBg_();
 }
-
-async function openSocialModal() {
-  if (!AppState.globalContent) {
-    try { var r = await ApiClient.get('getGlobalContent', {}); if (r && r.status === 'ok') AppState.globalContent = r; } catch (e) {}
-  }
-  var stories = (AppState.globalContent && AppState.globalContent.stories) || [];
+function openSocialModal() {
+  var gc = loadCachedGlobalContent_(), stories = (gc && gc.stories) || [];
   var th = (AppState.dashboardCache && AppState.dashboardCache.tuHuyet) || [];
   var isPvS = typeof isStudentPreviewMode === 'function' && isStudentPreviewMode();
-  var html = '<div class="neo-card"><b>TỬ HUYỆT LỚP HỌC</b>' + (isPvS ? '<div style="font-size:12.5px;color:#475569;font-weight:700;margin-top:4px;">🔒 Thống kê Tử Huyệt toàn lớp sẽ tự cập nhật sau ngày Khai Trương chính thức!</div>' : (th.length ? th.map(function (t) { return '<div style="font-size:12px;color:#b91c1c;font-weight:800;margin-top:5px;">• ' + escapeHtml(t) + '</div>'; }).join('') : '<div style="font-size:12px;">Chưa có thống kê.</div>')) + '</div>' +
-    '<div class="neo-card"><b>HUYỀN ÁN CỐT TRUYỆN</b>' + (stories.length ? stories.map(function (s) { return '<div style="margin-top:6px;padding:8px;background:#fffbeb;border:2px solid #b45309;border-radius:8px;font-size:12px;"><b>' + escapeHtml(s.group + ' — ' + s.title) + ':</b> ' + escapeHtml(s.body) + '</div>'; }).join('') : '<div style="font-size:12px;">Chưa có chương mới.</div>') + '</div>';
+  var stHtml = stories.length ? stories.map(function (s) { return '<div style="margin-top:6px;padding:8px;background:#fffbeb;border:2px solid #b45309;border-radius:8px;font-size:12.5px;"><b>' + escapeHtml(s.group + ' — ' + s.title) + ':</b> ' + escapeHtml(s.body) + '</div>'; }).join('') : '<div style="font-size:12px;">Chưa có chương mới.</div>';
+  var html = '<div class="neo-card"><b>TỬ HUYỆT LỚP HỌC</b>' + (isPvS ? '<div style="font-size:12.5px;color:#475569;font-weight:700;margin-top:4px;">🔒 Thống kê Tử Huyệt toàn lớp sẽ tự cập nhật sau ngày Khai Trương chính thức!</div>' : (th.length ? th.map(function (t) { return '<div style="font-size:12.5px;color:#b91c1c;font-weight:800;margin-top:5px;">• ' + escapeHtml(t) + '</div>'; }).join('') : '<div style="font-size:12px;">Chưa có thống kê.</div>')) + '</div>' +
+    '<div class="neo-card"><b>HUYỀN ÁN CỐT TRUYỆN</b><div id="s16StoryDynBody">' + stHtml + '</div></div>';
   AppUI.openModal('THỊ PHI CÁC & HUYỀN ÁN', html, '#60a5fa', '#111', '');
+  refreshGlobalContentBg_();
 }
 
 async function openMailModal() {
@@ -8536,10 +9181,11 @@ async function handleTelemetryClick(act, el) {
 
 // BO DINH TUYEN SU KIEN TAP TRUNG (100% EVENT DELEGATION — 0 INLINE ONCLICK!)
 document.addEventListener('click', async function (ev) {
-  var el = ev.target.closest('[data-act]'); if (!el) return;
+  var el = ev.target.closest('[data-act]'); if (!el || el.getAttribute('data-s16-busy') === '1') return;
   var act = el.getAttribute('data-act');
   if (act === 'dlFullLog' && typeof S16FlightLog !== 'undefined') { S16FlightLog.downloadTxt(); return; }
   if (typeof S16FlightLog !== 'undefined') S16FlightLog.record('CLICK', act, { val: el.getAttribute('data-val') || el.getAttribute('data-id') || el.getAttribute('data-cmd') || '' });
+  if (act !== 'vkKey' && typeof s16MarkClickBusy_ === 'function') s16MarkClickBusy_(el, true);
   try {
   if (typeof handleStudentPenaltyClick === 'function' && (await handleStudentPenaltyClick(act, el))) return;
   if (typeof handlePenaltyToolsClick === 'function' && (await handlePenaltyToolsClick(act, el))) return;
@@ -8561,7 +9207,7 @@ document.addEventListener('click', async function (ev) {
   if (AppState.impersonating && AppState.impReadOnly && WRITE_ACTS[act]) { AppUI.toast('Đang khóa CHỈ ĐỌC để bảo vệ HS thật! Bấm nút [CHỈ ĐỌC] trên thanh vàng nếu muốn mở Test.'); return; }
 
   if (act === 'closeModal') { AppUI.closeModal(); return; }
-  if (act === 'reloadApp') { window.location.reload(); return; }
+  if (act === 'reloadApp') { try { if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }); } catch (e) {} var uR = new URL(window.location.href); uR.searchParams.set('_v', String(Date.now())); window.location.replace(uR.toString()); return; }
   if (act === 'toggleLite') { toggleLiteMode(); return; }
   if (act === 'confirmToggleLite') { AppUI.closeModal(); applyLiteModeToggle(); return; }
   if (act === 'openVoLamHub') { if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { showPreviewLockedNotice('Võ Lâm Giao Chiến & Lôi Đài 1v1'); return; } openVoLamHubModal(); return; }
@@ -8881,7 +9527,7 @@ document.addEventListener('click', async function (ev) {
   if (act === 'vkKey') { return; }
   } catch (err) {
     AppUI.alert('THÔNG BÁO KẾT NỐI', (err && err.name === 'AbortError') ? 'Máy chủ Google đang phản hồi hơi chậm (hết thời gian chờ). Vui lòng thử bấm lại lần nữa!' : ('Lỗi: ' + (err && err.message ? err.message : String(err))));
-  }
+  } finally { if (typeof s16MarkClickBusy_ === 'function') s16MarkClickBusy_(el, false); }
 });
 
 function handleVkPress_(k) {

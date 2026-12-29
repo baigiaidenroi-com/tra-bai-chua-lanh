@@ -1,8 +1,8 @@
 // FILE: 00_Core_Hub.gs | S16 V11.1-FINAL (COL_MAP, Mutex, Vault, SecLabels, Auth)
 var S16_META = {
   appName: 'TRẢ BÀI CHỮA LÀNH S16 (EdTech Master - Mr. Tiến)',
-  buildId: 'BLD-20261229-S16-VER2',
-  clientVersion: 'VER2',
+  buildId: 'BLD-20261229-S16-v1.00',
+  clientVersion: 'v1.00',
   tz: 'Asia/Ho_Chi_Minh',
   rootFolderName: 'app TRA BAI NEW 2k7',
   vaultFolderName: '04_DRIVE_JSON_VAULT',
@@ -147,6 +147,14 @@ var CoreHub = (function () {
     }
     try { cache.put('S16_FLEET_MAP_V1', JSON.stringify(map), 600); } catch (e) {}
     return map;
+  }
+  function safeCachePut(key, val, ttlSec) {
+    try {
+      var s = typeof val === 'string' ? val : JSON.stringify(val);
+      if (Utilities.newBlob(s).getBytes().length <= 95000) { CacheService.getScriptCache().put(key, s, ttlSec || 300); return true; }
+      CacheService.getScriptCache().remove(key);
+    } catch (e) { try { CacheService.getScriptCache().remove(key); } catch (ig) {} }
+    return false;
   }
   function invalidateFleetCache() {
     try { CacheService.getScriptCache().remove('S16_FLEET_MAP_V1'); } catch (e) {}
@@ -376,7 +384,7 @@ var CoreHub = (function () {
   return {
     SHEET_NAMES: SHEET_NAMES, secCode: secCode, secLabel: secLabel, isTestBypassId: isTestBypassId, isStealthTestId: isStealthTestId, isPreviewLocked: isPreviewLocked, getEpochBoot: getEpochBoot, auditProperties: auditProperties,
     normalizeGrade: normalizeGrade, getMasterSS: getMasterSS, getFleetMap: getFleetMap,
-    invalidateFleetCache: invalidateFleetCache, getGradeSS: getGradeSS, withGradeLock: withGradeLock,
+    safeCachePut: safeCachePut, invalidateFleetCache: invalidateFleetCache, getGradeSS: getGradeSS, withGradeLock: withGradeLock,
     nowVN: nowVN, todayVN: todayVN, todayKeyCompact: todayKeyCompact, formatDateVN: formatDateVN,
     parseDateSafe: parseDateSafe, parseDateMs: parseDateMs, stripAccents: stripAccents,
     safeJsonParse: safeJsonParse, getOrCreateFolder: getOrCreateFolder, getRootFolder: getRootFolder,

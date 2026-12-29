@@ -1,46 +1,36 @@
 ================================================================================
-  HƯỚNG DẪN 1-CLICK CẬP NHẬT TỰ ĐỘNG 100% GIT + VERCEL + APPS SCRIPT (S16 V3.1)
-  Dành cho thầy Nguyễn Tiến (MR.TIEN) - KHÔNG CẦN GÕ LỆNH, KHÔNG CẦN COPY TAY!
+  HƯỚNG DẪN 1-CLICK TOÀN DIỆN HỆ THỐNG S16 (VER6 — MASTER FULL FINAL)
+  Dành cho thầy Nguyễn Tiến (MR.TIEN) — Gọn sạch đúng 7 nút 0 => 6
 ================================================================================
 
-PHẦN 1: CÀI ĐẶT 1 LẦN DUY NHẤT (TỰ LƯU SẴN 100% DỮ LIỆU - KHÔNG HỎI GÕ LẠI!)
+PHẦN 1: 7 NÚT 1-CLICK DUY NHẤT Ở THƯ MỤC GỐC
 --------------------------------------------------------------------------------
-1. Giải nén tệp S16_V9_MASTER_FULL_FINAL.zip ra 1 thư mục cố định sạch
-   (ví dụ: D:\S16_MASTER_FINAL\). Mọi thông số thật của thầy đã được điền sẵn
-   trong config_deploy.json (Repo baigiaidenroi-com/tra-bai-chua-lanh, nhánh
-   staging, GAS Script ID và Deployment ID giữ nguyên link /exec).
-2. Bấm đúp tệp: 1_CAI_DAT_LAN_DAU.bat
-   => Tự động lưu toàn bộ dữ liệu sẵn có, tự kế thừa GitHub Token đã lưu trên
-      máy (.gh_universal_token.json hoặc .s16_gh_config.json), tự kiểm tra và
-      cài @google/clasp nếu thiếu. Chỉ mở đăng nhập nếu máy chưa từng lưu.
+- 0_GOM_CODE_GUI_AI.bat    : Tạo ngay thư mục GUI_AI_CHAT_MOI\ gồm đầy đủ
+  (1) S16_FULL_CODE_VER6.zip + (2) 01_HO_SO_BAN_GIAO_TUC_THI.md + (3) Super
+  Prompt tự copy sẵn vào Clipboard để chuyển sang phòng chat AI mới 0% mất ngữ cảnh.
+- 1_CAI_DAT_LAN_DAU.bat    : Chạy 1 lần duy nhất sau khi giải nén (tự nhận sẵn
+  Repo GitHub, nhánh staging, GAS Script ID, Deployment ID và Token trên máy).
+- 2_CAP_NHAT_1_CLICK.bat   : Thả bất kỳ file .ZIP nào từ AI vào DROP_ZIP_HERE\
+  rồi bấm đúp (hoặc bấm đúp khi DROP_ZIP_HERE trống để đẩy bản hiện tại) => Tự
+  Backup => Giải nén bảo vệ config => Đồng bộ 35 tệp .gs => Build Manifest =>
+  Chạy QA 9 Cổng (lỗi tự quay lui ngay) => Đẩy CẢ GitHub [staging] (Vercel) VÀ
+  Google Apps Script (giữ nguyên link /exec) => Kiểm tra HTTP 200.
+- 3_KHOI_PHUC_BACKUP.bat   : Quay lui bản sao lưu cũ trong 15 giây + tự rebuild.
+- 4_TEST_NGAM_A_Z.bat      : Chạy Robot Auto-Test ngầm 3 tầng siêu nhẹ RAM
+  (16 nhóm ngoại tuyến + 16 API tương tác sống + UI Headless).
+- 5_TEST_2_CUA_SO_POV.bat  : Chạy Robot 2 cửa sổ Chrome T1 <-> T2 đủ 12 Màn.
+- 6_NAP_DE_OCR_TS10.bat    : Chạy đường ống OCR nạp đề TS10 TP.HCM 2027.
 
-PHẦN 2: CẬP NHẬT 1-CLICK TẤT CẢ GIT + VERCEL + APPS SCRIPT (KHÔNG UPDATE TAY!)
+PHẦN 2: QUY TRÌNH DÙNG NGAY SAU KHI GIẢI NÉN S16_VER6_MASTER_FULL_FINAL.zip
 --------------------------------------------------------------------------------
-- Ngay lần đầu vừa giải nén xong bản Master Full Final:
-  => Bấm đúp thẳng 2_CAP_NHAT_1_CLICK.bat (không cần thả ZIP, không cần mở CMD)
-     để tự động đẩy toàn bộ bản mới nhất lên CẢ GitHub [staging] (Vercel tự
-     build) VÀ Google Apps Script (35 tệp .gs + cập nhật Deployment ID cố định)!
-- Từ mọi lần về sau khi AI xuất tệp .ZIP mới:
-  1. Kéo thả tệp .ZIP vào thư mục: DROP_ZIP_HERE\
-  2. Bấm đúp tệp: 2_CAP_NHAT_1_CLICK.bat
-     Hệ thống tự chạy trọn gói 7 bước:
-     - Bước 1: Sao lưu an toàn vào BACKUPS\backup_<giờ>.zip.
-     - Bước 2: Giải nén thông minh từ DROP_ZIP_HERE\ (khóa bảo vệ không ghi đè
-       config_deploy.json, build-config.json, .s16_gas_staging_id.txt).
-     - Bước 3: Đồng bộ 100% 35 tệp backend/*.gs sang GS_CAN_EDIT/.
-     - Bước 4: Bắt buộc build lại sandbox.html, index.html, BUILD_MANIFEST.json.
-     - Bước 5: Bắt buộc chạy QA 9 Cổng + Check Package + Unit Test R2
-       (nếu có 1 lỗi => TỰ QUAY LUI từ backup và DỪNG NGAY, không đẩy bản lỗi).
-     - Bước 6: Tự động đẩy CẢ HAI:
-       + GitHub nhánh [staging] => Vercel tự build bản Preview trong 30-60 giây.
-       + Google Apps Script => đẩy đủ 35 tệp .gs và cập nhật đúng Deployment ID
-         cố định để GIỮ NGUYEN 100% đường link /exec.
-     - Bước 7: Kiểm tra HTTP 200 cho Vercel Staging & GAS /exec, rồi cất gọn
-       tệp ZIP đã xử lý vào ARCHIVE_ZIPS\.
+1. Giải nén vào 1 thư mục cố định sạch (ví dụ: D:\S16_VER6_MASTER\).
+2. Bấm đúp 1_CAI_DAT_LAN_DAU.bat (tự lưu 100% thông số có sẵn trong 2 giây).
+3. Bấm đúp 2_CAP_NHAT_1_CLICK.bat để đồng bộ ngay bản VER6 lên cả Vercel Staging
+   và Google Apps Script (chờ 30 giây, mở sandbox.html?sb=1 bấm Ctrl+Shift+R).
 
-PHẦN 3: CÁC NÚT 1-CLICK HỖ TRỢ KHÁC
+PHẦN 3: KHI PHÒNG CHAT AI QUÁ DÀI MUỐN SANG CHAT MỚI
 --------------------------------------------------------------------------------
-- 0_GOM_CODE_GUI_AI.bat : Gom sạch 100% mã nguồn mới nhất thành
-  S16_FULL_CODE_FOR_AI.zip (0 rác Chrome, 0 bí mật) + copy sẵn Super Prompt.
-- 3_KHOI_PHUC_BACKUP.bat: Quay lui bản cũ trong 15 giây, tự build + QA và đẩy
-  đồng bộ lại cả GitHub [staging] & Apps Script.
+1. Bấm đúp 0_GOM_CODE_GUI_AI.bat => Cửa sổ thư mục GUI_AI_CHAT_MOI\ tự bật lên
+   và Super Prompt đã nằm sẵn trong Clipboard.
+2. Mở phòng chat AI mới => Kéo thả file S16_FULL_CODE_VER6.zip vào khung chat
+   => Nhấn Ctrl + V dán Super Prompt => Gõ yêu cầu mới ở dòng cuối rồi Gửi!

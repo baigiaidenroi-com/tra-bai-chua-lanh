@@ -13,6 +13,8 @@ import os
 import re
 import shutil
 import sys
+import xml.etree.ElementTree as ET
+import zipfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -88,6 +90,27 @@ def load_topic_store():
     return store
 
 
+def extract_docx_with_underlines(docx_path: Path) -> str:
+    """Read .docx word/document.xml preserving <w:u> underlines as <u>...</u> (ELT Studio V10.10.7)."""
+    ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+    with zipfile.ZipFile(docx_path, 'r') as zf:
+        xml_bytes = zf.read('word/document.xml')
+    root = ET.fromstring(xml_bytes)
+    lines = []
+    for p in root.findall('.//w:p', ns):
+        buf = []
+        for r in p.findall('.//w:r', ns):
+            rpr = r.find('w:rPr', ns)
+            u_el = rpr.find('w:u', ns) if rpr is not None else None
+            u_val = (u_el.attrib.get('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}val', 'single') if u_el is not None else '').lower()
+            is_u = u_el is not None and u_val != 'none'
+            txt = ''.join(t.text or '' for t in r.findall('w:t', ns))
+            if not txt: continue
+            buf.append(f'<u>{txt}</u>' if (is_u and txt.strip()) else txt)
+        line = ''.join(buf).replace('</u><u>', '').strip()
+        if line: lines.append(line)
+    return '\n'.join(lines)
+
 def parse_txt_or_md_items(raw_text: str):
     """Ho tro ca file JSON thuan lan file .txt/.md chua mang JSON hoac block ```json ... ```."""
     txt = raw_text.strip()
@@ -131,6 +154,10 @@ def validate_item(it, idx: int):
             errs.append(f"Cau #{idx} (Topic {tid}): Bat buoc co du IPA cho ca 4 dap an (len(ipa)==4).")
         if not str(it.get("formula", "")).strip():
             errs.append(f"Cau #{idx} (Topic {tid}): Bat buoc co cong thuc co dieu kien 'formula'.")
+        if len({str(o).strip().lower() for o in opts}) != 4:
+            errs.append(f"Cau #{idx} (Topic {tid}): 4 phuong an options phai khac nhau hoan toan (kiem toan 3+1).")
+        if ans.upper() not in ('A', 'B', 'C', 'D'):
+            errs.append(f"Cau #{idx} (Topic {tid}): Dap an 'answer' phai la A, B, C hoac D.")
     elif tid in ("03", "04"):
         opts = it.get("options") or []
         if not isinstance(opts, list) or len(opts) < 2:

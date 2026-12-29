@@ -15,7 +15,15 @@
       ],
       "explain_vi": "Trước động từ 'is becoming' cần cụm danh từ làm chủ ngữ: Air pollution (ô nhiễm không khí).",
       "trap_note": "Phân biệt 'pollution' (sự ô nhiễm) với 'pollutant' (chất gây ô nhiễm).",
-      "q_hash": "54affce855b9aa10"
+      "q_hash": "54affce855b9aa10",
+      "signal_cue": "AIR _____ IS BECOMING a serious problem",
+      "pos_formula": "[Danh từ ghép: AIR + N] + [Động từ số ít: IS BECOMING] => Cần DANH TỪ KHÔNG ĐẾM ĐƯỢC (N)",
+      "morph_formula": "pollute (v: gây ô nhiễm) - bỏ e + -ion => POLLUTION (n: sự ô nhiễm)",
+      "formula": "AIR + [N không đếm được] + IS BECOMING => pollution",
+      "mirror_drill": {
+        "q": "Noise _____ affects students' concentration in urban areas. (POLLUTE)",
+        "a": "pollution"
+      }
     },
     {
       "id": "TS07_L2_01",
@@ -30,7 +38,15 @@
       ],
       "explain_vi": "Bổ nghĩa cho động từ thường 'spoke' cần trạng từ => proudly (một cách tự hào).",
       "trap_note": "Bẫy chính tả Sở hay ra: từ gốc 'pride' (chữ i) nhưng tính/trạng từ đổi thành 'proud / proudly' (ou), không phải 'pridely'!",
-      "q_hash": "e83572c73c492571"
+      "q_hash": "e83572c73c492571",
+      "signal_cue": "The villagers SPOKE _____ about their efforts",
+      "pos_formula": "[Động từ thường: SPOKE] + _____ => Cần TRẠNG TỪ (ADV) bổ nghĩa cách thức hành động",
+      "morph_formula": "pride (n: niềm tự hào) => proud (adj: tự hào) + -ly => PROUDLY (adv: một cách tự hào)",
+      "formula": "S + V(thường) + ADV => spoke + proudly",
+      "mirror_drill": {
+        "q": "She smiled _____ when receiving the top scholarship. (PRIDE)",
+        "a": "proudly"
+      }
     },
     {
       "id": "TS07_L3_01",
@@ -45,7 +61,15 @@
       ],
       "explain_vi": "Sau 'is almost' cần tính từ mang nghĩa phủ định khớp vế 'stays for hundreds of years' => indestructible (gần như không thể phân hủy/phá hủy).",
       "trap_note": "Câu chốt điểm 9.5–10 TP.HCM: cần thêm tiền tố phủ định 'in-' vào gốc 'destructible'.",
-      "q_hash": "2d563380e5b2c34b"
+      "q_hash": "2d563380e5b2c34b",
+      "signal_cue": "Plastic waste IS ALMOST _____ ... STAYS FOR HUNDREDS OF YEARS",
+      "pos_formula": "[BE + ADV mức độ: IS ALMOST] + _____ + [Ngữ cảnh tồn tại hàng trăm năm] => Cần TÍNH TỪ PHỦ ĐỊNH (ADJ)",
+      "morph_formula": "destroy (v) => destructible (adj: có thể phá hủy) + tiền tố in- => INDESTRUCTIBLE (adj: không thể phá hủy)",
+      "formula": "BE + ALMOST + ADJ(phủ định theo ngữ cảnh) => indestructible",
+      "mirror_drill": {
+        "q": "Heavy floods caused massive _____ to coastal villages. (DESTROY)",
+        "a": "destruction"
+      }
     }
   ]
 }

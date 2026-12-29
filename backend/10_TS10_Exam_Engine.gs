@@ -7,7 +7,7 @@
 // =========================================================================
 
 var Ts10S16 = (function () {
-  var EXAM_DATE_ISO = '2027-06-06';
+  var EXAM_DATE_ISO = '2027-06-01';
   var TOPICS = [
     { id: '01', name: 'Phát âm (Phonetics)' },
     { id: '02', name: 'Trọng âm (Word Stress)' },
@@ -35,32 +35,36 @@ var Ts10S16 = (function () {
     return d;
   }
 
-  function calcCountdownDays_() {
-    var tgt = CoreHub.parseDateMs(EXAM_DATE_ISO + ' 07:30');
+  function getExamDateIso_(rules) {
+    var v = String((rules && rules.TS10_EXAM_DATE_ISO) || '').trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : EXAM_DATE_ISO;
+  }
+  function calcCountdownDays_(iso) {
+    var tgt = CoreHub.parseDateMs((iso || EXAM_DATE_ISO) + ' 07:30');
     return Math.max(0, Math.ceil((tgt - Date.now()) / 86400000));
   }
 
   function buildAdaptiveMissions_(ts, dailyCap) {
     var ranked = TOPICS.map(function (t) {
-      var st = ts.stats[t.id] || { c: 0, t: 0 };
-      var acc = st.t > 0 ? Math.round((st.c * 100) / st.t) : -1;
-      return { id: t.id, name: t.name, correct: st.c || 0, total: st.t || 0, acc: acc };
+      var st = ts.stats[t.id] || { c: 0, t: 0, g: 0 };
+      var cN = parseInt(st.c, 10) || 0, tN = parseInt(st.t, 10) || 0, gN = parseInt(st.g, 10) || 0;
+      var acc = tN > 0 ? Math.round((cN * 100) / tN) : -1;
+      return { id: t.id, name: t.name, correct: cN, wrong: Math.max(0, tN - cN), total: tN, gold: gN, acc: acc };
     }).sort(function (a, b) {
-      // Uu tien chuyen de co ti le dung thap nhat (neu chua lam -> uu tien sau chuyen de yeu <70%)
       var sa = a.acc < 0 ? 68 : a.acc, sb = b.acc < 0 ? 68 : b.acc;
       return sa - sb || a.total - b.total;
     });
     var missions = [];
     for (var i = 0; i < 3 && i < ranked.length; i++) {
-      var tp = ranked[i];
-      var recLv = tp.acc >= 80 ? 3 : (tp.acc >= 60 ? 2 : 1);
+      var tp = ranked[i], recLv = tp.acc >= 80 ? 3 : (tp.acc >= 60 ? 2 : 1);
       missions.push({
         slot: i + 1, topic: tp.id, topicName: tp.name, level: recLv,
         reason: tp.acc < 0 ? 'Chuyên đề chưa luyện — khởi động ngay!' : ('Tỷ lệ đúng đang là ' + tp.acc + '% (' + tp.correct + '/' + tp.total + ') — cần cải thiện!'),
         doneToday: (ts.daily.batches || 0) > i
       });
     }
-    return { missions: missions, topicSummary: ranked, dailyCap: dailyCap };
+    var attempted = ranked.filter(function (x) { return x.total > 0; }).sort(function (a, b) { return a.acc - b.acc || b.wrong - a.wrong; });
+    return { missions: missions, topicSummary: ranked, weakestTwo: (attempted.length ? attempted : ranked).slice(0, 2), dailyCap: dailyCap };
   }
 
   function assertAllowedGrade_(grade, params) {
@@ -76,10 +80,11 @@ var Ts10S16 = (function () {
     var gSS = CoreHub.getGradeSS(g), stuSh = gSS.getSheetByName('Students'), f = Ledger.findStudentRow_(stuSh, sid);
     if (!f) return { status: 'error', message: 'Không tìm thấy Mã HS!' };
     var rules = SchemaManager.readGlobalRules(false), inv = getInv_(f.data), ts = ensureTs10_(inv);
-    var cap = parseInt(rules.TS10_DAILY_CAP, 10) || 1200;
+    var cap = parseInt(rules.TS10_DAILY_CAP, 10) || 1200, exIso = getExamDateIso_(rules);
     var ad = buildAdaptiveMissions_(ts, cap);
     return {
-      status: 'ok', grade: g, examDateIso: EXAM_DATE_ISO, daysLeft: calcCountdownDays_(),
+      status: 'ok', grade: g, examDateIso: exIso, daysLeft: calcCountdownDays_(exIso),
+      totalGold: parseInt(ts.totalGold, 10) || 0,
       rewards: {
         lv1: parseInt(rules.TS10_LV1_GOLD, 10) || 80,
         lv2: parseInt(rules.TS10_LV2_GOLD, 10) || 120,
@@ -88,7 +93,7 @@ var Ts10S16 = (function () {
       },
       daily: ts.daily, seenCount: Object.keys(ts.seen).length, seenHashes: Object.keys(ts.seen).slice(-600),
       bbCount: ts.bb.length, bb: ts.bb.slice(0, 60),
-      missions: ad.missions, topicSummary: ad.topicSummary
+      missions: ad.missions, topicSummary: ad.topicSummary, weakestTwo: ad.weakestTwo
     };
   }
 
@@ -156,7 +161,12 @@ var Ts10S16 = (function () {
           deltaGold: awardGold
         });
         bal = rL.balance; goldDelta = rL.delta;
-        if (!rL.duplicate) ts.daily.gold = (parseInt(ts.daily.gold, 10) || 0) + goldDelta;
+        if (!rL.duplicate) {
+          ts.daily.gold = (parseInt(ts.daily.gold, 10) || 0) + goldDelta;
+          ts.totalGold = (parseInt(ts.totalGold, 10) || 0) + goldDelta;
+          ts.stats[topic] = ts.stats[topic] || { c: 0, t: 0, g: 0 };
+          ts.stats[topic].g = (parseInt(ts.stats[topic].g, 10) || 0) + goldDelta;
+        }
       }
       if (passed60) {
         ts.daily.batches = (parseInt(ts.daily.batches, 10) || 0) + 1;
@@ -188,7 +198,7 @@ var Ts10S16 = (function () {
         status: 'ok', passed60: passed60, pct: pct, newCorrect: newCorrect,
         goldDelta: goldDelta, balance: bal, chestAwarded: chestAwarded,
         inventory: inv, daily: ts.daily, bbCount: ts.bb.length, bb: ts.bb.slice(0, 60),
-        missions: ad.missions, topicSummary: ad.topicSummary, message: msg
+        totalGold: parseInt(ts.totalGold, 10) || 0, missions: ad.missions, topicSummary: ad.topicSummary, weakestTwo: ad.weakestTwo, message: msg
       };
     }, 12000);
   }
@@ -244,7 +254,7 @@ var Ts10S16 = (function () {
     });
     students.sort(function (a, b) { return a.accPct - b.accPct || b.bbCount - a.bbCount; });
     return {
-      status: 'ok', grade: g, examDateIso: EXAM_DATE_ISO, daysLeft: calcCountdownDays_(),
+      status: 'ok', grade: g, examDateIso: getExamDateIso_(SchemaManager.readGlobalRules(false)), daysLeft: calcCountdownDays_(getExamDateIso_(SchemaManager.readGlobalRules(false))),
       totalStudents: students.length, activeStudents: activeCount,
       topicStats: topicStats, students: students
     };

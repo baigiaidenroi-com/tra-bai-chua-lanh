@@ -1,5 +1,7 @@
 @echo off
 chcp 65001 >nul
+set "PYTHONUTF8=1"
+set "PYTHONIOENCODING=utf-8"
 title S16 V9.0 - AUTO TEST NGAM FULL A-Z - 0 CUA SO - SIEU NHE RAM
 color 0A
 cd /d "%~dp0"

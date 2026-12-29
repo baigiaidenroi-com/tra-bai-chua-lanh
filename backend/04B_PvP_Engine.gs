@@ -181,6 +181,7 @@ var PvPS16 = (function () {
     var trSt = (typeof BossTetPvpS16 !== 'undefined') ? BossTetPvpS16.getTreasuryState(gSS, rules) : { pool: 0, hp: 5, maxHp: 5, weakened: false };
     if (typeof BossWorldChestS16 !== 'undefined') trSt.worldBoss = BossWorldChestS16.getWorldBossState(gSS, rules, events, sid);
     trSt.recentWinners = events.filter(function (e) { return e.type === 'BOSS_RAID' && e.state === 'WON'; }).slice(-3).reverse().map(function (e) { return { name: (e.payload && e.payload.winnerName) || (stuMap[e.sender] && stuMap[e.sender].name) || e.sender, loot: parseInt(e.payload && e.payload.loot, 10) || 0, time: e.timeStr }; });
+    trSt.recentLogs = events.filter(function (e) { return e.type === 'TREASURY_LOG'; }).slice(-20).reverse().map(function (e) { return { time: e.timeStr, actor: e.payload.actor || 'Hệ thống', delta: parseInt(e.payload.delta, 10) || 0, balAfter: parseInt(e.payload.balAfter, 10) || 0, reason: e.payload.reason || '' }; });
     var haiLocDoneToday = events.some(function (e) { return e.type === 'TET_HAILOC' && e.sender === sid && (e.state === 'DONE' || e.state === 'FAIL') && e.timeMs && Utilities.formatDate(new Date(e.timeMs), S16_META.tz, 'yyyy-MM-dd') === todayVN; });
     var vipT = (typeof EconomyS16 !== 'undefined') ? EconomyS16.getVipInfo(me.inv, rules).tier : 0;
     return {

@@ -6,6 +6,7 @@ S16 1-CLICK AUTO-DEPLOYER V3.1 (2_CAP_NHAT_1_CLICK.bat & 3_KHOI_PHUC_BACKUP.bat)
 - DROP_ZIP_HERE trong: Tu dong dong bo FULL code hien tai -> Build Manifest -> QA 9 Cong -> DAY CA GIT + APPS SCRIPT (0 can go lenh tay)!
 """
 import datetime
+import importlib
 import json
 import os
 import re
@@ -25,7 +26,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from deployer_remote import auto_deploy_gas, auto_push_github, run_health_checks
+import deployer_remote
 
 UTF8_ENV = dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
 ROOT = SCRIPTS_DIR.parent
@@ -42,7 +43,7 @@ KNOWN_ROOT_DIRS = {
 BACKUP_SKIP_DIRS = {
     ".git", "node_modules", ".pov_chrome_profile", ".pov_chrome_profile_t2",
     ".pov_engine", "_BAO_CAO_ROBOT_POV", "BACKUPS", "ARCHIVE_ZIPS",
-    "DROP_ZIP_HERE", "__pycache__", ".vercel", ".s16_clasp_stage", "dist"
+    "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel", ".s16_clasp_stage", "dist"
 }
 PROTECTED_LOCAL_FILES = {
     "config_deploy.json", "build-config.json", ".s16_gas_staging_id.txt",
@@ -262,14 +263,15 @@ def cmd_deploy(dry_run=False, overwrite_config=False):
         return 0
 
     # ALWAYS UPDATE BOTH GITHUB/VERCEL [staging] AND GOOGLE APPS SCRIPT (35 .gs + fixed deploy ID)!
-    ok_git = auto_push_github(ROOT, cfg, zip_names, ts_str, log_line)
-    ok_gas = auto_deploy_gas(ROOT, cfg, ts_str, log_line)
+    importlib.reload(deployer_remote)
+    ok_git = deployer_remote.auto_push_github(ROOT, cfg, zip_names, ts_str, log_line)
+    ok_gas = deployer_remote.auto_deploy_gas(ROOT, cfg, ts_str, log_line)
 
     if ok_git and ok_gas:
         for zp in zips:
             shutil.move(str(zp), str(ARCHIVE_DIR / f"{ts_str}_{zp.name}"))
             log_line(f"[LUU TRU] Da chuyen {zp.name} vao ARCHIVE_ZIPS/")
-        run_health_checks(ROOT, cfg, log_line)
+        deployer_remote.run_health_checks(ROOT, cfg, log_line)
         log_line("=== HOAN TAT 1-CLICK UPDATE ALL 100% (GIT + VERCEL + APPS SCRIPT) ===")
         return 0
     log_line(f"[CHUA HOAN TAT] GitHub={'OK' if ok_git else 'LOI'} | GAS={'OK' if ok_gas else 'LOI'} -> Giu ZIP de chay lai.")

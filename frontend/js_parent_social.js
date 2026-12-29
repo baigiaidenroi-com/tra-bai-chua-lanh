@@ -98,30 +98,47 @@ function openVaiPhuModal() {
   AppUI.openModal('BẢNG VAI PHỤ MỜ NHẠT (UNIT ' + tgtU + ')', html, '#f97316', '#111', '');
 }
 
-async function openBaoBaiBiTichModal() {
-  if (!AppState.globalContent) {
-    try { var r = await ApiClient.get('getGlobalContent', {}); if (r && r.status === 'ok') AppState.globalContent = r; } catch (e) {}
-  }
-  var faqs = (AppState.globalContent && AppState.globalContent.faq) || [];
+function loadCachedGlobalContent_() {
+  if (AppState.globalContent) return AppState.globalContent;
+  try { var c = JSON.parse(S16Local.getItem('s16_gc_v1') || 'null'); if (c && c.status === 'ok') { AppState.globalContent = c; return c; } } catch (e) {}
+  return null;
+}
+function renderFaqListHtml_(faqs) {
+  return (faqs || []).map(function (f) {
+    return '<details style="margin-top:8px;border:2px solid #111;border-radius:8px;padding:8px;"><summary style="font-weight:900;cursor:pointer;font-size:13px;">' + escapeHtml(f.title) + '</summary><div style="margin-top:6px;font-size:12.5px;">' + escapeHtml(f.body).replace(/\n/g, '<br>') + '</div></details>';
+  }).join('') || '<div style="font-size:12.5px;color:var(--muted);margin-top:6px;">Đang đồng bộ câu hỏi thường gặp...</div>';
+}
+function refreshGlobalContentBg_() {
+  if (AppState._gcFetched) return;
+  AppState._gcFetched = true;
+  ApiClient.get('getGlobalContent', {}, 15000).then(function (r) {
+    if (!r || r.status !== 'ok') return;
+    AppState.globalContent = r;
+    try { S16Local.setItem('s16_gc_v1', JSON.stringify(r)); } catch (e) {}
+    var faqEl = document.getElementById('s16FaqDynBody');
+    if (faqEl) faqEl.innerHTML = renderFaqListHtml_(r.faq || []);
+    var stEl = document.getElementById('s16StoryDynBody');
+    if (stEl) stEl.innerHTML = (r.stories || []).map(function (s) { return '<div style="margin-top:6px;padding:8px;background:#fffbeb;border:2px solid #b45309;border-radius:8px;font-size:12.5px;"><b>' + escapeHtml(s.group + ' — ' + s.title) + ':</b> ' + escapeHtml(s.body) + '</div>'; }).join('') || '<div style="font-size:12px;">Chưa có chương mới.</div>';
+  }).catch(function () { AppState._gcFetched = false; });
+}
+function openBaoBaiBiTichModal() {
+  var gc = loadCachedGlobalContent_(), faqs = (gc && gc.faq) || [];
   var guideAtoZ = (typeof renderFullGuideAtoZHtml === 'function') ? renderFullGuideAtoZHtml() : '';
   var charterBtn = '<div class="neo-card" style="background:linear-gradient(135deg,#dcfce7,#fef9c3);border-color:#16a34a;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:13px;font-weight:900;color:#14532d;">🛡️ HIẾN CHƯƠNG NHÂN VĂN — 10 CAM KẾT BẢO VỆ &amp; CÔNG BẰNG HỌC SINH</div><button class="btn btn-sm btn-green" data-act="openCharter">🛡️ ĐỌC 10 CAM KẾT</button></div>';
   var html = charterBtn + '<div class="neo-card" style="background:#eff6ff;"><b>LỊCH BÁO BÀI LỚP ' + escapeHtml(AppState.grade) + '</b><div style="white-space:pre-wrap;font-size:13px;margin-top:6px;">' + escapeHtml(AppState.baoBai || 'Chưa có thông báo.') + '</div></div>' + guideAtoZ +
-    '<div class="neo-card"><b>CẨM NANG BÍ TÍCH PHỤ HUYNH &amp; HỌC SINH</b>' + faqs.map(function (f) {
-      return '<details style="margin-top:8px;border:2px solid #111;border-radius:8px;padding:8px;"><summary style="font-weight:900;cursor:pointer;font-size:13px;">' + escapeHtml(f.title) + '</summary><div style="margin-top:6px;font-size:12px;">' + escapeHtml(f.body).replace(/\n/g, '<br>') + '</div></details>';
-    }).join('') + '</div>';
+    '<div class="neo-card"><b>CẨM NANG BÍ TÍCH PHỤ HUYNH &amp; HỌC SINH</b><div id="s16FaqDynBody">' + renderFaqListHtml_(faqs) + '</div></div>';
   AppUI.openModal('BÁO BÀI & CẨM NANG BÍ TÍCH', html, '#14b8a6', '#111', '');
+  refreshGlobalContentBg_();
 }
-
-async function openSocialModal() {
-  if (!AppState.globalContent) {
-    try { var r = await ApiClient.get('getGlobalContent', {}); if (r && r.status === 'ok') AppState.globalContent = r; } catch (e) {}
-  }
-  var stories = (AppState.globalContent && AppState.globalContent.stories) || [];
+function openSocialModal() {
+  var gc = loadCachedGlobalContent_(), stories = (gc && gc.stories) || [];
   var th = (AppState.dashboardCache && AppState.dashboardCache.tuHuyet) || [];
   var isPvS = typeof isStudentPreviewMode === 'function' && isStudentPreviewMode();
-  var html = '<div class="neo-card"><b>TỬ HUYỆT LỚP HỌC</b>' + (isPvS ? '<div style="font-size:12.5px;color:#475569;font-weight:700;margin-top:4px;">🔒 Thống kê Tử Huyệt toàn lớp sẽ tự cập nhật sau ngày Khai Trương chính thức!</div>' : (th.length ? th.map(function (t) { return '<div style="font-size:12px;color:#b91c1c;font-weight:800;margin-top:5px;">• ' + escapeHtml(t) + '</div>'; }).join('') : '<div style="font-size:12px;">Chưa có thống kê.</div>')) + '</div>' +
-    '<div class="neo-card"><b>HUYỀN ÁN CỐT TRUYỆN</b>' + (stories.length ? stories.map(function (s) { return '<div style="margin-top:6px;padding:8px;background:#fffbeb;border:2px solid #b45309;border-radius:8px;font-size:12px;"><b>' + escapeHtml(s.group + ' — ' + s.title) + ':</b> ' + escapeHtml(s.body) + '</div>'; }).join('') : '<div style="font-size:12px;">Chưa có chương mới.</div>') + '</div>';
+  var stHtml = stories.length ? stories.map(function (s) { return '<div style="margin-top:6px;padding:8px;background:#fffbeb;border:2px solid #b45309;border-radius:8px;font-size:12.5px;"><b>' + escapeHtml(s.group + ' — ' + s.title) + ':</b> ' + escapeHtml(s.body) + '</div>'; }).join('') : '<div style="font-size:12px;">Chưa có chương mới.</div>';
+  var html = '<div class="neo-card"><b>TỬ HUYỆT LỚP HỌC</b>' + (isPvS ? '<div style="font-size:12.5px;color:#475569;font-weight:700;margin-top:4px;">🔒 Thống kê Tử Huyệt toàn lớp sẽ tự cập nhật sau ngày Khai Trương chính thức!</div>' : (th.length ? th.map(function (t) { return '<div style="font-size:12.5px;color:#b91c1c;font-weight:800;margin-top:5px;">• ' + escapeHtml(t) + '</div>'; }).join('') : '<div style="font-size:12px;">Chưa có thống kê.</div>')) + '</div>' +
+    '<div class="neo-card"><b>HUYỀN ÁN CỐT TRUYỆN</b><div id="s16StoryDynBody">' + stHtml + '</div></div>';
   AppUI.openModal('THỊ PHI CÁC & HUYỀN ÁN', html, '#60a5fa', '#111', '');
+  refreshGlobalContentBg_();
 }
 
 async function openMailModal() {

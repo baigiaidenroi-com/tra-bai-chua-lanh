@@ -1,12 +1,7 @@
 {
-  "1_CLICK_GOM_FULL_CODE_MOI_DU_AN.bat": "6f40497fbc62ca7e616979a593a74383083aaa895eb1e83e85071596fbde1f1e",
-  "1_CLICK_UP_GITHUB_S16.bat": "c3923130f071dfc8260def7be1cef08cce7b1bb082c15e056f951ee6f8f7fa6f",
+  "0_GOM_CODE_GUI_AI.bat": "a58db6965930b32e27a932db54a5a8f38e6c903a85034dcdcf7d77fa594a9db7",
+  "2_CAP_NHAT_1_CLICK.bat": "9a5d72a6c67659fe8afe2c1a8297aaa47eefea5d89712bc6150a0109a72c8c61",
   "GEMINI.md": "07f2dfc3740aa9e4db1d0e5c749cfc36976c179adff4d95630c26804f3e6ecf2",
-  "HUONG_DAN_CAI_DAT_V15_7_VLTK_WIDE.txt": "f706f456273db9d09050188bdd1786368deb63f2abb88f3606e1b59eb24411e7",
-  "SPEC_CONTRACT.md": "f4371f3ba125e28905e9cf4e1c0bcaf828b26db5d0af32717b2910b76f270524",
-  "index.html": "2677734a0ae7903d0602bcae81c96de4c1593a58a6e47855d86af38fe937b8e4",
-  "sandbox.html": "e9d3c45e1f415a02f5ac362b390edb0363e460d739a05eb0c51e6c2de76e6512",
-  "vercel.json": "b49306b624dce0ec8349850a4c9148d1d3cddb83749764a67f51a69b37013772",
   "assets/av_tier1.webp": "448ff021d661a0b1406000f2ee352da0ca80db5ec7e77916ae1e466eb73834af",
   "assets/av_tier2.webp": "1fe6c87cf7ed21c147f8d351e1e69892d75c9823adfb3d6b3d89fdc6bd3bb41c",
   "assets/av_tier3.webp": "bd4f9f15359f31666876751c753e2e91c0c20cc083e6732ff0e57bdd8a262a79",
@@ -188,6 +183,8 @@
   "docs/FLOWS.md": "b803a6f871514ee8779f4212cf6e49d75a81619a4d35bfa019a8cc3d0140d3fa",
   "docs/HANDOVER.md": "2b7ef189d429a048fc3eebd2a4d456ca65221631407ee9e5777dfe9a60ba3533",
   "docs/ROADMAP_CHECKLIST.md": "f9f7fc63e876c5e95519349c37844d2df364a939f293ab1cccff27a6c6bc451a",
+  "docs/SPEC_CONTRACT.md": "afcbc244fd1650ab37c2177cf7a8043f315c9cb8e6b297dfee64066afac9a5ae",
+  "docs/archive_guides/HUONG_DAN_CAI_DAT_V15_7_VLTK_WIDE.txt": "f706f456273db9d09050188bdd1786368deb63f2abb88f3606e1b59eb24411e7",
   "docs/archive_guides/HUONG_DAN_FINAL_S16_DEPLOY.txt": "b457e4afda737e99fc442238527326fe0f2da943d52d4973214ad10d813f4d09",
   "docs/archive_guides/HUONG_DAN_V2_SUA_LOI_VA_GIAO_DIEN.txt": "c6b6a51215bc1b5046eb088b19511edc4f1060d88a39787a167f6793e1f103e4",
   "docs/archive_guides/HUONG_DAN_V4_FIX_TOAN_DIEN.txt": "9de42dd89256665c765752609559090acc25bcb4c34ae51ce15a61aca74a305a",
@@ -229,7 +226,10 @@
   "frontend/js_study_exam.js": "3ba0d4c91d20e1b3c05647caf6fc2b72ef99e564455b1750f51e4cc146ff2624",
   "frontend/js_telemetry_ui.js": "65d73fa0a3f7f0e7ec294d8b2c7e0b098bd4215f0eca8e9791cac3d74eb23f75",
   "frontend/js_ui_hk2.js": "81b2862ff5c3cd44658bde07fd0b8c9714149eb5d89df14d7f6ae4b931599609",
+  "index.html": "2677734a0ae7903d0602bcae81c96de4c1593a58a6e47855d86af38fe937b8e4",
+  "sandbox.html": "e9d3c45e1f415a02f5ac362b390edb0363e460d739a05eb0c51e6c2de76e6512",
   "scripts/build_s16_html.py": "09ec2ccfe8b8fadae05288b8db0264cb3c6adf1d2cdd37af8c6a9be0d2c6c7e3",
   "scripts/qa_auditor_s16.py": "cd223a8347e7815a8d948d1b5cd0a327d816289a0f1012934e53f17be9e08045",
-  "scripts/test_s16_regression.py": "123aaed765a9b0c8f67d70127d96d7bbfc648a2df92884e5353adec41817c9e6"
+  "scripts/test_s16_regression.py": "123aaed765a9b0c8f67d70127d96d7bbfc648a2df92884e5353adec41817c9e6",
+  "vercel.json": "b49306b624dce0ec8349850a4c9148d1d3cddb83749764a67f51a69b37013772"
 }

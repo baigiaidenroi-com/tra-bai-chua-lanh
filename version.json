@@ -1,9 +1,9 @@
 {
   "project": "TRA_BAI_CHUA_LANH_S16",
-  "clientVersion": "VER2",
-  "buildId": "BLD-20261229-S16-VER2",
+  "clientVersion": "v1.00",
+  "buildId": "BLD-20261229-S16-v1.00",
   "auditProtocol": 2,
-  "updatedAtVN": "2026-12-29 17:20:00 +07:00",
+  "updatedAtVN": "2026-12-29 19:08:00 +07:00",
   "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
   "policies": {
     "T11_passwordless": true,
@@ -15,6 +15,16 @@
       "renderHomeSosBannerHtml",
       "openTreasuryLedgerModal"
     ],
-    "all_students_id_only_login": true
+    "all_students_id_only_login": true,
+    "pha_a_zero_lag": true,
+    "pha_b_ui_overhaul": true,
+    "pha_c_ts10_pro": true,
+    "ts10_default_exam_date": "2027-06-01",
+    "pha_d_clean_7bats_handover": true
+  },
+  "versionPolicy": {
+    "format": "vMAJOR.MINOR (2 chu so phan nho)",
+    "minorBump": "Sua loi / tinh chinh / cap nhat nho: v1.00 -> v1.01 -> v1.02 -> ... -> v1.99",
+    "majorBump": "Chi tang so lon (v2.00, v3.00...) khi co BIG UPDATE tinh nang lon"
   }
 }

@@ -1402,7 +1402,7 @@ async function runAllPhases(ctx) {
       await povClick('[data-act="openTs10"]', 'Bấm 🚀 VÀO LUYỆN TS10 TP.HCM 2027');
       await page().waitForSelector('.ts10-hero', { timeout: 15000 });
       const hubTxt = (await page().locator('#s16MainView').textContent().catch(() => '')) || '';
-      if (!hubTxt.includes('06/06/2027') || !hubTxt.includes('3 NHIỆM VỤ THÍCH ỨNG')) throw new Error('Thiếu Countdown 06/06/2027 hoặc 3 Nhiệm vụ thích ứng TS10!');
+      if (!hubTxt.includes('01/06/2027') || !hubTxt.includes('3 NHIỆM VỤ THÍCH ỨNG')) throw new Error('Thiếu Countdown 01/06/2027 hoặc 3 Nhiệm vụ thích ứng TS10!');
       done.push('Hub TS10 + Countdown');
 
       // 3a. Test CĐ01 Phát âm Lv1 (4 IPA + Công thức)

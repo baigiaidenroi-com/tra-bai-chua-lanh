@@ -7,8 +7,8 @@
 var S16_CONFIG = {
   API_URL: '__MASTER_EXEC_URL__',
   ENV_MODE: '__ENV_MODE__',
-  CLIENT_VERSION: 'VER2',
-  BUILD_ID: 'BLD-20261229-S16-VER2'
+  CLIENT_VERSION: 'v1.00',
+  BUILD_ID: 'BLD-20261229-S16-v1.00'
 };
 var PETS_S16 = [
   { icon: '🧲', img: 'pet_01', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', img: 'pet_02', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -42,7 +42,7 @@ var AppState = {
   pendingAlerts: [],
   kickStrikes: 0,
   adminToken: S16Session.getItem('s16_adm_tk') || '',
-  adminAuthRequired: true, studentToken: '', parentToken: '',
+  adminAuthRequired: true, studentToken: '', parentToken: '', _syncingLogin: false, _loginSyncPromise: null,
   liteMode: S16Local.getItem('s16_lite_mode') === '1',
   semesterStartUnit: 7,
   maxUnit: 7,
@@ -130,8 +130,15 @@ var IDBStore = (function () {
       return open().then(function (db) {
         if (!db) return true;
         return new Promise(function (r) {
-          try { var tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = function () { r(true); }; tx.onerror = function () { r(false); }; }
-          catch (e) { r(false); }
+          try {
+            var tx = db.transaction('kv', 'readwrite'), st = tx.objectStore('kv'); st.put(v, k);
+            var lru = []; try { lru = JSON.parse(S16Local.getItem('s16_idb_lru') || '[]'); } catch (eL) { lru = []; }
+            if (!Array.isArray(lru)) lru = [];
+            lru = lru.filter(function (x) { return x && x.k !== k; }); lru.push({ k: k, ts: Date.now() });
+            while (lru.length > 12) { var old = lru.shift(); if (old && old.k) { delete mem[old.k]; try { st.delete(old.k); } catch (eD) {} } }
+            S16Local.setItem('s16_idb_lru', JSON.stringify(lru));
+            tx.oncomplete = function () { r(true); }; tx.onerror = function () { r(false); };
+          } catch (e) { r(false); }
         });
       });
     },

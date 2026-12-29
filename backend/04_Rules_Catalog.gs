@@ -36,7 +36,8 @@ var RulesS16 = (function () {
         ['TS10_LV1_GOLD', '[TS10 L9] Thưởng mỗi câu mới Lv1 (cụm >=60%)', 'num', 80, 0, 500, 10, 'Vàng'],
         ['TS10_LV2_GOLD', '[TS10 L9] Thưởng mỗi câu mới Lv2 (cụm >=60%)', 'num', 120, 0, 500, 10, 'Vàng'],
         ['TS10_LV3_GOLD', '[TS10 L9] Thưởng mỗi câu mới Lv3 (cụm >=60%)', 'num', 180, 0, 800, 10, 'Vàng'],
-        ['TS10_DAILY_CAP', '[TS10 L9] Trần Vàng Ôn Thi TS10 / ngày', 'num', 1200, 0, 5000, 100, 'Vàng']
+        ['TS10_DAILY_CAP', '[TS10 L9] Trần Vàng Ôn Thi TS10 / ngày', 'num', 1200, 0, 5000, 100, 'Vàng'],
+        ['TS10_EXAM_DATE_ISO', '[TS10 L9] Ngày thi Tiếng Anh TS10 (YYYY-MM-DD)', 'str', '2027-06-01', 0, 0, 0, 'ISO']
       ]
     },
     {

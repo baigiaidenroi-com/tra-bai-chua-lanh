@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 ROOT=Path(__file__).resolve().parents[1]
 REPO='https://github.com/baigiaidenroi-com/tra-bai-chua-lanh.git'
-SECRET=re.compile(rb'(?:AIza[0-9A-Za-z_-]{30,}|github_pat_[0-9A-Za-z_]{30,}|gh[pousr]_[0-9A-Za-z]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)')
+SECRET=re.compile(rb'(?:AIza[0-9A-Za-z_-]{30,}|github_pat_[0-9A-Za-z_]{30,}|gh[pousr]_[0-9A-Za-z]{30,}|-{5}BEGIN [A-Z ]+PRIVATE KEY-{5}(?:RSA |EC |OPENSSH )?PRIVATE KEY-----)')
 def run(args,cwd=ROOT,capture=False):
     result=subprocess.run(args,cwd=cwd,text=True,encoding='utf-8',errors='replace',stdout=subprocess.PIPE if capture else None,stderr=subprocess.PIPE if capture else None)
     if result.returncode:raise RuntimeError('L\u1ec7nh kh\u00f4ng th\u00e0nh c\u00f4ng: '+args[0]+' '+(args[1] if len(args)>1 else '')+'\n'+(result.stderr or ''))

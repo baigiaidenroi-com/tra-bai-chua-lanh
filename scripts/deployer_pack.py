@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-S16 1-CLICK PACKER (0_GOM_CODE_GUI_AI.bat)
-Gom sach 100% ma nguon S16 -> S16_FULL_CODE_FOR_AI.zip (0 rac Chrome, 0 secret)
-va tu dong sao chep Super Prompt vao Clipboard Windows.
+S16 1-CLICK CHAT HANDOVER PACKER V4.0 (0_GOM_CODE_GUI_AI.bat)
+Tao thu muc sach GUI_AI_CHAT_MOI/ gom tron 3 tep de sang phong chat AI moi 0% mat ngu canh:
+  1. S16_FULL_CODE_<VER>.zip      (100% ma nguon + docs + data + muc luc 149 anh, 0 rac, 0 secret)
+  2. 01_HO_SO_BAN_GIAO_TUC_THI.md (Anh chup hien trang song: version, so dong, tinh nang, bug da va)
+  3. 00_SUPER_PROMPT_CHAT_MOI.txt (Tu dong copy vao Clipboard Windows, chi can Ctrl+V!)
 """
 import base64
 import ctypes
 import datetime
-import io
+import hashlib
+import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -23,24 +27,23 @@ if hasattr(sys.stdout, "reconfigure"):
         pass
 
 ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = ROOT / "GUI_AI_CHAT_MOI"
 LOG_FILE = ROOT / "DEPLOY_LOG.txt"
-OUT_AI_ZIP = ROOT / "S16_FULL_CODE_FOR_AI.zip"
-OUT_PROMPT_TXT = ROOT / "00_PROMPT_MO_CHAT_MOI.txt"
 
 PACK_EXCLUDE_DIRS = {
     ".git", "node_modules", ".pov_chrome_profile", ".pov_chrome_profile_t2",
     ".pov_engine", "_BAO_CAO_ROBOT_POV", "BACKUPS", "ARCHIVE_ZIPS",
-    "DROP_ZIP_HERE", "__pycache__", ".vercel", ".s16_clasp_stage",
-    "assets", "GS_CAN_EDIT", "dist"
+    "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
+    ".s16_clasp_stage", "GS_CAN_EDIT", "dist"
 }
 PACK_EXCLUDE_FILES = {
     "index.html", "sandbox.html", "S16_FULL_CODE_FOR_AI.zip",
     "S16_FULL_APP_CODEBASE.zip", ".s16_pov_pass_cache.json", ".clasprc.json",
     "DEPLOY_LOG.txt", "PROMPT_MO_CHAT_MOI.txt", "00_PROMPT_MO_CHAT_MOI.txt",
-    "config_deploy.json", ".s16_gas_deploy_id"
+    "config_deploy.json", ".s16_gas_deploy_id", ".s16_gh_config.json"
 }
 PACK_EXCLUDE_EXTS = {
-    ".zip", ".rar", ".7z", ".png", ".jpg", ".jpeg", ".webp", ".gif",
+    ".zip", ".rar", ".7z", ".png", ".jpg", ".jpeg", ".gif",
     ".mp4", ".mp3", ".wav", ".ico", ".exe", ".dll", ".pdf", ".key", ".pem", ".pyc"
 }
 SECRET_PATTERNS = [
@@ -70,7 +73,7 @@ def scrub_secrets(text):
     return out
 
 
-def copy_clipboard_windows(text):
+def copy_clipboard_windows(text, prompt_file):
     if os.name != "nt":
         return False
     try:
@@ -98,7 +101,7 @@ def copy_clipboard_windows(text):
     except Exception:
         pass
     try:
-        p_str = str(OUT_PROMPT_TXT.resolve()).replace("'", "''")
+        p_str = str(prompt_file.resolve()).replace("'", "''")
         ps = f"Set-Clipboard -Value ([System.IO.File]::ReadAllText('{p_str}', [System.Text.Encoding]::UTF8))"
         b64 = base64.b64encode(ps.encode("utf-16-le")).decode("ascii")
         r = subprocess.run(["powershell", "-NoProfile", "-STA", "-EncodedCommand", b64], capture_output=True, timeout=10)
@@ -107,72 +110,143 @@ def copy_clipboard_windows(text):
         return False
 
 
-def build_super_prompt(total_files, inner_kb, outer_kb):
+def read_version_info():
+    ver, bld = "v1.00", "BLD-S16"
+    vp = ROOT / "version.json"
+    if vp.exists():
+        try:
+            obj = json.loads(vp.read_text(encoding="utf-8-sig"))
+            ver = str(obj.get("clientVersion") or ver)
+            bld = str(obj.get("buildId") or bld)
+        except Exception:
+            pass
+    return ver, bld
+
+
+def build_live_handover_md(ver, bld, included, asset_rows):
+    now_str = datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+    be = [x for x in included if x[0].startswith("backend/") and x[0].endswith(".gs")]
+    fe = [x for x in included if x[0].startswith("frontend/")]
+    sc = [x for x in included if x[0].startswith("scripts/")]
+    ts = [x for x in included if x[0].startswith("data/ts10/")]
+    prog_p = ROOT / "docs" / "PROGRESS_LOG.md"
+    prog_tail = "\n".join(prog_p.read_text(encoding="utf-8", errors="replace").splitlines()[-22:]) if prog_p.exists() else ""
+    css_locks = []
+    for cf in ("frontend/css_theme.css", "frontend/css_v15_addons.css", "frontend/css_v16_pro.css"):
+        cp = ROOT / cf
+        if cp.exists():
+            css_locks.append(f"- `{cf}`: `{hashlib.sha256(cp.read_bytes()).hexdigest()[:16]}...`")
+    lines = [
+        f"# HỒ SƠ BÀN GIAO TỨC THÌ — TRẢ BÀI CHỮA LÀNH S16 ({ver})",
+        f"Thời điểm đóng gói: {now_str} | Build ID: `{bld}`",
+        "",
+        "## 1. Quy Mô Mã Nguồn Thật",
+        f"- Backend Google Apps Script: **{len(be)}** tệp `.gs` (100% `<= 420` dòng)",
+        f"- Frontend HTML/CSS/JS: **{len(fe)}** tệp (100% `<= 420` dòng, biên dịch qua `scripts/build_s16_html.py`)",
+        f"- Scripts & 1-Click Deployer: **{len(sc)}** tệp (100% `<= 420` dòng)",
+        f"- Kho dữ liệu TS10 TP.HCM 2027: **{len(ts)}** tệp JSON | Đồ họa WebP: **{len(asset_rows)}** ảnh",
+        "- Quy trình 7 nút `.bat` ở thư mục gốc: `0_GOM_CODE_GUI_AI`, `1_CAI_DAT_LAN_DAU`, `2_CAP_NHAT_1_CLICK`, `3_KHOI_PHUC_BACKUP`, `4_TEST_NGAM_A_Z`, `5_TEST_2_CUA_SO_POV`, `6_NAP_DE_OCR_TS10`.",
+        "",
+        "## 2. Khóa Bảo Toàn Giao Diện (Gate 9 SHA-256)",
+    ] + css_locks + [
+        "",
+        "## 3. Nhật Ký Tiến Độ Gần Nhất (Từ `docs/PROGRESS_LOG.md`)",
+        scrub_secrets(prog_tail),
+        "",
+        "## 4. Luật Bắt Buộc Khi Tiếp Tục Ở Phòng Chat Mới",
+        "- Tuyệt đối KHÔNG in khung code dài ra khung chat (máy RAM thấp). Mọi thao tác đọc/sửa/kiểm định chạy 100% qua Python.",
+        "- Trước khi xuất gói `.ZIP` thả vào `DROP_ZIP_HERE\\`, BẮT BUỘC chạy `scripts/build_s16_html.py`, `scripts/check_package.py`, `scripts/qa_auditor_s16.py`, `scripts/test_s16_regression.py` và `tests/test_s16_r2_audit_fixes.py` đạt 0 LỖI dưới bảng mã Windows `cp1252`.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def build_super_prompt(ver, zip_name, zip_kb, total_files, asset_cnt):
     return (
-        "SUPER PROMPT KHOI DONG PHIEN MOI - TRA BAI CHUA LANH S16 (V9.0 + TS10 2027 FINAL)\n\n"
-        f"Dinh kem la goi {OUT_AI_ZIP.name} (~{outer_kb} KB) gom:\n"
-        "- 00_SUPER_PROMPT_START_HERE.md (lenh dieu huong)\n"
-        "- 01_S16_V9_MASTER_SPEC_HANDOFF.md (dac ta V9.0 + TS10 2027)\n"
-        "- 02_AI_FILE_INDEX.md va 03_ASSETS_INVENTORY.txt (muc luc ma nguon va 149 anh)\n"
-        f"- S16_FULL_APP_CODEBASE.zip (~{inner_kb} KB, du 100% {total_files} tep ma nguon sach secret)\n\n"
-        "LUAT BAT BUOC:\n"
-        "1. Dung Python giai nen de quy 2 tang ZIP vao /tmp/s16_workspace, doc GEMINI.md, CODE_MAP.md va docs/HANDOVER.md truoc khi sua.\n"
-        "2. Cam in ma nguon dai ra khung chat (may tinh RAM thap). Moi thao tac doc/sua/kiem dinh chay 100% qua Python.\n"
-        "3. Moi tep backend/*.gs, frontend/*.js/.css va scripts/*.py bat buoc <= 420 dong.\n"
-        "4. Khoa cung 0 byte thay doi voi frontend/css_theme.css, frontend/css_v15_addons.css, 149 anh assets/*.webp va COL_MAP.\n"
-        "5. Chay scripts/build_s16_html.py, scripts/qa_auditor_s16.py va scripts/check_package.py dat 0 loi truoc khi xuat 1 file .ZIP chuan de tha vao DROP_ZIP_HERE\\ va bam 2_CAP_NHAT_1_CLICK.bat.\n"
+        f"SUPER PROMPT TIẾP TỤC DỰ ÁN — TRẢ BÀI CHỮA LÀNH S16 ({ver})\n\n"
+        f"Tôi vừa tải lên tệp {zip_name} (~{zip_kb} KB, chứa đầy đủ 100% {total_files} tệp mã nguồn sạch + mục lục {asset_cnt} ảnh WebP + Hồ sơ bàn giao tức thì).\n\n"
+        "VAI TRÒ & LUẬT BẮT BUỘC (CHỐNG LAG MÁY RAM THẤP):\n"
+        "- Bạn là Senior Systems Architect & chuyên gia kiểm định toàn diện cho dự án Trả Bài Chữa Lành S16.\n"
+        "- TUYỆT ĐỐI CẤM in mã nguồn dài hoặc khung code ra khung chat. Toàn bộ việc giải nén, đọc, phân tích, sửa lỗi, chạy kiểm định 9 Cổng và xuất .ZIP chạy 100% qua Python.\n"
+        "- Trình bày khung chat bằng 100% tiếng Việt có dấu đầy đủ, văn bản thuần gọn rõ.\n\n"
+        "BƯỚC 1 BẮT BUỘC CHẠY PYTHON NGAY LẬP TỨC TRƯỚC KHI TRẢ LỜI:\n"
+        "Dùng Python (zipfile, os, glob) giải nén tệp .zip đính kèm vào /tmp/s16_ws, đọc ngay 3 tệp: /tmp/s16_ws/01_HO_SO_BAN_GIAO_TUC_THI.md, /tmp/s16_ws/GEMINI.md và /tmp/s16_ws/docs/HANDOVER.md, đếm lại số tệp và xác nhận đã nắm 100% cấu trúc phiên bản hiện hành.\n\n"
+        "QUY CHUẨN XUẤT BÀN GIAO:\n"
+        "- Quy ước phiên bản bắt buộc: bắt đầu từ v1.00; cập nhật nhỏ/vá lỗi tăng phần lẻ (v1.01, v1.02...), CHỈ tăng số lớn (v2.00, v3.00...) khi có Big Update.\n"
+        "- Mọi tệp backend/*.gs, frontend/*.js/.css, scripts/*.py bắt buộc <= 420 dòng.\n"
+        "- Chạy scripts/build_s16_html.py + 4 bộ kiểm định (check_package, qa_auditor_s16, test_s16_regression, test_s16_r2_audit_fixes) đạt 0 LỖI.\n"
+        "- Xuất đúng 1 tệp .ZIP chuẩn (cấu trúc gốc backend/..., frontend/..., scripts/...) để tôi thả vào DROP_ZIP_HERE\\ rồi bấm đúp 2_CAP_NHAT_1_CLICK.bat tự động cập nhật cả GitHub [staging] lẫn Google Apps Script.\n\n"
+        "YÊU CẦU PHIÊN MỚI CỦA TÔI:\n"
+        "=> [GÕ YÊU CẦU TIẾP THEO CỦA THẦY VÀO ĐÂY]\n"
     )
 
 
-def cmd_pack():
+def cmd_pack(with_assets=False):
     print("=" * 72)
-    print("  0. GOM FULL CODE S16 GUI AI (SACH RAC + CHE BI MAT + COPY CLIPBOARD)")
+    print("  0. GOM FULL CODE SANG CHAT AI MOI (TAO THU MUC GUI_AI_CHAT_MOI/)")
     print("=" * 72)
+    ver, bld = read_version_info()
+    if OUT_DIR.exists():
+        shutil.rmtree(OUT_DIR, ignore_errors=True)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     included = []
+    excl_dirs = set(PACK_EXCLUDE_DIRS)
+    if not with_assets:
+        excl_dirs.add("assets")
+
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = sorted(d for d in dirnames if d not in PACK_EXCLUDE_DIRS and not d.startswith(".pov_"))
+        dirnames[:] = sorted(d for d in dirnames if d not in excl_dirs and not d.startswith(".pov_"))
         for fn in sorted(filenames):
             p = Path(dirpath) / fn
-            if fn in PACK_EXCLUDE_FILES or p.suffix.lower() in PACK_EXCLUDE_EXTS:
+            ext = p.suffix.lower()
+            if fn in PACK_EXCLUDE_FILES or ext in PACK_EXCLUDE_EXTS:
+                continue
+            if ext == ".webp" and not with_assets:
                 continue
             included.append((p.relative_to(ROOT).as_posix(), p))
 
-    inner_buf = io.BytesIO()
-    index_lines = ["# MUC LUC MA NGUON S16 (PACK CLEAN)", ""]
-    with zipfile.ZipFile(inner_buf, "w", zipfile.ZIP_DEFLATED) as izf:
-        for rel, p in included:
-            raw = p.read_text(encoding="utf-8", errors="replace")
-            clean = scrub_secrets(raw)
-            izf.writestr(rel, clean.encode("utf-8"))
-            index_lines.append(f"- {rel} ({len(clean.splitlines())} dong)")
-    inner_bytes = inner_buf.getvalue()
-    inner_kb = max(1, len(inner_bytes) // 1024)
-
     assets_dir = ROOT / "assets"
-    assets_list = sorted(f.name for f in assets_dir.glob("*.webp")) if assets_dir.is_dir() else []
-    assets_txt = f"TONG SO ANH WEBP: {len(assets_list)}\n" + "\n".join(f"- assets/{a}" for a in assets_list) + "\n"
+    asset_rows = []
+    if assets_dir.is_dir():
+        for ap in sorted(assets_dir.glob("*.webp")):
+            asset_rows.append(f"- assets/{ap.name} ({ap.stat().st_size}B | sha256={hashlib.sha256(ap.read_bytes()).hexdigest()[:12]})")
+    assets_txt = f"TONG SO ANH WEBP: {len(asset_rows)}\n" + "\n".join(asset_rows) + "\n"
+    handover_md = build_live_handover_md(ver, bld, included, asset_rows)
+    index_md = "# MUC LUC MA NGUON S16 (" + ver + ")\n\n" + "\n".join(f"- {rel}" for rel, _ in included) + "\n"
 
-    handoff_p = ROOT / "S16_V9_MASTER_SPEC_HANDOFF.md"
-    handoff_txt = handoff_p.read_text(encoding="utf-8", errors="replace") if handoff_p.exists() else "# S16 MASTER SPEC\n"
+    safe_ver = re.sub(r"[^A-Za-z0-9_.-]+", "_", ver)
+    zip_path = OUT_DIR / f"S16_FULL_CODE_{safe_ver}.zip"
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        zf.writestr("01_HO_SO_BAN_GIAO_TUC_THI.md", handover_md.encode("utf-8"))
+        zf.writestr("02_AI_FILE_INDEX.md", index_md.encode("utf-8"))
+        zf.writestr("03_ASSETS_INVENTORY.txt", assets_txt.encode("utf-8"))
+        for rel, p in included:
+            if p.suffix.lower() == ".webp":
+                zf.write(p, rel)
+            else:
+                clean = scrub_secrets(p.read_text(encoding="utf-8", errors="replace"))
+                zf.writestr(rel, clean.encode("utf-8"))
 
-    prompt_draft = build_super_prompt(len(included), inner_kb, inner_kb + 8)
-    with zipfile.ZipFile(OUT_AI_ZIP, "w", zipfile.ZIP_DEFLATED) as ozf:
-        ozf.writestr("00_SUPER_PROMPT_START_HERE.md", prompt_draft.encode("utf-8"))
-        ozf.writestr("01_S16_V9_MASTER_SPEC_HANDOFF.md", scrub_secrets(handoff_txt).encode("utf-8"))
-        ozf.writestr("02_AI_FILE_INDEX.md", ("\n".join(index_lines) + "\n").encode("utf-8"))
-        ozf.writestr("03_ASSETS_INVENTORY.txt", assets_txt.encode("utf-8"))
-        ozf.writestr("S16_FULL_APP_CODEBASE.zip", inner_bytes)
+    zip_kb = max(1, zip_path.stat().st_size // 1024)
+    handover_path = OUT_DIR / "01_HO_SO_BAN_GIAO_TUC_THI.md"
+    prompt_path = OUT_DIR / "00_SUPER_PROMPT_CHAT_MOI.txt"
+    handover_path.write_text(handover_md, encoding="utf-8")
+    prompt_txt = build_super_prompt(ver, zip_path.name, zip_kb, len(included), len(asset_rows))
+    prompt_path.write_text(prompt_txt, encoding="utf-8")
 
-    outer_kb = max(1, OUT_AI_ZIP.stat().st_size // 1024)
-    final_prompt = build_super_prompt(len(included), inner_kb, outer_kb)
-    OUT_PROMPT_TXT.write_text(final_prompt, encoding="utf-8")
-    copied = copy_clipboard_windows(final_prompt)
-    log_line(f"PACK OK: {OUT_AI_ZIP.name} ({outer_kb} KB, {len(included)} tep ma nguon, {len(assets_list)} anh ke khai).")
-    print(f"  [OK] Da tao goi: {OUT_AI_ZIP.name} ({outer_kb} KB)")
-    print(f"  [OK] Da luu prompt: {OUT_PROMPT_TXT.name} | Clipboard: {'DA COPY SAN (Ctrl+V)' if copied else 'Mo tep .txt de copy'}")
+    copied = copy_clipboard_windows(prompt_txt, prompt_path)
+    log_line(f"HANDOVER PACK OK: GUI_AI_CHAT_MOI/{zip_path.name} ({zip_kb} KB, {len(included)} tep, {len(asset_rows)} anh ke khai).")
+    print(f"  [OK] Thu muc ban giao : {OUT_DIR}")
+    print(f"  [OK] 1. Tep ZIP code  : {zip_path.name} ({zip_kb} KB, {len(included)} tep sach secret)")
+    print(f"  [OK] 2. Ho so song    : {handover_path.name}")
+    print(f"  [OK] 3. Super Prompt  : {prompt_path.name} | Clipboard: {'DA COPY SAN (Ctrl+V)' if copied else 'Mo tep de copy'}")
+    if os.name == "nt" and "--no-open" not in sys.argv:
+        try:
+            os.startfile(str(OUT_DIR))
+        except Exception:
+            pass
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(cmd_pack())
+    sys.exit(cmd_pack(with_assets=("--with-assets" in sys.argv)))

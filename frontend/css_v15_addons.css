@@ -270,3 +270,17 @@ body.lite-mode .boss-hp-shake, body.lite-mode .boss-dmg-float { animation: none 
   .ts10-mob-tabs { display: grid; }
   .mob-hide-ts { display: none !important; }
 }
+
+/* PHA A (VER3): 16MS TACTILE PRESS FEEDBACK + ANTI-DOUBLE-CLICK BUSY + SWR SYNC BAR */
+.btn, .dash-tile-pro, .tier-tab-btn, .dock-btn, .arena-card, .qt-row, .ts10-opt-btn, .grade-btn-4, .pet-btn {
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active:not(:disabled), .dash-tile-pro:active, .dock-btn:active, .arena-card:active, .qt-row:active, .ts10-opt-btn:active:not(:disabled), .grade-btn-4:active, .pet-btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 #111 !important;
+  filter: brightness(0.95);
+}
+.tier-tab-btn:active { filter: brightness(0.9); transform: scale(0.985); }
+.s16-btn-busy { opacity: 0.72 !important; cursor: wait !important; transform: translate(2px, 2px) !important; box-shadow: 1px 1px 0 #111 !important; pointer-events: none; }
+.s16-sync-pill { background: #fef9c3; color: #854d0e; border: 2px solid #ca8a04; border-radius: 9px; padding: 6px 10px; margin-bottom: 8px; font-size: 12px; font-weight: 900; text-align: center; }

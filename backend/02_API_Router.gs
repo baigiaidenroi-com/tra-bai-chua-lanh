@@ -113,7 +113,7 @@ function s16ApiInit_(grade, fRec) {
     vocabVersion: String(cfg.VOCAB_VERSION || 'V16_1'), baoBai: String(cfg.BAO_BAI_TEXT || ''), noteManual: String(cfg.NOTE_MANUAL || ''),
     deadlines: SchemaManager.readDeadlines(gSS), students: students, rules: rules, adminAuthRequired: true
   };
-  try { var js = JSON.stringify(out); if (js.length < 75000) cache.put(cKey, js, 45); } catch (e) {}
+  CoreHub.safeCachePut(cKey, out, 120);
   return out;
 }
 
@@ -132,13 +132,16 @@ function s16ApiLoginSync_(grade, fRec, params) {
   var taxRes = isPrevLock ? { taxed: false, amount: 0 } : Ledger.processServerTax(grade, sid);
   var demoTop = false;
   if (!isPrevLock && grade === 'SANDBOX' && (sid === 'T1' || sid === 'T2')) {
-    CoreHub.withGradeLock('SANDBOX', function () {
-      var fD = Ledger.findStudentRow_(stuSh, sid), cD = fD ? Math.round(parseFloat(fD.data[S.GOLD]) || 0) : 0;
-      if (fD && cD !== 500000) {
-        Ledger.commitInternal_(gSS, { txId: 'DEMO500K_' + sid + '_' + Date.now(), studentId: sid, category: 'ADMIN', description: 'Tự nạp ví Demo SANDBOX về chuẩn 500.000V khi đăng nhập', deltaGold: 500000 - cD });
-        demoTop = true;
-      }
-    }, 10000);
+    var curDemoG = Math.round(parseFloat(found.data[S.GOLD]) || 0);
+    if (curDemoG < 50000) {
+      CoreHub.withGradeLock('SANDBOX', function () {
+        var fD = Ledger.findStudentRow_(stuSh, sid), cD = fD ? Math.round(parseFloat(fD.data[S.GOLD]) || 0) : 0;
+        if (fD && cD < 50000) {
+          Ledger.commitInternal_(gSS, { txId: 'DEMO500K_' + sid + '_' + Date.now(), studentId: sid, category: 'ADMIN', description: 'Tự nạp ví Demo SANDBOX về chuẩn 500.000V khi ví thấp', deltaGold: 500000 - cD });
+          demoTop = true;
+        }
+      }, 10000);
+    }
   }
   var fresh = (attRes.awarded || taxRes.taxed || demoTop) ? Ledger.findStudentRow_(stuSh, sid) : found, row = fresh ? fresh.data : [];
   var invRow = isPrevLock ? {} : CoreHub.safeJsonParse(CoreHub.safeReadVault(row[S.INV_JSON]), {});

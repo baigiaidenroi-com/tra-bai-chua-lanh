@@ -172,10 +172,10 @@ function openBaloVltkModal(optTab) {
       (vipB.tier >= 3 && v3Rem > 0 ? '<button class="btn btn-sm ' + (gold < cV3 ? 'btn-disabled' : 'btn-yellow') + '" style="width:100%;" data-act="buyVipChest" data-tier="VIP3">🛒 MUA (' + fmtGold(cV3) + 'V)</button>' : '<button class="btn btn-sm btn-dark" style="width:100%;" data-act="openMarketTab" data-tab="lottery">' + (vipB.tier < 3 ? '🔒 ĐỘC QUYỀN VIP 3' : 'HẾT SUẤT HÔM NAY') + '</button>') + '</div>';
 
     var bagExpandH = (typeof renderChestBagExpandCardHtml_ === 'function') ? renderChestBagExpandCardHtml_(cSt, gold) : '';
-    bodyHtml = bagExpandH + keyStrip + '<div class="vltk-chest-grid">' + cQuestCard + cTyCard + cVip2Card + cVip3Card + '</div>';
+    bodyHtml = (typeof renderChestGrid30Html_ === 'function') ? renderChestGrid30Html_(cSt, gold, vipB) : (bagExpandH + keyStrip + '<div class="vltk-chest-grid">' + cQuestCard + cTyCard + cVip2Card + cVip3Card + '</div>');
   }
   var footBtn = (tab === 'chests') ? '<button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="lottery">🎁 SANG TAB 5 RƯƠNG &amp; QUỸ</button>' : '<button class="btn btn-sm btn-yellow" data-act="openMarket">🏪 SANG CHỢ ĐEN MUA THÊM</button>';
-  AppUI.openModal('BALO HÀNH TRANG (' + totItems + ' MÓN · ' + totalChests + ' RƯƠNG)', topStrip + tabsHtml + bodyHtml, '#581c87', '#fef08a', footBtn, 'ic_balo');
+  AppUI.openModal('TÚI ĐỒ HÀNH TRANG (' + totItems + ' MÓN · ' + totalChests + ' RƯƠNG)', topStrip + tabsHtml + bodyHtml, '#581c87', '#fef08a', footBtn, 'ic_balo');
   BaloVltkState.justBoughtId = '';
 }
 
