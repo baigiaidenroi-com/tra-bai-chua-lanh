@@ -190,6 +190,10 @@ function openBoostAttackModal_(targetId, targetName) {
 }
 
 async function handleV9UiClick(act, el) {
+  if (typeof handleFoundationClick === 'function' && handleFoundationClick(act, el)) return true;
+  if (typeof handleMarketShowcaseClick === 'function' && handleMarketShowcaseClick(act, el)) return true;
+  if (typeof handleBaloProClick === 'function' && handleBaloProClick(act, el)) return true;
+  if (typeof handleStudyNavClick === 'function' && (await handleStudyNavClick(act, el))) return true;
   if (typeof handlePhaBUiClick === 'function' && handlePhaBUiClick(act, el)) return true;
   if (typeof handleTs10Click === 'function' && (await handleTs10Click(act, el))) return true;
   if (typeof handleAdminTs10Click === 'function' && (await handleAdminTs10Click(act, el))) return true;

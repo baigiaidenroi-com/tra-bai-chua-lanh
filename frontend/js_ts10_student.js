@@ -99,7 +99,9 @@ function renderTs10HubHtml_() {
         '<div style="display:flex;gap:4px;"><button class="btn btn-sm btn-yellow" data-act="ts10Start" data-t="' + escapeHtml(b.topic) + '" data-lv="' + b.level + '">ÔN LẠI</button><button class="btn btn-sm btn-green" data-act="ts10ClearErr" data-qh="' + escapeHtml(b.q_hash) + '">✓ ĐÃ THUỘC</button></div></div>';
     }).join('') : '<div style="font-size:12.5px;font-weight:800;color:#15803d;text-align:center;padding:8px;">🎉 Sổ Đen Chuyên Đề đang sạch 0 câu!</div>') + '</div>';
 
-  return hero + misHtml + grid9 + bbHtml;
+  var crumbHub = typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'goDash' }, { lbl: '🎯 Chiến Dịch Ôn Thi TS10' }]) : '';
+  var draftB = typeof renderTs10DraftBannerHtml_ === 'function' ? renderTs10DraftBannerHtml_() : '';
+  return crumbHub + draftB + hero + misHtml + grid9 + bbHtml;
 }
 
 function renderTs10PlayHtml_() {
@@ -108,10 +110,13 @@ function renderTs10PlayHtml_() {
   var hasPass = !!q.passage, isMcq = Array.isArray(q.options) && q.options.length > 0;
   var letters = ['A', 'B', 'C', 'D'];
 
-  var topRow = '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:2.5px solid #111;">' +
-    '<button class="btn btn-sm" style="background:#fff;" data-act="ts10BackHub">← QUAY LẠI TS10</button>' +
+  var crumbPlay = typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'ts10GoDashSafe' }, { lbl: '🎯 TS10', act: 'ts10BackHub' }, { lbl: 'CĐ' + s.topic + ' · Lv' + s.level + ' (Câu ' + (s.idx + 1) + '/' + s.items.length + ')' }]) : '';
+  var mobNav = typeof renderTs10NavMobileBarHtml_ === 'function' ? renderTs10NavMobileBarHtml_(s) : '';
+  var topRow = crumbPlay + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px solid var(--ds-border-strong);">' +
+    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="btn btn-sm" style="background:#fff;" data-act="ts10BackHub">← QUAY LẠI TS10</button>' +
+    (s.idx > 0 ? '<button class="btn btn-sm" style="background:#fff;" data-act="ts10JumpQ" data-idx="' + (s.idx - 1) + '">← Câu ' + s.idx + '</button>' : '') + '</div>' +
     '<span class="pill" style="background:#111;color:#facc15;">CĐ' + escapeHtml(s.topic) + ': ' + escapeHtml(s.topicName) + ' · Lv' + s.level + '</span>' +
-    '<span class="pill" style="background:#2563eb;color:#fff;">Câu ' + (s.idx + 1) + '/' + s.items.length + ' · Đúng: ' + s.correctHashes.length + '</span></div>';
+    '<span class="pill" style="background:#2563eb;color:#fff;">Câu ' + (s.idx + 1) + '/' + s.items.length + ' · Đúng: ' + s.correctHashes.length + '</span></div>' + mobNav;
 
   var mobFlip = hasPass ? ('<div class="ts10-mob-tabs">' +
     '<button class="btn btn-sm ' + (Ts10State.mobTab === 'p' ? 'btn-yellow' : 'btn-dark') + '" data-act="ts10MobTab" data-tab="p">📖 ĐOẠN VĂN / BÀI ĐỌC</button>' +
@@ -165,8 +170,10 @@ function renderTs10PlayHtml_() {
       '</div></div>';
   }
 
-  var qCol = '<div class="neo-card ts10-q-col' + (hasPass && Ts10State.mobTab === 'p' ? ' mob-hide-ts' : '') + '">' + signBox + promptHtml + ansArea + fbHtml + '</div>';
-  return topRow + mobFlip + (hasPass ? ('<div class="ts10-read-split">' + passCol + qCol + '</div>') : qCol);
+  var qCol = '<div class="neo-card ts10-q-col' + (!hasPass ? ' s16-read-cap' : '') + (hasPass && Ts10State.mobTab === 'p' ? ' mob-hide-ts' : '') + '">' + signBox + promptHtml + ansArea + fbHtml + '</div>';
+  var mainBody = mobFlip + (hasPass ? ('<div class="ts10-read-split">' + passCol + qCol + '</div>') : qCol);
+  var sideNav = typeof renderTs10NavSidebarHtml_ === 'function' ? renderTs10NavSidebarHtml_(s) : '';
+  return topRow + (sideNav ? ('<div class="ts10-play-shell"><div>' + mainBody + '</div>' + sideNav + '</div>') : mainBody);
 }
 
 function renderTs10ResultHtml_() {
@@ -200,7 +207,8 @@ async function startTs10Practice_(topicId, lvNum) {
   if (!pool.length) { AppUI.toast('Chuyên đề này chưa có câu hỏi — hãy nạp file OCR qua 1_CLICK_XU_LY_OCR_TS10.bat!'); return; }
   var seen = {}; ((Ts10State.server && Ts10State.server.seenHashes) || []).forEach(function (h) { seen[h] = true; });
   pool.sort(function (a, b) { return (seen[a.q_hash] ? 1 : 0) - (seen[b.q_hash] ? 1 : 0); });
-  Ts10State.session = { topic: tid, topicName: meta.name, level: lv, items: pool.slice(0, 10), idx: 0, checked: false, picked: '', userText: '', isRight: false, correctHashes: [], wrongItems: [], startMs: Date.now(), serverRes: null };
+  Ts10State.session = { topic: tid, topicName: meta.name, level: lv, items: pool.slice(0, 10), idx: 0, answers: {}, flags: {}, checked: false, picked: '', userText: '', isRight: false, correctHashes: [], wrongItems: [], startMs: Date.now(), serverRes: null };
+  if (typeof Ts10DraftMgr !== 'undefined') Ts10DraftMgr.save(Ts10State.session);
   Ts10State.view = 'play'; Ts10State.mobTab = 'q'; Ts10State.showTrans = false;
   renderCurrentScreen();
 }
@@ -215,8 +223,12 @@ function gradeTs10Current_(userVal, isMcq) {
     ok = acc.some(function (a) { return matchSmartFE(s.userText, a); });
   }
   s.checked = true; s.isRight = ok;
-  if (ok) s.correctHashes.push(q.q_hash || q.id);
-  else s.wrongItems.push({ q_hash: q.q_hash || q.id, id: q.id, prompt: q.prompt, answer: q.answer, trap_note: q.trap_note || '' });
+  s.answers = s.answers || {};
+  s.answers[s.idx] = { checked: true, picked: s.picked || '', userText: s.userText || '', isRight: ok };
+  var qhNow = q.q_hash || q.id;
+  if (ok) { if (s.correctHashes.indexOf(qhNow) === -1) s.correctHashes.push(qhNow); }
+  else { if (!s.wrongItems.some(function (w) { return w.q_hash === qhNow; })) s.wrongItems.push({ q_hash: qhNow, id: q.id, prompt: q.prompt, answer: q.answer, trap_note: q.trap_note || '' }); }
+  if (typeof Ts10DraftMgr !== 'undefined') Ts10DraftMgr.save(s);
   renderCurrentScreen();
 }
 
@@ -239,6 +251,7 @@ async function finishTs10Batch_() {
       if (res.weakestTwo) Ts10State.server.weakestTwo = res.weakestTwo;
     }
     s.serverRes = res; Ts10State.view = 'result';
+    if (typeof Ts10DraftMgr !== 'undefined') Ts10DraftMgr.clear();
     if (res.goldDelta > 0 && typeof spawnGoldCoinRain === 'function') spawnGoldCoinRain(12);
     renderCurrentScreen();
   } else { AppUI.toast((res && res.message) || 'Lỗi nộp bài TS10!'); }
@@ -246,7 +259,7 @@ async function finishTs10Batch_() {
 
 async function handleTs10Click(act, el) {
   if (act === 'openTs10') { await enterTs10Hub(); return true; }
-  if (act === 'ts10BackHub') { Ts10State.view = 'hub'; Ts10State.session = null; renderCurrentScreen(); return true; }
+  if (act === 'ts10BackHub') { if (typeof confirmLeaveTs10Session_ === 'function') await confirmLeaveTs10Session_('hub'); else { Ts10State.view = 'hub'; Ts10State.session = null; renderCurrentScreen(); } return true; }
   if (act === 'ts10Start') { await startTs10Practice_(el.getAttribute('data-t'), el.getAttribute('data-lv')); return true; }
   if (act === 'ts10MobTab') { Ts10State.mobTab = el.getAttribute('data-tab') || 'q'; renderCurrentScreen(); return true; }
   if (act === 'ts10ToggleTrans') { Ts10State.showTrans = !Ts10State.showTrans; renderCurrentScreen(); return true; }
@@ -263,7 +276,7 @@ async function handleTs10Click(act, el) {
   }
   if (act === 'ts10Next') {
     var s = Ts10State.session; if (!s) return true;
-    if (s.idx + 1 < s.items.length) { s.idx++; s.checked = false; s.picked = ''; s.userText = ''; s.isRight = false; Ts10State.mobTab = 'q'; renderCurrentScreen(); }
+    if (s.idx + 1 < s.items.length) { if (typeof jumpTs10Question_ === 'function') jumpTs10Question_(s.idx + 1); else { s.idx++; s.checked = false; s.picked = ''; s.userText = ''; s.isRight = false; Ts10State.mobTab = 'q'; renderCurrentScreen(); } }
     else await finishTs10Batch_();
     return true;
   }

@@ -64,7 +64,9 @@ function runOptimisticShopBuy(el, itemId, costKey, fbCost, payload, addBalo) {
   if (addBalo) p.inventory[itemId] = (parseInt(p.inventory[itemId], 10) || 0) + 1;
   if (itemId === 'ITM1' || itemId === 'ITM2' || itemId === 'SP_KIM2') { var dk = '_db_' + itemId + '_' + todayCompactVnFE_(); p.inventory[dk] = (parseInt(p.inventory[dk], 10) || 0) + 1; }
   if (pr.usedFlash && pr.flashKey) p.inventory[pr.flashKey] = 1;
-  spawnBuyWowFx(el, -pr.finalPrice, addBalo ? '🎒 +1' : '✨');
+  spawnBuyWowFx(el, -pr.finalPrice, addBalo ? '✓ ĐÃ CẤT TÚI' : '✨');
+  var _bDock = document.getElementById('s16TopBaloBtn');
+  if (_bDock) { _bDock.classList.remove('balo-pop'); void _bDock.offsetWidth; _bDock.classList.add('balo-pop'); setTimeout(function () { if (_bDock) _bDock.classList.remove('balo-pop'); }, 650); }
   renderCurrentScreen();
   if (document.getElementById('s16ModalOv').classList.contains('show') && AppState.inMarketModal) renderMarketBody();
   ApiClient.post(payload).then(function (res) {

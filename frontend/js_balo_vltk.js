@@ -124,7 +124,9 @@ function openBaloVltkModal(optTab) {
     '<button class="btn btn-sm ' + (tab === 'chests' ? 'btn-yellow' : 'btn-dark') + '" data-act="baloTab" data-tab="chests">🎁 NGĂN 2: RƯƠNG (' + totalChests + ') &amp; CHÌA (' + (cSt.keys || 0) + ')</button></div>';
 
   var bodyHtml = '';
-  if (tab === 'items') {
+  if (tab === 'items' && typeof renderBaloItemsProHtml_ === 'function') {
+    bodyHtml = renderBaloItemsProHtml_(ownedList);
+  } else if (tab === 'items') {
     var filt = BaloVltkState.filter || 'ALL';
     var fBar = '<div class="vltk-filters">' + [['ALL', 'Tất cả (' + ownedList.length + ')'], ['NOW', '⚡ Dùng Ngay'], ['SIT', '⚔️ Dùng Trong Thi/Sổ Đen'], ['COMBO', '🔥 Siêu Ghép 3']].map(function (f) { return '<button class="btn btn-sm ' + (filt === f[0] ? 'btn-yellow' : '') + '" data-act="baloFilt" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>';
     var shown = ownedList.filter(function (x) { return filt === 'NOW' ? x.ic.useKind === 'NOW' : (filt === 'SIT' ? x.ic.useKind === 'SIT' : (filt === 'COMBO' ? !!x.ic.combo : true)); });
@@ -172,7 +174,7 @@ function openBaloVltkModal(optTab) {
       (vipB.tier >= 3 && v3Rem > 0 ? '<button class="btn btn-sm ' + (gold < cV3 ? 'btn-disabled' : 'btn-yellow') + '" style="width:100%;" data-act="buyVipChest" data-tier="VIP3">🛒 MUA (' + fmtGold(cV3) + 'V)</button>' : '<button class="btn btn-sm btn-dark" style="width:100%;" data-act="openMarketTab" data-tab="lottery">' + (vipB.tier < 3 ? '🔒 ĐỘC QUYỀN VIP 3' : 'HẾT SUẤT HÔM NAY') + '</button>') + '</div>';
 
     var bagExpandH = (typeof renderChestBagExpandCardHtml_ === 'function') ? renderChestBagExpandCardHtml_(cSt, gold) : '';
-    bodyHtml = (typeof renderChestGrid30Html_ === 'function') ? renderChestGrid30Html_(cSt, gold, vipB) : (bagExpandH + keyStrip + '<div class="vltk-chest-grid">' + cQuestCard + cTyCard + cVip2Card + cVip3Card + '</div>');
+    bodyHtml = (typeof renderChestVaultProHtml_ === 'function') ? renderChestVaultProHtml_(cSt, gold, vipB) : ((typeof renderChestGrid30Html_ === 'function') ? renderChestGrid30Html_(cSt, gold, vipB) : (bagExpandH + keyStrip + '<div class="vltk-chest-grid">' + cQuestCard + cTyCard + cVip2Card + cVip3Card + '</div>'));
   }
   var footBtn = (tab === 'chests') ? '<button class="btn btn-sm btn-yellow" data-act="openMarketTab" data-tab="lottery">🎁 SANG TAB 5 RƯƠNG &amp; QUỸ</button>' : '<button class="btn btn-sm btn-yellow" data-act="openMarket">🏪 SANG CHỢ ĐEN MUA THÊM</button>';
   AppUI.openModal('TÚI ĐỒ HÀNH TRANG (' + totItems + ' MÓN · ' + totalChests + ' RƯƠNG)', topStrip + tabsHtml + bodyHtml, '#581c87', '#fef08a', footBtn, 'ic_balo');

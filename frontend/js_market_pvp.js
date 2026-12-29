@@ -212,15 +212,19 @@ function renderMarketBody() {
       { id: 'SP_DAIXA', minVip: 1, hot: '🔒 VIP 1+', hotBg: '#b91c1c', bg: '#fef2f2', accent: '#dc2626', name: '📜 Sắc Lệnh Đại Xá', cost: getRuleNum('SP_DAIXA_COST', 24000), desc: 'Quét sạch 100% Sổ Đen trong 1 giây (cất Balo dùng lúc cần; khảo lại sau 2–5 lần đăng nhập)!', actAttr: mkBuy('SP_DAIXA', 'SP_DAIXA_COST', 24000), btnCls: 'btn-red', owned: inv.SP_DAIXA || 0 },
       { id: 'ITM5', bg: '#fff7ed', accent: '#ea580c', name: '📜 Thánh Chỉ Ân Xá (3 Từ)', cost: getRuleNum('ITM5_COST', 5000), desc: 'Rút nhanh 3 từ khỏi Sổ Đen để hạ xuống dưới ngưỡng Thuế 5 từ.', actAttr: mkBuy('ITM5', 'ITM5_COST', 5000), btnCls: 'btn-purple', owned: inv.ITM5 || 0 }
     ];
-    body += '<div style="font-weight:900;font-size:13px;color:#1e3a8a;margin:4px 0 7px 0;">📚 A. 6 VẬT PHẨM &amp; BÙA THI L1 (MUA CẤT BALO):</div><div class="grid-2">' + examItems.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>' +
-      '<div style="font-weight:900;font-size:13px;color:#b91c1c;margin:13px 0 7px 0;">⚖️ B. CỨU SỔ ĐEN &amp; CHỐNG THUẾ 2 BẬC (150V/250V):</div><div class="grid-2">' + healItems.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>';
+    if (typeof renderMarketShowcaseTab_ === 'function') {
+      body += renderMarketShowcaseTab_(examItems.concat(healItems), { gold: gold, isPrev: isPvM, tabKey: 'basic' });
+    } else {
+      body += '<div style="font-weight:900;font-size:13px;color:#1e3a8a;margin:4px 0 7px 0;">📚 A. 6 VẬT PHẨM &amp; BÙA THI L1 (MUA CẤT BALO):</div><div class="grid-2">' + examItems.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>' +
+        '<div style="font-weight:900;font-size:13px;color:#b91c1c;margin:13px 0 7px 0;">⚖️ B. CỨU SỔ ĐEN &amp; CHỐNG THUẾ 2 BẬC (150V/250V):</div><div class="grid-2">' + healItems.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>';
+    }
   } else if (tab === 'spells') {
     var mkBuyP = function (id, ck, fb) { return 'data-act="buyShopToBalo" data-id="' + id + '" data-ck="' + ck + '" data-fb="' + fb + '"'; };
     var filt = AppState.spellFilter || 'ALL';
     var fBtns = pvpOn ? [{ k: 'ALL', n: 'Tất Cả' }, { k: 'DEF', n: '🛡️ Khiên & Ẩn Thân' }, { k: 'ATK', n: '🗡️ Rút Vàng & 1v1' }, { k: 'SPY', n: '🪞 Soi & Phản Đòn' }, { k: 'SOC', n: '🌿 Đồng Đội' }]
       : [{ k: 'ALL', n: '🕊️ Tất Cả Bùa Hòa Bình Khối 6' }];
-    body += (!pvpOn ? '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#14532d;font-size:12.5px;font-weight:900;">🕊️ CHẾ ĐỘ KHỐI 6 HÒA BÌNH: Tắt hoàn toàn PvP rút Vàng — chỉ giữ học tập, hợp sức đánh Boss chung, Giao Lưu Đấu Trí 1v1 (1kV) &amp; bùa đồng đội!</div>' : '') +
-      '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">' + fBtns.map(function (f) { return '<button class="btn btn-sm ' + (filt === f.k ? 'btn-yellow' : '') + '" data-act="filtSpell" data-el="' + f.k + '">' + f.n + '</button>'; }).join('') + '</div>';
+    var spellGrpHtml = '<div class="mkt-filter-row" style="margin-top:2px;">' + fBtns.map(function (f) { return '<button type="button" class="mkt-chip' + (filt === f.k ? ' active' : '') + '" data-act="filtSpell" data-el="' + f.k + '">' + f.n + '</button>'; }).join('') + '</div>';
+    if (!pvpOn) body += '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;color:#14532d;font-size:12.5px;font-weight:900;">🕊️ CHẾ ĐỘ KHỐI 6 HÒA BÌNH: Tắt hoàn toàn PvP rút Vàng — chỉ giữ học tập, hợp sức đánh Boss chung, Giao Lưu Đấu Trí 1v1 (1kV) &amp; bùa đồng đội!</div>';
     var duelC = pvpOn ? getRuleNum('SP_HOA1_COST', 3000) : getRuleNum('SP_HOA1_G6_COST', 1000);
     var pvpCards = [
       { grp: 'ATK', pvpOnly: true, id: 'SP_KIM1', hot: '🔥 3 TẦNG BƠM', hotBg: '#dc2626', limit: '⚠️ 1 BÙA CÔNG DUY NHẤT', bg: '#fff1f2', accent: '#e11d48', name: '🗡️ Bùa Kim - Rút Vàng', cost: getRuleNum('SP_KIM1_COST', 2000), desc: 'Rút 6% ví (>=30kV, 15% thuế vào Hũ). Gặp Khiên chọn Tầng 1 (+0V) / Tầng 2 (+2kV, +35%) / Tầng 3 (+4kV, +65%)!', actAttr: mkBuyP('SP_KIM1', 'SP_KIM1_COST', 2000), btnCls: 'btn-red', owned: inv.SP_KIM1 || 0 },
@@ -238,7 +242,12 @@ function renderMarketBody() {
       { grp: 'SOC', id: 'SP_THO2', bg: '#f5f5f4', accent: '#78716c', name: '🎭 Bùa Thổ - Hóa Hình 24h', cost: getRuleNum('SP_THO2_COST', 2400), desc: 'Vui thuần túy (0 mất Giáp, 0 Phản Đòn, 0 khóa cặp): đổi Linh Vệ Sĩ của bạn thành hình siêu lầy 24h!', actAttr: mkBuyP('SP_THO2', 'SP_THO2_COST', 2400), btnCls: 'btn-dark', owned: inv.SP_THO2 || 0 },
       { grp: 'SOC', id: 'SP_HOA3', bg: '#fff7ed', accent: '#ea580c', name: '📢 Bùa Hỏa - Loa Toàn Khối 48h', cost: getRuleNum('SP_HOA3_COST', 7000), desc: 'Ghim lời chúc / thông điệp nổi bật chạy khắp Sảnh Chính toàn khối suốt 48 giờ!', actAttr: mkBuyP('SP_HOA3', 'SP_HOA3_COST', 7000), btnCls: 'btn-yellow', owned: inv.SP_HOA3 || 0 }
     ];
-    body += '<div class="grid-2">' + pvpCards.filter(function (c) { return (pvpOn || !c.pvpOnly) && (filt === 'ALL' || c.grp === filt); }).map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>';
+    var visibleSpells = pvpCards.filter(function (c) { return (pvpOn || !c.pvpOnly) && (filt === 'ALL' || c.grp === filt); });
+    if (typeof renderMarketShowcaseTab_ === 'function') {
+      body += renderMarketShowcaseTab_(visibleSpells, { gold: gold, isPrev: isPvM, tabKey: 'spells', extraFilterHtml: spellGrpHtml });
+    } else {
+      body += spellGrpHtml + '<div class="grid-2">' + visibleSpells.map(function (x) { x.gold = gold; return renderMarketCard_(x); }).join('') + '</div>';
+    }
   } else if (tab === 'vip') {
     body += (typeof buildVipTabHtml === 'function' ? buildVipTabHtml(gold) : '');
   } else if (tab === 'perks') {

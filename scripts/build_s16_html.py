@@ -17,19 +17,23 @@ JS_ORDER = [
     'js_storage_safe.js',
     'js_flight_log.js',
     'js_core.js',
+    'js_ui_foundation.js',
     'js_api_secure.js',
     'js_preview_mode.js',
     'js_auth_dash.js',
     'js_study_exam.js',
     'js_study_prepare.js',
     'js_item_guides_v158.js',
+    'js_balo_chest_pro.js',
     'js_balo_vltk.js',
     'js_balo_actions.js',
+    'js_market_showcase.js',
     'js_market_pvp.js',
     'js_ui_hk2.js',
     'js_roi_and_hud.js',
     'js_v9_charter_live.js',
     'js_ui_pha_b.js',
+    'js_study_nav.js',
     'js_ts10_pro.js',
     'js_ts10_student.js',
     'js_item_encyclopedia.js',
@@ -85,7 +89,7 @@ def compile_html(frontend_dir, out_path, env_mode='SANDBOX', api_url=''):
     if not api_url:
         raise ValueError('Thieu api_url: bat buoc doc tu build-config.json (khong dung URL cung)!')
     css = open(os.path.join(frontend_dir, 'css_theme.css'), encoding='utf-8').read()
-    for extra_css in ('css_v15_addons.css', 'css_v16_pro.css'):
+    for extra_css in ('css_v15_addons.css', 'css_v16_pro.css', 'css_v2_design_system.css', 'css_v2_market_chest.css'):
         ecp = os.path.join(frontend_dir, extra_css)
         if os.path.exists(ecp):
             css = css + '\n' + open(ecp, encoding='utf-8').read()
@@ -106,7 +110,7 @@ def compile_html(frontend_dir, out_path, env_mode='SANDBOX', api_url=''):
     html = (
         '<!DOCTYPE html>\n<html lang="vi">\n<head>\n'
         '<meta charset="UTF-8">\n'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<title>TRẢ BÀI CHỮA LÀNH S16 — MR. TIẾN</title>\n'
         '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>\n'
         '<style>\n' + css + '\n</style>\n</head>\n<body>\n'
@@ -117,7 +121,7 @@ def compile_html(frontend_dir, out_path, env_mode='SANDBOX', api_url=''):
         '<div class="app-shell"><div id="s16MainView"></div></div>\n'
         + build_vk_html() + '\n'
         '<div id="s16ModalOv" class="modal-ov"><div class="modal-box">'
-        '<div id="s16ModalHead" class="modal-head"><b id="s16ModalTitle" style="font-size:15px;text-transform:uppercase;"></b>'
+        '<div id="s16ModalHead" class="modal-head"><div class="s16-modal-head-left"><button id="s16ModalBackBtn" class="btn btn-sm s16-modal-back hidden" data-act="modalBack" title="Quay lại">←</button><b id="s16ModalTitle" style="font-size:15px;text-transform:uppercase;"></b></div>'
         '<button class="btn btn-sm btn-red" data-act="closeModal">X</button></div>'
         '<div id="s16ModalBody" class="modal-body"></div>'
         '<div id="s16ModalFoot" class="modal-foot hidden"></div></div></div>\n'

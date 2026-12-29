@@ -1,9 +1,9 @@
 {
   "project": "TRA_BAI_CHUA_LANH_S16",
-  "clientVersion": "v1.00",
-  "buildId": "BLD-20261229-S16-v1.00",
+  "clientVersion": "v2.00",
+  "buildId": "BLD-20261229-S16-v2.00",
   "auditProtocol": 2,
-  "updatedAtVN": "2026-12-29 19:08:00 +07:00",
+  "updatedAtVN": "2026-12-29 21:20:00 +07:00",
   "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
   "policies": {
     "T11_passwordless": true,
@@ -20,7 +20,12 @@
     "pha_b_ui_overhaul": true,
     "pha_c_ts10_pro": true,
     "ts10_default_exam_date": "2027-06-01",
-    "pha_d_clean_7bats_handover": true
+    "pha_d_clean_7bats_handover": true,
+    "dot1_royal_craft_design_system": true,
+    "dot2_study_multilayer_nav": true,
+    "dot3_smart_market_showcase": true,
+    "dot4_balo_chest_pro_lazy": true,
+    "dot5_v200_big_update_complete": true
   },
   "versionPolicy": {
     "format": "vMAJOR.MINOR (2 chu so phan nho)",

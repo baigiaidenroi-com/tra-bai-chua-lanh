@@ -1,7 +1,7 @@
-# CHECKLIST KIỂM CHỨNG FULL TÍNH NĂNG S16 VER6 (V9.0 + TS10 2027 + PHA A-B-C-D)
+# CHECKLIST KIỂM CHỨNG FULL TÍNH NĂNG S16 v2.00 (V9.0 + TS10 2027 + PHA A-B-C-D)
 
 ## 1. Đăng Nhập Siêu Tốc Zero-Lag & Bảo Mật (VER2 + Pha A)
-- [ ] Mở `sandbox.html?sb=1` thấy nhãn `VER6` dưới nút đỏ, chỉ còn đúng 1 ô Nhập Mã HS (0 ô mật khẩu), gõ ID + Enter vào thẳng.
+- [ ] Mở `sandbox.html?sb=1` thấy nhãn `v2.00` dưới nút đỏ, chỉ còn đúng 1 ô Nhập Mã HS (0 ô mật khẩu), gõ ID + Enter vào thẳng.
 - [ ] Đăng nhập lần 2 cùng tài khoản mở Sảnh Chính tức thì dưới 0,1 giây (bộ đệm SWR + thanh đồng bộ mỏng trên đầu trang), sau đó số dư tự cập nhật chính xác từ máy chủ.
 - [ ] Chặn cứng tài khoản không tồn tại, tài khoản PAUSED và Khối LIVE (Khối 6) trên SANDBOX; khóa vĩnh viễn `revealSecret` trong Két Sắt Admin.
 - [ ] Mọi nút bấm trên toàn app có phản hồi lún phím cơ 16ms ngay khi chạm và tự khóa tạm chống bấm đúp gửi 2 lệnh.
@@ -28,3 +28,10 @@
 - [ ] Thi L1 công bằng `+700V/câu`, Kim Thân Học Bá 24h (`>=9.5đ`), Kính Lúp dùng cả L1 & Sổ Đen, Hình Bộ thuế 2 bậc (`150/250V`) + Chữa Lành 0 mất máu, Luyện Linh Vệ Sĩ 5 cấp.
 - [ ] 1 Bùa Công `SP_KIM1` + 3 tầng bơm xác suất, Phản Đòn nổ trước Khiên, Khiên nhỏ vá `+1` Giáp không đè Khiên lớn, Luật Phá Giới, Sàn `<30kV`, Khối 6 Hòa Bình, Boss 20.000 HP ẩn danh 0 sát thương, đối soát Sổ Cái lệch 0V.
 - [ ] 7 nút `.bat` gọn sạch ở thư mục gốc (`0..6`); bấm `0_GOM_CODE_GUI_AI.bat` tạo ngay `GUI_AI_CHAT_MOI\` chuyển chat mới 1-Click; bấm `4_TEST_NGAM_A_Z.bat` hoặc `5_TEST_2_CUA_SO_POV.bat` quét đủ 16 nhóm tương tác ngoại tuyến + 16 API sống + 12 Màn 2 cửa sổ.
+
+## 6. Đại Tu Kiến Trúc Royal Craft & UX/UI PC + Mobile (Big Update v2.00)
+- [ ] Nền giấy lụa 60-30-10 thoáng mắt, hệ thống Độ Hiếm 4 cấp (Thường / Hiếm / Sử Thi / Huyền Thoại), `dvh` + `safe-area-inset` + input `16px` chống zoom iOS.
+- [ ] Ngăn xếp Popup (`ModalStackMgr`): nút `←` lùi đúng tầng giữ vị trí cuộn, khóa cuộn nền sau, nút Back điện thoại đóng popup không thoát app.
+- [ ] Luồng Ôn Thi TS10 & Flashcard: Breadcrumb định vị, Bản đồ câu hỏi (PC Mini-map 226px / Mobile Bottom Sheet 46px), gắn cờ `⚑`, tự lưu nháp & cảnh báo chống mất bài, phím tắt PC (`←/→/1-4/F/Enter/Space`).
+- [ ] Chợ Đen & Túi Đồ Thông Minh: tìm kiếm không dấu 0ms, lọc nhanh, sắp xếp Độ Hiếm/Giá; PC Split-View Master-Detail (Live Inspector `136px` + Bảng Tỷ Lệ Rơi Rương %), Mobile lưới 2 cột + Bottom Sheet Showcase vùng ngón cái.
+- [ ] Micro-interactions 60fps: nảy xanh/rung đỏ chọn đáp án, lóe vòng + nảy nút Túi Đồ khi mua, Mobile BXH gọn Top 3 có nút mở Top 5.

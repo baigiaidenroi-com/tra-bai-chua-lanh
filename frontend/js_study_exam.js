@@ -65,11 +65,13 @@ function renderFlashcardScreen(root) {
   AppState.fcSpeakText = speakTarget;
   var heartSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="' + (saved ? '#ef4444' : 'none') + '" stroke="' + (saved ? '#ef4444' : '#111') + '" stroke-width="2.2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
   root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_() +
-    '<div class="royal-body" style="background:#FFF8E6;justify-content:space-between;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #111;padding-bottom:10px;margin-bottom:14px;">' +
+    '<div class="royal-body" style="background:var(--ds-canvas);justify-content:space-between;"><div class="s16-read-cap">' +
+      (typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'exitFc' }, { lbl: '📚 Flashcard' }, { lbl: ex.unitPart }]) : '') +
+      '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ds-border-strong);padding-bottom:10px;margin-bottom:10px;">' +
         '<button class="btn btn-sm" style="background:#fff;" data-act="exitFc">← RÚT QUÂN</button>' +
         '<span class="pill" style="background:#111;color:#fff;padding:5px 14px;">Thẻ ' + (ex.idx + 1) + ' / ' + ex.qs.length + '</span>' +
         '<span style="font-size:14px;font-weight:900;color:#1e3a8a;">' + escapeHtml(ex.unitPart) + '</span></div>' +
+      (typeof renderFcNavStripHtml_ === 'function' ? renderFcNavStripHtml_(ex) : '') +
       '<div class="fc-wrap" style="flex:1;min-height:420px;max-width:620px;margin:0 auto;display:flex;align-items:center;" data-act="flipFc">' +
         '<div id="s16FcCard" class="fc-card" style="min-height:420px;">' +
           '<div class="fc-face fc-front" style="background:#fff;border-radius:16px;">' +
@@ -84,7 +86,7 @@ function renderFlashcardScreen(root) {
                 '<button class="btn btn-sm btn-yellow" style="background:#fff;color:#111;" data-act="speakFc" data-acc="US">🇺🇸 US</button>' +
               '</div></div></div></div></div>' +
       '<div class="grid-2" style="margin-top:16px;"><button class="btn" style="background:#fff;padding:13px;" data-act="fcNav" data-dir="-1">← LÙI BƯỚC</button><button class="btn ' + (ex.idx === ex.qs.length - 1 ? 'btn-green' : 'btn-yellow') + '" style="padding:13px;" data-act="fcNav" data-dir="1">' + (ex.idx === ex.qs.length - 1 ? 'HOÀN THÀNH ✓' : 'TIẾP TỤC →') + '</button></div>' +
-    '</div></div>';
+    '</div></div></div>';
 }
 async function finishFlashcard(exitType) {
   var ex = AppState.exam; if (!ex || ex.submitting) return;
@@ -161,7 +163,7 @@ function renderExamScreen(root) {
     return '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"><b style="min-width:58px;font-size:12px;color:var(--blue);">' + escapeHtml(lb) + '</b><input class="inp exam-inp" data-ans="' + escapeHtml(ans) + '" data-pos="' + escapeHtml(lb) + '"' + roAttr + ' placeholder="Gõ đáp án..."></div>';
   }).join('') : '<input class="inp exam-inp" data-ans="' + escapeHtml(String(q.en || '').replace(/[\*~]/g, '').trim()) + '"' + roAttr + ' placeholder="Gõ đáp án Tiếng Anh...">';
   root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_('<span class="pill" style="background:#111;color:#facc15;">' + escapeHtml(ex.unitPart) + '</span>') +
-    '<div class="royal-body" style="background:#FFF8E6;">' + modeBanner +
+    '<div class="royal-body" style="background:var(--ds-canvas);"><div class="s16-read-cap">' + modeBanner +
       '<div id="s16CheatBanner">' + (ex.lastWarnMsg ? '<div class="neo-card" style="background:#dc2626;color:#fef08a;border-color:#111;font-size:12px;font-weight:900;text-align:center;margin-bottom:8px;">' + escapeHtml(ex.lastWarnMsg) + '</div>' : '') + '</div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:2.5px solid #111;padding-bottom:8px;margin-bottom:10px;">' +
         '<button class="btn btn-sm btn-red" data-act="surrender">' + (ex.isSpy ? 'XONG SOI NHÁP' : 'ĐẦU HÀNG') + '</button>' +
@@ -176,7 +178,7 @@ function renderExamScreen(root) {
         '<div id="s16InpBox">' + inpHtml + '</div>' +
         '<button id="s16BtnCheck" class="btn btn-green" style="width:100%;margin-top:10px;padding:13px;" data-act="checkAns">HẠ BÚT ĐIỂM NHÃN</button>' +
       '</div><div id="s16ExamFb"></div>' +
-    '</div></div>';
+    '</div></div></div>';
   var firstInp = root.querySelector('.exam-inp');
   if (firstInp) { if (AppState.liteMode) firstInp.focus(); else openVK(firstInp); }
   clearExamTimer();

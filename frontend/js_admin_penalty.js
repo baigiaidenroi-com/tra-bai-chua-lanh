@@ -175,7 +175,7 @@ function openSubmissionReviewModal_(evId) {
   var s = list.find(function (x) { return x.eventId === evId; }); if (!s) return;
   var photosHtml = (s.photos && s.photos.length) ? s.photos.map(function (ph, i) {
     return '<a href="' + escapeHtml(ph.url) + '" target="_blank" style="display:inline-block;border:3px solid #111;border-radius:9px;overflow:hidden;width:130px;text-decoration:none;background:#fff;text-align:center;">' +
-      '<img src="' + escapeHtml(ph.thumb) + '" style="width:100%;height:110px;object-fit:cover;display:block;">' +
+      '<img loading="lazy" decoding="async" src="' + escapeHtml(ph.thumb) + '" style="width:100%;height:110px;object-fit:cover;display:block;">' +
       '<div style="padding:3px;font-size:10px;font-weight:900;color:#2563eb;">MỞ ẢNH TO #' + (i + 1) + '</div></a>';
   }).join('') : '<div style="color:var(--muted);font-size:12px;">Không có ảnh đính kèm.</div>';
 
@@ -236,7 +236,7 @@ function renderPenaltyAiModalBody_() {
 
   var thumbs = PenaltyState.aiImages.map(function (im, idx) {
     return '<div style="position:relative;border:2.5px solid #111;border-radius:8px;overflow:hidden;width:96px;height:96px;background:#000;">' +
-      '<img src="' + im.preview + '" style="width:100%;height:100%;object-fit:cover;">' +
+      '<img loading="lazy" decoding="async" src="' + im.preview + '" style="width:100%;height:100%;object-fit:cover;">' +
       '<button class="btn btn-sm btn-red" data-act="penDelImg" data-idx="' + idx + '" style="position:absolute;top:2px;right:2px;padding:1px 6px;font-size:10px;">X</button></div>';
   }).join('');
 

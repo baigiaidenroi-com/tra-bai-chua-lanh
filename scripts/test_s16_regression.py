@@ -29,8 +29,8 @@ def main() -> int:
     # T3: Compiled sandbox.html (SANDBOX) & index.html (LIVE) parity + synced V16.14.3-STRICT version
     sb = open(os.path.join(BASE, "sandbox.html"), encoding="utf-8").read()
     lv = open(os.path.join(BASE, "index.html"), encoding="utf-8").read()
-    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v1.00'" in sb, "T3 sandbox.html invalid ENV/Version"
-    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v1.00'" in lv, "T3 index.html invalid ENV/Version"
+    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v2.00'" in sb, "T3 sandbox.html invalid ENV/Version"
+    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v2.00'" in lv, "T3 index.html invalid ENV/Version"
     assert "ENV_MODE: 'SANDBOX'" not in lv, "T3 index.html leaked SANDBOX mode!"
 
     # T4: Simulate promoteSandboxToLive_ JS regex on real sandbox.html -> MUST convert to LIVE!
@@ -391,7 +391,19 @@ def main() -> int:
         if not _rel.endswith((".webp", ".png", ".jpg", ".ico")):
             assert not _dm.SECRET_RX.search(rd(_rel)), f"T61 SECRET_RX self-triggered on {_rel}!"
     assert "searchParams.set('_v'" in rd("frontend/js_router_events.js") and "importlib.reload(deployer_remote)" in ad_py, "T61 reloadApp/auto_deployer fix missing!"
-    print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 3 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 7 CLEAN BATS | 61/61 Static Regression Groups PASS (not runtime)!")
+    # T62+T63: Dot 1 Design System (4 CSS SHA-256) + Dot 2 Multi-Layer Study Navigation, Draft Persistence & Question Navigator
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_design_system.css"), "rb").read()).hexdigest() == "6d0f68bc3787e2ce0c9e26c9a9883d97d10ffe538f98074f2692a6a4a2bbf5b1", "T62 DS CSS LOCK FAILED!"
+    ds_css, jfnd, jsn = rd("frontend/css_v2_design_system.css"), rd("frontend/js_ui_foundation.js"), rd("frontend/js_study_nav.js")
+    assert "--ds-canvas:" in ds_css and "100dvh" in ds_css and "safe-area-inset-bottom" in ds_css and "ModalStackMgr" in jfnd and "s16ModalBackBtn" in sb, "T62 missing!"
+    assert "Ts10DraftMgr" in jsn and "renderStudyBreadcrumbHtml_" in jsn and "renderTs10NavSidebarHtml_" in jsn and "openTs10NavSheet_" in jsn and "renderFcNavStripHtml_" in jsn, "T63 Study Nav missing!"
+    # T64+T65: Dot 3 Market Showcase + Dot 4 Smart Balo, 30-Slot Chest Split-View & 100% Lazy Images
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_market_chest.css"), "rb").read()).hexdigest() == "203a68d1546a72986959c2ea7184fc3a5a1d11633d53cb7c98e71e4b55fe3ae4", "T64/65 Market+Chest CSS LOCK FAILED!"
+    jmsc, jbcp = rd("frontend/js_market_showcase.js"), rd("frontend/js_balo_chest_pro.js")
+    assert "renderMarketShowcaseTab_" in jmsc and "openMobileItemShowcaseSheet_" in jmsc and "mkt-inspector-panel" in jmsc, "T64 Market Showcase missing!"
+    assert "renderBaloItemsProHtml_" in jbcp and "renderChestVaultProHtml_" in jbcp and "s16BaloSearch" in jbcp and "buildChestProbMiniHtml_" in jbcp, "T65 Balo/Chest Pro missing!"
+    # T66: Dot 5 Big Update v2.00 (WOW Micro-Interactions, Mobile Top-3 BXH Toggle & Dock Pop)
+    assert "s16AnsOk" in ds_css and "s16AnsBad" in ds_css and "bxh-mob-extra" in ds_css and "bxhToggleMore" in jpb and "balo-pop" in rd("frontend/js_economy_ui.js"), "T66 Big Update v2.00 polish missing!"
+    print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 5 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 7 CLEAN BATS | 66/66 Static Regression Groups PASS (not runtime)!")
     return 0
 
 

@@ -80,7 +80,7 @@ function renderStudentPenaltyModal_() {
   var canUpload = d.enabled && !curU.ticked && curU.errCount > 0 && leftTries > 0;
   var thumbs = StuPenState.images.map(function (im, idx) {
     return '<div style="position:relative;border:2.5px solid #111;border-radius:8px;overflow:hidden;width:92px;height:92px;background:#000;">' +
-      '<img src="' + im.preview + '" style="width:100%;height:100%;object-fit:cover;">' +
+      '<img loading="lazy" decoding="async" src="' + im.preview + '" style="width:100%;height:100%;object-fit:cover;">' +
       '<button class="btn btn-sm btn-red" data-act="spDelImg" data-idx="' + idx + '" style="position:absolute;top:2px;right:2px;padding:1px 6px;font-size:10px;">X</button></div>';
   }).join('');
 

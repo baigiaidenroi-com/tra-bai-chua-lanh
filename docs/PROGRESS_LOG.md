@@ -47,3 +47,33 @@
 ## 2026-12-29 — HOTFIX DEPLOY SYNC & RESET VERSION v1.00 (`BLD-20261229-S16-v1.00`)
 - Bắt đúng & diệt tận gốc lỗi đứng `VER2` báo `VER6` vô tận: `SECRET_RX` trong `scripts/deployer_remote.py` tự dính chuỗi `PEM-BEGIN ` của chính nó làm chặn đẩy GitHub/Vercel trong khi GAS vẫn đẩy lên `VER6`. Đã đổi sang `-{5}BEGIN [A-Z ]+PRIVATE KEY-{5}`, nạp lại module `deployer_remote` ngay sau giải nén trong `auto_deployer.py`, thêm chốt kiểm toán `T61` cấm tự dính `SECRET_RX` trên 100% `DEPLOY_FILES.json`, và nâng cấp nút `CẬP NHẬT (2S)` (`reloadApp`) tự xóa Cache + gắn `?_v=`.
 - Chuẩn hóa lại toàn bộ phiên bản bắt đầu từ **`v1.00`** (nhỏ tăng `v1.01`, `v1.02`...; Big Update mới nhảy `v2.00`).
+
+## 2026-12-29 — ĐỢT 1 (v1.01 — DESIGN SYSTEM 60-30-10, RARITY TOKENS & MODAL STACK · `BLD-20261229-S16-v1.01`)
+- Dựng hệ thống thiết kế `frontend/css_v2_design_system.css` (giữ 0 byte cho 3 tệp CSS cũ): nền giấy lụa ấm 60-30-10 (`#FBF7EE -> #FFFFFF -> #F4EFE4`), viền opacity tinh tế, giữ hiệu ứng nổi 3D cho nút CTA và Hero, bảng màu 4 cấp Độ Hiếm (`Thường`, `Hiếm`, `Sử Thi`, `Huyền Thoại`), thay `vh => dvh`, thêm `env(safe-area-inset-*)` + `viewport-fit=cover`, khóa `<input>` `16px` chống zoom iOS, vùng chạm `>= 44px`, giới hạn rộng đọc PC `740px`, và hoạt ảnh Bottom Sheet 60fps.
+- Dựng `frontend/js_ui_foundation.js`: bảng tra Độ Hiếm thống nhất (`S16_RARITY_MAP` + `getItemRarityMeta`), **`ModalStackMgr`** quản lý ngăn xếp tối đa 4 tầng popup có nút `← Quay lại` (`#s16ModalBackBtn`) khôi phục vị trí cuộn, tự khóa cuộn nền `body.modal-open`, chạm nền ngoài để đóng, và bắt nút Back điện thoại (`popstate`) an toàn.
+
+## 2026-12-29 — ĐỢT 2 (v1.02 — LUỒNG ÔN THI ĐA TẦNG & BẢO TOÀN TRẠNG THÁI · `BLD-20261229-S16-v1.02`)
+- Dựng mô-đun điều hướng học tập `frontend/js_study_nav.js` + CSS mở rộng trong `frontend/css_v2_design_system.css`:
+  + Thanh đường đi (Wayfinding Breadcrumb) trên TS10 & Flashcard.
+  + Bộ Điều Hướng Câu Hỏi thông minh: Thanh Mini-map 226px bên phải trên PC + Thanh tiến độ bấm mở Bottom Sheet 44×44px trên Mobile cho cả TS10 (4 màu Đúng/Sai/Cờ/Chưa làm) và Flashcard.
+  + Nút gắn cờ phân vân (`⚑`), Tự động lưu nháp TS10 (`Ts10DraftMgr`), khung khôi phục bài đang làm dở trên Hub TS10 và cảnh báo thông minh chống mất bài khi thoát dở (giữ nguyên 100% chống gian lận Thi L1).
+  + Phím tắt bàn phím PC (`←/→`, `1-4`, `F`, `Enter`, `Space`) và khung giới hạn chiều rộng đọc đề `740px` (`.s16-read-cap`).
+
+## 2026-12-29 — ĐỢT 3 (v1.03 — CHỢ ĐEN THÔNG MINH & PHÒNG TRƯNG BÀY VẬT PHẨM · `BLD-20261229-S16-v1.03`)
+- Dựng `frontend/js_market_showcase.js` & `frontend/css_v2_market_chest.css`:
+  + Thanh tìm kiếm tiếng Việt không dấu 0ms (`#s16MktSearch`), bộ lọc nhanh (`Tất cả`, `Đủ tiền mua`, `Chưa có`, `Đang Sale`, `Mảnh Combo`) và sắp xếp (`Đề xuất`, `Độ hiếm`, `Giá tăng/giảm`).
+  + **PC (`>= 900px`):** Bố cục **Split-View Master-Detail** (Lưới thẻ Progressive Disclosure bên trái + **Live Inspector** dính cố định bên phải với ảnh anh hùng `136×136px`, hào quang Độ Hiếm, bảng ROI & nút Mua Ngay).
+  + **Mobile (`<= 899px`):** Lưới thẻ **2 cột rộng rãi** (ảnh `80×80px`, tên đủ 2 dòng cân đối) + chạm thẻ mở **Bottom Sheet Showcase** (ảnh `128×128px`, nút Mua dính vùng ngón cái có `safe-area-inset-bottom`).
+  + Bảo toàn 100% tương thích Khối 6 Hòa Bình và toàn bộ bộ chọn kiểm thử Robot POV (`buyShopToBalo`, `openItemDemo`, `openRoiCalc`, `swMarketTab`, `filtSpell`).
+
+## 2026-12-29 — ĐỢT 4 (v1.04 — TÚI ĐỒ THÔNG MINH, KHO RƯƠNG 30 Ô SPLIT-VIEW & 100% LAZY IMAGES · `BLD-20261229-S16-v1.04`)
+- Dựng `frontend/js_balo_chest_pro.js` + mở rộng `frontend/css_v2_market_chest.css`:
+  + Ngăn 1 Túi Đồ: Tìm kiếm không dấu 0ms (`#s16BaloSearch`), chip lọc (`Tất cả`, `Dùng Ngay`, `Thi/Sổ Đen`, `Siêu Ghép 3`), sắp xếp (`Độ hiếm`, `Số lượng`, `Tên A-Z`), quầng Độ Hiếm 4 cấp; PC dùng Split-View (Lưới trái + Live Inspector `136px` phải), Mobile dùng lưới 2 cột + Bottom Sheet Showcase vùng ngón cái.
+  + Ngăn 2 Kho Rương 30 ô: PC dùng Split-View (Lưới 6×5 không cuộn trái + Khung Trưng Bày Rương & Bảng Tỷ Lệ Rơi % trực tiếp phải); Mobile giữ lưới 5×6 0 cuộn + chạm ô rương mở Bottom Sheet tỷ lệ rơi & nút thao tác 1 chạm + dải thao tác nhanh.
+  + Bật `loading="lazy" decoding="async"` cho 100% thẻ `<img>` còn lại trong `js_admin_penalty.js` và `js_student_penalty.js`.
+
+## 2026-12-29 — ĐỢT 5 (v2.00 — BIG UPDATE HOÀN TẤT ĐẠI TU KIẾN TRÚC, UX/UI & THẨM MỸ PC + MOBILE · `BLD-20261229-S16-v2.00`)
+- Hoàn thiện trọn vẹn lộ trình 5 đợt đại tu `v1.01 -> v1.04` và chốt mốc Big Update **`v2.00`**.
+- Bổ sung Micro-interactions 60fps (`s16AnsOk` nảy xanh chọn đúng, `s16AnsBad` rung nhẹ 4px chọn sai, `s16TabFade` chuyển danh sách mượt, `#s16TopBaloBtn.balo-pop` nảy xác nhận khi cất đồ vào Túi, tự tắt ở `lite-mode`).
+- Tinh giản BXH 5 Tab trên Mobile (`<= 640px`): mặc định hiện gọn Top 3 + nút `▼ Xem đủ Top 5` (`bxhToggleMore`) và luôn ghim Hạng của Bạn ở đáy bảng.
+- Khóa cứng 5 tệp CSS SHA-256 + 66/66 nhóm kiểm định Regression (`T66`), xuất song song gói vá `S16_PATCH_v2_00_BIG_UPDATE.zip` và bản Master đầy đủ `S16_v2_00_MASTER_FULL_FINAL.zip`.

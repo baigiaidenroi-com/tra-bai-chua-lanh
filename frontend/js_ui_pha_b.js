@@ -2,7 +2,7 @@
 // FILE: js_ui_pha_b.js | S16 VER4 (PHA B: BXH 5 TAB + IELTS, CHEST GRID 30 O 0 SCROLL, CAI DAT & FULL RUONG FREE)
 // =========================================================================
 
-var S16PhaBState = { bxhTab: 'gold', chestSelKind: '' };
+var S16PhaBState = { bxhTab: 'gold', chestSelKind: '', bxhMobOpen: false };
 
 function renderBxh5TabAndIeltsHtml_(isPrev, allStu, dc, p, vst) {
   var tab = S16PhaBState.bxhTab || 'gold';
@@ -39,8 +39,11 @@ function renderBxh5TabAndIeltsHtml_(isPrev, allStu, dc, p, vst) {
     var medals = ['👑', '🥈', '🥉', '4️⃣', '5️⃣'];
     rowsHtml = top5.map(function (u, idx) {
       var isMe = u.id === AppState.studentId;
-      return '<div class="bxh-row-pro' + (idx === 0 ? ' top1' : '') + (isMe ? ' me' : '') + '"><span>' + (medals[idx] || ('#' + (idx + 1))) + ' ' + escapeHtml(u.name || u.id) + (isMe ? ' (BẠN)' : '') + '</span><span style="color:#b91c1c;white-space:nowrap;">' + escapeHtml(fmt(u)) + '</span></div>';
+      return '<div class="bxh-row-pro' + (idx === 0 ? ' top1' : '') + (isMe ? ' me' : '') + (idx >= 3 ? ' bxh-mob-extra' : '') + '"><span>' + (medals[idx] || ('#' + (idx + 1))) + ' ' + escapeHtml(u.name || u.id) + (isMe ? ' (BẠN)' : '') + '</span><span style="color:#b91c1c;white-space:nowrap;">' + escapeHtml(fmt(u)) + '</span></div>';
     }).join('') || '<div style="padding:14px;text-align:center;font-size:13.5px;color:#64748b;font-weight:800;">Chưa có dữ liệu ở bảng này — hãy là người đầu tiên ghi danh nhé!</div>';
+    if (top5.length > 3) {
+      rowsHtml += '<button type="button" class="btn btn-sm bxh-more-mob" data-act="bxhToggleMore">' + (S16PhaBState.bxhMobOpen ? '▲ Thu gọn Top 3' : '▼ Xem đủ Top 5') + '</button>';
+    }
 
     var myIdx = list.findIndex(function (u) { return u.id === AppState.studentId; });
     if (tab === 'gold' && (myIdx < 0 || myIdx >= 5)) {
@@ -48,7 +51,7 @@ function renderBxh5TabAndIeltsHtml_(isPrev, allStu, dc, p, vst) {
     }
   }
 
-  var bxhCol = '<div class="neo-card bxh-5tab-card">' +
+  var bxhCol = '<div class="neo-card bxh-5tab-card' + (S16PhaBState.bxhMobOpen ? ' bxh-expanded' : '') + '">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:2.5px dashed #111;padding-bottom:6px;margin-bottom:8px;">' +
       '<b style="font-size:15.5px;color:#be123c;">🏆 BẢNG VÀNG VINH DANH (5 BẢNG)</b>' +
       '<button class="btn btn-sm" style="background:#fff;padding:4px 8px !important;font-size:11.5px !important;" data-act="openLB">XEM ĐẦY ĐỦ</button>' +
@@ -185,6 +188,7 @@ function openSettingsModal_() {
 function handlePhaBUiClick(act, el) {
   if (act === 'openSettings') { openSettingsModal_(); return true; }
   if (act === 'bxhDashTab') { S16PhaBState.bxhTab = el.getAttribute('data-tab') || 'gold'; renderCurrentScreen(); return true; }
+  if (act === 'bxhToggleMore') { S16PhaBState.bxhMobOpen = !S16PhaBState.bxhMobOpen; renderCurrentScreen(); return true; }
   if (act === 'chestSlotPick') { S16PhaBState.chestSelKind = el.getAttribute('data-kind') || 'quest'; if (typeof openBaloVltkModal === 'function') openBaloVltkModal('chests'); return true; }
   if (act === 'openFreeChestGuide') { openFreeChestGuideModal_(); return true; }
   if (act === 'toggleSosMute') { var m = S16Local.getItem('s16_mute_sos') === '1'; S16Local.setItem('s16_mute_sos', m ? '0' : '1'); AppUI.toast(m ? '🔔 Đã bật lại thông báo SOS!' : '🔕 Đã tắt thông báo SOS!'); openSettingsModal_(); return true; }
