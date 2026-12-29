@@ -45,7 +45,7 @@ async function refreshPvpFromServer(silent) {
   if (AppState._pvpPromise) { await AppState._pvpPromise; return; }
   try {
     var r = await ApiClient.get('getPvpState', { studentId: AppState.studentId });
-    if (r && r.status === 'ok') { AppState.pvpState = r; if (!silent) AppUI.toast('Đã cập nhật dữ liệu mới nhất!'); }
+    if (r && r.status === 'ok') { AppState.pvpState = r; if (AppState.profile && typeof r.myGold === 'number') AppState.profile.gold = r.myGold; if (AppState.profile && r.myInv) AppState.profile.inventory = r.myInv; if (!silent) AppUI.toast('Đã cập nhật dữ liệu mới nhất!'); }
   } catch (e) {}
 }
 

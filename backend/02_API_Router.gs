@@ -140,7 +140,17 @@ function s16ApiLoginSync_(grade, fRec, params) {
   var isPrevLock = (fRec.status === 'PREVIEW' && !CoreHub.isTestBypassId(sid));
   var attRes = isPrevLock ? { awarded: false, amount: 0 } : Ledger.processServerAttendance(grade, sid);
   var taxRes = isPrevLock ? { taxed: false, amount: 0 } : Ledger.processServerTax(grade, sid);
-  var fresh = (attRes.awarded || taxRes.taxed) ? Ledger.findStudentRow_(stuSh, sid) : found, row = fresh ? fresh.data : [];
+  var demoTop = false;
+  if (!isPrevLock && grade === 'SANDBOX' && (sid === 'T1' || sid === 'T2')) {
+    CoreHub.withGradeLock('SANDBOX', function () {
+      var fD = Ledger.findStudentRow_(stuSh, sid), cD = fD ? Math.round(parseFloat(fD.data[S.GOLD]) || 0) : 0;
+      if (fD && cD !== 500000) {
+        Ledger.commitInternal_(gSS, { txId: 'DEMO500K_' + sid + '_' + Date.now(), studentId: sid, category: 'ADMIN', description: 'Tự nạp ví Demo SANDBOX về chuẩn 500.000V khi đăng nhập', deltaGold: 500000 - cD });
+        demoTop = true;
+      }
+    }, 10000);
+  }
+  var fresh = (attRes.awarded || taxRes.taxed || demoTop) ? Ledger.findStudentRow_(stuSh, sid) : found, row = fresh ? fresh.data : [];
   var invRow = isPrevLock ? {} : CoreHub.safeJsonParse(CoreHub.safeReadVault(row[S.INV_JSON]), {});
   if (!isPrevLock && invRow && invRow._hasGhost && typeof PvPS16 !== 'undefined' && PvPS16.tickGhostLogins) PvPS16.tickGhostLogins(gSS, sid);
   var skipPvp = isPrevLock || String(params.fast || '') === '1', page = s16ApiGetLogsPage_(grade, { studentId: sid, offset: 0, limit: skipPvp ? 20 : 30 });

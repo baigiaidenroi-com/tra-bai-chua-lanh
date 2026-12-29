@@ -131,6 +131,50 @@ var AdminS16 = (function () {
       return { status: 'ok', message: 'Đã chuyển ' + (params.applyAll ? 'CẢ 4 KHỐI' : ('Khối ' + g)) + ' sang [' + newSt + ']!' };
     }
     if (cmd === 'beautifyVocabBank' && typeof SheetBeautifierS16 !== 'undefined') return SheetBeautifierS16.cleanAndBeautifyGrade(g, true);
+    if (cmd === 'prepDualDemo') {
+      if (g !== 'SANDBOX') return { status: 'error', message: 'Lệnh chuẩn bị Demo 2 chiều chỉ chạy trên SANDBOX!' };
+      return CoreHub.withGradeLock('SANDBOX', function () {
+        var gSS = CoreHub.getGradeSS('SANDBOX'), stuSh = gSS.getSheetByName('Students'), evSh = gSS.getSheetByName('Events'), S = COL_MAP.STUDENTS, E = COL_MAP.EVENTS;
+        if (String(params.subMode || '') === 'CLEAR_HARD') {
+          if (evSh && evSh.getLastRow() > 1) {
+            var evH = evSh.getDataRange().getValues();
+            for (var h = 1; h < evH.length; h++) {
+              var th = String(evH[h][E.TYPE] || ''), tgh = String(evH[h][E.TARGET] || '').toUpperCase(), sth = String(evH[h][E.STATE] || '').toUpperCase();
+              if ((th === 'HARD_PROTECT' || th === 'PEACE_SHIELD' || th === 'SHIELD_AUTO' || th === 'SP_THO1') && tgh === 'T2' && sth === 'ACTIVE') evSh.getRange(h + 1, E.STATE + 1).setValue('CLEARED_DEMO');
+            }
+          }
+          return { status: 'ok', message: 'Đã gỡ Kim Thân & Khiên T2 trên SANDBOX để chạy tiếp Màn 4!' };
+        }
+        if (evSh && evSh.getLastRow() > 1) {
+          var evs = evSh.getDataRange().getValues(), clearTypes = { HARD_PROTECT: 1, PEACE_SHIELD: 1, REFLECT_7D: 1, SHIELD_AUTO: 1, SP_THO1: 1, SP_THO2: 1, SP_MOC1: 1, SP_MOC2: 1, PVP_ALERT: 1, SP_KIM1: 1, SP_BREAK: 1 }; if (params.clearGhost !== false) clearTypes.GHOST_QUEST = 1;
+          for (var j = 1; j < evs.length; j++) {
+            var tp = String(evs[j][E.TYPE] || ''), sd = String(evs[j][E.SENDER] || '').toUpperCase(), tg = String(evs[j][E.TARGET] || '').toUpperCase(), stE = String(evs[j][E.STATE] || '').toUpperCase();
+            if (clearTypes[tp] && (sd === 'T1' || sd === 'T2' || tg === 'T1' || tg === 'T2') && /^(ACTIVE|UNREAD|PENDING|DONE|BLOCKED)$/.test(stE)) {
+              evSh.getRange(j + 1, E.STATE + 1).setValue('CLEARED_DEMO');
+            }
+          }
+        }
+        var nowMs = Date.now(), expVip = nowMs + 90 * 86400000;
+        var prepOne = function (sid, minGold, ensureInv) {
+          var f = Ledger.findStudentRow_(stuSh, sid); if (!f) return;
+          var curG = Math.round(parseFloat(f.data[S.GOLD]) || 0);
+          if (curG !== minGold) {
+            Ledger.commitInternal_(gSS, { txId: 'PREPD_' + sid + '_' + nowMs, studentId: sid, category: 'ADMIN', description: 'Chốt ví chuẩn Demo 2 chiều SANDBOX = 500.000V', deltaGold: minGold - curG });
+          }
+          var inv = CoreHub.safeJsonParse(CoreHub.safeReadVault(f.data[S.INV_JSON]), {});
+          if (params.clearGhost !== false) delete inv._hasGhost;
+          Object.keys(ensureInv).forEach(function (k) {
+            if (k === '_vipTier' || k === '_vipExp') inv[k] = ensureInv[k];
+            else if ((parseInt(inv[k], 10) || 0) < ensureInv[k]) inv[k] = ensureInv[k];
+          });
+          CoreHub.safeWriteVault(stuSh, f.row, S.INV_JSON + 1, JSON.stringify(inv), sid + '_INV');
+        };
+        prepOne('T1', 500000, { _vipTier: 3, _vipExp: expVip, SP_BREAK: 5, SP_KIM1: 5, SP_SPY_CHECK: 4, SP_REFLECT7D: 2, COMBO_PVP: 2, SP_MOC1: 2, SP_MOC2: 2, SP_THO2: 2, SP_HOA1: 2 });
+        prepOne('T2', 500000, { PEACE_3D: 3, PEACE_1D: 3, SP_THUY1: 4, SP_BREAK: 3, SP_KIM1: 2 });
+        try { CacheService.getScriptCache().removeAll(['S16_INIT_SANDBOX', 'S16_COCKPIT_V1']); } catch (eC) {}
+        return { status: 'ok', message: 'Đã chuẩn hóa Ví T1 = 500.000V (VIP 3) & T2 = 500.000V + nạp đủ Pháp Bảo 5 màn Demo 2 chiều!' };
+      }, 15000);
+    }
     if (cmd === 'seedTestPair') {
       return CoreHub.withGradeLock(g, function () {
         var gSS = CoreHub.getGradeSS(g), stuSh = gSS.getSheetByName('Students'), ledSh = gSS.getSheetByName('Ledger');

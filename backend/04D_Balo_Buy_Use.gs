@@ -163,8 +163,10 @@ var BaloShopS16 = (function () {
       if (!e.timeMs || e.timeMs < h72) return;
       var remH = Math.max(1, Math.ceil(((e.timeMs + 72 * 3600000) - nowMs) / 3600000));
       if (e.target === sid && (e.type === 'SP_KIM1' || e.type === 'SP_BREAK' || e.type === 'SP_THO2')) {
-        var isHid = (e.anon === 'AN_DANH');
-        out.push({ kind: 'ATK_IN', time: e.timeStr, remH: remH, tag: isHid ? '🕵️ BỊ ĐÁNH LÉN' : ('👁️ ' + ((stuMap[e.sender] && stuMap[e.sender].name) || e.sender)), txt: e.payload.victimMsg || 'Đã tấn công bạn!' });
+        var isHid = (e.anon === 'AN_DANH'), sNmIn = (stuMap[e.sender] && stuMap[e.sender].name) || e.sender;
+        var baseMsg = String(e.payload.victimMsg || 'Đã tấn công bạn!');
+        if (!isHid) baseMsg = baseMsg.replace(/Kẻ Giấu Mặt/g, sNmIn);
+        out.push({ kind: 'ATK_IN', time: e.timeStr, remH: remH, tag: isHid ? '🕵️ BỊ ĐÁNH LÉN (ẨN DANH)' : ('👁️ ĐÃ VẠCH MẶT: ' + sNmIn), txt: baseMsg });
       } else if (e.sender === sid && (e.type === 'SP_KIM1' || e.type === 'SP_BREAK')) {
         var tgNm = (stuMap[e.target] && stuMap[e.target].name) || e.target;
         var stL = e.anon === 'DA_LO_MAT' ? '👁️ ĐÃ LỘ MẶT!' : (e.anon === 'WIPED_24H' ? '💨 Đã Xóa Dấu 24h' : '🕵️ Chưa bị soi');

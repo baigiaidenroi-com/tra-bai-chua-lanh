@@ -207,11 +207,11 @@ var BossTetPvpS16 = (function () {
       // 3. PHA GIAP HOA TIEN (SP_BREAK — XUYEN 60% BINH AN + BAO -2 HP)
       if (act === 'castArmorBreak') {
         if (!Number(rules.PVP_MASTER_ON) || PvPS16.isExamLocked(grade)) return { status: 'error', message: 'PvP đang tạm khóa!' };
-        if (PvPS16.hasOverdueDeadline(gSS, sid, rules)) return { status: 'error', message: 'Hoàn thành bài quá hạn trước khi dùng Bùa!' };
+        var isSbB = (CoreHub.normalizeGrade(grade) === 'SANDBOX' && (sid === 'T1' || sid === 'T2')); if (!isSbB && PvPS16.hasOverdueDeadline(gSS, sid, rules)) return { status: 'error', message: 'Hoàn thành bài quá hạn trước khi dùng Bùa!' };
         var tid = String(params.targetId || '').trim().toUpperCase(), tg = stuMap[tid];
         if (!tg || tid === sid) return { status: 'error', message: 'Chọn 1 đối thủ hợp lệ!' };
         var cToday = events.filter(function (e) { return e.sender === sid && (e.type === 'SP_KIM1' || e.type === 'SP_BREAK') && e.timeMs && Utilities.formatDate(new Date(e.timeMs), S16_META.tz, 'yyyy-MM-dd') === todayVN; }).length;
-        if (cToday >= (parseInt(rules.PVP_MAX_CAST_DAY, 10) || 5)) return { status: 'error', message: 'Đã đạt trần ' + (rules.PVP_MAX_CAST_DAY || 5) + ' lượt tấn công hôm nay!' };
+        if (!isSbB && cToday >= (parseInt(rules.PVP_MAX_CAST_DAY, 10) || 5)) return { status: 'error', message: 'Đã đạt trần ' + (rules.PVP_MAX_CAST_DAY || 5) + ' lượt tấn công hôm nay!' };
         var minProt = parseInt(rules.PVP_PROTECT_MIN_GOLD, 10) || 10000;
         if (tg.gold < minProt) return { status: 'error', message: tg.name + ' đang ở Ví Bảo Hộ (< ' + minProt.toLocaleString('vi-VN') + 'V)!' };
         var def = getDefenseInfo(events, tid, nowMs);
@@ -226,7 +226,7 @@ var BossTetPvpS16 = (function () {
           Ledger.commitInternal_(gSS, { txId: 'BRKRB_' + tid + '_' + nowMs, studentId: tid, category: 'PVP_IN', description: 'Phản Chấn bắt quả tang ' + me.name, deltaGold: refG });
           var cbB = (typeof ChestS16 !== 'undefined' && def.peace) ? ChestS16.onPvpReflectCombo(gSS, def.peace) : '';
           postHotNews_(gSS, tid, '🛡️ PHẢN ĐÒN', tg.name + ' vừa dùng Phản Chấn bẻ gãy Phá Giáp của ' + me.name + ' & hút ngược +' + refG.toLocaleString('vi-VN') + 'V!' + cbB);
-          pushAlert_(gSS, tid, 'PHẢN CHẤN THÀNH CÔNG!', 'Bạn vừa chặn Phá Giáp Hỏa Tiễn của ' + me.name + ' và thu ngược +' + refG.toLocaleString('vi-VN') + 'V!' + cbB, 'WIN');
+          pushAlert_(gSS, tid, 'PHẢN CHẤN THÀNH CÔNG!', 'Bạn vừa chặn Phá Giáp Hỏa Tiễn của ' + me.name + ' và thu ngược +' + refG.toLocaleString('vi-VN') + 'V!' + cbB, 'WIN'); if (typeof BossWorldChestS16 !== 'undefined' && BossWorldChestS16.appendHumanEventLog) BossWorldChestS16.appendHumanEventLog(gSS, 'PVP_REFLECT', tid, sid, 'DA_LO_MAT', 'DONE', '', { refG: refG, attackerName: me.name, defenderName: tg.name });
           return { status: 'ok', reflected: true, balance: rRA.balance, goldDelta: (rCast.delta || 0) - refG, inventory: rCast.inventory, message: tg.name + ' có PHẢN CHẤN! Bạn bị lộ mặt và phản đòn -' + refG.toLocaleString('vi-VN') + 'V!' + cbB };
         }
         var pierced = true, shieldMsg = '';
@@ -235,7 +235,7 @@ var BossTetPvpS16 = (function () {
           def.peace.payload.hp = newHp;
           PvPS16.updateEvent(gSS, def.peace.rowNum, newHp <= 0 ? 'BROKEN' : 'ACTIVE', null, def.peace.payload);
           var pierceRate = 60 + (me.gold >= tg.gold * 2 ? 10 : 0);
-          pierced = (Math.random() * 100) < pierceRate;
+          pierced = (isSbB && params.demoRoll === 'PIERCE') ? true : ((isSbB && params.demoRoll === 'BLOCK') ? false : ((Math.random() * 100) < pierceRate));
           if (newHp <= 0) {
             shieldMsg = ' Bùa Bình An của ' + tg.name + ' đã VỠ VỤN!';
             postHotNews_(gSS, sid, '💥 THỦNG KHIÊN', 'Kẻ Giấu Mặt vừa dùng Phá Giáp Hỏa Tiễn đánh vỡ vụn Bùa Bình An của ' + tg.name + '!');
@@ -244,7 +244,7 @@ var BossTetPvpS16 = (function () {
             shieldMsg = ' Bào -2 Lớp Giáp (còn ' + newHp + ' lớp).';
             pushAlert_(gSS, tid, 'CẢNH BÁO RẠN KHIÊN!', 'Kẻ Giấu Mặt vừa ném Phá Giáp Hỏa Tiễn làm Bùa Bình An của bạn tụt xuống còn ' + newHp + ' Lớp Giáp!', 'SOS');
           }
-          if (!pierced) return { status: 'ok', blocked: true, balance: rCast.balance, goldDelta: rCast.delta, inventory: rCast.inventory, message: 'Bùa Bình An của ' + tg.name + ' đỡ được sát thương, nhưng đã bị bào -2 Lớp Giáp!' + shieldMsg };
+          if (!pierced) { PvPS16.appendEvent(gSS, 'SP_BREAK', sid, tid, 'AN_DANH', 'BLOCKED', nowMs + 72 * 3600000, { drained: 0, victimMsg: 'Kẻ Giấu Mặt phóng Phá Giáp Hỏa Tiễn bào -2 Lớp Giáp của bạn' + shieldMsg + ' (Khiên đã chắn được sát thương Vàng)!' }); return { status: 'ok', blocked: true, balance: rCast.balance, goldDelta: rCast.delta, inventory: rCast.inventory, message: 'Bùa Bình An của ' + tg.name + ' đỡ được sát thương Vàng, nhưng đã bị bào -2 Lớp Giáp!' + shieldMsg }; }
         }
         var rawD = Math.round(tg.gold * (parseFloat(rules.SP_KIM1_PCT) || 4) / 100);
         var drain = Math.max(parseInt(rules.SP_KIM1_MIN, 10) || 1500, Math.min(parseInt(rules.SP_KIM1_MAX, 10) || 4500, rawD));
@@ -277,7 +277,7 @@ var BossTetPvpS16 = (function () {
         if (!evW) return { status: 'error', message: 'Mật án đã bị lật mặt hoặc đã xóa dấu vết rồi!' };
         if (me.gold < wCost) return { status: 'error', message: 'Không đủ ' + wCost.toLocaleString('vi-VN') + ' Vàng!' };
         var rW = Ledger.commitInternal_(gSS, { txId: 'WIPE_' + evW.id, studentId: sid, category: 'SHOP', description: 'Xóa dấu vết mật án 24h', deltaGold: -wCost });
-        PvPS16.updateEvent(gSS, evW.rowNum, null, 'WIPED_24H', Object.assign(evW.payload, { wipedUntil: nowMs + 24 * 3600000 }));
+        PvPS16.updateEvent(gSS, evW.rowNum, null, 'WIPED_24H', Object.assign(evW.payload, { wipedUntil: nowMs + 24 * 3600000 })); if (typeof BossWorldChestS16 !== 'undefined' && BossWorldChestS16.appendHumanEventLog) BossWorldChestS16.appendHumanEventLog(gSS, 'SP_WIPE_TRACE', sid, evW.target, 'WIPED_24H', 'DONE', '', { origType: evW.type, cost: wCost });
         return { status: 'ok', balance: rW.balance, goldDelta: rW.delta, message: 'ĐÃ XÓA SẠCH DẤU VẾT 24H! Thủy Kính Chiếu Yêu không thể soi ra phi vụ này!' };
       }
       // 5. BOSS THE GIOI TU BAO BON: DOT KICH 2 CAP + PHI BIT MIENG 20%

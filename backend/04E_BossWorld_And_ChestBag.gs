@@ -144,5 +144,93 @@ var BossWorldChestS16 = (function () {
     return { status: 'ok', won: true, bossExploded: true, dmg: dmg, loot: myReward, balance: balEnd, goldDelta: myReward, poolAfter: seedKeep, hpAfter: wb.maxHp, maxHp: wb.maxHp, message: '💥 ĐÒN KẾT LIỄU! BOSS THẾ GIỚI #' + wb.cycle + ' ĐÃ NỔ TUNG!\n• Bạn nhận ngay +' + myReward.toLocaleString('vi-VN') + ' VÀNG + 2 🟡 Rương Nhiệm Vụ (Last-Hit)!\n• Toàn bộ ' + ids.length + ' bạn có công Đột Kích đã được tự động chia thưởng theo % sát thương!' };
   }
 
-  return { getChestBagInfo: getChestBagInfo, buyChestBagExpand: buyChestBagExpand, getWorldBossState: getWorldBossState, processWorldBossRaid: processWorldBossRaid };
+// 3. NHAT KY SU KIEN TIENG VIET TRUC QUAN (NHU TAB LEDGER — AI LAM GI, AI BI/DUOC GI!)
+  function getNameMapQuick_(gSS) {
+    var sh = gSS.getSheetByName('Students'), map = { SYS: '🏛️ Hệ Thống', ALL: '🌍 Cả Khối', POOL: '🏺 Tụ Bảo Bồn', T11: '👑 Thầy Tiến (Admin)' };
+    if (!sh || sh.getLastRow() < 2) return map;
+    var vs = sh.getRange(2, 1, Math.min(sh.getLastRow() - 1, 250), 2).getValues();
+    for (var i = 0; i < vs.length; i++) {
+      var id = String(vs[i][0] || '').trim().toUpperCase(), nm = String(vs[i][1] || '').trim();
+      if (id) map[id] = nm ? (id + ' — ' + nm) : id;
+    }
+    return map;
+  }
+
+  function ensureHumanLogSheet_(gSS) {
+    var sh = gSS.getSheetByName('Nhat_Ky_Su_Kien');
+    if (sh) return sh;
+    sh = gSS.insertSheet('Nhat_Ky_Su_Kien');
+    var hdrs = [['Thời Gian', 'Loại Sự Kiện', 'Người Thực Hiện', 'Người Nhận / Tác Động', 'Chế Độ', 'Diễn Giải Chi Tiết (Ai làm gì · Ai bị / được gì)', 'Trạng Thái', 'Hiệu Lực Đến']];
+    sh.getRange(1, 1, 1, 8).setValues(hdrs).setFontFamily('Segoe UI').setFontSize(10).setFontWeight('bold')
+      .setBackground('#1e3a8a').setFontColor('#fef08a').setHorizontalAlignment('center').setVerticalAlignment('middle');
+    sh.setRowHeight(1, 32); sh.setFrozenRows(1);
+    [135, 165, 175, 175, 95, 420, 105, 135].forEach(function (w, idx) { sh.setColumnWidth(idx + 1, w); });
+    try { sh.setTabColor('#0284c7'); } catch (eT) {}
+    return sh;
+  }
+
+  function describeEventVN_(type, sLbl, tLbl, anon, state, pl) {
+    var p = pl || {}, tp = String(type || '').toUpperCase();
+    var typeMap = {
+      PEACE_SHIELD: '🛡️ Bật Khiên Bình An', REFLECT_7D: '⚡ Bật Phản Chấn 7N', HARD_PROTECT: '✨ Kim Thân Hộ Pháp 12h',
+      SP_THUY3: '❄️ Đóng Băng Thuế', SP_THO1: '🪨 Miễn Chiến 48h', SP_KIM1: '🗡️ Kim Châm Trích Lộc',
+      SP_BREAK: '🚀 Phá Giáp Hỏa Tiễn', SP_THO2: '🎭 Biến Hình Pet 24h', SP_MOC1: '🌿 Mộc Liên Song Tu',
+      SP_MOC2: '💚 Mộc Diệp Cứu Viện', SP_HOA3: '📣 Loa Phường / Pháo Hoa', DUEL_1V1: '⚔️ Lôi Đài 1v1',
+      RAIN_LIXI: '🧧 Mưa Lì Xì Kiến Thức', SOS_CALL: '🆘 Cầu Cứu Hình Bộ', CRAFT_COMBO: '🔥 Rèn Siêu Combo 3',
+      PERK_VOUCHER: '🌟 Đổi Đặc Quyền VIP', AUCTION_BID: '🔨 Đặt Đấu Giá Kín', LOTTO_TICKET: '🎫 Mua Phiếu Thiên Cơ',
+      BOSS_RAID: '🐉 Đột Kích Boss TG', BOSS_DMG: '⚔️ Chém Máu Boss TG', TREASURY_LOG: '🏺 Biến Động Tụ Bảo Bồn',
+      TET_HAILOC: '🌸 Hái Lộc Đầu Xuân', MAIL_INBOX: '✉️ Hòm Thư / Quà Tặng', PVP_ALERT: '🚨 Thông Báo Trực Tiếp',
+      SP_THUY1_REVEAL: '👁️ Thủy Kính Vạch Mặt', SP_WIPE_TRACE: '💨 Xóa Dấu Vết 24h', PVP_REFLECT: '⚡ Phản Chấn Hút Ngược', HOT_NEWS: '🌍 Bản Tin Thế Giới', BUG_REPORT: '🐞 Báo Lỗi 1 Chạm'
+    };
+    var vnType = typeMap[tp] || ('📌 ' + tp);
+    var desc = '';
+    if (tp === 'PEACE_SHIELD') desc = sLbl + ' bật Khiên (' + (p.hp || 2) + '/' + (p.maxHp || p.hp || 2) + ' Lớp Giáp · chặn ' + (p.blockPct || 70) + '% đòn)';
+    else if (tp === 'REFLECT_7D') desc = sLbl + ' bật Phản Chấn 7 Ngày (ai đánh lén bị lật mặt & hút ngược +' + (p.superBonus || 2000).toLocaleString('vi-VN') + 'V!)';
+    else if (tp === 'HARD_PROTECT') desc = tLbl + ' đã chịu đủ đòn trong ngày -> Triều Đình bật Kim Thân Hộ Pháp 100% (12h)!';
+    else if (tp === 'SP_THUY3') desc = sLbl + ' đóng băng 100% Thuế Sổ Đen Hình Bộ!';
+    else if (tp === 'SP_THO1') desc = sLbl + ' bật Thổ Độn Miễn Chiến 48h (tránh mọi đòn PvP)';
+    else if (tp === 'SP_KIM1' || tp === 'SP_BREAK') desc = sLbl + ' tấn công ' + tLbl + ': ' + (p.victimMsg || ('Rút ' + (p.drained || 0) + 'V'));
+    else if (tp === 'SP_THUY1_REVEAL') desc = sLbl + ' dùng Thủy Kính Chiếu Yêu VẠCH MẶT thủ phạm là ' + (p.revealedName || tLbl) + ' (vụ ' + (p.origType || 'PvP') + ')!';
+    else if (tp === 'SP_WIPE_TRACE') desc = sLbl + ' chi ' + (p.cost || 3000).toLocaleString('vi-VN') + 'V XÓA SẠCH DẤU VẾT 24h vụ đánh lén ' + tLbl + ' (Thủy Kính không thể soi ra!)';
+    else if (tp === 'PVP_REFLECT') desc = (p.defenderName || sLbl) + ' kích nổ PHẢN CHẤN bẻ gãy đòn của ' + (p.attackerName || tLbl) + ' & hút ngược +' + (p.refG || 2000).toLocaleString('vi-VN') + 'V!';
+    else if (tp === 'SP_MOC2') desc = sLbl + ' gửi Mộc Diệp Cứu Viện cho ' + tLbl + ' (Phục Thù 0 mất máu + 1 Thiên Nhãn)';
+    else if (tp === 'SP_MOC1') desc = sLbl + ' kết đôi Song Tu 48h cùng ' + tLbl + ' (cả 2 >= 8.5đ nhận thưởng)';
+    else if (tp === 'SP_THO2') desc = sLbl + ' hóa phép biến hình Linh Vệ Sĩ của ' + tLbl + ' thành [' + (p.title || 'Hình lầy') + '] 24h';
+    else if (tp === 'SP_HOA3') desc = sLbl + ' phát tin toàn khối: "' + (p.msg || '') + '"';
+    else if (tp === 'CRAFT_COMBO') desc = sLbl + ' rèn thành công [' + (p.craftedName || p.craftedId) + '] từ 3 mảnh: ' + (p.consumed || []).join(' + ');
+    else if (tp === 'PERK_VOUCHER') desc = sLbl + ' đổi Đặc Quyền [' + (p.title || p.perkId) + ']' + (p.targetName ? (' tặng ' + p.targetName) : '') + ' (-' + (parseInt(p.cost, 10) || 0).toLocaleString('vi-VN') + 'V)' + (p.note ? (' · Ghi chú: ' + p.note) : '');
+    else if (tp === 'AUCTION_BID') desc = sLbl + ' đặt phiếu Đấu Giá Kín: ' + (parseInt(p.amount, 10) || 0).toLocaleString('vi-VN') + ' Vàng';
+    else if (tp === 'LOTTO_TICKET') desc = sLbl + ' chốt Phiếu Thiên Cơ số [' + (p.num || '?') + '] (-' + (p.cost || 1500) + 'V)';
+    else if (tp === 'BOSS_DMG') desc = sLbl + ' chém Boss Thế Giới #' + (p.cycle || 1) + ' gây -' + (p.dmg || 0) + ' HP' + (p.crit ? ' (💥 CHÍ MẠNG x2!)' : '');
+    else if (tp === 'BOSS_RAID') desc = sLbl + ' mở lượt Đột Kích Boss (' + (p.tier === 'VIP' ? 'Cao Cấp' : 'Thường') + ' · phí ' + (p.fee || 3000) + 'V)';
+    else if (tp === 'TREASURY_LOG') desc = (p.actor || sLbl) + ': ' + ((p.delta || 0) >= 0 ? '+' : '') + (p.delta || 0).toLocaleString('vi-VN') + 'V (' + (p.reason || '') + ') -> Hũ còn ' + (p.balAfter || 0).toLocaleString('vi-VN') + 'V';
+    else if (tp === 'DUEL_1V1') desc = sLbl + ' thách đấu Lôi Đài 1v1 với ' + tLbl + ' (Thưởng +' + (p.prize || 3400) + 'V)';
+    else if (tp === 'RAIN_LIXI') desc = sLbl + ' khao lớp Mưa Lì Xì (' + ((p.packs || []).length || 8) + ' bao)';
+    else if (tp === 'MAIL_INBOX') desc = (p.msg || 'Thư') + ': ' + (p.reply || '');
+    else if (tp === 'PVP_ALERT') desc = (p.title || '') + ' — ' + (p.body || '');
+    else if (tp === 'BUG_REPORT') desc = sLbl + ' gửi Báo Lỗi [' + (p.category || 'Chung') + ']: ' + (p.desc || '');
+    else desc = p.msg || p.victimMsg || p.reason || p.reply || JSON.stringify(p).slice(0, 140);
+
+    var stMap = { ACTIVE: 'Đang hiệu lực', DONE: 'Hoàn thành', UNREAD: 'Chưa đọc', READ: 'Đã xem', PENDING: 'Chờ duyệt', PENDING_TEACHER: 'Chờ Thầy duyệt', PLAYING: 'Đang thi đấu', WON: 'Chiến thắng', CAUGHT: 'Bị bắt sống', HIT: 'Trúng đích', BROKEN: 'Đã vỡ khiên', REPLACED: 'Đã nâng cấp' };
+    var anLbl = String(anon || '').toUpperCase() === 'AN_DANH' ? '🕵️ Ẩn danh' : (String(anon || '').toUpperCase() === 'DA_LO_MAT' ? '👁️ Đã lộ mặt' : (String(anon || '').toUpperCase() === 'WIPED_24H' ? '💨 Xóa dấu 24h' : 'Công khai'));
+    return { vnType: vnType, anLbl: anLbl, desc: desc, vnState: stMap[String(state || '').toUpperCase()] || String(state || '') };
+  }
+
+  function appendHumanEventLog(gSS, type, sender, target, anon, state, expVal, payloadObj) {
+    try {
+      var tp = String(type || '').toUpperCase();
+      if (!tp || tp.indexOf('AUDIT_') === 0 || tp === 'HOT_NEWS') return;
+      var sh = ensureHumanLogSheet_(gSS), nmMap = getNameMapQuick_(gSS);
+      var sId = String(sender || '').toUpperCase(), tId = String(target || '').toUpperCase();
+      var sLbl = nmMap[sId] || sId || 'Hệ thống', tLbl = nmMap[tId] || tId || '—';
+      var info = describeEventVN_(tp, sLbl, tLbl, anon, state, payloadObj);
+      var rIdx = sh.getLastRow() + 1;
+      sh.getRange(rIdx, 1, 1, 8).setValues([[CoreHub.nowVN(), info.vnType, sLbl, tLbl, info.anLbl, info.desc, info.vnState, expVal || '—']]);
+      sh.getRange(rIdx, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
+      if (expVal) sh.getRange(rIdx, 8).setNumberFormat('dd/MM/yyyy HH:mm:ss');
+      sh.getRange(rIdx, 6).setWrapStrategy(SpreadsheetApp.WrapStrategy.WRAP);
+    } catch (eLog) {}
+  }
+
+  return { getChestBagInfo: getChestBagInfo, buyChestBagExpand: buyChestBagExpand, getWorldBossState: getWorldBossState, processWorldBossRaid: processWorldBossRaid, appendHumanEventLog: appendHumanEventLog };
 })();

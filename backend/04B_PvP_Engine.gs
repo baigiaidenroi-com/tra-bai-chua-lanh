@@ -43,6 +43,7 @@ var PvPS16 = (function () {
     CoreHub.safeWriteVault(sh, rIdx, COL_MAP.EVENTS.PAYLOAD + 1, JSON.stringify(payloadObj || {}), 'EVENT_' + evId);
     sh.getRange(rIdx, 2).setNumberFormat('dd/MM/yyyy HH:mm:ss');
     if (expVal) sh.getRange(rIdx, 8).setNumberFormat('dd/MM/yyyy HH:mm:ss');
+    if (typeof BossWorldChestS16 !== 'undefined' && BossWorldChestS16.appendHumanEventLog) BossWorldChestS16.appendHumanEventLog(gSS, type, sender, target, anon, state, expVal, payloadObj);
     return evId;
   }
 
@@ -166,7 +167,7 @@ var PvPS16 = (function () {
         var pid = (e.sender === sid) ? e.target : e.sender;
         activeBuffs.songTu = { eventId: e.id, partnerId: pid, partnerName: (stuMap[pid] && stuMap[pid].name) || pid, expMs: e.expMs, doneA: !!e.payload.doneA, doneB: !!e.payload.doneB };
       }
-      if (e.target === sid && e.timeMs >= h72 && (e.type === 'SP_KIM1' || e.type === 'SP_THO2' || e.type === 'DUEL_1V1')) {
+      if (e.target === sid && e.timeMs >= h72 && (e.type === 'SP_KIM1' || e.type === 'SP_BREAK' || e.type === 'SP_THO2' || e.type === 'DUEL_1V1')) {
         var hide = (e.anon === 'AN_DANH');
         mysteryInbox.push({ eventId: e.id, time: e.timeStr, type: e.type, revealed: !hide, senderId: hide ? '' : e.sender, senderName: hide ? 'Kẻ Giấu Mặt' : ((stuMap[e.sender] && stuMap[e.sender].name) || e.sender), summary: e.payload.victimMsg || 'Đã thi triển bùa lên bạn!' });
       }
@@ -198,7 +199,7 @@ var PvPS16 = (function () {
       var s = stuMap[id], shUntil = getActiveShieldUntil(events, id, nowMs);
       var status = 'READY', note = s.gold >= (rules.PVP_PROTECT_MIN_GOLD || 2500) ? 'Phú Hào (Sẵn sàng)' : 'Ví Bảo Hộ';
       if (shUntil > nowMs) { status = 'SHIELDED'; note = 'Miễn Chiến (' + Math.ceil((shUntil - nowMs) / 3600000) + 'h)'; }
-      else if (hasPairLock(events, sid, id, rules.PVP_PAIR_LOCK_HOURS, nowMs)) { status = 'PAIR_LOCKED'; note = 'Khóa cặp 72h'; }
+      else if (!(CoreHub.normalizeGrade(grade) === 'SANDBOX' && (sid === 'T1' || sid === 'T2')) && hasPairLock(events, sid, id, rules.PVP_PAIR_LOCK_HOURS, nowMs)) { status = 'PAIR_LOCKED'; note = 'Khóa cặp 72h'; }
       return { id: id, name: s.name, status: status, note: note, protectedGold: s.gold < (rules.PVP_PROTECT_MIN_GOLD || 2500), bbCount: s.bbCount, needHelp: s.bbCount >= 3 || s.gold < 0 };
     }).sort(function (a, b) { return a.name.localeCompare(b.name, 'vi'); });
 
@@ -214,7 +215,7 @@ var PvPS16 = (function () {
     var haiLocDoneToday = events.some(function (e) { return e.type === 'TET_HAILOC' && e.sender === sid && (e.state === 'DONE' || e.state === 'FAIL') && e.timeMs && Utilities.formatDate(new Date(e.timeMs), S16_META.tz, 'yyyy-MM-dd') === todayVN; });
     var unreadAl = (typeof BossTetPvpS16 !== 'undefined') ? BossTetPvpS16.getUnreadAlerts(grade, sid) : [];
     return {
-      status: 'ok', examLocked: isExamLocked(grade), activeBuffs: activeBuffs, treasury: trSt, haiLocDoneToday: haiLocDoneToday, unreadAlerts: unreadAl,
+      status: 'ok', myGold: me.gold, myInv: me.inv, examLocked: isExamLocked(grade), activeBuffs: activeBuffs, treasury: trSt, haiLocDoneToday: haiLocDoneToday, unreadAlerts: unreadAl,
       mysteryInbox: mysteryInbox.reverse().slice(0, 15), personalLog: personalLog, pendingDuels: pendingDuels, activeRains: activeRains,
       sosList: sosList, tickerMsgs: tickerMsgs, hotNews: hotNews.reverse().slice(0, 8), lottoPool: lottoPool, myTickets: myTickets,
       chestUsedToday: chestUsedToday, chestMaxToday: (parseInt(rules.CHEST_MAX_DAY, 10) || 3) + ((typeof EconomyS16 !== 'undefined') ? EconomyS16.getVipInfo(me.inv, rules).tier : 0), castsToday: castsToday, freeSpins: parseInt(me.inv._freeChest, 10) || 0, lastLottoDraw: lastLottoDraw,
@@ -263,7 +264,7 @@ var PvPS16 = (function () {
         if (!revealed.length) return { status: 'error', message: '72 giờ qua chưa có mật án ẩn danh nào — không tốn Bùa/Vàng!' };
         var rT = BaloShopS16.consumeOrCharge(gSS, sid, me, 'SP_THUY1', sCost, 'THUY1_' + sid + '_' + Date.now(), 'Mua Bùa: Thủy Kính Chiếu Yêu', fromBalo);
         if (!rT.ok) return { status: 'error', message: rT.message };
-        var revOut = revealed.map(function (e) { updateEvent(gSS, e.rowNum, null, 'DA_LO_MAT', null); return { time: e.timeStr, type: e.type, senderId: e.sender, senderName: (stuMap[e.sender] && stuMap[e.sender].name) || e.sender }; });
+        var revOut = revealed.map(function (e) { updateEvent(gSS, e.rowNum, null, 'DA_LO_MAT', null); var sn = (stuMap[e.sender] && stuMap[e.sender].name) || e.sender; if (typeof BossWorldChestS16 !== 'undefined' && BossWorldChestS16.appendHumanEventLog) BossWorldChestS16.appendHumanEventLog(gSS, 'SP_THUY1_REVEAL', sid, e.sender, 'DA_LO_MAT', 'DONE', '', { revealedName: sn, origType: e.type }); return { time: e.timeStr, type: e.type, senderId: e.sender, senderName: sn }; });
         return { status: 'ok', balance: rT.balance, goldDelta: rT.delta, inventory: rT.inventory, revealed: revOut, message: 'Thủy Kính đã lật mặt ' + revOut.length + ' kẻ giấu mặt!' };
       }
 
@@ -293,8 +294,9 @@ var PvPS16 = (function () {
         return { status: 'ok', balance: rM2.balance, goldDelta: rM2.delta, inventory: rM2.inventory, message: 'Đã tặng Gói Buff Cứu Viện cho ' + tg.name + '!' };
       }
 
-      if (hasOverdueDeadline(gSS, sid, rules)) return { status: 'error', message: 'Bạn đang nợ bài quá hạn Deadline! Hoàn thành bài trước khi dùng Bùa PvP.' };
-      if (hasPairLock(events, sid, targetId, rules.PVP_PAIR_LOCK_HOURS, nowMs)) return { status: 'error', message: 'Luật Khóa Cặp: Hai bạn đã tương tác trong ' + rules.PVP_PAIR_LOCK_HOURS + 'h qua!' };
+      var isSbT = (CoreHub.normalizeGrade(grade) === 'SANDBOX' && (sid === 'T1' || sid === 'T2'));
+      if (!isSbT && hasOverdueDeadline(gSS, sid, rules)) return { status: 'error', message: 'Bạn đang nợ bài quá hạn Deadline! Hoàn thành bài trước khi dùng Bùa PvP.' };
+      if (!isSbT && hasPairLock(events, sid, targetId, rules.PVP_PAIR_LOCK_HOURS, nowMs)) return { status: 'error', message: 'Luật Khóa Cặp: Hai bạn đã tương tác trong ' + rules.PVP_PAIR_LOCK_HOURS + 'h qua!' };
 
       if (spell === 'SP_MOC1') {
         if (!Number(rules.SP_MOC1_ON)) return { status: 'error', message: 'Bùa Song Tu đang tắt!' };
@@ -306,7 +308,7 @@ var PvPS16 = (function () {
 
       var todayVN = CoreHub.todayVN(), cToday = 0;
       events.forEach(function (e) { if (e.sender === sid && (e.type === 'SP_KIM1' || e.type === 'SP_THO2') && Utilities.formatDate(new Date(e.timeMs), S16_META.tz, 'yyyy-MM-dd') === todayVN) cToday++; });
-      if (cToday >= (rules.PVP_MAX_CAST_DAY || 2)) return { status: 'error', message: 'Hôm nay bạn đã đạt trần ' + (rules.PVP_MAX_CAST_DAY || 2) + ' lượt ném bùa PvP!' };
+      if (!isSbT && cToday >= (rules.PVP_MAX_CAST_DAY || 2)) return { status: 'error', message: 'Hôm nay bạn đã đạt trần ' + (rules.PVP_MAX_CAST_DAY || 2) + ' lượt ném bùa PvP!' };
       if (getActiveShieldUntil(events, targetId, nowMs) > nowMs) return { status: 'error', message: tg.name + ' đang bật Khiên Miễn Chiến!' };
 
       if (spell === 'SP_KIM1' || spell === 'SP_THO2') {
@@ -342,9 +344,11 @@ var PvPS16 = (function () {
           var blkP = parseInt(defT.peace.payload.blockPct, 10) || 75;
           defT.peace.payload.hp = nHp;
           updateEvent(gSS, defT.peace.rowNum, nHp <= 0 ? 'BROKEN' : 'ACTIVE', null, defT.peace.payload);
-          if (Math.random() * 100 < blkP) {
-            if (typeof BossTetPvpS16 !== 'undefined') BossTetPvpS16.pushAlert_(gSS, targetId, nHp <= 0 ? 'ÉC ÉC ÉC! BÙA BÌNH AN VỠ VỤN!' : 'BÙA BÌNH AN ĐỠ ĐÒN!', nHp <= 0 ? 'Kẻ Giấu Mặt vừa đánh vỡ lớp giáp cuối cùng của Bùa Bình An!' : ('Bùa Bình An vừa chặn đòn Kim Châm (còn ' + nHp + ' Lớp Giáp)!'), 'SOS');
-            return { status: 'ok', blocked: true, balance: rCast.balance, goldDelta: rCast.delta, inventory: rCast.inventory, message: 'Bùa Bình An của ' + tg.name + ' đã chặn đòn (nhưng bị bào -1 Lớp Giáp, còn ' + nHp + ' lớp)!' };
+          var blkRoll = (isSbT && params.demoRoll === 'BLOCK') ? 0 : ((isSbT && params.demoRoll === 'PIERCE') ? 999 : (Math.random() * 100));
+          if (blkRoll < blkP) {
+            appendEvent(gSS, 'SP_KIM1', sid, targetId, 'AN_DANH', 'BLOCKED', nowMs + 72 * 3600000, { drained: 0, victimMsg: 'Kẻ Giấu Mặt phóng Kim Châm nhưng bị Bùa Bình An chặn (0 mất Vàng, bào -1 Giáp, còn ' + nHp + ' lớp)!' });
+            if (typeof BossTetPvpS16 !== 'undefined') BossTetPvpS16.pushAlert_(gSS, targetId, nHp <= 0 ? 'ÉC ÉC ÉC! BÙA BÌNH AN VỠ VỤN!' : 'BÙA BÌNH AN ĐỠ ĐÒN!', nHp <= 0 ? 'Kẻ Giấu Mặt vừa đánh vỡ lớp giáp cuối cùng của Bùa Bình An!' : ('Bùa Bình An vừa chặn đòn Kim Châm — 0 mất Vàng (còn ' + nHp + ' Lớp Giáp)!'), 'SOS');
+            return { status: 'ok', blocked: true, balance: rCast.balance, goldDelta: rCast.delta, inventory: rCast.inventory, message: 'Bùa Bình An của ' + tg.name + ' ĐÃ CHẶN ĐÒN (0 mất Vàng, chỉ bào -1 Lớp Giáp, còn ' + nHp + ' lớp)!' };
           }
         }
         var rawD = Math.round(tg.gold * (rules.SP_KIM1_PCT || 4) / 100);
