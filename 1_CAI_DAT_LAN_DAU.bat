@@ -15,9 +15,9 @@ if "%PYCMD%"=="" goto NO_PY
 set RC=%ERRORLEVEL%
 echo.
 if "%RC%"=="0" (
-  echo [TRANG THAI] THANH CONG 100%% (Ma: 0)
+  echo [TRANG THAI] THANH CONG 100%% - Ma: 0
 ) else (
-  echo [TRANG THAI] CO LOI - DUNG AN TOAN (Ma: %RC%)
+  echo [TRANG THAI] CO LOI - DUNG AN TOAN - Ma: %RC%
 )
 pause
 exit /b %RC%

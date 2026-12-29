@@ -27,7 +27,12 @@ var ErrorTelemetryS16 = (function () {
     var t = Date.parse(iso);
     return isNaN(t) ? 0 : t;
   }
-  function parseVerNums_(v) { var m = String(v || '').match(/(\d+)\.(\d+)(?:\.(\d+))?/); return m ? [parseInt(m[1], 10) || 0, parseInt(m[2], 10) || 0, parseInt(m[3], 10) || 0] : [0, 0, 0]; }
+  function parseVerNums_(v) {
+    var s = String(v || '').trim(), mv = s.match(/^VER(\d+)(?:\.(\d+))?(?:\.(\d+))?/i);
+    if (mv) return [100 + (parseInt(mv[1], 10) || 0), parseInt(mv[2], 10) || 0, parseInt(mv[3], 10) || 0];
+    var m = s.match(/(\d+)\.(\d+)(?:\.(\d+))?/);
+    return m ? [parseInt(m[1], 10) || 0, parseInt(m[2], 10) || 0, parseInt(m[3], 10) || 0] : [0, 0, 0];
+  }
   function compareVer_(vA, vB) {
     var a = parseVerNums_(vA), b = parseVerNums_(vB);
     for (var i = 0; i < 3; i++) { if (a[i] > b[i]) return 1; if (a[i] < b[i]) return -1; }

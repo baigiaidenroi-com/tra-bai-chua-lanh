@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node scripts/build_public.cjs",
-    "test": "node tests/security_runtime.cjs && node tests/integration_runtime.cjs && node tests/deployment_runtime.cjs",
+    "test": "node tests/security_runtime.cjs && node tests/integration_runtime.cjs && node tests/interactions_runtime.cjs && node tests/deployment_runtime.cjs",
     "check": "node scripts/check_syntax.cjs"
   }
 }

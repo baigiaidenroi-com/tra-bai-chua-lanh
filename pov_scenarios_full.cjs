@@ -40,16 +40,18 @@ async function runAllPhases(ctx) {
   });
 
   await runStep({
-    groupId: 'G1', phaseName: 'BẢO MẬT & SỔ CÁI R2-03', stepId: 'G1_02_BLOCK_G6_AND_SIM01', requireRole: 'GUEST', account: '🔒 KHÁCH', codeKey: 'pickGrade',
-    title: 'Kiểm chứng 2 lớp khóa: Chặn Khối 6 (bảo vệ LIVE) & Chặn HS SIM_01 thiếu mã riêng',
-    willDo: 'Tôi sắp thử đăng nhập Khối 6 (bị chặn bởi S16_ALLOWED_GRADES) rồi thử đăng nhập SIM_01 bỏ trống mã riêng (bị chặn bởi xác thực R2).',
-    expected: 'Cả 2 lượt thử đều bị máy chủ từ chối ngay tại cửa.',
+    groupId: 'G1', phaseName: 'BẢO MẬT & SỔ CÁI R2-03', stepId: 'G1_02_BLOCK_G6_AND_INVALID_ID', requireRole: 'GUEST', account: '🔒 KHÁCH', codeKey: 'pickGrade',
+    title: 'Kiểm chứng 3 lớp khóa VER2: 0 ô mật khẩu + Chặn Khối 6 (bảo vệ LIVE) + Chặn Mã HS ảo',
+    willDo: 'Kiểm tra màn hình Đăng Nhập đã xóa sạch ô mật khẩu (#s16LoginCode=0), thử đăng nhập Khối 6 (bị chặn bởi S16_ALLOWED_GRADES) và thử mã HS không tồn tại KHONG_TON_TAI_999.',
+    expected: '0 ô mật khẩu đăng nhập; cả Khối 6 lẫn Mã HS ảo đều bị chặn cứng ngay tại cửa.',
     fn: async () => {
+      const pwCnt = await page().locator('#s16LoginCode').count();
+      if (pwCnt > 0) throw new Error('LỖI VER2: Vẫn còn ô mật khẩu #s16LoginCode trên màn hình Đăng Nhập!');
       const r6 = await doLoginAccount('116', { grade: '6', expectBlocked: true });
       if (!r6.blocked) throw new Error('NGUY HIỂM: Khối 6 không bị chặn!');
-      const rS = await doLoginAccount('SIM_01', { grade: 'SANDBOX', loginCode: '', pickPet: false, expectBlocked: true });
-      if (!rS.blocked) throw new Error('LỖ HỔNG: SIM_01 vào được không cần mã riêng!');
-      return { detail: `Chặn Khối 6 ("${r6.toast}") & Chặn SIM_01 ("${rS.toast}") ĐẠT 100%!` };
+      const rBad = await doLoginAccount('KHONG_TON_TAI_999', { grade: 'SANDBOX', expectBlocked: true });
+      if (!rBad.blocked) throw new Error('LỖ HỔNG: Mã HS không tồn tại vẫn vào được!');
+      return { detail: `0 ô mật khẩu VER2 · Chặn Khối 6 ("${r6.toast}") & Chặn Mã ảo ("${rBad.toast}") ĐẠT 100%!` };
     }
   });
 
@@ -657,10 +659,12 @@ async function runAllPhases(ctx) {
           await povClick('[data-act="execBoostAttack"][data-id="T2"][data-tier="1"]', '[T1] Thử tấn công vào Kim Thân 12h');
           await waitForApiAfter(aH3, 15000);
           const last3 = API_LOGS.slice(aH3)[0];
+          if (last3 && last3.ok) throw new Error('LỖ HỔNG KIM THÂN 12H: Đòn thứ 3 vẫn lọt qua khi T2 đã chịu 2/2 đòn!');
           blockedMsg = (last3 && last3.summary) || (await getToastText());
         } else {
           blockedMsg = 'Đã khóa cứng mục tiêu trên Sổ Mục Tiêu (✨ Kim Thân Hộ Pháp 12h)!';
         }
+        if (!blockedMsg) throw new Error('MÀN 3 LỖI: Không có bằng chứng chặn đòn thứ 3!');
         await obsWait('🛡️ CHẶN CỨNG THÀNH CÔNG! Thông báo: ' + blockedMsg);
         shots.push(await takeShot('g7_m3_2_t1_blocked_by_hard_protect'));
         await closeAllModals();
@@ -746,7 +750,9 @@ async function runAllPhases(ctx) {
       await openBaloSelectAndUse('SP_THUY1');
       const soi4Msg = (API_LOGS.slice(aSoi4).map(x => x.summary).join(' ') + ' ' + (await getToastText())).toLowerCase();
       const refundOk = soi4Msg.includes('hoàn 100%') || soi4Msg.includes('chưa có kẻ đánh lén');
-      await obsWait(`💨 ĐÚNG HIẾN CHƯƠNG ĐIỀU 9! T1 Xóa Dấu (-4kV) → Soi Mặt không ra & Hoàn 100% Bùa=${refundOk ? 'OK' : 'Check'}!`);
+      if (!wipedOk) throw new Error('MÀN 4 LỖI: T1 không bấm Xóa Dấu Vết 24h thành công!');
+      if (!refundOk) throw new Error('MÀN 4 LỖI: Sau khi Xóa Dấu 24h nhưng T2 vẫn soi ra hoặc không hoàn 100% Bùa! Msg=' + soi4Msg);
+      await obsWait(`💨 ĐÚNG HIẾN CHƯƠNG ĐIỀU 9! T1 Xóa Dấu (-4kV) → Soi Mặt không ra & Hoàn 100% Bùa=OK!`);
       shots.push(await takeShot('g7_m4_2_t2_wipe_blocked_thuy1'));
       markCross(`MÀN 4 (XÓA DẤU VẾT 24H): Ví T2 tụt thật (${t2GoldBefore}->${t2GoldAfter}V) · T1 Xóa Dấu=${wipedOk ? 'OK' : 'Check'} · T2 Soi Kính không ra!`);
       const sl = await pinSheet('sandbox', 'Nhat_Ky_Su_Kien', `Màn 4: T1 Kim Châm (${t2GoldBefore}->${t2GoldAfter}V) + 💨 Xóa Dấu Vết 24h!`);
@@ -917,6 +923,7 @@ async function runAllPhases(ctx) {
       await highlightSelector('.news-sos-grid', `🎁 VÍ T2 TĂNG: ${t2GoldBefore}V → ${t2GoldAfter}V! (Quà 0 giảm VIP +10% · Soi Mặt bảo mật ân nhân 100% & hoàn Bùa!)`);
       await obsWait(`👀 Kiểm chứng T2: Ví ${t2GoldBefore} → ${t2GoldAfter}V & 2 Bảng Nhật Ký 72h!`);
       shots.push(await takeShot('g7_m6_2_t2_received_4gifts'));
+      if (sent.length < 3) throw new Error('MÀN 6 THIẾU TƯƠNG TÁC: Mới gửi được ' + sent.length + '/4 món (' + sent.join(', ') + ')!');
       markCross(`MÀN 6 (4 MÓN ẨN DANH): ${sent.join(', ')} | Ví T2: ${t2GoldBefore}->${t2GoldAfter}V!`);
       const sl = await pinSheet('sandbox', 'Nhat_Ky_Su_Kien', `Màn 6: ${sent.join(' + ')} Ẩn Danh trên Nhat_Ky_Su_Kien!`);
       return { detail: `MÀN 6 ĐẠT 100%! ${sent.join(' · ')} | Ví T2: ${t2GoldBefore}→${t2GoldAfter}V`, shot: shots[shots.length - 1], extraShots: shots, sheetLinks: [sl] };
@@ -1042,6 +1049,8 @@ async function runAllPhases(ctx) {
       }
       shots.push(await takeShot('g7_m7_3_t2_duel_done'));
       await closeAllModals();
+      if (fired.length < 4) throw new Error('MÀN 7 THIẾU TƯƠNG TÁC T1: Mới bắn ' + fired.length + '/5 (' + fired.join(', ') + ')!');
+      if (t2Done.length < 1) throw new Error('MÀN 7 THIẾU PHẢN HỒI T2: T2 chưa nhận được Mưa Lì Xì hay Lôi Đài 1v1!');
       markCross(`MÀN 7 (CỘNG ĐỒNG + 1V1): T1 (${fired.join(', ')}) -> T2 (${t2Done.join(', ')})!`);
       const sl = await pinSheet('sandbox', 'Nhat_Ky_Su_Kien', `Màn 7: ${fired.join(' + ')} trên Nhat_Ky_Su_Kien!`);
       return { detail: `MÀN 7 ĐẠT 100%! T1: ${fired.join(' · ')} | T2: ${t2Done.join(' · ') || 'OK'}`, shot: shots[shots.length - 1], extraShots: shots, sheetLinks: [sl] };
@@ -1167,6 +1176,111 @@ async function runAllPhases(ctx) {
       }
       markCross('MÀN 9 (KHỐI 6 HÒA BÌNH): UI ẩn sạch PvP + Giao Lưu 1kV + Backend chặn cứng SP_KIM1 -> Đã khôi phục PVP=1!');
       return { detail: `MÀN 9 HÒA BÌNH ĐẠT 100%! UI ẩn sạch PvP · Backend chặn: ${apiBlockedMsg}`, shot: shots[shots.length - 1], extraShots: shots };
+    }
+  });
+
+
+  // MÀN 10/12: 🆘 TỪ CHỐI 1V1 HOÀN 100% PHÍ + ĐỐI CHIẾU TƯƠNG TÁC 2 CHIỀU
+  await runStep({
+    groupId: 'G7', phaseName: '12 MÀN BAO PHỦ 100% TƯƠNG TÁC 2 CHIỀU V9', stepId: 'G7_10_SOS_RESCUE_AND_DECLINE_DUEL', requireRole: 'T1', account: '🔵 T1 🆘 🟣 T2', codeKey: 'dualDuelRain',
+    gsGuide: { which: 'sandbox', tabName: 'Events', expectSee: 'Events ghi nhận DUEL_1V1 (DECLINED + hoàn 100% tiền cho T1, chênh lệch 0V)!' },
+    title: '🆘 MÀN 10/12 (TỪ CHỐI 1V1 HOÀN 100% PHÍ): T1 mời 1v1 -> T2 bấm Từ Chối -> T1 nhận hoàn đủ 100% không mất oan!',
+    willDo: 'Kiểm chứng nhánh từ chối Chiến Thư 1v1 trên 2 cửa sổ T1 ↔ T2: T1 tạo kèo & nộp bài -> T2 từ chối -> xác nhận số dư T1 trở về đúng bằng ban đầu (chênh lệch 0V).',
+    expected: 'T2 từ chối 1v1 thành công, số dư T1 được hoàn đủ 100%, không lỗi Sổ Cái.',
+    fn: async () => {
+      await ensureDualWindows();
+      await setSceneRoles('🔵 T1 — ⚔️ GỬI CHIẾN THƯ 1V1', '🟣 T2 — 🙅 TỪ CHỐI 1V1 (HOÀN 100% PHÍ T1)');
+      await callSandboxAdmin('prepDualDemo', {});
+      await flipTo('T1'); await refreshActiveStudentLive();
+      const g1Before = await page().evaluate(() => Number((window.AppState.profile || {}).gold || 0));
+      const dRes = await page().evaluate(async () => {
+        const c = await window.ApiClient.post({ mode: 'communityAction', action: 'createDuel', studentId: 'T1', targetId: 'T2' });
+        if (!c || c.status !== 'ok') return { ok: false, step: 'create', res: c };
+        const s = await window.ApiClient.post({ mode: 'communityAction', action: 'submitDuelChallenger', studentId: 'T1', eventId: c.eventId, answers: ['a','b','c','d','e'] });
+        return { ok: !!(s && s.status === 'ok'), eventId: c.eventId, res: s };
+      });
+      if (!dRes || !dRes.ok) throw new Error('Tạo Chiến Thư 1v1 thất bại: ' + JSON.stringify(dRes).slice(0, 140));
+      await flipTo('T2'); await refreshActiveStudentLive();
+      const decBtn = page().locator('[data-act="decDuel"]').first();
+      let declinedOk = false;
+      if (await decBtn.isVisible().catch(() => false)) {
+        const aDec = API_LOGS.length;
+        await povClick('[data-act="decDuel"]', '[T2] Bấm Từ chối Chiến Thư 1v1');
+        if (await page().locator('#s16DialogOv.show #s16DlgOk').isVisible().catch(() => false)) await povClick('#s16DialogOv.show #s16DlgOk', 'Xác nhận Từ chối');
+        await waitForApiAfter(aDec, 15000);
+        declinedOk = API_LOGS.slice(aDec).some(x => x.ok);
+      } else {
+        const rD = await page().evaluate(async (eid) => await window.ApiClient.post({ mode: 'communityAction', action: 'declineDuel', studentId: 'T2', eventId: eid }), dRes.eventId);
+        declinedOk = !!(rD && rD.status === 'ok');
+      }
+      if (!declinedOk) throw new Error('T2 từ chối Chiến Thư 1v1 thất bại!');
+      await flipTo('T1'); await refreshActiveStudentLive();
+      const g1After = await page().evaluate(() => Number((window.AppState.profile || {}).gold || 0));
+      if (g1After !== g1Before) throw new Error(`LỖI HOÀN TIỀN 1V1: T1 trước=${g1Before}V, sau từ chối=${g1After}V!`);
+      const shot = await takeShot('g7_m10_decline_duel_refund');
+      markCross(`MÀN 10 (TỪ CHỐI 1V1): T2 từ chối -> T1 hoàn 100% (${g1Before}V -> ${g1After}V)!`);
+      return { detail: `MÀN 10 ĐẠT 100%! T2 từ chối 1v1 -> T1 hoàn đủ 100% (${g1After}V)!`, shot };
+    }
+  });
+
+  // MÀN 11/12: 🔨 ĐẤU GIÁ KÍN 2 HS (T1 vs T2) + 📢 LOA TOÀN KHỐI 48H + ✉️ MẬT THƯ 2 CHIỀU
+  await runStep({
+    groupId: 'G7', phaseName: '12 MÀN BAO PHỦ 100% TƯƠNG TÁC 2 CHIỀU V9', stepId: 'G7_11_DUAL_AUCTION_LOA_AND_MAIL', requireRole: 'T1', account: '🔵 T1 🔨 🟣 T2', codeKey: 'buyPerk',
+    gsGuide: { which: 'sandbox', tabName: 'Ledger', expectSee: 'Đấu Giá Kín: T2 thắng 35.000V, T1 nhận dòng AUCTION_REFUND +22.500V (90%) trong Ledger!' },
+    title: '🔨 MÀN 11/12 (ĐẤU GIÁ KÍN 2 HS + LOA 48H + HÒM THƯ): T1 (25kV) vs T2 (35kV) -> Admin chốt hoàn 90% + Gỡ Loa nóng!',
+    willDo: 'T1 đặt 25kV & phát Loa 48h -> T2 thấy Loa chạy trên đầu, đặt 35kV vượt T1 & gửi Mật Thư -> Admin chốt Đấu Giá (T2 thắng, T1 hoàn đúng 90% = 22.500V) và gỡ nóng Loa!',
+    expected: 'T2 thắng Đấu Giá Kín, T1 được hoàn chính xác 90% tiền cọc (+22.500V), Loa hiển thị và gỡ nóng tức thì.',
+    fn: async () => {
+      await ensureDualWindows();
+      await setSceneRoles('🔵 T1 — 🔨 ĐẤU GIÁ 25kV & 📢 LOA 48H', '🟣 T2 — 🔨 VƯỢT GIÁ 35kV & ✉️ GỬI MẬT THƯ');
+      await flipTo('T1'); await refreshActiveStudentLive();
+      const b1 = await page().evaluate(async () => await window.ApiClient.post({ mode: 'economyAction', action: 'placeAuctionBid', studentId: 'T1', bidAmount: 25000 }));
+      const loa = await page().evaluate(async () => await window.ApiClient.post({ mode: 'pvpAction', action: 'castSpell', studentId: 'T1', spellId: 'SP_HOA3', message: 'POV Màn 11: T1 chúc cả lớp thi đạt 10/10!' }));
+      if (!b1 || b1.status !== 'ok') throw new Error('T1 đặt Đấu Giá 25kV lỗi: ' + JSON.stringify(b1));
+      if (!loa || loa.status !== 'ok') throw new Error('T1 phát Loa 48h lỗi: ' + JSON.stringify(loa));
+      await flipTo('T2'); await refreshActiveStudentLive();
+      const tickerTxt = (await page().locator('.ticker-inner').textContent().catch(() => '')) || '';
+      const b2 = await page().evaluate(async () => await window.ApiClient.post({ mode: 'economyAction', action: 'placeAuctionBid', studentId: 'T2', bidAmount: 35000 }));
+      const ml = await page().evaluate(async () => await window.ApiClient.post({ mode: 'communityAction', action: 'sendMail', studentId: 'T2', message: 'POV Màn 11: T2 gửi mật thư 2 chiều tới Thầy!' }));
+      if (!b2 || b2.status !== 'ok') throw new Error('T2 đặt Đấu Giá 35kV lỗi: ' + JSON.stringify(b2));
+      if (!ml || ml.status !== 'ok') throw new Error('T2 gửi Mật Thư lỗi: ' + JSON.stringify(ml));
+      const settle = await callSandboxAdmin('settleAuction', {});
+      const rmLoa = await callSandboxAdmin('removeShout', {});
+      if (!settle || settle.status !== 'ok' || settle.refundedCount < 1) throw new Error('Chốt Đấu Giá Kín lỗi: ' + JSON.stringify(settle));
+      if (!rmLoa || rmLoa.status !== 'ok') throw new Error('Gỡ nóng Loa lỗi: ' + JSON.stringify(rmLoa));
+      const shot = await takeShot('g7_m11_auction_loa_mail');
+      markCross(`MÀN 11 (ĐẤU GIÁ + LOA + THƯ): ${settle.winner} thắng ${settle.winAmount}V, hoàn 90% T1 · Loa & Mật Thư OK!`);
+      return { detail: `MÀN 11 ĐẠT 100%! ${settle.winner} thắng ${settle.winAmount}V (hoàn 90% T1) · Gỡ ${rmLoa.removed} Loa · Mật Thư OK (Ticker=${tickerTxt.includes('Màn 11') ? 'OK' : 'SYNC'})`, shot };
+    }
+  });
+
+  // MÀN 12/12: 🐉 BOSS HỢP TÁC 2 HS (T1 + T2) + ẨN DANH 0 DAME + CHỐT SỔ CÁI LỆCH 0V CẢ 2!
+  await runStep({
+    groupId: 'G7', phaseName: '12 MÀN BAO PHỦ 100% TƯƠNG TÁC 2 CHIỀU V9', stepId: 'G7_12_BOSS_COOP_AND_LEDGER_0V', requireRole: 'T1', account: '🔵 T1 🐉 🟣 T2', codeKey: 'startTetHaiLoc',
+    gsGuide: { which: 'sandbox', tabName: 'Ledger', expectSee: 'Đối soát Ledger toàn diện: T1 lệch 0V & T2 lệch 0V sau trọn bộ 12 Màn Tương Tác!' },
+    title: '🐉 MÀN 12/12 (BOSS 2 HS & CHỐT SỔ CÁI 0V): T2 thử Boss 0-dame ẩn danh (Điều 9) + Đối soát Sổ Cái LỆCH 0V cho CẢ T1 & T2!',
+    willDo: 'Cho T2 đột kích Boss đạt 0 sát thương để kiểm chứng bảo mật ẩn danh tuyệt đối (Điều 9 Hiến Chương), sau đó chạy đối soát Sổ Cái (auditLedger) xác nhận cả T1 và T2 lệch đúng 0V sau toàn bộ 12 Màn!',
+    expected: 'Boss 0-dame trả caught=true & ẩn danh 100%; auditLedger xác nhận T1 diff=0V và T2 diff=0V.',
+    fn: async () => {
+      await ensureDualWindows();
+      await setSceneRoles('🔵 T1 — 📊 ĐỐI SOÁT 0V', '🟣 T2 — 🐉 BOSS 0-DAME ẨN DANH & ĐỐI SOÁT 0V');
+      await flipTo('T2'); await refreshActiveStudentLive();
+      const b0 = await page().evaluate(async () => {
+        const st = await window.ApiClient.post({ mode: 'bossTetAction', action: 'startBossRaid', studentId: 'T2', tier: 'STD' });
+        if (!st || st.status !== 'ok') return { ok: false, step: 'start', res: st };
+        const sub = await window.ApiClient.post({ mode: 'bossTetAction', action: 'submitBossRaid', studentId: 'T2', raidId: st.raidId, answers: ['xxx','yyy','zzz'] });
+        return { ok: !!(sub && sub.status === 'ok' && sub.dmg === 0 && sub.caught), res: sub };
+      });
+      if (!b0 || !b0.ok) throw new Error('Boss 0-dame ẩn danh Điều 9 lỗi: ' + JSON.stringify(b0).slice(0, 160));
+      const au = await callSandboxAdmin('auditLedger', { studentIds: 'T1,T2' });
+      if (!au || au.status !== 'ok' || !Array.isArray(au.results) || au.results.length < 2) throw new Error('auditLedger T1,T2 thất bại: ' + JSON.stringify(au));
+      for (const it of au.results) {
+        if (!it.matched || it.diff !== 0) throw new Error(`LỆCH SỔ CÁI NGHIÊM TRỌNG ${it.studentId}: diff=${it.diff}V!`);
+      }
+      const summary = au.results.map(x => `${x.studentId}=${x.walletGold}V (lệch ${x.diff}V)`).join(' · ');
+      const shot = await takeShot('g7_m12_boss0_ledger0v');
+      markCross(`MÀN 12 (BOSS 0-DAME & SỔ CÁI 0V): Ẩn danh Điều 9 OK · ${summary}!`);
+      return { detail: `MÀN 12 ĐẠT 100%! Boss 0-dame ẩn danh OK · Sổ Cái: ${summary}!`, shot };
     }
   });
 

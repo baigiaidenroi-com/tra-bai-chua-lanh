@@ -3,7 +3,7 @@ var S16Operations = (function () {
   function canonical(value) {
     if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
     if (value && typeof value === 'object') return '{' + Object.keys(value).sort().filter(function (k) {
-      return !/^(adminToken|studentToken|parentToken|loginCode|password|pin|_t|_request|requestId|txId)$/.test(k);
+      return !/^(adminToken|studentToken|parentToken|password|pin|_t|_request|requestId|txId)$/.test(k);
     }).map(function (k) { return JSON.stringify(k) + ':' + canonical(value[k]); }).join(',') + '}';
     return JSON.stringify(value);
   }

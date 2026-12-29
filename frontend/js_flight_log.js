@@ -47,7 +47,7 @@ var S16FlightLog = (function () {
     else {
       try {
         s = JSON.stringify(val, function (k, v) {
-          if (/pass|pin|token|apikey|secret|auth|loginCode/i.test(k)) return '[MASKED]';
+          if (/pass|pin|token|apikey|secret|auth/i.test(k)) return '[MASKED]';
           if (k === 'imageBase64' || k === 'data' || k === 'preview') return typeof v === 'string' && v.length > 80 ? ('[BASE64:' + v.length + 'ch]') : v;
           if (k === 'images' && Array.isArray(v)) return '[IMAGES:' + v.length + ']';
           if (k === 'html' && typeof v === 'string' && v.length > 120) return '[HTML:' + v.length + 'ch]';
@@ -136,7 +136,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'V16.15.9-AUDIT-R1',
+      clientVersion: cfg.CLIENT_VERSION || 'VER2',
       device: getDeviceTag_(),
       errors: snap
     };

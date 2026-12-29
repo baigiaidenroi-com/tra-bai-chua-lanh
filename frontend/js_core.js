@@ -7,8 +7,8 @@
 var S16_CONFIG = {
   API_URL: '__MASTER_EXEC_URL__',
   ENV_MODE: '__ENV_MODE__',
-  CLIENT_VERSION: 'V16.15.10-AUDIT-R2',
-  BUILD_ID: 'BLD-20261226-S16-AUDIT-R2'
+  CLIENT_VERSION: 'VER2',
+  BUILD_ID: 'BLD-20261229-S16-VER2'
 };
 var PETS_S16 = [
   { icon: '🧲', img: 'pet_01', name: 'Người Sắt Chạy Deadline' }, { icon: '🕷️', img: 'pet_02', name: 'Nhện Nhọ Quên Máy Tính' },
@@ -278,7 +278,7 @@ function toggleLiteMode() {
 }
 var DraftExamStore = {
   key: function () { return 's16_draft_v2_' + AppState.grade + '_' + AppState.studentId; },
-  save: function (payload) { var clean = Object.assign({}, payload); ['adminToken','studentToken','parentToken','password','pin','loginCode'].forEach(function(k){ delete clean[k]; }); S16Local.setItem(this.key(), JSON.stringify({ version: 2, expires: Date.now() + 7200000, payload: clean })); },
+  save: function (payload) { var clean = Object.assign({}, payload); ['adminToken','studentToken','parentToken','password','pin'].forEach(function(k){ delete clean[k]; }); S16Local.setItem(this.key(), JSON.stringify({ version: 2, expires: Date.now() + 7200000, payload: clean })); },
   load: function () { try { var x = JSON.parse(S16Local.getItem(this.key()) || 'null'); return x && x.version === 2 && x.expires > Date.now() && x.payload && x.payload.assessmentId ? x.payload : null; } catch (e) { return null; } },
   clear: function () { S16Local.removeItem(this.key()); }
 };

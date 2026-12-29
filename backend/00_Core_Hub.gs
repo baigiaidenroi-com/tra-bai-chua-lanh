@@ -1,8 +1,8 @@
 // FILE: 00_Core_Hub.gs | S16 V11.1-FINAL (COL_MAP, Mutex, Vault, SecLabels, Auth)
 var S16_META = {
   appName: 'TRẢ BÀI CHỮA LÀNH S16 (EdTech Master - Mr. Tiến)',
-  buildId: 'BLD-20261226-S16-AUDIT-R2',
-  clientVersion: 'V16.15.10-AUDIT-R2',
+  buildId: 'BLD-20261229-S16-VER2',
+  clientVersion: 'VER2',
   tz: 'Asia/Ho_Chi_Minh',
   rootFolderName: 'app TRA BAI NEW 2k7',
   vaultFolderName: '04_DRIVE_JSON_VAULT',
@@ -41,7 +41,7 @@ function onOpen() {
     .addItem('9. Gắn Bảng Chú Thích Full (Tab + Note Cột) Cho 5 Kho', 'installAllSheetGuidesUI')
     .addItem('10. 🎨 Chuẩn Hóa & Làm Đẹp Bảng 5 Kho (1-Click)', 'beautifyAll5GradesUI')
     .addItem('11. 🧹 Dọn Sạch File Cũ Trùng Trong 02_DATA_LIVE_HK2', 'purgeOldLiveDuplicatesUI')
-    .addItem('12. Cấp mã riêng học sinh / phụ huynh', 's16AuditIssueCodesUI')
+    .addItem('12. Cấp mã PIN phụ huynh (Thi L1)', 's16AuditIssueCodesUI')
     .addItem('13. Kiểm tra cấu hình bản Audit', 's16AuditReadinessUI')
     .addToUi();
 }
@@ -335,7 +335,7 @@ var CoreHub = (function () {
     out = out.replace(new RegExp('gh' + '[pousr]_[0-9A-Za-z]{15,}', 'g'), '[DA_CHE_TOKEN]');
     out = out.replace(new RegExp('sk' + '-[0-9A-Za-z]{15,}', 'g'), '[DA_CHE_SECRET]');
     out = out.replace(new RegExp('github' + '_pat_[0-9A-Za-z_]{20,}', 'g'), '[DA_CHE_TOKEN]');
-    out = out.replace(/((?:adminToken|studentToken|parentToken|loginCode|password|pin)\s*[:=]\s*)[^\s,}]+/gi, '$1[DA_CHE]');
+    out = out.replace(/((?:adminToken|studentToken|parentToken|password|pin)\s*[:=]\s*)[^\s,}]+/gi, '$1[DA_CHE]');
     return out;
   }
   var SHEET_NAMES = {

@@ -388,6 +388,7 @@ document.addEventListener('focusin', function (ev) {
 document.addEventListener('keydown', function (ev) {
   if (ev.key !== 'Enter') return;
   var tg = ev.target;
+  if (tg && tg.id === 's16LoginId') { ev.preventDefault(); if (typeof performLogin === 'function') performLogin(); return; }
   if (tg && tg.id === 's16TetAns') { ev.preventDefault(); var bT = document.querySelector('[data-act="submitTetHaiLoc"]'); if (bT && !bT.disabled) bT.click(); return; }
   if (AppState.screen === 'exam' && AppState.activeVKInput) { ev.preventDefault(); checkExamAnswer(false); }
 });

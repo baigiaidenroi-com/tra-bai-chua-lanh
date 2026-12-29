@@ -29,8 +29,8 @@ def main() -> int:
     # T3: Compiled sandbox.html (SANDBOX) & index.html (LIVE) parity + synced V16.14.3-STRICT version
     sb = open(os.path.join(BASE, "sandbox.html"), encoding="utf-8").read()
     lv = open(os.path.join(BASE, "index.html"), encoding="utf-8").read()
-    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'V16.15.10-AUDIT-R2'" in sb, "T3 sandbox.html invalid ENV/Version"
-    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'V16.15.10-AUDIT-R2'" in lv, "T3 index.html invalid ENV/Version"
+    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'VER2'" in sb, "T3 sandbox.html invalid ENV/Version"
+    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'VER2'" in lv, "T3 index.html invalid ENV/Version"
     assert "ENV_MODE: 'SANDBOX'" not in lv, "T3 index.html leaked SANDBOX mode!"
 
     # T4: Simulate promoteSandboxToLive_ JS regex on real sandbox.html -> MUST convert to LIVE!
@@ -382,9 +382,20 @@ def main() -> int:
     bm_k = set(json.loads(open(os.path.join(BASE, "BUILD_MANIFEST.json"), encoding="utf-8").read()).keys())
     df_k = set(json.loads(open(os.path.join(BASE, "DEPLOY_FILES.json"), encoding="utf-8").read()))
     assert bm_k.issubset(df_k), f"T55 BUILD_MANIFEST files missing from DEPLOY_FILES.json: {sorted(bm_k - df_k)}"
+    b00a = open(os.path.join(BASE, "backend/00A_Audit_Security.gs"), encoding="utf-8").read()
+    assert "s16LoginCode" not in jad and "s16LoginCode" not in sb and "loginCode" not in jad, "T55 Login password input still present!"
+    assert "loginCode" not in b00a and "idOnly: true" in b00a, "T55 Backend ID-only login missing!"
     for req_1c in ("0_GOM_CODE_GUI_AI.bat", "1_CAI_DAT_LAN_DAU.bat", "2_CAP_NHAT_1_CLICK.bat", "3_KHOI_PHUC_BACKUP.bat", "HUONG_DAN_1_CLICK_S16_FINAL.txt"):
         assert os.path.isfile(os.path.join(BASE, req_1c)), f"T55 missing 1-click file: {req_1c}"
-    print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 2 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 0 DUPLICATES | 55/55 Static Regression Groups PASS (not runtime)!")
+    # T56: Full Mutual-Interaction Test Matrix (Offline 16 groups + Tier1 16 API + POV 12 Dual-Window Scenes)
+    ir_cjs = open(os.path.join(BASE, "tests/interactions_runtime.cjs"), encoding="utf-8").read()
+    t1_cjs = open(os.path.join(BASE, "scripts/tier1_interactions_api.cjs"), encoding="utf-8").read()
+    pv_cjs = open(os.path.join(BASE, "pov_scenarios_full.cjs"), encoding="utf-8").read()
+    assert "INT-16:" in ir_cjs and "assertZeroDrift" in ir_cjs, "T56 offline interactions_runtime.cjs incomplete!"
+    assert "T1-16:" in t1_cjs and "runTier1Matrix" in t1_cjs, "T56 tier1_interactions_api.cjs incomplete!"
+    assert "G7_10_SOS_RESCUE_AND_DECLINE_DUEL" in pv_cjs and "G7_11_DUAL_AUCTION_LOA_AND_MAIL" in pv_cjs and "G7_12_BOSS_COOP_AND_LEDGER_0V" in pv_cjs, "T56 POV 12 scenes missing!"
+    assert "G1_02_BLOCK_G6_AND_INVALID_ID" in pv_cjs, "T56 POV G1_02 VER2 ID-only fix missing!"
+    print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 2 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 0 DUPLICATES | 56/56 Static Regression Groups PASS (not runtime)!")
     return 0
 
 

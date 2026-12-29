@@ -38,7 +38,7 @@ try:
                 page.screenshot(path=str(OUT/(name+'_login.png')),full_page=True)
                 page.locator('[data-act="pickGrade"][data-val="SANDBOX"]').click()
                 page.locator('[data-act="pickPet"]').first.click()
-                page.locator('#s16LoginId').fill('HS01');page.locator('#s16LoginCode').fill('StudentCode-01');page.locator('#s16BtnLogin').click()
+                page.locator('#s16LoginId').fill('HS01');page.locator('#s16BtnLogin').click()
                 page.wait_for_function("AppState.screen==='dashboard'",timeout=12000)
                 page.screenshot(path=str(OUT/(name+'_dashboard.png')),full_page=True)
                 assert page.evaluate('!!AppState.studentToken')

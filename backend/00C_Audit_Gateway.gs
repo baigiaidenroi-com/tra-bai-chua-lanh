@@ -33,7 +33,7 @@ var S16Gateway = (function () {
       p.grade = grade; p.studentId = String(p.studentId || '').trim().toUpperCase();
       var isRead = method === 'GET' || p._request === 'GET';
       if (method === 'GET' && publicReads.indexOf(mode) < 0) return { status: 'error', authRequired: true, message: 'API ri\u00eang t\u01b0 ch\u1ec9 nh\u1eadn POST c\u00f3 x\u00e1c th\u1ef1c.' };
-      if (method === 'GET' && (p.adminToken || p.studentToken || p.parentToken || p.password || p.pin || p.loginCode)) throw new Error('Credentials require POST.');
+      if (method === 'GET' && (p.adminToken || p.studentToken || p.parentToken || p.password || p.pin)) throw new Error('Credentials require POST.');
       if (mode === 'ping') return { status: 'ok', buildId: S16_META.buildId, clientVersion: S16_META.clientVersion, epochBoot: CoreHub.getEpochBoot(), serverTime: CoreHub.formatDateVN(new Date(), true) };
       if (mode === 'verifyAdminLogin') return s16RoutePost_(p);
       if (mode === 'logoutSession') { S16Security.revoke(p.studentToken); S16Security.revoke(p.adminToken); S16Security.revoke(p.parentToken); return { status: 'ok' }; }

@@ -290,7 +290,7 @@ var AdminS16 = (function () {
     if (cmd === 'getPinMessage') {
       var sid = String(params.studentId || '').trim().toUpperCase(), f = Ledger.findStudentRow_(CoreHub.getGradeSS(g).getSheetByName('Students'), sid);
       if (!f) return { status: 'error', message: 'Không tìm thấy Mã HS: ' + sid };
-      return { status: 'ok', text: 'Mã đăng nhập và PIN không hiển thị lại. Thầy cấp mã mới tại menu TRẢ BÀI S16, mục 12 trong Google Sheet; gửi riêng cho đúng người nhận.' };
+      return { status: 'ok', text: 'Học sinh đăng nhập thẳng bằng Mã HS (không cần mật khẩu). PIN phụ huynh (Thi L1) không hiển thị lại; thầy cấp mới tại menu TRẢ BÀI S16, mục 12 trong Google Sheet.' };
     }
     return { status: 'error', message: 'Lệnh Admin không hợp lệ: ' + cmd };
   }

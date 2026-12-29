@@ -74,7 +74,7 @@ function runTier0Local() {
     results.push({ tier: 'T0', name: 'Python 3 Local Checks', status: 'WARN', ms: 0, detail: 'May chua cai Python 3 — bo qua script .py.' });
   }
   results.push(runCmdCheck('Node Syntax Check (check_syntax.cjs)', process.execPath, ['scripts/check_syntax.cjs']));
-  for (const tf of ['tests/security_runtime.cjs', 'tests/integration_runtime.cjs', 'tests/deployment_runtime.cjs']) {
+  for (const tf of ['tests/security_runtime.cjs', 'tests/integration_runtime.cjs', 'tests/interactions_runtime.cjs', 'tests/deployment_runtime.cjs']) {
     if (fs.existsSync(path.join(ROOT, tf))) {
       results.push(runCmdCheck(`Node Runtime Test (${tf})`, process.execPath, [tf]));
     }
@@ -137,70 +137,8 @@ async function runTier1Api() {
     return results;
   }
 
-  let adminToken = '', t1Token = '';
-  const runApiCase = async (name, fn) => {
-    const t0 = Date.now();
-    try {
-      const detail = await fn();
-      const ms = Date.now() - t0;
-      logT('PASS', `[TANG 1] ${name} (${ms}ms)`);
-      results.push({ tier: 'T1', name, status: 'PASS', ms, detail: String(detail || 'OK') });
-    } catch (e) {
-      const ms = Date.now() - t0;
-      logT('FAIL', `[TANG 1] ${name}: ${e.message}`);
-      results.push({ tier: 'T1', name, status: 'FAIL', ms, detail: String(e && e.message || e) });
-    }
-  };
-
-  await runApiCase('T1-01: Admin T11 Login (0 mat khau) & Audit Protocol v2', async () => {
-    const r = await postGas(apiUrl, { mode: 'verifyAdminLogin', grade: 'SANDBOX' });
-    if (!r || r.status !== 'ok' || !r.adminToken || r.auditProtocol !== 2) throw new Error('verifyAdminLogin loi: ' + JSON.stringify(r).slice(0, 140));
-    adminToken = r.adminToken;
-    return `auditProtocol=2 · Token OK`;
-  });
-
-  await runApiCase('T1-02: Bao mat R2-02 — Hard-block revealSecret', async () => {
-    const r = await postGas(apiUrl, { mode: 'adminAction', cmd: 'revealSecret', grade: 'SANDBOX', adminToken, key: 'GH_TOKEN' });
-    if (r && r.status === 'ok') throw new Error('LO HONG R2-02: revealSecret van tra status=ok!');
-    return `Chan cung thanh cong: ${(r && r.message) || 'blocked'}`;
-  });
-
-  await runApiCase('T1-03: Student T1 Login (0 mat khau) + livePulse RAM', async () => {
-    const rL = await postGas(apiUrl, { mode: 'loginFast', grade: 'SANDBOX', studentId: 'T1', deviceId: 'AUTO_SILENT_T1' });
-    if (!rL || rL.status !== 'ok' || !rL.studentToken) throw new Error('loginFast T1 loi: ' + JSON.stringify(rL).slice(0, 140));
-    t1Token = rL.studentToken;
-    const tLp = Date.now();
-    const rP = await postGas(apiUrl, { mode: 'livePulse', _request: 'GET', grade: 'SANDBOX', studentId: 'T1', studentToken: t1Token, deviceId: 'AUTO_SILENT_T1' });
-    if (!rP || rP.status !== 'ok' || !rP.live) throw new Error('livePulse loi: ' + JSON.stringify(rP).slice(0, 140));
-    return `livePulse ${Date.now() - tLp}ms · Boss #${rP.live.cycle} (${rP.live.hp}/${rP.live.maxHp} HP) · Pool=${rP.live.pool}V`;
-  });
-
-  await runApiCase('T1-04: getPvpState V9.0 (VaultFee >300kV, Guard 5 Cap, Tycoon, Boss 20k)', async () => {
-    const r = await postGas(apiUrl, { mode: 'getPvpState', _request: 'GET', grade: 'SANDBOX', studentId: 'T1', studentToken: t1Token, deviceId: 'AUTO_SILENT_T1' });
-    if (!r || r.status !== 'ok' || !r.guardState || !r.tycoonState || !r.treasury) throw new Error('Thieu truong V9.0 trong getPvpState!');
-    return `Guard Lv${r.guardState.lv} (+${r.guardState.l1Pct}%) · Tycoon=${r.tycoonState.total}V · Boss=${r.treasury.worldBoss ? r.treasury.worldBoss.maxHp : '?'}HP`;
-  });
-
-  await runApiCase('T1-05: TS10 API (getState T1 + getAdminRadar T11)', async () => {
-    const rS = await postGas(apiUrl, { mode: 'ts10Action', action: 'getState', _request: 'GET', grade: 'SANDBOX', studentId: 'T1', studentToken: t1Token, deviceId: 'AUTO_SILENT_T1' });
-    if (!rS || rS.status !== 'ok' || !Array.isArray(rS.missions) || rS.missions.length !== 3) throw new Error('ts10Action:getState thieu 3 nhiem vu!');
-    const rA = await postGas(apiUrl, { mode: 'ts10Action', cmd: 'getAdminRadar', _request: 'GET', grade: 'SANDBOX', targetGrade: 'SANDBOX', adminToken });
-    if (!rA || rA.status !== 'ok' || !Array.isArray(rA.topicStats) || rA.topicStats.length !== 9) throw new Error('ts10Action:getAdminRadar thieu 9 chuyen de!');
-    return `Countdown=${rS.daysLeft}N · 3 NV thich ung · Admin Radar 9/9 chuyen de (${rA.totalStudents} HS)`;
-  });
-
-  await runApiCase('T1-06: Khoi 6 Hoa Binh API Guard (PVP_ATTACK_ON=0 -> chan SP_KIM1 -> khoi phuc 1)', async () => {
-    try {
-      await postGas(apiUrl, { mode: 'adminAction', cmd: 'saveGradeConfig', grade: 'SANDBOX', adminToken, pvpAttackOn: 0, requestId: 'AS_P0_' + Date.now() });
-      const rBlk = await postGas(apiUrl, { mode: 'pvpAction', action: 'castSpell', grade: 'SANDBOX', studentId: 'T1', studentToken: t1Token, deviceId: 'AUTO_SILENT_T1', spellId: 'SP_KIM1', targetId: 'T2', boostTier: 1, fromBalo: true, requestId: 'AS_ATK_' + Date.now() });
-      if (rBlk && rBlk.status === 'ok') throw new Error('LO HONG: Van phong duoc SP_KIM1 khi PVP_ATTACK_ON=0!');
-      return `Chan cung thanh cong: ${(rBlk && rBlk.message) || 'Blocked'}`;
-    } finally {
-      await postGas(apiUrl, { mode: 'adminAction', cmd: 'saveGradeConfig', grade: 'SANDBOX', adminToken, pvpAttackOn: 1, requestId: 'AS_P1_' + Date.now() }).catch(() => {});
-    }
-  });
-
-  return results;
+  const { runTier1Matrix } = require(path.join(ROOT, 'scripts', 'tier1_interactions_api.cjs'));
+  return await runTier1Matrix({ apiUrl, postGas, logT });
 }
 
 function runTier2SilentUi() {

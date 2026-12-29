@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),path=require('node:path');const root=
 function test(name,fn){try{fn();passed++;console.log('PASS '+name);}catch(e){failed++;console.error('FAIL '+name+'\n'+e.stack);}}
 function setup(){const r=createRuntime(root);r.drive=attachDrive(r);r.c.CoreHub.setAdminPassword('AdminTest-Only-123456');r.c.S16Security.setCodes('SANDBOX','HS01','StudentCode-01','ParentCode-01');r.admin=r.c.CoreHub.verifyAdminPassword('AdminTest-Only-123456').token;return r;}
 function api(r,p){return r.c.S16Gateway.dispatch('POST',Object.assign({grade:'SANDBOX',studentId:'HS01'},p));}
-function login(r){const a=api(r,{mode:'loginFast',_request:'GET',loginCode:'StudentCode-01',deviceId:'DEV_TEST'});assert.equal(a.status,'ok',JSON.stringify(a));assert.ok(a.sync.studentToken);return a.sync.studentToken;}
+function login(r){const a=api(r,{mode:'loginFast',_request:'GET',deviceId:'DEV_TEST'});assert.equal(a.status,'ok',JSON.stringify(a));assert.ok(a.sync.studentToken);return a.sync.studentToken;}
 function parent(r,t){const a=api(r,{mode:'verifyParentPin',studentToken:t,pin:'ParentCode-01'});assert.equal(a.valid,true,JSON.stringify(a));return a.parentToken;}
 function maintenance(r){r.master.getSheetByName('Fleet_Registry').getRange(2,5).setValue('MAINTENANCE');r.c.CoreHub.invalidateFleetCache();}
 test('Integration: real loginFast path issues session and private profile',()=>{const r=setup(),t=login(r);assert.ok(t);assert.equal(api(r,{mode:'getLogsPage',_request:'GET',studentToken:t}).status,'ok');});

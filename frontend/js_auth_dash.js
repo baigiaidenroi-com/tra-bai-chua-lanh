@@ -88,8 +88,7 @@ function renderLoginScreen(root) {
         '<div class="pet-grid">' + petsHtml + '</div>' +
         '<div style="margin:10px 0 14px 0;padding:8px 10px;border:2px dashed #475569;border-radius:9px;text-align:center;font-size:12px;font-weight:800;color:' + (AppState.petName ? '#b91c1c' : '#475569') + ';background:rgba(255,255,255,0.7);">' + (AppState.petName ? ('<div style="display:inline-flex;align-items:center;gap:8px;justify-content:center;">' + (typeof s16ArtImg === 'function' && AppState.petImg ? s16ArtImg(AppState.petImg, 'ev-card-ic', AppState.petName, AppState.petIcon) : escapeHtml(AppState.petIcon)) + '<span>Linh Vệ Sĩ đã chọn: <b>' + escapeHtml(AppState.petName) + '</b></span></div>') : 'Bạn chưa chọn Linh Vệ Sĩ! Hãy nhấp vào 1 chân dung bên trên.') + '</div>' +
         '<div style="border-top:2px dashed #111;padding-top:12px;text-align:center;font-weight:900;font-size:13.5px;color:var(--red);margin-bottom:8px;">3. CĂN CƯỚC TIẾN CUNG!</div>' +
-        '<div class="login-submit-row"><input id="s16LoginId" class="inp" style="text-align:center;text-transform:uppercase;height:50px;font-size:15px;" placeholder="Nhập Mã HS (VD: 91, 92...)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
-        '<input id="s16LoginCode" class="inp" type="password" autocomplete="current-password" placeholder="Mã đăng nhập riêng do thầy cấp" aria-label="Mã đăng nhập học sinh">' +
+        '<div class="login-submit-row" style="grid-template-columns:1fr;"><input id="s16LoginId" class="inp" style="text-align:center;text-transform:uppercase;height:50px;font-size:15px;" placeholder="Nhập Mã HS (VD: 91, 92...)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
         '<button id="s16BtnLogin" class="btn btn-red" style="width:100%;height:50px;font-size:15px;" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button></div>' +
         '<div style="text-align:center;margin-top:10px;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:0.3px;"><span data-act="toggleSbBtn" style="cursor:pointer;" title="Khu vực Giáo viên">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div>' +
       '</div></div>';
@@ -124,7 +123,6 @@ function applyInitPayload_(init, id) {
 }
 async function performLogin() {
   var id = String((document.getElementById('s16LoginId') || {}).value || '').trim().toUpperCase();
-  var loginCode = String((document.getElementById('s16LoginCode') || {}).value || '');
   if (!id) { AppUI.toast('Bước 3: Hãy nhập Mã Học Sinh!'); return; }
   if (!AppState.grade && (id === 'T11' || id === 'T1' || id === 'T2')) AppState.grade = 'SANDBOX';
   if (!AppState.grade) { AppUI.toast('Bước 1: Hãy chọn Khối Lớp trước!'); return; }
@@ -153,9 +151,9 @@ async function performLogin() {
       if (!init || init.status !== 'ok') init = null;
     }
     if (init) {
-      sync = await ApiClient.get('loginSync', { studentId: id, loginCode: loginCode, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', fast: '1' }, 35000);
+      sync = await ApiClient.get('loginSync', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', fast: '1' }, 35000);
     } else {
-      var bun = await ApiClient.get('loginFast', { studentId: id, loginCode: loginCode, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '' }, 35000);
+      var bun = await ApiClient.get('loginFast', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '' }, 35000);
       if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
       if (bun && bun.status === 'maintenance') { AppUI.alert('THÔNG BÁO BẢO TRÌ', bun.message); return; }
       if (!bun || bun.status !== 'ok') { AppUI.toast((bun && bun.message) || 'Đăng nhập thất bại!'); return; }

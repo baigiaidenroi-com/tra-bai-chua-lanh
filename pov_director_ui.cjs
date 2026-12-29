@@ -11,13 +11,13 @@ function escHtml(s) {
 }
 
 const EVENT_GROUPS = [
-  { id: 'G1', label: '🔒 G1. Bảo Mật, Cách Ly & Sổ Cái R2-03', desc: 'Khóa Khối 6 LIVE, chặn HS thiếu mã, Reset T1/T2, trừ âm -100V & set 0V' },
+  { id: 'G1', label: '🔒 G1. Bảo Mật VER2 (0 Mật Khẩu), Cách Ly & Sổ Cái R2-03', desc: '0 ô mật khẩu, khóa Khối 6 LIVE, chặn Mã HS ảo, Reset T1/T2, trừ âm -100V & set 0V' },
   { id: 'G2', label: '📚 G2. Học Tập 4 Môn, Kính Lúp L1 & Sổ Đen (-600V)', desc: 'Flashcard ⚡ BẪY, Ký Ức UK/US, Thi L1 (+700V/câu, Kính Lúp, +45s), Phục Thù (-600V)' },
   { id: 'G3', label: '🏪 G3. Thanh TOP 4 Ô, Hiến Chương 10 Điều & ROI 7N/15N/30N', desc: 'Thanh TOP đúng 4 ô + Popover +N ▼, Hiến Chương 10 điều, Bảng [XEM] ROI 3 mốc' },
   { id: 'G4', label: '🔥 G4. Ghép 3 Siêu Combo V9 & Audit Log', desc: 'Rèn Ấn Thiên Đỉnh, Pháp Đỉnh & Thần Giáp 3N (4/5 Giáp 85% + 2 Phản Đòn +3.740V)' },
   { id: 'G5', label: '🎁 G5. Kho Rương 7 Nấc, Rương VIP 9k/20k & Thiên Cơ', desc: 'Mở Kho Rương 7 nấc giảm dần, Rương Nhiệm Vụ (0 bán tiền), Rương VIP 2/3 & Thiên Cơ' },
   { id: 'G6', label: '🐉 G6. Boss Thế Giới 20.000 HP LIVE & Hái Lộc', desc: 'Bảng Phân Tích Mua Vé Boss A–Z (6k/11k), Đột Kích 20k HP, Sổ Lộc Khố & Hái Lộc' },
-  { id: 'G7', label: '⚔️ G7. TƯƠNG TÁC 2 CHIỀU LIVE (T1 ↔ T2 — 9 MÀN V9 (ĐỦ 100% A–Z)!)', desc: '2 cửa sổ T1 & T2: 3 Tầng Bơm (+0/+2k/+4k), Kim Thân 12h, Xóa Dấu 4k, Thần Giáp 3N, 4 Quà Ẩn Danh, 1v1!' },
+  { id: 'G7', label: '⚔️ G7. TƯƠNG TÁC 2 CHIỀU LIVE (T1 ↔ T2 — 12 MÀN FULL A–Z!)', desc: '12 Màn đủ 100%: 3 Tầng Bơm, Kim Thân 12h, Xóa Dấu, Phản Đòn, 4 Quà Ẩn Danh, 1v1 (Đấu & Từ chối hoàn 100%), Đấu Giá 2 HS, Loa 48h, Mật Thư, Boss 0-dame & Sổ Cái 0V!' },
   { id: 'G8', label: '👑 G8. Admin T11 Full 7 Tab (VNĐ, Hòa Bình, Tab 7 TS10 & Smoke 8)', desc: 'Quy đổi VNĐ 10V=1đ, Hòa Bình Khối 6, Mở Unit 72h, Tab 7 🎯 KHO TS10, Két Sắt R2-02 & Smoke 8' },
   { id: 'G9', label: '🎯 G9. Ôn Thi TS10 TP.HCM 2027, Linh Vệ Sĩ 5 Cấp & livePulse', desc: 'livePulse 0.2s, Luyện Linh Vệ Sĩ, TS10 Countdown 2027, 4 IPA & Reading tô sáng evidence_quote!' }
 ];

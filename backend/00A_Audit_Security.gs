@@ -48,6 +48,7 @@ var S16Security = (function () {
     return token;
   }
   function adminStamp() { return CoreHub.getAdminHash() || 'T11_NO_PASS'; }
+  function studentStamp_(grade, sid) { return 'ID_ONLY_' + grade + '_' + sid; }
   function verifyVaultPassword(password) {
     throttle('VAULT_PW', 15, 600);
     var saved = CoreHub.getAdminHash(), pw = String(password || '').trim();
@@ -60,8 +61,8 @@ var S16Security = (function () {
     var s; try { s = JSON.parse(raw); } catch (e) { return null; }
     if (!s || !s.exp || Date.now() >= s.exp || s.epoch !== CoreHub.getEpochBoot()) return null;
     var saved = s.role === 'admin' ? adminStamp()
-      : (CoreHub.isStealthTestId(s.sid) ? ((s.role === 'parent' ? 'TEST_PARENT_' : 'TEST_BYPASS_') + s.sid)
-        : props().getProperty(credentialKey(s.role === 'parent' ? 'PARENT' : 'LOGIN', s.grade, s.sid)));
+      : (s.role === 'student' ? studentStamp_(s.grade, s.sid)
+        : (CoreHub.isStealthTestId(s.sid) ? ('TEST_PARENT_' + s.sid) : props().getProperty(credentialKey('PARENT', s.grade, s.sid))));
     if (!saved || !equal(saved, s.stamp)) return null;
     return s;
   }
@@ -75,16 +76,10 @@ var S16Security = (function () {
     var sid = String(params.studentId || '').trim().toUpperCase();
     if (isAdmin(params.adminToken)) return { admin: true, sid: sid, token: '' };
     if (sid === 'T11') return { admin: true, sid: 'T11', token: adminLogin('').token };
-    if (CoreHub.isStealthTestId(sid)) {
-      getStudent(grade, sid);
-      return { sid: sid, testBypass: true, token: issue('student', grade, sid, 'TEST_BYPASS_' + sid, 21600, params.deviceId) };
-    }
-    throttle('LOGIN|' + grade + '|' + sid, 12, 600);
+    throttle('LOGIN|' + grade + '|' + sid, 30, 600);
     getStudent(grade, sid);
-    var saved = props().getProperty(credentialKey('LOGIN', grade, sid));
-    var code = String(params.loginCode || '');
-    if (!saved || code.length < 8 || !equal(saved, passwordHash('LOGIN', grade, sid, code))) throw new Error('Sai m\u00e3 \u0111\u0103ng nh\u1eadp ho\u1eb7c th\u1ea7y ch\u01b0a c\u1ea5p m\u00e3 ri\u00eang.');
-    return { sid: sid, token: issue('student', grade, sid, saved, 21600, params.deviceId) };
+    var isTest = CoreHub.isStealthTestId(sid);
+    return { sid: sid, testBypass: isTest, idOnly: true, token: issue('student', grade, sid, studentStamp_(grade, sid), 21600, params.deviceId) };
   }
   function requireStudent(grade, params) {
     var sid = String(params.studentId || '').trim().toUpperCase();
@@ -114,12 +109,11 @@ var S16Security = (function () {
     var s = session(params.parentToken);
     if (!s || s.role !== 'parent' || s.grade !== grade || s.sid !== sid) throw new Error('C\u1ea7n x\u00e1c th\u1ef1c PIN ph\u1ee5 huynh tr\u01b0\u1edbc khi m\u1edf b\u00e0i L1.');
   }
-  function setCodes(grade, sid, loginCode, pinCode) {
+  function setCodes(grade, sid, unusedLogin, pinCode) {
     assertGrade(grade); getStudent(grade, sid);
     var values = {};
-    if (loginCode) { if (loginCode.length < 8) throw new Error('M\u00e3 h\u1ecdc sinh c\u1ea7n t\u1ed1i thi\u1ec3u 8 k\u00fd t\u1ef1.'); values[credentialKey('LOGIN', grade, sid)] = passwordHash('LOGIN', grade, sid, loginCode); }
     if (pinCode) { if (pinCode.length < 6) throw new Error('PIN c\u1ea7n t\u1ed1i thi\u1ec3u 6 k\u00fd t\u1ef1.'); values[credentialKey('PARENT', grade, sid)] = passwordHash('PARENT', grade, sid, pinCode); }
-    props().setProperties(values);
+    if (Object.keys(values).length) props().setProperties(values);
   }
   function revoke(token) { if (token) CacheService.getScriptCache().remove('S16_AUTH_' + digest(token)); }
   function hasCode(kind, grade, sid) { return !!props().getProperty(credentialKey(kind, grade, sid)); }
