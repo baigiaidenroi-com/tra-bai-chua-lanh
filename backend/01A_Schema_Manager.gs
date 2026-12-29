@@ -1,4 +1,4 @@
-// Schema manager split from 01_Schema_And_Ledger.gs; column indexes unchanged.
+// Schema manager split from 01_Schema_And_Ledger.gs; column indexes unchanged (V9.0).
 var SchemaManager = (function () {
   var MASTER_TABS = [
     { name: 'Fleet_Registry', bg: '#0f172a', headers: ['Grade_Code', 'Sheet_ID', 'Sheet_URL', 'Season_ID', 'Status', 'Archive_URL', 'Last_Housekeep', 'Dashboard_Cache_JSON', 'Meta_JSON'] },
@@ -17,15 +17,17 @@ var SchemaManager = (function () {
   ];
 
   var CORE_DEFAULT_RULES = {
-    BASE_GOLD_CORRECT: 200, DAILY_ATTENDANCE: 500, FLASHCARD_REWARD: 1000,
-    EARLY_BIRD_GOLD: 1500, EARLY_BIRD_HOURS: 24, EARLY_BIRD_MIN_SCORE: 8,
-    MULTI_ATTEMPT_1: 1.0, MULTI_ATTEMPT_2: 0.3, MULTI_ATTEMPT_3: 0.1, MAX_DAILY_FARM: 1000,
-    COMBO_MOC_3: 20, COMBO_MOC_5: 50, COMBO_MOC_8: 50, COMBO_MOC_9: 100, COMBO_MOC_10: 300,
+    EXCHANGE_GOLD_PER_1K_VND: 10000,
+    BASE_GOLD_CORRECT: 700, DAILY_ATTENDANCE: 0, FLASHCARD_REWARD: 0,
+    EARLY_BIRD_GOLD: 3000, EARLY_BIRD_HOURS: 24, EARLY_BIRD_MIN_SCORE: 8, PERFECT_L1_BONUS: 2000,
+    MULTI_ATTEMPT_1: 1.0, MULTI_ATTEMPT_2: 0.3, MULTI_ATTEMPT_3: 0.1, MAX_DAILY_FARM: 600,
+    COMBO_MOC_3: 50, COMBO_MOC_5: 100, COMBO_MOC_8: 100, COMBO_MOC_9: 200, COMBO_MOC_10: 600,
     PENALTY_SPAM_SPEED: 1.5, FC_MIN_SEC_PER_CARD: 2.5, FC_SPAM_PENALTY: -1000,
-    PENALTY_LEAVE_TAB_1: 0.5, PENALTY_LEAVE_TAB_3: -300, NEWBIE_LOCK_ON: 1, NEWBIE_LOCK_DAYS: 5,
+    PENALTY_LEAVE_TAB_1: 0.5, PENALTY_LEAVE_TAB_3: -300, NEWBIE_LOCK_ON: 1, NEWBIE_LOCK_DAYS: 3,
     CURFEW_HOUR: 22, LOCK_MARKET_ON_OVERDUE: 1,
-    BLACKBOOK_REWARD_FIX: 150, BLACKBOOK_PENALTY_WRONG: -300,
-    TAX_MIN_WORDS: 5, TAX_PER_WORD_DAY: 50, TAX_MAX_DAYS: 7, TAX_FLOOR_GOLD: 0,
+    BLACKBOOK_REWARD_FIX: 300, BLACKBOOK_PENALTY_WRONG: -600,
+    TAX_MIN_WORDS: 5, TAX_PER_WORD_DAY: 150, TAX_TIER2_WORDS: 10, TAX_TIER2_PER_WORD: 250, TAX_MAX_DAYS: 7, TAX_FLOOR_GOLD: 0,
+    VAULT_FEE_ON: 1, VAULT_FEE_T1_MIN: 300000, VAULT_FEE_T1_PCT: 0.18, VAULT_FEE_T2_MIN: 800000, VAULT_FEE_T2_PCT: 0.45,
     HEAL_NO_LOSS_ON: 1, HEAL_NO_LOSS_BELOW: 0, AMNESTY_ON: 1, AMNESTY_TRIGGER_GOLD: -500,
     AMNESTY_BONUS_GOLD: 500, AMNESTY_COOLDOWN_DAYS: 30, PHAO_TRIGGER_GOLD: 300, REVENGE_DAILY_LIMIT: 1
   };
@@ -87,14 +89,16 @@ var SchemaManager = (function () {
     var cfgSh = gradeSS.getSheetByName('Config_LichHoc');
     if (cfgSh.getLastRow() < 2) {
       var todayStr = CoreHub.formatDateVN(CoreHub.nowVN(), false);
+      var gStr = String(gradeCode || 'SANDBOX').trim().toUpperCase();
       var cfgRows = [
-        ['GRADE_CODE', String(gradeCode || 'SANDBOX')],
+        ['GRADE_CODE', gStr],
         ['SEASON_ID', String(seasonId || 'HK2_2026')],
         ['SEMESTER_START_UNIT', 7],
         ['MAX_UNIT', 8],
         ['REPORT_TARGET_UNIT', 7],
         ['REPORT_START_DATE', todayStr],
         ['UNIT1_START', todayStr],
+        ['PVP_ATTACK_ON', gStr === '6' ? 0 : 1],
         ['VOCAB_VERSION', 'V16_1'],
         ['BAO_BAI_TEXT', 'Lịch báo bài HK2 sẽ được Thái Phó cập nhật tại đây.'],
         ['NOTE_MANUAL', ''],
@@ -146,8 +150,17 @@ var SchemaManager = (function () {
       var vals = sh.getDataRange().getValues(), R = COL_MAP.RULES;
       for (var i = 1; i < vals.length; i++) {
         var k = String(vals[i][R.ID] || '').trim();
-        var v = parseFloat(vals[i][R.VALUE]);
-        if (k && !isNaN(v)) out[k] = v;
+        var tp = String(vals[i][R.TYPE] || 'num').trim().toLowerCase();
+        if (!k) continue;
+        if (tp === 'str' || tp === 'text') {
+          var sv = (Object.prototype.toString.call(vals[i][R.VALUE]) === '[object Date]')
+            ? Utilities.formatDate(vals[i][R.VALUE], S16_META.tz, 'yyyy-MM-dd')
+            : String(vals[i][R.VALUE] || '').trim();
+          if (sv) out[k] = sv;
+        } else {
+          var v = parseFloat(vals[i][R.VALUE]);
+          if (!isNaN(v)) out[k] = v;
+        }
       }
     }
     try { cache.put('S16_GLOBAL_RULES_V1', JSON.stringify(out), 600); } catch (e) {}
@@ -160,4 +173,3 @@ var SchemaManager = (function () {
     readGradeConfig: readGradeConfig, readDeadlines: readDeadlines, readGlobalRules: readGlobalRules
   };
 })();
-

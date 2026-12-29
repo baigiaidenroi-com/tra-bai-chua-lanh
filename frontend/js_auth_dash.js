@@ -20,6 +20,7 @@ function renderCurrentScreen() {
     else if (AppState.screen === 'exam') renderExamScreen(root);
     else if (AppState.screen === 'result') renderResultScreen(root);
     else if (AppState.screen === 'parent' && typeof renderParentScreen === 'function') renderParentScreen(root);
+    else if (AppState.screen === 'ts10' && typeof renderTs10Screen === 'function') renderTs10Screen(root);
     else if (AppState.screen === 'admin' && typeof renderAdminSuiteScreen === 'function') renderAdminSuiteScreen(root);
     else renderDashboardScreen(root);
   } catch (err) {
@@ -118,6 +119,7 @@ function applyInitPayload_(init, id) {
   AppState.baoBai = init.baoBai || ''; AppState.noteManual = init.noteManual || '';
   AppState.deadlines = init.deadlines || []; AppState.students = init.students || [];
   AppState.rules = init.rules || {}; AppState.adminAuthRequired = !!init.adminAuthRequired;
+  AppState.pvpAttackOn = init.pvpAttackOn !== false; AppState.goldPerVnd = init.goldPerVnd || 10;
   AppState.studentId = id;
 }
 async function performLogin() {
@@ -179,10 +181,10 @@ async function performLogin() {
     var isPrevIn = !!(sync.previewMode || (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()));
     if (!isPrevIn) {
       AppState._pvpPromise = ApiClient.get('getPvpState', { studentId: id }, 25000).then(function (pv) {
-        if (pv && pv.status === 'ok') { AppState.pvpState = pv; if (AppState.screen === 'dashboard') renderCurrentScreen(); }
+        if (pv && pv.status === 'ok') { AppState.pvpState = pv; if (pv.pvpAttackOn !== undefined) AppState.pvpAttackOn = pv.pvpAttackOn !== false; if (Array.isArray(pv.targets) && pv.targets.length && (!AppState.students || !AppState.students.length)) { AppState.students = pv.targets.map(function (t) { return { id: t.id, name: t.name, status: 'ACTIVE', gold: 0 }; }); } if (AppState.screen === 'dashboard') renderCurrentScreen(); }
       }).catch(function () {}).finally(function () { AppState._pvpPromise = null; });
     } else { AppState._pvpPromise = null; }
-    HeartbeatMgr.start();
+    HeartbeatMgr.start(); if (!isPrevIn && typeof LivePulseMgr !== 'undefined') LivePulseMgr.start();
     if (!isPrevIn && Number(AppState.rules.TU_HUYET_GATE_ON) === 1) { openTuHuyetGate(sync.attendance, sync.tax); return; }
     AppState.playGoldFx = !isPrevIn; AppState.screen = 'dashboard'; renderCurrentScreen(); if (!isPrevIn) checkPendingDraftAndGhost();
   } catch (e) { AppUI.toast('Lỗi kết nối: ' + e.message); }
@@ -243,8 +245,8 @@ function renderDashboardScreen(root) {
   var memCnt = (memObj.vocab || []).length + (memObj.prep || []).length + (memObj.wordform || []).length;
   var unreadMail = isPrev ? 0 : (pv.inbox || []).filter(function (m) { return m.fromTeacher && m.state === 'UNREAD'; }).length;
   var hotPvp = isPrev ? 0 : ((pv.pendingDuels || []).length + (pv.activeRains || []).filter(function (r) { return !r.alreadyClaimed; }).length);
-  var cSt = (!isPrev && typeof getChestStateFE_ === 'function') ? getChestStateFE_(pv) : { daily: 0, quest: 0, vip2Bag: 0, vip3Bag: 0 };
-  var chestCnt = (cSt.daily || 0) + (cSt.quest || 0) + (cSt.vip2Bag || 0) + (cSt.vip3Bag || 0);
+  var cSt = (!isPrev && typeof getChestStateFE_ === 'function') ? getChestStateFE_(pv) : { daily: 0, quest: 0, vip2Bag: 0, vip3Bag: 0, tycoon: 0 };
+  var chestCnt = (cSt.daily || 0) + (cSt.quest || 0) + (cSt.vip2Bag || 0) + (cSt.vip3Bag || 0) + (cSt.tycoon || 0);
   var fsNow = (typeof getFlashSaleStateFE_ === 'function') ? getFlashSaleStateFE_() : { active: false };
 
   var thArr = (dc.tuHuyetByUnit && dc.tuHuyetByUnit.length) ? dc.tuHuyetByUnit : (dc.tuHuyet || []);
@@ -269,14 +271,17 @@ function renderDashboardScreen(root) {
   var liveTodoRows = [], ln = AppState.loginNotice;
   if (!isPrev) {
     if ((pv.ghostCount || 0) > 0) liveTodoRows.push({ txt: (typeof s16ArtImg === 'function' ? s16ArtImg('ev_ghost', 'ev-mini-ic', 'Sổ Tay Thù Vặt', '👻') : '👻 ') + '<b>Sổ Tay Thù Vặt (' + pv.ghostCount + ' từ):</b> Tới hạn trả bài khảo bất ngờ!', btn: '<button class="btn btn-sm btn-red" data-act="openGhostQuest">TRẢ BÀI NGAY</button>' });
-    if (ln && ((ln.att && ln.att.awarded) || (ln.tax && (ln.tax.taxed || ln.tax.floorProtected)))) {
+    if (ln && ((ln.att && (ln.att.awarded || ln.att.chestOnStudy)) || (ln.tax && (ln.tax.taxed || ln.tax.floorProtected || ln.tax.vaultFee > 0 || ln.tax.guardResting)))) {
       var nb = [];
       if (ln.att && ln.att.awarded) nb.push('🎉 Điểm danh: +' + fmtGold(ln.att.amount) + 'V');
-      if (ln.tax && ln.tax.taxed) nb.push('⚠️ Thuế Hình Bộ: -' + fmtGold(ln.tax.amount) + 'V');
-      else if (ln.tax && ln.tax.floorProtected) nb.push('🛡️ Phanh sàn bảo vệ: ' + fmtGold(ln.tax.floorGold) + 'V');
+      else if (ln.att && ln.att.chestOnStudy) nb.push('🟡 Điểm danh hôm nay: học >= 1 bài thật nhận +1 Rương Nhiệm Vụ!');
+      if (ln.tax && ln.tax.amount > 0) nb.push('⚠️ Thuế Sổ Đen: -' + fmtGold(ln.tax.amount) + 'V');
+      else if (ln.tax && ln.tax.floorProtected) nb.push('🛡️ Phanh sàn: ' + fmtGold(ln.tax.floorGold) + 'V');
+      if (ln.tax && ln.tax.vaultFee > 0) nb.push('🛡️ Phí Bảo Hiểm Ngân Khố (>300kV): -' + fmtGold(ln.tax.vaultFee) + 'V (VIP giảm tới 65%)');
+      if (ln.tax && ln.tax.guardResting) nb.push('⚔️ Linh Vệ Sĩ tạm nghỉ (chưa đủ lương tuần, 0 trừ âm ví)');
       liveTodoRows.push({ txt: nb.join(' · '), btn: '<button class="btn btn-sm" data-act="dismissLoginNotice">ẨN</button>' });
     }
-    if (chestCnt > 0) liveTodoRows.push({ txt: '🎁 <b>Rương chờ mở trong Balo:</b> ' + (cSt.daily ? ('🟢 ' + cSt.daily + ' Chuyên Cần ') : '') + (cSt.quest ? ('🟡 ' + cSt.quest + ' Nhiệm Vụ ') : '') + ((cSt.vip2Bag || cSt.vip3Bag) ? ('👑 ' + ((cSt.vip2Bag || 0) + (cSt.vip3Bag || 0)) + ' Rương VIP') : ''), btn: '<button class="btn btn-sm btn-yellow" data-act="openBaloChests">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_balo', 'sub-ic-sm', 'Balo', '') + ' ' : '') + 'MỞ BALO</button>' });
+    if (chestCnt > 0) liveTodoRows.push({ txt: '🎁 <b>Rương chờ mở trong Balo:</b> ' + (cSt.daily ? ('🟢 ' + cSt.daily + ' Chuyên Cần ') : '') + (cSt.quest ? ('🟡 ' + cSt.quest + ' Nhiệm Vụ ') : '') + (cSt.tycoon ? ('👑 ' + cSt.tycoon + ' Đại Gia ') : '') + ((cSt.vip2Bag || cSt.vip3Bag) ? ('💎 ' + ((cSt.vip2Bag || 0) + (cSt.vip3Bag || 0)) + ' Rương VIP') : ''), btn: '<button class="btn btn-sm btn-yellow" data-act="openBaloChests">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_balo', 'sub-ic-sm', 'Balo', '') + ' ' : '') + 'MỞ BALO</button>' });
     if (hotPvp > 0) liveTodoRows.push({ txt: '⚔️ <b>Võ Lâm tin nóng:</b> ' + (pv.pendingDuels || []).length + ' Chiến Thư · ' + (pv.activeRains || []).filter(function (r) { return !r.alreadyClaimed; }).length + ' Mưa Lì Xì', btn: '<button class="btn btn-sm btn-purple" data-act="openVoLamHub">MỞ NGAY</button>' });
     if (pv.amnesty && pv.amnesty.active) {
       var am = pv.amnesty.active, ready = am.fcDone && am.fixedNow >= am.fixedNeed;
@@ -297,7 +302,7 @@ function renderDashboardScreen(root) {
     var doneLocal = AppState.recentLogs.some(function (lg) { return lg.subj === dl.type && lg.unit === up && (lg.anXa || (lg.secStatus !== 'SURRENDER' && lg.secStatus !== 'ABORT')); });
     return !doneLocal && !doneMap[AppState.studentId + '|' + dl.type + '|' + up];
   });
-  var noteBody = AppState.noteManual || 'BÍ KÍP SINH TỒN MỖI NGÀY: Đăng nhập nhận +500 Vàng, ôn Flashcard nhận +1.000 Vàng lần đầu, nộp Thi Lần 1 sớm >= 24h đạt >= 8.0đ nhận ngay Early Bird +1.500 Vàng và nhớ dọn sạch Hình Bộ để không bị thu thuế!';
+  var noteBody = AppState.noteManual || 'BÍ KÍP V9.0 (10V = 1 VNĐ): Ôn Flashcard 3 ngày đầu Unit mới, Thi L1 đúng câu nào +700V câu đó, >= 9.5đ tự bật Kim Thân Học Bá 24h (0V), đạt 10/10 thưởng +2.000V + 1 Rương, nộp sớm >= 24h đạt >= 8.0đ nhận Early Bird +3.000V!';
   var vipFrameCls = vipD.active && vipD.tier >= 2 ? (' vip-frame-' + vipD.tier) : '';
   var vipCrestHtml = vipD.active ? ('<span class="vip-crest vip-crest-' + vipD.tier + ' buff-pill-vltk">' + bIc('it_vip' + vipD.tier) + '<span>' + escapeHtml(vipD.label.replace(/^[^\w\u00C0-\u1EF9]+\s*/, '')) + ' (-' + vipD.discPct + '%)</span></span>') : '';
   var buffsHtml = vipCrestHtml ? ('<div class="buff-ribbon">' + vipCrestHtml + '</div>') : '';
@@ -331,7 +336,7 @@ function renderDashboardScreen(root) {
         '</div></div>' +
       topHudBar +
       (typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '') +
-      '<div class="royal-body">' + testBanner + t1Html + qtHtml + hk2Box + t2Html + t3Html + t4aHtml + t4bHtml + t5Html + '</div>' +
+      '<div class="royal-body">' + testBanner + (typeof renderMatBaoBannerHtml_ === 'function' ? renderMatBaoBannerHtml_(pv, isPrev) : '') + t1Html + qtHtml + hk2Box + t2Html + t3Html + t4aHtml + t4bHtml + t5Html + '<div class="charter-foot-link"><button class="btn btn-sm" style="background:#f0fdf4;color:#14532d;border-color:#16a34a;" data-act="openCharter">🛡️ Hiến Chương Nhân Văn — 10 Cam Kết Bảo Vệ &amp; Công Bằng Học Sinh</button></div></div>' +
     '</div></div>' + cpR + '</div>' +
     '<button id="s16FloatTopBtn" class="float-top-btn" data-act="scrollTop" title="Lên đầu trang">▲</button>';
 

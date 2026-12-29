@@ -104,7 +104,8 @@ async function openBaoBaiBiTichModal() {
   }
   var faqs = (AppState.globalContent && AppState.globalContent.faq) || [];
   var guideAtoZ = (typeof renderFullGuideAtoZHtml === 'function') ? renderFullGuideAtoZHtml() : '';
-  var html = '<div class="neo-card" style="background:#eff6ff;"><b>LỊCH BÁO BÀI LỚP ' + escapeHtml(AppState.grade) + '</b><div style="white-space:pre-wrap;font-size:13px;margin-top:6px;">' + escapeHtml(AppState.baoBai || 'Chưa có thông báo.') + '</div></div>' + guideAtoZ +
+  var charterBtn = '<div class="neo-card" style="background:linear-gradient(135deg,#dcfce7,#fef9c3);border-color:#16a34a;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div style="font-size:13px;font-weight:900;color:#14532d;">🛡️ HIẾN CHƯƠNG NHÂN VĂN — 10 CAM KẾT BẢO VỆ &amp; CÔNG BẰNG HỌC SINH</div><button class="btn btn-sm btn-green" data-act="openCharter">🛡️ ĐỌC 10 CAM KẾT</button></div>';
+  var html = charterBtn + '<div class="neo-card" style="background:#eff6ff;"><b>LỊCH BÁO BÀI LỚP ' + escapeHtml(AppState.grade) + '</b><div style="white-space:pre-wrap;font-size:13px;margin-top:6px;">' + escapeHtml(AppState.baoBai || 'Chưa có thông báo.') + '</div></div>' + guideAtoZ +
     '<div class="neo-card"><b>CẨM NANG BÍ TÍCH PHỤ HUYNH &amp; HỌC SINH</b>' + faqs.map(function (f) {
       return '<details style="margin-top:8px;border:2px solid #111;border-radius:8px;padding:8px;"><summary style="font-weight:900;cursor:pointer;font-size:13px;">' + escapeHtml(f.title) + '</summary><div style="margin-top:6px;font-size:12px;">' + escapeHtml(f.body).replace(/\n/g, '<br>') + '</div></details>';
     }).join('') + '</div>';

@@ -1,26 +1,18 @@
 // =========================================================================
 // FILE: 01_Schema_And_Ledger.gs
-// DU AN: TRA BAI CHUA LANH S16 (1 Nao Bo Trung Tam - 4 Kho Du Lieu + Sandbox)
-// BUILD ID: BLD-20261214-S16-V8.3 | PHASE 1 / 5
-// MO TA: 1. SchemaManager: Khoa cung 4 Tab Master Brain + 6 Tab moi Khoi,
-//           khoi tao 1-Click Master & Kho Sandbox sach se.
-//        2. Ledger: Pheu ghi Vang doc quyen 1 cua (Ledger.commit) ben trong
-//           Per-Grade Lock + Diem danh 100% may chu + Thue Hinh Bo co Phanh San
-//           + Doi soat Kiem Toan Song Long chinh xac 100% (lech 0V).
+// DU AN: TRA BAI CHUA LANH S16 (V9.0 — 10V = 1 VND)
+// MO TA: Ledger pheu ghi Vang doc quyen 1 cua (WAL AUDIT_LEDGER) + Diem danh
+//        (0V tien mat -> Ruong khi hoc that) + Thue Hinh Bo 2 bac (150/250V)
+//        + Phi Bao Hiem Ngan Kho Hoang Gia + Luong tuan Linh Ve Si.
 // =========================================================================
 
-// =========================================================================
-// LEDGER: SO CAI MAY CHU DOC QUYEN (1 CUA DUY NHAT, CHONG DUP & PHANH SAN)
-// =========================================================================
 var Ledger = (function () {
   function findStudentRow_(stuSh, sid) {
     var target = String(sid || '').trim().toUpperCase();
     if (!target || stuSh.getLastRow() < 2) return null;
     var vals = stuSh.getDataRange().getValues(), S = COL_MAP.STUDENTS;
     for (var i = 1; i < vals.length; i++) {
-      if (String(vals[i][S.ID] || '').trim().toUpperCase() === target) {
-        return { row: i + 1, data: vals[i] };
-      }
+      if (String(vals[i][S.ID] || '').trim().toUpperCase() === target) return { row: i + 1, data: vals[i] };
     }
     return null;
   }
@@ -31,7 +23,6 @@ var Ledger = (function () {
     for (var i = vals.length - 1; i >= 0; i--) if (String(vals[i][0] || '').trim() === txId) return { row: i + 2, data: vals[i] };
     return null;
   }
-  function hasTxInLedger_(ledSh, txId) { return !!findTx_(ledSh, txId); }
   function cellText_(raw) { var s = String(raw || ''); return /^[=+@\-\t\r]/.test(s) ? "'" + s : s; }
   function commitInternal_(gradeSS, entry) {
     return CoreHub.withGradeLock('SANDBOX', function () { return commitLocked_(gradeSS, entry); }, 15000);
@@ -88,12 +79,10 @@ var Ledger = (function () {
   }
 
   function commit(grade, entry) {
-    return CoreHub.withGradeLock(grade, function () {
-      return commitInternal_(CoreHub.getGradeSS(grade), entry);
-    }, 12000);
+    return CoreHub.withGradeLock(grade, function () { return commitInternal_(CoreHub.getGradeSS(grade), entry); }, 12000);
   }
 
-  // DIEM DANH 100% MAY CHU (DANG NHAP 100 LAN CUNG CHI NHAN DUNG 1 LAN/NGAY)
+  // DIEM DANH V9.0: 0V TIEN MAT -> +1 RUONG NHIEM VU KHI CO HOC THAT >=1 BAI/NGAY
   function processServerAttendance(grade, studentId) {
     var sid = String(studentId || '').trim().toUpperCase(), g = CoreHub.normalizeGrade(grade), aKey = 'S16_ATTD_' + g + '_' + sid + '_' + CoreHub.todayKeyCompact();
     if (!sid || sid === 'T11') return { awarded: false, amount: 0 };
@@ -105,20 +94,23 @@ var Ledger = (function () {
       var today = CoreHub.todayVN(), lastAtt = String(found.data[S.LAST_ATTEND] || '').trim();
       var curGold = Math.round(parseFloat(found.data[S.GOLD]) || 0);
       if (lastAtt === today) { try { CacheService.getScriptCache().put(aKey, '1', 21600); } catch (e) {} return { awarded: false, reason: 'ALREADY_TODAY', amount: 0, balance: curGold }; }
-
-      var rules = SchemaManager.readGlobalRules(false), reward = Math.round(parseFloat(rules.DAILY_ATTENDANCE) || 500);
+      var rules = SchemaManager.readGlobalRules(false);
+      var rawRew = parseFloat(rules.DAILY_ATTENDANCE), reward = isNaN(rawRew) ? 0 : Math.max(0, Math.round(rawRew));
+      if (reward <= 0) {
+        stuSh.getRange(found.row, S.LAST_ATTEND + 1).setValue("'" + today); try { CacheService.getScriptCache().put(aKey, '1', 21600); } catch (e) {}
+        return { awarded: false, amount: 0, chestOnStudy: true, balance: curGold, message: 'Điểm danh ngày mới ghi nhận! Hoàn thành >= 1 bài học thật hôm nay để nhận 🟡 +1 Rương Nhiệm Vụ.' };
+      }
       var cfg = SchemaManager.readGradeConfig(gSS), season = String(cfg.SEASON_ID || 'HK2');
-      var txId = 'ATT_' + season + '_' + sid + '_' + CoreHub.todayKeyCompact();
-      var res = reward > 0 ? commitInternal_(gSS, {
-        txId: txId, studentId: sid, category: 'ATTEND',
+      var res = commitInternal_(gSS, {
+        txId: 'ATT_' + season + '_' + sid + '_' + CoreHub.todayKeyCompact(), studentId: sid, category: 'ATTEND',
         description: 'Điểm danh ngày mới (' + today + ')', deltaGold: reward
-      }) : { status: 'ok', duplicate: false, delta: 0, balance: curGold };
+      });
       stuSh.getRange(found.row, S.LAST_ATTEND + 1).setValue("'" + today); try { CacheService.getScriptCache().put(aKey, '1', 21600); } catch (e) {}
       return { awarded: (!res.duplicate && res.delta > 0), amount: res.delta || 0, balance: res.balance };
     }, 10000);
   }
 
-  // THUE HINH BO 100% MAY CHU (CO PHANH SAN CHAN AM VI + DONG BANG THUE)
+  // THUE HINH BO LUY TIEN 2 BAC (150V / 250V) + PHI BAO HIEM KHO + LUONG LINH VE SI
   function processServerTax(grade, studentId) {
     var sid = String(studentId || '').trim().toUpperCase(), g = CoreHub.normalizeGrade(grade), tKey = 'S16_TAXD_' + g + '_' + sid + '_' + CoreHub.todayKeyCompact();
     if (!sid || sid === 'T11') return { taxed: false, amount: 0 };
@@ -131,46 +123,55 @@ var Ledger = (function () {
       var curGold = Math.round(parseFloat(found.data[S.GOLD]) || 0);
       if (lastTax === today) { try { CacheService.getScriptCache().put(tKey, '1', 21600); } catch (e) {} return { taxed: false, reason: 'ALREADY_CHECKED', amount: 0, balance: curGold }; }
 
-      var rules = SchemaManager.readGlobalRules(false);
+      var rules = SchemaManager.readGlobalRules(false), cfg = SchemaManager.readGradeConfig(gSS), season = String(cfg.SEASON_ID || 'HK2');
+      var inv = CoreHub.safeJsonParse(CoreHub.safeReadVault(found.data[S.INV_JSON]), {});
       var bb = CoreHub.safeNormalizeBlackbook(found.data[S.BB_JSON]);
-      var minW = parseInt(rules.TAX_MIN_WORDS, 10) || 5, perDay = parseInt(rules.TAX_PER_WORD_DAY, 10) || 50;
+      var minW = parseInt(rules.TAX_MIN_WORDS, 10) || 5, t2W = parseInt(rules.TAX_TIER2_WORDS, 10) || 10;
+      var rate1 = parseInt(rules.TAX_PER_WORD_DAY, 10) || 150, rate2 = parseInt(rules.TAX_TIER2_PER_WORD, 10) || 250;
       var maxDays = parseInt(rules.TAX_MAX_DAYS, 10) || 7, floorG = parseFloat(rules.TAX_FLOOR_GOLD);
       if (isNaN(floorG)) floorG = 0;
-
-      // Kiem tra Bua Dong Bang Thue (SP_THUY3 / SP_MOC2) tren tab Events
-      var evSh = gSS.getSheetByName('Events'), frozen = false, nowMs = Date.now();
-      if (evSh && evSh.getLastRow() > 1) {
-        var evs = evSh.getDataRange().getValues(), E = COL_MAP.EVENTS;
-        for (var i = 1; i < evs.length; i++) {
-          var tp = String(evs[i][E.TYPE] || '');
-          if (String(evs[i][E.TARGET] || '').trim().toUpperCase() === sid && String(evs[i][E.STATE] || '') === 'ACTIVE' &&
-              (tp === 'SP_THUY3' || tp === 'SP_MOC2') && CoreHub.parseDateMs(evs[i][E.EXPIRES]) > nowMs) {
-            frozen = true; break;
-          }
-        }
-      }
-      if (frozen || bb.errors.length < minW || perDay <= 0) {
-        stuSh.getRange(found.row, S.LAST_TAX + 1).setValue("'" + today); try { CacheService.getScriptCache().put(tKey, '1', 21600); } catch (e) {}
-        return { taxed: false, frozen: frozen, amount: 0, balance: curGold };
-      }
 
       var missedDays = 1;
       if (lastTax) {
         var dLast = CoreHub.parseDateSafe(lastTax), dNow = CoreHub.parseDateSafe(today);
         if (dLast && dNow) missedDays = Math.max(1, Math.min(maxDays, Math.floor(Math.abs(dNow.getTime() - dLast.getTime()) / 86400000)));
       }
-      var rawTax = bb.errors.length * perDay * missedDays;
-      var cfg = SchemaManager.readGradeConfig(gSS), season = String(cfg.SEASON_ID || 'HK2');
-      var txId = 'TAX_' + season + '_' + sid + '_' + CoreHub.todayKeyCompact();
-      var res = commitInternal_(gSS, {
-        txId: txId, studentId: sid, category: 'TAX',
-        description: 'Thuế Hình Bộ (' + bb.errors.length + ' từ x ' + missedDays + ' ngày)',
-        deltaGold: -rawTax, floorGold: floorG
-      });
+      var evSh = gSS.getSheetByName('Events'), frozen = false, nowMs = Date.now();
+      if (evSh && evSh.getLastRow() > 1) {
+        var evs = evSh.getDataRange().getValues(), E = COL_MAP.EVENTS;
+        for (var i = 1; i < evs.length; i++) {
+          var tp = String(evs[i][E.TYPE] || '');
+          if (String(evs[i][E.TARGET] || '').trim().toUpperCase() === sid && String(evs[i][E.STATE] || '') === 'ACTIVE' &&
+              (tp === 'SP_THUY3' || tp === 'SP_MOC2') && CoreHub.parseDateMs(evs[i][E.EXPIRES]) > nowMs) { frozen = true; break; }
+        }
+      }
+      var taxed = false, taxAmt = 0, floorProt = false, balNow = curGold;
+      if (!frozen && bb.errors.length >= minW) {
+        var perDay = bb.errors.length >= t2W ? rate2 : rate1;
+        var rawTax = bb.errors.length * perDay * missedDays;
+        if (rawTax > 0) {
+          var resT = commitInternal_(gSS, {
+            txId: 'TAX_' + season + '_' + sid + '_' + CoreHub.todayKeyCompact(), studentId: sid, category: 'TAX',
+            description: 'Thuế Hình Bộ (' + bb.errors.length + ' từ x ' + perDay + 'V x ' + missedDays + 'N)',
+            deltaGold: -rawTax, floorGold: floorG
+          });
+          balNow = resT.balance; taxed = resT.delta < 0; taxAmt = Math.abs(resT.delta || 0);
+          floorProt = (resT.delta === 0 && rawTax > 0);
+        }
+      }
+      var vfRes = { charged: false, amount: 0, notice: '' }, guRes = { charged: false, amount: 0, resting: false };
+      if (typeof GuardVaultS16 !== 'undefined') {
+        vfRes = GuardVaultS16.processVaultInsuranceFee(gSS, sid, balNow, inv, rules, missedDays, season);
+        balNow = vfRes.balance !== undefined ? vfRes.balance : balNow;
+        guRes = GuardVaultS16.ensureWeeklyUpkeep(gSS, stuSh, found.row, sid, inv, balNow);
+        balNow = guRes.balance !== undefined ? guRes.balance : balNow;
+      }
       stuSh.getRange(found.row, S.LAST_TAX + 1).setValue("'" + today); try { CacheService.getScriptCache().put(tKey, '1', 21600); } catch (e) {}
       return {
-        taxed: res.delta < 0, amount: Math.abs(res.delta || 0), balance: res.balance,
-        floorProtected: (res.delta === 0 && rawTax > 0), floorGold: floorG
+        taxed: taxed || vfRes.charged || guRes.charged, amount: taxAmt, frozen: frozen, balance: balNow,
+        floorProtected: floorProt, floorGold: floorG,
+        vaultFee: vfRes.amount || 0, vaultFeeNotice: vfRes.notice || '',
+        guardUpkeep: guRes.amount || 0, guardResting: !!guRes.resting
       };
     }, 10000);
   }
@@ -184,9 +185,7 @@ var Ledger = (function () {
     if (ledSh && ledSh.getLastRow() > 1) {
       var vals = ledSh.getDataRange().getValues(), L = COL_MAP.LEDGER;
       for (var i = 1; i < vals.length; i++) {
-        if (String(vals[i][L.SID] || '').trim().toUpperCase() === sid) {
-          sum += Math.round(parseFloat(vals[i][L.DELTA]) || 0); count++;
-        }
+        if (String(vals[i][L.SID] || '').trim().toUpperCase() === sid) { sum += Math.round(parseFloat(vals[i][L.DELTA]) || 0); count++; }
       }
     }
     return { status: 'ok', studentId: sid, walletGold: wallet, ledgerSum: sum, txCount: count, diff: wallet - sum, matched: (wallet === sum) };
@@ -199,35 +198,21 @@ var Ledger = (function () {
   };
 })();
 
-// =========================================================================
-// KHOI TAO 1-CLICK MASTER BRAIN + KHO SANDBOX DOC LAP (KHONG GHI DE DATA THAT)
-// =========================================================================
 function setupMasterAndSandbox1Click() {
-  var ui = SpreadsheetApp.getUi();
-  var mSS = CoreHub.getMasterSS();
+  var ui = SpreadsheetApp.getUi(), mSS = CoreHub.getMasterSS();
   SchemaManager.ensureMasterTabs(mSS);
-
-  var flSh = mSS.getSheetByName('Fleet_Registry'), F = COL_MAP.FLEET;
-  var vals = flSh.getDataRange().getValues(), sbRow = -1, sbId = '';
+  var flSh = mSS.getSheetByName('Fleet_Registry'), F = COL_MAP.FLEET, vals = flSh.getDataRange().getValues(), sbRow = -1, sbId = '';
   for (var i = 1; i < vals.length; i++) {
-    if (String(vals[i][F.GRADE] || '').trim().toUpperCase() === 'SANDBOX') {
-      sbRow = i + 1; sbId = String(vals[i][F.SHEET_ID] || '').trim(); break;
-    }
+    if (String(vals[i][F.GRADE] || '').trim().toUpperCase() === 'SANDBOX') { sbRow = i + 1; sbId = String(vals[i][F.SHEET_ID] || '').trim(); break; }
   }
   var sbSS = null;
   if (sbId) { try { sbSS = SpreadsheetApp.openById(sbId); } catch (e) { sbSS = null; } }
   if (!sbSS) {
     sbSS = SpreadsheetApp.create('DATA_SANDBOX_S16');
-    var rootDir = CoreHub.getRootFolder();
-    DriveApp.getFileById(sbSS.getId()).moveTo(rootDir);
-    if (sbRow > -1) {
-      flSh.getRange(sbRow, F.SHEET_ID + 1).setValue(sbSS.getId());
-      flSh.getRange(sbRow, F.SHEET_URL + 1).setValue(sbSS.getUrl());
-    }
+    DriveApp.getFileById(sbSS.getId()).moveTo(CoreHub.getRootFolder());
+    if (sbRow > -1) { flSh.getRange(sbRow, F.SHEET_ID + 1).setValue(sbSS.getId()); flSh.getRange(sbRow, F.SHEET_URL + 1).setValue(sbSS.getUrl()); }
   }
   SchemaManager.ensureGradeTabs(sbSS, 'SANDBOX', 'HK2_2026_SANDBOX');
-
-  // Nap du lieu mau sach vao DATA_SANDBOX_S16 neu chua co
   var stuSh = sbSS.getSheetByName('Students');
   if (stuSh.getLastRow() < 2) {
     var emptyMem = '{"vocab":[],"prep":[],"wordform":[]}';
@@ -237,18 +222,14 @@ function setupMasterAndSandbox1Click() {
       ['92', 'Trần Gia Bảo (Mẫu)', '1234', '9A', '0900000002', 1, 'ACTIVE', 1200, '', '', '', '{}', '{}', '{"errors":[],"fixed":[]}', emptyMem, '']
     ];
     stuSh.getRange(2, 1, seedStus.length, 16).setValues(seedStus);
-    stuSh.getRange(2, 1, seedStus.length, 1).setNumberFormat('@');
-    stuSh.getRange(2, 3, seedStus.length, 1).setNumberFormat('@');
-    stuSh.getRange(2, 5, seedStus.length, 1).setNumberFormat('@');
-    stuSh.getRange(2, 8, seedStus.length, 1).setNumberFormat('#,##0');
-
+    stuSh.getRange(2, 1, seedStus.length, 1).setNumberFormat('@'); stuSh.getRange(2, 3, seedStus.length, 1).setNumberFormat('@');
+    stuSh.getRange(2, 5, seedStus.length, 1).setNumberFormat('@'); stuSh.getRange(2, 8, seedStus.length, 1).setNumberFormat('#,##0');
     var ledSh = sbSS.getSheetByName('Ledger'), tNow = CoreHub.nowVN();
     ledSh.getRange(2, 1, 2, 8).setValues([
       ['OPENING_HK2_91', tNow, '91', 'Nguyễn Minh Anh (Mẫu)', 'OPENING', 'Số dư kết chuyển đầu HK2', 2500, 2500],
       ['OPENING_HK2_92', tNow, '92', 'Trần Gia Bảo (Mẫu)', 'OPENING', 'Số dư kết chuyển đầu HK2', 1200, 1200]
     ]);
-    ledSh.getRange(2, 2, 2, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
-    ledSh.getRange(2, 3, 2, 1).setNumberFormat('@');
+    ledSh.getRange(2, 2, 2, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss'); ledSh.getRange(2, 3, 2, 1).setNumberFormat('@');
   }
   var bSh = sbSS.getSheetByName('VocabBank');
   if (bSh.getLastRow() < 2) {
@@ -260,5 +241,5 @@ function setupMasterAndSandbox1Click() {
     ]);
   }
   CoreHub.invalidateFleetCache();
-  ui.alert('KHỞI TẠO THÀNH CÔNG!\n- Master Brain (4 Tab): ' + mSS.getName() + '\n- Kho Sandbox (6 Tab): ' + sbSS.getName() + '\nLink Sandbox đã tự ghi vào tab Fleet_Registry!');
+  ui.alert('KHỞI TẠO THÀNH CÔNG!\n- Master Brain (4 Tab): ' + mSS.getName() + '\n- Kho Sandbox (6 Tab): ' + sbSS.getName());
 }

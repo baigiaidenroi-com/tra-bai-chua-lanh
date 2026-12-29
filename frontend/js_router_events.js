@@ -15,6 +15,7 @@ document.addEventListener('click', async function (ev) {
   if (typeof handlePenaltyToolsClick === 'function' && (await handlePenaltyToolsClick(act, el))) return;
   if (typeof handlePenaltyClick === 'function' && (await handlePenaltyClick(act, el))) return;
   if (typeof handleBossTetClick === 'function' && (await handleBossTetClick(act, el))) return;
+  if (typeof handleV9UiClick === 'function' && (await handleV9UiClick(act, el))) return;
   if (typeof handleRoiAndHudClick === 'function' && (await handleRoiAndHudClick(act, el))) return;
   if (typeof handleComboClick === 'function' && handleComboClick(act, el)) return;
   if (typeof handleChestUiClick === 'function' && (await handleChestUiClick(act, el))) return;

@@ -1,8 +1,8 @@
-// The sole externally callable authorization and validation boundary.
+// The sole externally callable authorization and validation boundary (V9.0 + livePulse fast-path).
 var S16Gateway = (function () {
   var publicReads = ['ping', 'init', 'getRules', 'getGlobalContent'];
   var adminModes = ['adminAction', 'simAction', 'deployAction', 'penaltyAction', 'vaultAction', 'runPhase1SmokeTest'];
-  var journalModes = ['studyAction', 'pvpAction', 'communityAction', 'chestAction', 'economyAction', 'bossTetAction', 'saveMemoryBox', 'studentPenaltyAction'];
+  var journalModes = ['studyAction', 'pvpAction', 'communityAction', 'chestAction', 'economyAction', 'bossTetAction', 'saveMemoryBox', 'studentPenaltyAction', 'ts10Action'];
   function validate(value, depth) {
     if (depth > 12) throw new Error('D\u1eef li\u1ec7u l\u1ed3ng qu\u00e1 s\u00e2u.');
     if (typeof value === 'number' && !isFinite(value)) throw new Error('S\u1ed1 kh\u00f4ng h\u1ee3p l\u1ec7.');
@@ -39,6 +39,19 @@ var S16Gateway = (function () {
       if (mode === 'logoutSession') { S16Security.revoke(p.studentToken); S16Security.revoke(p.adminToken); S16Security.revoke(p.parentToken); return { status: 'ok' }; }
       S16Security.assertGrade(grade);
       var admin = S16Security.isAdmin(p.adminToken);
+      // FAST PATH livePulse (120-250ms, 0 ScriptLock, 0 mo Sheet khi hit CacheService!)
+      if (mode === 'livePulse') {
+        if (!admin) {
+          var lpSes = S16Security.session(p.studentToken);
+          if (!lpSes || lpSes.role !== 'student' || lpSes.grade !== grade || lpSes.sid !== p.studentId) {
+            return { status: 'error', authRequired: true, message: 'Phiên đăng nhập hết hạn.' };
+          }
+        }
+        var lpFleet = CoreHub.getFleetMap(false)[grade];
+        if (!lpFleet) return { status: 'error', message: 'Chưa khai báo khối.' };
+        if (lpFleet.status === 'MAINTENANCE' && !admin) return { status: 'maintenance', message: 'Hệ thống đang bảo trì.' };
+        return s16ApiLivePulse_(grade, lpFleet, p);
+      }
       if (adminModes.indexOf(mode) >= 0 || ((mode === 'betaAction' || mode === 'telemetryAction') && !/^(submitBugReport|ingestBatch)$/.test(String(p.cmd || p.action)))) {
         if (!admin) return { status: 'error', authRequired: true, message: 'C\u1ea7n \u0111\u0103ng nh\u1eadp qu\u1ea3n tr\u1ecb.' };
       } else if (publicReads.indexOf(mode) < 0 && mode !== 'loginSync' && mode !== 'loginFast') S16Security.requireStudent(grade, p);
@@ -64,7 +77,6 @@ var S16Gateway = (function () {
       if (mode === 'verifyParentPin') return S16Security.parentPin(grade, p);
       if (mode === 'beginAssessment') return S16Assessment.begin(grade, p);
       if (['simAction'].indexOf(mode) >= 0 && grade !== 'SANDBOX') throw new Error('M\u00f4 ph\u1ecfng ch\u1ec9 \u0111\u01b0\u1ee3c ch\u1ea1y tr\u00ean SANDBOX.');
-      // Server-side effect classification: a read envelope grants no write bypass.
       var cmd = String(p.cmd || p.action || '');
       var readCommands = {
         adminAction: ['getCockpit','getRadar','getStudentDossier','exportZalo','exportWordOutline','getDynamicRules','getAdminPerks','lookupStudentAllGrades','getPinMessage','auditProperties','auditLedger','getSheetLinks'],
@@ -75,9 +87,9 @@ var S16Gateway = (function () {
         communityAction: ['getRainQuestion'],
         betaAction: ['listBugReports','listCheckpoints','getBetaCoverage'],
         telemetryAction: ['getLatestDigest','getDigestText'],
-        studentPenaltyAction: ['getTasks'], bossTetAction: ['getTreasuryLogs','getTreasury']
+        studentPenaltyAction: ['getTasks'], bossTetAction: ['getTreasuryLogs','getTreasury'], ts10Action: ['getState','getAdminRadar']
       };
-      var reading = ['getLogsPage','getBank','getPvpState','heartbeat'].indexOf(mode) >= 0 || !!(readCommands[mode] && readCommands[mode].indexOf(cmd) >= 0);
+      var reading = ['getLogsPage','getBank','getPvpState','heartbeat','livePulse'].indexOf(mode) >= 0 || !!(readCommands[mode] && readCommands[mode].indexOf(cmd) >= 0);
       var exclusive = /^(restoreCheckpoint|hk2CleanSlate|migrateGradeAutoAZ|mirrorRealToSandbox|organizeWorkspace|organizeSingleGrade|seedTestPair|seedDemoPenalty|clearDemoPenalty|beautifyVocabBank|importOldL1Errors)$/.test(cmd);
       var effGrade = (exclusive && p.targetGrade && S16_META.validGrades.indexOf(String(p.targetGrade).trim().toUpperCase()) >= 0) ? String(p.targetGrade).trim().toUpperCase() : grade;
       if (exclusive && effGrade !== grade) S16Security.assertGrade(effGrade);
@@ -97,7 +109,7 @@ var S16Gateway = (function () {
       }
       if (p.imageBase64 && (String(p.imageBase64).length > 1400000 || !/^image\/(jpeg|png|webp)$/.test(String(p.mimeType || '')))) throw new Error('\u1ea2nh b\u00e1o l\u1ed7i kh\u00f4ng h\u1ee3p l\u1ec7.');
       checkImages(p);
-      ['qty', 'bidAmount', 'count'].forEach(function (k) {
+      ['qty', 'bidAmount', 'count', 'boostTier'].forEach(function (k) {
         if (p[k] !== undefined && (!/^[0-9]+$/.test(String(p[k])) || Number(p[k]) < 1 || Number(p[k]) > 1000000000)) throw new Error('Gi\u00e1 tr\u1ecb ' + k + ' kh\u00f4ng h\u1ee3p l\u1ec7.');
       });
       if (p.amount !== undefined) {

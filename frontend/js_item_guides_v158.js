@@ -1,6 +1,6 @@
 // =========================================================================
 // FILE: js_item_guides_v158.js | DU AN: TRA BAI CHUA LANH S16 (V16.15.8-HOANG-CUNG)
-// MO TA: 1. Mo ta sieu de hieu (be 6 tuoi nghe cung hieu & lam theo duoc)
+// MO TA: 1. Mo ta sieu de hieu (hoc sinh cap 2 nghe cung hieu & lam theo duoc)
 //           kem vi du minh hoa ro net cho 100% vat pham + 3 SIEU GHEP COMBO 3!
 //        2. San khau GHEP COMBO 3 & San khau SU DUNG vat pham truc quan 0ms!
 // =========================================================================
@@ -15,17 +15,17 @@ var KID_GUIDES_S16 = {
   },
   COMBO_REV: {
     name: 'Pháp Đỉnh Thanh Tẩy Sổ Đen (Siêu Ghép 3)',
-    easy: 'Siêu Đỉnh gộp chung Kim Chung + Thiên Nhãn + Kính Lúp! Mang vào Phòng Phục Thù Sổ Đen giúp đỡ tới 5 lần gõ sai không bị trừ Vàng, có 5 lượt soi gợi ý miễn phí, mỗi từ sửa đúng thưởng gấp đôi (+300V/từ) và tặng thêm +1 lượt Phục Thù miễn phí!',
-    vsSingle: 'VƯỢT TRỘI HƠN XÀI LẺ: Kim Chung lẻ chỉ đỡ 3 đòn sai, Thiên Nhãn lẻ chỉ soi 3 lượt, thưởng sửa đúng chỉ +150V→+250V/từ. Ghép thành Pháp Đỉnh: đỡ tới 5 đòn sai (0 mất Vàng), 5 lượt soi gợi ý, thưởng vọt lên +300V/từ và tặng thêm +1 lượt Phục Thù trong ngày!',
+    easy: 'Siêu Đỉnh gộp chung Kim Chung + Thiên Nhãn + Kính Lúp! Mang vào Phòng Phục Thù Sổ Đen giúp đỡ tới 5 lần gõ sai không bị trừ Vàng, có 5 lượt soi gợi ý miễn phí, mỗi từ sửa đúng thưởng gấp đôi (+600V/từ) và tặng thêm +1 lượt Phục Thù miễn phí!',
+    vsSingle: 'VƯỢT TRỘI HƠN XÀI LẺ: Kim Chung lẻ chỉ đỡ 3 đòn sai, Thiên Nhãn lẻ chỉ soi 3 lượt, thưởng sửa đúng chỉ +150V→+250V/từ. Ghép thành Pháp Đỉnh: đỡ tới 5 đòn sai (0 mất Vàng), 5 lượt soi gợi ý, thưởng vọt lên +600V/từ và tặng thêm +1 lượt Phục Thù trong ngày!',
     ex: 'Ví dụ: Bạn Bình kẹt 10 từ Sổ Đen khó nhớ. Bình mang Pháp Đỉnh vào Phòng Phục Thù → được soi 5 từ khó, lỡ gõ nhầm 4 từ vẫn không bị phạt xu nào, sửa đúng 6 từ nhận ngay +1.800V và được mở thêm 1 lượt Phục Thù nữa!',
     how: '1. Mở ô đỏ [⚖️ HÌNH BỘ]. 2. Tick chọn ô [⚖️ Mang Pháp Đỉnh Thanh Tẩy (Ghép 3)]. 3. Bấm [VÀO PHÒNG PHỤC THÙ] để quét sạch Sổ Đen cực an toàn!'
   },
   COMBO_PVP: {
     name: 'Thần Giáp Bất Bại Võ Lâm (Siêu Ghép 3)',
-    easy: 'Bộ áo giáp siêu cấp gộp từ 3 bùa phòng thủ! Bấm kích hoạt 1 lần là khoác ngay 5 Lớp Giáp Chí Tôn chặn 85% đòn đánh lén + đóng băng 100% Thuế suốt 7 ngày + ai đánh lén sẽ bị phản đòn hút ngược +2.500V và tự hồi lại +1 Lớp Giáp!',
-    vsSingle: 'VƯỢT TRỘI HƠN XÀI LẺ: Xài lẻ Bình An 3N chỉ có 3 Giáp 75% trong 3 ngày và phản đòn hút 2.000V. Ghép thành Thần Giáp: nâng lên 5 Lớp Giáp 85% trọn 7 ngày, phản đòn hút tới +2.500V/lần (lãi thêm +500V mỗi cú!) và mỗi lần phản đòn tự hồi +1 Lớp Giáp (tối đa 6 Giáp)!',
+    easy: 'Bộ áo giáp siêu cấp gộp từ 3 bùa phòng thủ! Bấm kích hoạt 1 lần là khoác ngay 4/5 Lớp Giáp Chí Tôn chặn 85% (72h) đòn đánh lén + đóng băng 100% Thuế suốt 72 giờ + ai đánh lén sẽ bị phản đòn hút ngược +2.500V và tự hồi lại +1 Lớp Giáp!',
+    vsSingle: 'VƯỢT TRỘI HƠN XÀI LẺ: Xài lẻ Bình An 3N chỉ có 3 Giáp 75% trong 3 ngày và phản đòn hút 2.000V. Ghép thành Thần Giáp: nâng lên 5 Lớp Giáp 85% trọn 7 ngày, phản đòn hút tới +3.740V/lần (lãi thêm +500V mỗi cú!) và mỗi lần phản đòn tự hồi +1 Lớp Giáp (tối đa 6 Giáp)!',
     ex: 'Ví dụ: Bạn Châu đang giữ 100.000V, sợ tối bị bạn bè bắn Kim Châm. Châu bấm kích hoạt Thần Giáp ngay trong Balo → bạn Huy đánh lén lập tức bị phản đòn mất 2.500V sang ví Châu, tên Huy hiện công khai, còn Châu tự hồi thêm 1 Lớp Giáp!',
-    how: '1. Mở Balo Hành Trang, chọn ô [⚔️ Thần Giáp Bất Bại Võ Lâm]. 2. Bấm nút đỏ [⚡ SỬ DỤNG]. 3. Xem dải giáp lấp lánh bật sáng ngay trên đầu Sảnh Chính suốt 7 ngày!'
+    how: '1. Mở Balo Hành Trang, chọn ô [⚔️ Thần Giáp Bất Bại Võ Lâm]. 2. Bấm nút đỏ [⚡ SỬ DỤNG]. 3. Xem dải giáp lấp lánh bật sáng ngay trên đầu Sảnh Chính suốt 72 giờ!'
   },
   ITM1: {
     easy: 'Chiếc gương thần giúp bạn XEM TRƯỚC 100% câu hỏi của bài Thi Lần 1 (chơi nháp không tính điểm, không bị phạt) để ôn thuộc làu rồi mới vào thi thật.',
@@ -168,7 +168,7 @@ var KID_GUIDES_S16 = {
     how: '1. Mở Balo chọn Chiến Giáp Đế Vương 14 Ngày. 2. Bấm [⚡ SỬ DỤNG] để bất khả xâm phạm trọn 2 tuần!'
   },
   SP_REFLECT7D: {
-    easy: 'Áo giáp phản đòn KHÔNG GIỚI HẠN suốt 7 ngày: ai đánh lén bạn đều bị chặn sạch, bêu tên công khai và mất ngược +2.000V sang ví bạn!',
+    easy: 'Áo giáp phản đòn KHÔNG GIỚI HẠN suốt 72 giờ: ai đánh lén bạn đều bị chặn sạch, bêu tên công khai và mất ngược +2.000V sang ví bạn!',
     ex: 'Ví dụ: Tuần này có 5 bạn đánh lén bạn Bảo → Bảo không mất đồng nào mà còn thu ngược hẳn +10.000V!',
     how: '1. Mở Balo chọn Phản Chấn 7 Ngày. 2. Bấm [⚡ SỬ DỤNG] để bật hào quang phản đòn 7 ngày!'
   },
@@ -197,9 +197,9 @@ var KID_GUIDES_S16 = {
     ex: 'Ví dụ: Bạn lỡ gõ sai câu 1 trong Hình Bộ → bấm nút tím [MUA KIM CHUNG KHẨN] để đỡ 3 đòn tiếp theo!',
     how: '1. Tự hiện trong Phòng Phục Thù khi bạn chưa mang Kim Chung. 2. Mua sẵn trước ở Chợ Đen rẻ hơn 37%!'
   },
-  VIP1: { easy: 'Thẻ VIP Đồng 30 ngày: giảm ngay -15% mọi món Chợ Đen, tặng 1 Gương Tiền Tri và mở khóa Đại Xá, Bình An 7N, Chỗ Ngồi VIP!', ex: 'Ví dụ: Mua món 10.000V nay chỉ còn 8.500V suốt 30 ngày!', how: '1. Vào Chợ Đen → Tab 3 (Gói VIP). 2. Bấm [KÍCH HOẠT] VIP 1.' },
-  VIP2: { easy: 'Thẻ VIP Bạc 30 ngày: giảm -25% toàn Chợ Đen (mua 4 trả tiền 3), giảm -15% Đột Kích, tặng 2 Gương và mở Rương Phú Hào mỗi ngày!', ex: 'Ví dụ: Mỗi đơn hàng đều rẻ đi đúng 1/4, lại có Huy hiệu Bạc lấp lánh cạnh tên!', how: '1. Vào Chợ Đen → Tab 3 (Gói VIP). 2. Bấm [KÍCH HOẠT] VIP 2.' },
-  VIP3: { easy: 'Thẻ VIP Hoàng Kim Đế Vương suốt 90 ngày (cả học kỳ!): giảm kịch sàn -35%, mở Rương Nhiệm Vụ 0% ô thấp, mở Siêu Rương Đế Vương & Chiến Giáp 14 Ngày!', ex: 'Ví dụ: Món 10.000V chỉ còn 6.500V suốt 3 tháng + Khung Sảnh Hoàng Kim phát sáng!', how: '1. Vào Chợ Đen → Tab 3 (Gói VIP). 2. Bấm [KÍCH HOẠT] VIP 3.' },
+  VIP1: { easy: 'Thẻ VIP 1 (11.000V · 30 ngày): giảm -15% Shop, +2 ô Rương, -25% Phí Kho, mọi món Chợ Đen, tặng 1 Gương Tiền Tri và mở khóa Đại Xá, Bình An 7N, Chỗ Ngồi VIP!', ex: 'Ví dụ: Mua món 10.000V nay chỉ còn 8.500V suốt 30 ngày!', how: '1. Vào Chợ Đen → Tab 3 (Gói VIP). 2. Bấm [KÍCH HOẠT] VIP 1.' },
+  VIP2: { easy: 'Thẻ VIP 2 (25.000V · 30 ngày): giảm -25% Shop, +4 ô Rương, -45% Phí Kho, toàn Chợ Đen (mua 4 trả tiền 3), giảm -15% Đột Kích, tặng 2 Gương và mở Rương Phú Hào mỗi ngày!', ex: 'Ví dụ: Mỗi đơn hàng đều rẻ đi đúng 1/4, lại có Huy hiệu Bạc lấp lánh cạnh tên!', how: '1. Vào Chợ Đen → Tab 3 (Gói VIP). 2. Bấm [KÍCH HOẠT] VIP 2.' },
+  VIP3: { easy: 'Thẻ VIP Hoàng Kim Đế Vương hạn 30 ngày (giảm -65% Phí Kho!): giảm kịch sàn -35%, mở Rương Nhiệm Vụ 0% ô thấp, mở Siêu Rương Đế Vương & Chiến Giáp 14 Ngày!', ex: 'Ví dụ: Món 10.000V chỉ còn 6.500V suốt 30 ngày + Khung Sảnh Hoàng Kim phát sáng!', how: '1. Vào Chợ Đen → Tab 3 (Gói VIP). 2. Bấm [KÍCH HOẠT] VIP 3.' },
   AUCTION: { easy: 'Đấu giá bí mật cuối tháng rinh phần quà thật ngoài lớp học! Ai đặt cao nhất thắng; không trúng được hoàn lại tới 90% Vàng!', ex: 'Ví dụ: Bạn Hân đặt 25.000V thắng quà thật; bạn Tú đặt 21.000V vẫn được hoàn ngay 18.900V!', how: '1. Vào Chợ Đen → Tab 4 (Đặc Quyền). 2. Bấm [ĐỔI NGAY] ở Đấu Giá Kín và nhập số Vàng!' },
   PERK_NICK: { easy: 'Tự đặt 1 biệt danh độc quyền siêu ngầu hiện cạnh tên trên khắp Sảnh Chính và 4 Bảng Phong Thần suốt 30 ngày!', ex: 'Ví dụ: Tên bạn sẽ hiện là "Nguyễn An [Độc Cô Cầu Bại]" cả lớp đều thấy!', how: '1. Vào Chợ Đen → Tab 4 (Đặc Quyền). 2. Bấm [ĐỔI NGAY] ở Đổi Biệt Danh và gõ tên muốn đặt!' },
   PERK_SEAT: { easy: 'Đặc quyền đời thực (VIP 1+): tự chọn bàn ngồi đẹp hoặc ngồi cạnh bạn thân suốt 1 tuần ngay trên lớp học!', ex: 'Ví dụ: Bạn Ngân đổi phiếu gửi thầy duyệt → cả tuần ngồi bàn 1 cạnh bạn thân!', how: '1. Cần có VIP 1+. 2. Vào Tab 4 Đặc Quyền bấm [ĐỔI NGAY] và ghi vị trí muốn ngồi!' },

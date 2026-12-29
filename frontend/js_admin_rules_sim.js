@@ -6,15 +6,15 @@
 // =========================================================================
 
 function calcEvLocal_(r) {
-  var cost = Math.max(1, parseFloat(r.KEY_ROYAL_COST) || 2000);
-  var ev = 0.1125 * 1000 + 0.01 * 6000;
+  var cost = Math.max(1, parseFloat(r.KEY_ROYAL_COST) || 2400);
+  var ev = 0.10 * 1200 + 0.01 * 6000;
   var pct = Math.round((ev / cost) * 1000) / 10;
   return { cost: cost, ev: Math.round(ev), pct: pct, burn: Math.round((100 - pct) * 10) / 10, safe: pct <= 95 };
 }
 
 function renderEvBarHtml_() {
   var r = AdminState.rulesDraft || {}, st = calcEvLocal_(r);
-  var dirty = Object.keys(r).filter(function (k) { return Number(r[k]) !== Number(AdminState.rulesOrig[k]); }).length;
+  var dirty = Object.keys(r).filter(function (k) { return String(r[k]) !== String(AdminState.rulesOrig[k]); }).length;
   var bg = st.safe ? '#dcfce7;border-color:#16a34a;color:#166534;' : '#fef2f2;border-color:#dc2626;color:#b91c1c;';
   var msg = st.safe
     ? ('CHỐNG LẠM PHÁT AN TOÀN: Rương Nhiệm Vụ thu ' + st.cost + 'V / Trả trung bình ' + st.ev + 'V (EV = ' + st.pct + '% — Đốt ròng ' + st.burn + '%)')
@@ -34,10 +34,11 @@ function renderAdmTabRules_() {
     var isOpen = !!q || (AdminState.rulesOpen[g.id] !== undefined ? !!AdminState.rulesOpen[g.id] : !!g.pending);
     var body = isOpen ? ('<div class="acc-body">' + items.map(function (it) {
       var val = AdminState.rulesDraft[it.k] !== undefined ? AdminState.rulesDraft[it.k] : it.d;
-      var dirty = Number(val) !== Number(AdminState.rulesOrig[it.k]);
+      var dirty = String(val) !== String(AdminState.rulesOrig[it.k]);
       var ctrl = it.t === 'bool'
         ? '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" data-chg="ruleBool" data-k="' + it.k + '" ' + (Number(val) !== 0 ? 'checked' : '') + ' style="width:19px;height:19px;"><span class="pill" style="background:' + (Number(val) !== 0 ? '#16a34a;color:#fff;' : '#64748b;color:#fff;') + '">' + (Number(val) !== 0 ? 'BẬT' : 'TẮT') + '</span></label>'
-        : '<div style="display:flex;align-items:center;gap:5px;"><input type="number" class="inp" data-in="ruleNum" data-k="' + it.k + '" value="' + val + '" min="' + it.min + '" max="' + it.max + '" step="' + it.st + '" style="width:96px;padding:5px 7px;font-size:13px;text-align:right;"><span style="font-size:11px;font-weight:800;color:var(--muted);">' + escapeHtml(it.u) + '</span></div>';
+        : (it.t === 'str' ? '<div style="display:flex;align-items:center;gap:5px;"><input type="text" class="inp" data-in="ruleStr" data-k="' + it.k + '" value="' + escapeHtml(val) + '" style="width:118px;padding:5px 7px;font-size:12px;text-align:center;"><span style="font-size:11px;font-weight:800;color:var(--muted);">' + escapeHtml(it.u) + '</span></div>'
+        : '<div style="display:flex;align-items:center;gap:5px;"><input type="number" class="inp" data-in="ruleNum" data-k="' + it.k + '" value="' + val + '" min="' + it.min + '" max="' + it.max + '" step="' + it.st + '" style="width:96px;padding:5px 7px;font-size:13px;text-align:right;"><span style="font-size:11px;font-weight:800;color:var(--muted);">' + escapeHtml(it.u) + '</span></div>');
       return '<div style="background:' + (dirty ? '#fffbeb' : '#fff') + ';border:2px solid ' + (dirty ? '#d97706' : '#cbd5e1') + ';border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#111;">' +
         '<div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:800;">' + escapeHtml(it.n) + '</div><div style="font-size:10px;color:#64748b;">' + it.k + ' | Gốc: ' + (it.t === 'bool' ? (it.d ? 'BẬT' : 'TẮT') : it.d) + '</div></div>' + ctrl + '</div>';
     }).join('') + '</div>') : '';
@@ -148,6 +149,8 @@ function handleAdminInput(target) {
   else if (kind === 'ruleNum') {
     var k = target.getAttribute('data-k'), v = parseFloat(target.value);
     if (!isNaN(v)) { AdminState.rulesDraft[k] = v; var bar = document.getElementById('s16EvBar'); if (bar) bar.outerHTML = renderEvBarHtml_(); }
+  } else if (kind === 'ruleStr') {
+    AdminState.rulesDraft[target.getAttribute('data-k')] = String(target.value || '').trim();
   }
 }
 
@@ -186,7 +189,7 @@ async function handleAdminClick(act, el) {
   if (act === 'admAudit') {
     var rA = await ApiClient.get('adminAction', { cmd: 'auditLedger', studentIds: el.getAttribute('data-id') });
     var a0 = rA && rA.results && rA.results[0];
-    if (a0) AppUI.alert('KIỂM TOÁN SỔ CÁI: ' + a0.studentId, 'Ví hiện tại: ' + fmtGold(a0.walletGold) + 'V\nTổng Sổ Cái Ledger (' + a0.txCount + ' GD): ' + fmtGold(a0.ledgerSum) + 'V\nChênh lệch: ' + a0.diff + 'V => ' + (a0.matched ? 'KHỚP 100%!' : 'LỆCH SỔ!'));
+    if (a0) AppUI.alert('KIỂM TOÁN SỔ CÁI: ' + a0.studentId, 'Ví hiện tại: ' + fmtAdminGoldVnd_(a0.walletGold) + '\nTổng Ledger (' + a0.txCount + ' GD): ' + fmtAdminGoldVnd_(a0.ledgerSum) + '\nChênh lệch: ' + a0.diff + 'V => ' + (a0.matched ? 'KHỚP 100%!' : 'LỆCH SỔ!'));
     return true;
   }
   if (act === 'admUnlock') {
@@ -224,7 +227,7 @@ async function handleAdminClick(act, el) {
     var rsnV = (document.getElementById('admGoldReason') || {}).value || '';
     if (!tId || amtV === '') { AppUI.toast('Vui lòng nhập đủ Mã HS và Số Vàng!'); return true; }
     var gDisp = tG === 'AUTO' ? 'TỰ DÒ 4 KHỐI' : (tG === 'SANDBOX' ? 'KHỐI SANDBOX' : ('KHỐI ' + tG));
-    if (!(await AppUI.confirm('XÁC NHẬN NGÂN KHỐ (' + gDisp + ')', (gMode === 'SET' ? 'SET VÀNG CỨNG thành ' : 'THƯỞNG / TRỪ ') + fmtGold(amtV) + 'V cho [' + tId + '] tại ' + gDisp + '?'))) return true;
+    if (!(await AppUI.confirm('XÁC NHẬN NGÂN KHỐ (' + gDisp + ')', (gMode === 'SET' ? 'SET VÀNG CỨNG thành ' : 'THƯỞNG / TRỪ ') + fmtAdminGoldVnd_(amtV) + ' cho [' + tId + '] tại ' + gDisp + '?'))) return true;
     AdminState.goldGrade = tG;
     var rG = await ApiClient.post({ mode: 'adminAction', cmd: 'adminGold', goldMode: gMode, targetGrade: tG, targetId: tId, amount: amtV, reason: rsnV });
     if (rG && (rG.ambiguous || rG.foundElsewhere)) { AdminState.goldMatches = rG.matches || rG.foundElsewhere || []; renderCurrentScreen(); }
@@ -240,7 +243,8 @@ async function handleAdminClick(act, el) {
     return true;
   }
   if (act === 'admSaveCfg') {
-    var rC = await ApiClient.post({ mode: 'adminAction', cmd: 'saveGradeConfig', semesterStartUnit: (document.getElementById('admCfgStartU') || {}).value, maxUnit: (document.getElementById('admCfgMaxU') || {}).value, targetUnit: (document.getElementById('admCfgTgtU') || {}).value, baoBai: (document.getElementById('admCfgBaoBai') || {}).value, noteManual: (document.getElementById('admCfgNote') || {}).value, bumpVocab: el.getAttribute('data-bump') === '1' });
+    var pvpChk = document.getElementById('admCfgPvpOn'), opU = (document.getElementById('admCfgOpenU') || {}).value;
+    var rC = await ApiClient.post({ mode: 'adminAction', cmd: 'saveGradeConfig', semesterStartUnit: (document.getElementById('admCfgStartU') || {}).value, maxUnit: (document.getElementById('admCfgMaxU') || {}).value, targetUnit: (document.getElementById('admCfgTgtU') || {}).value, baoBai: (document.getElementById('admCfgBaoBai') || {}).value, noteManual: (document.getElementById('admCfgNote') || {}).value, pvpAttackOn: pvpChk ? (pvpChk.checked ? 1 : 0) : undefined, openUnitNum: opU ? parseInt(opU, 10) : 0, bumpVocab: el.getAttribute('data-bump') === '1' });
     AppUI.toast((rC && rC.message) || 'Đã lưu!'); loadAdminTabData(true); return true;
   }
   if (act === 'admJumpPending') { AdminState.tab = 'rules'; AdminState.rulesOpen = { G0_HK2_PENDING: true }; AdminState.rulesSearch = ''; renderCurrentScreen(); if (!AdminState.rulesSchema) loadAdminTabData(false); AppUI.toast('Đã mở Ngăn 0: Các con số chưa chốt cần duyệt!'); return true; }

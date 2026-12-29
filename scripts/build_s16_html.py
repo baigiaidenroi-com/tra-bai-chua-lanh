@@ -22,6 +22,8 @@ JS_ORDER = [
     'js_market_pvp.js',
     'js_ui_hk2.js',
     'js_roi_and_hud.js',
+    'js_v9_charter_live.js',
+    'js_ts10_student.js',
     'js_item_encyclopedia.js',
     'js_pc_wings.js',
     'js_economy_ui.js',
@@ -32,6 +34,7 @@ JS_ORDER = [
     'js_parent_portal.js',
     'js_parent_social.js',
     'js_admin_suite.js',
+    'js_admin_ts10.js',
     'js_admin_penalty.js',
     'js_admin_penalty_tools.js',
     'js_admin_rules_sim.js',
@@ -128,9 +131,11 @@ if __name__ == '__main__':
     l1, s1 = compile_html(os.path.join(base, 'frontend'), os.path.join(base, 'sandbox.html'), 'SANDBOX', cfg['sandbox_api_url'])
     l2, s2 = compile_html(os.path.join(base, 'frontend'), os.path.join(base, 'index.html'), 'LIVE', cfg['live_api_url'])
     tracked = ['build-config.json', 'scripts/build_s16_html.py', 'sandbox.html', 'index.html']
-    for folder in ('frontend', 'backend', 'assets'):
+    for folder in ('frontend', 'backend', 'assets', 'data'):
+        fdir = os.path.join(base, folder)
+        if not os.path.isdir(fdir): continue
         tracked += [os.path.relpath(os.path.join(d, n), base).replace(os.sep, '/')
-                    for d, _, names in os.walk(os.path.join(base, folder)) for n in names]
+                    for d, _, names in os.walk(fdir) for n in names if not n.startswith('_')]
     hashes = {name: hashlib.sha256(open(os.path.join(base, name), 'rb').read()).hexdigest() for name in sorted(tracked)}
     open(os.path.join(base, 'BUILD_MANIFEST.json'), 'w', encoding='utf-8').write(json.dumps(hashes, indent=2) + '\n')
     # Auto-update Live Telemetry inside docs/HANDOVER.md on EVERY build!

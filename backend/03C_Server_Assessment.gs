@@ -1,4 +1,4 @@
-// Snapshot immutable questions and grade answers on the server.
+// Snapshot immutable questions and grade answers on the server (V9.0: +72h Unit L1 lock).
 var S16Assessment = (function () {
   var acts = { flashcard: 'submitFlashcard', test: 'submitTest', revenge: 'submitRevenge', ghost: 'submitGhostCheck' };
   function key(raw) { return String(raw || '').split('::')[0].replace(/[\*~]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
@@ -64,15 +64,22 @@ var S16Assessment = (function () {
       }
       if (all.filter(function (x) { return x.sid === sid && x.data && x.data.started > now - 3600000; }).length >= 40) throw new Error('\u0110\u00e3 m\u1edf 40 b\u00e0i trong m\u1ed9t gi\u1edd. H\u00e3y ngh\u1ec9 tr\u01b0\u1edbc khi ti\u1ebfp t\u1ee5c.');
       var data = chooseQuestions(grade, sid, p, gSS);
-      var cfg = SchemaManager.readGradeConfig(gSS), um = data.unitPart.match(/^Unit\s+(\d+)/), start = Number(cfg.SEMESTER_START_UNIT) || 7;
+      var cfg = SchemaManager.readGradeConfig(gSS), rules = SchemaManager.readGlobalRules(false);
+      var um = data.unitPart.match(/^Unit\s+(\d+)/), start = Number(cfg.SEMESTER_START_UNIT) || 7;
       var reviewOnly = um && Number(um[1]) < start;
       var logs = gSS.getSheetByName('Logs').getDataRange().getValues(), L = COL_MAP.LOGS;
       var hadL1 = logs.slice(1).some(function (r) { return String(r[L.SID]).trim().toUpperCase() === sid && r[L.ACT_TYPE] === 'TEST_L1' && r[L.SUBJECT] === data.subject && r[L.UNIT_PART] === data.unitPart; });
       data.isOfficial = data.mode === 'test' && !reviewOnly && !hadL1;
-      if (data.isOfficial) S16Security.requireParent(grade, p);
+      if (data.isOfficial) {
+        if (typeof GuardVaultS16 !== 'undefined') {
+          var lck = GuardVaultS16.checkUnitL1Lock(gSS, grade, sid, data.unitPart, rules);
+          if (lck && lck.locked) throw new Error('⏳ Unit ' + lck.unit + ' mới mở chưa đủ 72 giờ (còn ' + lck.remainHrs + 'h, mở thi lúc ' + lck.unlockAtStr + ')! Hãy ôn chắc từ vựng ở Tàng Kinh Các (Flashcard) trước nhé.');
+        }
+        S16Security.requireParent(grade, p);
+      }
       data.requestHash = CoreHub.sha256Hex(S16Operations.canonical(p));
       data.sid = sid; data.grade = grade; data.started = now; data.expires = now + 7200000;
-      data.season = String(SchemaManager.readGradeConfig(gSS).SEASON_ID || 'HK2'); data.epoch = CoreHub.getEpochBoot();
+      data.season = String(cfg.SEASON_ID || 'HK2'); data.epoch = CoreHub.getEpochBoot();
       data.options = {};
       ['useTrangNguyen','useSuperComboTen','usePhao','useKimChung','useSuperComboRev','equipComboRev','hasComboSave'].forEach(function (k) { data.options[k] = p[k] === true; });
       all.filter(function (x) { return x.sid === sid && x.state === 'OPEN'; }).forEach(function (x) { S16Operations.save(gSS, x.row, 'ABANDONED', x.data || {}); });

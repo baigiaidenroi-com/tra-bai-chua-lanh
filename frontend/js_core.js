@@ -66,7 +66,7 @@ var AppState = {
   activeVKInput: null,
   exam: null,
   marketTab: 'basic',
-  spellFilter: 'ALL'
+  spellFilter: 'ALL', pvpAttackOn: true, goldPerVnd: 10, hudMoreOpen: false
 };
 try { S16Local.setItem('s16_dev_id', AppState.deviceId); S16Session.setItem('s16_ses_tk', AppState.sessionToken); } catch (e) {}
 function isBusyInStudyScreen() { return AppState.screen === 'exam' || AppState.screen === 'flashcard' || !!AppState.duel; }
@@ -306,7 +306,7 @@ var HeartbeatMgr = (function () {
     stop();
     tid = setInterval(tick, 60000);
   }
-  function stop() { if (tid) { clearInterval(tid); tid = null; } }
+  function stop() { if (tid) { clearInterval(tid); tid = null; } if (typeof LivePulseMgr !== 'undefined') LivePulseMgr.stop(); }
   return { start: start, stop: stop };
 })();
 function isZaloWebView() { return /Zalo/i.test(navigator.userAgent || ''); }

@@ -74,6 +74,7 @@ async function loadAdminTabData(force) {
       if (typeof loadMigrationState_ === 'function') tasks.push(loadMigrationState_(force));
       if (typeof loadBetaAndCheckpoints_ === 'function') tasks.push(loadBetaAndCheckpoints_(force));
     }
+    if (AdminState.tab === 'ts10' && typeof loadAdminTs10Data_ === 'function') tasks.push(loadAdminTs10Data_(force));
     if (AdminState.tab === 'deploy') {
       if (typeof loadMigrationState_ === 'function') tasks.push(loadMigrationState_(force));
       if (typeof loadBetaAndCheckpoints_ === 'function') tasks.push(loadBetaAndCheckpoints_(force));
@@ -96,7 +97,8 @@ function renderAdminSuiteScreen(root) {
     { k: 'ops', n: '3. TÁC VỤ & NGÂN KHỐ' },
     { k: 'rules', n: '4. LUẬT 7 ACCORDION' },
     { k: 'sim', n: '5. LAB 6 SĨ TỬ E2E' },
-    { k: 'deploy', n: '6. GITHUB & HK2' }
+    { k: 'deploy', n: '6. GITHUB & HK2' },
+    { k: 'ts10', n: '7. 🎯 KHO TS10' }
   ];
 
   var body = '';
@@ -106,6 +108,7 @@ function renderAdminSuiteScreen(root) {
   else if (AdminState.tab === 'rules' && typeof renderAdmTabRules_ === 'function') body = renderAdmTabRules_();
   else if (AdminState.tab === 'sim' && typeof renderAdmTabSim_ === 'function') body = renderAdmTabSim_();
   else if (AdminState.tab === 'deploy' && typeof renderAdmTabDeploy_ === 'function') body = renderAdmTabDeploy_();
+  else if (AdminState.tab === 'ts10' && typeof renderAdmTabTs10_ === 'function') body = renderAdmTabTs10_();
 
   root.innerHTML =
     '<div class="top-bar">' +
@@ -125,14 +128,25 @@ function renderAdminSuiteScreen(root) {
 }
 
 // TAB 1: MULTI-GRADE COCKPIT + RADAR GIAM SAT + CANH BAO SOM SUT GIAM
+function getAdminGoldRate_() {
+  var r = (AdminState.cockpit && AdminState.cockpit.goldPerVnd) || (AppState.goldPerVnd) || Math.max(1, Math.round(getRuleNum('EXCHANGE_GOLD_PER_1K_VND', 10000) / 1000));
+  return Math.max(1, parseInt(r, 10) || 10);
+}
+function fmtAdminGoldVnd_(gold) {
+  var g = Math.round(parseFloat(gold) || 0), vnd = Math.round(g / getAdminGoldRate_());
+  return fmtGold(g) + 'V (≈ ' + fmtGold(vnd) + 'đ)';
+}
+
 function renderAdmTabCockpit_() {
   var priv = AdminState.privacy, ck = AdminState.cockpit, rd = AdminState.radar;
   var ckRows = (ck && ck.grades) ? ck.grades.map(function (g) {
     var stBg = g.status === 'LIVE' ? '#dcfce7;color:#166534;' : (g.status === 'PREVIEW' ? '#e0e7ff;color:#3730a3;' : (g.status === 'EXAM_LOCK' ? '#fef3c7;color:#92400e;' : '#fee2e2;color:#b91c1c;'));
     var openLink = (g.sheetUrl ? (' <a href="' + escapeHtml(g.sheetUrl) + '" target="_blank" class="btn btn-sm btn-blue" style="text-decoration:none;">MỞ SHEET</a>') : '') + ' <button class="btn btn-sm btn-green" data-act="admBeautifyG" data-g="' + escapeHtml(g.grade) + '" title="Làm đẹp & Sắp xếp VocabBank khối ' + escapeHtml(g.grade) + '">🎨 ĐẸP SHEET</button>';
-    var info = g.connected ? ('<td><span class="pill" style="background:' + stBg + '">' + escapeHtml(g.status) + '</span></td><td>' + escapeHtml(g.seasonId) + '</td><td>' + (priv ? '•••' : g.students) + '</td><td>U' + g.maxUnit + '/U' + g.targetUnit + '</td><td>' + g.logs + '</td><td>' + g.unreadMail + ' | <b style="color:' + (g.newPenalties ? '#dc2626' : '#64748b') + ';">' + (g.newPenalties || 0) + ' phạt</b>' + openLink + '</td>') : '<td colspan="6" style="color:var(--muted);">Chưa tạo — Vào Tab 5 bấm nút 1-Click Tạo Cây Thư Mục &amp; 5 Kho!</td>';
+    var pBadge = g.pvpAttackOn === false ? ' <span class="pill" style="background:#dcfce7;color:#14532d;font-size:9.5px;">🕊️ HÒA BÌNH</span>' : '';
+    var gVndCell = '<b>' + fmtGold(g.totalGold || 0) + 'V</b><br><small style="color:#15803d;font-weight:900;">≈ ' + fmtGold(g.totalVnd !== undefined ? g.totalVnd : Math.round((g.totalGold || 0) / getAdminGoldRate_())) + 'đ</small>';
+    var info = g.connected ? ('<td><span class="pill" style="background:' + stBg + '">' + escapeHtml(g.status) + '</span>' + pBadge + '</td><td>' + escapeHtml(g.seasonId) + '</td><td>' + (priv ? '•••' : g.students) + '</td><td>' + gVndCell + '</td><td>U' + g.maxUnit + '/U' + g.targetUnit + '</td><td>' + g.logs + '</td><td>' + g.unreadMail + ' | <b style="color:' + (g.newPenalties ? '#dc2626' : '#64748b') + ';">' + (g.newPenalties || 0) + ' phạt</b>' + openLink + '</td>') : '<td colspan="7" style="color:var(--muted);">Chưa tạo — Vào Tab 6 bấm Tạo 5 Kho!</td>';
     return '<tr style="' + (AppState.grade === g.grade ? 'background:#fef9c3;' : '') + '"><td><button class="btn btn-sm ' + (AppState.grade === g.grade ? 'btn-red' : '') + '" data-act="admGrade" data-val="' + g.grade + '">' + (g.grade === 'SANDBOX' ? 'SANDBOX' : ('KHỐI ' + g.grade)) + '</button></td>' + info + '</tr>';
-  }).join('') : '<tr><td colspan="7">Đang tải tổng quan 4 khối...</td></tr>';
+  }).join('') : '<tr><td colspan="8">Đang tải tổng quan 4 khối...</td></tr>';
 
   var sum = (rd && rd.summary) || { total: 0, critical: 0, warning: 0, clean: 0, missingStudents: 0, bbStudents: 0, bbTotalWords: 0, declining: 0 };
   var tot = Math.max(1, sum.total);
@@ -157,7 +171,7 @@ function renderAdmTabCockpit_() {
       '<td style="text-align:left;font-size:11px;"><b>' + s.progressPct + '%</b> — ' + escapeHtml(missTxt) + '</td>' +
       '<td><span class="pill" style="background:' + (s.bbCount >= 10 ? '#fecaca' : (s.bbCount ? '#e9d5ff' : '#dcfce7')) + ';">' + s.bbCount + ' từ</span></td>' +
       '<td style="text-align:left;font-size:11px;">' + escapeHtml(s.alerts.join(' | ') || 'An toàn') + '</td>' +
-      '<td><b>' + fmtGold(s.gold) + 'V</b></td>' +
+      '<td><b>' + fmtGold(s.gold) + 'V</b><br><small style="color:#15803d;font-weight:900;">≈ ' + fmtGold(s.vnd !== undefined ? s.vnd : Math.round((s.gold || 0) / getAdminGoldRate_())) + 'đ</small></td>' +
       '<td style="white-space:nowrap;">' +
         '<button class="btn btn-sm btn-red" data-act="admRemind" data-id="' + escapeHtml(s.id) + '" data-name="' + escapeHtml(s.name) + '">Nhắc</button> ' +
         '<button class="btn btn-sm btn-purple" data-act="admImp" data-id="' + escapeHtml(s.id) + '">Soi</button> ' +
@@ -167,8 +181,10 @@ function renderAdmTabCockpit_() {
       '</td></tr>';
   }).join('') || '<tr><td colspan="7">Không có học sinh nào trong bộ lọc này.</td></tr>';
 
-  return '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:8px;">TỔNG QUAN SỨC KHỎE 4 KHỐI + SANDBOX (MULTI-GRADE COCKPIT)</div>' +
-    '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Kho</th><th>Trạng Thái</th><th>Học Kỳ</th><th>HS</th><th>Unit</th><th>Logs</th><th>Thư / Phạt Mới</th></tr></thead><tbody>' + ckRows + '</tbody></table></div></div>' +
+  var grandBanner = (ck && ck.grandTotalGold !== undefined) ? ('<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#fefce8;border:2px solid #ca8a04;border-radius:9px;padding:7px 11px;margin-bottom:8px;font-size:12.5px;font-weight:900;color:#78350f;"><span>💰 TỔNG NGÂN SÁCH 4 KHỐI LIVE (10V = 1 VNĐ): <b style="color:#dc2626;font-size:14.5px;">' + fmtAdminGoldVnd_(ck.grandTotalGold) + '</b></span><span>TB/HS: <b>' + fmtAdminGoldVnd_(ck.grandTotalStudents ? Math.round(ck.grandTotalGold / ck.grandTotalStudents) : 0) + '</b></span></div>') : '';
+  var radVndBar = (sum && sum.totalGold !== undefined) ? ('<div style="font-size:12px;font-weight:900;color:#14532d;background:#f0fdf4;border:2px dashed #16a34a;border-radius:8px;padding:6px 10px;margin-bottom:8px;">💵 TỔNG VÍ KHỐI ' + escapeHtml(AppState.grade) + ': <b>' + fmtAdminGoldVnd_(sum.totalGold) + '</b> (Tỷ giá chuẩn V9.0: ' + getAdminGoldRate_() + ' Vàng = 1 VNĐ)</div>') : '';
+  return '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:8px;">TỔNG QUAN SỨC KHỎE 4 KHỐI + SANDBOX (QUY ĐỔI VNĐ 10V = 1Đ)</div>' + grandBanner +
+    '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Kho</th><th>Trạng Thái</th><th>Học Kỳ</th><th>HS</th><th>Tổng Ví (VNĐ)</th><th>Unit</th><th>Logs</th><th>Thư / Phạt Mới</th></tr></thead><tbody>' + ckRows + '</tbody></table></div></div>' +
     '<div class="kpi-grid">' +
       '<div class="kpi-card" style="background:#fef2f2;"><div style="font-size:10px;font-weight:900;color:#b91c1c;">BÁO ĐỘNG ĐỎ</div><div style="font-size:20px;font-weight:900;color:#dc2626;">' + pct(sum.critical) + '</div></div>' +
       '<div class="kpi-card" style="background:#fffbeb;"><div style="font-size:10px;font-weight:900;color:#b45309;">CHƯA XONG BÀI</div><div style="font-size:20px;font-weight:900;color:#d97706;">' + pct(sum.missingStudents) + '</div></div>' +
@@ -176,7 +192,7 @@ function renderAdmTabCockpit_() {
       '<div class="kpi-card" style="background:#fee2e2;"><div style="font-size:10px;font-weight:900;color:#991b1b;">SỤT GIẢM L1</div><div style="font-size:20px;font-weight:900;color:#ef4444;">' + pct(sum.declining) + '</div></div>' +
       '<div class="kpi-card" style="background:#f0fdf4;"><div style="font-size:10px;font-weight:900;color:#166534;">SẠCH SẼ 100%</div><div style="font-size:20px;font-weight:900;color:#16a34a;">' + pct(sum.clean) + '</div></div>' +
     '</div>' +
-    '<div class="neo-card">' +
+    '<div class="neo-card">' + radVndBar +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">' +
         '<button class="btn btn-sm ' + (AdminState.radarMode === 'DEADLINES' ? 'btn-green' : 'btn-yellow') + '" data-act="admRadMode">' + (AdminState.radarMode === 'DEADLINES' ? 'THEO DEADLINE' : 'SOI ĐỦ 6 PHẦN') + '</button>' +
         ['ALL', 'CRITICAL', 'MISSING', 'BLACKBOOK', 'DECLINING', 'CLEAN'].map(function (f) {
@@ -186,7 +202,7 @@ function renderAdmTabCockpit_() {
         '<input class="inp" data-in="admRadSearch" value="' + escapeHtml(AdminState.radarSearch) + '" style="flex:1;min-width:150px;padding:6px 10px;font-size:12px;" placeholder="Tìm tên/Mã HS...">' +
         '<button class="btn btn-sm btn-blue" data-act="admCopyMiss">COPY DS ĐÔN ĐỐC</button>' +
       '</div>' +
-      '<div class="tbl-wrap" style="max-height:56vh;overflow-y:auto;"><table class="s16-tbl"><thead><tr><th>#</th><th>Mã HS &amp; Họ Tên</th><th>Tiến Độ</th><th>Hình Bộ</th><th>Cảnh Báo</th><th>Ví</th><th>Thao Tác Nhanh</th></tr></thead><tbody>' + rRows + '</tbody></table></div></div>';
+      '<div class="tbl-wrap" style="max-height:56vh;overflow-y:auto;"><table class="s16-tbl"><thead><tr><th>#</th><th>Mã HS &amp; Họ Tên</th><th>Tiến Độ</th><th>Hình Bộ</th><th>Cảnh Báo</th><th>Ví (VNĐ)</th><th>Thao Tác Nhanh</th></tr></thead><tbody>' + rRows + '</tbody></table></div></div>';
 }
 
 // TAB 2: TAC VU, CAU DAO TONG, NGAN KHO, BAO BAI & XUAT DE CUONG WORD
@@ -225,7 +241,7 @@ function renderAdmTabOps_() {
         ? ('<div class="gold-match-bar">' + AdminState.goldMatches.map(function (m) {
             var isP = AdminState.goldLastPicked && AdminState.goldLastPicked.grade === m.grade && AdminState.goldLastPicked.id === m.id;
             return '<button type="button" class="gold-match-pill' + (isP ? ' picked' : '') + '" data-act="admGoldPick" data-g="' + escapeHtml(m.grade) + '" data-id="' + escapeHtml(m.id) + '">' +
-              (m.grade === 'SANDBOX' ? 'SB' : ('K' + escapeHtml(m.grade))) + ' · [' + escapeHtml(m.id) + '] ' + escapeHtml(m.name) + ' (' + fmtGold(m.gold) + 'V)</button>';
+              (m.grade === 'SANDBOX' ? 'SB' : ('K' + escapeHtml(m.grade))) + ' · [' + escapeHtml(m.id) + '] ' + escapeHtml(m.name) + ' (' + fmtAdminGoldVnd_(m.gold) + ')</button>';
           }).join('') + '</div>')
         : '<div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;">💡 Gõ Mã HS hoặc Tên rồi bấm <b>🔍 DÒ HS</b> để xác nhận đúng Khối &amp; Ví trước khi cộng/set Vàng.</div>';
       var gTitle = AppState.grade === 'SANDBOX' ? 'SANDBOX' : ('KHỐI ' + escapeHtml(AppState.grade));
@@ -243,7 +259,13 @@ function renderAdmTabOps_() {
       '</div>';
     })() +
     '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:8px;">CẤU HÌNH KHỐI ' + escapeHtml(AppState.grade) + ' &amp; LỊCH BÁO BÀI (TỰ TÁCH DEADLINES ISO)</div>' +
-      '<div class="grid-3" style="margin-bottom:8px;"><div><label style="font-size:11px;font-weight:800;">UNIT đầu HK (HK2=7):</label><input id="admCfgStartU" type="number" class="inp" style="padding:7px;" value="' + (AppState.semesterStartUnit || 7) + '"></div><div><label style="font-size:11px;font-weight:800;">MAX_UNIT mở:</label><input id="admCfgMaxU" type="number" class="inp" style="padding:7px;" value="' + AppState.maxUnit + '"></div><div><label style="font-size:11px;font-weight:800;">UNIT chốt BXH:</label><input id="admCfgTgtU" type="number" class="inp" style="padding:7px;" value="' + AppState.targetUnit + '"></div></div>' +
+      (function () {
+        var gCur = (AdminState.cockpit && AdminState.cockpit.grades || []).find(function (x) { return x.grade === AppState.grade; });
+        var pvpOnCfg = gCur ? (gCur.pvpAttackOn !== false) : (AppState.grade !== '6');
+        return '<div class="grid-3" style="margin-bottom:8px;"><div><label style="font-size:11px;font-weight:800;">UNIT đầu HK (HK2=7):</label><input id="admCfgStartU" type="number" class="inp" style="padding:7px;" value="' + (AppState.semesterStartUnit || 7) + '"></div><div><label style="font-size:11px;font-weight:800;">MAX_UNIT mở:</label><input id="admCfgMaxU" type="number" class="inp" style="padding:7px;" value="' + AppState.maxUnit + '"></div><div><label style="font-size:11px;font-weight:800;">UNIT chốt BXH:</label><input id="admCfgTgtU" type="number" class="inp" style="padding:7px;" value="' + AppState.targetUnit + '"></div></div>' +
+          '<div class="grid-2" style="margin-bottom:8px;align-items:center;"><label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;background:#f0fdf4;border:2px solid #16a34a;border-radius:8px;padding:7px 9px;cursor:pointer;"><input id="admCfgPvpOn" type="checkbox" ' + (pvpOnCfg ? 'checked' : '') + ' style="width:17px;height:17px;"> ⚔️ Bật PvP Tấn Công (Bỏ tick = 🕊️ Hòa Bình Khối 6)</label>' +
+          '<div><label style="font-size:11px;font-weight:800;">⏳ Ghi mốc mở Unit mới (khóa L1 72h):</label><input id="admCfgOpenU" type="number" class="inp" style="padding:6px;" placeholder="VD: 9 (bỏ trống nếu không đổi)"></div></div>';
+      })() +
       '<textarea id="admCfgBaoBai" class="inp" style="height:78px;font-size:12px;margin-bottom:6px;" placeholder="VD: T7 [20/12] han chot 23h59p: UNIT 1 VOCAB phan 1+2">' + escapeHtml(AppState.baoBai) + '</textarea>' +
       '<input id="admCfgNote" class="inp" style="padding:7px;font-size:12px;margin-bottom:8px;" value="' + escapeHtml(AppState.noteManual) + '" placeholder="Ghi chú ghim lên Sảnh Chính (bỏ trống để ẩn)...">' +
       '<div class="grid-2"><button class="btn btn-blue" data-act="admSaveCfg" data-bump="0">LƯU CẤU HÌNH &amp; DEADLINES</button><button class="btn btn-green" data-act="admSaveCfg" data-bump="1">LƯU + PHÁT HÀNH TỪ MỚI</button></div></div>';

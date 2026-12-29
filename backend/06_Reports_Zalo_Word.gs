@@ -171,7 +171,8 @@ var ReportsS16 = (function () {
     for (var i = 1; i < lData.length; i++) { var k = String(lData[i][L.SID] || '').trim().toUpperCase(); if (k) (bySid[k] = bySid[k] || []).push(lData[i]); }
 
     var nowMs = Date.now(), cut7d = nowMs - 7 * 86400000, subjs = ['vocab', 'wordform', 'prep'], taxMinW = parseInt(SchemaManager.readGlobalRules(false).TAX_MIN_WORDS, 10) || 5;
-    var out = [], sum = { total: 0, critical: 0, warning: 0, clean: 0, missingStudents: 0, bbStudents: 0, bbTotalWords: 0, declining: 0 };
+    var rateVnd = Math.max(1, Math.round((parseFloat(SchemaManager.readGlobalRules(false).EXCHANGE_GOLD_PER_1K_VND) || 10000) / 1000));
+    var out = [], sum = { total: 0, critical: 0, warning: 0, clean: 0, missingStudents: 0, bbStudents: 0, bbTotalWords: 0, declining: 0, totalGold: 0, totalVnd: 0, goldPerVnd: rateVnd };
 
     for (var r = 1; r < sData.length; r++) {
       var sr = sData[r], sid = String(sr[S.ID] || '').trim().toUpperCase(), st = String(sr[S.STATUS] || 'ACTIVE').toUpperCase();
@@ -233,14 +234,14 @@ var ReportsS16 = (function () {
       if (offDays >= 4) { alerts.push(offDays === 999 ? 'Chưa làm bài' : ('Ngủ đông ' + offDays + ' ngày')); lvl = 'CRITICAL'; }
       if (cheat7d > 0) { alerts.push('An ninh: ' + cheat7d + ' lần (7 ngày)'); lvl = 'CRITICAL'; }
 
-      sum.total++;
+      sum.total++; var gRad = Math.max(0, Math.round(parseFloat(sr[S.GOLD]) || 0)); sum.totalGold += gRad; sum.totalVnd = Math.round(sum.totalGold / rateVnd);
       if (lvl === 'CRITICAL') sum.critical++; else if (lvl === 'WARNING') sum.warning++; else sum.clean++;
       if (missCnt > 0) sum.missingStudents++;
       if (bbCnt > 0) { sum.bbStudents++; sum.bbTotalWords += bbCnt; }
 
       out.push({
         id: sid, name: String(sr[S.NAME] || sid), lop: String(sr[S.LOP] || ''), zalo: String(sr[S.ZALO] || ''),
-        gold: Math.round(parseFloat(sr[S.GOLD]) || 0), offlineDays: offDays,
+        gold: Math.round(parseFloat(sr[S.GOLD]) || 0), vnd: Math.round((parseFloat(sr[S.GOLD]) || 0) / rateVnd), offlineDays: offDays,
         lastActiveStr: lastMs ? CoreHub.formatDateVN(new Date(lastMs), true).substring(0, 16) : 'Chưa làm bài',
         totalTasks: totalReq, doneTasks: Math.max(0, totalReq - missCnt),
         progressPct: totalReq > 0 ? Math.round(((totalReq - missCnt) / totalReq) * 100) : 100,
@@ -280,7 +281,7 @@ var ReportsS16 = (function () {
       profile: {
         id: sid, name: String(row[S.NAME] || sid), lop: String(row[S.LOP] || ''), zalo: String(row[S.ZALO] || ''),
         startUnit: parseInt(row[S.START_UNIT], 10) || 1, status: String(row[S.STATUS] || 'ACTIVE'),
-        gold: Math.round(parseFloat(row[S.GOLD]) || 0),
+        gold: Math.round(parseFloat(row[S.GOLD]) || 0), vnd: Math.round((parseFloat(row[S.GOLD]) || 0) / Math.max(1, Math.round((parseFloat(SchemaManager.readGlobalRules(false).EXCHANGE_GOLD_PER_1K_VND) || 10000) / 1000))),
         inventory: CoreHub.safeJsonParse(CoreHub.safeReadVault(row[S.INV_JSON]), {}),
         blackbook: CoreHub.safeNormalizeBlackbook(row[S.BB_JSON]),
         memoryBox: CoreHub.safeNormalizeMemoryBox(row[S.MEM_JSON]),
@@ -354,7 +355,7 @@ var ReportsS16 = (function () {
       var rewarded = String(cfg.REWARDED_UNITS || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
       if (rewarded.indexOf('U' + tgtU) > -1) return { status: 'error', message: 'CHẶN LẠM PHÁT: Unit ' + tgtU + ' đã phát thưởng Phong Thần rồi!' };
       var cache = rebuildDashboardCache(g).data, rules = SchemaManager.readGlobalRules(false);
-      var r1 = rules.BXH_TOP1 || 3000, r23 = rules.BXH_TOP23 || 1500, r45 = rules.BXH_TOP45 || 800;
+      var r1 = rules.BXH_TOP1 || 8000, r23 = rules.BXH_TOP23 || 4000, r45 = rules.BXH_TOP45 || 2000;
       var boards = [cache.bxh1, cache.bxh2, cache.bxh3, cache.bxh4], totals = {};
       boards.forEach(function (list) {
         (list || []).forEach(function (u, idx) {

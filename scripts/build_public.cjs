@@ -20,7 +20,16 @@ function buildPublic() {
     if(fs.lstatSync(source).isSymbolicLink())throw Error('Kh\u00f4ng xu\u1ea5t symlink: '+name);
     fs.copyFileSync(source,path.join(out,name));
   }
-  console.log('Ch\u1ec9 xu\u1ea5t index.html, sandbox.html v\u00e0 assets/ v\u00e0o dist/. Kh\u00f4ng xu\u1ea5t backend, t\u00e0i li\u1ec7u ho\u1eb7c kh\u00f3a b\u00ed m\u1eadt.');
+  const ts10=Object.keys(manifest).filter(name=>/^data\/ts10\/[A-Za-z0-9_-]+\.json$/.test(name));
+  if(ts10.length){
+    fs.mkdirSync(path.join(out,'data','ts10'),{recursive:true});
+    for(const name of ts10){
+      const source=path.join(root,name);
+      if(fs.lstatSync(source).isSymbolicLink())throw Error('Kh\u00f4ng xu\u1ea5t symlink: '+name);
+      fs.copyFileSync(source,path.join(out,name));
+    }
+  }
+  console.log('Ch\u1ec9 xu\u1ea5t index.html, sandbox.html, assets/ v\u00e0 data/ts10/ v\u00e0o dist/. Kh\u00f4ng xu\u1ea5t backend, t\u00e0i li\u1ec7u ho\u1eb7c kh\u00f3a b\u00ed m\u1eadt.');
 }
 if(require.main===module){try{buildPublic();}catch(e){console.error(e.message);process.exitCode=1;}}
 module.exports={buildPublic};

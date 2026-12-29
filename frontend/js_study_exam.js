@@ -150,7 +150,7 @@ function renderExamScreen(root) {
   if (ex.useTrangNguyen) spBtns.push('<span class="pill" style="background:#fef08a;color:#9a3412;">CAM KẾT TRẠNG NGUYÊN</span>');
   var elixM = (AppState.profile && AppState.profile.farmState && (parseInt(AppState.profile.farmState.elixirUntil, 10) || 0) > Date.now()) ? Math.ceil((AppState.profile.farmState.elixirUntil - Date.now()) / 60000) : 0;
   if (elixM > 0 && ex.isOfficial) spBtns.push('<span class="pill buff-pill-vltk" style="background:#15803d;color:#fef08a;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('it_itm2', 'buff-ic-sm', 'Linh Đan', '🍵') : '🍵') + ' TỤ KHÍ: ' + elixM + 'P</span>');
-  if (!ex.isOfficial && (inv.LOUPE || 0) > (ex.loupeUsed || 0)) spBtns.push('<button class="btn btn-sm btn-green" data-act="useLoupe">🔍 KÍNH LÚP (x' + ((inv.LOUPE || 0) - (ex.loupeUsed || 0)) + ')</button>');
+  if ((inv.LOUPE || 0) > (ex.loupeUsed || 0)) spBtns.push('<button class="btn btn-sm btn-green" data-act="useLoupe">🔍 KÍNH LÚP (x' + ((inv.LOUPE || 0) - (ex.loupeUsed || 0)) + ')</button>');
   if ((inv.SP_THO3 || 0) > ex.timeBoostUsed && ex.timeBoostUsed < 2) spBtns.push('<button class="btn btn-sm btn-yellow" data-act="useTimeBoost">+' + (rl.SP_THO3_ADD_SEC || 45) + 'S (x' + ((inv.SP_THO3 || 0) - ex.timeBoostUsed) + ')</button>');
   if (!ex.isOfficial && (ex.eyeLeft > 0 || (inv.SP_THUY2 || 0) > 0)) spBtns.push('<button class="btn btn-sm btn-blue" data-act="useEye">THIÊN NHÃN' + (ex.eyeLeft > 0 ? (' (' + ex.eyeLeft + ')') : '') + '</button>');
   if (ex.isOfficial && ex.mode !== 'revenge' && ex.hasComboSave) spBtns.push('<span class="pill" style="background:#ffedd5;color:#c2410c;">GIỮ COMBO: BẬT</span>');
@@ -198,7 +198,7 @@ function renderExamScreen(root) {
     if (cur.timeLeft === 8 && !cur.isSpy && !cur.isReviewOnly) {
       var hb = document.getElementById('s16HotTimeBox');
       if (hb && !hb.innerHTML) {
-        var upT = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(getRuleNum('UPSALE_TIME_COST', 2500), true, false).finalPrice : getRuleNum('UPSALE_TIME_COST', 2500);
+        var upT = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(getRuleNum('UPSALE_TIME_COST', 4000), true, false).finalPrice : getRuleNum('UPSALE_TIME_COST', 4000);
         hb.innerHTML = '<button class="btn btn-sm btn-red" data-act="examHotUpsale" data-uid="UPSALE_TIME">' + (typeof s16ArtImg === 'function' ? s16ArtImg('it_upsale_time', 'ev-mini-ic', '+45s', '⏱️') : '⏱️ ') + 'MUA THÊM +45 GIÂY (-' + fmtGold(upT) + 'V)</button>';
       }
     }
@@ -221,9 +221,9 @@ function checkExamAnswer(isTimeout) {
   var fb = document.getElementById('s16ExamFb'), btn = document.getElementById('s16BtnCheck');
   if (allOk) {
     ex.correct++; ex.combo++; if (ex.combo > ex.maxCombo) ex.maxCombo = ex.combo; ex.fixedKeys.push(cleanKey);
-    var cMap = { 3: getRuleNum('COMBO_MOC_3', 20), 5: getRuleNum('COMBO_MOC_5', 50), 8: getRuleNum('COMBO_MOC_8', 50), 9: getRuleNum('COMBO_MOC_9', 100), 10: getRuleNum('COMBO_MOC_10', 300) };
+    var cMap = { 3: getRuleNum('COMBO_MOC_3', 50), 5: getRuleNum('COMBO_MOC_5', 100), 8: getRuleNum('COMBO_MOC_8', 100), 9: getRuleNum('COMBO_MOC_9', 200), 10: getRuleNum('COMBO_MOC_10', 600) };
     var cMod = ex.combo % 10 || 10, cBonus = cMap[cMod] || 0;
-    var estG = (ex.isSpy || ex.isReviewOnly) ? 0 : (ex.mode === 'revenge' ? getRuleNum('BLACKBOOK_REWARD_FIX', 150) : (ex.mode === 'ghost' ? getRuleNum('GHOST_REWARD', 100) : (getRuleNum('BASE_GOLD_CORRECT', 200) + cBonus)));
+    var estG = (ex.isSpy || ex.isReviewOnly) ? 0 : (ex.mode === 'revenge' ? getRuleNum('BLACKBOOK_REWARD_FIX', 300) : (ex.mode === 'ghost' ? getRuleNum('GHOST_REWARD', 200) : (getRuleNum('BASE_GOLD_CORRECT', 700) + cBonus)));
     if (estG > 0 && typeof spawnBuyWowFx === 'function') spawnBuyWowFx(btn, estG, ex.combo >= 3 ? ('🔥 COMBO x' + ex.combo) : '');
     var fireTxt = ex.combo >= 8 ? '⚡ SIÊU LIÊN TRẢM x' : (ex.combo >= 3 ? '🔥 CHÁY COMBO x' : '✨ Chuỗi x');
     var goldNote = estG > 0 ? (' • Dự kiến <b style="color:#b45309;font-size:16px;">+' + fmtGold(estG) + 'V</b>' + (cBonus ? (' (gồm +' + cBonus + 'V Combo!)') : '')) : ' (Ôn tập / Soi nháp 0V)';
@@ -238,15 +238,16 @@ function checkExamAnswer(isTimeout) {
     ex.details.push({ vn: q.vn, note: wrongNotes.join(' | ') });
     var upHtml = '';
     if (!savedCombo && !ex.isSpy && !ex.isReviewOnly && ex.isOfficial && ex.lostCombo >= 6) {
-      var upC = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(getRuleNum('UPSALE_COMBO_COST', 3200), true, false).finalPrice : getRuleNum('UPSALE_COMBO_COST', 3200);
+      var upC = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(getRuleNum('UPSALE_COMBO_COST', 4800), true, false).finalPrice : getRuleNum('UPSALE_COMBO_COST', 4800);
       upHtml += '<div style="margin-top:8px;"><button class="btn btn-sm btn-yellow" data-act="examHotUpsale" data-uid="UPSALE_COMBO">' + (typeof s16ArtImg === 'function' ? s16ArtImg('it_upsale_combo', 'ev-mini-ic', 'Cứu Combo', '🔥') : '🔥 ') + 'ĐỨT COMBO ' + ex.lostCombo + '! CỨU NGAY (' + fmtGold(upC) + 'V)</button></div>';
     }
     if (ex.mode === 'revenge' && !ex.healNoLoss && !ex.useKimChung) {
-      var upS = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(getRuleNum('UPSALE_SHIELD_COST', 1600), true, false).finalPrice : getRuleNum('UPSALE_SHIELD_COST', 1600);
-      upHtml += '<div style="margin-top:8px;"><button class="btn btn-sm btn-purple" data-act="examHotUpsale" data-uid="UPSALE_SHIELD">' + (typeof s16ArtImg === 'function' ? s16ArtImg('it_upsale_shield', 'ev-mini-ic', 'Kim Chung', '🛡️') : '🛡️ ') + 'MUA KIM CHUNG KHẨN ĐỠ 3 ĐÒN (' + fmtGold(upS) + 'V)</button></div>';
+      var upS = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(getRuleNum('UPSALE_SHIELD_COST', 3200), true, false).finalPrice : getRuleNum('UPSALE_SHIELD_COST', 3200);
+      upHtml += '<div style="margin-top:8px;"><button class="btn btn-sm btn-purple" data-act="examHotUpsale" data-uid="UPSALE_SHIELD">' + (typeof s16ArtImg === 'function' ? s16ArtImg('it_upsale_shield', 'ev-mini-ic', 'Kim Chung', '🛡️') : '🛡️ ') + 'MUA CHUÔNG ĐỠ PHẠT 2X (3 ĐÒN) (' + fmtGold(upS) + 'V)</button></div>';
     }
-    var lossNote = ex.mode === 'revenge' ? (ex.healNoLoss ? ' <span class="pill" style="background:#dcfce7;color:#166534;">🛡️ CHỮA LÀNH: 0V (KHÔNG TRỪ)</span>' : ' <span class="pill" style="background:#dc2626;color:#fff;">-300V</span>') : (ex.mode === 'ghost' ? ' <span class="pill" style="background:#dc2626;color:#fff;">↩️ VĂNG LẠI VÀO HÌNH BỘ!</span>' : '');
-    if (ex.mode === 'revenge' && !ex.healNoLoss && typeof spawnBuyWowFx === 'function') spawnBuyWowFx(btn, -Math.abs(getRuleNum('BLACKBOOK_PENALTY_WRONG', 300)), '');
+    var penShow = Math.abs(getRuleNum('BLACKBOOK_PENALTY_WRONG', 600));
+    var lossNote = ex.mode === 'revenge' ? (ex.healNoLoss ? ' <span class="pill" style="background:#dcfce7;color:#166534;">💚 CHỮA LÀNH: 0V (KHÔNG TRỪ)</span>' : ' <span class="pill" style="background:#dc2626;color:#fff;">-' + fmtGold(penShow) + 'V</span>') : (ex.mode === 'ghost' ? ' <span class="pill" style="background:#dc2626;color:#fff;">↩️ VĂNG LẠI SỔ ĐEN!</span>' : '');
+    if (ex.mode === 'revenge' && !ex.healNoLoss && typeof spawnBuyWowFx === 'function') spawnBuyWowFx(btn, -Math.abs(getRuleNum('BLACKBOOK_PENALTY_WRONG', 600)), '');
     fb.innerHTML = '<div class="neo-card" style="background:#fef2f2;border-color:#ef4444;color:#b91c1c;font-weight:800;">' + (isTimeout ? 'HẾT GIỜ!' : 'CHƯA ĐÚNG!') + lossNote + '<div style="margin-top:5px;color:#111;">' + escapeHtml(wrongNotes.join(' | ')) + '</div>' + (savedCombo ? '<div style="color:#c2410c;margin-top:4px;">Hỏa Phụng Liên Trảm đã giữ nguyên chuỗi Combo!</div>' : '') + upHtml + '</div>';
   }
   ex.idx++;
@@ -336,11 +337,13 @@ function renderResultScreen(root) {
         '<div style="font-size:16px;font-weight:900;color:#b45309;margin:6px 0;">BIẾN ĐỘNG VÍ (MÁY CHỦ): ' + (r.goldDelta >= 0 ? '+' : '') + fmtGold(r.goldDelta || 0) + ' VÀNG</div>' +
         (r.secStatus && r.secStatus !== 'OK' ? '<div class="pill" style="background:#fee2e2;color:#b91c1c;">TRẠNG THÁI AN NINH: ' + escapeHtml(r.secLabel || r.secStatus) + '</div> ' : '') +
         (r.reviewOnly ? '<div class="pill" style="background:#ccfbf1;color:#0f766e;">CHẾ ĐỘ ÔN TẬP HK1 (0 VÀNG — KHÔNG PHẠT SỔ ĐEN)</div> ' : '') +
-        (r.earlyBird > 0 ? '<div class="pill" style="background:#dcfce7;color:#166534;">THƯỞNG EARLY BIRD +' + fmtGold(r.earlyBird) + 'V!</div> ' : '') +
+        (r.earlyBird > 0 ? '<div class="pill" style="background:#dcfce7;color:#166534;">⚡ EARLY BIRD +' + fmtGold(r.earlyBird) + 'V!</div> ' : '') +
+        (r.perfectBonus > 0 ? '<div class="pill" style="background:#fef08a;color:#b91c1c;">🏆 TUYỆT ĐỐI 10/10 +' + fmtGold(r.perfectBonus) + 'V!</div> ' : '') +
+        ((!r.isSpy && ex.isOfficial && sc >= getRuleNum('PVP_HOCUS_PROTECT_SCORE', 9.5) && (!r.secStatus || r.secStatus === 'OK')) ? '<div class="pill" style="background:#16a34a;color:#fef08a;">🎓 KIM THÂN HỌC BÁ 24H (0V — MIỄN NHIỄM 100% PVP!)</div> ' : '') +
         (r.comboMsg ? '<div class="neo-card" style="background:linear-gradient(90deg,#fef08a,#fed7aa);border-color:#ea580c;color:#9a3412;font-weight:900;margin:8px 0;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_streak_fire', 'ev-mini-ic', 'Combo', '🔥') : '') + escapeHtml(r.comboMsg) + '</div>' : '') +
         (Array.isArray(r.chestAwards) && r.chestAwards.length ? '<div class="neo-card" style="background:#fef9c3;border-color:#d97706;color:#9a3412;font-weight:900;margin:8px 0;">' + escapeHtml(r.chestAwards.join(' • ')) + '</div>' : '') +
         (r.tnBonus > 0 ? '<div class="pill" style="background:#fef08a;color:#9a3412;">TRẠNG NGUYÊN +' + fmtGold(r.tnBonus) + 'V!</div> ' : '') +
-        (r.elixirBonus > 0 ? '<div class="pill buff-pill-vltk" style="background:#dcfce7;color:#166534;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('it_itm2', 'buff-ic-sm', 'Linh Đan', '🍵') : '🍵') + ' LINH ĐAN TỤ KHÍ +' + fmtGold(r.elixirBonus) + 'V!</div> ' : '') +
+        (r.elixirBonus > 0 ? '<div class="pill buff-pill-vltk" style="background:#dcfce7;color:#166534;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('it_itm2', 'buff-ic-sm', 'Linh Đan', '🍵') : '🍵') + ' LINH ĐAN TẬP TRUNG +' + fmtGold(r.elixirBonus) + 'V!</div> ' : '') +
         (r.petDelta ? ('<div class="pill" style="background:' + (r.petDelta > 0 ? '#dbeafe;color:#1e40af;' : '#fee2e2;color:#b91c1c;') + '">🐾 LINH VỆ SĨ ' + (r.petDelta > 0 ? '+' : '') + fmtGold(r.petDelta) + 'V</div>') : '') +
         '<div style="text-align:left;margin-top:14px;background:#f8fafc;border:2px solid #111;border-radius:8px;padding:10px;font-size:13px;">' + errHtml + '</div>' +
       '</div>' + extraBtns +

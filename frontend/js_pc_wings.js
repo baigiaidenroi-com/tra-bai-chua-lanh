@@ -82,7 +82,7 @@ function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
     '</div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;">' +
       '<div style="min-width:0;flex:1;">' +
-        '<div style="font-size:12.5px;font-weight:900;color:#fff;">' + (cd.live ? '🔥 ĐANG CHÁY HÀNG' : '🔥 SẮP GIẢM SỐC') + ' <span class="pill" style="background:#facc15;color:#111;font-size:10px;">-35% → -45%</span></div>' +
+        '<div style="font-size:12.5px;font-weight:900;color:#fff;">' + (cd.live ? '🔥 ĐANG CHÁY HÀNG' : '🔥 SẮP GIẢM SỐC') + ' <span class="pill" style="background:#facc15;color:#111;font-size:10px;">TỐI ĐA -35%</span></div>' +
         '<div style="font-size:11.5px;font-weight:700;color:#fef9c3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(dealNames || 'Chìa Khóa, Gương Tiền Tri, Bùa Bình An') + '</div>' +
       '</div>' +
       '<button class="btn btn-sm btn-yellow" style="flex-shrink:0;" data-act="openMarket">' + (isPrev ? 'THAM QUAN' : 'SĂN NGAY') + '</button>' +
@@ -98,13 +98,23 @@ function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
         '<span class="pill" style="background:#2563eb;color:#fff;">CHỈ MỞ FLASHCARD &amp; THAM QUAN</span>' +
       '</div></div>';
   } else {
+    var mustRows = [];
+    if ((pv.ghostCount || 0) > 0) mustRows.push('<div class="must-act-row"><span>👻 <b>Khảo Bài Sổ Tay Thù Vặt (' + pv.ghostCount + ' từ)</b> đang chờ trả bài!</span><button class="btn btn-sm btn-red" data-act="openGhostQuest">TRẢ BÀI</button></div>');
+    (pv.pendingDuels || []).slice(0, 3).forEach(function (d) {
+      mustRows.push('<div class="must-act-row"><span>⚔️ <b>' + escapeHtml(d.senderName) + '</b> gửi ' + escapeHtml(d.title || 'Chiến Thư 1v1') + ' (Cọc ' + fmtGold(d.joinCost) + 'V · Thắng +' + fmtGold(d.prize) + 'V)</span><div style="display:flex;gap:4px;"><button class="btn btn-sm btn-red" data-act="accDuel" data-ev="' + escapeHtml(d.eventId) + '" data-cost="' + d.joinCost + '">NHẬN ĐẤU</button><button class="btn btn-sm" data-act="decDuel" data-ev="' + escapeHtml(d.eventId) + '">Từ chối</button></div></div>');
+    });
+    (pv.activeRains || []).filter(function (r) { return !r.alreadyClaimed; }).slice(0, 2).forEach(function (r) {
+      mustRows.push('<div class="must-act-row"><span>🧧 <b>Mưa Lì Xì</b> của ' + escapeHtml(r.senderName) + ' (còn ' + r.remaining + '/' + r.total + ' bao)!</span><button class="btn btn-sm btn-yellow" data-act="openRain" data-ev="' + escapeHtml(r.eventId) + '">NHẶT BAO</button></div>');
+    });
+    var mustHtml = mustRows.length ? ('<div class="must-act-bar"><div style="font-size:12px;font-weight:900;color:#b91c1c;">⚡ CẦN PHẢN HỒI NGAY (' + mustRows.length + ')</div>' + mustRows.join('') + '</div>') : '';
     var rows = (liveTodoRows || []).slice();
     if (Number(AppState.rules.TET_EVENT_ON) !== 0 && !(pv && pv.haiLocDoneToday)) {
       rows.unshift({ txt: s16ArtImg('ev_hailoc', 'ev-mini-ic', 'Hái Lộc', '🌸') + '<b>Hái Lộc Đầu Xuân hôm nay</b> (chưa nhận lượt miễn phí!)', btn: '<button class="btn btn-sm btn-yellow" data-act="startTetHaiLoc">HÁI NGAY</button>' });
     }
 
+    todoHtml = mustHtml;
     if (rows.length) {
-      todoHtml = '<div class="todo-strip">' +
+      todoHtml += '<div class="todo-strip">' +
         '<div style="font-size:12px;font-weight:900;color:#9a3412;margin-bottom:5px;">🎯 VIỆC CẦN LÀM NGAY HÔM NAY (' + rows.length + ')</div>' +
         rows.slice(0, 4).map(function (r) {
           return '<div class="todo-row"><span>' + r.txt + '</span>' + r.btn + '</div>';
@@ -118,7 +128,10 @@ function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
 function renderTier2StudyStationHtml_(isPrev) {
   var tCls = isPrev ? 'btn-disabled' : 'btn-red';
   var gCls = isPrev ? 'btn-disabled' : 'btn-green';
-  return '<div class="neo-card station-wrap">' +
+  var ts10Card = (!isPrev && (AppState.grade === '9' || AppState.grade === 'SANDBOX'))
+    ? '<div class="ts10-dash-banner"><div><b style="font-size:14.5px;color:#fef08a;">🎯 CHIẾN DỊCH ÔN THI TUYỂN SINH 10 TP.HCM 2027 (KHỐI 9)</b><div style="font-size:12px;font-weight:800;color:#e0f2fe;margin-top:2px;">9 Chuyên đề × 3 Level · Reading tô sáng dẫn chứng · +80/+120/+180V/câu mới (trần 1.200V/N) + 1 🟡 Rương!</div></div><button class="btn btn-sm btn-yellow" data-act="openTs10">🚀 VÀO LUYỆN TS10</button></div>'
+    : '';
+  return '<div class="neo-card station-wrap">' + ts10Card +
     '<div class="sec-kicker">🎯 TRẠM HỌC &amp; THI 1-CHẠM (HÀNH TRÌNH TRI THỨC)</div>' +
     '<div class="station-grid-2">' +
       '<div class="station-box station-fc">' +

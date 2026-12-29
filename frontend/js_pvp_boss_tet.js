@@ -50,10 +50,10 @@ function queueOrShowPvpAlerts(alerts) {
 function clearBossRaidTimer_() { if (_bossRaidTid) { clearInterval(_bossRaidTid); _bossRaidTid = null; } }
 
 async function launchBossRaid_(tier) {
-  var isVip = tier === 'VIP';
-  var cost = isVip ? getRuleNum('BOSS_RAID_VIP_COST', 6000) : getRuleNum('BOSS_RAID_STD_COST', 3000);
-  var ok = await AppUI.confirm('ĐỘT KÍCH TỤ BẢO BỒN (' + (isVip ? 'PHÚ HÀO' : 'THƯỜNG') + ')', 'Phí cọc: ' + fmtGold(cost) + 'V (VIP 2/3 được giảm thêm).\n• Giải đúng 100% ' + (isVip ? '4 từ trong 30 giây' : '3 từ trong 25 giây') + ' (Unit HK2).\n• CẤM RỜI MÀN HÌNH — rời là Cẩm Y Vệ bắt sống ngay!\n• Thắng rút tới ' + (isVip ? '18% (tối đa 28.000V)' : '10% (tối đa 15.000V)') + ' từ Tụ Bảo Bồn!', 'XUNG PHONG!', 'ĐỂ SAU');
-  if (!ok) return;
+  if (typeof openBossBuyModal_ === 'function') { openBossBuyModal_(tier); return; }
+  await execStartBossRaidNow_(tier);
+}
+async function execStartBossRaidNow_(tier) {
   var r = await ApiClient.post({ mode: 'bossTetAction', action: 'startBossRaid', studentId: AppState.studentId, tier: tier });
   if (!r || r.status !== 'ok') { AppUI.toast((r && r.message) || 'Không thể bắt đầu Đột Kích!'); return; }
   syncGoldAndInvFromRes(r);
@@ -90,14 +90,14 @@ async function submitBossRaidNow_(aborted) {
   var r = await ApiClient.post({ mode: 'bossTetAction', action: 'submitBossRaid', studentId: AppState.studentId, raidId: st.raidId, answers: ans, aborted: !!aborted });
   if (!r || r.status !== 'ok') { AppUI.closeModal(); AppUI.toast((r && r.message) || 'Lỗi Đột Kích!'); return; }
   syncGoldAndInvFromRes(r);
-  if (AppState.pvpState) { AppState.pvpState.treasury = AppState.pvpState.treasury || {}; if (r.poolAfter !== undefined) AppState.pvpState.treasury.pool = r.poolAfter; if (r.hpAfter !== undefined) AppState.pvpState.treasury.hp = r.hpAfter; }
+  if (AppState.pvpState) { AppState.pvpState.treasury = AppState.pvpState.treasury || {}; if (r.poolAfter !== undefined) AppState.pvpState.treasury.pool = r.poolAfter; if (r.hpAfter !== undefined) { AppState.pvpState.treasury.hp = r.hpAfter; if (AppState.pvpState.treasury.worldBoss) { AppState.pvpState.treasury.worldBoss.hp = r.hpAfter; if (r.cycle) AppState.pvpState.treasury.worldBoss.cycle = r.cycle; } } }
   refreshPvpFromServer(true).then(function () { renderCurrentScreen(); });
   var foot = (r.canHush && r.raidId)
     ? '<button class="btn btn-sm btn-yellow" data-act="hushRaid" data-rid="' + escapeHtml(r.raidId) + '" data-cost="' + (r.hushCost || 600) + '">🤫 TRẢ ' + fmtGold(r.hushCost || 600) + 'V BỊT MIỆNG (ẨN TÊN)</button><button class="btn btn-sm btn-dark" data-act="closeModal">CHẤP NHẬN LÊN BÁO</button>'
     : '<button class="btn btn-sm btn-green" data-act="closeModal">VỀ SẢNH XEM TỤ BẢO BỒN</button>';
-  var html = '<div class="neo-card" style="background:' + (r.won ? '#dcfce7;border-color:#16a34a;color:#166534;' : '#fef2f2;border-color:#dc2626;color:#991b1b;') + 'font-size:14px;font-weight:900;">' + escapeHtml(r.message) + '</div>' +
-    '<div style="font-size:12px;font-weight:800;">Số dư Tụ Bảo Bồn hiện tại: <b style="color:#dc2626;">' + fmtGold(r.poolAfter || 0) + ' Vàng</b> | Lớp Khóa Boss còn: <b>' + (r.hpAfter !== undefined ? r.hpAfter : '?') + '</b></div>';
-  AppUI.openModal(r.won ? '💥 PHÁ KHÓA TỤ BẢO BỒN THÀNH CÔNG!' : '🚨 KẾT QUẢ ĐỘT KÍCH NGÂN KHỐ', html, r.won ? '#16a34a' : '#dc2626', '#fff', foot);
+  var html = '<div class="neo-card" style="background:' + (r.won || r.hitBoss ? '#dcfce7;border-color:#16a34a;color:#166534;' : '#f8fafc;border-color:#475569;color:#1e293b;') + 'font-size:13.5px;font-weight:900;white-space:pre-line;">' + escapeHtml(r.message) + '</div>' +
+    '<div style="font-size:12px;font-weight:800;">🏺 Tụ Bảo Bồn: <b style="color:#dc2626;">' + fmtGold(r.poolAfter || 0) + 'V</b> · 🐉 Máu Boss #' + (r.cycle || 1) + ': <b>' + fmtGold(r.hpAfter !== undefined ? r.hpAfter : 0) + '/' + fmtGold(r.maxHp || 20000) + ' HP</b></div>';
+  AppUI.openModal(r.won ? '💥 BOSS TỤ BẢO BỒN ĐÃ NỔ TUNG!' : (r.hitBoss ? '⚔️ CHÉM TRÚNG BOSS TỤ BẢO BỒN!' : '🕊️ KẾT QUẢ ĐỘT KÍCH (ẨN DANH)'), html, r.won || r.hitBoss ? '#16a34a' : '#334155', '#fff', foot);
   renderCurrentScreen();
 }
 
@@ -122,7 +122,7 @@ async function openPublicTreasuryModalLive() {
 }
 
 function renderSpyCheckReportModal_(r) {
-  var wCost = r.wipeCost || getRuleNum('SP_WIPE_TRACE_COST', 3000);
+  var wCost = r.wipeCost || getRuleNum('SP_WIPE_TRACE_COST', 4000);
   var rows = (r.report || []).map(function (it) {
     var stPill = it.revealed ? '<span class="pill" style="background:#dc2626;color:#fff;">⚠️ ĐÃ BỊ LẬT MẶT!</span>'
       : (it.wiped ? '<span class="pill" style="background:#64748b;color:#fff;">ĐÃ XÓA DẤU VẾT</span>' : '<span class="pill" style="background:#dcfce7;color:#166534;">VẪN AN TOÀN</span>');
@@ -132,7 +132,7 @@ function renderSpyCheckReportModal_(r) {
   AppUI.openModal('🕵️ BÁO CÁO MẬT THÁM NGẦM', rows || '<div style="padding:14px;">Chưa có mật án nào.</div>', '#0f172a', '#facc15', '');
 }
 async function openSpyCheckModal_() {
-  var cost = getRuleNum('SP_SPY_CHECK_COST', 1200);
+  var cost = getRuleNum('SP_SPY_CHECK_COST', 1600);
   if (!(await AppUI.confirm('MẬT THÁM NGẦM', 'Chi ' + fmtGold(cost) + ' Vàng để kiểm tra xem các nạn nhân 72h qua đã dùng Thủy Kính lật mặt bạn hay chưa?', 'THUÊ MẬT THÁM', 'THÔI'))) return;
   var r = await ApiClient.post({ mode: 'bossTetAction', action: 'spyCheck', studentId: AppState.studentId });
   if (!r || r.status !== 'ok') { AppUI.toast((r && r.message) || 'Không thể kiểm tra!'); return; }
@@ -141,7 +141,7 @@ async function openSpyCheckModal_() {
 function renderArmorBreakList_(qRaw) {
   var box = document.getElementById('s16AbListBox'); if (!box) return;
   var q = stripVN(qRaw).trim(), list = ((AppState.pvpState && AppState.pvpState.targets) || []).filter(function (t) { return !q || stripVN(t.name).indexOf(q) > -1; });
-  var protMin = fmtGold(getRuleNum('PVP_PROTECT_MIN_GOLD', 10000));
+  var protMin = fmtGold(getRuleNum('PVP_PROTECT_MIN_GOLD', 30000));
   list.sort(function (a, b) { return (a.protectedGold ? 1 : 0) - (b.protectedGold ? 1 : 0); });
   box.innerHTML = list.map(function (t) {
     var note = t.protectedGold ? ('🛡️ Ví Bảo Hộ (< ' + protMin + 'V — Miễn bị Phá Giáp)') : t.note;
@@ -198,19 +198,20 @@ async function handleBossTetClick(act, el) {
     return true;
   }
   if (act === 'buyPeace') {
-    var pt = el.getAttribute('data-tier'), rP = await ApiClient.post({ mode: 'bossTetAction', action: 'buyPeace', studentId: AppState.studentId, tierId: pt });
+    var pt = el.getAttribute('data-tier'), invP = (AppState.profile && AppState.profile.inventory) || {}, hasCpnS = Array.isArray(invP._coupons) && invP._coupons.some(function (c) { return c && c.expMs > Date.now() && (c.scope === 'SHIELD' || c.scope === 'ANY'); });
+    var rP = await ApiClient.post({ mode: 'bossTetAction', action: 'buyPeace', studentId: AppState.studentId, tierId: pt, useCoupon: hasCpnS });
     if (rP && rP.status === 'ok') { syncGoldAndInvFromRes(rP); renderCurrentScreen(); await AppUI.alert('BÙA BÌNH AN HỘ MỆNH', rP.message); refreshPvpFromServer(true).then(function () { if (AppState.inMarketModal) renderMarketBody(); renderCurrentScreen(); }); }
     else AppUI.toast((rP && rP.message) || 'Không mua được!');
     return true;
   }
   if (act === 'buyReflect7d') {
-    if (!(await AppUI.confirm('PHẢN CHẤN KIM CANG 7 NGÀY', 'Kích hoạt phản đòn không giới hạn suốt 7 ngày với giá ' + fmtGold(getRuleNum('SP_REFLECT7D_COST', 18000)) + 'V?'))) return true;
+    if (!(await AppUI.confirm('⚡ GÓI PHẢN ĐÒN 7N (4 LẦN · VIP 2+)', 'Kích hoạt 4 lần Phản Đòn bí mật suốt 7 ngày với giá ' + fmtGold(getRuleNum('SP_REFLECT7D_COST', 16000)) + 'V?'))) return true;
     var rR = await ApiClient.post({ mode: 'bossTetAction', action: 'buyReflect7d', studentId: AppState.studentId });
     if (rR && rR.status === 'ok') { syncGoldAndInvFromRes(rR); renderCurrentScreen(); await AppUI.alert('PHẢN CHẤN 7 NGÀY', rR.message); refreshPvpFromServer(true).then(function () { if (AppState.inMarketModal) renderMarketBody(); renderCurrentScreen(); }); }
     else AppUI.toast((rR && rR.message) || 'Lỗi!');
     return true;
   }
-  if (act === 'openArmorBreak') { openArmorBreakPicker_(); return true; }
+  if (act === 'openArmorBreak') { if (typeof openTargetPickerModal === 'function') openTargetPickerModal('SP_KIM1'); else openArmorBreakPicker_(); return true; }
   if (act === 'execArmorBreak') {
     var fromB = !!AppState.usingFromBalo; AppState.usingFromBalo = false;
     var rB = await ApiClient.post({ mode: 'bossTetAction', action: 'castArmorBreak', studentId: AppState.studentId, targetId: el.getAttribute('data-id'), fromBalo: fromB });
