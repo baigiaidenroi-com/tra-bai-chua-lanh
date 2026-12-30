@@ -216,8 +216,8 @@ body.ts10-fullscreen .ts10-para-pair { font-size: 15.5px !important; }
   border-color: #FACC15 !important; transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 .couplet-festive-red .couplet-branch-full {
-  opacity: 0.94 !important; z-index: 2 !important; object-fit: cover !important;
-  filter: saturate(1.18) brightness(1.06) drop-shadow(0 2px 6px rgba(127, 29, 29, 0.45));
+  opacity: 0.96 !important; z-index: 2 !important; object-fit: cover !important; background: transparent !important;
+  filter: saturate(1.12) brightness(1.04) drop-shadow(0 4px 10px rgba(80, 14, 14, 0.52));
 }
 .couplet-festive-red .pc-couplet-en { position: relative; z-index: 3 !important; }
 .couplet-festive-red .pc-couplet-en span {
@@ -238,8 +238,8 @@ body.ts10-fullscreen .ts10-para-pair { font-size: 15.5px !important; }
   gap: 4px !important; padding: 8px 4px 7px 4px !important;
 }
 .grade-beast-ic.grade-beast-xl {
-  width: 84px !important; height: 84px !important; object-fit: contain !important;
-  filter: drop-shadow(0 4px 7px rgba(20, 18, 16, 0.24)) !important;
+  width: 88px !important; height: 88px !important; object-fit: contain !important; background: transparent !important;
+  filter: drop-shadow(0 5px 9px rgba(20, 18, 16, 0.28)) !important;
 }
 .grade-card-clean .grade-title { font-size: 16.5px !important; text-align: center; white-space: nowrap; }
 

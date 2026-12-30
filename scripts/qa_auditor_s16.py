@@ -311,7 +311,15 @@ def run_full_audit(base_dir):
     else:
         errors.append("[GATE 9 REGRESSION] Missing scripts/test_s16_regression.py!")
 
-    print("=== SENIOR QA & SECURITY AUDIT SUMMARY (S16 V10.0-FINAL — 9 GATES) ===")
+    # GATE 10: Run Permanent Rule Lock Ledger Guard!
+    rl_path = os.path.join(base_dir, 'scripts', 'rule_lock_guard.py')
+    if os.path.isfile(rl_path):
+        r10 = subprocess.run([sys.executable, rl_path], capture_output=True, text=True, encoding='utf-8', errors='replace')
+        if r10.returncode != 0:
+            errors.append(f"[GATE 10 RULE LOCK] FAILED:\n{r10.stdout}\n{r10.stderr}")
+    else:
+        errors.append('[GATE 10 RULE LOCK] Missing scripts/rule_lock_guard.py!')
+    print("=== SENIOR QA & SECURITY AUDIT SUMMARY (S16 V10.0-FINAL — 10 GATES) ===")
     print(f"  Backend .gs files  : {len(be_files)} (all <= 420L) | Global funcs: {len(gs_funcs)} (0 dup) | {len(all_props)} ScriptProperties documented")
     print(f"  Frontend files     : {len(fe_files)} (all <= 420L) | Global funcs: {len(js_funcs)} (0 dup)")
     print(f"  Event bindings     : {len(used_acts)} data-act | {len(used_ins)} data-in | Living Docs: {len(req_docs)}/9")

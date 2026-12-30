@@ -33,3 +33,7 @@ Giữ khóa CSS, assets, schema, giới hạn 420 dòng và tiếng Việt có d
 - Bắt đầu chuẩn hóa từ **`v1.00`**.
 - Cập nhật nhỏ / sửa lỗi / tinh chỉnh giao diện: tăng số lẻ 2 chữ số (`v1.01`, `v1.02`, ..., `v1.99`).
 - Chỉ nhảy số lớn (`v2.00`, `v3.00`...) khi có **Big Update** tính năng lớn.
+
+## 4. Chống Quên Luật & Kho Tinh Hoa Vĩnh Viễn (Gate 10 Auto-Lock)
+- Mọi quy tắc/tinh hoa chốt trong chat BẮT BUỘC ghi vào `docs/LOCKED_RULES_LEDGER.json` (tự kiểm định qua `scripts/rule_lock_guard.py`).
+- Kho tinh hoa OCR & Ingest lưu vĩnh viễn tại `docs/S16_OCR_INGEST_DISTILLERY.md`; đọc trực tiếp, không nạp lại ZIP gốc.

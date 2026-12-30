@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0",
+  "description": "So khoa cung 100% quy tac & tinh hoa S16. Moi quy tac trong day duoc scripts/rule_lock_guard.py kiem dinh TU DONG moi lan build/deploy. CAM xoa quy tac cu; chi them quy tac moi khi chot tinh nang/va loi moi.",
+  "updatedAt": "2026-12-30",
+  "rules": [
+    {
+      "id": "R-001",
+      "category": "CORE_ARCH",
+      "title": "Khoa cung 420 dong/tep cho backend/*.gs, frontend/*.js/.css, scripts/*.py",
+      "added_in": "v1.00",
+      "type": "max_lines_glob",
+      "globs": [
+        "backend/*.gs",
+        "frontend/*.js",
+        "frontend/*.css",
+        "scripts/*.py"
+      ],
+      "max_lines": 420
+    },
+    {
+      "id": "R-002",
+      "category": "UI_V308",
+      "title": "6 anh 3D Tu Linh (Kh6-9) & Hoa Mai-Dao phai ton tai va la True-RGBA (do trong suot >= 35%)",
+      "added_in": "v3.08",
+      "type": "rgba_webp_check",
+      "files": [
+        "assets/v3_grade_6.webp",
+        "assets/v3_grade_7.webp",
+        "assets/v3_grade_8.webp",
+        "assets/v3_grade_9.webp",
+        "assets/v3_mai_full.webp",
+        "assets/v3_dao_full.webp"
+      ],
+      "min_transparent_pct": 35.0
+    },
+    {
+      "id": "R-003",
+      "category": "UI_V308",
+      "title": "Dong bo cache-buster ?v=308 va version v3.08 giua version.json, 00_Core_Hub.gs, js_core.js, js_pc_wings.js",
+      "added_in": "v3.08",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "version.json",
+          "contains": [
+            "\"clientVersion\": \"v3.08\""
+          ]
+        },
+        {
+          "file": "backend/00_Core_Hub.gs",
+          "contains": [
+            "clientVersion: 'v3.08'"
+          ]
+        },
+        {
+          "file": "frontend/js_core.js",
+          "contains": [
+            "CLIENT_VERSION: 'v3.08'"
+          ]
+        },
+        {
+          "file": "frontend/js_pc_wings.js",
+          "contains": [
+            ".webp?v=308"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-004",
+      "category": "KNOWLEDGE_VAULT",
+      "title": "Kho tinh hoa OCR & Ingest (ELT Studio + 6 kho OCR) luu vinh vien trong docs/S16_OCR_INGEST_DISTILLERY.md",
+      "added_in": "v3.08",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "docs/S16_OCR_INGEST_DISTILLERY.md",
+          "contains": [
+            "ELT Studio V10.10.8",
+            "OpenDataLoader-PDF 2.7.0",
+            "MinerU 4.4.6",
+            "OCRmyPDF 17.15.1",
+            "PaddleOCR 3.8.0",
+            "Ultralytics 8.4.245",
+            "Tesseract 5.5.5",
+            "<= 15 trang/mẻ",
+            "Zero-DOM-Text",
+            "Meta-Prompt 10 Khuôn Rời"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-005",
+      "category": "ANTI_REGRESSION",
+      "title": "GEMINI.md, deployer_pack.py & check_all.py bat buoc tro toi LOCKED_RULES_LEDGER.json & rule_lock_guard.py",
+      "added_in": "v3.08",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "GEMINI.md",
+          "contains": [
+            "LOCKED_RULES_LEDGER.json",
+            "S16_OCR_INGEST_DISTILLERY.md"
+          ]
+        },
+        {
+          "file": "scripts/deployer_pack.py",
+          "contains": [
+            "LOCKED_RULES_LEDGER.json",
+            "S16_OCR_INGEST_DISTILLERY.md"
+          ]
+        },
+        {
+          "file": "scripts/check_all.py",
+          "contains": [
+            "scripts/rule_lock_guard.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-006",
+      "category": "UX_SECURITY",
+      "title": "Khong dung backdrop-filter trong frontend/*.css",
+      "added_in": "v1.00",
+      "type": "glob_must_not_contain",
+      "globs": [
+        "frontend/*.css"
+      ],
+      "forbidden": [
+        "backdrop-filter"
+      ]
+    },
+    {
+      "id": "R-007",
+      "category": "UX_MOBILE",
+      "title": "Giu 4 the Tu Linh chon khoi & 2 lien Mai-Dao tren PC Wings",
+      "added_in": "v3.05",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_auth_dash.js",
+          "contains": [
+            "TƯỚC ĐIỂU - 6",
+            "MỘC LANG - 7",
+            "HỎA KÌ LÂN - 8",
+            "CHÂN LONG - 9",
+            "v3_grade_"
+          ]
+        },
+        {
+          "file": "frontend/js_pc_wings.js",
+          "contains": [
+            "v3_mai_full",
+            "v3_dao_full",
+            "couplet-festive-red"
+          ]
+        }
+      ]
+    }
+  ]
+}

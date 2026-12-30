@@ -2423,8 +2423,8 @@ body.ts10-fullscreen .ts10-para-pair { font-size: 15.5px !important; }
   border-color: #FACC15 !important; transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 .couplet-festive-red .couplet-branch-full {
-  opacity: 0.94 !important; z-index: 2 !important; object-fit: cover !important;
-  filter: saturate(1.18) brightness(1.06) drop-shadow(0 2px 6px rgba(127, 29, 29, 0.45));
+  opacity: 0.96 !important; z-index: 2 !important; object-fit: cover !important; background: transparent !important;
+  filter: saturate(1.12) brightness(1.04) drop-shadow(0 4px 10px rgba(80, 14, 14, 0.52));
 }
 .couplet-festive-red .pc-couplet-en { position: relative; z-index: 3 !important; }
 .couplet-festive-red .pc-couplet-en span {
@@ -2445,8 +2445,8 @@ body.ts10-fullscreen .ts10-para-pair { font-size: 15.5px !important; }
   gap: 4px !important; padding: 8px 4px 7px 4px !important;
 }
 .grade-beast-ic.grade-beast-xl {
-  width: 84px !important; height: 84px !important; object-fit: contain !important;
-  filter: drop-shadow(0 4px 7px rgba(20, 18, 16, 0.24)) !important;
+  width: 88px !important; height: 88px !important; object-fit: contain !important; background: transparent !important;
+  filter: drop-shadow(0 5px 9px rgba(20, 18, 16, 0.28)) !important;
 }
 .grade-card-clean .grade-title { font-size: 16.5px !important; text-align: center; white-space: nowrap; }
 
@@ -2915,7 +2915,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.07', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.08', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -3053,7 +3053,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.07',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.08',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -3212,8 +3212,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'LIVE',
-  CLIENT_VERSION: 'v3.07',
-  BUILD_ID: 'BLD-20261230-S16-v3.07'
+  CLIENT_VERSION: 'v3.08',
+  BUILD_ID: 'BLD-20261230-S16-v3.08'
 };
 var PETS_S16 = [
   { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
@@ -8875,7 +8875,7 @@ function s16ArtImg(name, cls, alt, fbEmoji) {
   var safeName = String(name || '').replace(/[^A-Za-z0-9_-]/g, '');
   var safeCls = escapeHtml(cls || 's16-ic');
   var fb = escapeHtml(fbEmoji || '✨');
-  return '<img src="assets/' + safeName + '.webp?v=307" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
+  return '<img src="assets/' + safeName + '.webp?v=308" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
 }
 (function () {
   if (typeof document === 'undefined' || window.__s16ImgErrBound) return;

@@ -6,7 +6,7 @@ def main():
     if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
     if not shutil.which('node'):raise RuntimeError('Thi\u1ebfu Node.js 22+.')
     env=dict(os.environ,PYTHONIOENCODING='utf-8',PYTHONUTF8='1')
-    commands=[[sys.executable,'scripts/build_s16_html.py'],[sys.executable,'scripts/check_package.py'],[sys.executable,'scripts/qa_auditor_s16.py'],['node','scripts/check_syntax.cjs'],['node','tests/security_runtime.cjs'],['node','tests/integration_runtime.cjs'],['node','tests/interactions_runtime.cjs'],['node','tests/deployment_runtime.cjs'],[sys.executable,'tests/uploader_runtime.py']]
+    commands=[[sys.executable,'scripts/build_s16_html.py'],[sys.executable,'scripts/check_package.py'],[sys.executable,'scripts/qa_auditor_s16.py'],[sys.executable,'scripts/rule_lock_guard.py'],['node','scripts/check_syntax.cjs'],['node','tests/security_runtime.cjs'],['node','tests/integration_runtime.cjs'],['node','tests/interactions_runtime.cjs'],['node','tests/deployment_runtime.cjs'],[sys.executable,'tests/uploader_runtime.py']]
     for cmd in commands:
         print('\n>>> '+' '.join(cmd),flush=True)
         result=subprocess.run(cmd,cwd=ROOT,env=env)
