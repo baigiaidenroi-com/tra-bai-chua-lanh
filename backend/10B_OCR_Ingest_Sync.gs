@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.20 — GD3 OCR INGEST & DRIVE SYNC
+// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.21 — GD3 OCR INGEST & DRIVE SYNC
 // MO TA: 1. Luu MANIFEST.json tung job vao Drive S16_INGEST_JOBS/<JobID>/.
 //        2. Duy tri S16_INGEST_JOBS/INDEX.json (40 job gan nhat, Zero-DOM-Text).
 //        3. Luu S16_INGEST_JOBS/MANIFEST_SYNC.json doi chieu kho TS10.
@@ -10,6 +10,7 @@ var OcrIngestS16 = (function () {
   var ROOT_INGEST_DIR = 'S16_INGEST_JOBS';
   var INDEX_FILE = 'INDEX.json';
   var MANIFEST_SYNC_FILE = 'MANIFEST_SYNC.json';
+  var KEY_HUB_FILE = 'KEY_HUB_STATUS.json';
   var MAX_INDEX_JOBS = 40;
 
   function getIngestRoot_() {
@@ -171,6 +172,55 @@ var OcrIngestS16 = (function () {
     });
   }
 
+
+  function syncKeyHubSummary(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) {
+      return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị để đồng bộ trạng thái Key Hub!' };
+    }
+    var lockGrade = CoreHub.normalizeGrade(grade || 'SANDBOX');
+    return CoreHub.withGradeLock(lockGrade, function () {
+      var rootDir = getIngestRoot_();
+      var raw = (params.summary && typeof params.summary === 'object') ? params.summary : {};
+      var inKeys = Array.isArray(raw.keys) ? raw.keys.slice(0, 60) : [];
+      var inMods = Array.isArray(raw.models) ? raw.models.slice(0, 12) : [];
+      var snap = {
+        schema: 'S16_KEY_HUB_CLOUD_SUMMARY_V1',
+        syncedAtVN: CoreHub.formatDateVN(new Date(), true),
+        last_probe_at: String(raw.last_probe_at || '').slice(0, 40),
+        total_keys: clampNum_(raw.total_keys, 0, 200, inKeys.length),
+        enabled_keys: clampNum_(raw.enabled_keys, 0, 200, 0),
+        gemini_enabled: clampNum_(raw.gemini_enabled, 0, 200, 0),
+        groq_enabled: clampNum_(raw.groq_enabled, 0, 200, 0),
+        groq_alive: clampNum_(raw.groq_alive, 0, 200, 0),
+        models: inMods.map(function (m) {
+          return {
+            id: String((m && m.id) || '').slice(0, 64),
+            label: String((m && m.label) || '').slice(0, 24),
+            tier: String((m && m.tier) || '').slice(0, 16),
+            alive: clampNum_(m && m.alive, 0, 200, 0),
+            total: clampNum_(m && m.total, 0, 200, 0)
+          };
+        }),
+        keys: inKeys.map(function (k, idx) {
+          var mk = String((k && k.masked_key) || '').slice(0, 24);
+          if (/^(AIza|gsk_|AQ\.)/.test(mk) && mk.indexOf('...') === -1) mk = mk.slice(0, 6) + '...' + mk.slice(-4);
+          return {
+            index: clampNum_(k && k.index, 1, 200, idx + 1),
+            email: String((k && k.email) || '').slice(0, 80),
+            masked_key: mk,
+            kind: String((k && k.kind) || 'OTHER').slice(0, 20),
+            enabled: !(k && k.enabled === false),
+            uses: clampNum_(k && k.uses, 0, 999999, 0),
+            alive_count: clampNum_(k && k.alive_count, 0, 20, 0),
+            total_models: clampNum_(k && k.total_models, 1, 20, 1)
+          };
+        })
+      };
+      writeJsonFile_(rootDir, KEY_HUB_FILE, snap);
+      return { status: 'ok', keyHubSummary: snap };
+    });
+  }
+
   function listJobs(grade, params) {
     if (!S16Security.isAdmin(params.adminToken)) {
       return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị để xem Xưởng OCR!' };
@@ -178,6 +228,7 @@ var OcrIngestS16 = (function () {
     var rootDir = getIngestRoot_();
     var idxObj = readJsonFile_(rootDir, INDEX_FILE, { version: 'S16_INGEST_INDEX_V1', jobs: [] });
     var syncObj = readJsonFile_(rootDir, MANIFEST_SYNC_FILE, null);
+    var khObj = readJsonFile_(rootDir, KEY_HUB_FILE, null);
     var jobs = Array.isArray(idxObj.jobs) ? idxObj.jobs : [];
     return {
       status: 'ok',
@@ -185,7 +236,8 @@ var OcrIngestS16 = (function () {
       updatedAtVN: idxObj.updatedAtVN || '',
       totalJobs: jobs.length,
       jobs: jobs,
-      manifestSync: syncObj
+      manifestSync: syncObj,
+      keyHubSummary: khObj
     };
   }
 
@@ -193,6 +245,7 @@ var OcrIngestS16 = (function () {
     ROOT_INGEST_DIR: ROOT_INGEST_DIR,
     saveJobSnapshot: saveJobSnapshot,
     syncManifestSnapshot: syncManifestSnapshot,
+    syncKeyHubSummary: syncKeyHubSummary,
     listJobs: listJobs
   };
 })();

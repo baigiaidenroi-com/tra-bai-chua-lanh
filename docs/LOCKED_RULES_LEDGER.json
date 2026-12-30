@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.20 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.21 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.20\""
+            "\"clientVersion\": \"v3.21\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.20'"
+            "clientVersion: 'v3.21'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.20'"
+            "CLIENT_VERSION: 'v3.21'"
           ]
         },
         {
@@ -889,6 +889,93 @@
             "load_all_key_pools",
             "groq_txt_rot",
             "groq_vis_rot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-027",
+      "category": "KEY_HUB_FIX_V321",
+      "title": "Va 3 loi soi LIVE gia (Groq /models auto-discovery chong 404, Gemini 3 thinking max_output_tokens=64 chong EMPTY, soi tuan tu tung key chong tu ban RPM)",
+      "added_in": "v3.21",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/key_hub_groq.py",
+          "contains": [
+            "GROQ_MODELS_URL",
+            "def discover_groq_models(",
+            "GROQ_NON_CHAT_RX"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_probe.py",
+          "contains": [
+            "allow_thought_fallback",
+            "max_output_tokens=64",
+            "def _probe_one_key(",
+            "time.sleep(0.35)"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_store.py",
+          "contains": [
+            "gemini-3.1-flash-lite-preview",
+            "gemma-4-31b-it",
+            "RETIRED_MODEL_REPLACEMENTS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-028",
+      "category": "ADMIN_TAB75_KEYHUB_V321",
+      "title": "Tich hop AI Key Hub Pro thang vao Web Admin S16 Tab 7.5 (CORS + PNA 127.0.0.1:8765, vercel.json CSP, Drive masked summary syncKeyHubSummary)",
+      "added_in": "v3.21",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_admin_ts10_keyhub.js",
+          "contains": [
+            "renderAdmTs10KeyHubHtml_",
+            "handleAdminKeyHubClick_",
+            "127.0.0.1:8765",
+            "syncKeyHubSummary"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10.js",
+          "contains": [
+            "5. AI KEY HUB",
+            "renderAdmTs10KeyHubHtml_",
+            "handleAdminKeyHubClick_"
+          ]
+        },
+        {
+          "file": "scripts/build_s16_html.py",
+          "contains": [
+            "'js_admin_ts10_keyhub.js'"
+          ]
+        },
+        {
+          "file": "vercel.json",
+          "contains": [
+            "http://127.0.0.1:8765",
+            "http://localhost:8765"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_server.py",
+          "contains": [
+            "Access-Control-Allow-Private-Network",
+            "def do_OPTIONS("
+          ]
+        },
+        {
+          "file": "backend/10B_OCR_Ingest_Sync.gs",
+          "contains": [
+            "syncKeyHubSummary",
+            "KEY_HUB_STATUS.json"
           ]
         }
       ]

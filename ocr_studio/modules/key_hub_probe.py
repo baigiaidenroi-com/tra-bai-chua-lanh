@@ -84,16 +84,25 @@ def classify_http_result(code: int, err_text: str) -> tuple[str, str]:
     return "ERR", str(code or "ERR")
 
 
-def _extract_rest_text(resp_json: dict[str, Any]) -> str:
+def _extract_rest_text(resp_json: dict[str, Any], allow_thought_fallback: bool = False) -> str:
     cands = resp_json.get("candidates") or []
-    parts_out: list[str] = []
+    visible: list[str] = []
+    thoughts: list[str] = []
     for cand in cands[:1]:
         content = cand.get("content") or {}
         for pt in content.get("parts") or []:
             t = pt.get("text")
-            if t:
-                parts_out.append(str(t))
-    return "\n".join(parts_out).strip()
+            if not t:
+                continue
+            if pt.get("thought") is True:
+                thoughts.append(str(t))
+            else:
+                visible.append(str(t))
+    if visible:
+        return "\n".join(visible).strip()
+    if allow_thought_fallback and (thoughts or cands):
+        return ("\n".join(thoughts).strip() or "OK")
+    return ""
 
 
 def _invoke_single_gateway(
@@ -138,6 +147,7 @@ def call_gemini_rest(
     max_output_tokens: int | None = None,
     timeout_sec: float = 45.0,
     gateway_override: str = "",
+    is_probe: bool = False,
 ) -> dict[str, Any]:
     """Call Gemini/Gemma via REST with automatic AQ. (Vertex Express) / AIza (AI Studio) routing."""
     parts: list[dict[str, Any]] = []
@@ -166,7 +176,7 @@ def call_gemini_rest(
         else:
             payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
 
-    gws = [gateway_override] if gateway_override in GATEWAY_BASES else gateways_for_key(api_key)
+    gws = [gateway_override] if gateway_override in GATEWAY_BASES else (["VERTEX_V1", "VERTEX_V1B1"] if (is_probe and detect_key_kind(api_key) == "AQ_VERTEX") else gateways_for_key(api_key))
     last_res: dict[str, Any] = {"ok": False, "status": "ERR", "badge": "ERR", "code": 0, "gateway": "", "text": "", "error": ""}
 
     for gw in gws:
@@ -176,7 +186,7 @@ def call_gemini_rest(
         if code == 200:
             try:
                 parsed = json.loads(body)
-                txt = _extract_rest_text(parsed)
+                txt = _extract_rest_text(parsed, allow_thought_fallback=is_probe)
                 if txt:
                     return {
                         "ok": True, "status": "OK", "badge": "200", "code": 200,
@@ -206,8 +216,9 @@ def probe_single_cell(api_key: str, model: str, timeout_sec: float = 14.0) -> di
         model=model,
         prompt_text="Reply OK",
         temperature=0.0,
-        max_output_tokens=8,
+        max_output_tokens=64,
         timeout_sec=timeout_sec,
+        is_probe=True,
     )
     return {
         "status": res["status"],
@@ -230,33 +241,55 @@ def probe_matrix_live(vault_path: Path = VAULT_FILE, max_workers: int = 8) -> di
     vault = load_vault(vault_path)
     models = vault.get("models") or list(DEFAULT_MODELS)
     active_recs = [r for r in vault.get("keys", []) if r.get("enabled", True) and r.get("key")]
-    tasks: list[tuple[dict[str, Any], str, bool]] = []
-    for rec in active_recs:
-        is_groq = (rec.get("kind") or detect_key_kind(rec["key"])) == "GROQ"
-        if is_groq:
-            tasks.append((rec, "GROQ", True))
-        else:
-            for m in models:
-                tasks.append((rec, m["id"], False))
+    try:
+        from modules.key_hub_groq import discover_groq_models
+    except ImportError:
+        from ocr_studio.modules.key_hub_groq import discover_groq_models
 
-    if tasks:
-        workers = max(1, min(max_workers, len(tasks)))
+    # Discover live Groq models once using first active Groq key so every Groq row probes a real live model
+    groq_live: list[str] = []
+    for r in active_recs:
+        if (r.get("kind") or detect_key_kind(r["key"])) == "GROQ":
+            d = discover_groq_models(r["key"], timeout_sec=10.0)
+            if d.get("ok") and d.get("models"):
+                groq_live = list(d["models"])
+                vault["groq_live_models"] = groq_live[:8]
+                break
+
+    def _probe_one_key(rec: dict[str, Any]) -> tuple[dict[str, Any], dict[str, dict[str, Any]], int]:
+        is_g = (rec.get("kind") or detect_key_kind(rec["key"])) == "GROQ"
+        out_cells: dict[str, dict[str, Any]] = {}
+        if is_g:
+            out_cells["GROQ"] = probe_groq_key(rec["key"], model=(groq_live[0] if groq_live else ""))
+            return rec, out_cells, 1
+        cnt = 0
+        dead_cell: dict[str, Any] | None = None
+        for idx_m, m in enumerate(models):
+            mid = m["id"]
+            if dead_cell is not None:
+                out_cells[mid] = dict(dead_cell)
+                cnt += 1
+                continue
+            if idx_m > 0:
+                time.sleep(0.35)
+            cell = probe_single_cell(rec["key"], mid)
+            out_cells[mid] = cell
+            cnt += 1
+            if cell.get("status") == "INVALID":
+                dead_cell = cell
+        return rec, out_cells, cnt
+
+    total_cells = 0
+    if active_recs:
+        workers = max(1, min(max_workers, len(active_recs)))
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
-            fut_map = {
-                ex.submit(probe_groq_key, rec["key"]) if is_g else ex.submit(probe_single_cell, rec["key"], mid): (rec, mid)
-                for rec, mid, is_g in tasks
-            }
-            for fut in concurrent.futures.as_completed(fut_map):
-                rec, mid = fut_map[fut]
-                try:
-                    cell = fut.result()
-                except Exception as exc:
-                    cell = {"status": "ERR", "badge": "ERR", "code": 0, "gateway": "", "ms": 0, "message": str(exc)[:100], "checked_at": now_vn_str()}
-                rec.setdefault("probe", {})[mid] = cell
+            for rec, out_cells, cnt in ex.map(_probe_one_key, active_recs):
+                rec.setdefault("probe", {}).update(out_cells)
+                total_cells += cnt
 
     vault["last_probe_at"] = now_vn_str()
     save_vault(vault, vault_path)
-    return {"probed_keys": len(active_recs), "probed_cells": len(tasks), "last_probe_at": vault["last_probe_at"]}
+    return {"probed_keys": len(active_recs), "probed_cells": total_cells, "last_probe_at": vault["last_probe_at"], "groq_models": groq_live[:4]}
 
 
 def discover_models_live(vault_path: Path = VAULT_FILE) -> dict[str, Any]:
@@ -297,9 +330,9 @@ def discover_models_live(vault_path: Path = VAULT_FILE) -> dict[str, Any]:
 def test_rotation_live(vault_path: Path = VAULT_FILE) -> dict[str, Any]:
     """Run 1 real rotating test call (Groq fast pool + Gemini AQ./AIza pool) to verify live execution."""
     try:
-        from modules.key_hub_groq import GROQ_PROBE_MODEL, call_groq_rest
+        from modules.key_hub_groq import GROQ_TEXT_MODELS, call_groq_rest, discover_groq_models
     except ImportError:
-        from ocr_studio.modules.key_hub_groq import GROQ_PROBE_MODEL, call_groq_rest
+        from ocr_studio.modules.key_hub_groq import GROQ_TEXT_MODELS, call_groq_rest, discover_groq_models
 
     vault = load_vault(vault_path)
     models = [m["id"] for m in (vault.get("models") or DEFAULT_MODELS)]
@@ -313,12 +346,19 @@ def test_rotation_live(vault_path: Path = VAULT_FILE) -> dict[str, Any]:
     last_err = ""
 
     # Try Groq first for instant Text/JSON check, then Gemini AQ./AIza
+    g_models = list(vault.get("groq_live_models") or [])
+    if groq_recs and not g_models:
+        d_g = discover_groq_models(groq_recs[0]["key"], timeout_sec=10.0)
+        g_models = list(d_g.get("models") or GROQ_TEXT_MODELS)
+        if d_g.get("ok") and d_g.get("models"):
+            vault["groq_live_models"] = g_models[:8]
+    g_mdl = g_models[0] if g_models else GROQ_TEXT_MODELS[0]
     for rec in groq_recs:
         tried += 1
-        res = call_groq_rest(rec["key"], GROQ_PROBE_MODEL, "Trả lời ngắn gọn đúng 2 chữ: S16 OK", max_tokens=16, timeout_sec=12.0)
+        res = call_groq_rest(rec["key"], g_mdl, "Trả lời ngắn gọn đúng 2 chữ: S16 OK", max_tokens=24, timeout_sec=12.0)
         rec.setdefault("probe", {})["GROQ"] = {
             "status": res["status"], "badge": res["badge"], "code": int(res["code"]),
-            "gateway": "GROQ", "model": GROQ_PROBE_MODEL, "ms": int(res.get("ms", 0)),
+            "gateway": "GROQ", "model": g_mdl, "ms": int(res.get("ms", 0)),
             "message": res["error"][:120], "checked_at": now_vn_str(),
         }
         if res["ok"]:
@@ -326,7 +366,7 @@ def test_rotation_live(vault_path: Path = VAULT_FILE) -> dict[str, Any]:
             save_vault(vault, vault_path)
             return {
                 "ok": True, "email": rec.get("email", ""), "masked_key": mask_key(rec["key"]),
-                "kind": "GROQ", "gateway": "GROQ", "model": GROQ_PROBE_MODEL,
+                "kind": "GROQ", "gateway": "GROQ", "model": g_mdl,
                 "ms": res["ms"], "reply": res["text"][:100], "tried": tried,
             }
         last_err = f"{rec.get('email')} (GROQ): {res['badge']} {res['error'][:70]}"
@@ -334,7 +374,7 @@ def test_rotation_live(vault_path: Path = VAULT_FILE) -> dict[str, Any]:
     for mid in models:
         for rec in gem_recs:
             tried += 1
-            res = call_gemini_rest(rec["key"], mid, "Trả lời ngắn gọn đúng 2 chữ: S16 OK", max_output_tokens=16, timeout_sec=14.0)
+            res = call_gemini_rest(rec["key"], mid, "Trả lời ngắn gọn đúng 2 chữ: S16 OK", max_output_tokens=64, timeout_sec=14.0, is_probe=True)
             rec.setdefault("probe", {})[mid] = {
                 "status": res["status"], "badge": res["badge"], "code": int(res["code"]),
                 "gateway": res["gateway"], "ms": int(res.get("ms", 0)),

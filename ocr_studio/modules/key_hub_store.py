@@ -19,13 +19,17 @@ VAULT_FILE = BASE_DIR / "keys_vault.json"
 _LOCK = threading.RLock()
 
 DEFAULT_MODELS: list[dict[str, str]] = [
-    {"id": "gemini-2.5-flash", "label": "2.5-Flash", "tier": "Tầng S"},
-    {"id": "gemini-2.5-flash-lite", "label": "2.5-Lite", "tier": "Tầng S"},
-    {"id": "gemini-3-flash-preview", "label": "3-Flash", "tier": "Tầng A"},
-    {"id": "gemini-3.1-flash-lite-preview", "label": "3.1-Lite", "tier": "Tầng A"},
-    {"id": "gemini-2.0-flash", "label": "2.0-Flash", "tier": "Tầng A"},
-    {"id": "gemma-3-27b-it", "label": "gemma-3-27b", "tier": "Tầng B"},
+    {"id": "gemini-3.1-flash-lite-preview", "label": "3.1-Lite", "tier": "Tầng S"},
+    {"id": "gemini-3-flash-preview", "label": "3-Flash", "tier": "Tầng S"},
+    {"id": "gemini-3.5-flash-lite", "label": "3.5-Lite", "tier": "Tầng A"},
+    {"id": "gemini-2.5-flash", "label": "2.5-Flash", "tier": "Tầng A"},
+    {"id": "gemini-2.5-flash-lite", "label": "2.5-Lite", "tier": "Tầng A"},
+    {"id": "gemma-4-31b-it", "label": "gemma-4-31b", "tier": "Tầng B"},
 ]
+RETIRED_MODEL_REPLACEMENTS = {
+    "gemini-2.0-flash": {"id": "gemini-3.5-flash-lite", "label": "3.5-Lite", "tier": "Tầng A"},
+    "gemma-3-27b-it": {"id": "gemma-4-31b-it", "label": "gemma-4-31b", "tier": "Tầng B"},
+}
 
 EMAIL_RX = re.compile(r"([A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})")
 KEY_TOKEN_RX = re.compile(r"\b((?:AQ\.[A-Za-z0-9_\-\.]{16,}|AIza[0-9A-Za-z_\-]{25,}|gsk_[A-Za-z0-9]{20,}))\b")
@@ -92,6 +96,18 @@ def load_vault(vault_path: Path = VAULT_FILE, legacy_keys_txt: Path = KEYS_FILE)
                 if isinstance(obj, dict) and isinstance(obj.get("keys"), list):
                     if not isinstance(obj.get("models"), list) or not obj["models"]:
                         obj["models"] = [dict(m) for m in DEFAULT_MODELS]
+                    else:
+                        # Auto-upgrade retired 2025 model IDs to active late-2026 models
+                        seen_ids = set()
+                        upgraded = []
+                        for m in obj["models"]:
+                            mid = str((m or {}).get("id") or "")
+                            rep = RETIRED_MODEL_REPLACEMENTS.get(mid, m)
+                            rid = str((rep or {}).get("id") or "")
+                            if rid and rid not in seen_ids:
+                                seen_ids.add(rid)
+                                upgraded.append(dict(rep))
+                        obj["models"] = upgraded or [dict(m) for m in DEFAULT_MODELS]
                     return obj
             except Exception:
                 pass
@@ -353,10 +369,12 @@ def get_active_pools(vault_path: Path = VAULT_FILE, legacy_keys_txt: Path = KEYS
         else:
             gemini_keys.append(k)
     models = [str(m["id"]).strip() for m in vault.get("models", []) if str(m.get("id") or "").strip()]
+    groq_live_models = [str(x).strip() for x in (vault.get("groq_live_models") or []) if str(x).strip()]
     return {
         "gemini_keys": gemini_keys,
         "gemini_models": models or [m["id"] for m in DEFAULT_MODELS],
         "groq_keys": groq_keys,
+        "groq_live_models": groq_live_models,
     }
 
 

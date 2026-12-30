@@ -90,6 +90,7 @@ KEY_HUB_HTML = r"""<!DOCTYPE html>
     <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">
       Chú thích: 🟢 <b>200</b> Sống • 🟠 <b>503</b> Quá tải tạm • 🟡 <b>RPM</b> 429 Phút (nghỉ 65s) • 🔴 <b>RPD</b> 429 Ngày (hết quota ngày) • ❌ <b>400/403/404</b> Lỗi/Chưa mở model
     </div>
+    <div id="diagTip" class="banner banner-warn" style="display:none;font-size:12px;"></div>
     <div class="tbl-wrap">
       <table>
         <thead id="matrixHead"></thead>
@@ -159,6 +160,7 @@ let CUR_TAB = 'matrix';
 let POLL_TMR = null;
 
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function showDiag(msg){const d=document.getElementById('diagTip');d.style.display='block';d.textContent='🔍 Chi tiết ô vừa bấm: '+msg;}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._tm);t._tm=setTimeout(()=>{t.style.display='none';},4200);}
 async function api(path, method='GET', body=null){
   const opt={method,headers:{'Content-Type':'application/json'}};
@@ -175,12 +177,13 @@ function switchTab(t){
 }
 function cellBadge(c){
   if(!c||!c.status) return '<span class="badge b-err">—</span>';
-  const st=c.status, tip=esc((c.gateway?c.gateway+' • ':'')+(c.ms?c.ms+'ms • ':'')+(c.message||''));
-  if(st==='OK') return '<span class="badge b-ok" title="'+tip+'">🟢 200</span>';
-  if(st==='RPM') return '<span class="badge b-rpm" title="'+tip+'">🟡 RPM</span>';
-  if(st==='RPD') return '<span class="badge b-rpd" title="'+tip+'">🔴 RPD</span>';
-  if(st==='OVERLOAD') return '<span class="badge b-ov" title="'+tip+'">🟠 '+esc(c.badge||'503')+'</span>';
-  return '<span class="badge b-err" title="'+tip+'">❌ '+esc(c.badge||st)+'</span>';
+  const st=c.status, rawTip=(c.gateway?c.gateway+' • ':'')+(c.model?c.model+' • ':'')+(c.ms?c.ms+'ms • ':'')+(c.message||'OK'), tip=esc(rawTip);
+  const clk=' onclick="showDiag(this.title)" style="cursor:pointer"';
+  if(st==='OK') return '<span class="badge b-ok" title="'+tip+'"'+clk+'>🟢 200</span>';
+  if(st==='RPM') return '<span class="badge b-rpm" title="'+tip+'"'+clk+'>🟡 RPM</span>';
+  if(st==='RPD') return '<span class="badge b-rpd" title="'+tip+'"'+clk+'>🔴 RPD</span>';
+  if(st==='OVERLOAD') return '<span class="badge b-ov" title="'+tip+'"'+clk+'>🟠 '+esc(c.badge||'503')+'</span>';
+  return '<span class="badge b-err" title="'+tip+'"'+clk+'>❌ '+esc(c.badge||st)+'</span>';
 }
 function kindBadge(k){
   if(k==='AQ_VERTEX') return '<span class="pill pill-aq">AQ · Vertex</span>';

@@ -140,8 +140,9 @@ function renderAdmTabTs10_() {
     '<button class="btn btn-sm ' + (st === 'matrix' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="matrix">📊 1. MA TRẬN 9×3 &amp; SỔ OCR</button>' +
     '<button class="btn btn-sm ' + (st === 'editor' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="editor">✏️ 2. SOI &amp; SỬA CÂU HỎI</button>' +
     '<button class="btn btn-sm ' + (st === 'radar' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="radar">📡 3. RA-ĐA LỚP 9</button>' +
-    '<button class="btn btn-sm ' + (st === 'ingest' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="ingest">🏭 4. XƯỞNG OCR &amp; DRIVE</button></div>';
-  var body = st === 'editor' ? renderAdmTs10EditorHtml_() : (st === 'radar' ? renderAdmTs10RadarHtml_() : (st === 'ingest' && typeof renderAdmTs10IngestHtml_ === 'function' ? renderAdmTs10IngestHtml_() : renderAdmTs10MatrixHtml_()));
+    '<button class="btn btn-sm ' + (st === 'ingest' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="ingest">🏭 4. XƯỞNG OCR &amp; DRIVE</button>' +
+    '<button class="btn btn-sm ' + (st === 'keyhub' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="keyhub">🔑 5. AI KEY HUB</button></div>';
+  var body = st === 'editor' ? renderAdmTs10EditorHtml_() : (st === 'radar' ? renderAdmTs10RadarHtml_() : (st === 'ingest' && typeof renderAdmTs10IngestHtml_ === 'function' ? renderAdmTs10IngestHtml_() : (st === 'keyhub' && typeof renderAdmTs10KeyHubHtml_ === 'function' ? renderAdmTs10KeyHubHtml_() : renderAdmTs10MatrixHtml_())));
   return bar + body;
 }
 
@@ -151,10 +152,12 @@ async function handleAdminTs10Click(act, el) {
     AdmTs10State.subTab = el.getAttribute('data-val') || 'matrix';
     if (AdmTs10State.subTab === 'editor' && !AdmTs10State.topicData) await loadAdminTs10TopicFile_(AdmTs10State.selTopic);
     else if (AdmTs10State.subTab === 'ingest' && typeof loadAdminTs10Ingest_ === 'function') await loadAdminTs10Ingest_(false);
+    else if (AdmTs10State.subTab === 'keyhub' && typeof loadAdminKeyHub_ === 'function') await loadAdminKeyHub_(false);
     else renderCurrentScreen();
     return true;
   }
   if (typeof handleAdminTs10IngestClick_ === 'function' && (await handleAdminTs10IngestClick_(act, el))) return true;
+  if (typeof handleAdminKeyHubClick_ === 'function' && (await handleAdminKeyHubClick_(act, el))) return true;
   if (act === 'admTs10OpenCell') {
     AdmTs10State.subTab = 'editor';
     AdmTs10State.selLevel = parseInt(el.getAttribute('data-lv'), 10) || 0;

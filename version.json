@@ -1,9 +1,9 @@
 {
   "project": "TRA_BAI_CHUA_LANH_S16",
-  "clientVersion": "v3.20",
-  "buildId": "BLD-20261230-S16-v3.20",
+  "clientVersion": "v3.21",
+  "buildId": "BLD-20261230-S16-v3.21",
   "auditProtocol": 2,
-  "updatedAtVN": "2026-12-30 16:05:00 +07:00",
+  "updatedAtVN": "2026-12-30 16:25:00 +07:00",
   "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
   "policies": {
     "T11_passwordless": true,
@@ -56,7 +56,8 @@
     "v317_py314_rapidocr_marker_dual_backend_installer": true,
     "v318_py314_argparse_percent_fix_and_1click_auto_py312_installer": true,
     "v319_ai_key_hub_pro_web_ui_aq_vertex_gmail_live_matrix": true,
-    "v320_groq_gsk_stage4_first_token_saver_and_vision_backup": true
+    "v320_groq_gsk_stage4_first_token_saver_and_vision_backup": true,
+    "v321_fix_groq_404_gemini_empty_rpm_and_admin_tab75_keyhub": true
   },
   "versionPolicy": {
     "format": "vMAJOR.MINOR (2 chu so phan nho)",

@@ -275,6 +275,7 @@ var Ts10S16 = (function () {
     if (act === 'getIngestStatus' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.listJobs(grade, params);
     if (act === 'pushIngestJob' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.saveJobSnapshot(grade, params);
     if (act === 'syncTs10Manifest' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.syncManifestSnapshot(grade, params);
+    if (act === 'syncKeyHubSummary' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.syncKeyHubSummary(grade, params);
     return { status: 'error', message: 'Không hỗ trợ ts10Action: ' + act };
   }
 

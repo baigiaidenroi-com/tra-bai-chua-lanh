@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Central configuration for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.20)."""
+"""Central configuration for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.21)."""
 from __future__ import annotations
 from pathlib import Path
 import shutil
 
-OCR_STUDIO_VERSION = "v3.20"
+OCR_STUDIO_VERSION = "v3.21"
 BASE_DIR = Path(__file__).resolve().parent
 S16_ROOT = BASE_DIR.parent
 INPUT_DIR = BASE_DIR / "benchmark_input"
@@ -140,7 +140,7 @@ def load_all_key_pools() -> dict[str, list[str]]:
             "gemini_keys": p["gemini_keys"],
             "gemini_models": p["gemini_models"],
             "groq_keys": p["groq_keys"],
-            "groq_text_models": list(GROQ_TEXT_MODELS),
+            "groq_text_models": list(p.get("groq_live_models") or GROQ_TEXT_MODELS),
             "groq_vision_models": list(GROQ_VISION_MODELS),
         }
     except Exception:

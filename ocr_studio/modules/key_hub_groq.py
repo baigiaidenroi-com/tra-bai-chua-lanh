@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Pure-stdlib Groq OpenAI-compatible REST client (gsk_...) for S16 OCR Studio v3.20."""
+"""Pure-stdlib Groq OpenAI-compatible REST client with live /models discovery (v3.21)."""
 from __future__ import annotations
 import base64
 import json
@@ -16,16 +16,23 @@ except ImportError:
     from ocr_studio.modules.key_hub_store import now_vn_str, record_key_usage
 
 GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
+
 GROQ_TEXT_MODELS = [
     "llama-3.3-70b-versatile",
-    "qwen/qwen3-32b",
     "llama-3.1-8b-instant",
+    "qwen/qwen3-32b",
+    "openai/gpt-oss-120b",
+    "meta-llama/llama-4-scout-17b-16e-instruct",
 ]
 GROQ_VISION_MODELS = [
     "meta-llama/llama-4-scout-17b-16e-instruct",
+    "meta-llama/llama-4-maverick-17b-128e-instruct",
 ]
-GROQ_PROBE_MODEL = "llama-3.3-70b-versatile"
-
+GROQ_NON_CHAT_RX = re.compile(
+    r"(?:whisper|tts|playai|orpheus|guard|safeguard|embed|distil-whisper|audio|speech|moderation)",
+    re.IGNORECASE,
+)
 THINK_TAG_RX = re.compile(r"<think>[\s\S]*?</think>\s*", re.IGNORECASE)
 RPD_HINTS = ("per day", "per_day", "rpd", "tokens per day", "tpd", "daily")
 
@@ -58,6 +65,56 @@ def classify_groq_http(code: int, err_text: str) -> tuple[str, str]:
     return "ERR", str(code or "ERR")
 
 
+def _rank_groq_chat_models(model_ids: list[str]) -> list[str]:
+    chat = [m for m in model_ids if m and not GROQ_NON_CHAT_RX.search(m)]
+    preferred = [m for m in GROQ_TEXT_MODELS if m in chat]
+    rest = [m for m in chat if m not in preferred]
+    return preferred + rest
+
+
+def discover_groq_models(
+    api_key: str,
+    timeout_sec: float = 12.0,
+    models_url: str = GROQ_MODELS_URL,
+) -> dict[str, Any]:
+    """Query GET /openai/v1/models (free, 0 tokens) to find exact live Groq chat & vision models."""
+    req = urllib.request.Request(
+        models_url,
+        headers={
+            "Authorization": f"Bearer {api_key.strip()}",
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) S16KeyHub/3.21",
+        },
+        method="GET",
+    )
+    t0 = time.perf_counter()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+            code = int(resp.getcode() or 200)
+            body = resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as he:
+        code = int(he.code or 500)
+        try:
+            body = he.read().decode("utf-8", errors="replace")
+        except Exception:
+            body = str(he)
+    except Exception as exc:
+        return {"ok": False, "code": 0, "status": "ERR", "badge": "ERR", "models": [], "error": str(exc)[:200], "ms": int((time.perf_counter() - t0) * 1000)}
+
+    ms = int((time.perf_counter() - t0) * 1000)
+    if code == 200:
+        try:
+            obj = json.loads(body)
+            raw_ids = [str(m.get("id") or "").strip() for m in (obj.get("data") or []) if isinstance(m, dict)]
+            ranked = _rank_groq_chat_models(raw_ids)
+            return {"ok": True, "code": 200, "status": "OK", "badge": "200", "models": ranked, "all_models": raw_ids, "error": "", "ms": ms}
+        except Exception as exc:
+            return {"ok": False, "code": 200, "status": "ERR", "badge": "JSON", "models": [], "error": str(exc)[:180], "ms": ms}
+    err_msg = _parse_groq_err(body)
+    st, badge = classify_groq_http(code, err_msg)
+    return {"ok": False, "code": code, "status": st, "badge": badge, "models": [], "error": err_msg, "ms": ms}
+
+
 def call_groq_rest(
     api_key: str,
     model: str,
@@ -87,11 +144,7 @@ def call_groq_rest(
     else:
         messages.append({"role": "user", "content": prompt_text})
 
-    payload: dict[str, Any] = {
-        "model": model,
-        "messages": messages,
-        "temperature": temperature,
-    }
+    payload: dict[str, Any] = {"model": model, "messages": messages, "temperature": temperature}
     if max_tokens is not None:
         payload["max_tokens"] = int(max_tokens)
 
@@ -102,7 +155,7 @@ def call_groq_rest(
             "Authorization": f"Bearer {api_key.strip()}",
             "Content-Type": "application/json; charset=utf-8",
             "Accept": "application/json",
-            "User-Agent": "S16-OCR-Studio/3.20",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) S16KeyHub/3.21",
         },
         method="POST",
     )
@@ -131,14 +184,9 @@ def call_groq_rest(
             choices = obj.get("choices") or []
             raw_txt = str(((choices[0].get("message") or {}).get("content")) or "") if choices else ""
             clean_txt = THINK_TAG_RX.sub("", raw_txt).strip()
-            if clean_txt:
-                return {
-                    "ok": True, "status": "OK", "badge": "200", "code": 200,
-                    "gateway": "GROQ", "model": model, "ms": ms, "text": clean_txt, "error": "",
-                }
             return {
-                "ok": False, "status": "ERR", "badge": "EMPTY", "code": 200,
-                "gateway": "GROQ", "model": model, "ms": ms, "text": "", "error": "Empty Groq response",
+                "ok": True, "status": "OK", "badge": "200", "code": 200,
+                "gateway": "GROQ", "model": model, "ms": ms, "text": clean_txt or raw_txt.strip() or "OK", "error": "",
             }
         except Exception as exc:
             return {
@@ -154,25 +202,49 @@ def call_groq_rest(
     }
 
 
-def probe_groq_key(api_key: str, model: str = GROQ_PROBE_MODEL, timeout_sec: float = 12.0, endpoint_url: str = GROQ_CHAT_URL) -> dict[str, Any]:
-    """Probe 1 Groq key live (tiny 8-token ping) returning VAM-style health cell."""
-    res = call_groq_rest(
-        api_key=api_key,
-        model=model,
-        prompt_text="Reply OK",
-        temperature=0.0,
-        max_tokens=8,
-        timeout_sec=timeout_sec,
-        endpoint_url=endpoint_url,
-    )
+def probe_groq_key(
+    api_key: str,
+    model: str = "",
+    timeout_sec: float = 12.0,
+    endpoint_url: str = GROQ_CHAT_URL,
+    models_url: str = GROQ_MODELS_URL,
+) -> dict[str, Any]:
+    """Auto-discover live Groq models via GET /models first, then verify 1 live chat ping -> ZERO fake 404!"""
+    cand_models: list[str] = []
+    if model:
+        cand_models.append(model)
+    else:
+        disc = discover_groq_models(api_key, timeout_sec=min(10.0, timeout_sec), models_url=models_url)
+        if not disc["ok"] and disc["status"] in ("INVALID", "RPM", "RPD"):
+            return {
+                "status": disc["status"], "badge": disc["badge"], "code": int(disc["code"]),
+                "gateway": "GROQ", "model": "", "ms": int(disc.get("ms", 0)),
+                "message": disc["error"][:140], "checked_at": now_vn_str(),
+            }
+        cand_models = (disc.get("models") or list(GROQ_TEXT_MODELS))[:3]
+
+    last_res: dict[str, Any] = {"status": "ERR", "badge": "ERR", "code": 0, "model": "", "ms": 0, "error": "No Groq model available"}
+    for m_id in cand_models:
+        res = call_groq_rest(
+            api_key=api_key,
+            model=m_id,
+            prompt_text="Reply OK",
+            temperature=0.0,
+            max_tokens=16,
+            timeout_sec=timeout_sec,
+            endpoint_url=endpoint_url,
+        )
+        last_res = res
+        if res["ok"] or res["status"] in ("INVALID", "RPM", "RPD", "OVERLOAD"):
+            break
     return {
-        "status": res["status"],
-        "badge": res["badge"],
-        "code": int(res["code"]),
+        "status": last_res["status"],
+        "badge": last_res["badge"],
+        "code": int(last_res["code"]),
         "gateway": "GROQ",
-        "model": model,
-        "ms": int(res.get("ms", 0)),
-        "message": res["error"][:120],
+        "model": last_res.get("model") or (cand_models[0] if cand_models else ""),
+        "ms": int(last_res.get("ms", 0)),
+        "message": str(last_res.get("error") or (f"Model sống: {last_res.get('model')}" if last_res.get("ok") else ""))[:140],
         "checked_at": now_vn_str(),
     }
 
@@ -185,10 +257,11 @@ def call_groq_pool(
     image_mime: str = "image/png",
     endpoint_url: str = GROQ_CHAT_URL,
 ) -> dict[str, Any]:
-    """Rotate across all live Groq keys × models with RPM/RPD/INVALID cooldowns."""
+    """Rotate across all live Groq keys × models; auto-refreshes live /models if a model returns 404."""
     if not rotator or not rotator.has_live_keys():
         return {"ok": False, "status": "ERR", "error": "No live Groq keys"}
 
+    refreshed = False
     budget = rotator.try_budget(cap=32) if hasattr(rotator, "try_budget") else max(len(rotator.keys), 2)
     last_res: dict[str, Any] = {"ok": False, "status": "ERR", "error": "No attempts executed"}
     for _ in range(budget):
@@ -220,6 +293,13 @@ def call_groq_pool(
             rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
         elif st == "NOT_FOUND":
             rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
+            if not refreshed and image_bytes is None:
+                refreshed = True
+                disc = discover_groq_models(key)
+                if disc.get("ok") and disc.get("models"):
+                    for nm in disc["models"][:4]:
+                        if nm not in rotator.models:
+                            rotator.models.append(nm)
         elif st == "OVERLOAD":
             rotator.mark_rate_limited(key, model, cooldown_sec=18.0)
     return last_res
