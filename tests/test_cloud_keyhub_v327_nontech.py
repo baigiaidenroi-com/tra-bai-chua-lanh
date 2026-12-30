@@ -32,7 +32,7 @@ def run_tests() -> int:
     b10d = (ROOT / "backend/10D_Cloud_KeyHub_Probe.gs").read_text(encoding="utf-8")
 
     check("V327-01: Plain-Vietnamese status badges exist in guide module & compiled sandbox.html",
-          all(lbl in jg and lbl in sb for lbl in ("🟢 Sẵn sàng", "🟡 Nghỉ 1 phút", "🔴 Hết ngày", "⛔ HẠN=0", "🟠 429 Tạm chặn", "🟠 Server bận", "⚪ Ko có model", "❌ Key hỏng")))
+          all(lbl in jg and lbl in sb for lbl in ("🟢 Sẵn sàng", "🟡 Nghỉ 1p", "🔴 Hết ngày", "⛔ HẠN=0", "🟠 429", "🟠 Bận 503", "⚪ Ko mở", "❌ Hỏng ")))
     check("V327-02: Health Verdict Card & collapsible Non-Tech RPM/RPD/TPM Guide wired via admKhToggleGuide",
           "renderKhHealthVerdictHtml_" in jkh and "renderKhNonTechGuideHtml_" in jkh
           and "admKhToggleGuide" in jg and "admKhToggleGuide" in jkh and "15h00 chiều" in jg)

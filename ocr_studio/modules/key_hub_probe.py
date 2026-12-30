@@ -48,6 +48,12 @@ def parse_api_error_text(raw_body: str) -> str:
                     tags.append(f"reason={d['reason']}")
                 if d.get("retryDelay"):
                     tags.append(f"retry={d['retryDelay']}")
+                md = d.get("metadata")
+                if isinstance(md, dict):
+                    if md.get("quota_limit_value") is not None:
+                        tags.append(f"limit={md['quota_limit_value']}")
+                    if md.get("quota_location"):
+                        tags.append(f"loc={md['quota_location']}")
                 for v in (d.get("violations") or []):
                     if isinstance(v, dict):
                         if v.get("quotaId"):

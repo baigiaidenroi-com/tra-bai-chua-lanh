@@ -150,10 +150,10 @@ async function handleAdminTs10Click(act, el) {
   if (act === 'admTs10Reload') { await loadAdminTs10Data_(true); AppUI.toast('Đã làm mới Kho TS10!'); return true; }
   if (act === 'admTs10Sub') {
     AdmTs10State.subTab = el.getAttribute('data-val') || 'matrix';
-    if (AdmTs10State.subTab === 'editor' && !AdmTs10State.topicData) await loadAdminTs10TopicFile_(AdmTs10State.selTopic);
-    else if (AdmTs10State.subTab === 'ingest' && typeof loadAdminTs10Ingest_ === 'function') await loadAdminTs10Ingest_(false);
-    else if (AdmTs10State.subTab === 'keyhub' && typeof loadAdminKeyHub_ === 'function') await loadAdminKeyHub_(false);
-    else renderCurrentScreen();
+    renderCurrentScreen();
+    if (AdmTs10State.subTab === 'editor' && !AdmTs10State.topicData) loadAdminTs10TopicFile_(AdmTs10State.selTopic);
+    else if (AdmTs10State.subTab === 'ingest' && typeof loadAdminTs10Ingest_ === 'function') loadAdminTs10Ingest_(false);
+    else if (AdmTs10State.subTab === 'keyhub' && typeof loadAdminKeyHub_ === 'function') loadAdminKeyHub_(false);
     return true;
   }
   if (typeof handleAdminTs10IngestClick_ === 'function' && (await handleAdminTs10IngestClick_(act, el))) return true;

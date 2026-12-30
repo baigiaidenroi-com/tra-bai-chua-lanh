@@ -4,7 +4,7 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 echo =============================================================
-echo   S16 v3.28 - XUONG OCR HYBRID 5 TANG ^& AI KEY HUB PRO
+echo   S16 v3.29 - XUONG OCR HYBRID 5 TANG ^& AI KEY HUB PRO
 echo =============================================================
 if not exist "RAW_OCR_TS10\01_CHO_XU_LY" mkdir "RAW_OCR_TS10\01_CHO_XU_LY"
 if not exist "RAW_OCR_TS10\02_DA_NHAP_APP" mkdir "RAW_OCR_TS10\02_DA_NHAP_APP"

@@ -612,6 +612,7 @@
   "tests/test_cloud_keyhub_v326_forensic.py",
   "tests/test_cloud_keyhub_v327_nontech.py",
   "tests/test_cloud_keyhub_v328_allmodels.py",
+  "tests/test_cloud_keyhub_v329_tier_speed.py",
   "tests/test_ocr_groq_v320.py",
   "tests/test_ocr_key_hub_v319.py",
   "tests/test_ocr_key_hub_v321.py",

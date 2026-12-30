@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.28 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.29 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.28\""
+            "\"clientVersion\": \"v3.29\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.28'"
+            "clientVersion: 'v3.29'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.28'"
+            "CLIENT_VERSION: 'v3.29'"
           ]
         },
         {
@@ -1074,7 +1074,7 @@
           "contains": [
             "['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1']",
             "gatewayOrderFor_",
-            "r.bestGw = cellMap[r.id].gateway",
+            "r.bestGw = cell.gateway",
             "kd !== 'GROQ' && !gemDisc.length"
           ]
         },
@@ -1104,7 +1104,7 @@
           "contains": [
             "inspectGoogleError_",
             "if (best && allGws.indexOf(best) >= 0) return [best];",
-            "(Date.now() - colStart) > 12000",
+            "(Date.now() - colStart) > 10000",
             "elapsedMs:"
           ]
         },
@@ -1151,7 +1151,6 @@
           "contains": [
             "admKhInspectKey",
             "khInspectKey",
-            "QUOTA_429",
             "rowErr"
           ]
         }
@@ -1171,10 +1170,10 @@
             "renderKhNonTechGuideHtml_",
             "khExplainStatusVi_",
             "🟢 Sẵn sàng",
-            "🟡 Nghỉ 1 phút",
+            "🟡 Nghỉ 1p",
             "🔴 Hết ngày",
             "⛔ HẠN=0",
-            "⚪ Ko có model",
+            "⚪ Ko mở",
             "AQ · VERTEX"
           ]
         },
@@ -1248,6 +1247,74 @@
             "_autoSyncedOnce",
             "admKhToggleModel",
             "renderKhModelPickerHtml_"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-037",
+      "category": "TAB_UX_SPEED_V329",
+      "title": "Khoa chuyen Tab 7.4/7.5 0ms khong lag (renderCurrentScreen truoc khi fetch) va soi gom 3 cot/luot khProbeBatch + soi lai key vang admKhRetryBad",
+      "added_in": "v3.29",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_admin_ts10.js",
+          "contains": [
+            "AdmTs10State.subTab = el.getAttribute('data-val') || 'matrix';\n    renderCurrentScreen();"
+          ]
+        },
+        {
+          "file": "backend/10D_Cloud_KeyHub_Probe.gs",
+          "contains": [
+            "function probeBatch(",
+            "function runColumnsAndSave_(",
+            "md.quota_limit_value"
+          ]
+        },
+        {
+          "file": "backend/10_TS10_Exam_Engine.gs",
+          "contains": [
+            "khProbeBatch"
+          ]
+        },
+        {
+          "file": "backend/00C_Audit_Gateway.gs",
+          "contains": [
+            "khProbeBatch"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub.js",
+          "contains": [
+            "khProbeBatch",
+            "admKhRetryBad",
+            "checkPcBridgeBg_"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-038",
+      "category": "MODEL_TIER_RANK_V329",
+      "title": "Khoa xep hang va hien thi huy hieu Tier tu XIN NHAT (S+) den DOM NHAT (D) cho toan bo Model Gemini/Gemma",
+      "added_in": "v3.29",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10C_Cloud_KeyHub_Store.gs",
+          "contains": [
+            "function tierMetaFor_(",
+            "tierCode: 'S+'",
+            "tierCode: 'A+'",
+            "tierCode: 'D'"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub_guide.js",
+          "contains": [
+            "function khTierBadgeHtml_(",
+            "khTierBadgeHtml_('S+')"
           ]
         }
       ]

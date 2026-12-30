@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.28 — CLOUD AI KEY HUB VAULT (24/7)
+// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.29 — CLOUD AI KEY HUB VAULT (24/7)
 // MO TA: 1. Luu vinh vien dan Key (AQ. Vertex + AIza Studio + GROQ gsk_)
 //           kem Gmail vao 04_DRIVE_JSON_VAULT/S16_CLOUD_KEY_HUB_VAULT.json.
 //        2. TUYET DOI KHONG luu ra Google Sheets, KHONG bao gio tra key goc
@@ -13,11 +13,16 @@ var CloudKeyHubStoreS16 = (function () {
   var MAX_KEYS = 100;
 
   var DEFAULT_MODELS = [
-    { id: 'gemini-3.5-flash-lite', label: '3.5-Lite', tier: '500/ngày' },
-    { id: 'gemini-3.1-flash-lite-preview', label: '3.1-Lite', tier: '500/ngày' },
-    { id: 'gemini-3-flash-preview', label: '3-Flash', tier: '20/ngày' },
-    { id: 'gemini-2.5-flash-lite', label: '2.5-Lite', tier: '20/ngày' },
-    { id: 'gemma-4-31b-it', label: 'gemma-4-31b', tier: '14.4K/ngày' }
+    { id: 'gemini-4-argon', label: '4 Argon', tierCode: 'S+', tierRank: 10, tier: '20/ngày' },
+    { id: 'gemini-4-hydrogen', label: '4 Hydrogen', tierCode: 'S+', tierRank: 12, tier: '20/ngày' },
+    { id: 'gemini-4-helium', label: '4 Helium', tierCode: 'S', tierRank: 15, tier: '20/ngày' },
+    { id: 'gemini-3.8-flash', label: '3.8 Flash', tierCode: 'A+', tierRank: 20, tier: '20/ngày' },
+    { id: 'gemini-3.6-flash', label: '3.6 Flash', tierCode: 'A', tierRank: 24, tier: '20/ngày' },
+    { id: 'gemini-3-flash-preview', label: '3 Flash', tierCode: 'A', tierRank: 28, tier: '20/ngày' },
+    { id: 'gemini-3.5-flash-lite', label: '3.5 Lite', tierCode: 'B', tierRank: 32, tier: '500/ngày' },
+    { id: 'gemini-3.1-flash-lite', label: '3.1 Lite', tierCode: 'B', tierRank: 34, tier: '500/ngày' },
+    { id: 'gemma-4-31b-it', label: 'Gemma 4 31B', tierCode: 'C', tierRank: 42, tier: '14.4K/ngày' },
+    { id: 'gemma-4-26b-a4b-it', label: 'Gemma 4 26B', tierCode: 'D', tierRank: 48, tier: '14.4K/ngày' }
   ];
 
   var DEFAULT_TASKS = [
@@ -50,6 +55,26 @@ var CloudKeyHubStoreS16 = (function () {
 
   function getVaultDir_() {
     return CoreHub.getOrCreateFolder(CoreHub.getRootFolder(), S16_META.vaultFolderName);
+  }
+
+
+  function tierMetaFor_(id) {
+    var s = String(id || '').toLowerCase();
+    if (s.indexOf('4-argon') >= 0 || s.indexOf('argon') >= 0) return { tierCode: 'S+', tierRank: 10, tier: '20/ngày' };
+    if (s.indexOf('4-hydrogen') >= 0 || s.indexOf('hydrogen') >= 0) return { tierCode: 'S+', tierRank: 12, tier: '20/ngày' };
+    if (s.indexOf('4-helium') >= 0) return { tierCode: 'S', tierRank: 15, tier: '20/ngày' };
+    if (s.indexOf('helium') >= 0) return { tierCode: 'S', tierRank: 16, tier: '20/ngày' };
+    if (s.indexOf('3.8-flash') >= 0) return { tierCode: 'A+', tierRank: 20, tier: '20/ngày' };
+    if (s.indexOf('3.7-flash') >= 0) return { tierCode: 'A+', tierRank: 22, tier: '20/ngày' };
+    if (s.indexOf('3.6-flash') >= 0) return { tierCode: 'A', tierRank: 24, tier: '20/ngày' };
+    if (s.indexOf('3.5-flash') >= 0 && s.indexOf('lite') < 0) return { tierCode: 'A', tierRank: 26, tier: '20/ngày' };
+    if (s.indexOf('3-flash') >= 0) return { tierCode: 'A', tierRank: 28, tier: '20/ngày' };
+    if (s.indexOf('3.5-flash-lite') >= 0) return { tierCode: 'B', tierRank: 32, tier: '500/ngày' };
+    if (s.indexOf('3.1-flash-lite') >= 0) return { tierCode: 'B', tierRank: 34, tier: '500/ngày' };
+    if (s.indexOf('2.5-flash-lite') >= 0) return { tierCode: 'C', tierRank: 40, tier: '20/ngày' };
+    if (s.indexOf('gemma-4-31b') >= 0) return { tierCode: 'C', tierRank: 42, tier: '14.4K/ngày' };
+    if (s.indexOf('gemma-4-26b') >= 0) return { tierCode: 'D', tierRank: 48, tier: '14.4K/ngày' };
+    return { tierCode: 'C', tierRank: 45, tier: '20/ngày' };
   }
 
   function detectKind_(rawKey) {
@@ -217,12 +242,16 @@ var CloudKeyHubStoreS16 = (function () {
       models_synced: !!v.modelsSynced,
       routing_mode: v.routingMode || 'SAVE_GEMINI_GROQ_FIRST',
       groq_live_models: v.groqLiveModels || [],
-      all_discovered_models: Array.isArray(v.allDiscoveredModels) ? v.allDiscoveredModels : [],
+      all_discovered_models: (Array.isArray(v.allDiscoveredModels) ? v.allDiscoveredModels : []).map(function (m) {
+        var tm = tierMetaFor_(m.id);
+        return { id: m.id, label: m.label, tierCode: m.tierCode || tm.tierCode, tierRank: m.tierRank || tm.tierRank, tier: m.tier || tm.tier };
+      }).sort(function (a, b) { return a.tierRank - b.tierRank; }),
       total_keys: pubKeys.length, enabled_keys: enabledCnt,
       gemini_enabled: gemEn, groq_enabled: groqEn, groq_alive: groqAlive,
       models: models.map(function (m) {
-        return { id: m.id, label: m.label, tier: m.tier, alive: modelAlive[m.id] || 0, total: gemEn };
-      }),
+        var tm = tierMetaFor_(m.id);
+        return { id: m.id, label: m.label, tierCode: m.tierCode || tm.tierCode, tierRank: m.tierRank || tm.tierRank, tier: m.tier || tm.tier, alive: modelAlive[m.id] || 0, total: gemEn };
+      }).sort(function (a, b) { return a.tierRank - b.tierRank; }),
       keys: pubKeys,
       tasks: DEFAULT_TASKS
     };
@@ -325,7 +354,7 @@ var CloudKeyHubStoreS16 = (function () {
 
   return {
     DEFAULT_MODELS: DEFAULT_MODELS, DEFAULT_TASKS: DEFAULT_TASKS,
-    detectKind_: detectKind_, maskKey_: maskKey_,
+    detectKind_: detectKind_, maskKey_: maskKey_, tierMetaFor_: tierMetaFor_,
     readVaultRaw: readVaultRaw, writeVaultRaw: writeVaultRaw, buildPublicView: buildPublicView,
     importKeys: importKeys, updateKey: updateKey, deleteKey: deleteKey,
     saveTaskPolicy: saveTaskPolicy, toggleModelColumn: toggleModelColumn, getPoolForTask: getPoolForTask, getGeminiKeyPool: getGeminiKeyPool

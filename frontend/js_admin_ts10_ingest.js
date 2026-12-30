@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_ingest.js | S16 v3.28 — ADMIN TAB 7.4: XUONG OCR & DRIVE
+// FILE: js_admin_ts10_ingest.js | S16 v3.29 — ADMIN TAB 7.4: XUONG OCR & DRIVE
 // MO TA: Giam sat tien do nap de Zero-DOM-Text (Stepper 4 Tram + Progress 2 Tang
 //        + Nut [Mo Drive] da khoa URL + Doi chieu Manifest Drive/Local vs Vercel).
 // =========================================================================
@@ -19,7 +19,7 @@ function safeDriveUrl_(rawUrl) {
 
 async function loadAdminTs10Ingest_(force) {
   var curG = String(AppState.grade || 'SANDBOX');
-  if (!force && AdmTs10IngestState.data && AdmTs10IngestState.loadedGrade === curG) return AdmTs10IngestState.data;
+  if (!force && AdmTs10IngestState.data && AdmTs10IngestState.loadedGrade === curG) { if (AppState.screen === 'admin' && AdminState.tab === 'ts10') renderCurrentScreen(); return AdmTs10IngestState.data; }
   try {
     var res = await ApiClient.get('ts10Action', { cmd: 'getIngestStatus' }, 20000);
     if (res && res.status === 'ok') {

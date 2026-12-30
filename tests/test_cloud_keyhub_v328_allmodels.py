@@ -36,7 +36,7 @@ def run_tests() -> int:
           "var GEMINI_KEEP_RX = /^(?:gemini-|gemma-4)/i;" in b10d
           and "function modelFamilyKey_(" in b10d
           and "deduped.slice(0, 10)" in b10d
-          and "if (s.indexOf('hydrogen') >= 0) return 14;" in b10d)
+          and "tierCode: 'S+'" in b10c)
     check("V328-02: 10C exposes models_synced, all_discovered_models & toggleModelColumn (khToggleModel)",
           "models_synced: !!v.modelsSynced" in b10c
           and "all_discovered_models:" in b10c
