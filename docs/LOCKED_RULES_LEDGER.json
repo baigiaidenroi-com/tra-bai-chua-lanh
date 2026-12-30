@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.17 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.18 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.17\""
+            "\"clientVersion\": \"v3.18\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.17'"
+            "clientVersion: 'v3.18'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.17'"
+            "CLIENT_VERSION: 'v3.18'"
           ]
         },
         {
@@ -729,6 +729,30 @@
           "contains": [
             "from rapidocr import RapidOCR",
             "getattr(out, \"txts\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-023",
+      "category": "HOTFIX_PY314_1CLICK_V318",
+      "title": "Khoa sua loi argparse %% cho Python 3.14 va tu dong 1-Click cai RapidOCR / winget Python 3.12 (0 go lenh thu cong)",
+      "added_in": "v3.18",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/main.py",
+          "contains": [
+            "help=\"Ép chạy 100%% Offline CPU (RapidOCR ONNX)\"",
+            "RapidOCR Offline:"
+          ]
+        },
+        {
+          "file": "ocr_studio/CAI_DAT_1_CLICK.bat",
+          "contains": [
+            "CHECK_RAPIDOCR",
+            "winget install --id Python.Python.3.12",
+            "FIND_PY312_OR_DEFAULT"
           ]
         }
       ]

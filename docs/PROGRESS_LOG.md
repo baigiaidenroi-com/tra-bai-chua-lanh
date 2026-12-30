@@ -53,3 +53,8 @@
 - Gắn điều kiện PEP 508 `python_version < "3.13"` cho `rapidocr-onnxruntime` trong `ocr_studio/requirements.txt` để máy Windows chạy Python 3.13/3.14 không còn dừng lỗi `No matching distribution found for rapidocr-onnxruntime>=1.3.24`.
 - Nâng cấp `ocr_studio/CAI_DAT_1_CLICK.bat`: tự ưu tiên tạo `.venv` bằng `py -3.12` / `3.11` / `3.10` nếu máy có sẵn; trên Python 3.13/3.14 cài trọn 7 gói lõi trước rồi thử cài thêm `rapidocr onnxruntime` không làm gián đoạn quá trình cài đặt.
 - Nâng cấp `ocr_studio/modules/stage3_ocr_hybrid.py` hỗ trợ đồng thời cả `rapidocr_onnxruntime` (cũ) và `rapidocr` v2/v3 (mới).
+
+## v3.18 — Vá Lỗi `argparse` Python 3.14 (`100%%`) & Tự Động Hóa 100% 1-Click Cài RapidOCR / Python 3.12 (`BLD-20261230-S16-v3.18`)
+- Sửa lỗi `ValueError: badly formed help string` trên Python 3.14 trong `ocr_studio/main.py` (`100%` → `100%%` trong chuỗi `help=` của `--offline`) và quét toàn bộ kho xác nhận `0` ký tự `%` lỗi còn sót ở bất kỳ lệnh `argparse` nào.
+- Hiển thị ngay trạng thái `RapidOCR Offline: Sẵn sàng (...)` khi chạy `--inspect-only` ở bước kiểm tra cài đặt.
+- Nâng cấp `ocr_studio/CAI_DAT_1_CLICK.bat` thành **100% Tự Động 1-Click** (0 gõ lệnh PowerShell thủ công): tự cài `requirements.txt`, tự kiểm tra và cài `rapidocr onnxruntime`, nếu vẫn thiếu mới tự gọi `winget install Python.Python.3.12` âm thầm và dựng lại `.venv`.
