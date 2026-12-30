@@ -276,15 +276,28 @@ def _sort_rapidocr_reading_order(result: list[Any]) -> str:
 
 
 def ocr_offline_cpu_onnx(img_bytes: bytes) -> str:
-    """Offline 100% CPU fallback using RapidOCR (ONNX Runtime, <200MB RAM, 0GB VRAM)."""
+    """Offline 100% CPU fallback using RapidOCR (supports rapidocr_onnxruntime & rapidocr v2/v3)."""
     global _RAPID_OCR_SINGLETON
     if _RAPID_OCR_SINGLETON is None:
-        from rapidocr_onnxruntime import RapidOCR
+        try:
+            from rapidocr_onnxruntime import RapidOCR
+        except ImportError:
+            from rapidocr import RapidOCR
         _RAPID_OCR_SINGLETON = RapidOCR()
-    result, _ = _RAPID_OCR_SINGLETON(img_bytes)
-    if not result:
-        return ""
-    return normalize_ipa_and_unicode(_sort_rapidocr_reading_order(result))
+    out = _RAPID_OCR_SINGLETON(img_bytes)
+    if isinstance(out, tuple):
+        result = out[0]
+        if not result:
+            return ""
+        return normalize_ipa_and_unicode(_sort_rapidocr_reading_order(result))
+    boxes = getattr(out, "boxes", None)
+    txts = getattr(out, "txts", None)
+    if boxes is not None and txts is not None:
+        rows = [[b, t, 1.0] for b, t in zip(boxes, txts) if str(t or "").strip()]
+        return normalize_ipa_and_unicode(_sort_rapidocr_reading_order(rows)) if rows else ""
+    if txts:
+        return normalize_ipa_and_unicode("\n".join(str(t) for t in txts if str(t or "").strip()))
+    return ""
 
 
 def load_checkpoint(ckpt_path: Path) -> dict[int, dict[str, Any]]:

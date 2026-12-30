@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.16 — GD3 OCR INGEST & DRIVE SYNC
+// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.17 — GD3 OCR INGEST & DRIVE SYNC
 // MO TA: 1. Luu MANIFEST.json tung job vao Drive S16_INGEST_JOBS/<JobID>/.
 //        2. Duy tri S16_INGEST_JOBS/INDEX.json (40 job gan nhat, Zero-DOM-Text).
 //        3. Luu S16_INGEST_JOBS/MANIFEST_SYNC.json doi chieu kho TS10.

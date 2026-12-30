@@ -4,7 +4,7 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 echo ============================================================
-echo   S16 HYBRID 5-STAGE OCR STUDIO (v3.16)
+echo   S16 HYBRID 5-STAGE OCR STUDIO (v3.17)
 echo ============================================================
 if not exist "keys.txt" if exist "keys.example.txt" copy /y "keys.example.txt" "keys.txt" >nul
 if not exist ".venv\Scripts\python.exe" (
