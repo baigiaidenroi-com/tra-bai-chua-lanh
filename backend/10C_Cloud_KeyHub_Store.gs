@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.24 — CLOUD AI KEY HUB VAULT (24/7)
+// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.25 — CLOUD AI KEY HUB VAULT (24/7)
 // MO TA: 1. Luu vinh vien dan Key (AQ. Vertex + AIza Studio + GROQ gsk_)
 //           kem Gmail vao 04_DRIVE_JSON_VAULT/S16_CLOUD_KEY_HUB_VAULT.json.
 //        2. TUYET DOI KHONG luu ra Google Sheets, KHONG bao gio tra key goc
@@ -13,23 +13,22 @@ var CloudKeyHubStoreS16 = (function () {
   var MAX_KEYS = 100;
 
   var DEFAULT_MODELS = [
-    { id: 'gemini-3.1-flash-lite-preview', label: '3.1-Lite', tier: 'Tầng S' },
     { id: 'gemini-3-flash-preview', label: '3-Flash', tier: 'Tầng S' },
-    { id: 'gemini-3.5-flash-lite', label: '3.5-Lite', tier: 'Tầng A' },
+    { id: 'gemini-3.5-flash-lite', label: '3.5-Lite', tier: 'Tầng S' },
+    { id: 'gemini-3.1-flash-lite-preview', label: '3.1-Lite', tier: 'Tầng A' },
     { id: 'gemini-2.5-flash', label: '2.5-Flash', tier: 'Tầng A' },
-    { id: 'gemini-2.5-flash-lite', label: '2.5-Lite', tier: 'Tầng A' },
     { id: 'gemma-4-31b-it', label: 'gemma-4-31b', tier: 'Tầng B' }
   ];
 
   var DEFAULT_TASKS = [
     {
       id: 'PENALTY_VISION', name: '1. Chấm Ảnh Viết Phạt AI Vision (Cloud 24/7)',
-      primary: 'GEMINI', primaryModels: ['gemini-3.1-flash-lite-preview', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview'],
+      primary: 'GEMINI', primaryModels: ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite-preview', 'gemini-2.5-flash'],
       fallback: 'GROQ_VISION', note: 'Cần nhận diện chữ viết tay nét cao; dùng dòng Lite tiết kiệm quota.'
     },
     {
       id: 'OCR_SCAN_VISION', name: '2. OCR Ảnh Scan Mờ / 2 Cột / Gạch Chân <u> (Tầng 3)',
-      primary: 'GEMINI', primaryModels: ['gemini-3-flash-preview', 'gemini-3.1-flash-lite-preview', 'gemini-2.5-flash'],
+      primary: 'GEMINI', primaryModels: ['gemini-3-flash-preview', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-2.5-flash'],
       fallback: 'GROQ_VISION -> RAPIDOCR_CPU', note: 'Chỉ dành Gemini cho trang ảnh mờ/gạch chân; Word & PDF chữ tốn 0 token.'
     },
     {
@@ -95,6 +94,9 @@ var CloudKeyHubStoreS16 = (function () {
       }
       if (!Array.isArray(parsed.groqLiveModels)) parsed.groqLiveModels = [];
       if (!parsed.routingMode) parsed.routingMode = 'SAVE_GEMINI_GROQ_FIRST';
+      if (parsed.models.length === 6 && parsed.models[0].id === 'gemini-3.1-flash-lite-preview' && parsed.models[4].id === 'gemini-2.5-flash-lite') {
+        parsed.models = DEFAULT_MODELS.map(function (m) { return Object.assign({}, m); });
+      }
       parsed.keys.forEach(function (r) { if (r && r.key) r.kind = detectKind_(r.key); });
       return parsed;
     } catch (e) {

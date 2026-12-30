@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Entry point for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.24)."""
+"""Entry point for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.25)."""
 from __future__ import annotations
 import argparse
 import datetime
@@ -65,7 +65,7 @@ def inspect_workspace(input_dir: Path = INPUT_DIR) -> list[Path]:
     pools = load_all_key_pools(); files = _list_input_files(input_dir)
     import importlib.util as _iu
     rapid_lbl = "Sẵn sàng (rapidocr_onnxruntime)" if _iu.find_spec("rapidocr_onnxruntime") else ("Sẵn sàng (rapidocr v2/v3)" if _iu.find_spec("rapidocr") else "Chưa có")
-    print(f"[S16 OCR STUDIO v3.24] Gemini: {len(pools['gemini_keys'])} | Groq: {len(pools['groq_keys'])} | RapidOCR Offline: {rapid_lbl} | Tệp trong {input_dir.name}/: {len(files)}")
+    print(f"[S16 OCR STUDIO v3.25] Gemini: {len(pools['gemini_keys'])} | Groq: {len(pools['groq_keys'])} | RapidOCR Offline: {rapid_lbl} | Tệp trong {input_dir.name}/: {len(files)}")
     for fp in files:
         info = triage_input_file(fp, min_chars=MIN_TEXT_CHARS_PER_PAGE)
         pages = info["pages"]
@@ -211,7 +211,7 @@ def run_full_pipeline(
     groq_vis_rot = KeyRotator(keys=pools["groq_keys"], models=pools["groq_vision_models"])
     g_cnt, q_cnt = len(pools["gemini_keys"]), len(pools["groq_keys"])
     mode_lbl = "OFFLINE CPU (RapidOCR ONNX)" if (offline_only or (g_cnt == 0 and q_cnt == 0)) else f"HYBRID (Gemini {g_cnt} + Groq {q_cnt} + RapidOCR)"
-    print(f"=== S16 OCR -> NGÂN HÀNG ĐỀ (v3.24) | Chế độ: {mode_lbl} ===")
+    print(f"=== S16 OCR -> NGÂN HÀNG ĐỀ (v3.25) | Chế độ: {mode_lbl} ===")
 
     all_qs: list[ExamQuestion] = []
     failed_files: list[dict] = []
@@ -260,7 +260,7 @@ def run_full_pipeline(
     master_path = OUTPUT_DIR / "exam_bank_master.json"
     report_path = OUTPUT_DIR / "exam_bank_report.json"
     master_payload = {
-        "version": "S16_OCR_EXAMBANK_v3.24",
+        "version": "S16_OCR_EXAMBANK_v3.25",
         "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "mode": mode_lbl,
         "report": report,
@@ -304,7 +304,7 @@ def run_full_pipeline(
     gas_sync_res = sync_all_to_s16_drive(job_manifest=job_mf, use_live=use_live_gas) if sync_gas else None
 
     print(
-        f"\n=== HOÀN TẤT S16 OCR STUDIO v3.24 ===\n"
+        f"\n=== HOÀN TẤT S16 OCR STUDIO v3.25 ===\n"
         f"  Tệp / Trang / Mẻ: {len(files)} tệp · {tot_pages_done}/{tot_pages} trang · {tot_batches_done}/{tot_batches} mẻ OCR\n"
         f"  Câu hỏi sạch    : {report['total_unique']} (lọc trùng {dups}, có <u>: {report['with_underline']}, kế thừa passage: {inherited_pas})\n"
         f"  Kiểm toán 5C    : Đạt {audit['passed_count']}/{audit['total']} ({audit['pass_rate_pct']}%) | Vá phẫu thuật: {repair_res['repaired_count']} câu\n"
@@ -321,7 +321,7 @@ def run_full_pipeline(
 def interactive_menu() -> int:
     ensure_keys_file()
     print("============================================================")
-    print("  S16 HYBRID 5-STAGE OCR STUDIO (v3.24 - HARDENED RELEASE)")
+    print("  S16 HYBRID 5-STAGE OCR STUDIO (v3.25 - HARDENED RELEASE)")
     print("============================================================")
     print("  [1] Chạy toàn trình Hybrid (Gemini xoay Key + docqual Re-OCR + Vá <=2 lượt)")
     print("  [2] Chạy 100% Offline CPU (RapidOCR ONNX, 0 GPU, tự xuất Prompt Đường Ray 2)")
@@ -366,7 +366,7 @@ def interactive_menu() -> int:
 
 
 def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.24)")
+    ap = argparse.ArgumentParser(description="S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.25)")
     ap.add_argument("--web", action="store_true", help="Mở Web Quản Lý AI Key Hub Pro (Gmail + AQ./AIza + Soi LIVE)")
     ap.add_argument("--menu", action="store_true", help="Mở menu tương tác")
     ap.add_argument("--inspect-only", action="store_true", help="Chỉ soi đầu vào bằng Tầng 1 Gatekeeper")

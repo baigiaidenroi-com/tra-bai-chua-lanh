@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.24 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.25 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: 1. Chay 100% TRUC TIEP TRONG T11 (PC & Mobile 24/7 — KHONG CAN .BAT!).
 //        2. Nhap 1 lan nho mai tren Cloud Drive Vault (0% lo key ra HTML/Sheet).
 //        3. Soi That LIVE tung cot Model song song (0 timeout 35s, 0 tu ban RPM).
@@ -48,7 +48,7 @@ async function loadAdminKeyHub_(force) {
       AdmKeyHubState.cloudReady = true;
       AdmKeyHubState.lastErr = '';
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.24 (hãy chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.25 (hãy chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub từ GAS: ' + String((e && e.message) || e);
@@ -64,6 +64,7 @@ function khBadgeHtml_(c) {
   var style = 'background:#f1f5f9;color:#475569;', lbl = '❌ ' + (c.badge || st);
   if (st === 'OK') { style = 'background:#dcfce7;color:#15803d;'; lbl = '🟢 200'; }
   else if (st === 'RPM') { style = 'background:#fef9c3;color:#a16207;'; lbl = '🟡 RPM'; }
+  else if (st === 'LIMIT0') { style = 'background:#fecaca;color:#7f1d1d;'; lbl = '⛔ HẠN=0'; }
   else if (st === 'RPD') { style = 'background:#fee2e2;color:#b91c1c;'; lbl = '🔴 RPD'; }
   else if (st === 'OVERLOAD') { style = 'background:#ffedd5;color:#c2410c;'; lbl = '🟠 ' + (c.badge || '503'); }
   return '<button type="button" class="pill" style="' + style + 'border:1px solid #cbd5e1;cursor:pointer;" data-act="admKhShowDiag" data-msg="' + escapeHtml(tip) + '" title="' + escapeHtml(tip) + '">' + escapeHtml(lbl) + '</button>';
@@ -181,10 +182,27 @@ function renderAdmTs10KeyHubHtml_() {
   var mPills = (v.models || []).map(function (m) {
     return '<span class="pill" style="background:' + ((m.alive || 0) > 0 ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#991b1b;') + '">' + ((m.alive || 0) > 0 ? '🟢 ' : '🔴 ') + escapeHtml(m.label) + ' (' + (m.alive || 0) + '/' + (m.total || 0) + ')</span>';
   }).join(' ');
-  var diagBox = AdmKeyHubState.diagMsg
-    ? '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:12px;font-weight:800;color:#92400e;">🔍 Chi tiết thật: ' + escapeHtml(AdmKeyHubState.diagMsg) + '</div>' : '';
+  var autoReason = '';
+  if (!AdmKeyHubState.diagMsg && (v.keys || []).length) {
+    var r429 = null, r403 = null;
+    (v.keys || []).forEach(function (k) {
+      var pr = k.probe || {};
+      Object.keys(pr).forEach(function (mid) {
+        var c = pr[mid];
+        if (!c || !c.message) return;
+        if (!r429 && /^(RPM|RPD|LIMIT0)$/.test(String(c.status || ''))) r429 = k.email + ' [' + c.badge + ' · ' + mid + ']: ' + c.message;
+        if (!r403 && c.status === 'INVALID') r403 = k.email + ' [' + c.badge + ' · ' + mid + ']: ' + c.message;
+      });
+    });
+    autoReason = r429 || r403 || '';
+  }
+  var shownDiag = AdmKeyHubState.diagMsg || autoReason;
+  var diagBox = shownDiag
+    ? '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:12px;font-weight:800;color:#92400e;">🔍 Chẩn đoán thật từ Google/Groq: ' + escapeHtml(shownDiag) + '</div>' : '';
 
-  var cols = (v.models || []).map(function (m) { return '<th>' + escapeHtml(m.label) + '<br><small>' + escapeHtml(m.tier || '') + '</small></th>'; }).join('');
+  var cols = (v.models || []).map(function (m) {
+    return '<th>' + escapeHtml(m.label) + '<br><small>' + escapeHtml(m.tier || '') + '</small><br><button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:10px;margin-top:2px;" data-act="admKhProbeOne" data-model="' + escapeHtml(m.id) + '" data-label="' + escapeHtml(m.label) + '"' + dis + '>↻ Soi</button></th>';
+  }).join('');
   var rows = (v.keys || []).map(function (k) {
     var isG = k.kind === 'GROQ';
     var cells = isG
@@ -217,7 +235,7 @@ async function runProgressiveCloudProbe_() {
       AdmKeyHubState.probeProg = { cur: i + 1, total: queue.length, label: queue[i].label };
       renderCurrentScreen();
       try {
-        var r = await ApiClient.post({ mode: 'ts10Action', cmd: 'khProbeColumn', modelId: queue[i].id }, 35000);
+        var r = await ApiClient.post({ mode: 'ts10Action', cmd: 'khProbeColumn', modelId: queue[i].id }, 60000);
         if (r && r.status === 'ok' && r.vault) {
           AdmKeyHubState.vault = r.vault;
           AdmKeyHubState.cloudReady = true;
@@ -245,6 +263,17 @@ async function handleAdminKeyHubClick_(act, el) {
   if (act === 'admKhView') { AdmKeyHubState.view = el.getAttribute('data-val') || 'matrix'; renderCurrentScreen(); return true; }
   if (act === 'admKhShowDiag') { AdmKeyHubState.diagMsg = el.getAttribute('data-msg') || ''; renderCurrentScreen(); return true; }
   if (act === 'admKhProbe') { await runProgressiveCloudProbe_(); return true; }
+  if (act === 'admKhProbeOne') {
+    var mId = el.getAttribute('data-model') || 'GROQ', mLb = el.getAttribute('data-label') || mId;
+    AdmKeyHubState.busy = true; AdmKeyHubState.probeProg = { cur: 1, total: 1, label: mLb }; renderCurrentScreen();
+    try {
+      var r1 = await ApiClient.post({ mode: 'ts10Action', cmd: 'khProbeColumn', modelId: mId }, 60000);
+      if (r1 && r1.status === 'ok' && r1.vault) { AdmKeyHubState.vault = r1.vault; AppUI.toast('✅ Soi xong cột ' + mLb + ' (' + (r1.elapsedMs || 0) + 'ms)!'); }
+      else { AdmKeyHubState.diagMsg = mLb + ': ' + ((r1 && r1.message) || 'Lỗi'); AppUI.toast('⚠️ Lỗi soi cột ' + mLb); }
+    } catch (e1) { AdmKeyHubState.diagMsg = mLb + ': ' + e1.message; AppUI.toast('❌ Timeout/Lỗi cột ' + mLb); }
+    finally { AdmKeyHubState.busy = false; AdmKeyHubState.probeProg = null; renderCurrentScreen(); }
+    return true;
+  }
   if (act === 'admKhAddOne' || act === 'admKhImport') {
     var pay = { mode: 'ts10Action', cmd: 'khImportKeys' };
     if (act === 'admKhAddOne') {

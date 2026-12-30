@@ -38,7 +38,7 @@ def run_tests() -> int:
           "S16_CLOUD_KEY_HUB_VAULT.json" in b10c and "revealSecret" not in b10c and "masked_key: maskKey_(r.key)" in b10c)
     check("V322-02: 10D runs parallel fetchAll per column OUTSIDE ScriptLock, locks ONLY Drive merge",
           "UrlFetchApp.fetchAll" in b10d and "discoverGroqLiveModels_" in b10d
-          and "maxOutputTokens: 64" in b10d and b10d.index("probeGeminiColumn_(") < b10d.index("CoreHub.withGradeLock("))
+          and "maxOutputTokens: isV3 ? 32 : 16" in b10d and b10d.index("probeGeminiColumn_(") < b10d.index("CoreHub.withGradeLock("))
     check("V322-03: 00C Gateway enforces Admin-only khCloudCmd & avoids Events bloat / outer lock hold",
           "var khCloudCmd =" in b00c and "!khCloudCmd" in b00c and "'getKeyHubState'" in b00c)
     check("V322-04: 09_Penalty_And_VisionAI automatically shares Cloud Key Hub pool",

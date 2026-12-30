@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.24 — CLOUD LIVE PROBER (24/7 GAS)
+// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.25 — CLOUD LIVE PROBER (24/7 GAS)
 // MO TA: 1. Soi LIVE tung cot Model bang UrlFetchApp.fetchAll (1 request/key
 //           song song -> 0 tu ban 429 RPM, 0 timeout 35s, 0 giu ScriptLock!).
 //        2. Tu dong do GET /openai/v1/models cho GROQ (het 404 gia!).
@@ -12,7 +12,8 @@ var CloudKeyHubProbeS16 = (function () {
   var GROQ_CHAT_URL = 'https://api.groq.com/openai/v1/chat/completions';
   var GROQ_PREFERRED = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3-32b', 'openai/gpt-oss-120b', 'meta-llama/llama-4-scout-17b-16e-instruct'];
   var GROQ_NON_CHAT_RX = /(?:whisper|tts|playai|orpheus|guard|safeguard|embed|audio|speech|moderation)/i;
-  var RPD_RX = /(?:perday|per_day|per day|daily|requestsperday|tokens per day|rpd|tpd)/i;
+  var LIMIT0_RX = /(?:limit:\s*0\b|"limit"\s*:\s*0|quota_limit_value["']?\s*[:=]\s*["']?0\b|free_tier.*\b0\b)/i;
+  var RPD_RX = /(?:perday|per_day|per day|daily|requestsperday|tokens per day|rpd|tpd|exceeded your current quota)/i;
 
   function gatewayUrl_(gw, model, apiKey) {
     var base = gw === 'VERTEX_V1'
@@ -36,7 +37,7 @@ var CloudKeyHubProbeS16 = (function () {
     var low = String(errMsg || '').toLowerCase();
     if (code === 200) return { status: 'OK', badge: '200' };
     if (code === 500 || code === 502 || code === 503 || code === 504) return { status: 'OVERLOAD', badge: String(code) };
-    if (code === 429) return RPD_RX.test(low) ? { status: 'RPD', badge: 'RPD' } : { status: 'RPM', badge: 'RPM' };
+    if (code === 429) return LIMIT0_RX.test(low) ? { status: 'LIMIT0', badge: 'HẠN=0' } : (RPD_RX.test(low) ? { status: 'RPD', badge: 'RPD' } : { status: 'RPM', badge: 'RPM' });
     if (code === 401 || code === 403 || (code === 400 && /api key not valid|api_key_invalid|invalid api key/i.test(low))) return { status: 'INVALID', badge: String(code) };
     if (code === 404 || (code === 400 && /model.*(?:not found|decommissioned|does not exist)/i.test(low))) return { status: 'NOT_FOUND', badge: '404' };
     return { status: 'ERR', badge: String(code || 'ERR') };
@@ -124,26 +125,29 @@ var CloudKeyHubProbeS16 = (function () {
   }
 
   function buildGeminiPayload_(modelId) {
+    var isV3 = /gemini-3/i.test(String(modelId || ''));
     return JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: 'Reply OK' }] }],
-      generationConfig: { temperature: 0, maxOutputTokens: 64 }
+      contents: [{ role: 'user', parts: [{ text: '1' }] }],
+      generationConfig: { temperature: 0, maxOutputTokens: isV3 ? 32 : 16 }
     });
   }
 
   function gatewayOrderFor_(rec) {
-    var base = ['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1'];
+    // Full 3-gateway list ['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1']: once bestGw is verified, run 1 SINGLE PASS (3x faster, 0 timeouts!)
+    var allGws = ['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1'];
     var best = String((rec && rec.bestGw) || '').trim();
-    if (best && base.indexOf(best) > 0) {
-      return [best].concat(base.filter(function (g) { return g !== best; }));
-    }
-    return base;
+    if (best && allGws.indexOf(best) >= 0) return [best];
+    // Brand-new key: try AI_STUDIO first, only fallback to VERTEX_V1 if 401/403 (never waste Pass 3 on 404!)
+    return ['AI_STUDIO', 'VERTEX_V1'];
   }
 
   function probeGeminiColumn_(gemRecs, modelId) {
     var outMap = {}, payloadStr = buildGeminiPayload_(modelId), nowStr = CoreHub.formatDateVN(new Date(), true);
+    var colStart = Date.now();
     var pending = gemRecs.map(function (r) { return { rec: r, gws: gatewayOrderFor_(r) }; });
 
-    for (var pass = 0; pass < 3 && pending.length; pass++) {
+    for (var pass = 0; pass < 2 && pending.length; pass++) {
+      if (pass > 0 && (Date.now() - colStart) > 12000) break;
       var t0 = Date.now();
       var reqs = pending.map(function (x) {
         return { url: gatewayUrl_(x.gws[pass], modelId, x.rec.key), method: 'post', contentType: 'application/json', payload: payloadStr, muteHttpExceptions: true };
@@ -158,12 +162,11 @@ var CloudKeyHubProbeS16 = (function () {
         }
         var err = parseErr_(body), cl = classifyCode_(code, err);
         var prev = outMap[x.rec.id];
-        if (!prev || cl.status === 'RPM' || cl.status === 'RPD' || cl.status === 'OVERLOAD' || (prev.status === 'INVALID' && cl.status === 'NOT_FOUND')) {
-          outMap[x.rec.id] = { status: cl.status, badge: cl.badge, code: code, gateway: gw, model: modelId, ms: ms, message: err.slice(0, 140), checked_at: nowStr };
+        if (!prev || /^(RPM|RPD|LIMIT0|OVERLOAD)$/.test(cl.status) || (prev.status === 'INVALID' && cl.status === 'NOT_FOUND')) {
+          outMap[x.rec.id] = { status: cl.status, badge: cl.badge, code: code, gateway: gw, model: modelId, ms: ms, message: err.slice(0, 180), checked_at: nowStr };
         }
-        // Stop retrying gateways if key+model is clearly alive on this gateway (429 RPM/RPD or 503 overload)
-        if (cl.status === 'RPM' || cl.status === 'RPD' || cl.status === 'OVERLOAD') return;
-        if (pass + 1 < x.gws.length) nextPending.push(x);
+        // Only try alternate gateway on auth rejection (401/403) when bestGw is not yet known; 404/429/503 stops immediately!
+        if (cl.status === 'INVALID' && pass + 1 < x.gws.length) nextPending.push(x);
       });
       pending = nextPending;
     }
@@ -172,7 +175,7 @@ var CloudKeyHubProbeS16 = (function () {
 
   function probeColumn(grade, params) {
     if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị!' };
-    var colId = String(params.modelId || params.column || 'GROQ').trim();
+    var colStartMs = Date.now(), colId = String(params.modelId || params.column || 'GROQ').trim();
     var snap = CloudKeyHubStoreS16.readVaultRaw();
     var active = (snap.keys || []).filter(function (r) { return r.enabled !== false && r.key; });
     var groqs = active.filter(function (r) { return CloudKeyHubStoreS16.detectKind_(r.key) === 'GROQ'; });
@@ -195,14 +198,14 @@ var CloudKeyHubProbeS16 = (function () {
         if (cellMap[r.id]) {
           if (!r.probe || typeof r.probe !== 'object') r.probe = {};
           r.probe[colId] = cellMap[r.id];
-          if (colId !== 'GROQ' && cellMap[r.id].gateway && /^(OK|RPM|RPD|OVERLOAD)$/.test(String(cellMap[r.id].status || ''))) {
+          if (colId !== 'GROQ' && cellMap[r.id].gateway && /^(OK|RPM|RPD|LIMIT0|OVERLOAD)$/.test(String(cellMap[r.id].status || ''))) {
             r.bestGw = cellMap[r.id].gateway;
           }
         }
       });
       v.lastProbeAt = CoreHub.formatDateVN(new Date(), true);
       CloudKeyHubStoreS16.writeVaultRaw(v);
-      return { status: 'ok', column: colId, probedCount: Object.keys(cellMap).length, vault: CloudKeyHubStoreS16.buildPublicView(v) };
+      return { status: 'ok', column: colId, probedCount: Object.keys(cellMap).length, elapsedMs: Date.now() - colStartMs, vault: CloudKeyHubStoreS16.buildPublicView(v) };
     });
   }
 
@@ -299,9 +302,9 @@ var CloudKeyHubProbeS16 = (function () {
     return CoreHub.withGradeLock(CoreHub.normalizeGrade(grade || 'SANDBOX'), function () {
       var v = CloudKeyHubStoreS16.readVaultRaw(), cleared = 0;
       (v.keys || []).forEach(function (r) {
-        var pr = r.probe || {};
+        delete r.bestGw; var pr = r.probe || {};
         Object.keys(pr).forEach(function (k) {
-          if (pr[k] && /^(RPM|RPD|OVERLOAD)$/.test(String(pr[k].status || ''))) { delete pr[k]; cleared++; }
+          if (pr[k] && /^(RPM|RPD|LIMIT0|OVERLOAD|INVALID|ERR)$/.test(String(pr[k].status || ''))) { delete pr[k]; cleared++; }
         });
       });
       CloudKeyHubStoreS16.writeVaultRaw(v);

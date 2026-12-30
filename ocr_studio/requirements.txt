@@ -1,4 +1,4 @@
-# S16 Hybrid 5-Stage OCR Studio (v3.24)
+# S16 Hybrid 5-Stage OCR Studio (v3.25)
 # Tuned strictly for Windows i5-8250U / 12GB RAM / NVIDIA MX130 2GB VRAM
 # 0 PyTorch/CUDA bloat, 0 Java/JVM, 0 local GGUF VLM
 pymupdf>=1.24.0

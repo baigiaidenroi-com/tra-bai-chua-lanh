@@ -220,7 +220,7 @@ var PenaltyAiS16 = (function () {
     var sp = PropertiesService.getScriptProperties(), isAq = /^AQ/i.test(apiKey);
     var customModel = String(sp.getProperty(PROP_GEMINI_MODEL) || 'AUTO').trim();
     var cachedRoute = String(sp.getProperty(PROP_GEMINI_ROUTE) || '').trim();
-    var baseModels = ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-3.1-flash-lite-preview', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.0-flash'];
+    var baseModels = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-4-31b-it'];
     if (customModel && customModel !== 'AUTO') baseModels.unshift(customModel);
 
     // Neu dang thu tren AI Studio, thu quet nhanh danh sach model thuc cua tai khoan
