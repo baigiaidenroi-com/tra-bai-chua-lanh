@@ -326,7 +326,7 @@ body.lite-mode .ticker-flash-inner { animation: none !important; padding-left: 0
   box-shadow: 0 0 0 2px #FACC15, 0 4px 14px rgba(220, 38, 38, 0.36) !important;
 }
 .pet-orb-frame img, .login-evo-orb img, .pet-stg-orb img {
-  width: 104% !important; height: 104% !important; object-fit: cover !important;
+  width: 100% !important; height: 100% !important; object-fit: contain !important;
 }
 
 /* 3. Pixel-Perfect 5-Column Horizontal Alignment (ZERO Up/Down Misalignment on PC & Mobile!) */

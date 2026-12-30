@@ -55,7 +55,7 @@ document.addEventListener('click', async function (ev) {
   if (act === 'nextWingWord') { if (typeof pickSpotlightWordFE_ === 'function') pickSpotlightWordFE_(true); renderCurrentScreen(); return; }
   if (act === 'goDash') { goScreen('dashboard'); return; }
   if (act === 'goArena') { AppState.arenaStep = 'menu'; AppState.arenaSubj = 'vocab'; goScreen('arena'); return; }
-  if (act === 'goGrammarArena') { AppUI.toast('🔒 Môn Ngữ Pháp (Grammar) đang tạm khóa để nâng cấp — bạn ôn Từ Vựng, Word Form & Giới Từ nhé!'); return; }
+  if (act === 'goGrammarArena') { if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { showPreviewLockedNotice('Ngữ Pháp (Grammar)'); return; } AppState.arenaSubj = 'grammar'; AppState.arenaMode = 'test'; AppState.arenaStep = 'units'; goScreen('arena'); return; }
   if (act === 'pickArenaChoice') { var pm = el.getAttribute('data-mode') || 'learn', ps = el.getAttribute('data-subj') || 'vocab'; if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode() && pm !== 'learn') { showPreviewLockedNotice('Lôi Đài Thi Tính Điểm'); return; } AppUI.closeModal(); AppState.arenaMode = pm; AppState.arenaSubj = ps; AppState.arenaStep = 'units'; goScreen('arena'); return; }
   if (act === 'scrollTop') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (act === 'arenaBack') { if (AppState.arenaSubj === 'grammar') goScreen('dashboard'); else { AppState.arenaStep = 'menu'; renderCurrentScreen(); } return; }

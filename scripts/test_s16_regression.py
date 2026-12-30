@@ -29,8 +29,8 @@ def main() -> int:
     # T3: Compiled sandbox.html (SANDBOX) & index.html (LIVE) parity + synced V16.14.3-STRICT version
     sb = open(os.path.join(BASE, "sandbox.html"), encoding="utf-8").read()
     lv = open(os.path.join(BASE, "index.html"), encoding="utf-8").read()
-    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v3.06'" in sb, "T3 sandbox.html invalid ENV/Version"
-    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v3.06'" in lv, "T3 index.html invalid ENV/Version"
+    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v3.07'" in sb, "T3 sandbox.html invalid ENV/Version"
+    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v3.07'" in lv, "T3 index.html invalid ENV/Version"
     assert "ENV_MODE: 'SANDBOX'" not in lv, "T3 index.html leaked SANDBOX mode!"
 
     # T4: Simulate promoteSandboxToLive_ JS regex on real sandbox.html -> MUST convert to LIVE!
@@ -341,7 +341,7 @@ def main() -> int:
     jbl_imgs = re.findall(r"img:\s*'([^']+)'", jbl.split("function s16ItemIconHtml")[0])
     assert len(jbl_imgs) == len(set(jbl_imgs)), f"T51 Duplicate item icon detected in ITEM_ICON_MAP_S16!"
     jpc = open(os.path.join(BASE, "frontend/js_pc_wings.js"), encoding="utf-8").read()
-    assert "?v=305" in jpc and "s16PetAvatarHtml" in jpc and "st_tangkinh" in jpc and "st_loidai" in jpc, "T51 VLTK cache-buster / Pet avatar / Study station art missing!"
+    assert "?v=307" in jpc and "s16PetAvatarHtml" in jpc and "st_tangkinh" in jpc and "st_loidai" in jpc, "T51 VLTK cache-buster / Pet avatar / Study station art missing!"
     # T52: V15.6-VLTK-WOW (Banner Thánh Chỉ, 4 Grade Beasts, 2x2 Mega Chests, Unobstructed Balo, VLTK Buff Pills, Semver Guard)
     for w_req in ["banner_thanhchi.webp", "grade_6.webp", "grade_7.webp", "grade_8.webp", "grade_9.webp", "sub_vocab.webp", "sub_wf.webp", "sub_prep.webp", "sub_grammar.webp", "bxh_1_hocba.webp", "bxh_4_chualanh.webp", "res_gold.webp", "res_silver.webp", "res_retry.webp", "ic_bongloc.webp", "ic_ielts_tower.webp", "ev_boss_raid.webp", "buff_hard_protect.webp", "ic_gift_box.webp", "ic_note_mentor.webp", "ev_quantinh.webp", "ic_tuhuyet.webp", "ic_ai_penalty.webp", "ic_loa_phuong.webp", "ic_dict_b2c1.webp", "ic_dict_phrasal.webp", "ic_parent_report.webp", "ic_streak_fire.webp", "ev_amnesty.webp"]:
         assert w_req in webp_files, f"T52 missing V15.6-WOW asset: {w_req}"
@@ -397,7 +397,7 @@ def main() -> int:
     assert "--ds-canvas:" in ds_css and "100dvh" in ds_css and "safe-area-inset-bottom" in ds_css and "ModalStackMgr" in jfnd and "s16ModalBackBtn" in sb, "T62 missing!"
     assert "Ts10DraftMgr" in jsn and "renderStudyBreadcrumbHtml_" in jsn and "renderTs10NavSidebarHtml_" in jsn and "openTs10NavSheet_" in jsn and "renderFcNavStripHtml_" in jsn, "T63 Study Nav missing!"
     # T64+T65: Dot 3 Market Showcase + Dot 4 Smart Balo, 30-Slot Chest Split-View & 100% Lazy Images
-    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_market_chest.css"), "rb").read()).hexdigest() == "d254c424c2d36a42160eef071415e4e8d0a55114b0b7a348155c47d8496a28fa", "T64/65 Market+Chest CSS LOCK FAILED!"
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_market_chest.css"), "rb").read()).hexdigest() == "92ab0bbd55d6a49e7e878dced89d907521769ea1cc4d0d0e0a5f25fe28b64248", "T64/65 Market+Chest CSS LOCK FAILED!"
     jmsc, jbcp = rd("frontend/js_market_showcase.js"), rd("frontend/js_balo_chest_pro.js")
     assert "renderMarketShowcaseTab_" in jmsc and "openMobileItemShowcaseSheet_" in jmsc and "mkt-inspector-panel" in jmsc, "T64 Market Showcase missing!"
     assert "renderBaloItemsProHtml_" in jbcp and "renderChestVaultProHtml_" in jbcp and "s16BaloSearch" in jbcp and "buildChestProbMiniHtml_" in jbcp, "T65 Balo/Chest Pro missing!"
@@ -409,9 +409,9 @@ def main() -> int:
     assert "#F2EDE2" in ds_css and "#141210" in ds_css and "repeat(5, minmax(0, 1fr))" in ds_css and "repeat(2, minmax(0, 1fr)) !important" in ds_css and "scroll-snap-type: x mandatory" in ds_css, "T67/68 missing!"
     assert "ts10-stat-grid" in cs_st and "ts10-formula-chip" in cs_st and "ts10-prompt-txt" in cs_st and "ts10-mob-back-btn" in jsn and "ts10-topic-card" in jtsp, "T69 Study Pro missing!"
     # T70+T71: N-Pass Dot 4-5 (Market/Chest Sleek + Compact Mobile Login + Global Anti-Clip + 7 CSS SHA-256 Lock)
-    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_polish_global.css"), "rb").read()).hexdigest() == "cff76f5afdca262c626b1fa9f3567a3b0533c0babfc6038ff0dfba41f54a1f49", "T71 Global Polish CSS LOCK FAILED!"
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_polish_global.css"), "rb").read()).hexdigest() == "6c9a8996e42c21a74b237cb6d73b72e1e6ff16d9e8a681c3a787a1752dfc1e31", "T71 Global Polish CSS LOCK FAILED!"
     cm_css, cp_css = rd("frontend/css_v2_market_chest.css"), rd("frontend/css_v2_polish_global.css")
-    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_tbb_chest_pro.css"), "rb").read()).hexdigest() == "fa723856a92f1275ac53b8aad43be5fbc97bcf4a7efb51c7283c77ec33d5104c" and "renderDashThienCoCardHtml_" in rd("frontend/js_ui_hk2.js") and "getChestBagInfoFE_" in jbcp and "BAGALL_" in b04e and "PERSONAL_LOG" in rd("backend/04D_Balo_Buy_Use.gs") and hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_dot4_study_parent.css"), "rb").read()).hexdigest() == "986559cef6f954ad5c4d61b77233088487ec5315ee8edffb3f5386f7a0f69265" and "ts10-para-pair" in rd("frontend/js_ts10_student.js") and hashlib.sha256(open(os.path.join(BASE, "frontend/css_v3_pet_sanctuary.css"), "rb").read()).hexdigest() == "660df6bf619d172983c283cd2aeb69251be2f2bab74e8ebf36102898624121bd" and "PetSanctuaryS16" in rd("backend/03E_Pet_Sanctuary.gs") and "assets.length<149" in rd("scripts/build_public.cjs") and "T1-17:" in t1_cjs, "T71+v3.06 missing!"
+    assert hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_tbb_chest_pro.css"), "rb").read()).hexdigest() == "fa723856a92f1275ac53b8aad43be5fbc97bcf4a7efb51c7283c77ec33d5104c" and "renderDashThienCoCardHtml_" in rd("frontend/js_ui_hk2.js") and "getChestBagInfoFE_" in jbcp and "BAGALL_" in b04e and "PERSONAL_LOG" in rd("backend/04D_Balo_Buy_Use.gs") and hashlib.sha256(open(os.path.join(BASE, "frontend/css_v2_dot4_study_parent.css"), "rb").read()).hexdigest() == "22416b7185a2de1f8218308fce1d48e2ae460de0a8c391f9fb7fc9ef9cd3c2ec" and "ts10-para-pair" in rd("frontend/js_ts10_student.js") and hashlib.sha256(open(os.path.join(BASE, "frontend/css_v3_pet_sanctuary.css"), "rb").read()).hexdigest() == "97a373ffb3100cb51a67f6de3692814ea42d605b51a3a3654576390da8630753" and "PetSanctuaryS16" in rd("backend/03E_Pet_Sanctuary.gs") and "assets.length<149" in rd("scripts/build_public.cjs") and "T1-17:" in t1_cjs, "T71+v3.07 missing!"
     print(f"  [GATE 9 REGRESSION] py_compile={py_cnt}/{py_cnt} | 7 CSS SHA-256 LOCKED | 149/149 HOANG-CUNG WEBP ASSETS | 7 CLEAN BATS | 71/71 Static Regression Groups PASS (not runtime)!")
     return 0
 

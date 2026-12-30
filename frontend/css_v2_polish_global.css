@@ -146,7 +146,7 @@ body.lite-mode .vk-panel { box-shadow: none !important; transition: none !import
 body.lite-mode .vk-key { box-shadow: none !important; transition: none !important; transform: none !important; }
 
 /* Global Anti-Right-Clip for Balo, Chest Grid, Treasury Log & Study Logs */
-.balo-vltk-wrap, .balo-left-pane, .balo-right-pane, .chest-grid-30, .cg-act-bar, .tbb-card, .modal-box {
+.balo-vltk-wrap, .balo-left-pane, .balo-right-pane, .chest-grid-30, .cg-act-bar, .tbb-card {
   max-width: 100% !important;
   box-sizing: border-box !important;
 }

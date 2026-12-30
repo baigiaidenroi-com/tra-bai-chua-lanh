@@ -113,9 +113,9 @@ function renderTuBaoBonHtml() {
         '<div class="boss-hp-track"><div id="s16BossHpFill" class="boss-hp-fill" style="width:' + hpPct + '%;"></div></div>' +
       '</div></div>' +
     ((wb.topContributors && wb.topContributors.length) ? '<div style="margin-top:7px;padding:6px 10px;background:#fff1f2;border:1.5px solid #fca5a5;border-radius:9px;font-size:12.5px;font-weight:800;color:#991b1b;"><b>⚔️ TOP CÔNG THẦN PHÁ ẤN #' + wb.cycle + ':</b> ' + wb.topContributors.map(function (c, i) { return '#' + (i + 1) + ' <b>' + escapeHtml(c.name) + '</b> (' + c.pct + '%)'; }).join(' · ') + '</div>' : '') +
-    '<div class="grid-2" style="margin-top:8px;">' +
-      '<button class="btn btn-sm btn-red" data-act="openBossBuy" data-tier="STD">⚡ VÉ THƯỜNG (' + fmtGold(getRuleNum('BOSS_RAID_STD_COST', 6000)) + 'V · 3 từ)</button>' +
-      '<button class="btn btn-sm btn-purple" data-act="openBossBuy" data-tier="VIP">🔥 VÉ ĐẠI GIA (' + fmtGold(getRuleNum('BOSS_RAID_VIP_COST', 11000)) + 'V · 5 từ)</button>' +
+    '<div class="grid-2 tbb-boss-btns" style="margin-top:8px;">' +
+      '<button class="btn btn-sm btn-red tbb-raid-btn" data-act="openBossBuy" data-tier="STD"><b>⚡ VÉ THƯỜNG</b><small>' + fmtGold(getRuleNum('BOSS_RAID_STD_COST', 6000)) + 'V · 3 từ</small></button>' +
+      '<button class="btn btn-sm btn-purple tbb-raid-btn" data-act="openBossBuy" data-tier="VIP"><b>🔥 VÉ ĐẠI GIA</b><small>' + fmtGold(getRuleNum('BOSS_RAID_VIP_COST', 11000)) + 'V · 5 từ</small></button>' +
     '</div></div>';
 }
 
@@ -127,7 +127,7 @@ function renderDashThienCoCardHtml_() {
   return '<div class="tbb-card tc-dash-card">' +
     '<div class="tc-head"><b style="font-size:15px;color:#1e3a8a;">🎫 THIÊN CƠ TUẦN</b><span class="pill" style="background:#2563eb;color:#fff;">' + fmtGold(cost) + 'V/VÉ</span></div>' +
     '<div class="tc-hero-col">' +
-      '<div class="tc-icon-stage tc-stage-xl">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ev_lotto', 'tc-big-icon', 'Kim Bảng Thiên Cơ', '🎫') : '🎫') + '</div>' +
+      '<div class="tc-icon-stage tc-stage-noborder">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ev_lotto', 'tc-big-icon', 'Kim Bảng Thiên Cơ', '🎫') : '🎫') + '</div>' +
       '<div style="font-size:11.5px;font-weight:900;color:#475569;margin-top:4px;">QUỸ THƯỞNG THIÊN CƠ</div>' +
       '<div class="gold-kpi-num tc-pool-num">' + fmtGold(pool) + ' VÀNG</div>' +
       '<div style="font-size:12px;font-weight:700;color:#334155;">✦ ' + lastTxt + '</div>' +

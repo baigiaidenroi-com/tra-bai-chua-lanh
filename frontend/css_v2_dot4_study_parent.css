@@ -168,3 +168,90 @@ body.ts10-fullscreen .ts10-para-pair { font-size: 15.5px !important; }
   body.ts10-fullscreen .ts10-pass-text { font-size: 15.5px !important; }
   body.ts10-fullscreen .ts10-prompt-txt { font-size: 16.5px !important; }
 }
+
+/* =========================================================================
+   v3.07: APP-WIDTH POPUPS, COMPACT DIALOGS, GLOBAL BUTTON FIT, GIANT MOB TBB,
+   LEMON-YELLOW BỔNG LỘC, FRAMELESS THIÊN CƠ, BRIGHT TET COUPLETS & BIG GRADES
+   ========================================================================= */
+
+.modal-box { width: 100% !important; max-width: min(920px, calc(100vw - 24px)) !important; margin: 0 auto !important; }
+#s16DialogOv .modal-box { max-width: 440px !important; width: min(440px, calc(100vw - 20px)) !important; }
+.modal-box:has(.s16-compact-modal) { max-width: 540px !important; width: min(540px, calc(100vw - 20px)) !important; }
+
+.btn { max-width: 100% !important; box-sizing: border-box !important; }
+.tbb-raid-btn {
+  display: flex !important; flex-direction: column !important; align-items: center !important;
+  justify-content: center !important; gap: 1px !important; padding: 7px 6px !important; line-height: 1.15 !important;
+}
+.tbb-raid-btn b { font-size: 13.5px; }
+.tbb-raid-btn small { font-size: 11px; font-weight: 800; opacity: 0.94; }
+
+.tbb-wallet-bar {
+  background: linear-gradient(90deg, #064E3B 0%, #047857 100%) !important;
+  border: 1.5px solid #FACC15 !important; box-shadow: 0 3px 10px rgba(6, 78, 59, 0.22);
+}
+.tbb-wallet-lbl { color: #ECFDF5 !important; }
+.tbb-wallet-num {
+  color: #FDE047 !important; font-size: 28px !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+}
+.tbb-wallet-unit { color: #FEF08A !important; }
+.tc-icon-stage.tc-stage-noborder {
+  width: 120px !important; height: 120px !important;
+  background: transparent !important; border: none !important;
+  box-shadow: none !important; border-radius: 0 !important; padding: 0 !important;
+}
+.tc-stage-noborder .tc-big-icon {
+  width: 114px !important; height: 114px !important; object-fit: contain !important;
+  filter: drop-shadow(0 6px 10px rgba(30, 58, 138, 0.22));
+}
+
+.pc-couplet-col.is-clickable { pointer-events: auto !important; cursor: pointer !important; }
+.pc-couplet-col.is-clickable:hover .couplet-festive-red {
+  box-shadow: 0 0 0 2px #FACC15, 0 8px 22px rgba(220, 38, 38, 0.45) !important;
+  transform: translateY(-2px);
+}
+.couplet-body.couplet-festive-red {
+  background: linear-gradient(180deg, #EF4444 0%, #DC2626 48%, #B91C1C 100%) !important;
+  border-color: #FACC15 !important; transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.couplet-festive-red .couplet-branch-full {
+  opacity: 0.94 !important; z-index: 2 !important; object-fit: cover !important;
+  filter: saturate(1.18) brightness(1.06) drop-shadow(0 2px 6px rgba(127, 29, 29, 0.45));
+}
+.couplet-festive-red .pc-couplet-en { position: relative; z-index: 3 !important; }
+.couplet-festive-red .pc-couplet-en span {
+  color: #FEF08A !important;
+  text-shadow: 0 2px 4px rgba(127, 29, 29, 0.95), 0 0 10px rgba(0, 0, 0, 0.72) !important;
+}
+.couplet-tap-pill {
+  position: relative; z-index: 4; font-family: var(--font-cond); font-size: 12px; font-weight: 900;
+  color: #7F1D1D; background: rgba(254, 240, 138, 0.94); border: 1.5px solid #FFFFFF;
+  border-radius: 999px; padding: 3px 7px; margin: 4px 0; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+.couplet-tap-pill.done { background: rgba(15, 23, 42, 0.78); color: #E2E8F0; border-color: #CBD5E1; }
+.couplet-festive-red .pc-couplet-vn { position: relative; z-index: 3 !important; background: rgba(127, 29, 29, 0.72) !important; }
+
+.grade-btn-vltk.grade-card-clean {
+  flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  gap: 4px !important; padding: 8px 4px 7px 4px !important;
+}
+.grade-beast-ic.grade-beast-xl {
+  width: 84px !important; height: 84px !important; object-fit: contain !important;
+  filter: drop-shadow(0 4px 7px rgba(20, 18, 16, 0.24)) !important;
+}
+.grade-card-clean .grade-title { font-size: 16.5px !important; text-align: center; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .btn { white-space: normal !important; line-height: 1.22 !important; overflow-wrap: anywhere !important; text-align: center !important; }
+  .grade-beast-ic.grade-beast-xl { width: 66px !important; height: 66px !important; }
+  .grade-card-clean .grade-title { font-size: 14px !important; }
+  .tbb-hero-flex { flex-direction: column !important; align-items: center !important; }
+  .tbb-pot-stage.lv1, .tbb-pot-stage.lv2, .tbb-pot-stage.lv3 { width: 158px !important; height: 158px !important; margin: 4px auto !important; }
+  .tbb-pot-stage.lv4 { width: min(68vw, 224px) !important; height: min(68vw, 224px) !important; margin: 6px auto !important; }
+  .tbb-pot-stage.lv4 .pot-art-img { width: 95% !important; height: 95% !important; }
+  .tbb-pot-stage.lv5 { width: min(74vw, 250px) !important; height: min(74vw, 250px) !important; margin: 8px auto !important; }
+  .tbb-pot-stage.lv5 .pot-art-img { width: 96% !important; height: 96% !important; }
+  .tbb-pot-stage.lv5 .tbb-fire-halo { inset: -12px !important; }
+}

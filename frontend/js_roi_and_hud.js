@@ -156,6 +156,20 @@ function calcItemRoi3Milestones_(key) {
   };
 }
 
+function buildSimpleRoiCompareHtml_(key, unitPrice) {
+  var r = calcItemRoi3Milestones_(key), r30 = r.rows[2] || r.rows[0];
+  var gain30 = Math.max(0, (r30.spend || 0) + (r30.net || 0));
+  var pitch = '💡 <b>30 ngày:</b> Mua chỉ mất <b style="color:#1e40af;">' + fmtGold(r30.spend) + 'V</b> → nhận lại <b style="color:#15803d;">+' + fmtGold(gain30) + 'V</b> · Không mua dễ mất <b style="color:#dc2626;">-' + fmtGold(r30.loss) + 'V</b>!';
+  var trs = r.rows.map(function (row) {
+    var g = Math.max(0, (row.spend || 0) + (row.net || 0));
+    return '<tr><td><b>' + row.days + 'N</b></td><td>' + fmtGold(row.spend) + 'V</td><td style="color:#15803d;font-weight:900;">+' + fmtGold(g) + 'V</td><td style="color:#dc2626;font-weight:900;">-' + fmtGold(row.loss) + 'V</td></tr>';
+  }).join('');
+  var v3Note = (r30.netV3 > r30.net) ? ('<div style="font-size:11.5px;font-weight:800;color:#b45309;margin-top:4px;">👑 Có VIP 3 lãi ròng 30 ngày lên tới <b>+' + fmtGold(r30.netV3) + 'V</b>!</div>') : '';
+  return '<div class="mkt-roi-inline"><div class="mkt-roi-pitch">' + pitch + '</div>' +
+    '<div class="tbl-wrap"><table class="s16-tbl mkt-roi-tbl"><thead><tr><th>Mốc</th><th>Mua mất</th><th>Nhận lại</th><th>K mua mất</th></tr></thead><tbody>' + trs + '</tbody></table></div>' +
+    v3Note + '</div>';
+}
+
 function buildItemRoi3MilestonesHtml_(key) {
   var r = calcItemRoi3Milestones_(key);
   var trs = r.rows.map(function (row) {

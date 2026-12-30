@@ -1,5 +1,10 @@
 // Credentials are transported in POST bodies, never in URLs.
 var ApiClient = (function () {
+  function isServerVerNewer_(srvV, curV) {
+    var p = function (s) { var m = String(s || '').match(/(\d+)\.(\d+)/); return m ? (parseInt(m[1], 10) * 1000 + parseInt(m[2], 10)) : 0; };
+    var a = p(srvV), b = p(curV);
+    return a > 0 && b > 0 ? (a > b) : (String(srvV || '') !== String(curV || '') && a > b);
+  }
   function requestId() {
     if (window.crypto && typeof window.crypto.randomUUID === 'function') return 'RQ_' + window.crypto.randomUUID();
     return 'RQ_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2) + '_' + Math.random().toString(36).slice(2);
@@ -13,7 +18,7 @@ var ApiClient = (function () {
       if (!res || typeof res !== 'object') throw new Error('M\u00e1y ch\u1ee7 tr\u1ea3 d\u1eef li\u1ec7u kh\u00f4ng h\u1ee3p l\u1ec7.');
       if (res.auditProtocol !== 2) throw new Error('Backend GAS chưa là bản audit mới. Cần cập nhật GAS và frontend đồng bộ.');
       if (res.epochBoot && typeof EpochGuard !== 'undefined') EpochGuard.check(res.epochBoot);
-      if (res.clientVersion && res.clientVersion !== S16_CONFIG.CLIENT_VERSION && typeof AppUI !== 'undefined') AppUI.showUpdateBanner(res.clientVersion);
+      if (res.clientVersion && isServerVerNewer_(res.clientVersion, S16_CONFIG.CLIENT_VERSION) && typeof AppUI !== 'undefined') AppUI.showUpdateBanner(res.clientVersion);
       return { res: res, ms: Date.now() - start };
     } catch (netErr) {
       if (typeof S16FlightLog !== 'undefined' && mReq !== 'telemetryAction') S16FlightLog.record('NET_ERR', mReq + ':' + String((payload && (payload.cmd || payload.action)) || '') + ' -> ' + (netErr && netErr.message || netErr));

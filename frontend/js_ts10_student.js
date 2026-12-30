@@ -113,7 +113,7 @@ function renderTs10HubHtml_() {
         '<div style="display:flex;gap:4px;"><button class="btn btn-sm btn-yellow" data-act="ts10Start" data-t="' + escapeHtml(b.topic) + '" data-lv="' + b.level + '">ÔN LẠI</button><button class="btn btn-sm btn-green" data-act="ts10ClearErr" data-qh="' + escapeHtml(b.q_hash) + '">✓ ĐÃ THUỘC</button></div></div>';
     }).join('') : '<div style="font-size:12.5px;font-weight:800;color:#15803d;text-align:center;padding:8px;">🎉 Sổ Đen Chuyên Đề đang sạch 0 câu!</div>') + '</div>';
 
-  var hubTop = '<div class="ts10-hub-topbar"><button type="button" class="btn btn-sm ts10-back-btn" data-act="goDash">← QUAY LẠI SẢNH</button><span class="pill" style="background:#1E3A8A;color:#FEF08A;">🎯 TRUNG TÂM ÔN THI TS10 TP.HCM 2027</span></div>';
+  var hubTop = '<div class="ts10-hub-topbar"><button type="button" class="btn btn-sm ts10-back-btn" data-act="goDash">← QUAY LẠI SẢNH</button></div>';
   var draftB = typeof renderTs10DraftBannerHtml_ === 'function' ? renderTs10DraftBannerHtml_() : '';
   return hubTop + draftB + hero + grid9 + bbHtml;
 }

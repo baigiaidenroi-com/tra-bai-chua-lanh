@@ -1555,6 +1555,30 @@ body.lite-mode .mkt-buy-flash { animation: none !important; }
   .chest-quick-strip .btn, .chest-quick-strip .pill { flex-shrink: 0; }
 }
 
+/* v3.07: MOBILE FULL-SCREEN CHỢ ĐEN ITEM SHOWCASE + INLINE 7N/15N/30N COMPARISON TABLE */
+.mkt-roi-inline {
+  background: #FFFDF7; border: 1.5px solid #D97706; border-radius: 11px; padding: 8px 9px;
+}
+.mkt-roi-pitch {
+  font-size: 13px; font-weight: 800; color: #141210; line-height: 1.4;
+  background: #FEF9C3; border: 1px dashed #CA8A04; border-radius: 8px;
+  padding: 6px 8px; margin-bottom: 7px;
+}
+.mkt-roi-tbl th, .mkt-roi-tbl td { padding: 5px 4px !important; font-size: 12px !important; text-align: center !important; }
+@media (max-width: 640px) {
+  .modal-ov.mkt-mob-full { padding: 0 !important; align-items: stretch !important; }
+  .modal-ov.mkt-mob-full .modal-box {
+    width: 100vw !important; max-width: 100vw !important; height: 100dvh !important;
+    max-height: 100dvh !important; border-radius: 0 !important; border: none !important; margin: 0 !important;
+  }
+  .modal-ov.mkt-mob-full .mkt-sheet-hero-img {
+    width: min(56vw, 220px) !important; height: min(56vw, 220px) !important;
+    object-fit: contain !important; margin: 2px auto 6px auto !important;
+    filter: drop-shadow(0 8px 14px rgba(20, 18, 16, 0.22));
+  }
+  .modal-ov.mkt-mob-full .mkt-insp-stage { padding: 14px 10px !important; }
+}
+
 /* =========================================================================
    FILE: css_v2_study_pro.css | S16 v2.03 (DOT 3: STUDY, TS10, FLASHCARD & EXAM PRECISION)
    Compact 1-bar Mobile Study Header (-65px chrome), Fluid Prompt Typography clamp(),
@@ -1878,7 +1902,7 @@ body.lite-mode .vk-panel { box-shadow: none !important; transition: none !import
 body.lite-mode .vk-key { box-shadow: none !important; transition: none !important; transform: none !important; }
 
 /* Global Anti-Right-Clip for Balo, Chest Grid, Treasury Log & Study Logs */
-.balo-vltk-wrap, .balo-left-pane, .balo-right-pane, .chest-grid-30, .cg-act-bar, .tbb-card, .modal-box {
+.balo-vltk-wrap, .balo-left-pane, .balo-right-pane, .chest-grid-30, .cg-act-bar, .tbb-card {
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
@@ -2353,6 +2377,93 @@ body.ts10-fullscreen .ts10-para-pair { font-size: 15.5px !important; }
 }
 
 /* =========================================================================
+   v3.07: APP-WIDTH POPUPS, COMPACT DIALOGS, GLOBAL BUTTON FIT, GIANT MOB TBB,
+   LEMON-YELLOW BỔNG LỘC, FRAMELESS THIÊN CƠ, BRIGHT TET COUPLETS & BIG GRADES
+   ========================================================================= */
+
+.modal-box { width: 100% !important; max-width: min(920px, calc(100vw - 24px)) !important; margin: 0 auto !important; }
+#s16DialogOv .modal-box { max-width: 440px !important; width: min(440px, calc(100vw - 20px)) !important; }
+.modal-box:has(.s16-compact-modal) { max-width: 540px !important; width: min(540px, calc(100vw - 20px)) !important; }
+
+.btn { max-width: 100% !important; box-sizing: border-box !important; }
+.tbb-raid-btn {
+  display: flex !important; flex-direction: column !important; align-items: center !important;
+  justify-content: center !important; gap: 1px !important; padding: 7px 6px !important; line-height: 1.15 !important;
+}
+.tbb-raid-btn b { font-size: 13.5px; }
+.tbb-raid-btn small { font-size: 11px; font-weight: 800; opacity: 0.94; }
+
+.tbb-wallet-bar {
+  background: linear-gradient(90deg, #064E3B 0%, #047857 100%) !important;
+  border: 1.5px solid #FACC15 !important; box-shadow: 0 3px 10px rgba(6, 78, 59, 0.22);
+}
+.tbb-wallet-lbl { color: #ECFDF5 !important; }
+.tbb-wallet-num {
+  color: #FDE047 !important; font-size: 28px !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.38);
+}
+.tbb-wallet-unit { color: #FEF08A !important; }
+.tc-icon-stage.tc-stage-noborder {
+  width: 120px !important; height: 120px !important;
+  background: transparent !important; border: none !important;
+  box-shadow: none !important; border-radius: 0 !important; padding: 0 !important;
+}
+.tc-stage-noborder .tc-big-icon {
+  width: 114px !important; height: 114px !important; object-fit: contain !important;
+  filter: drop-shadow(0 6px 10px rgba(30, 58, 138, 0.22));
+}
+
+.pc-couplet-col.is-clickable { pointer-events: auto !important; cursor: pointer !important; }
+.pc-couplet-col.is-clickable:hover .couplet-festive-red {
+  box-shadow: 0 0 0 2px #FACC15, 0 8px 22px rgba(220, 38, 38, 0.45) !important;
+  transform: translateY(-2px);
+}
+.couplet-body.couplet-festive-red {
+  background: linear-gradient(180deg, #EF4444 0%, #DC2626 48%, #B91C1C 100%) !important;
+  border-color: #FACC15 !important; transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.couplet-festive-red .couplet-branch-full {
+  opacity: 0.94 !important; z-index: 2 !important; object-fit: cover !important;
+  filter: saturate(1.18) brightness(1.06) drop-shadow(0 2px 6px rgba(127, 29, 29, 0.45));
+}
+.couplet-festive-red .pc-couplet-en { position: relative; z-index: 3 !important; }
+.couplet-festive-red .pc-couplet-en span {
+  color: #FEF08A !important;
+  text-shadow: 0 2px 4px rgba(127, 29, 29, 0.95), 0 0 10px rgba(0, 0, 0, 0.72) !important;
+}
+.couplet-tap-pill {
+  position: relative; z-index: 4; font-family: var(--font-cond); font-size: 12px; font-weight: 900;
+  color: #7F1D1D; background: rgba(254, 240, 138, 0.94); border: 1.5px solid #FFFFFF;
+  border-radius: 999px; padding: 3px 7px; margin: 4px 0; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+.couplet-tap-pill.done { background: rgba(15, 23, 42, 0.78); color: #E2E8F0; border-color: #CBD5E1; }
+.couplet-festive-red .pc-couplet-vn { position: relative; z-index: 3 !important; background: rgba(127, 29, 29, 0.72) !important; }
+
+.grade-btn-vltk.grade-card-clean {
+  flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  gap: 4px !important; padding: 8px 4px 7px 4px !important;
+}
+.grade-beast-ic.grade-beast-xl {
+  width: 84px !important; height: 84px !important; object-fit: contain !important;
+  filter: drop-shadow(0 4px 7px rgba(20, 18, 16, 0.24)) !important;
+}
+.grade-card-clean .grade-title { font-size: 16.5px !important; text-align: center; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .btn { white-space: normal !important; line-height: 1.22 !important; overflow-wrap: anywhere !important; text-align: center !important; }
+  .grade-beast-ic.grade-beast-xl { width: 66px !important; height: 66px !important; }
+  .grade-card-clean .grade-title { font-size: 14px !important; }
+  .tbb-hero-flex { flex-direction: column !important; align-items: center !important; }
+  .tbb-pot-stage.lv1, .tbb-pot-stage.lv2, .tbb-pot-stage.lv3 { width: 158px !important; height: 158px !important; margin: 4px auto !important; }
+  .tbb-pot-stage.lv4 { width: min(68vw, 224px) !important; height: min(68vw, 224px) !important; margin: 6px auto !important; }
+  .tbb-pot-stage.lv4 .pot-art-img { width: 95% !important; height: 95% !important; }
+  .tbb-pot-stage.lv5 { width: min(74vw, 250px) !important; height: min(74vw, 250px) !important; margin: 8px auto !important; }
+  .tbb-pot-stage.lv5 .pot-art-img { width: 96% !important; height: 96% !important; }
+  .tbb-pot-stage.lv5 .tbb-fire-halo { inset: -12px !important; }
+}
+
+/* =========================================================================
    FILE: css_v3_pet_sanctuary.css | S16 v3.03
    TRUE RGBA CIRCULAR MEDALLION PORTRAITS (ZERO SEAMS, ZERO BLEED),
    3+2 MOBILE 5-LEVEL SHOWCASE, FULL UNTRUNCATED NAMES & CLEAN MODAL FLEX
@@ -2680,7 +2791,7 @@ body.lite-mode .ticker-flash-inner { animation: none !important; padding-left: 0
   box-shadow: 0 0 0 2px #FACC15, 0 4px 14px rgba(220, 38, 38, 0.36) !important;
 }
 .pet-orb-frame img, .login-evo-orb img, .pet-stg-orb img {
-  width: 104% !important; height: 104% !important; object-fit: cover !important;
+  width: 100% !important; height: 100% !important; object-fit: contain !important;
 }
 
 /* 3. Pixel-Perfect 5-Column Horizontal Alignment (ZERO Up/Down Misalignment on PC & Mobile!) */
@@ -2804,7 +2915,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.06', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.07', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -2942,7 +3053,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.06',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.07',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -3101,8 +3212,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbySPvsBdKfx1IIiEnaODNtrRqqFg40sfVOfYXZtZ8sRcNoiGfSY2fZ5WgY0zMetJQc1Nw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'v3.06',
-  BUILD_ID: 'BLD-20261230-S16-v3.06'
+  CLIENT_VERSION: 'v3.07',
+  BUILD_ID: 'BLD-20261230-S16-v3.07'
 };
 var PETS_S16 = [
   { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
@@ -3576,7 +3687,7 @@ var ModalStackMgr = (function () {
 
   function applyEntry(entry, restoreScroll) {
     var ov = document.getElementById('s16ModalOv');
-    if (ov) ov.classList.toggle('sheet-mob', !!entry.isSheet);
+    if (ov) { ov.classList.toggle('sheet-mob', !!entry.isSheet); ov.classList.toggle('mkt-mob-full', !!entry.fullMob); }
     _origOpen(entry.title, entry.bodyHtml, entry.headBg, entry.headColor, entry.footHtml, entry.optIcon);
     _cur = entry;
     updateBackBtn();
@@ -3614,7 +3725,7 @@ var ModalStackMgr = (function () {
     applyEntry({
       group: grp, title: title, bodyHtml: bodyHtml, headBg: headBg,
       headColor: headColor, footHtml: footHtml, optIcon: optIcon,
-      isSheet: !!o.isSheet, scrollTop: 0
+      isSheet: !!o.isSheet, fullMob: !!o.fullMob, scrollTop: 0
     }, false);
   }
 
@@ -3629,7 +3740,7 @@ var ModalStackMgr = (function () {
     _stack = [];
     _cur = null;
     var ov = document.getElementById('s16ModalOv');
-    if (ov) ov.classList.remove('sheet-mob');
+    if (ov) { ov.classList.remove('sheet-mob'); ov.classList.remove('mkt-mob-full'); }
     if (_origClose) _origClose();
     updateBackBtn();
     syncBodyLock();
@@ -3693,6 +3804,11 @@ function handleFoundationClick(act) {
 
 // Credentials are transported in POST bodies, never in URLs.
 var ApiClient = (function () {
+  function isServerVerNewer_(srvV, curV) {
+    var p = function (s) { var m = String(s || '').match(/(\d+)\.(\d+)/); return m ? (parseInt(m[1], 10) * 1000 + parseInt(m[2], 10)) : 0; };
+    var a = p(srvV), b = p(curV);
+    return a > 0 && b > 0 ? (a > b) : (String(srvV || '') !== String(curV || '') && a > b);
+  }
   function requestId() {
     if (window.crypto && typeof window.crypto.randomUUID === 'function') return 'RQ_' + window.crypto.randomUUID();
     return 'RQ_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2) + '_' + Math.random().toString(36).slice(2);
@@ -3706,7 +3822,7 @@ var ApiClient = (function () {
       if (!res || typeof res !== 'object') throw new Error('M\u00e1y ch\u1ee7 tr\u1ea3 d\u1eef li\u1ec7u kh\u00f4ng h\u1ee3p l\u1ec7.');
       if (res.auditProtocol !== 2) throw new Error('Backend GAS chưa là bản audit mới. Cần cập nhật GAS và frontend đồng bộ.');
       if (res.epochBoot && typeof EpochGuard !== 'undefined') EpochGuard.check(res.epochBoot);
-      if (res.clientVersion && res.clientVersion !== S16_CONFIG.CLIENT_VERSION && typeof AppUI !== 'undefined') AppUI.showUpdateBanner(res.clientVersion);
+      if (res.clientVersion && isServerVerNewer_(res.clientVersion, S16_CONFIG.CLIENT_VERSION) && typeof AppUI !== 'undefined') AppUI.showUpdateBanner(res.clientVersion);
       return { res: res, ms: Date.now() - start };
     } catch (netErr) {
       if (typeof S16FlightLog !== 'undefined' && mReq !== 'telemetryAction') S16FlightLog.record('NET_ERR', mReq + ':' + String((payload && (payload.cmd || payload.action)) || '') + ' -> ' + (netErr && netErr.message || netErr));
@@ -4005,12 +4121,12 @@ function buildImpersonateBarHtml() {
 }
 function renderLoginScreen(root) {
   var royalGrades = [
-    { g: '6', t: 'TƯỚC ĐIỂU', s: '(LỚP 6)' }, { g: '7', t: 'MỘC LANG', s: '(LỚP 7)' },
-    { g: '8', t: 'HỎA KÌ LÂN', s: '(LỚP 8)' }, { g: '9', t: 'CHÂN LONG', s: '(LỚP 9)' }
+    { g: '6', t: 'TƯỚC ĐIỂU - 6' }, { g: '7', t: 'MỘC LANG - 7' },
+    { g: '8', t: 'HỎA KÌ LÂN - 8' }, { g: '9', t: 'CHÂN LONG - 9' }
   ];
   var gBtns = royalGrades.map(function (it) {
-    var bIc = typeof s16ArtImg === 'function' ? ('<span class="grade-orb-wrap">' + s16ArtImg('v3_grade_' + it.g, 'grade-beast-ic', it.t, '🐉') + '</span>') : '';
-    return '<button class="btn grade-btn-vltk ' + (AppState.grade === it.g ? 'btn-red' : '') + '" data-act="pickGrade" data-val="' + it.g + '">' + bIc + '<div class="grade-txt-wrap"><div class="grade-title">' + it.t + '</div><div class="grade-sub">' + it.s + '</div></div></button>';
+    var bIc = typeof s16ArtImg === 'function' ? s16ArtImg('v3_grade_' + it.g, 'grade-beast-ic grade-beast-xl', it.t, '🐉') : '';
+    return '<button class="btn grade-btn-vltk grade-card-clean ' + (AppState.grade === it.g ? 'btn-red' : '') + '" data-act="pickGrade" data-val="' + it.g + '">' + bIc + '<div class="grade-txt-wrap"><div class="grade-title">' + it.t + '</div></div></button>';
   }).join('');
   var showSb = S16_CONFIG.ENV_MODE === 'SANDBOX' && (AppState.showSbBtn || /[?&](sb|admin)=1/i.test(window.location.search) || AppState.grade === 'SANDBOX');
   var sbBtn = showSb
@@ -4793,7 +4909,6 @@ function getQuestionsForUnit(subj, unit, part) {
 async function openPreTestOrFlashcard(unit, part) {
   if (AppState._bankPromise) { AppUI.toast('Đang nạp kho từ vựng...'); await AppState._bankPromise; }
   var subj = AppState.arenaSubj || 'vocab', mode = AppState.arenaMode || 'learn';
-  if (subj === 'grammar') { AppUI.toast('🔒 Môn Ngữ Pháp (Grammar) đang tạm khóa để nâng cấp!'); return; }
   if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode() && mode !== 'learn') { showPreviewLockedNotice('Phòng Thi Tính Điểm'); return; }
   var qs = getQuestionsForUnit(subj, unit, part);
   if (!qs.length) { AppUI.toast('Unit ' + unit + ' (' + subj.toUpperCase() + ') chưa có câu hỏi! Hãy vào Admin Tab 5 bấm Nạp Full Data Demo.'); return; }
@@ -6036,9 +6151,10 @@ function buildShowcaseDetailBodyHtml_(it, isPrev, isSheet) {
     '</div>' +
     '<div class="mkt-insp-desc">' + escapeHtml(descTxt) + (kid && kid.how ? ('<div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(28,25,23,0.16);font-size:12.5px;color:#1e3a8a;"><b>Cách dùng:</b> ' + escapeHtml(kid.how) + '</div>') : '') + '</div>' +
     '<div class="mkt-insp-price-row"><span>Giá hiện tại:</span><span style="font-size:15.5px;">' + it.pHtml + '</span></div>' +
+    (!isPrev && typeof buildSimpleRoiCompareHtml_ === 'function' ? buildSimpleRoiCompareHtml_(it.id, it.finalPrice) : '') +
     '<div class="mkt-insp-actions">' +
-      '<button type="button" class="btn btn-sm btn-yellow" data-act="openRoiCalc" data-k="' + escapeHtml(it.id) + '">🧮 BẢNG ROI 30N</button>' +
-      '<button type="button" class="btn btn-sm" style="background:#fff;color:#111;" data-act="openItemDemo" data-k="' + escapeHtml(it.id) + '">📖 XEM CHI TIẾT</button>' +
+      (!isPrev ? '<button type="button" class="btn btn-sm btn-yellow" data-act="openRoiCalc" data-k="' + escapeHtml(it.id) + '">🎚️ TÙY CHỈNH GIẢ LẬP</button>' : '') +
+      '<button type="button" class="btn btn-sm" style="background:#fff;color:#111;" data-act="openItemDemo" data-k="' + escapeHtml(it.id) + '">📖 CÁCH DÙNG</button>' +
     '</div>' +
     (isSheet ? '' : ctaBtn);
 }
@@ -6051,7 +6167,7 @@ function openMobileItemShowcaseSheet_(itemId) {
   var foot = isPrev
     ? '<button type="button" class="btn btn-disabled" style="width:100%;" data-act="previewLockTip" data-feat="' + escapeHtml(it.name) + '">🔒 SẮP MỞ</button>'
     : '<button type="button" class="btn ' + (it.poor ? 'btn-disabled' : (it.btnCls || 'btn-purple')) + ' mkt-insp-cta" ' + (it.lockVip ? 'disabled' : it.actAttr) + '>' + (it.lockVip ? ('🔒 CẦN VIP ' + it.minVip) : (it.soldOutD ? '⛔ HẾT LƯỢT HÔM NAY' : ('🛒 MUA NGAY — ' + fmtGold(it.finalPrice) + 'V'))) + '</button>';
-  if (typeof AppUI.openSheet === 'function') AppUI.openSheet('✨ ' + it.name, body, '#1e1b4b', '#facc15', foot, '', { group: 'MKT_ITEM_' + it.id });
+  if (typeof AppUI.openSheet === 'function') AppUI.openSheet('✨ ' + it.name, body, '#1e1b4b', '#facc15', foot, '', { group: 'MKT_ITEM_' + it.id, fullMob: true });
   else AppUI.openModal('✨ ' + it.name, body, '#1e1b4b', '#facc15', foot);
 }
 
@@ -6624,9 +6740,9 @@ function renderTuBaoBonHtml() {
         '<div class="boss-hp-track"><div id="s16BossHpFill" class="boss-hp-fill" style="width:' + hpPct + '%;"></div></div>' +
       '</div></div>' +
     ((wb.topContributors && wb.topContributors.length) ? '<div style="margin-top:7px;padding:6px 10px;background:#fff1f2;border:1.5px solid #fca5a5;border-radius:9px;font-size:12.5px;font-weight:800;color:#991b1b;"><b>⚔️ TOP CÔNG THẦN PHÁ ẤN #' + wb.cycle + ':</b> ' + wb.topContributors.map(function (c, i) { return '#' + (i + 1) + ' <b>' + escapeHtml(c.name) + '</b> (' + c.pct + '%)'; }).join(' · ') + '</div>' : '') +
-    '<div class="grid-2" style="margin-top:8px;">' +
-      '<button class="btn btn-sm btn-red" data-act="openBossBuy" data-tier="STD">⚡ VÉ THƯỜNG (' + fmtGold(getRuleNum('BOSS_RAID_STD_COST', 6000)) + 'V · 3 từ)</button>' +
-      '<button class="btn btn-sm btn-purple" data-act="openBossBuy" data-tier="VIP">🔥 VÉ ĐẠI GIA (' + fmtGold(getRuleNum('BOSS_RAID_VIP_COST', 11000)) + 'V · 5 từ)</button>' +
+    '<div class="grid-2 tbb-boss-btns" style="margin-top:8px;">' +
+      '<button class="btn btn-sm btn-red tbb-raid-btn" data-act="openBossBuy" data-tier="STD"><b>⚡ VÉ THƯỜNG</b><small>' + fmtGold(getRuleNum('BOSS_RAID_STD_COST', 6000)) + 'V · 3 từ</small></button>' +
+      '<button class="btn btn-sm btn-purple tbb-raid-btn" data-act="openBossBuy" data-tier="VIP"><b>🔥 VÉ ĐẠI GIA</b><small>' + fmtGold(getRuleNum('BOSS_RAID_VIP_COST', 11000)) + 'V · 5 từ</small></button>' +
     '</div></div>';
 }
 
@@ -6638,7 +6754,7 @@ function renderDashThienCoCardHtml_() {
   return '<div class="tbb-card tc-dash-card">' +
     '<div class="tc-head"><b style="font-size:15px;color:#1e3a8a;">🎫 THIÊN CƠ TUẦN</b><span class="pill" style="background:#2563eb;color:#fff;">' + fmtGold(cost) + 'V/VÉ</span></div>' +
     '<div class="tc-hero-col">' +
-      '<div class="tc-icon-stage tc-stage-xl">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ev_lotto', 'tc-big-icon', 'Kim Bảng Thiên Cơ', '🎫') : '🎫') + '</div>' +
+      '<div class="tc-icon-stage tc-stage-noborder">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ev_lotto', 'tc-big-icon', 'Kim Bảng Thiên Cơ', '🎫') : '🎫') + '</div>' +
       '<div style="font-size:11.5px;font-weight:900;color:#475569;margin-top:4px;">QUỸ THƯỞNG THIÊN CƠ</div>' +
       '<div class="gold-kpi-num tc-pool-num">' + fmtGold(pool) + ' VÀNG</div>' +
       '<div style="font-size:12px;font-weight:700;color:#334155;">✦ ' + lastTxt + '</div>' +
@@ -7250,6 +7366,20 @@ function calcItemRoi3Milestones_(key) {
     risk: 'Chỉ phát huy tối đa khi bạn ôn Flashcard trước 72h & không rời Tab phòng thi. Flash Sale tối đa -35% (không cộng dồn VIP).',
     rows: [7, 15, 30].map(function (d) { return mkRow(d, lossD3, spendD3, gainD3, noV3); })
   };
+}
+
+function buildSimpleRoiCompareHtml_(key, unitPrice) {
+  var r = calcItemRoi3Milestones_(key), r30 = r.rows[2] || r.rows[0];
+  var gain30 = Math.max(0, (r30.spend || 0) + (r30.net || 0));
+  var pitch = '💡 <b>30 ngày:</b> Mua chỉ mất <b style="color:#1e40af;">' + fmtGold(r30.spend) + 'V</b> → nhận lại <b style="color:#15803d;">+' + fmtGold(gain30) + 'V</b> · Không mua dễ mất <b style="color:#dc2626;">-' + fmtGold(r30.loss) + 'V</b>!';
+  var trs = r.rows.map(function (row) {
+    var g = Math.max(0, (row.spend || 0) + (row.net || 0));
+    return '<tr><td><b>' + row.days + 'N</b></td><td>' + fmtGold(row.spend) + 'V</td><td style="color:#15803d;font-weight:900;">+' + fmtGold(g) + 'V</td><td style="color:#dc2626;font-weight:900;">-' + fmtGold(row.loss) + 'V</td></tr>';
+  }).join('');
+  var v3Note = (r30.netV3 > r30.net) ? ('<div style="font-size:11.5px;font-weight:800;color:#b45309;margin-top:4px;">👑 Có VIP 3 lãi ròng 30 ngày lên tới <b>+' + fmtGold(r30.netV3) + 'V</b>!</div>') : '';
+  return '<div class="mkt-roi-inline"><div class="mkt-roi-pitch">' + pitch + '</div>' +
+    '<div class="tbl-wrap"><table class="s16-tbl mkt-roi-tbl"><thead><tr><th>Mốc</th><th>Mua mất</th><th>Nhận lại</th><th>K mua mất</th></tr></thead><tbody>' + trs + '</tbody></table></div>' +
+    v3Note + '</div>';
 }
 
 function buildItemRoi3MilestonesHtml_(key) {
@@ -7984,15 +8114,23 @@ async function confirmLeaveTs10Session_(dest) {
   if (hasProg && !isBot) {
     Ts10DraftMgr.save(s);
     var doneC = countTs10Answered_(s), allDone = doneC >= s.items.length;
-    var leave = await AppUI.confirm(
-      allDone ? '📊 CHƯA BẤM XEM KẾT QUẢ!' : '⏸️ TẠM NGHỈ LÀM BÀI?',
-      allDone
-        ? ('Bạn đã làm xong ' + doneC + '/' + s.items.length + ' câu — nhớ bấm nút Xem Kết Quả để nhận Vàng nhé! Nếu cần tạm nghỉ, bài của bạn vẫn được giữ nguyên.')
-        : ('Bạn đang làm tới câu ' + (s.idx + 1) + '/' + s.items.length + '. Bài đang làm đã được tự động giữ lại — lát quay vào làm tiếp ngay không bị mất!'),
-      '⏸️ TẠM NGHỈ',
-      allDone ? 'Ở LẠI XEM KẾT QUẢ' : 'Ở LẠI LÀM TIẾP'
-    );
-    if (!leave) return;
+    if (allDone) {
+      var claimNow = await AppUI.confirm(
+        '🎁 NHẬN VÀNG TRƯỚC KHI RỜI?',
+        'Bạn đã hoàn thành ' + doneC + '/' + s.items.length + ' câu! Bấm Nộp & Nhận Vàng ngay để lưu điểm vào hồ sơ nhé.',
+        '🏁 NỘP & NHẬN VÀNG',
+        'Để sau (Giữ bài)'
+      );
+      if (claimNow && typeof finishTs10Session_ === 'function') { await finishTs10Session_(); return; }
+    } else {
+      var leave = await AppUI.confirm(
+        '💾 LƯU BÀI & QUAY LẠI?',
+        'Bạn đã làm ' + doneC + '/' + s.items.length + ' câu. Bài đã được tự giữ nguyên — quay lại bất cứ lúc nào để làm tiếp!',
+        '← Lưu & Quay lại',
+        'Làm tiếp'
+      );
+      if (!leave) return;
+    }
   } else if (hasProg) {
     Ts10DraftMgr.save(s);
   }
@@ -8399,7 +8537,7 @@ function renderTs10HubHtml_() {
         '<div style="display:flex;gap:4px;"><button class="btn btn-sm btn-yellow" data-act="ts10Start" data-t="' + escapeHtml(b.topic) + '" data-lv="' + b.level + '">ÔN LẠI</button><button class="btn btn-sm btn-green" data-act="ts10ClearErr" data-qh="' + escapeHtml(b.q_hash) + '">✓ ĐÃ THUỘC</button></div></div>';
     }).join('') : '<div style="font-size:12.5px;font-weight:800;color:#15803d;text-align:center;padding:8px;">🎉 Sổ Đen Chuyên Đề đang sạch 0 câu!</div>') + '</div>';
 
-  var hubTop = '<div class="ts10-hub-topbar"><button type="button" class="btn btn-sm ts10-back-btn" data-act="goDash">← QUAY LẠI SẢNH</button><span class="pill" style="background:#1E3A8A;color:#FEF08A;">🎯 TRUNG TÂM ÔN THI TS10 TP.HCM 2027</span></div>';
+  var hubTop = '<div class="ts10-hub-topbar"><button type="button" class="btn btn-sm ts10-back-btn" data-act="goDash">← QUAY LẠI SẢNH</button></div>';
   var draftB = typeof renderTs10DraftBannerHtml_ === 'function' ? renderTs10DraftBannerHtml_() : '';
   return hubTop + draftB + hero + grid9 + bbHtml;
 }
@@ -8737,7 +8875,7 @@ function s16ArtImg(name, cls, alt, fbEmoji) {
   var safeName = String(name || '').replace(/[^A-Za-z0-9_-]/g, '');
   var safeCls = escapeHtml(cls || 's16-ic');
   var fb = escapeHtml(fbEmoji || '✨');
-  return '<img src="assets/' + safeName + '.webp?v=305" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
+  return '<img src="assets/' + safeName + '.webp?v=307" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
 }
 (function () {
   if (typeof document === 'undefined' || window.__s16ImgErrBound) return;
@@ -8802,14 +8940,14 @@ function renderTallCoupletCol_(side) {
     ? ['STUDY', 'SMART', 'GET', '10/10', '✦', 'ZERO', 'STRESS', 'ALL', 'WIN!']
     : ['NEW', 'WORDS', 'EVERY', 'DAY', '✦', 'TOP', 'SCORE', 'ALL', 'WAY!'];
   var vn = isLeft ? '🌼 Học thông minh<br>Thi 10/10 rạng danh!' : '🌸 Từ mới mỗi ngày<br>Top điểm cả năm!';
-  var hlBtn = (AppState.screen === 'dashboard')
-    ? ('<button type="button" class="couplet-hailoc-btn' + (hlDone ? ' done' : '') + '" data-act="startTetHaiLoc" title="Hái Lộc Đầu Xuân nhận Vàng mỗi ngày">' + (isLeft ? '🌼 ' : '🌸 ') + (hlDone ? 'ĐÃ HÁI LỘC' : 'HÁI LỘC') + '</button>') : '';
-  return '<aside class="pc-couplet-col ' + (isLeft ? 'pc-couplet-left' : 'pc-couplet-right') + '">' +
+  var isDash = AppState.screen === 'dashboard';
+  var clickAttr = isDash ? ' data-act="startTetHaiLoc" role="button" tabindex="0" title="Bấm trực tiếp lên hoa Mai/Đào để Hái Lộc Đầu Xuân!"' : '';
+  var tapHint = isDash ? ('<div class="couplet-tap-pill' + (hlDone ? ' done' : '') + '">' + (hlDone ? '✓ ĐÃ HÁI LỘC' : (isLeft ? '🌼 CHẠM HÁI LỘC' : '🌸 CHẠM HÁI LỘC')) + '</div>') : '';
+  return '<aside class="pc-couplet-col couplet-tet-bright ' + (isLeft ? 'pc-couplet-left' : 'pc-couplet-right') + (isDash ? ' is-clickable' : '') + '"' + clickAttr + '>' +
     '<div class="couplet-rod"></div>' +
-    '<div class="couplet-body couplet-full-v2">' + branch +
-      '<div class="couplet-scrim"></div>' +
+    '<div class="couplet-body couplet-full-v2 couplet-festive-red">' + branch +
       '<div class="pc-couplet-en">' + words.map(function (w) { return '<span' + (w === '✦' ? ' class="cp-star"' : '') + '>' + w + '</span>'; }).join('') + '</div>' +
-      hlBtn + '<div class="pc-couplet-vn">' + vn + '</div>' +
+      tapHint + '<div class="pc-couplet-vn">' + vn + '</div>' +
     '</div>' +
     '<div class="couplet-rod"></div></aside>';
 }
@@ -8890,7 +9028,7 @@ function renderTier2StudyStationHtml_(isPrev) {
           '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="vocab">' + (isPrev ? '🔒 ' : s16ArtImg('sub_vocab', 'sub-ic-sm', 'Vocab', '')) + ' VOCAB</button>' +
           '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="wordform">' + (isPrev ? '🔒 ' : s16ArtImg('sub_wf', 'sub-ic-sm', 'WF', '')) + ' WF</button>' +
           '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="prep">' + (isPrev ? '🔒 ' : s16ArtImg('sub_prep', 'sub-ic-sm', 'Prep', '')) + ' PREP</button>' +
-          '<button class="btn btn-sm btn-disabled" data-act="goGrammarArena" title="Môn Ngữ Pháp đang tạm khóa để nâng cấp">🔒 GRAMMAR</button>' +
+          '<button class="btn btn-sm ' + tCls + '" data-act="goGrammarArena" title="Luyện &amp; Thi Ngữ Pháp (Grammar) theo chuyên đề/Unit">' + (isPrev ? '🔒 ' : s16ArtImg('sub_grammar', 'sub-ic-sm', 'Grammar', '')) + ' GRAMMAR</button>' +
         '</div></div>' +
     '</div></div>';
 }
@@ -9868,7 +10006,7 @@ async function handleBossTetClick(act, el) {
   }
   if (act === 'startTetHaiLoc') {
     if (AppState.pvpState && AppState.pvpState.haiLocDoneToday) { AppUI.toast('Hôm nay bạn đã dùng hết 1 lượt Hái Lộc rồi! Hẹn sáng mai nhé.'); return true; }
-    AppUI.openModal('🌸 HÁI LỘC ĐẦU XUÂN (1 LẦN/NGÀY)', '<div style="text-align:center;padding:24px;font-weight:900;color:#b91c1c;">🧧 Đang rút quẻ từ vựng may mắn...</div>', '#dc2626', '#fef08a', '');
+    AppUI.openModal('🌸 HÁI LỘC ĐẦU XUÂN (1 LẦN/NGÀY)', '<div class="s16-compact-modal" style="text-align:center;padding:22px 10px;font-weight:900;color:#b91c1c;">🧧 Đang rút quẻ từ vựng may mắn...</div>', '#dc2626', '#fef08a', '');
     var rL = await ApiClient.post({ mode: 'bossTetAction', action: 'startTetHaiLoc', studentId: AppState.studentId });
     if (!rL || rL.status !== 'ok') { AppUI.closeModal(); if (AppState.pvpState && /đã dùng|đã Hái Lộc/i.test((rL && rL.message) || '')) { AppState.pvpState.haiLocDoneToday = true; renderCurrentScreen(); } AppUI.toast((rL && rL.message) || 'Chưa thể Hái Lộc!'); return true; }
     _tetLocId = rL.locId;
@@ -9876,7 +10014,7 @@ async function handleBossTetClick(act, el) {
       '<div style="font-size:24px;font-weight:900;color:var(--blue);margin-bottom:8px;">' + escapeHtml(rL.vn) + '</div>' +
       (rL.meaning ? '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">[' + escapeHtml(rL.meaning) + ']</div>' : '') +
       '<input id="s16TetAns" class="inp" placeholder="Gõ đáp án Tiếng Anh..." autocomplete="off"></div>';
-    AppUI.openModal('🌸 HÁI LỘC ĐẦU XUÂN (1 LẦN/NGÀY)', bodyL, '#dc2626', '#fef08a', '<button class="btn btn-yellow" style="width:100%;" data-act="submitTetHaiLoc">RÚT QUẺ LÌ XÌ NGAY!</button>');
+    AppUI.openModal('🌸 HÁI LỘC ĐẦU XUÂN (1 LẦN/NGÀY)', '<div class="s16-compact-modal">' + bodyL + '</div>', '#dc2626', '#fef08a', '<button class="btn btn-yellow" style="width:100%;" data-act="submitTetHaiLoc">RÚT QUẺ LÌ XÌ NGAY!</button>');
     var ia = document.getElementById('s16TetAns'); if (ia) ia.focus();
     return true;
   }
@@ -12729,7 +12867,7 @@ document.addEventListener('click', async function (ev) {
   if (act === 'nextWingWord') { if (typeof pickSpotlightWordFE_ === 'function') pickSpotlightWordFE_(true); renderCurrentScreen(); return; }
   if (act === 'goDash') { goScreen('dashboard'); return; }
   if (act === 'goArena') { AppState.arenaStep = 'menu'; AppState.arenaSubj = 'vocab'; goScreen('arena'); return; }
-  if (act === 'goGrammarArena') { AppUI.toast('🔒 Môn Ngữ Pháp (Grammar) đang tạm khóa để nâng cấp — bạn ôn Từ Vựng, Word Form & Giới Từ nhé!'); return; }
+  if (act === 'goGrammarArena') { if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()) { showPreviewLockedNotice('Ngữ Pháp (Grammar)'); return; } AppState.arenaSubj = 'grammar'; AppState.arenaMode = 'test'; AppState.arenaStep = 'units'; goScreen('arena'); return; }
   if (act === 'pickArenaChoice') { var pm = el.getAttribute('data-mode') || 'learn', ps = el.getAttribute('data-subj') || 'vocab'; if (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode() && pm !== 'learn') { showPreviewLockedNotice('Lôi Đài Thi Tính Điểm'); return; } AppUI.closeModal(); AppState.arenaMode = pm; AppState.arenaSubj = ps; AppState.arenaStep = 'units'; goScreen('arena'); return; }
   if (act === 'scrollTop') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (act === 'arenaBack') { if (AppState.arenaSubj === 'grammar') goScreen('dashboard'); else { AppState.arenaStep = 'menu'; renderCurrentScreen(); } return; }

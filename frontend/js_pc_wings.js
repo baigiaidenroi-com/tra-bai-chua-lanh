@@ -9,7 +9,7 @@ function s16ArtImg(name, cls, alt, fbEmoji) {
   var safeName = String(name || '').replace(/[^A-Za-z0-9_-]/g, '');
   var safeCls = escapeHtml(cls || 's16-ic');
   var fb = escapeHtml(fbEmoji || '✨');
-  return '<img src="assets/' + safeName + '.webp?v=305" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
+  return '<img src="assets/' + safeName + '.webp?v=307" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
 }
 (function () {
   if (typeof document === 'undefined' || window.__s16ImgErrBound) return;
@@ -74,14 +74,14 @@ function renderTallCoupletCol_(side) {
     ? ['STUDY', 'SMART', 'GET', '10/10', '✦', 'ZERO', 'STRESS', 'ALL', 'WIN!']
     : ['NEW', 'WORDS', 'EVERY', 'DAY', '✦', 'TOP', 'SCORE', 'ALL', 'WAY!'];
   var vn = isLeft ? '🌼 Học thông minh<br>Thi 10/10 rạng danh!' : '🌸 Từ mới mỗi ngày<br>Top điểm cả năm!';
-  var hlBtn = (AppState.screen === 'dashboard')
-    ? ('<button type="button" class="couplet-hailoc-btn' + (hlDone ? ' done' : '') + '" data-act="startTetHaiLoc" title="Hái Lộc Đầu Xuân nhận Vàng mỗi ngày">' + (isLeft ? '🌼 ' : '🌸 ') + (hlDone ? 'ĐÃ HÁI LỘC' : 'HÁI LỘC') + '</button>') : '';
-  return '<aside class="pc-couplet-col ' + (isLeft ? 'pc-couplet-left' : 'pc-couplet-right') + '">' +
+  var isDash = AppState.screen === 'dashboard';
+  var clickAttr = isDash ? ' data-act="startTetHaiLoc" role="button" tabindex="0" title="Bấm trực tiếp lên hoa Mai/Đào để Hái Lộc Đầu Xuân!"' : '';
+  var tapHint = isDash ? ('<div class="couplet-tap-pill' + (hlDone ? ' done' : '') + '">' + (hlDone ? '✓ ĐÃ HÁI LỘC' : (isLeft ? '🌼 CHẠM HÁI LỘC' : '🌸 CHẠM HÁI LỘC')) + '</div>') : '';
+  return '<aside class="pc-couplet-col couplet-tet-bright ' + (isLeft ? 'pc-couplet-left' : 'pc-couplet-right') + (isDash ? ' is-clickable' : '') + '"' + clickAttr + '>' +
     '<div class="couplet-rod"></div>' +
-    '<div class="couplet-body couplet-full-v2">' + branch +
-      '<div class="couplet-scrim"></div>' +
+    '<div class="couplet-body couplet-full-v2 couplet-festive-red">' + branch +
       '<div class="pc-couplet-en">' + words.map(function (w) { return '<span' + (w === '✦' ? ' class="cp-star"' : '') + '>' + w + '</span>'; }).join('') + '</div>' +
-      hlBtn + '<div class="pc-couplet-vn">' + vn + '</div>' +
+      tapHint + '<div class="pc-couplet-vn">' + vn + '</div>' +
     '</div>' +
     '<div class="couplet-rod"></div></aside>';
 }
@@ -162,7 +162,7 @@ function renderTier2StudyStationHtml_(isPrev) {
           '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="vocab">' + (isPrev ? '🔒 ' : s16ArtImg('sub_vocab', 'sub-ic-sm', 'Vocab', '')) + ' VOCAB</button>' +
           '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="wordform">' + (isPrev ? '🔒 ' : s16ArtImg('sub_wf', 'sub-ic-sm', 'WF', '')) + ' WF</button>' +
           '<button class="btn btn-sm ' + tCls + '" data-act="pickArenaChoice" data-mode="test" data-subj="prep">' + (isPrev ? '🔒 ' : s16ArtImg('sub_prep', 'sub-ic-sm', 'Prep', '')) + ' PREP</button>' +
-          '<button class="btn btn-sm btn-disabled" data-act="goGrammarArena" title="Môn Ngữ Pháp đang tạm khóa để nâng cấp">🔒 GRAMMAR</button>' +
+          '<button class="btn btn-sm ' + tCls + '" data-act="goGrammarArena" title="Luyện &amp; Thi Ngữ Pháp (Grammar) theo chuyên đề/Unit">' + (isPrev ? '🔒 ' : s16ArtImg('sub_grammar', 'sub-ic-sm', 'Grammar', '')) + ' GRAMMAR</button>' +
         '</div></div>' +
     '</div></div>';
 }

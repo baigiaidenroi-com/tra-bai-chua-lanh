@@ -170,15 +170,23 @@ async function confirmLeaveTs10Session_(dest) {
   if (hasProg && !isBot) {
     Ts10DraftMgr.save(s);
     var doneC = countTs10Answered_(s), allDone = doneC >= s.items.length;
-    var leave = await AppUI.confirm(
-      allDone ? '📊 CHƯA BẤM XEM KẾT QUẢ!' : '⏸️ TẠM NGHỈ LÀM BÀI?',
-      allDone
-        ? ('Bạn đã làm xong ' + doneC + '/' + s.items.length + ' câu — nhớ bấm nút Xem Kết Quả để nhận Vàng nhé! Nếu cần tạm nghỉ, bài của bạn vẫn được giữ nguyên.')
-        : ('Bạn đang làm tới câu ' + (s.idx + 1) + '/' + s.items.length + '. Bài đang làm đã được tự động giữ lại — lát quay vào làm tiếp ngay không bị mất!'),
-      '⏸️ TẠM NGHỈ',
-      allDone ? 'Ở LẠI XEM KẾT QUẢ' : 'Ở LẠI LÀM TIẾP'
-    );
-    if (!leave) return;
+    if (allDone) {
+      var claimNow = await AppUI.confirm(
+        '🎁 NHẬN VÀNG TRƯỚC KHI RỜI?',
+        'Bạn đã hoàn thành ' + doneC + '/' + s.items.length + ' câu! Bấm Nộp & Nhận Vàng ngay để lưu điểm vào hồ sơ nhé.',
+        '🏁 NỘP & NHẬN VÀNG',
+        'Để sau (Giữ bài)'
+      );
+      if (claimNow && typeof finishTs10Session_ === 'function') { await finishTs10Session_(); return; }
+    } else {
+      var leave = await AppUI.confirm(
+        '💾 LƯU BÀI & QUAY LẠI?',
+        'Bạn đã làm ' + doneC + '/' + s.items.length + ' câu. Bài đã được tự giữ nguyên — quay lại bất cứ lúc nào để làm tiếp!',
+        '← Lưu & Quay lại',
+        'Làm tiếp'
+      );
+      if (!leave) return;
+    }
   } else if (hasProg) {
     Ts10DraftMgr.save(s);
   }

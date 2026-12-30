@@ -57,12 +57,12 @@ function buildImpersonateBarHtml() {
 }
 function renderLoginScreen(root) {
   var royalGrades = [
-    { g: '6', t: 'TƯỚC ĐIỂU', s: '(LỚP 6)' }, { g: '7', t: 'MỘC LANG', s: '(LỚP 7)' },
-    { g: '8', t: 'HỎA KÌ LÂN', s: '(LỚP 8)' }, { g: '9', t: 'CHÂN LONG', s: '(LỚP 9)' }
+    { g: '6', t: 'TƯỚC ĐIỂU - 6' }, { g: '7', t: 'MỘC LANG - 7' },
+    { g: '8', t: 'HỎA KÌ LÂN - 8' }, { g: '9', t: 'CHÂN LONG - 9' }
   ];
   var gBtns = royalGrades.map(function (it) {
-    var bIc = typeof s16ArtImg === 'function' ? ('<span class="grade-orb-wrap">' + s16ArtImg('v3_grade_' + it.g, 'grade-beast-ic', it.t, '🐉') + '</span>') : '';
-    return '<button class="btn grade-btn-vltk ' + (AppState.grade === it.g ? 'btn-red' : '') + '" data-act="pickGrade" data-val="' + it.g + '">' + bIc + '<div class="grade-txt-wrap"><div class="grade-title">' + it.t + '</div><div class="grade-sub">' + it.s + '</div></div></button>';
+    var bIc = typeof s16ArtImg === 'function' ? s16ArtImg('v3_grade_' + it.g, 'grade-beast-ic grade-beast-xl', it.t, '🐉') : '';
+    return '<button class="btn grade-btn-vltk grade-card-clean ' + (AppState.grade === it.g ? 'btn-red' : '') + '" data-act="pickGrade" data-val="' + it.g + '">' + bIc + '<div class="grade-txt-wrap"><div class="grade-title">' + it.t + '</div></div></button>';
   }).join('');
   var showSb = S16_CONFIG.ENV_MODE === 'SANDBOX' && (AppState.showSbBtn || /[?&](sb|admin)=1/i.test(window.location.search) || AppState.grade === 'SANDBOX');
   var sbBtn = showSb

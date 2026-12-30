@@ -89,7 +89,7 @@ var ModalStackMgr = (function () {
 
   function applyEntry(entry, restoreScroll) {
     var ov = document.getElementById('s16ModalOv');
-    if (ov) ov.classList.toggle('sheet-mob', !!entry.isSheet);
+    if (ov) { ov.classList.toggle('sheet-mob', !!entry.isSheet); ov.classList.toggle('mkt-mob-full', !!entry.fullMob); }
     _origOpen(entry.title, entry.bodyHtml, entry.headBg, entry.headColor, entry.footHtml, entry.optIcon);
     _cur = entry;
     updateBackBtn();
@@ -127,7 +127,7 @@ var ModalStackMgr = (function () {
     applyEntry({
       group: grp, title: title, bodyHtml: bodyHtml, headBg: headBg,
       headColor: headColor, footHtml: footHtml, optIcon: optIcon,
-      isSheet: !!o.isSheet, scrollTop: 0
+      isSheet: !!o.isSheet, fullMob: !!o.fullMob, scrollTop: 0
     }, false);
   }
 
@@ -142,7 +142,7 @@ var ModalStackMgr = (function () {
     _stack = [];
     _cur = null;
     var ov = document.getElementById('s16ModalOv');
-    if (ov) ov.classList.remove('sheet-mob');
+    if (ov) { ov.classList.remove('sheet-mob'); ov.classList.remove('mkt-mob-full'); }
     if (_origClose) _origClose();
     updateBackBtn();
     syncBodyLock();

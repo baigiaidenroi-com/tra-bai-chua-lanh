@@ -241,7 +241,7 @@ async function handleBossTetClick(act, el) {
   }
   if (act === 'startTetHaiLoc') {
     if (AppState.pvpState && AppState.pvpState.haiLocDoneToday) { AppUI.toast('Hôm nay bạn đã dùng hết 1 lượt Hái Lộc rồi! Hẹn sáng mai nhé.'); return true; }
-    AppUI.openModal('🌸 HÁI LỘC ĐẦU XUÂN (1 LẦN/NGÀY)', '<div style="text-align:center;padding:24px;font-weight:900;color:#b91c1c;">🧧 Đang rút quẻ từ vựng may mắn...</div>', '#dc2626', '#fef08a', '');
+    AppUI.openModal('🌸 HÁI LỘC ĐẦU XUÂN (1 LẦN/NGÀY)', '<div class="s16-compact-modal" style="text-align:center;padding:22px 10px;font-weight:900;color:#b91c1c;">🧧 Đang rút quẻ từ vựng may mắn...</div>', '#dc2626', '#fef08a', '');
     var rL = await ApiClient.post({ mode: 'bossTetAction', action: 'startTetHaiLoc', studentId: AppState.studentId });
     if (!rL || rL.status !== 'ok') { AppUI.closeModal(); if (AppState.pvpState && /đã dùng|đã Hái Lộc/i.test((rL && rL.message) || '')) { AppState.pvpState.haiLocDoneToday = true; renderCurrentScreen(); } AppUI.toast((rL && rL.message) || 'Chưa thể Hái Lộc!'); return true; }
     _tetLocId = rL.locId;
@@ -249,7 +249,7 @@ async function handleBossTetClick(act, el) {
       '<div style="font-size:24px;font-weight:900;color:var(--blue);margin-bottom:8px;">' + escapeHtml(rL.vn) + '</div>' +
       (rL.meaning ? '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">[' + escapeHtml(rL.meaning) + ']</div>' : '') +
       '<input id="s16TetAns" class="inp" placeholder="Gõ đáp án Tiếng Anh..." autocomplete="off"></div>';
-    AppUI.openModal('🌸 HÁI LỘC ĐẦU XUÂN (1 LẦN/NGÀY)', bodyL, '#dc2626', '#fef08a', '<button class="btn btn-yellow" style="width:100%;" data-act="submitTetHaiLoc">RÚT QUẺ LÌ XÌ NGAY!</button>');
+    AppUI.openModal('🌸 HÁI LỘC ĐẦU XUÂN (1 LẦN/NGÀY)', '<div class="s16-compact-modal">' + bodyL + '</div>', '#dc2626', '#fef08a', '<button class="btn btn-yellow" style="width:100%;" data-act="submitTetHaiLoc">RÚT QUẺ LÌ XÌ NGAY!</button>');
     var ia = document.getElementById('s16TetAns'); if (ia) ia.focus();
     return true;
   }

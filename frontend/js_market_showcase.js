@@ -113,9 +113,10 @@ function buildShowcaseDetailBodyHtml_(it, isPrev, isSheet) {
     '</div>' +
     '<div class="mkt-insp-desc">' + escapeHtml(descTxt) + (kid && kid.how ? ('<div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(28,25,23,0.16);font-size:12.5px;color:#1e3a8a;"><b>Cách dùng:</b> ' + escapeHtml(kid.how) + '</div>') : '') + '</div>' +
     '<div class="mkt-insp-price-row"><span>Giá hiện tại:</span><span style="font-size:15.5px;">' + it.pHtml + '</span></div>' +
+    (!isPrev && typeof buildSimpleRoiCompareHtml_ === 'function' ? buildSimpleRoiCompareHtml_(it.id, it.finalPrice) : '') +
     '<div class="mkt-insp-actions">' +
-      '<button type="button" class="btn btn-sm btn-yellow" data-act="openRoiCalc" data-k="' + escapeHtml(it.id) + '">🧮 BẢNG ROI 30N</button>' +
-      '<button type="button" class="btn btn-sm" style="background:#fff;color:#111;" data-act="openItemDemo" data-k="' + escapeHtml(it.id) + '">📖 XEM CHI TIẾT</button>' +
+      (!isPrev ? '<button type="button" class="btn btn-sm btn-yellow" data-act="openRoiCalc" data-k="' + escapeHtml(it.id) + '">🎚️ TÙY CHỈNH GIẢ LẬP</button>' : '') +
+      '<button type="button" class="btn btn-sm" style="background:#fff;color:#111;" data-act="openItemDemo" data-k="' + escapeHtml(it.id) + '">📖 CÁCH DÙNG</button>' +
     '</div>' +
     (isSheet ? '' : ctaBtn);
 }
@@ -128,7 +129,7 @@ function openMobileItemShowcaseSheet_(itemId) {
   var foot = isPrev
     ? '<button type="button" class="btn btn-disabled" style="width:100%;" data-act="previewLockTip" data-feat="' + escapeHtml(it.name) + '">🔒 SẮP MỞ</button>'
     : '<button type="button" class="btn ' + (it.poor ? 'btn-disabled' : (it.btnCls || 'btn-purple')) + ' mkt-insp-cta" ' + (it.lockVip ? 'disabled' : it.actAttr) + '>' + (it.lockVip ? ('🔒 CẦN VIP ' + it.minVip) : (it.soldOutD ? '⛔ HẾT LƯỢT HÔM NAY' : ('🛒 MUA NGAY — ' + fmtGold(it.finalPrice) + 'V'))) + '</button>';
-  if (typeof AppUI.openSheet === 'function') AppUI.openSheet('✨ ' + it.name, body, '#1e1b4b', '#facc15', foot, '', { group: 'MKT_ITEM_' + it.id });
+  if (typeof AppUI.openSheet === 'function') AppUI.openSheet('✨ ' + it.name, body, '#1e1b4b', '#facc15', foot, '', { group: 'MKT_ITEM_' + it.id, fullMob: true });
   else AppUI.openModal('✨ ' + it.name, body, '#1e1b4b', '#facc15', foot);
 }
 

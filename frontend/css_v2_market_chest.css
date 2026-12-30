@@ -255,3 +255,27 @@ body.lite-mode .mkt-buy-flash { animation: none !important; }
   .chest-quick-strip::-webkit-scrollbar { display: none; }
   .chest-quick-strip .btn, .chest-quick-strip .pill { flex-shrink: 0; }
 }
+
+/* v3.07: MOBILE FULL-SCREEN CHỢ ĐEN ITEM SHOWCASE + INLINE 7N/15N/30N COMPARISON TABLE */
+.mkt-roi-inline {
+  background: #FFFDF7; border: 1.5px solid #D97706; border-radius: 11px; padding: 8px 9px;
+}
+.mkt-roi-pitch {
+  font-size: 13px; font-weight: 800; color: #141210; line-height: 1.4;
+  background: #FEF9C3; border: 1px dashed #CA8A04; border-radius: 8px;
+  padding: 6px 8px; margin-bottom: 7px;
+}
+.mkt-roi-tbl th, .mkt-roi-tbl td { padding: 5px 4px !important; font-size: 12px !important; text-align: center !important; }
+@media (max-width: 640px) {
+  .modal-ov.mkt-mob-full { padding: 0 !important; align-items: stretch !important; }
+  .modal-ov.mkt-mob-full .modal-box {
+    width: 100vw !important; max-width: 100vw !important; height: 100dvh !important;
+    max-height: 100dvh !important; border-radius: 0 !important; border: none !important; margin: 0 !important;
+  }
+  .modal-ov.mkt-mob-full .mkt-sheet-hero-img {
+    width: min(56vw, 220px) !important; height: min(56vw, 220px) !important;
+    object-fit: contain !important; margin: 2px auto 6px auto !important;
+    filter: drop-shadow(0 8px 14px rgba(20, 18, 16, 0.22));
+  }
+  .modal-ov.mkt-mob-full .mkt-insp-stage { padding: 14px 10px !important; }
+}
