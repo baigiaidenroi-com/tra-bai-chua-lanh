@@ -19,11 +19,11 @@ VAULT_FILE = BASE_DIR / "keys_vault.json"
 _LOCK = threading.RLock()
 
 DEFAULT_MODELS: list[dict[str, str]] = [
-    {"id": "gemini-3-flash-preview", "label": "3-Flash", "tier": "Tầng S"},
-    {"id": "gemini-3.5-flash-lite", "label": "3.5-Lite", "tier": "Tầng S"},
-    {"id": "gemini-3.1-flash-lite-preview", "label": "3.1-Lite", "tier": "Tầng A"},
-    {"id": "gemini-2.5-flash", "label": "2.5-Flash", "tier": "Tầng A"},
-    {"id": "gemma-4-31b-it", "label": "gemma-4-31b", "tier": "Tầng B"},
+    {"id": "gemini-3.5-flash-lite", "label": "3.5-Lite", "tier": "500/ngày"},
+    {"id": "gemini-3.1-flash-lite-preview", "label": "3.1-Lite", "tier": "500/ngày"},
+    {"id": "gemini-3-flash-preview", "label": "3-Flash", "tier": "20/ngày"},
+    {"id": "gemini-2.5-flash-lite", "label": "2.5-Lite", "tier": "20/ngày"},
+    {"id": "gemma-4-31b-it", "label": "gemma-4-31b", "tier": "14.4K/ngày"},
 ]
 RETIRED_MODEL_REPLACEMENTS = {
     "gemini-2.0-flash": {"id": "gemini-3.5-flash-lite", "label": "3.5-Lite", "tier": "Tầng A"},

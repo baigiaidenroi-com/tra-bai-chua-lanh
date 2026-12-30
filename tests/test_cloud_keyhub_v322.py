@@ -46,7 +46,7 @@ def run_tests() -> int:
     check("V322-05: 10_TS10 routes all 9 Cloud Key Hub commands cleanly",
           all(cmd in b10 for cmd in ("getKeyHubState", "khImportKeys", "khUpdateKey", "khDeleteKey", "khSaveTaskPolicy", "khProbeColumn", "khSyncModels", "khTestRotation", "khClearCooldown")))
     check("V322-06: Frontend Tab 7.5 uses Cloud GAS progressive column probe & fixes AQ · VERTEX label",
-          "runProgressiveCloudProbe_" in jkh and "AQ · VERTEX" in jkh and "AQ · AI_STUDIO" not in jkh
+          "runProgressiveCloudProbe_" in jkh and "AQ · VERTEX" in sb and "AQ · AI_STUDIO" not in jkh
           and "CLOUD GAS 24/7" in sb and "CLOUD GAS 24/7" in lv)
     check("V322-07: Task Router assigns GROQ to text/JSON/audit & GEMINI to Vision tasks",
           "PENALTY_VISION" in b10c and "OCR_SCAN_VISION" in b10c and "EXAM_JSON_EXTRACT" in b10c

@@ -14,25 +14,9 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from modules.key_hub_store import (
-        DEFAULT_MODELS,
-        VAULT_FILE,
-        detect_key_kind,
-        load_vault,
-        mask_key,
-        now_vn_str,
-        save_vault,
-    )
+    from modules.key_hub_store import DEFAULT_MODELS, VAULT_FILE, detect_key_kind, load_vault, mask_key, now_vn_str, save_vault
 except ImportError:
-    from ocr_studio.modules.key_hub_store import (
-        DEFAULT_MODELS,
-        VAULT_FILE,
-        detect_key_kind,
-        load_vault,
-        mask_key,
-        now_vn_str,
-        save_vault,
-    )
+    from ocr_studio.modules.key_hub_store import DEFAULT_MODELS, VAULT_FILE, detect_key_kind, load_vault, mask_key, now_vn_str, save_vault
 
 GATEWAY_BASES = {
     "VERTEX_V1": "https://aiplatform.googleapis.com/v1/publishers/google/models/",
@@ -56,27 +40,42 @@ def parse_api_error_text(raw_body: str) -> str:
         err = obj.get("error") if isinstance(obj, dict) else None
         if isinstance(err, dict):
             msg = str(err.get("message") or "").strip()
-            details = err.get("details") or []
-            extra = ""
-            if details:
-                extra = " " + json.dumps(details, ensure_ascii=False)[:180]
-            return (msg + extra).strip()[:280]
+            tags = []
+            for d in (err.get("details") or []):
+                if not isinstance(d, dict):
+                    continue
+                if d.get("reason"):
+                    tags.append(f"reason={d['reason']}")
+                if d.get("retryDelay"):
+                    tags.append(f"retry={d['retryDelay']}")
+                for v in (d.get("violations") or []):
+                    if isinstance(v, dict):
+                        if v.get("quotaId"):
+                            tags.append(f"quotaId={v['quotaId']}")
+                        if v.get("quotaValue") is not None:
+                            tags.append(f"limit={v['quotaValue']}")
+            prefix = f"[{' | '.join(tags)}] " if tags else ""
+            return (prefix + msg).strip()[:320]
     except Exception:
         pass
     return re.sub(r"\s+", " ", str(raw_body or "")).strip()[:240]
 
 
 def classify_http_result(code: int, err_text: str) -> tuple[str, str]:
-    """Map HTTP code + body to VAM-style Matrix badge: OK | OVERLOAD | RPM | RPD | INVALID | NOT_FOUND | ERR."""
+    """Strictly truthful HTTP classifier: OK | OVERLOAD | LIMIT0 | RPD | RPM | QUOTA_429 | INVALID | NOT_FOUND | ERR."""
     low = (err_text or "").lower()
     if code == 200:
         return "OK", "200"
     if code in (500, 502, 503, 504):
         return "OVERLOAD", str(code)
     if code == 429:
+        if re.search(r'limit[:=]\s*0\b|quota_limit_value["\']?\s*[:=]\s*["\']?0\b', low):
+            return "LIMIT0", "HẠN=0"
         if any(h in low for h in RPD_HINTS):
             return "RPD", "RPD"
-        return "RPM", "RPM"
+        if re.search(r"perminute|per_minute|per minute|\brpm\b|\btpm\b|requestsperminute", low):
+            return "RPM", "RPM"
+        return "QUOTA_429", "429"
     if code in (401, 403) or (code == 400 and any(t in low for t in ("api key not valid", "api_key_invalid", "invalid api key"))):
         return "INVALID", str(code)
     if code == 404:
@@ -128,8 +127,7 @@ def _invoke_single_gateway(
         body = ""
         try:
             body = he.read().decode("utf-8", errors="replace")
-        except Exception:
-            body = str(he)
+        except Exception: body = str(he)
         return int(he.code or 500), body
     except Exception as exc:
         return 0, str(exc)
@@ -220,15 +218,7 @@ def probe_single_cell(api_key: str, model: str, timeout_sec: float = 14.0) -> di
         timeout_sec=timeout_sec,
         is_probe=True,
     )
-    return {
-        "status": res["status"],
-        "badge": res["badge"],
-        "code": int(res["code"]),
-        "gateway": res["gateway"],
-        "ms": int(res.get("ms", 0)),
-        "message": res["error"][:120],
-        "checked_at": now_vn_str(),
-    }
+    return {"status": res["status"], "badge": res["badge"], "code": int(res["code"]), "gateway": res["gateway"], "ms": int(res.get("ms", 0)), "message": res["error"][:220], "checked_at": now_vn_str()}
 
 
 def probe_matrix_live(vault_path: Path = VAULT_FILE, max_workers: int = 8) -> dict[str, Any]:

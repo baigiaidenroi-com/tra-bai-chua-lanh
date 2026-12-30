@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.25 — CLOUD AI KEY HUB VAULT (24/7)
+// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.27 — CLOUD AI KEY HUB VAULT (24/7)
 // MO TA: 1. Luu vinh vien dan Key (AQ. Vertex + AIza Studio + GROQ gsk_)
 //           kem Gmail vao 04_DRIVE_JSON_VAULT/S16_CLOUD_KEY_HUB_VAULT.json.
 //        2. TUYET DOI KHONG luu ra Google Sheets, KHONG bao gio tra key goc
@@ -13,11 +13,11 @@ var CloudKeyHubStoreS16 = (function () {
   var MAX_KEYS = 100;
 
   var DEFAULT_MODELS = [
-    { id: 'gemini-3-flash-preview', label: '3-Flash', tier: 'Tầng S' },
-    { id: 'gemini-3.5-flash-lite', label: '3.5-Lite', tier: 'Tầng S' },
-    { id: 'gemini-3.1-flash-lite-preview', label: '3.1-Lite', tier: 'Tầng A' },
-    { id: 'gemini-2.5-flash', label: '2.5-Flash', tier: 'Tầng A' },
-    { id: 'gemma-4-31b-it', label: 'gemma-4-31b', tier: 'Tầng B' }
+    { id: 'gemini-3.5-flash-lite', label: '3.5-Lite', tier: '500/ngày' },
+    { id: 'gemini-3.1-flash-lite-preview', label: '3.1-Lite', tier: '500/ngày' },
+    { id: 'gemini-3-flash-preview', label: '3-Flash', tier: '20/ngày' },
+    { id: 'gemini-2.5-flash-lite', label: '2.5-Lite', tier: '20/ngày' },
+    { id: 'gemma-4-31b-it', label: 'gemma-4-31b', tier: '14.4K/ngày' }
   ];
 
   var DEFAULT_TASKS = [
@@ -94,7 +94,8 @@ var CloudKeyHubStoreS16 = (function () {
       }
       if (!Array.isArray(parsed.groqLiveModels)) parsed.groqLiveModels = [];
       if (!parsed.routingMode) parsed.routingMode = 'SAVE_GEMINI_GROQ_FIRST';
-      if (parsed.models.length === 6 && parsed.models[0].id === 'gemini-3.1-flash-lite-preview' && parsed.models[4].id === 'gemini-2.5-flash-lite') {
+      var hasDead25 = parsed.models.some(function (m) { return m && m.id === 'gemini-2.5-flash'; });
+      if (hasDead25 && parsed.models.length <= 6 && !parsed.modelsSynced) {
         parsed.models = DEFAULT_MODELS.map(function (m) { return Object.assign({}, m); });
       }
       parsed.keys.forEach(function (r) { if (r && r.key) r.kind = detectKind_(r.key); });

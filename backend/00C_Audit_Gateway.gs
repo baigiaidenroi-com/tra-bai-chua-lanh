@@ -52,7 +52,7 @@ var S16Gateway = (function () {
         if (lpFleet.status === 'MAINTENANCE' && !admin) return { status: 'maintenance', message: 'Hệ thống đang bảo trì.' };
         return s16ApiLivePulse_(grade, lpFleet, p);
       }
-      var khCloudCmd = (mode === 'ts10Action' && /^(getKeyHubState|khImportKeys|khUpdateKey|khDeleteKey|khSaveTaskPolicy|khProbeColumn|khSyncModels|khTestRotation|khClearCooldown)$/.test(String(p.cmd || p.action)));
+      var khCloudCmd = (mode === 'ts10Action' && /^(getKeyHubState|khImportKeys|khUpdateKey|khDeleteKey|khSaveTaskPolicy|khProbeColumn|khInspectKey|khSyncModels|khTestRotation|khClearCooldown)$/.test(String(p.cmd || p.action)));
       var ts10AdminCmd = khCloudCmd || (mode === 'ts10Action' && /^(getAdminRadar|getIngestStatus|pushIngestJob|syncTs10Manifest|syncKeyHubSummary)$/.test(String(p.cmd || p.action)));
       if (adminModes.indexOf(mode) >= 0 || ts10AdminCmd || ((mode === 'betaAction' || mode === 'telemetryAction') && !/^(submitBugReport|ingestBatch)$/.test(String(p.cmd || p.action)))) {
         if (!admin) return { status: 'error', authRequired: true, message: 'C\u1ea7n \u0111\u0103ng nh\u1eadp qu\u1ea3n tr\u1ecb.' };

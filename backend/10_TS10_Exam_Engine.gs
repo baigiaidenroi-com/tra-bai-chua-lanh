@@ -285,6 +285,7 @@ var Ts10S16 = (function () {
     if (act === 'khDeleteKey' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.deleteKey(grade, params);
     if (act === 'khSaveTaskPolicy' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.saveTaskPolicy(grade, params);
     if (act === 'khProbeColumn' && typeof CloudKeyHubProbeS16 !== 'undefined') return CloudKeyHubProbeS16.probeColumn(grade, params);
+    if (act === 'khInspectKey' && typeof CloudKeyHubProbeS16 !== 'undefined') return CloudKeyHubProbeS16.inspectKey(grade, params);
     if (act === 'khSyncModels' && typeof CloudKeyHubProbeS16 !== 'undefined') return CloudKeyHubProbeS16.syncModels(grade, params);
     if (act === 'khTestRotation' && typeof CloudKeyHubProbeS16 !== 'undefined') return CloudKeyHubProbeS16.testRotation(grade, params);
     if (act === 'khClearCooldown' && typeof CloudKeyHubProbeS16 !== 'undefined') return CloudKeyHubProbeS16.clearCooldowns(grade, params);

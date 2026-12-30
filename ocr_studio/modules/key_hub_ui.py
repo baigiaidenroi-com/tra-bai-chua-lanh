@@ -88,7 +88,7 @@ KEY_HUB_HTML = r"""<!DOCTYPE html>
     <div id="modelHealthPills" class="pills"></div>
     <div id="probeBanner" class="banner" style="margin-top:10px;">Chưa soi LIVE — bấm nút <b>⚡ Soi Thật LIVE</b> để quét toàn bộ dàn key.</div>
     <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">
-      Chú thích: 🟢 <b>200</b> Sống • 🟠 <b>503</b> Quá tải tạm • 🟡 <b>RPM</b> 429 Phút (nghỉ 65s) • 🔴 <b>RPD</b> 429 Ngày (hết quota ngày) • ❌ <b>400/403/404</b> Lỗi/Chưa mở model
+      Chú thích dễ hiểu: 🟢 <b>Sẵn sàng</b> (chạy ngay) • 🟡 <b>Nghỉ 1 phút</b> (RPM: chờ 60s tự hồi) • 🔴 <b>Hết ngày</b> (RPD: ~15h chiều mai tự hồi) • ⛔ <b>HẠN=0</b> (khóa free) • 🟠 <b>Server bận</b> (503 tạm thời) • ⚪ <b>Ko có model</b> (404 bình thường) • ❌ <b>Key hỏng</b> (401/403 cần thay)
     </div>
     <div id="diagTip" class="banner banner-warn" style="display:none;font-size:12px;"></div>
     <div class="tbl-wrap">
@@ -179,11 +179,14 @@ function cellBadge(c){
   if(!c||!c.status) return '<span class="badge b-err">—</span>';
   const st=c.status, rawTip=(c.gateway?c.gateway+' • ':'')+(c.model?c.model+' • ':'')+(c.ms?c.ms+'ms • ':'')+(c.message||'OK'), tip=esc(rawTip);
   const clk=' onclick="showDiag(this.title)" style="cursor:pointer"';
-  if(st==='OK') return '<span class="badge b-ok" title="'+tip+'"'+clk+'>🟢 200</span>';
-  if(st==='RPM') return '<span class="badge b-rpm" title="'+tip+'"'+clk+'>🟡 RPM</span>';
-  if(st==='RPD') return '<span class="badge b-rpd" title="'+tip+'"'+clk+'>🔴 RPD</span>';
-  if(st==='OVERLOAD') return '<span class="badge b-ov" title="'+tip+'"'+clk+'>🟠 '+esc(c.badge||'503')+'</span>';
-  return '<span class="badge b-err" title="'+tip+'"'+clk+'>❌ '+esc(c.badge||st)+'</span>';
+  if(st==='OK') return '<span class="badge b-ok" title="'+tip+'"'+clk+'>🟢 Sẵn sàng</span>';
+  if(st==='RPM') return '<span class="badge b-rpm" title="'+tip+'"'+clk+'>🟡 Nghỉ 1 phút</span>';
+  if(st==='LIMIT0') return '<span class="badge b-rpd" title="'+tip+'"'+clk+'>⛔ HẠN=0</span>';
+  if(st==='RPD') return '<span class="badge b-rpd" title="'+tip+'"'+clk+'>🔴 Hết ngày</span>';
+  if(st==='QUOTA_429') return '<span class="badge b-ov" title="'+tip+'"'+clk+'>🟠 429 Tạm chặn</span>';
+  if(st==='OVERLOAD') return '<span class="badge b-ov" title="'+tip+'"'+clk+'>🟠 Server bận</span>';
+  if(st==='NOT_FOUND') return '<span class="badge b-err" title="'+tip+'"'+clk+'>⚪ Ko có model</span>';
+  return '<span class="badge b-err" title="'+tip+'"'+clk+'>❌ Key lỗi ('+esc(c.badge||st)+')</span>';
 }
 function kindBadge(k){
   if(k==='AQ_VERTEX') return '<span class="pill pill-aq">AQ · Vertex</span>';

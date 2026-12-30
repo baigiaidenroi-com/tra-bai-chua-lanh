@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.25 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.27 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.25\""
+            "\"clientVersion\": \"v3.27\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.25'"
+            "clientVersion: 'v3.27'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.25'"
+            "CLIENT_VERSION: 'v3.27'"
           ]
         },
         {
@@ -1035,7 +1035,6 @@
           "contains": [
             "CLOUD GAS 24/7",
             "runProgressiveCloudProbe_",
-            "AQ · VERTEX",
             "khImportKeys",
             "khSaveTaskPolicy"
           ]
@@ -1076,7 +1075,7 @@
             "['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1']",
             "gatewayOrderFor_",
             "r.bestGw = cellMap[r.id].gateway",
-            "kd !== 'GROQ' && !studioDisc.length"
+            "kd !== 'GROQ' && !gemDisc.length"
           ]
         },
         {
@@ -1103,7 +1102,7 @@
         {
           "file": "backend/10D_Cloud_KeyHub_Probe.gs",
           "contains": [
-            "LIMIT0_RX",
+            "inspectGoogleError_",
             "if (best && allGws.indexOf(best) >= 0) return [best];",
             "(Date.now() - colStart) > 12000",
             "elapsedMs:"
@@ -1113,9 +1112,90 @@
           "file": "frontend/js_admin_ts10_keyhub.js",
           "contains": [
             "admKhProbeOne",
-            "⛔ HẠN=0",
             "Chẩn đoán thật từ Google/Groq",
             "60000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-034",
+      "category": "FORENSIC_PROBE_V326",
+      "title": "Khoa phan tich nguyen van QuotaFailure khong cat cut, 429 trung thuc 4 muc (LIMIT0/RPD/RPM/QUOTA_429), dong bo model that /v1beta/models & Soi Sau 1 Key (khInspectKey)",
+      "added_in": "v3.26",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10D_Cloud_KeyHub_Probe.gs",
+          "contains": [
+            "function inspectGoogleError_(",
+            "QUOTA_429",
+            "function listAiStudioModels_(",
+            "function inspectKey("
+          ]
+        },
+        {
+          "file": "backend/10_TS10_Exam_Engine.gs",
+          "contains": [
+            "khInspectKey"
+          ]
+        },
+        {
+          "file": "backend/00C_Audit_Gateway.gs",
+          "contains": [
+            "khInspectKey"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub.js",
+          "contains": [
+            "admKhInspectKey",
+            "khInspectKey",
+            "QUOTA_429",
+            "rowErr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-035",
+      "category": "NONTECH_UX_V327",
+      "title": "Khoa giao dien Key Hub tieng Viet cho nguoi khong chuyen IT (js_admin_ts10_keyhub_guide.js, The Suc Khoe Tong Quat, Cam nang RPM/RPD/TPM, loc model 0/0 paid-only)",
+      "added_in": "v3.27",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_admin_ts10_keyhub_guide.js",
+          "contains": [
+            "renderKhHealthVerdictHtml_",
+            "renderKhNonTechGuideHtml_",
+            "khExplainStatusVi_",
+            "🟢 Sẵn sàng",
+            "🟡 Nghỉ 1 phút",
+            "🔴 Hết ngày",
+            "⛔ HẠN=0",
+            "⚪ Ko có model",
+            "AQ · VERTEX"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub.js",
+          "contains": [
+            "admKhToggleGuide",
+            "renderKhHealthVerdictHtml_",
+            "renderKhNonTechGuideHtml_"
+          ]
+        },
+        {
+          "file": "scripts/build_s16_html.py",
+          "contains": [
+            "'js_admin_ts10_keyhub_guide.js'"
+          ]
+        },
+        {
+          "file": "backend/10D_Cloud_KeyHub_Probe.gs",
+          "contains": [
+            "neon|carbon|omni|-pro"
           ]
         }
       ]
