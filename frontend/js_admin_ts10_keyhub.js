@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.27 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.28 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Quan ly dan Key (AQ. / AIza / GROQ gsk_) 100% tren Cloud GAS 24/7
 //        ngay trong Admin T11 (khong can .bat), giao dien tieng Viet de hieu
 //        cho giao vien khong chuyen IT, soi LIVE song song tung cot & Soi sau.
@@ -46,8 +46,15 @@ async function loadAdminKeyHub_(force) {
       AdmKeyHubState.vault = res.vault;
       AdmKeyHubState.cloudReady = true;
       AdmKeyHubState.lastErr = '';
+      if (!res.vault.models_synced && (res.vault.gemini_enabled || 0) > 0 && !AdmKeyHubState._autoSyncedOnce) {
+        AdmKeyHubState._autoSyncedOnce = true;
+        try {
+          var rsM = await ApiClient.post({ mode: 'ts10Action', cmd: 'khSyncModels' }, 20000);
+          if (rsM && rsM.status === 'ok' && rsM.vault) AdmKeyHubState.vault = rsM.vault;
+        } catch (eAutoM) {}
+      }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.27 (chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.28 (chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub từ GAS: ' + String((e && e.message) || e);
@@ -211,7 +218,8 @@ function renderAdmTs10KeyHubHtml_() {
       '<td><span class="pill" style="background:' + ((k.alive_count || 0) > 0 ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#991b1b;') + '">' + (k.alive_count || 0) + '/' + (k.total_models || 1) + '</span></td></tr>';
   }).join('') || '<tr><td colspan="9">Chưa có key nào — bấm sang mục [⚙️ 2. THÊM / XÓA KEY] để dán 1 lần nhớ mãi!</td></tr>';
 
-  return headCard + errBox + progBox + verdictCard + guideCard + subBar + diagBox +
+  var pickerCard = typeof renderKhModelPickerHtml_ === 'function' ? renderKhModelPickerHtml_(v, dis) : '';
+  return headCard + errBox + progBox + verdictCard + guideCard + subBar + pickerCard + diagBox +
     '<div class="neo-card"><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">' + gPill + ' ' + mPills + '</div>' +
     '<div style="font-size:11.5px;color:#475569;margin-bottom:6px;">Bấm vào bất kỳ ô màu nào để đọc giải thích tiếng Việt + lý do gốc từ Google · Lần kiểm tra gần nhất: <b>' + escapeHtml(v.last_probe_at || 'Chưa kiểm tra') + '</b></div>' +
     '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Tài khoản Gmail &amp; Key</th>' + cols + '<th>Sống</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
@@ -302,13 +310,14 @@ async function handleAdminKeyHubClick_(act, el) {
     finally { AdmKeyHubState.busy = false; renderCurrentScreen(); }
     return true;
   }
-  if (act === 'admKhToggle' || act === 'admKhDel' || act === 'admKhSetMode' || act === 'admKhSyncModels' || act === 'admKhTestRot' || act === 'admKhClearCd') {
+  if (act === 'admKhToggle' || act === 'admKhDel' || act === 'admKhSetMode' || act === 'admKhToggleModel' || act === 'admKhSyncModels' || act === 'admKhTestRot' || act === 'admKhClearCd') {
     AdmKeyHubState.busy = true; renderCurrentScreen();
     try {
       var body = { mode: 'ts10Action' };
       if (act === 'admKhToggle') { body.cmd = 'khUpdateKey'; body.id = el.getAttribute('data-id'); body.enabled = el.getAttribute('data-en') === '1'; }
       else if (act === 'admKhDel') { body.cmd = 'khDeleteKey'; body.id = el.getAttribute('data-id'); }
       else if (act === 'admKhSetMode') { body.cmd = 'khSaveTaskPolicy'; body.routingMode = el.getAttribute('data-mode'); }
+      else if (act === 'admKhToggleModel') { body.cmd = 'khToggleModel'; body.modelId = el.getAttribute('data-model'); body.label = el.getAttribute('data-label'); body.tier = el.getAttribute('data-tier'); }
       else if (act === 'admKhSyncModels') { body.cmd = 'khSyncModels'; }
       else if (act === 'admKhTestRot') { body.cmd = 'khTestRotation'; }
       else { body.cmd = 'khClearCooldown'; }

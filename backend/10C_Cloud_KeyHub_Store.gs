@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.27 — CLOUD AI KEY HUB VAULT (24/7)
+// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.28 — CLOUD AI KEY HUB VAULT (24/7)
 // MO TA: 1. Luu vinh vien dan Key (AQ. Vertex + AIza Studio + GROQ gsk_)
 //           kem Gmail vao 04_DRIVE_JSON_VAULT/S16_CLOUD_KEY_HUB_VAULT.json.
 //        2. TUYET DOI KHONG luu ra Google Sheets, KHONG bao gio tra key goc
@@ -214,8 +214,10 @@ var CloudKeyHubStoreS16 = (function () {
       schema: v.schema || 'S16_CLOUD_KEY_HUB_V2',
       updated_at: v.updatedAtVN || '',
       last_probe_at: v.lastProbeAt || '',
+      models_synced: !!v.modelsSynced,
       routing_mode: v.routingMode || 'SAVE_GEMINI_GROQ_FIRST',
       groq_live_models: v.groqLiveModels || [],
+      all_discovered_models: Array.isArray(v.allDiscoveredModels) ? v.allDiscoveredModels : [],
       total_keys: pubKeys.length, enabled_keys: enabledCnt,
       gemini_enabled: gemEn, groq_enabled: groqEn, groq_alive: groqAlive,
       models: models.map(function (m) {
@@ -281,6 +283,31 @@ var CloudKeyHubStoreS16 = (function () {
     });
   }
 
+
+  function toggleModelColumn(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị!' };
+    var mid = String(params.modelId || '').trim(), lbl = String(params.label || mid).trim().slice(0, 16), tier = String(params.tier || '20/ngày').trim().slice(0, 16);
+    if (!mid) return { status: 'error', message: 'Thiếu mã model!' };
+    return CoreHub.withGradeLock(CoreHub.normalizeGrade(grade || 'SANDBOX'), function () {
+      var v = readVaultRaw();
+      var list = Array.isArray(v.models) ? v.models : [];
+      var idx = -1;
+      for (var i = 0; i < list.length; i++) { if (list[i] && list[i].id === mid) { idx = i; break; } }
+      var added = false;
+      if (idx >= 0) {
+        if (list.length <= 1) return { status: 'error', message: 'Phải giữ lại ít nhất 1 cột model!' };
+        list.splice(idx, 1);
+      } else {
+        if (list.length >= 12) return { status: 'error', message: 'Tối đa 12 cột model trong bảng để soi nhanh!' };
+        list.push({ id: mid, label: lbl, tier: tier });
+        added = true;
+      }
+      v.models = list; v.modelsSynced = true;
+      writeVaultRaw(v);
+      return { status: 'ok', added: added, modelId: mid, vault: buildPublicView(v) };
+    });
+  }
+
   function getPoolForTask(taskId) {
     var v = readVaultRaw(), wantGroq = /^(EXAM_JSON_EXTRACT|AUDIT_SURGICAL_REPAIR|VOCAB_EXPLAIN_CLOUD)$/.test(String(taskId || ''));
     var gems = [], groqs = [];
@@ -301,6 +328,6 @@ var CloudKeyHubStoreS16 = (function () {
     detectKind_: detectKind_, maskKey_: maskKey_,
     readVaultRaw: readVaultRaw, writeVaultRaw: writeVaultRaw, buildPublicView: buildPublicView,
     importKeys: importKeys, updateKey: updateKey, deleteKey: deleteKey,
-    saveTaskPolicy: saveTaskPolicy, getPoolForTask: getPoolForTask, getGeminiKeyPool: getGeminiKeyPool
+    saveTaskPolicy: saveTaskPolicy, toggleModelColumn: toggleModelColumn, getPoolForTask: getPoolForTask, getGeminiKeyPool: getGeminiKeyPool
   };
 })();

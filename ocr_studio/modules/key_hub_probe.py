@@ -296,7 +296,7 @@ def discover_models_live(vault_path: Path = VAULT_FILE) -> dict[str, Any]:
             for m in data.get("models") or []:
                 methods = m.get("supportedGenerationMethods") or []
                 nm = str(m.get("name") or "").replace("models/", "").strip()
-                if "generateContent" in methods and re.search(r"gemini-(?:2|3).*flash|gemma-(?:3|4)", nm, re.I):
+                if "generateContent" in methods and re.match(r"^(?:gemini-|gemma-4)", nm, re.I) and not re.search(r"tts|image|live|embed|transcribe|robotics|audio|neon|carbon|omni|-pro\b|gemini-2\.0|gemini-1\.", nm, re.I):
                     if nm not in discovered:
                         discovered.append(nm)
             if discovered:
@@ -306,7 +306,7 @@ def discover_models_live(vault_path: Path = VAULT_FILE) -> dict[str, Any]:
 
     existing_ids = {m["id"] for m in vault.get("models", [])}
     added = 0
-    for nm in discovered[:6]:
+    for nm in discovered[:10]:
         if nm not in existing_ids:
             tier = "Tầng B" if nm.startswith("gemma") else ("Tầng S" if "2.5-flash" in nm or "3-flash" in nm else "Tầng A")
             short = nm.replace("gemini-", "").replace("-preview", "")[:14]

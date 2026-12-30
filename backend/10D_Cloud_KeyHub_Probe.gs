@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.27 — FORENSIC CLOUD LIVE PROBER
+// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.28 — FORENSIC CLOUD LIVE PROBER
 // MO TA: 1. Phan tich NGUYEN VAN error.details (QuotaFailure.violations,
 //           quotaId, quotaValue, RetryInfo.retryDelay) KHONG CAT CUT!
 //        2. Phan loai 429 TRUNG THUC 100%: LIMIT0 (HẠN=0) | RPD | RPM | 429
@@ -12,8 +12,8 @@ var CloudKeyHubProbeS16 = (function () {
   var GROQ_CHAT_URL = 'https://api.groq.com/openai/v1/chat/completions';
   var GROQ_PREFERRED = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3-32b', 'openai/gpt-oss-120b', 'meta-llama/llama-4-scout-17b-16e-instruct'];
   var GROQ_NON_CHAT_RX = /(?:whisper|tts|playai|orpheus|guard|safeguard|embed|audio|speech|moderation)/i;
-  var GEMINI_SKIP_RX = /(?:tts|image|live|embed|transcribe|robotics|audio|aqa|bison|gecko|imagen|veo|lyria|computer-use|decision|nano-banana|genie|research|neon|carbon|omni|-pro\b|gemini-2\.0|gemini-2-)/i;
-  var GEMINI_KEEP_RX = /^(?:gemini-(?:4|3\.8|3\.6|3\.5|3\.1|3-|2\.5-flash-lite|helium|hydrogen)|gemma-4)/i;
+  var GEMINI_SKIP_RX = /(?:tts|image|live|embed|transcribe|robotics|audio|aqa|bison|gecko|imagen|veo|lyria|computer-use|decision|nano-banana|genie|research|neon|carbon|omni|-pro\b|gemini-2\.0|gemini-2-|gemini-1\.|^gemini-2\.5-flash$|^gemini-2\.5-flash-(?:preview|001)$)/i;
+  var GEMINI_KEEP_RX = /^(?:gemini-|gemma-4)/i;
 
   function gatewayUrl_(gw, model, apiKey) {
     var base = gw === 'VERTEX_V1'
@@ -159,24 +159,25 @@ var CloudKeyHubProbeS16 = (function () {
   function scoreModelPriority_(id) {
     var s = String(id || '').toLowerCase();
     if (s.indexOf('3.5-flash-lite') >= 0) return 10;
-    if (s.indexOf('3.1-flash-lite') >= 0) return 12;
-    if (s.indexOf('gemma-4-31b') >= 0) return 15;
-    if (s.indexOf('gemma-4-26b') >= 0) return 16;
-    if (s.indexOf('3.8-flash') >= 0) return 20;
-    if (s.indexOf('3.6-flash') >= 0) return 22;
-    if (s.indexOf('3-flash') >= 0) return 24;
-    if (s.indexOf('4-hydrogen') >= 0 || s.indexOf('hydrogen') >= 0) return 26;
-    if (s.indexOf('2.5-flash-lite') >= 0) return 30;
-    if (s.indexOf('helium') >= 0) return 35;
+    if (s.indexOf('3.1-flash-lite') >= 0) return 11;
+    if (s.indexOf('hydrogen') >= 0) return 14;
+    if (s.indexOf('3.8-flash') >= 0) return 16;
+    if (s.indexOf('3.6-flash') >= 0) return 18;
+    if (s.indexOf('3-flash') >= 0) return 20;
+    if (s.indexOf('gemma-4-31b') >= 0) return 22;
+    if (s.indexOf('gemma-4-26b') >= 0) return 24;
+    if (s.indexOf('helium') >= 0) return 26;
+    if (s.indexOf('2.5-flash-lite') >= 0) return 28;
     return 50;
   }
-
-  function labelAndTierFor_(id) {
-    var s = String(id || '').toLowerCase();
-    var tier = '20/ngày';
+  function modelFamilyKey_(id) {
+    return String(id || '').toLowerCase().replace(/-(?:preview|latest|exp|it|001|002|09-2025|\d{4,8})$/g, '').replace(/-a\d+b$/g, '');
+  }
+  function labelAndTierFor_(id, disp) {
+    var s = String(id || '').toLowerCase(), tier = '20/ngày';
     if (s.indexOf('gemma-4') >= 0) tier = '14.4K/ngày';
     else if (s.indexOf('3.5-flash-lite') >= 0 || s.indexOf('3.1-flash-lite') >= 0) tier = '500/ngày';
-    var lbl = String(id || '').replace(/^gemini-/, '').replace(/-preview$/, '').replace(/-it$/, '').replace(/flash-lite/i, 'Lite').replace(/flash/i, 'Flash').slice(0, 14);
+    var lbl = String(disp || id || '').replace(/^Gemini\s+/i, '').replace(/\s+Preview$/i, '').replace(/^gemini-/, '').replace(/-preview$/, '').replace(/-it$/, '').replace(/Flash Lite/i, 'Lite').replace(/flash-lite/i, 'Lite').replace(/flash/i, 'Flash').trim().slice(0, 14);
     return { id: id, label: lbl, tier: tier };
   }
 
@@ -333,9 +334,15 @@ var CloudKeyHubProbeS16 = (function () {
       if (groqAdded.length) v.groqLiveModels = groqAdded;
       var discoveredIds = [];
       if (gemDisc.length) {
-        gemDisc.sort(function (a, b) { return scoreModelPriority_(a.id) - scoreModelPriority_(b.id); });
-        var picked = gemDisc.slice(0, 7).map(function (m) { discoveredIds.push(m.id); return labelAndTierFor_(m.id); });
-        v.models = picked;
+        gemDisc.sort(function (a, b) { return scoreModelPriority_(a.id) - scoreModelPriority_(b.id) || a.id.length - b.id.length; });
+        var famSeen = {}, deduped = [];
+        gemDisc.forEach(function (m) {
+          var fk = modelFamilyKey_(m.id);
+          if (!famSeen[fk]) { famSeen[fk] = true; deduped.push(labelAndTierFor_(m.id, m.displayName)); }
+        });
+        v.allDiscoveredModels = deduped.slice(0, 20);
+        v.models = deduped.slice(0, 10);
+        v.models.forEach(function (m) { discoveredIds.push(m.id); });
         v.modelsSynced = true;
       }
       CloudKeyHubStoreS16.writeVaultRaw(v);

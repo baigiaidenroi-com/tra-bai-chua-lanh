@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.27 — CAM NANG & DICH LOI AI
+// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.28 — CAM NANG & DICH LOI AI
 // MO TA: Bien toan bo thuat ngu ky thuat (RPM, RPD, TPM, 200, 429, 404, 403)
 //        thanh ngon ngu tieng Viet doi thuong cho giao vien khong chuyen IT:
 //        1. The "Suc Khoe Tong Quat" (den xanh/vang/do + so key san sang ngay).
@@ -105,4 +105,17 @@ function renderKhNonTechGuideHtml_(isOpen) {
       '<div>• <b>🟠 Server bận (503) / ⚪ Ko có model (404):</b> Không phải key hỏng! App tự động bỏ qua ô này và chọn ô màu xanh để chạy.</div>' +
       '<div>• <b>❌ Key hỏng (401/403):</b> Chỉ duy nhất loại này mới cần bấm <b>Xóa</b> hoặc tạo lại key mới.</div>' +
     '</div></div>';
+}
+
+function renderKhModelPickerHtml_(v, dis) {
+  var all = (v && Array.isArray(v.all_discovered_models)) ? v.all_discovered_models : [];
+  if (!all.length) return '';
+  var curIds = {};
+  ((v && v.models) || []).forEach(function (m) { curIds[m.id] = true; });
+  var chips = all.map(function (m) {
+    var on = !!curIds[m.id];
+    var bg = on ? '#0f172a;color:#facc15;' : '#f1f5f9;color:#475569;';
+    return '<button type="button" class="btn btn-sm" style="background:' + bg + 'padding:3px 8px;font-size:11px;" data-act="admKhToggleModel" data-model="' + escapeHtml(m.id) + '" data-label="' + escapeHtml(m.label || m.id) + '" data-tier="' + escapeHtml(m.tier || '20/ngày') + '"' + dis + '>' + (on ? '✓ ' : '+ ') + escapeHtml(m.label || m.id) + ' (' + escapeHtml(m.tier || '') + ')</button>';
+  }).join('');
+  return '<div class="neo-card" style="background:#f8fafc;padding:8px 10px;"><div style="font-size:11.5px;font-weight:900;color:#0f172a;margin-bottom:5px;">🎛️ CHỌN MODEL HIỆN TRONG BẢNG (TỰ ĐỘNG LẤY TỪ GOOGLE · BẤM ĐỂ BẬT/ẨN CỘT):</div><div style="display:flex;gap:5px;flex-wrap:wrap;">' + chips + '</div></div>';
 }

@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.27 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.28 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.27\""
+            "\"clientVersion\": \"v3.28\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.27'"
+            "clientVersion: 'v3.28'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.27'"
+            "CLIENT_VERSION: 'v3.28'"
           ]
         },
         {
@@ -1196,6 +1196,58 @@
           "file": "backend/10D_Cloud_KeyHub_Probe.gs",
           "contains": [
             "neon|carbon|omni|-pro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-036",
+      "category": "ALL_MODELS_PICKER_V328",
+      "title": "Khoa dong bo toi da 10 model that (bao gom Hydrogen, 3.8, 3.6, Gemma 4 26B, Helium) khong trung ho, tu dong dong bo lan dau & thanh bat/an cot model 1-Click",
+      "added_in": "v3.28",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10D_Cloud_KeyHub_Probe.gs",
+          "contains": [
+            "function modelFamilyKey_(",
+            "deduped.slice(0, 10)",
+            "v.allDiscoveredModels = deduped.slice(0, 20)"
+          ]
+        },
+        {
+          "file": "backend/10C_Cloud_KeyHub_Store.gs",
+          "contains": [
+            "function toggleModelColumn(",
+            "all_discovered_models",
+            "models_synced"
+          ]
+        },
+        {
+          "file": "backend/10_TS10_Exam_Engine.gs",
+          "contains": [
+            "khToggleModel"
+          ]
+        },
+        {
+          "file": "backend/00C_Audit_Gateway.gs",
+          "contains": [
+            "khToggleModel"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub_guide.js",
+          "contains": [
+            "renderKhModelPickerHtml_",
+            "admKhToggleModel"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub.js",
+          "contains": [
+            "_autoSyncedOnce",
+            "admKhToggleModel",
+            "renderKhModelPickerHtml_"
           ]
         }
       ]

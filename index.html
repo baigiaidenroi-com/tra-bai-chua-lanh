@@ -2915,7 +2915,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.27', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.28', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -3053,7 +3053,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.27',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.28',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -3212,8 +3212,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'LIVE',
-  CLIENT_VERSION: 'v3.27',
-  BUILD_ID: 'BLD-20261230-S16-v3.27'
+  CLIENT_VERSION: 'v3.28',
+  BUILD_ID: 'BLD-20261230-S16-v3.28'
 };
 var PETS_S16 = [
   { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
@@ -11157,7 +11157,7 @@ async function handleAdminTs10Click(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_ingest.js | S16 v3.27 — ADMIN TAB 7.4: XUONG OCR & DRIVE
+// FILE: js_admin_ts10_ingest.js | S16 v3.28 — ADMIN TAB 7.4: XUONG OCR & DRIVE
 // MO TA: Giam sat tien do nap de Zero-DOM-Text (Stepper 4 Tram + Progress 2 Tang
 //        + Nut [Mo Drive] da khoa URL + Doi chieu Manifest Drive/Local vs Vercel).
 // =========================================================================
@@ -11350,7 +11350,7 @@ async function handleAdminTs10IngestClick_(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.27 — CAM NANG & DICH LOI AI
+// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.28 — CAM NANG & DICH LOI AI
 // MO TA: Bien toan bo thuat ngu ky thuat (RPM, RPD, TPM, 200, 429, 404, 403)
 //        thanh ngon ngu tieng Viet doi thuong cho giao vien khong chuyen IT:
 //        1. The "Suc Khoe Tong Quat" (den xanh/vang/do + so key san sang ngay).
@@ -11458,9 +11458,22 @@ function renderKhNonTechGuideHtml_(isOpen) {
     '</div></div>';
 }
 
+function renderKhModelPickerHtml_(v, dis) {
+  var all = (v && Array.isArray(v.all_discovered_models)) ? v.all_discovered_models : [];
+  if (!all.length) return '';
+  var curIds = {};
+  ((v && v.models) || []).forEach(function (m) { curIds[m.id] = true; });
+  var chips = all.map(function (m) {
+    var on = !!curIds[m.id];
+    var bg = on ? '#0f172a;color:#facc15;' : '#f1f5f9;color:#475569;';
+    return '<button type="button" class="btn btn-sm" style="background:' + bg + 'padding:3px 8px;font-size:11px;" data-act="admKhToggleModel" data-model="' + escapeHtml(m.id) + '" data-label="' + escapeHtml(m.label || m.id) + '" data-tier="' + escapeHtml(m.tier || '20/ngày') + '"' + dis + '>' + (on ? '✓ ' : '+ ') + escapeHtml(m.label || m.id) + ' (' + escapeHtml(m.tier || '') + ')</button>';
+  }).join('');
+  return '<div class="neo-card" style="background:#f8fafc;padding:8px 10px;"><div style="font-size:11.5px;font-weight:900;color:#0f172a;margin-bottom:5px;">🎛️ CHỌN MODEL HIỆN TRONG BẢNG (TỰ ĐỘNG LẤY TỪ GOOGLE · BẤM ĐỂ BẬT/ẨN CỘT):</div><div style="display:flex;gap:5px;flex-wrap:wrap;">' + chips + '</div></div>';
+}
+
 
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.27 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.28 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Quan ly dan Key (AQ. / AIza / GROQ gsk_) 100% tren Cloud GAS 24/7
 //        ngay trong Admin T11 (khong can .bat), giao dien tieng Viet de hieu
 //        cho giao vien khong chuyen IT, soi LIVE song song tung cot & Soi sau.
@@ -11507,8 +11520,15 @@ async function loadAdminKeyHub_(force) {
       AdmKeyHubState.vault = res.vault;
       AdmKeyHubState.cloudReady = true;
       AdmKeyHubState.lastErr = '';
+      if (!res.vault.models_synced && (res.vault.gemini_enabled || 0) > 0 && !AdmKeyHubState._autoSyncedOnce) {
+        AdmKeyHubState._autoSyncedOnce = true;
+        try {
+          var rsM = await ApiClient.post({ mode: 'ts10Action', cmd: 'khSyncModels' }, 20000);
+          if (rsM && rsM.status === 'ok' && rsM.vault) AdmKeyHubState.vault = rsM.vault;
+        } catch (eAutoM) {}
+      }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.27 (chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.28 (chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub từ GAS: ' + String((e && e.message) || e);
@@ -11672,7 +11692,8 @@ function renderAdmTs10KeyHubHtml_() {
       '<td><span class="pill" style="background:' + ((k.alive_count || 0) > 0 ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#991b1b;') + '">' + (k.alive_count || 0) + '/' + (k.total_models || 1) + '</span></td></tr>';
   }).join('') || '<tr><td colspan="9">Chưa có key nào — bấm sang mục [⚙️ 2. THÊM / XÓA KEY] để dán 1 lần nhớ mãi!</td></tr>';
 
-  return headCard + errBox + progBox + verdictCard + guideCard + subBar + diagBox +
+  var pickerCard = typeof renderKhModelPickerHtml_ === 'function' ? renderKhModelPickerHtml_(v, dis) : '';
+  return headCard + errBox + progBox + verdictCard + guideCard + subBar + pickerCard + diagBox +
     '<div class="neo-card"><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">' + gPill + ' ' + mPills + '</div>' +
     '<div style="font-size:11.5px;color:#475569;margin-bottom:6px;">Bấm vào bất kỳ ô màu nào để đọc giải thích tiếng Việt + lý do gốc từ Google · Lần kiểm tra gần nhất: <b>' + escapeHtml(v.last_probe_at || 'Chưa kiểm tra') + '</b></div>' +
     '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Tài khoản Gmail &amp; Key</th>' + cols + '<th>Sống</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
@@ -11763,13 +11784,14 @@ async function handleAdminKeyHubClick_(act, el) {
     finally { AdmKeyHubState.busy = false; renderCurrentScreen(); }
     return true;
   }
-  if (act === 'admKhToggle' || act === 'admKhDel' || act === 'admKhSetMode' || act === 'admKhSyncModels' || act === 'admKhTestRot' || act === 'admKhClearCd') {
+  if (act === 'admKhToggle' || act === 'admKhDel' || act === 'admKhSetMode' || act === 'admKhToggleModel' || act === 'admKhSyncModels' || act === 'admKhTestRot' || act === 'admKhClearCd') {
     AdmKeyHubState.busy = true; renderCurrentScreen();
     try {
       var body = { mode: 'ts10Action' };
       if (act === 'admKhToggle') { body.cmd = 'khUpdateKey'; body.id = el.getAttribute('data-id'); body.enabled = el.getAttribute('data-en') === '1'; }
       else if (act === 'admKhDel') { body.cmd = 'khDeleteKey'; body.id = el.getAttribute('data-id'); }
       else if (act === 'admKhSetMode') { body.cmd = 'khSaveTaskPolicy'; body.routingMode = el.getAttribute('data-mode'); }
+      else if (act === 'admKhToggleModel') { body.cmd = 'khToggleModel'; body.modelId = el.getAttribute('data-model'); body.label = el.getAttribute('data-label'); body.tier = el.getAttribute('data-tier'); }
       else if (act === 'admKhSyncModels') { body.cmd = 'khSyncModels'; }
       else if (act === 'admKhTestRot') { body.cmd = 'khTestRotation'; }
       else { body.cmd = 'khClearCooldown'; }
