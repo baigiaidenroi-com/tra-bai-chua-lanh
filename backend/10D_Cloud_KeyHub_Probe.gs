@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.23 — CLOUD LIVE PROBER (24/7 GAS)
+// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.24 — CLOUD LIVE PROBER (24/7 GAS)
 // MO TA: 1. Soi LIVE tung cot Model bang UrlFetchApp.fetchAll (1 request/key
 //           song song -> 0 tu ban 429 RPM, 0 timeout 35s, 0 giu ScriptLock!).
 //        2. Tu dong do GET /openai/v1/models cho GROQ (het 404 gia!).
@@ -130,51 +130,42 @@ var CloudKeyHubProbeS16 = (function () {
     });
   }
 
+  function gatewayOrderFor_(rec) {
+    var base = ['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1'];
+    var best = String((rec && rec.bestGw) || '').trim();
+    if (best && base.indexOf(best) > 0) {
+      return [best].concat(base.filter(function (g) { return g !== best; }));
+    }
+    return base;
+  }
+
   function probeGeminiColumn_(gemRecs, modelId) {
     var outMap = {}, payloadStr = buildGeminiPayload_(modelId), nowStr = CoreHub.formatDateVN(new Date(), true);
-    var t0 = Date.now();
-    // Pass 1: Primary gateway per key (AQ. -> VERTEX_V1, AIza -> AI_STUDIO) — 1 parallel call per key!
-    var pass1Gws = gemRecs.map(function (r) {
-      return CloudKeyHubStoreS16.detectKind_(r.key) === 'AQ_VERTEX' ? 'VERTEX_V1' : 'AI_STUDIO';
-    });
-    var reqs1 = gemRecs.map(function (r, i) {
-      return { url: gatewayUrl_(pass1Gws[i], modelId, r.key), method: 'post', contentType: 'application/json', payload: payloadStr, muteHttpExceptions: true };
-    });
-    var resps1 = fetchBatchSafe_(reqs1), retryList = [];
-    gemRecs.forEach(function (r, i) {
-      var resp = resps1[i], code = resp ? resp.getResponseCode() : 0, body = resp ? resp.getContentText() : '';
-      var gw = pass1Gws[i], ms = Date.now() - t0;
-      if (code === 200 && extractGeminiProbeOk_(body).ok) {
-        outMap[r.id] = { status: 'OK', badge: '200', code: 200, gateway: gw, model: modelId, ms: ms, message: 'OK (' + gw + ')', checked_at: nowStr };
-      } else {
-        var err = parseErr_(body), cl = classifyCode_(code, err);
-        outMap[r.id] = { status: cl.status, badge: cl.badge, code: code, gateway: gw, model: modelId, ms: ms, message: err.slice(0, 140), checked_at: nowStr };
-        // Only retry alternate gateway on 404/400/403 (NOT on 429 RPM/RPD or 503!)
-        if (cl.status === 'NOT_FOUND' || cl.status === 'INVALID' || cl.status === 'ERR') {
-          var altGw = gw === 'VERTEX_V1' ? 'VERTEX_V1B1' : 'VERTEX_V1';
-          retryList.push({ rec: r, gw: altGw });
-        }
-      }
-    });
+    var pending = gemRecs.map(function (r) { return { rec: r, gws: gatewayOrderFor_(r) }; });
 
-    // Pass 2: Alternate gateway ONLY for keys that returned 404/400/403 in Pass 1
-    if (retryList.length) {
-      var t1 = Date.now();
-      var reqs2 = retryList.map(function (x) {
-        return { url: gatewayUrl_(x.gw, modelId, x.rec.key), method: 'post', contentType: 'application/json', payload: payloadStr, muteHttpExceptions: true };
+    for (var pass = 0; pass < 3 && pending.length; pass++) {
+      var t0 = Date.now();
+      var reqs = pending.map(function (x) {
+        return { url: gatewayUrl_(x.gws[pass], modelId, x.rec.key), method: 'post', contentType: 'application/json', payload: payloadStr, muteHttpExceptions: true };
       });
-      var resps2 = fetchBatchSafe_(reqs2);
-      retryList.forEach(function (x, i) {
-        var resp = resps2[i], code = resp ? resp.getResponseCode() : 0, body = resp ? resp.getContentText() : '', ms = Date.now() - t1;
+      var resps = fetchBatchSafe_(reqs), nextPending = [];
+      pending.forEach(function (x, i) {
+        var resp = resps[i], code = resp ? resp.getResponseCode() : 0, body = resp ? resp.getContentText() : '';
+        var gw = x.gws[pass], ms = Date.now() - t0;
         if (code === 200 && extractGeminiProbeOk_(body).ok) {
-          outMap[x.rec.id] = { status: 'OK', badge: '200', code: 200, gateway: x.gw, model: modelId, ms: ms, message: 'OK (' + x.gw + ')', checked_at: nowStr };
-        } else {
-          var err = parseErr_(body), cl = classifyCode_(code, err);
-          if (cl.status === 'RPM' || cl.status === 'RPD' || cl.status === 'OVERLOAD') {
-            outMap[x.rec.id] = { status: cl.status, badge: cl.badge, code: code, gateway: x.gw, model: modelId, ms: ms, message: err.slice(0, 140), checked_at: nowStr };
-          }
+          outMap[x.rec.id] = { status: 'OK', badge: '200', code: 200, gateway: gw, model: modelId, ms: ms, message: 'OK (' + gw + ')', checked_at: nowStr };
+          return;
         }
+        var err = parseErr_(body), cl = classifyCode_(code, err);
+        var prev = outMap[x.rec.id];
+        if (!prev || cl.status === 'RPM' || cl.status === 'RPD' || cl.status === 'OVERLOAD' || (prev.status === 'INVALID' && cl.status === 'NOT_FOUND')) {
+          outMap[x.rec.id] = { status: cl.status, badge: cl.badge, code: code, gateway: gw, model: modelId, ms: ms, message: err.slice(0, 140), checked_at: nowStr };
+        }
+        // Stop retrying gateways if key+model is clearly alive on this gateway (429 RPM/RPD or 503 overload)
+        if (cl.status === 'RPM' || cl.status === 'RPD' || cl.status === 'OVERLOAD') return;
+        if (pass + 1 < x.gws.length) nextPending.push(x);
       });
+      pending = nextPending;
     }
     return outMap;
   }
@@ -204,6 +195,9 @@ var CloudKeyHubProbeS16 = (function () {
         if (cellMap[r.id]) {
           if (!r.probe || typeof r.probe !== 'object') r.probe = {};
           r.probe[colId] = cellMap[r.id];
+          if (colId !== 'GROQ' && cellMap[r.id].gateway && /^(OK|RPM|RPD|OVERLOAD)$/.test(String(cellMap[r.id].status || ''))) {
+            r.bestGw = cellMap[r.id].gateway;
+          }
         }
       });
       v.lastProbeAt = CoreHub.formatDateVN(new Date(), true);
@@ -222,7 +216,7 @@ var CloudKeyHubProbeS16 = (function () {
       if (kd === 'GROQ' && !groqAdded.length) {
         var dg = discoverGroqLiveModels_(r.key);
         if (dg.ok && dg.models.length) groqAdded = dg.models;
-      } else if (kd === 'AIZA_STUDIO' && !studioDisc.length) {
+      } else if (kd !== 'GROQ' && !studioDisc.length) {
         try {
           var rs = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(r.key), { method: 'get', muteHttpExceptions: true });
           if (rs.getResponseCode() === 200) {

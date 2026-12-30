@@ -83,3 +83,7 @@
 - **Xóa triệt để header bị cấm `'User-Agent'` trong `backend/10D_Cloud_KeyHub_Probe.gs` (`R-031`):** Khắc phục lỗi GAS ném ngoại lệ `Invalid argument: Header:User-Agent` khi soi cột `GROQ` và tự động bọc `try/catch` từng request dự phòng cho `UrlFetchApp.fetchAll()` để 1 key lỗi mạng không làm hỏng cả cột.
 - **Tự chữa nhãn `kind` từ tiền tố khóa thật (`backend/10C_Cloud_KeyHub_Store.gs` & `10D`):** Luôn xác định `AQ.` → `AQ_VERTEX`, `AIza` → `AIZA_STUDIO`, `gsk_` → `GROQ` thay vì tin trường `kind` cũ bị lưu lệch (`AQ · AI_STUDIO`) trong tệp Vault Drive.
 - **Báo lỗi trung thực từng cột & nâng phiên bản `v3.23` (`frontend/js_admin_ts10_keyhub.js`):** Hiển thị đúng số cột soi thành công/thất bại kèm thông báo lỗi gốc từ GAS; nâng `v3.23` để thanh thông báo **`CẬP NHẬT (2S)`** tự bật làm mới tab Chrome cũ.
+
+## v3.24 — Vá Dứt Điểm Lỗi `❌ 403` Hàng Loạt Trên Key `AQ.` Mới (Định Tuyến Đủ 3 Cổng `AI_STUDIO → VERTEX_V1 → VERTEX_V1B1` + Nhớ `bestGw`) (`BLD-20261230-S16-v3.24`)
+- **Nguyên nhân gốc đã xử lý:** Bản `v3.23` chỉ soi key `AQ.` qua 2 cổng `VERTEX_V1` và `VERTEX_V1B1` mà bỏ qua cổng `AI_STUDIO` (`generativelanguage.googleapis.com`), khiến toàn bộ dàn key `AQ.` mới tạo từ Google AI Studio bị trả `403 PERMISSION_DENIED` trên cả 6 cột model.
+- **Sửa triệt để đồng bộ 3 nơi (`10D_Cloud_KeyHub_Probe.gs`, `09_Penalty_And_VisionAI.gs`, `ocr_studio/modules/key_hub_probe.py`):** Định tuyến đủ cả 3 cổng theo thứ tự `AI_STUDIO → VERTEX_V1 → VERTEX_V1B1`, tự lưu cổng thắng `bestGw` cho từng key, mở `🔄 ĐỒNG BỘ MODEL` cho cả key `AQ.` và khóa cứng quy tắc `R-032`.

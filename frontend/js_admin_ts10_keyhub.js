@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.23 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.24 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: 1. Chay 100% TRUC TIEP TRONG T11 (PC & Mobile 24/7 — KHONG CAN .BAT!).
 //        2. Nhap 1 lan nho mai tren Cloud Drive Vault (0% lo key ra HTML/Sheet).
 //        3. Soi That LIVE tung cot Model song song (0 timeout 35s, 0 tu ban RPM).
@@ -48,7 +48,7 @@ async function loadAdminKeyHub_(force) {
       AdmKeyHubState.cloudReady = true;
       AdmKeyHubState.lastErr = '';
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.23 (hãy chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.24 (hãy chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub từ GAS: ' + String((e && e.message) || e);

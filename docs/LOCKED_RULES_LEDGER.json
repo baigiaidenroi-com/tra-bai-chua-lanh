@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.23 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.24 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.23\""
+            "\"clientVersion\": \"v3.24\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.23'"
+            "clientVersion: 'v3.24'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.23'"
+            "CLIENT_VERSION: 'v3.24'"
           ]
         },
         {
@@ -1061,6 +1061,36 @@
       ],
       "forbidden": [
         "User-Agent"
+      ]
+    },
+    {
+      "id": "R-032",
+      "category": "AQ_403_FIX_V324",
+      "title": "Khoa dinh tuyen du 3 cong AI_STUDIO -> VERTEX_V1 -> VERTEX_V1B1 + cache bestGw cho Key AQ. (het 403 gia tren 10D, 09 va key_hub_probe.py)",
+      "added_in": "v3.24",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10D_Cloud_KeyHub_Probe.gs",
+          "contains": [
+            "['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1']",
+            "gatewayOrderFor_",
+            "r.bestGw = cellMap[r.id].gateway",
+            "kd !== 'GROQ' && !studioDisc.length"
+          ]
+        },
+        {
+          "file": "backend/09_Penalty_And_VisionAI.gs",
+          "contains": [
+            "['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1']"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_probe.py",
+          "contains": [
+            "return [\"AI_STUDIO\", \"VERTEX_V1\", \"VERTEX_V1B1\"]"
+          ]
+        }
       ]
     }
   ]

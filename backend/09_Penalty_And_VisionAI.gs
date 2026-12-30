@@ -231,7 +231,7 @@ var PenaltyAiS16 = (function () {
       });
     }
 
-    var gateways = isAq ? ['VERTEX_V1', 'VERTEX_V1B1', 'AI_STUDIO'] : ['AI_STUDIO', 'VERTEX_V1'];
+    var gateways = isAq ? ['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1'] : ['AI_STUDIO', 'VERTEX_V1'];
     var routes = [], seen = {};
     var addRoute = function (gw, m) { var k = gw + '|' + m; if (gw && m && !seen[k]) { seen[k] = true; routes.push({ gw: gw, m: m }); } };
     if (cachedRoute && cachedRoute.indexOf('|') > -1 && (customModel === 'AUTO' || cachedRoute.split('|')[1] === customModel)) {

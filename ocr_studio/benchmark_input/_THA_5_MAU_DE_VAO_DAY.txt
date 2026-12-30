@@ -1,4 +1,4 @@
-HƯỚNG DẪN TEST 5 MẪU ĐỀ KHÓ NHẤT (S16 OCR STUDIO v3.23)
+HƯỚNG DẪN TEST 5 MẪU ĐỀ KHÓ NHẤT (S16 OCR STUDIO v3.24)
 Thả tối đa 5 mẫu đề vào thư mục này:
 1. Đề Word (.docx) có gạch chân Phát âm / Tìm lỗi sai -> kiểm tra giữ 100% <u>...</u>.
 2. Đề PDF 2 cột điện tử -> kiểm tra đọc đúng cột trái trước, cột phải sau.

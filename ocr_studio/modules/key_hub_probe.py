@@ -44,9 +44,9 @@ RPD_HINTS = ("perday", "per_day", "daily", "requestsperday", "rpd", "quota excee
 
 
 def gateways_for_key(api_key: str) -> list[str]:
-    """AQ. keys prioritize Vertex AI Express (v1 -> v1beta1 -> AI Studio); AIza keys prioritize AI Studio."""
+    """Try AI Studio first (covers AI Studio AQ. & AIza in 1 call), then Vertex Express v1 -> v1beta1."""
     if detect_key_kind(api_key) == "AQ_VERTEX":
-        return ["VERTEX_V1", "VERTEX_V1B1", "AI_STUDIO"]
+        return ["AI_STUDIO", "VERTEX_V1", "VERTEX_V1B1"]
     return ["AI_STUDIO", "VERTEX_V1"]
 
 
@@ -176,7 +176,7 @@ def call_gemini_rest(
         else:
             payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
 
-    gws = [gateway_override] if gateway_override in GATEWAY_BASES else (["VERTEX_V1", "VERTEX_V1B1"] if (is_probe and detect_key_kind(api_key) == "AQ_VERTEX") else gateways_for_key(api_key))
+    gws = [gateway_override] if gateway_override in GATEWAY_BASES else gateways_for_key(api_key)
     last_res: dict[str, Any] = {"ok": False, "status": "ERR", "badge": "ERR", "code": 0, "gateway": "", "text": "", "error": ""}
 
     for gw in gws:

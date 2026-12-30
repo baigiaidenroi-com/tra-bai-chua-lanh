@@ -57,7 +57,7 @@ def run_tests() -> int:
           and detect_key_kind(k_aiza) == "AIZA_STUDIO"
           and mask_key(k_aq).startswith("AQ.Ab8...") and mask_key(k_aq).endswith("7890"))
     check("KH-02: AQ. routes VERTEX_V1 -> VERTEX_V1B1 -> AI_STUDIO; AIza routes AI_STUDIO -> VERTEX_V1",
-          gateways_for_key(k_aq) == ["VERTEX_V1", "VERTEX_V1B1", "AI_STUDIO"]
+          gateways_for_key(k_aq) == ["AI_STUDIO", "VERTEX_V1", "VERTEX_V1B1"]
           and gateways_for_key(k_aiza) == ["AI_STUDIO", "VERTEX_V1"])
 
     # 2. HTTP classification: 200 / 503 / 429 RPM / 429 RPD / 403 / 404
