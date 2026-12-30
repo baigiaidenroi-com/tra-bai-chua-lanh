@@ -52,7 +52,8 @@ var S16Gateway = (function () {
         if (lpFleet.status === 'MAINTENANCE' && !admin) return { status: 'maintenance', message: 'Hệ thống đang bảo trì.' };
         return s16ApiLivePulse_(grade, lpFleet, p);
       }
-      var ts10AdminCmd = (mode === 'ts10Action' && /^(getAdminRadar|getIngestStatus|pushIngestJob|syncTs10Manifest|syncKeyHubSummary|khGetState|khImport|khUpdate|khDelete|khSyncModels|khProbeLive|khTestRotation|khClearCooldown)$/.test(String(p.cmd || p.action)));
+      var khCloudCmd = (mode === 'ts10Action' && /^(getKeyHubState|khImportKeys|khUpdateKey|khDeleteKey|khSaveTaskPolicy|khProbeColumn|khSyncModels|khTestRotation|khClearCooldown)$/.test(String(p.cmd || p.action)));
+      var ts10AdminCmd = khCloudCmd || (mode === 'ts10Action' && /^(getAdminRadar|getIngestStatus|pushIngestJob|syncTs10Manifest|syncKeyHubSummary)$/.test(String(p.cmd || p.action)));
       if (adminModes.indexOf(mode) >= 0 || ts10AdminCmd || ((mode === 'betaAction' || mode === 'telemetryAction') && !/^(submitBugReport|ingestBatch)$/.test(String(p.cmd || p.action)))) {
         if (!admin) return { status: 'error', authRequired: true, message: 'C\u1ea7n \u0111\u0103ng nh\u1eadp qu\u1ea3n tr\u1ecb.' };
       } else if (publicReads.indexOf(mode) < 0 && mode !== 'loginSync' && mode !== 'loginFast') S16Security.requireStudent(grade, p);
@@ -89,7 +90,7 @@ var S16Gateway = (function () {
         communityAction: ['getRainQuestion'],
         betaAction: ['listBugReports','listCheckpoints','getBetaCoverage'],
         telemetryAction: ['getLatestDigest','getDigestText'],
-        studentPenaltyAction: ['getTasks'], bossTetAction: ['getTreasuryLogs','getTreasury'], ts10Action: ['getState','getAdminRadar','getIngestStatus','khGetState','khProbeLive','khSyncModels','khTestRotation','khClearCooldown'], petAction: ['getState','getShowcase']
+        studentPenaltyAction: ['getTasks'], bossTetAction: ['getTreasuryLogs','getTreasury'], ts10Action: ['getState','getAdminRadar','getIngestStatus','getKeyHubState'], petAction: ['getState','getShowcase']
       };
       var reading = ['getLogsPage','getBank','getPvpState','heartbeat','livePulse'].indexOf(mode) >= 0 || !!(readCommands[mode] && readCommands[mode].indexOf(cmd) >= 0);
       var exclusive = /^(restoreCheckpoint|hk2CleanSlate|migrateGradeAutoAZ|mirrorRealToSandbox|organizeWorkspace|organizeSingleGrade|seedTestPair|seedDemoPenalty|clearDemoPenalty|beautifyVocabBank|importOldL1Errors)$/.test(cmd);
@@ -133,7 +134,7 @@ var S16Gateway = (function () {
         return (reading && !/^(deployAction|simAction|communityAction)$/.test(mode)) || mode === 'runPhase1SmokeTest' ? s16RouteGet_(mode, p) : s16RoutePost_(p);
       }
       var sbAdminMaint = (grade === 'SANDBOX' && admin && mode === 'adminAction' && /^(prepDualDemo|setFleetStatus|resolveStaleAudits)$/.test(cmd));
-      if (!reading && !sbAdminMaint && (journalModes.indexOf(mode) >= 0 || (adminModes.indexOf(mode) >= 0 && !exclusive && mode !== 'vaultAction') || (mode === 'betaAction' && /^(submitBugReport|reviewBugReport|toggleBetaItem)$/.test(cmd)))) {
+      if (!reading && !sbAdminMaint && !khCloudCmd && (journalModes.indexOf(mode) >= 0 || (adminModes.indexOf(mode) >= 0 && !exclusive && mode !== 'vaultAction') || (mode === 'betaAction' && /^(submitBugReport|reviewBugReport|toggleBetaItem)$/.test(cmd)))) {
         if (mode === 'studyAction' && /^submit(Flashcard|Test|Revenge|GhostCheck)$/.test(cmd)) {
           var normalized;
           return S16Operations.run(grade, p, function () {
@@ -142,7 +143,7 @@ var S16Gateway = (function () {
         }
         return S16Operations.run(grade, p, invoke, null, checkCurrent);
       }
-      return reading ? invoke() : CoreHub.withGradeLock(grade, invoke);
+      return (reading || khCloudCmd) ? invoke() : CoreHub.withGradeLock(grade, invoke);
     } catch (err) { return { status: 'error', message: CoreHub.scrubSecrets(String(err && err.message || err)) }; }
   }
   function dispatch(method, p) {

@@ -1,62 +1,66 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.22 — ADMIN TAB 7.5: CLOUD AI KEY HUB
-// MO TA: Quan ly dan key AQ. · AIza · GROQ (gsk_) kem Gmail TRUC TIEP TREN
-//        CLOUD GAS (KHONG CAN CHAY .BAT!), Soi LIVE song song qua fetchAll,
-//        hien thi Bang Phan Cong Viec & tuy chon noi Cau Noi PC khi OCR sach day.
+// FILE: js_admin_ts10_keyhub.js | S16 v3.22 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// MO TA: 1. Chay 100% TRUC TIEP TRONG T11 (PC & Mobile 24/7 — KHONG CAN .BAT!).
+//        2. Nhap 1 lan nho mai tren Cloud Drive Vault (0% lo key ra HTML/Sheet).
+//        3. Soi That LIVE tung cot Model song song (0 timeout 35s, 0 tu ban RPM).
+//        4. Bang Phan Cong Viec 5 Cong Doan (Groq ganh Text/JSON, Gemini ganh Vision)
+//           + tuy chon noi PC OCR (127.0.0.1:8765) khi quet PDF >50 trang.
 // =========================================================================
 
 var AdmKeyHubState = {
   pcUrl: 'http://127.0.0.1:8765',
-  pcConnected: false,
+  pcOnline: false,
+  pcOcr: null,
+  cloudReady: false,
   busy: false,
+  probeProg: null,
   view: 'matrix',
   vault: null,
-  pcOcr: null,
   diagMsg: '',
   lastErr: ''
 };
 
 async function khFetchPc_(path, method, bodyObj) {
-  var ctrl = new AbortController(), tid = setTimeout(function () { ctrl.abort(); }, method === 'POST' ? 90000 : 2500);
+  var ctrl = new AbortController(), tid = setTimeout(function () { ctrl.abort(); }, method === 'POST' ? 20000 : 1800);
   try {
     var opt = { method: method || 'GET', headers: { 'Accept': 'application/json' }, cache: 'no-store', signal: ctrl.signal };
-    if (bodyObj !== undefined) {
-      opt.headers['Content-Type'] = 'application/json';
-      opt.body = JSON.stringify(bodyObj);
-    }
+    if (bodyObj !== undefined) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(bodyObj); }
     var r = await fetch(AdmKeyHubState.pcUrl + path, opt);
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return await r.json();
   } finally { clearTimeout(tid); }
 }
 
-async function loadAdminKeyHub_(force) {
-  if (!force && AdmKeyHubState.vault) return;
+async function checkPcBridgeQuiet_() {
   try {
-    var rCloud = await ApiClient.get('ts10Action', { cmd: 'khGetState' }, 25000);
-    if (rCloud && rCloud.status === 'ok' && rCloud.vault) {
-      AdmKeyHubState.vault = rCloud.vault;
+    var d = await khFetchPc_('/api/state', 'GET');
+    if (d && d.status === 'ok') { AdmKeyHubState.pcOnline = true; AdmKeyHubState.pcOcr = d.ocr || null; return; }
+  } catch (e) {}
+  AdmKeyHubState.pcOnline = false;
+}
+
+async function loadAdminKeyHub_(force) {
+  if (!force && AdmKeyHubState.cloudReady && AdmKeyHubState.vault) return;
+  try {
+    var res = await ApiClient.get('ts10Action', { cmd: 'getKeyHubState' }, 20000);
+    if (res && res.status === 'ok' && res.vault) {
+      AdmKeyHubState.vault = res.vault;
+      AdmKeyHubState.cloudReady = true;
       AdmKeyHubState.lastErr = '';
-    } else if (rCloud && rCloud.message) {
-      AdmKeyHubState.lastErr = String(rCloud.message);
+    } else {
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.22 (hãy chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
     }
   } catch (e) {
-    AdmKeyHubState.lastErr = String((e && e.message) || 'Chưa tải được Cloud Key Hub từ GAS.');
+    AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub từ GAS: ' + String((e && e.message) || e);
   }
-  try {
-    var rPc = await khFetchPc_('/api/state', 'GET');
-    if (rPc && rPc.status === 'ok') {
-      AdmKeyHubState.pcConnected = true;
-      AdmKeyHubState.pcOcr = rPc.ocr || null;
-    } else { AdmKeyHubState.pcConnected = false; }
-  } catch (ePc) { AdmKeyHubState.pcConnected = false; }
+  await checkPcBridgeQuiet_();
   if (AppState.screen === 'admin' && AdminState.tab === 'ts10') renderCurrentScreen();
 }
 
 function khBadgeHtml_(c) {
   if (!c || !c.status) return '<span class="pill" style="background:#f1f5f9;color:#64748b;">—</span>';
   var st = c.status;
-  var tip = (c.gateway ? c.gateway + ' · ' : '') + (c.model ? c.model + ' · ' : '') + (c.ms ? c.ms + 'ms · ' : '') + (c.message || 'OK');
+  var tip = (c.gateway ? c.gateway + ' · ' : '') + (c.model ? c.model + ' · ' : '') + (c.code ? ('HTTP ' + c.code + ' · ') : '') + (c.ms ? c.ms + 'ms · ' : '') + (c.message || 'OK');
   var style = 'background:#f1f5f9;color:#475569;', lbl = '❌ ' + (c.badge || st);
   if (st === 'OK') { style = 'background:#dcfce7;color:#15803d;'; lbl = '🟢 200'; }
   else if (st === 'RPM') { style = 'background:#fef9c3;color:#a16207;'; lbl = '🟡 RPM'; }
@@ -65,160 +69,215 @@ function khBadgeHtml_(c) {
   return '<button type="button" class="pill" style="' + style + 'border:1px solid #cbd5e1;cursor:pointer;" data-act="admKhShowDiag" data-msg="' + escapeHtml(tip) + '" title="' + escapeHtml(tip) + '">' + escapeHtml(lbl) + '</button>';
 }
 
-function renderAdmKhRoutingPlanHtml_(v) {
-  var gCnt = v.groq_enabled || 0, mCnt = v.gemini_enabled || 0;
-  return '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;">' +
-    '<div style="font-weight:900;font-size:13px;color:#14532d;margin-bottom:6px;">🧠 BẢNG PHÂN CÔNG VIỆC TỐI ƯU THEO TỪNG BỂ KEY (TIẾT KIỆM 70–100% TOKEN GEMINI)</div>' +
-    '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Khâu / Nghiệp Vụ S16</th><th>Bể Key Gánh Chính</th><th>Dự Phòng</th><th>Lý Do Tối Ưu</th></tr></thead><tbody>' +
-    '<tr><td style="text-align:left;"><b>1. Bóc .docx (giữ &lt;u&gt;), PDF text 2 cột, OpenCV ảnh, Xuất Word, Nạp TS10</b></td><td><span class="pill" style="background:#e2e8f0;color:#0f172a;">💻 Cục Bộ (0 Token)</span></td><td>—</td><td style="text-align:left;">Chính xác 100%, không tốn 1 xu quota AI nào.</td></tr>' +
-    '<tr><td style="text-align:left;"><b>2. Ép khuôn JSON Ngân hàng Đề (Tầng 4) &amp; Vá 5 Cổng IPA/Quote (Tầng 4C)</b></td><td><span class="pill" style="background:#dcfce7;color:#14532d;">⚡ GROQ gsk_ (' + gCnt + ' key)</span></td><td>Gemini Lite → Regex</td><td style="text-align:left;">Groq sống khỏe 200, siêu nhanh (~500 tok/s) → tiết kiệm 100% token Gemini cho xử lý chữ!</td></tr>' +
-    '<tr><td style="text-align:left;"><b>3. Vision OCR ảnh scan mờ, 2 cột, bảng, gạch chân (Tầng 3) &amp; Chấm viết phạt HS</b></td><td><span class="pill" style="background:#ede9fe;color:#5b21b6;">👁️ GEMINI AQ. (' + mCnt + ' key)</span></td><td>Groq Vision → RapidOCR</td><td style="text-align:left;">Dành trọn hạn mức Gemini cho thị giác khó; tự cấp thẳng cho module Chấm Viết Phạt 09_Penalty.</td></tr>' +
-    '</tbody></table></div></div>';
+function khKindLabel_(kind) {
+  if (kind === 'GROQ') return 'GROQ · gsk_';
+  if (kind === 'AQ_VERTEX') return 'AQ · VERTEX';
+  if (kind === 'AIZA_STUDIO') return 'AIza · STUDIO';
+  return 'KHÁC';
 }
 
 function renderAdmTs10KeyHubHtml_() {
-  var v = AdmKeyHubState.vault || { models: [], keys: [] };
+  var v = AdmKeyHubState.vault || { models: [], keys: [], tasks: [] };
   var dis = AdmKeyHubState.busy ? ' disabled' : '';
-  var pcDis = (!AdmKeyHubState.pcConnected || AdmKeyHubState.busy) ? ' disabled' : '';
+  var cloudTag = AdmKeyHubState.cloudReady
+    ? '<span class="pill" style="background:#16a34a;color:#fff;">☁️ CLOUD GAS 24/7 (NHẬP 1 LẦN NHỚ MÃI · 0 CẦN .BAT)</span>'
+    : '<span class="pill" style="background:#dc2626;color:#fff;">⚠️ CHƯA NỐI CLOUD GAS</span>';
+  var pcTag = AdmKeyHubState.pcOnline
+    ? '<span class="pill" style="background:#2563eb;color:#fff;">💻 PC OCR: ĐÃ NỐI</span>'
+    : '<span class="pill" style="background:#334155;color:#cbd5e1;">💻 PC OCR: TÙY CHỌN (PDF &gt;50tr)</span>';
 
   var headCard = '<div class="neo-card" style="background:#0f172a;color:#fff;border-color:#000;">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
       '<div><b style="font-size:14px;color:#facc15;">🔑 S16 CLOUD AI KEY HUB PRO — CHẠY THẲNG TRONG T11 (KHÔNG CẦN .BAT!)</b>' +
-      '<div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
-        '<span class="pill" style="background:#16a34a;color:#fff;">☁️ CLOUD GAS 24/7 (NHẬP 1 LẦN NHỚ MÃI)</span>' +
-        '<span class="pill" style="background:' + (AdmKeyHubState.pcConnected ? '#2563eb;color:#fff;' : '#334155;color:#cbd5e1;') + '">' + (AdmKeyHubState.pcConnected ? '💻 PC OCR: ĐÃ NỐI' : '💻 PC OCR: CHƯA BẬT (TÙY CHỌN)') + '</span>' +
-        '<span style="font-size:11.5px;color:#cbd5e1;">Tổng: <b>' + (v.total_keys || 0) + '</b> key (Gemini: <b>' + (v.gemini_enabled || 0) + '</b> · Groq: <b>' + (v.groq_enabled || 0) + '</b>)</span>' +
-      '</div></div>' +
+      '<div style="margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' + cloudTag + pcTag +
+      '<span style="font-size:11.5px;color:#e2e8f0;">Tổng: <b>' + (v.total_keys || 0) + '</b> key (Gemini: <b>' + (v.gemini_enabled || 0) + '</b> · Groq: <b>' + (v.groq_enabled || 0) + '</b>)</span></div></div>' +
       '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
         '<button class="btn btn-sm" style="background:#6d28d9;color:#fff;" data-act="admKhProbe"' + dis + '>⚡ SOI THẬT LIVE</button>' +
         '<button class="btn btn-sm btn-blue" data-act="admKhSyncModels"' + dis + '>🔄 ĐỒNG BỘ MODEL</button>' +
         '<button class="btn btn-sm btn-green" data-act="admKhTestRot"' + dis + '>🧪 TEST XOAY VÒNG</button>' +
         '<button class="btn btn-sm btn-yellow" data-act="admKhClearCd"' + dis + '>🧹 XẢ COOLDOWN</button>' +
-        '<button class="btn btn-sm" style="background:#fff;color:#0f172a;" data-act="admKhReload">🔄 LÀM MỚI</button>' +
+        '<button class="btn btn-sm" style="background:#fff;color:#0f172a;" data-act="admKhReload"' + dis + '>🔄 LÀM MỚI</button>' +
       '</div></div></div>';
 
-  var errBar = AdmKeyHubState.lastErr
-    ? '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;font-size:12px;font-weight:800;">⚠️ ' + escapeHtml(AdmKeyHubState.lastErr) + '</div>'
-    : '';
+  var errBox = AdmKeyHubState.lastErr
+    ? '<div class="neo-card" style="background:#fef2f2;border-color:#dc2626;color:#991b1b;font-size:12px;font-weight:800;">⚠️ ' + escapeHtml(AdmKeyHubState.lastErr) + '</div>' : '';
+
+  var progBox = '';
+  if (AdmKeyHubState.probeProg) {
+    var pp = AdmKeyHubState.probeProg, pct = Math.min(100, Math.round((pp.cur * 100) / Math.max(1, pp.total)));
+    progBox = '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;">' +
+      '<div style="font-size:12px;font-weight:900;color:#1e3a8a;">⏳ Đang soi LIVE cột ' + pp.cur + '/' + pp.total + ': <b>' + escapeHtml(pp.label) + '</b> (song song toàn dàn key — 0 tự bắn 429 RPM · 0 timeout)...</div>' +
+      '<div style="height:10px;background:#dbeafe;border:1.5px solid #1e3a8a;border-radius:6px;overflow:hidden;margin-top:5px;"><div style="height:100%;width:' + pct + '%;background:#2563eb;"></div></div></div>';
+  }
 
   var subBar = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
-    '<button class="btn btn-sm ' + (AdmKeyHubState.view === 'matrix' ? 'btn-yellow' : 'btn-dark') + '" data-act="admKhView" data-val="matrix">📊 1. Ma Trận LIVE (Key × Model)</button>' +
-    '<button class="btn btn-sm ' + (AdmKeyHubState.view === 'manage' ? 'btn-yellow' : 'btn-dark') + '" data-act="admKhView" data-val="manage">⚙️ 2. Quản Lý &amp; Dán Key (' + (v.total_keys || 0) + ')</button>' +
-    '<button class="btn btn-sm ' + (AdmKeyHubState.view === 'plan' ? 'btn-yellow' : 'btn-dark') + '" data-act="admKhView" data-val="plan">🧠 3. Phân Công Việc &amp; OCR PC</button></div>';
+    '<button class="btn btn-sm ' + (AdmKeyHubState.view === 'matrix' ? 'btn-yellow' : 'btn-dark') + '" data-act="admKhView" data-val="matrix">📊 1. MA TRẬN LIVE (KEY × MODEL)</button>' +
+    '<button class="btn btn-sm ' + (AdmKeyHubState.view === 'manage' ? 'btn-yellow' : 'btn-dark') + '" data-act="admKhView" data-val="manage">⚙️ 2. QUẢN LÝ &amp; DÁN KEY (' + (v.total_keys || 0) + ')</button>' +
+    '<button class="btn btn-sm ' + (AdmKeyHubState.view === 'tasks' ? 'btn-yellow' : 'btn-dark') + '" data-act="admKhView" data-val="tasks">🧭 3. PHÂN CÔNG VIỆC &amp; OCR PC</button></div>';
 
   if (AdmKeyHubState.view === 'manage') {
     var mRows = (v.keys || []).map(function (k) {
-      var kTag = k.kind === 'GROQ' ? '⚡ GROQ' : (k.kind === 'AQ_VERTEX' ? 'AQ (' + escapeHtml(k.gateway || 'AUTO') + ')' : 'AIza');
-      return '<tr><td style="text-align:left;"><b>#' + k.index + ' ' + escapeHtml(k.email) + '</b></td>' +
-        '<td><span class="pill" style="background:' + (k.kind === 'GROQ' ? '#dcfce7;color:#14532d;' : '#ede9fe;color:#5b21b6;') + '">' + kTag + '</span> <code>' + escapeHtml(k.masked_key) + '</code></td>' +
-        '<td>' + (k.uses || 0) + '</td>' +
+      var pillBg = k.kind === 'GROQ' ? '#d1fae5;color:#065f46;' : (k.kind === 'AQ_VERTEX' ? '#ede9fe;color:#5b21b6;' : '#dbeafe;color:#1e40af;');
+      return '<tr><td style="text-align:left;"><b>#' + k.index + ' ' + escapeHtml(k.email) + '</b>' + (k.note ? ('<br><small style="color:#64748b;">' + escapeHtml(k.note) + '</small>') : '') + '</td>' +
+        '<td><span class="pill" style="background:' + pillBg + '">' + khKindLabel_(k.kind) + '</span> <code>' + escapeHtml(k.masked_key) + '</code></td>' +
+        '<td><b>' + (k.uses || 0) + '</b></td>' +
         '<td><button class="btn btn-sm ' + (k.enabled ? 'btn-green' : '') + '" data-act="admKhToggle" data-id="' + escapeHtml(k.id || '') + '" data-en="' + (k.enabled ? '0' : '1') + '"' + dis + '>' + (k.enabled ? 'ĐANG BẬT' : 'ĐÃ TẮT') + '</button></td>' +
         '<td><button class="btn btn-sm btn-red" data-act="admKhDel" data-id="' + escapeHtml(k.id || '') + '"' + dis + '>XÓA</button></td></tr>';
-    }).join('') || '<tr><td colspan="5">Chưa có key nào trên Cloud Drive — dán dàn Gmail + Key ở ô trên 1 lần để nhớ mãi!</td></tr>';
+    }).join('') || '<tr><td colspan="5">Chưa có key nào trên Cloud — dán dàn Gmail + Key ở ô trên để lưu vĩnh viễn!</td></tr>';
 
-    return headCard + errBar + subBar +
-      '<div class="neo-card" style="background:#f8fafc;">' +
-        '<div style="font-weight:900;font-size:13px;margin-bottom:6px;">📋 DÁN HÀNG LOẠT GMAIL + KEY (AQ. · AIza · GROQ gsk_ · JSON VAM PRO) — LƯU VĨNH VIỄN TRÊN CLOUD DRIVE!</div>' +
-        '<textarea id="admKhBulkTxt" class="inp" style="height:96px;font-family:monospace;font-size:12px;" placeholder="nguyenbinhtam001@gmail.com | AQ.Ab8...&#10;vucogsang57@gmail.com | gsk_..."></textarea>' +
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">' +
-          '<button class="btn btn-sm btn-blue" data-act="admKhImport"' + dis + '>☁️ NHẬP &amp; LƯU VĨNH VIỄN LÊN CLOUD</button>' +
-        '</div></div>' +
-      '<div class="neo-card"><div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th># &amp; Gmail</th><th>Loại / Cổng &amp; Key (Che)</th><th>Lượt</th><th>Trạng Thái</th><th>Xóa</th></tr></thead><tbody>' + mRows + '</tbody></table></div></div>';
+    var formHtml = '<div class="grid-2">' +
+      '<div class="neo-card" style="background:#f8fafc;margin-bottom:8px;">' +
+        '<div style="font-weight:900;font-size:13px;margin-bottom:6px;">➕ THÊM 1 KEY KÈM GMAIL (LƯU VĨNH VIỄN CLOUD)</div>' +
+        '<input id="admKhOneEmail" class="inp" style="padding:6px;font-size:12px;margin-bottom:5px;" placeholder="Gmail quản lý: vd nguyenbinhtam001@gmail.com">' +
+        '<input id="admKhOneKey" class="inp" style="padding:6px;font-size:12px;font-family:monospace;margin-bottom:5px;" placeholder="Key AQ.Ab8... hoặc AIza... hoặc Groq gsk_...">' +
+        '<input id="admKhOneNote" class="inp" style="padding:6px;font-size:12px;margin-bottom:7px;" placeholder="Ghi chú (tùy chọn)...">' +
+        '<button class="btn btn-sm btn-dark" data-act="admKhAddOne"' + dis + '>💾 LƯU 1 KEY LÊN CLOUD</button></div>' +
+      '<div class="neo-card" style="background:#f8fafc;margin-bottom:8px;">' +
+        '<div style="font-weight:900;font-size:13px;margin-bottom:6px;">📋 DÁN HÀNG LOẠT (GMAIL | KEY HOẶC JSON VAM PRO)</div>' +
+        '<textarea id="admKhBulkTxt" class="inp" style="height:86px;font-family:monospace;font-size:11.5px;margin-bottom:7px;" placeholder="nguyenbinhtam001@gmail.com | AQ.Ab8...&#10;vucogsang57@gmail.com | gsk_..."></textarea>' +
+        '<button class="btn btn-sm btn-blue" data-act="admKhImport"' + dis + '>📥 NHẬP HÀNG LOẠT LÊN CLOUD (NHỚ MÃI)</button></div></div>' +
+      '<div class="neo-card"><div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th># &amp; Tài khoản Gmail</th><th>Loại &amp; Key (Che)</th><th>Lượt</th><th>Trạng Thái</th><th>Xóa</th></tr></thead><tbody>' + mRows + '</tbody></table></div></div>';
+    return headCard + errBox + progBox + subBar + formHtml;
   }
 
-  if (AdmKeyHubState.view === 'plan') {
-    var oc = AdmKeyHubState.pcOcr || {};
-    var pcBox = '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;">' +
-      '<div style="font-weight:900;font-size:13px;color:#1e3a8a;margin-bottom:6px;">💻 CẦU NỐI PC CỤC BỘ (CHỈ CẦN KHI QUÉT SÁCH SCAN DÀY >50 TRANG BẰNG OPENCV + RAPIDOCR)</div>' +
-      '<div style="font-size:12px;margin-bottom:8px;">Trạng thái PC: <b>' + (AdmKeyHubState.pcConnected ? '🟢 Đã nối 127.0.0.1:8765' : '⚪ Chưa bật (không ảnh hưởng quản lý key Cloud)') + '</b>' +
-      (AdmKeyHubState.pcConnected ? (' · Đề trong benchmark_input/: <b>' + (oc.input_count || 0) + '</b> · RapidOCR: <b>' + escapeHtml(oc.rapidocr_status || '—') + '</b>') : '') + '</div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
-        '<button class="btn btn-sm btn-blue" data-act="admKhRunOcr" data-mode="hybrid"' + (pcDis || (oc.running ? ' disabled' : '')) + '>⚡ CHẠY OCR HYBRID TRÊN PC</button>' +
-        '<button class="btn btn-sm btn-dark" data-act="admKhRunOcr" data-mode="offline"' + (pcDis || (oc.running ? ' disabled' : '')) + '>💻 OFFLINE CPU</button>' +
-        '<button class="btn btn-sm btn-yellow" data-act="admKhRunOcr" data-mode="benchmark"' + (pcDis || (oc.running ? ' disabled' : '')) + '>🧪 BENCHMARK 5 MẪU</button>' +
-        '<button class="btn btn-sm btn-green" data-act="admKhOpenDir" data-which="input"' + pcDis + '>📂 MỞ BENCHMARK_INPUT</button>' +
-        '<button class="btn btn-sm" data-act="admKhOpenDir" data-which="output"' + pcDis + '>📂 MỞ OUTPUT</button>' +
+  if (AdmKeyHubState.view === 'tasks') {
+    var mode = v.routing_mode || 'SAVE_GEMINI_GROQ_FIRST';
+    var tRows = (v.tasks || []).map(function (t) {
+      var pBg = t.primary === 'GROQ' ? '#d1fae5;color:#065f46;' : '#ede9fe;color:#5b21b6;';
+      return '<tr><td style="text-align:left;"><b>' + escapeHtml(t.name) + '</b><br><small style="color:#475569;">' + escapeHtml(t.note) + '</small></td>' +
+        '<td><span class="pill" style="background:' + pBg + 'font-weight:900;">' + escapeHtml(t.primary) + '</span></td>' +
+        '<td style="text-align:left;font-size:11.5px;"><code>' + escapeHtml((t.primaryModels || []).join(' → ')) + '</code></td>' +
+        '<td style="text-align:left;font-size:11.5px;">' + escapeHtml(t.fallback || '') + '</td></tr>';
+    }).join('');
+
+    var modeBar = '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;">' +
+      '<div style="font-weight:900;font-size:13px;color:#14532d;margin-bottom:6px;">🧭 CHẾ ĐỘ PHÂN CÔNG AI TOÀN HỆ THỐNG S16 (CHỐNG CHÁY QUOTA GEMINI)</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+        '<button class="btn btn-sm ' + (mode === 'SAVE_GEMINI_GROQ_FIRST' ? 'btn-green' : '') + '" data-act="admKhSetMode" data-mode="SAVE_GEMINI_GROQ_FIRST"' + dis + '>⚡ TIẾT KIỆM GEMINI TỐI ĐA (GROQ GÁNH TEXT/JSON)</button>' +
+        '<button class="btn btn-sm ' + (mode === 'BALANCED' ? 'btn-blue' : '') + '" data-act="admKhSetMode" data-mode="BALANCED"' + dis + '>⚖️ CÂN BẰNG</button>' +
+        '<button class="btn btn-sm ' + (mode === 'GEMINI_PRIORITY' ? 'btn-yellow' : '') + '" data-act="admKhSetMode" data-mode="GEMINI_PRIORITY"' + dis + '>🎯 ƯU TIÊN GEMINI</button>' +
       '</div>' +
-      (oc.log ? ('<pre style="background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;max-height:200px;overflow:auto;font-size:11.5px;white-space:pre-wrap;margin:0;">' + escapeHtml(oc.log) + '</pre>') : '') + '</div>';
-    return headCard + errBar + subBar + renderAdmKhRoutingPlanHtml_(v) + pcBox;
+      '<div style="font-size:11.5px;color:#334155;">Groq Model tự dò sống: <code>' + escapeHtml((v.groq_live_models || []).slice(0, 4).join(', ') || 'Bấm [⚡ SOI THẬT LIVE] để tự dò') + '</code> · Dàn key Cloud tự động cấp thẳng cho <b>Chấm Viết Phạt AI Vision</b> (09_Penalty_And_VisionAI).</div></div>';
+
+    var oc = AdmKeyHubState.pcOcr || {}, pcDis = (!AdmKeyHubState.pcOnline || oc.running) ? ' disabled' : '';
+    var pcCard = '<div class="neo-card" style="background:#f8fafc;">' +
+      '<div style="font-weight:900;font-size:13px;margin-bottom:5px;">💻 CẦU NỐI OCR PC (TÙY CHỌN — CHỈ CẦN KHI QUÉT SÁCH PDF &gt;50 TRANG HOẶC XUẤT WORD TIẾT KIỆM MỰC)</div>' +
+      '<div style="font-size:12px;color:#475569;margin-bottom:7px;">Trạng thái PC: <b>' + (AdmKeyHubState.pcOnline ? ('🟢 Đã nối 127.0.0.1:8765 · ' + (oc.input_count || 0) + ' tệp chờ') : '⚪ Chưa bật (không ảnh hưởng quản lý & soi LIVE trên Cloud)') + '</b></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+        '<button class="btn btn-sm btn-blue" data-act="admKhRunOcr" data-mode="hybrid"' + pcDis + '>⚡ CHẠY OCR HYBRID PC</button>' +
+        '<button class="btn btn-sm btn-dark" data-act="admKhRunOcr" data-mode="offline"' + pcDis + '>💻 OFFLINE CPU</button>' +
+        '<button class="btn btn-sm btn-yellow" data-act="admKhRunOcr" data-mode="benchmark"' + pcDis + '>🧪 BENCHMARK 5 MẪU</button>' +
+        '<button class="btn btn-sm" data-act="admKhOpenDir" data-which="input"' + (AdmKeyHubState.pcOnline ? '' : ' disabled') + '>📂 MỞ BENCHMARK_INPUT</button>' +
+        '<button class="btn btn-sm" data-act="admKhOpenDir" data-which="output"' + (AdmKeyHubState.pcOnline ? '' : ' disabled') + '>📂 MỞ OUTPUT</button>' +
+      '</div>' +
+      (oc.log ? ('<pre style="background:#0f172a;color:#e2e8f0;padding:8px;border-radius:8px;max-height:160px;overflow:auto;font-size:11px;white-space:pre-wrap;margin:0;">' + escapeHtml(oc.log) + '</pre>') : '') + '</div>';
+
+    return headCard + errBox + progBox + subBar + modeBar +
+      '<div class="neo-card"><div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Công Đoạn Trong S16</th><th>Nhánh Chính</th><th>Thứ Tự Model</th><th>Dự Phòng Tự Động</th></tr></thead><tbody>' + tRows + '</tbody></table></div></div>' + pcCard;
   }
 
-  var gPill = (v.groq_enabled || 0) > 0
-    ? '<span class="pill" style="background:' + ((v.groq_alive || 0) > 0 ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#991b1b;') + '">' + ((v.groq_alive || 0) > 0 ? '🟢 ' : '🔴 ') + '⚡ GROQ (' + (v.groq_alive || 0) + '/' + (v.groq_enabled || 0) + ')</span>'
-    : '';
+  // Default: Matrix Live View
+  var gPill = '<span class="pill" style="background:' + ((v.groq_alive || 0) > 0 ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#991b1b;') + '">' + ((v.groq_alive || 0) > 0 ? '🟢 ' : '🔴 ') + '⚡ GROQ (' + (v.groq_alive || 0) + '/' + (v.groq_enabled || 0) + ')</span>';
   var mPills = (v.models || []).map(function (m) {
     return '<span class="pill" style="background:' + ((m.alive || 0) > 0 ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#991b1b;') + '">' + ((m.alive || 0) > 0 ? '🟢 ' : '🔴 ') + escapeHtml(m.label) + ' (' + (m.alive || 0) + '/' + (m.total || 0) + ')</span>';
   }).join(' ');
   var diagBox = AdmKeyHubState.diagMsg
-    ? '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:12px;font-weight:800;color:#92400e;">🔍 Chi tiết ô vừa bấm: ' + escapeHtml(AdmKeyHubState.diagMsg) + '</div>'
-    : '';
+    ? '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:12px;font-weight:800;color:#92400e;">🔍 Chi tiết thật: ' + escapeHtml(AdmKeyHubState.diagMsg) + '</div>' : '';
+
   var cols = (v.models || []).map(function (m) { return '<th>' + escapeHtml(m.label) + '<br><small>' + escapeHtml(m.tier || '') + '</small></th>'; }).join('');
   var rows = (v.keys || []).map(function (k) {
     var isG = k.kind === 'GROQ';
-    var kLbl = isG ? 'GROQ' : (k.kind === 'AQ_VERTEX' ? ('AQ · ' + (k.gateway || 'AI_STUDIO')) : 'AI STUDIO');
     var cells = isG
       ? (v.models || []).map(function (m, i) { return i === 0 ? ('<td>' + khBadgeHtml_((k.probe || {}).GROQ) + '</td>') : '<td style="color:#94a3b8;font-size:11px;">N/A</td>'; }).join('')
       : (v.models || []).map(function (m) { return '<td>' + khBadgeHtml_((k.probe || {})[m.id]) + '</td>'; }).join('');
-    return '<tr><td style="text-align:left;"><b>#' + k.index + ' ' + escapeHtml(k.email) + '</b><br><small style="font-family:monospace;">' + escapeHtml(kLbl) + ' · ' + escapeHtml(k.masked_key) + ' · ' + (k.uses || 0) + ' lượt</small></td>' + cells +
+    var op = k.enabled ? '' : ' style="opacity:.48;"';
+    return '<tr' + op + '><td style="text-align:left;"><b>#' + k.index + ' ' + escapeHtml(k.email) + '</b><br><small style="font-family:monospace;color:#475569;">' + khKindLabel_(k.kind) + ' · ' + escapeHtml(k.masked_key) + ' · ' + (k.uses || 0) + ' lượt</small></td>' + cells +
       '<td><span class="pill" style="background:' + ((k.alive_count || 0) > 0 ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#991b1b;') + '">' + (k.alive_count || 0) + '/' + (k.total_models || 1) + '</span></td></tr>';
-  }).join('') || '<tr><td colspan="9">Chưa có key nào trên Cloud — bấm tab [⚙️ 2. Quản Lý &amp; Dán Key] để dán 1 lần dùng mãi không cần .bat!</td></tr>';
+  }).join('') || '<tr><td colspan="9">Chưa có key nào — chuyển sang mục [⚙️ 2. QUẢN LÝ &amp; DÁN KEY] để nhập 1 lần nhớ mãi!</td></tr>';
 
-  return headCard + errBar + subBar + diagBox +
+  return headCard + errBox + progBox + subBar + diagBox +
     '<div class="neo-card"><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">' + gPill + ' ' + mPills + '</div>' +
-    '<div style="font-size:11px;color:#475569;margin-bottom:6px;">Bấm vào bất kỳ ô trạng thái nào để xem lý do thật · Lần soi gần nhất: <b>' + escapeHtml(v.last_probe_at || 'Chưa soi') + '</b></div>' +
+    '<div style="font-size:11.5px;color:#475569;margin-bottom:6px;">Bấm vào bất kỳ ô trạng thái nào để xem lý do thật · Lần soi gần nhất: <b>' + escapeHtml(v.last_probe_at || 'Chưa soi') + '</b></div>' +
     '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Key &amp; Gmail</th>' + cols + '<th>Sống</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
 }
 
+async function runProgressiveCloudProbe_() {
+  var v = AdmKeyHubState.vault || { models: [], keys: [] };
+  if (!(v.keys || []).length) { AppUI.toast('Chưa có key nào! Hãy dán dàn key ở mục [2. QUẢN LÝ & DÁN KEY] trước.'); return; }
+  var queue = [];
+  if ((v.groq_enabled || 0) > 0) queue.push({ id: 'GROQ', label: '⚡ GROQ (tự dò /models)' });
+  if ((v.gemini_enabled || 0) > 0) {
+    (v.models || []).forEach(function (m) { queue.push({ id: m.id, label: m.label + ' (' + m.id + ')' }); });
+  }
+  AdmKeyHubState.busy = true; AdmKeyHubState.diagMsg = '';
+  try {
+    for (var i = 0; i < queue.length; i++) {
+      AdmKeyHubState.probeProg = { cur: i + 1, total: queue.length, label: queue[i].label };
+      renderCurrentScreen();
+      var r = await ApiClient.post({ mode: 'ts10Action', cmd: 'khProbeColumn', modelId: queue[i].id }, 30000);
+      if (r && r.status === 'ok' && r.vault) AdmKeyHubState.vault = r.vault;
+      else if (r && r.message) AdmKeyHubState.diagMsg = 'Cột ' + queue[i].label + ': ' + r.message;
+      renderCurrentScreen();
+      if (i + 1 < queue.length) await new Promise(function (rs) { setTimeout(rs, 350); });
+    }
+    AppUI.toast('✅ Đã soi xong LIVE toàn bộ ' + queue.length + ' cột trên Cloud GAS!');
+  } catch (e) {
+    AppUI.toast('Lỗi soi LIVE: ' + e.message);
+  } finally {
+    AdmKeyHubState.busy = false; AdmKeyHubState.probeProg = null; renderCurrentScreen();
+  }
+}
+
 async function handleAdminKeyHubClick_(act, el) {
-  if (act === 'admKhReload') { await loadAdminKeyHub_(true); AppUI.toast('☁️ Đã đồng bộ mới nhất từ Cloud AI Key Hub!'); return true; }
+  if (act === 'admKhReload') { await loadAdminKeyHub_(true); AppUI.toast('🔄 Đã làm mới Cloud AI Key Hub!'); return true; }
   if (act === 'admKhView') { AdmKeyHubState.view = el.getAttribute('data-val') || 'matrix'; renderCurrentScreen(); return true; }
   if (act === 'admKhShowDiag') { AdmKeyHubState.diagMsg = el.getAttribute('data-msg') || ''; renderCurrentScreen(); return true; }
-  if (act === 'admKhImport') {
-    var raw = String((document.getElementById('admKhBulkTxt') || {}).value || '').trim();
-    if (!raw) { AppUI.toast('Hãy dán danh sách Gmail + Key AQ./AIza/GROQ trước!'); return true; }
+  if (act === 'admKhProbe') { await runProgressiveCloudProbe_(); return true; }
+  if (act === 'admKhAddOne' || act === 'admKhImport') {
+    var pay = { mode: 'ts10Action', cmd: 'khImportKeys' };
+    if (act === 'admKhAddOne') {
+      pay.email = String((document.getElementById('admKhOneEmail') || {}).value || '').trim();
+      pay.singleKey = String((document.getElementById('admKhOneKey') || {}).value || '').trim();
+      pay.note = String((document.getElementById('admKhOneNote') || {}).value || '').trim();
+      if (!pay.singleKey) { AppUI.toast('Vui lòng dán API Key (AQ. / AIza / gsk_)!'); return true; }
+    } else {
+      pay.rawText = String((document.getElementById('admKhBulkTxt') || {}).value || '').trim();
+      if (!pay.rawText) { AppUI.toast('Vui lòng dán danh sách Gmail + Key!'); return true; }
+    }
     AdmKeyHubState.busy = true; renderCurrentScreen();
     try {
-      var r = await ApiClient.post({ mode: 'ts10Action', cmd: 'khImport', raw_text: raw }, 30000);
-      if (r && r.status === 'ok') {
-        AdmKeyHubState.vault = r.vault; AdmKeyHubState.view = 'matrix';
-        if (AdmKeyHubState.pcConnected) { khFetchPc_('/api/keys/import', 'POST', { raw_text: raw }).catch(function () {}); }
-        AppUI.toast('☁️ Đã lưu vĩnh viễn trên Cloud: +' + r.added + ' mới, cập nhật ' + r.updated + ' (Tổng ' + r.total + ')!');
-      } else { AppUI.toast('Lỗi lưu key: ' + ((r && r.message) || 'Không rõ')); }
+      var ri = await ApiClient.post(pay, 25000);
+      if (ri && ri.status === 'ok') {
+        AdmKeyHubState.vault = ri.vault; AdmKeyHubState.cloudReady = true; AdmKeyHubState.view = 'matrix';
+        AppUI.toast('✅ Đã lưu vĩnh viễn lên Cloud Drive: +' + ri.added + ' mới, cập nhật ' + ri.updated + ' (Tổng ' + ri.total + ')!');
+      } else { AppUI.toast('Lỗi lưu key: ' + ((ri && ri.message) || 'Không rõ')); }
     } catch (e) { AppUI.toast('Lỗi kết nối GAS: ' + e.message); }
     finally { AdmKeyHubState.busy = false; renderCurrentScreen(); }
     return true;
   }
-  if (act === 'admKhToggle' || act === 'admKhDel') {
+  if (act === 'admKhToggle' || act === 'admKhDel' || act === 'admKhSetMode' || act === 'admKhSyncModels' || act === 'admKhTestRot' || act === 'admKhClearCd') {
     AdmKeyHubState.busy = true; renderCurrentScreen();
     try {
-      var p = act === 'admKhDel'
-        ? { mode: 'ts10Action', cmd: 'khDelete', id: el.getAttribute('data-id') }
-        : { mode: 'ts10Action', cmd: 'khUpdate', id: el.getAttribute('data-id'), enabled: el.getAttribute('data-en') === '1' };
-      var rU = await ApiClient.post(p, 25000);
-      if (rU && rU.status === 'ok' && rU.vault) AdmKeyHubState.vault = rU.vault;
-      AppUI.toast(act === 'admKhDel' ? 'Đã xóa key khỏi Cloud!' : 'Đã cập nhật trạng thái key!');
-    } catch (e) { AppUI.toast('Lỗi cập nhật: ' + e.message); }
-    finally { AdmKeyHubState.busy = false; renderCurrentScreen(); }
-    return true;
-  }
-  if (act === 'admKhProbe' || act === 'admKhSyncModels' || act === 'admKhTestRot' || act === 'admKhClearCd') {
-    AdmKeyHubState.busy = true; renderCurrentScreen();
-    try {
-      var cMap = { admKhProbe: 'khProbeLive', admKhSyncModels: 'khSyncModels', admKhTestRot: 'khTestRotation', admKhClearCd: 'khClearCooldown' };
-      var r2 = await ApiClient.get('ts10Action', { cmd: cMap[act] }, 95000);
+      var body = { mode: 'ts10Action' };
+      if (act === 'admKhToggle') { body.cmd = 'khUpdateKey'; body.id = el.getAttribute('data-id'); body.enabled = el.getAttribute('data-en') === '1'; }
+      else if (act === 'admKhDel') { body.cmd = 'khDeleteKey'; body.id = el.getAttribute('data-id'); }
+      else if (act === 'admKhSetMode') { body.cmd = 'khSaveTaskPolicy'; body.routingMode = el.getAttribute('data-mode'); }
+      else if (act === 'admKhSyncModels') { body.cmd = 'khSyncModels'; }
+      else if (act === 'admKhTestRot') { body.cmd = 'khTestRotation'; }
+      else { body.cmd = 'khClearCooldown'; }
+      var r2 = await ApiClient.post(body, 28000);
       if (r2 && r2.vault) AdmKeyHubState.vault = r2.vault;
-      if (act === 'admKhTestRot') AppUI.toast(r2 && r2.ok ? ('✅ LIVE: ' + r2.email + ' (' + r2.gateway + ' · ' + r2.model + ' · ' + r2.ms + 'ms)') : ('❌ ' + ((r2 && r2.message) || 'Thất bại')));
-      else if (act === 'admKhProbe') AppUI.toast('✅ Soi LIVE Cloud xong ' + ((r2 && r2.probed_keys) || 0) + ' key (' + ((r2 && r2.probed_cells) || 0) + ' ô) — 0 cần .bat!');
-      else if (act === 'admKhSyncModels') AppUI.toast('🔄 Đồng bộ xong: phát hiện ' + ((r2 && r2.discovered) || 0) + ' model Gemini & ' + ((r2 && r2.groqDiscovered) || 0) + ' model Groq!');
-      else AppUI.toast('🧹 Đã xả cooldown ' + ((r2 && r2.cleared) || 0) + ' ô!');
-    } catch (e) { AppUI.toast('Lỗi Cloud Key Hub: ' + e.message); }
+      if (r2 && r2.status === 'ok') {
+        if (act === 'admKhTestRot') AppUI.toast('✅ LIVE: ' + r2.email + ' (' + r2.gateway + ' · ' + r2.model + ' · ' + r2.ms + 'ms)');
+        else if (act === 'admKhSyncModels') AppUI.toast('🔄 Đồng bộ xong! Groq: ' + (r2.groqModels || []).slice(0, 2).join(', ') + ' | Gemini +' + (r2.addedGeminiModels || 0));
+        else if (act === 'admKhClearCd') AppUI.toast('🧹 Đã xả cooldown ' + r2.cleared + ' ô trên Cloud!');
+        else AppUI.toast('✅ Đã cập nhật Cloud AI Key Hub!');
+      } else { AppUI.toast('❌ ' + ((r2 && r2.message) || 'Thao tác thất bại')); }
+    } catch (e) { AppUI.toast('Lỗi GAS: ' + e.message); }
     finally { AdmKeyHubState.busy = false; renderCurrentScreen(); }
     return true;
   }
-  if (act === 'admKhOpenDir') { await khFetchPc_('/api/open_folder', 'POST', { which: el.getAttribute('data-which') || 'input' }); return true; }
-  if (act === 'admKhRunOcr') {
-    var r4 = await khFetchPc_('/api/ocr/run', 'POST', { mode: el.getAttribute('data-mode') || 'hybrid' });
-    AppUI.toast(r4.message || 'Đã bắt đầu chạy OCR trên PC!'); await loadAdminKeyHub_(true); return true;
-  }
+  if (act === 'admKhOpenDir') { try { await khFetchPc_('/api/open_folder', 'POST', { which: el.getAttribute('data-which') || 'input' }); } catch (e) {} return true; }
+  if (act === 'admKhRunOcr') { try { var ro = await khFetchPc_('/api/ocr/run', 'POST', { mode: el.getAttribute('data-mode') || 'hybrid' }); AppUI.toast(ro.message || 'Đã chạy OCR PC!'); await checkPcBridgeQuiet_(); renderCurrentScreen(); } catch (e) { AppUI.toast('Chưa bật Cầu Nối PC!'); } return true; }
   return false;
 }

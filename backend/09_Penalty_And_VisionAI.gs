@@ -9,7 +9,7 @@ var PenaltyAiS16 = (function () {
   var PROP_GEMINI_ROUTE = 'S16_GEMINI_BEST_ROUTE';
 
   function getApiKey() { return String(PropertiesService.getScriptProperties().getProperty(PROP_GEMINI_KEY) || '').trim(); }
-  function getPool_() { var p = (typeof SecretVaultS16 !== 'undefined' && SecretVaultS16.getAiKeyPool) ? SecretVaultS16.getAiKeyPool() : []; var c = (typeof S16KeyHubCloud !== 'undefined' && S16KeyHubCloud.getLiveGeminiKeys) ? S16KeyHubCloud.getLiveGeminiKeys() : []; c.forEach(function (x) { if (x && p.indexOf(x) === -1) p.push(x); }); var k = getApiKey(); if (k && p.indexOf(k) === -1) p.unshift(k); return p; }
+  function getPool_() { var p = (typeof CloudKeyHubStoreS16 !== 'undefined' && CloudKeyHubStoreS16.getGeminiKeyPool) ? CloudKeyHubStoreS16.getGeminiKeyPool().slice() : []; var vp = (typeof SecretVaultS16 !== 'undefined' && SecretVaultS16.getAiKeyPool) ? SecretVaultS16.getAiKeyPool() : []; vp.forEach(function (x) { if (x && p.indexOf(x) === -1) p.push(x); }); var k = getApiKey(); if (k && p.indexOf(k) === -1) p.unshift(k); return p; }
   function hasGeminiKey() { return getPool_().length > 0; }
   function cleanRawKey_(raw) {
     var k = String(raw || '').trim().replace(/^["'`\s]+|["'`\s]+$/g, '');
@@ -231,7 +231,7 @@ var PenaltyAiS16 = (function () {
       });
     }
 
-    var gateways = isAq ? ['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1'] : ['AI_STUDIO', 'VERTEX_V1'];
+    var gateways = isAq ? ['VERTEX_V1', 'VERTEX_V1B1', 'AI_STUDIO'] : ['AI_STUDIO', 'VERTEX_V1'];
     var routes = [], seen = {};
     var addRoute = function (gw, m) { var k = gw + '|' + m; if (gw && m && !seen[k]) { seen[k] = true; routes.push({ gw: gw, m: m }); } };
     if (cachedRoute && cachedRoute.indexOf('|') > -1 && (customModel === 'AUTO' || cachedRoute.split('|')[1] === customModel)) {

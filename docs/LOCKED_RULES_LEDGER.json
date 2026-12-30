@@ -913,8 +913,8 @@
           "contains": [
             "allow_thought_fallback",
             "max_output_tokens=64",
-            "discover_gemini_gateway",
-            "time.sleep(0.45)"
+            "def _probe_one_key(",
+            "time.sleep(0.35)"
           ]
         },
         {
@@ -940,7 +940,7 @@
             "renderAdmTs10KeyHubHtml_",
             "handleAdminKeyHubClick_",
             "127.0.0.1:8765",
-            "khProbeLive"
+            "khProbeColumn"
           ]
         },
         {
@@ -983,46 +983,42 @@
     {
       "id": "R-029",
       "category": "CLOUD_KEYHUB_V322",
-      "title": "Khoa Cloud AI Key Hub chay thang trong Web Admin T11 qua GAS Drive (10C_AI_Key_Hub_Cloud.gs, 0 can .bat, noi 09_Penalty_And_VisionAI)",
+      "title": "Khoa Cloud AI Key Hub 24/7 tren GAS (10C Vault Drive 0 lo key + 10D soi song song tung cot fetchAll 0 timeout 0 tu ban RPM + tu cap key cho 09_Penalty_And_VisionAI)",
       "added_in": "v3.22",
       "type": "file_contains",
       "checks": [
         {
-          "file": "backend/10C_AI_Key_Hub_Cloud.gs",
+          "file": "backend/10C_Cloud_KeyHub_Store.gs",
           "contains": [
-            "S16_AI_KEY_VAULT_PRIVATE.json",
-            "discoverGatewaysAndModels_",
-            "fetchAllSafe_",
-            "getLiveGeminiKeys"
+            "S16_CLOUD_KEY_HUB_VAULT.json",
+            "AQ_VERTEX",
+            "AIZA_STUDIO",
+            "GROQ",
+            "getPoolForTask",
+            "getGeminiKeyPool"
           ]
         },
         {
-          "file": "backend/10_TS10_Exam_Engine.gs",
+          "file": "backend/10D_Cloud_KeyHub_Probe.gs",
           "contains": [
-            "S16KeyHubCloud.getState",
-            "S16KeyHubCloud.probeLive",
-            "S16KeyHubCloud.importKeys"
-          ]
-        },
-        {
-          "file": "backend/00C_Audit_Gateway.gs",
-          "contains": [
-            "khGetState|khImport|khUpdate|khDelete|khSyncModels|khProbeLive|khTestRotation|khClearCooldown"
+            "UrlFetchApp.fetchAll",
+            "discoverGroqLiveModels_",
+            "probeColumn",
+            "VERTEX_V1",
+            "maxOutputTokens: 64"
           ]
         },
         {
           "file": "backend/09_Penalty_And_VisionAI.gs",
           "contains": [
-            "S16KeyHubCloud.getLiveGeminiKeys"
+            "CloudKeyHubStoreS16.getGeminiKeyPool"
           ]
         },
         {
-          "file": "frontend/js_admin_ts10_keyhub.js",
+          "file": "backend/00C_Audit_Gateway.gs",
           "contains": [
-            "renderAdmKhRoutingPlanHtml_",
-            "khGetState",
-            "khImport",
-            "khProbeLive"
+            "var khCloudCmd =",
+            "'getKeyHubState'"
           ]
         }
       ]
@@ -1030,28 +1026,26 @@
     {
       "id": "R-030",
       "category": "CLOUD_KEYHUB_V322",
-      "title": "Khoa fix loi 401 gia cho key AQ. (luon giu cong AI_STUDIO uu tien + tu do GET /v1beta/models truoc khi soi song)",
+      "title": "Khoa giao dien T11 Cloud AI Key Hub (0 can .bat, soi tung cot co Progress Bar, hien dung nhan AQ · VERTEX va bang Phan Cong Viec 5 cong doan)",
       "added_in": "v3.22",
       "type": "file_contains",
       "checks": [
         {
-          "file": "ocr_studio/modules/key_hub_probe.py",
+          "file": "frontend/js_admin_ts10_keyhub.js",
           "contains": [
-            "AI_STUDIO_LIST_URL",
-            "return [\"AI_STUDIO\", \"VERTEX_V1\", \"VERTEX_V1B1\"]"
-          ]
-        },
-        {
-          "file": "backend/09_Penalty_And_VisionAI.gs",
-          "contains": [
-            "var gateways = isAq ? ['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1'] : ['AI_STUDIO', 'VERTEX_V1'];"
+            "CLOUD GAS 24/7",
+            "runProgressiveCloudProbe_",
+            "AQ · VERTEX",
+            "khImportKeys",
+            "khSaveTaskPolicy"
           ]
         },
         {
           "file": "tests/integration_runtime.cjs",
           "contains": [
             "CloudKeyHub: student blocked",
-            "S16KeyHubCloud.getLiveGeminiKeys"
+            "khImportKeys",
+            "getKeyHubState"
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "clientVersion": "v3.22",
   "buildId": "BLD-20261230-S16-v3.22",
   "auditProtocol": 2,
-  "updatedAtVN": "2026-12-30 16:40:00 +07:00",
+  "updatedAtVN": "2026-12-30 21:20:00 +07:00",
   "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
   "policies": {
     "T11_passwordless": true,
@@ -58,7 +58,7 @@
     "v319_ai_key_hub_pro_web_ui_aq_vertex_gmail_live_matrix": true,
     "v320_groq_gsk_stage4_first_token_saver_and_vision_backup": true,
     "v321_fix_groq_404_gemini_empty_rpm_and_admin_tab75_keyhub": true,
-    "v322_cloud_gas_keyhub_no_bat_and_aq_aistudio_gateway_fix": true
+    "v322_cloud_gas_247_keyhub_progressive_column_probe_task_router": true
   },
   "versionPolicy": {
     "format": "vMAJOR.MINOR (2 chu so phan nho)",
