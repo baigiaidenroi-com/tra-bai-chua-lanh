@@ -2286,6 +2286,73 @@ body.lite-mode .tbb-pot-stage .pot-art-img, body.lite-mode .tbb-fire-halo { anim
 }
 
 /* =========================================================================
+   v3.06 GD3: TS10 FULL-SCREEN PRACTICE OVERLAY (100VW, LARGE CRISP TEXT,
+   PROMINENT ← QUAY LẠI BUTTON & ZERO DUPLICATE SUBMIT BUTTONS)
+   ========================================================================= */
+
+.ts10-hub-topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 10px;
+}
+.ts10-back-btn {
+  background: #1E293B !important; color: #FFFFFF !important;
+  border: 2px solid #0F172A !important; font-weight: 900 !important;
+  padding: 6px 13px !important; white-space: nowrap;
+}
+.ts10-back-btn:hover { background: #0F172A !important; color: #FEF08A !important; }
+.ts10-early-sub {
+  background: #FFFFFF !important; color: #15803D !important;
+  border: 1.5px solid #86EFAC !important; font-weight: 800 !important;
+}
+
+/* TRUE 100VW FULL-SCREEN WORKSPACE FOR TS10 PRACTICE & RESULT */
+body.ts10-fullscreen .app-shell {
+  max-width: 100vw !important; width: 100% !important;
+  padding: 0 !important; margin: 0 !important;
+}
+body.ts10-fullscreen .ts10-fs-frame {
+  max-width: 100% !important; width: 100% !important; min-height: 100dvh !important;
+  border-radius: 0 !important; border: none !important; box-shadow: none !important; margin: 0 !important;
+}
+body.ts10-fullscreen .ts10-fs-body {
+  padding: 10px 20px 26px 20px !important; min-height: 100dvh;
+}
+body.ts10-fullscreen .ts10-fs-bar {
+  background: #FFFFFF; border: 1.5px solid var(--ds-border-strong); border-radius: 12px;
+  padding: 8px 12px !important; margin-bottom: 10px !important;
+  box-shadow: 0 2px 8px rgba(20, 18, 16, 0.06);
+}
+body.ts10-fullscreen .ts10-read-split {
+  display: grid !important; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+  gap: 16px !important; align-items: start !important;
+}
+body.ts10-fullscreen .ts10-play-shell {
+  grid-template-columns: minmax(0, 1fr) 264px !important; gap: 16px !important;
+}
+body.ts10-fullscreen .ts10-q-col.s16-read-cap { max-width: 100% !important; }
+body.ts10-fullscreen .ts10-pass-text {
+  font-size: clamp(16px, 1.25vw, 18.5px) !important; line-height: 1.78 !important;
+}
+body.ts10-fullscreen .ts10-prompt-txt {
+  font-size: clamp(16.5px, 1.35vw, 19.5px) !important; line-height: 1.55 !important;
+}
+body.ts10-fullscreen .ts10-opt-btn {
+  font-size: clamp(15.5px, 1.2vw, 17.5px) !important; padding: 11px 14px !important;
+}
+body.ts10-fullscreen .ts10-para-pair { font-size: 15.5px !important; }
+
+@media (max-width: 900px) {
+  body.ts10-fullscreen .ts10-read-split { grid-template-columns: 1fr !important; gap: 10px !important; }
+  body.ts10-fullscreen .ts10-play-shell { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 640px) {
+  body.ts10-fullscreen .ts10-fs-body { padding: 7px 8px 20px 8px !important; }
+  .ts10-mob-back-btn.ts10-back-btn { padding: 5px 9px !important; font-size: 12px !important; width: auto !important; }
+  body.ts10-fullscreen .ts10-pass-text { font-size: 15.5px !important; }
+  body.ts10-fullscreen .ts10-prompt-txt { font-size: 16.5px !important; }
+}
+
+/* =========================================================================
    FILE: css_v3_pet_sanctuary.css | S16 v3.03
    TRUE RGBA CIRCULAR MEDALLION PORTRAITS (ZERO SEAMS, ZERO BLEED),
    3+2 MOBILE 5-LEVEL SHOWCASE, FULL UNTRUNCATED NAMES & CLEAN MODAL FLEX
@@ -2507,6 +2574,191 @@ body.lite-mode .tbb-pot-stage .pot-art-img, body.lite-mode .tbb-fire-halo { anim
   .login-submit-row.login-one-row #s16BtnLogin { font-size: 13.5px !important; padding: 0 11px !important; }
 }
 
+/* =========================================================================
+   v3.04 PHASE 1: FIX FROZEN TICKER, DEAD COUPLET HÁI LỘC, 2/3:1/3 TREASURY
+   + GIANT LV5 POT, COMPACT SETTINGS MODAL & URGENT TICKING COUNTDOWN
+   ========================================================================= */
+
+@keyframes s16TkRun { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+.ticker-flash-inner { animation: s16TkRun 22s linear infinite !important; }
+body.lite-mode .ticker-flash-inner { animation: none !important; padding-left: 0 !important; }
+
+.pc-couplet-col .couplet-hailoc-btn {
+  pointer-events: auto !important; cursor: pointer !important;
+  margin: 6px 0 8px 0 !important; padding: 6px 7px !important;
+  width: 92% !important; font-size: 11px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), 0 0 0 1.5px #FEF08A !important;
+}
+.pc-couplet-col .pc-couplet-en { padding: 4px 0 2px 0 !important; }
+.pc-couplet-col .pc-couplet-vn {
+  margin-top: 2px !important; padding: 5px 4px !important;
+  background: rgba(15, 10, 10, 0.56) !important; font-size: 10px !important; line-height: 1.3 !important;
+}
+.mob-hl-btn { flex-shrink: 0; padding: 5px 8px !important; font-size: 11px !important; white-space: nowrap; }
+
+.tbb-lotto-pair { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important; gap: 12px !important; }
+.tbb-wallet-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: linear-gradient(90deg, #ECFDF5 0%, #D1FAE5 100%);
+  border: 1.5px solid #10B981; border-radius: 11px; padding: 6px 11px; margin-bottom: 9px;
+}
+.tbb-wallet-lbl { font-size: 12px; font-weight: 900; color: #065F46; letter-spacing: 0.3px; }
+.tbb-wallet-num {
+  font-family: var(--font-cond); font-size: 25px; font-weight: 900; color: #047857;
+  line-height: 1; font-variant-numeric: tabular-nums;
+}
+.tbb-wallet-unit { font-size: 12px; font-weight: 900; color: #065F46; }
+.tbb-pool-giant {
+  color: #B91C1C !important; font-size: clamp(32px, 4.8vw, 42px) !important;
+  line-height: 1.02 !important; letter-spacing: -0.5px !important;
+  text-shadow: 0 2px 0 rgba(250, 204, 21, 0.45);
+}
+
+.tbb-pot-stage.lv4 { width: 144px !important; height: 144px !important; padding: 0 !important; }
+.tbb-pot-stage.lv4 .pot-art-img { width: 138px !important; height: 138px !important; }
+.tbb-pot-stage.lv5 { width: 162px !important; height: 162px !important; padding: 0 !important; }
+.tbb-pot-stage.lv5 .pot-art-img { width: 158px !important; height: 158px !important; }
+.tbb-pot-stage.lv5 .tbb-fire-halo { inset: -8px !important; }
+
+.tc-hero-col { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 4px 0 8px 0; }
+.tc-icon-stage.tc-stage-xl {
+  width: 124px !important; height: 124px !important; border-radius: 50% !important;
+  background: radial-gradient(circle, #DBEAFE 0%, #EFF6FF 70%) !important;
+  border: 2.5px solid #60A5FA !important; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22) !important;
+}
+.tc-stage-xl .tc-big-icon { width: 108px !important; height: 108px !important; object-fit: contain !important; }
+.tc-buy-stack { display: flex; flex-direction: column; gap: 6px; }
+.tc-buy-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+
+.modal-box:has(.set-compact-wrap) { max-width: 520px !important; }
+
+.ts10-cd-box:last-child {
+  background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%) !important;
+  border-color: #FEF08A !important;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+}
+.ts10-cd-box:last-child b { color: #FEF08A !important; }
+@keyframes s16SecUrgent { 0% { transform: scale(1.24); color: #FFFFFF; } 100% { transform: scale(1); } }
+.cd-sec-pop { display: inline-block; animation: s16SecUrgent 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media (max-width: 960px) {
+  .tbb-lotto-pair { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 640px) {
+  .tbb-pot-stage.lv5 { width: 132px !important; height: 132px !important; }
+  .tbb-pot-stage.lv5 .pot-art-img { width: 128px !important; height: 128px !important; }
+  .tc-icon-stage.tc-stage-xl { width: 100px !important; height: 100px !important; }
+  .tc-stage-xl .tc-big-icon { width: 88px !important; height: 88px !important; }
+}
+
+/* =========================================================================
+   v3.05 GD2: 100% LEVEL 5-COL HORIZONTAL STRIP (PC+MOB), HUGE FACE ORBS,
+   HALF-SCREEN FULL-BODY POPUP & BRIGHT LUMINOUS TỨ LINH GRADE MEDALLIONS
+   ========================================================================= */
+
+/* 1. Bright Luminous Ivory Medallion for 4 Tứ Linh Grade Beasts (Crystal Clear on Mobile & Red Selected Btn!) */
+.grade-orb-wrap {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 68px; height: 68px; border-radius: 50%; padding: 4px; box-sizing: border-box;
+  background: radial-gradient(circle at 50% 44%, #FFFFFF 0%, #FFFBEB 66%, #FDE68A 100%);
+  border: 2px solid #E5D4B3; box-shadow: 0 3px 8px rgba(20, 18, 16, 0.16), inset 0 2px 5px rgba(255, 255, 255, 0.9);
+}
+.grade-btn-vltk.btn-red .grade-orb-wrap {
+  border-color: #FEF08A; box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.55), 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+.grade-orb-wrap .grade-beast-ic {
+  width: 100% !important; height: 100% !important; object-fit: contain !important;
+  filter: drop-shadow(0 2px 3px rgba(20, 18, 16, 0.22)) !important;
+}
+
+/* 2. Maximum-Size Face-Centered Orbs (0 padding waste -> Huge Crisp Faces!) */
+.pet-orb-frame, .login-evo-orb, .pet-stg-orb {
+  padding: 0 !important; border-width: 2px !important; box-sizing: border-box !important;
+}
+.pet-orb-frame.is-max, .login-evo-orb.is-max, .pet-stg-orb.is-max {
+  border-width: 2px !important; border-color: #DC2626 !important;
+  box-shadow: 0 0 0 2px #FACC15, 0 4px 14px rgba(220, 38, 38, 0.36) !important;
+}
+.pet-orb-frame img, .login-evo-orb img, .pet-stg-orb img {
+  width: 104% !important; height: 104% !important; object-fit: cover !important;
+}
+
+/* 3. Pixel-Perfect 5-Column Horizontal Alignment (ZERO Up/Down Misalignment on PC & Mobile!) */
+.login-evo-5 {
+  display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 8px !important; align-items: stretch !important;
+}
+.login-evo-card {
+  width: 100%; border: 2px solid #E2D5BE !important; box-sizing: border-box !important;
+  justify-content: space-between !important; cursor: pointer; transition: transform 0.14s ease;
+}
+.login-evo-card:hover { transform: translateY(-2px); border-color: #D97706 !important; }
+.login-evo-card.is-max {
+  border: 2px solid #DC2626 !important;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.65), 0 5px 14px rgba(220, 38, 38, 0.22) !important;
+}
+.login-evo-lv { min-height: 18px; display: flex; align-items: center; justify-content: center; }
+.lv-mob { display: none; }
+
+/* Sanctuary 5-stage horizontal row + clickable Hero zoom hint */
+.pet-stg-strip {
+  display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 7px !important; align-items: stretch !important;
+}
+.pet-stg-btn { border-width: 2px !important; box-sizing: border-box !important; justify-content: space-between !important; }
+.pet-hero-stage { position: relative; cursor: pointer; }
+.pet-zoom-hint {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  background: rgba(20, 18, 16, 0.78); color: #FEF08A; font-size: 10.5px; font-weight: 900;
+  padding: 2px 8px; border-radius: 999px; pointer-events: none;
+}
+
+/* 4. Gorgeous Half-Screen Full-Body 3D Lightbox Popup */
+.modal-box:has(.pet-zoom-wrap) { max-width: 560px !important; }
+.pet-zoom-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 2px 0; }
+.pet-zoom-stage {
+  position: relative; width: 100%; min-height: min(52dvh, 390px);
+  border-radius: 18px; padding: 14px 12px 34px 12px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #FFFDF9 0%, #FAF0DC 62%, #EBD7B4 100%);
+  border: 2.5px solid #D97706; box-shadow: inset 0 2px 14px rgba(255, 255, 255, 0.85);
+}
+.pet-zoom-stage.is-max {
+  background: radial-gradient(circle at 50% 45%, #FFFDF5 0%, #FEF08A 46%, #FCA5A5 100%);
+  border-color: #DC2626; box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.65), 0 0 28px rgba(220, 38, 38, 0.35);
+}
+.pet-zoom-full-img {
+  width: min(76vw, 330px); height: min(46dvh, 330px); object-fit: contain !important;
+  filter: drop-shadow(0 10px 18px rgba(20, 18, 16, 0.28));
+}
+.pet-zoom-badge {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  background: #141210; color: #FEF08A; font-family: var(--font-cond); font-size: 16px; font-weight: 900;
+  padding: 3px 14px; border-radius: 999px; white-space: nowrap;
+}
+.pet-zoom-badge.is-max { background: #DC2626; color: #FFFFFF; }
+.pet-zoom-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.pet-zoom-tab {
+  padding: 8px 4px; border-radius: 10px; border: 1.5px solid #CBD5E1; background: #FFFFFF;
+  font-family: var(--font-cond); font-size: 16px; font-weight: 900; color: #334155; cursor: pointer;
+}
+.pet-zoom-tab.active { background: #1E3A8A; border-color: #1E3A8A; color: #FEF08A; }
+.pet-zoom-tab.is-max.active { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+
+@media (max-width: 640px) {
+  .grade-orb-wrap { width: 52px; height: 52px; padding: 3px; }
+  /* Force 1 SINGLE LEVEL HORIZONTAL ROW of 5 on Mobile — ZERO staggered rows! */
+  .login-evo-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 4px !important; }
+  .login-evo-card.lv-slot-1, .login-evo-card.lv-slot-2, .login-evo-card.lv-slot-3,
+  .login-evo-card.lv-slot-4, .login-evo-card.lv-slot-5 { grid-column: auto !important; padding: 3px 2px !important; gap: 2px !important; border-radius: 10px !important; }
+  .lv-pc { display: none; } .lv-mob { display: inline; font-size: 12px; }
+  .pet-stg-strip { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 4px !important; }
+  .pet-stg-btn.pet-stg-lv1, .pet-stg-btn.pet-stg-lv2, .pet-stg-btn.pet-stg-lv3,
+  .pet-stg-btn.pet-stg-lv4, .pet-stg-btn.pet-stg-lv5 { grid-column: auto !important; padding: 3px 2px !important; }
+  .pet-zoom-stage { min-height: 50dvh; }
+  .pet-zoom-full-img { width: 82vw; height: 42dvh; }
+}
+
 </style>
 </head>
 <body>
@@ -2552,7 +2804,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.03', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.06', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -2690,7 +2942,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.03',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.06',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -2849,8 +3101,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbz8BDZtAMWjzafeHpskglUc5XuDSRiqjXQUu8VxYliQ7J2SUWmsXJl13NsQ_G7YVBsIkw/exec',
   ENV_MODE: 'LIVE',
-  CLIENT_VERSION: 'v3.03',
-  BUILD_ID: 'BLD-20261230-S16-v3.03'
+  CLIENT_VERSION: 'v3.06',
+  BUILD_ID: 'BLD-20261230-S16-v3.06'
 };
 var PETS_S16 = [
   { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
@@ -3709,6 +3961,7 @@ function renderCurrentScreen() {
     document.body.classList.toggle('admin-wide', AppState.screen === 'admin');
   document.body.classList.toggle('dash-wide', AppState.screen === 'dashboard' && !AppState.liteMode);
     document.body.classList.toggle('login-mode', AppState.screen === 'login');
+    document.body.classList.toggle('ts10-fullscreen', AppState.screen === 'ts10' && typeof Ts10State !== 'undefined' && (Ts10State.view === 'play' || Ts10State.view === 'result'));
     if (AppState.screen === 'login') renderLoginScreen(root);
     else if (AppState.screen === 'dashboard') renderDashboardScreen(root);
     else if (AppState.screen === 'arena') renderArenaScreen(root);
@@ -3756,7 +4009,7 @@ function renderLoginScreen(root) {
     { g: '8', t: 'HỎA KÌ LÂN', s: '(LỚP 8)' }, { g: '9', t: 'CHÂN LONG', s: '(LỚP 9)' }
   ];
   var gBtns = royalGrades.map(function (it) {
-    var bIc = typeof s16ArtImg === 'function' ? s16ArtImg('grade_' + it.g, 'grade-beast-ic', it.t, '🐉') : '';
+    var bIc = typeof s16ArtImg === 'function' ? ('<span class="grade-orb-wrap">' + s16ArtImg('v3_grade_' + it.g, 'grade-beast-ic', it.t, '🐉') + '</span>') : '';
     return '<button class="btn grade-btn-vltk ' + (AppState.grade === it.g ? 'btn-red' : '') + '" data-act="pickGrade" data-val="' + it.g + '">' + bIc + '<div class="grade-txt-wrap"><div class="grade-title">' + it.t + '</div><div class="grade-sub">' + it.s + '</div></div></button>';
   }).join('');
   var showSb = S16_CONFIG.ENV_MODE === 'SANDBOX' && (AppState.showSbBtn || /[?&](sb|admin)=1/i.test(window.location.search) || AppState.grade === 'SANDBOX');
@@ -3785,6 +4038,8 @@ function renderLoginScreen(root) {
         '<div class="login-submit-row login-one-row"><input id="s16LoginId" class="inp" placeholder="Mã HS (VD: 91)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
         '<button id="s16BtnLogin" class="btn btn-red" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button></div>' +
       '</div></div>';
+  var lgWarm = AppState.grade || S16Local.getItem('s16_last_grade') || (/[?&]sb=1/i.test(window.location.search) ? 'SANDBOX' : '');
+  if (lgWarm) prewarmGradeInit(lgWarm);
 }
 function openApiUrlModal() {
   var html = '<p style="margin-top:0;font-size:13px;font-weight:700;">Dán đường link Web App (/exec) duy nhất của dự án <b>TRA_BAI_S16_MASTER_BRAIN</b>:</p>' +
@@ -3837,8 +4092,11 @@ async function performLogin() {
       if (typeof enterAdminSuite === 'function') await enterAdminSuite();
       return;
     }
+    try { S16Local.setItem('s16_last_grade', AppState.grade); } catch (eG) {}
+    var selPetObj = (typeof PETS_S16 !== 'undefined') ? PETS_S16.find(function (x) { return x.name === AppState.petName; }) : null;
+    var selPetId = (selPetObj && selPetObj.id) || 1;
     var swr = (typeof S16SwrCache !== 'undefined') ? S16SwrCache.load(AppState.grade, id) : null;
-    if (swr && Number((swr.rules || {}).TU_HUYET_GATE_ON) !== 1 && swr.fleetStatus === 'LIVE') {
+    if (swr && Number((swr.rules || {}).TU_HUYET_GATE_ON) !== 1 && swr.fleetStatus !== 'MAINTENANCE') {
       S16SwrCache.apply(swr, id); AppState._syncingLogin = true;
       IDBStore.get('bank_' + AppState.grade + '_' + AppState.vocabVersion).then(function (cb) { if (cb) { AppState.bank = cb; if (AppState.screen === 'dashboard') renderCurrentScreen(); } });
       AppState.screen = 'dashboard'; renderCurrentScreen();
@@ -3850,9 +4108,9 @@ async function performLogin() {
         if (init && init.status === 'maintenance') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.alert('THÔNG BÁO BẢO TRÌ', init.message); return; }
         if (!init || init.status !== 'ok') init = null;
       }
-      if (init) sync = await ApiClient.get('loginSync', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', fast: '1' }, 35000);
+      if (init) sync = await ApiClient.get('loginSync', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', petId: selPetId, fast: '1' }, 35000);
       else {
-        var bun = await ApiClient.get('loginFast', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '' }, 35000);
+        var bun = await ApiClient.get('loginFast', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', petId: selPetId }, 35000);
         if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
         if (bun && bun.status === 'maintenance') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.alert('THÔNG BÁO BẢO TRÌ', bun.message); return; }
         if (!bun || bun.status !== 'ok') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.toast((bun && bun.message) || 'Đăng nhập thất bại!'); return; }
@@ -4041,6 +4299,7 @@ function renderDashboardScreen(root) {
     '<button id="s16FloatTopBtn" class="float-top-btn" data-act="scrollTop" title="Lên đầu trang">▲</button>';
 
   if (typeof startDashBuffClock_ === 'function') startDashBuffClock_();
+  if (!isPrev && typeof prewarmTs10Cache_ === 'function') prewarmTs10Cache_();
   if (AppState.playGoldFx && !isPrev) {
     AppState.playGoldFx = false;
     setTimeout(function () { animateGoldRoll('s16GoldMain', p.gold, true); }, 60);
@@ -6353,11 +6612,13 @@ function renderTuBaoBonHtml() {
     '<div style="display:flex;gap:5px;"><button id="s16TbbLogBtn" class="btn btn-sm" style="background:#fff;" data-act="openTreasuryLog">📜 SỔ KÊ KHAI LỘC KHỐ</button><button class="btn btn-sm btn-dark" data-act="toggleTbb">' + (collapsed ? 'MỞ RỘNG' : 'THU GỌN') + '</button></div></div>';
   if (collapsed) return '<div class="tbb-card">' + head + '<div style="font-size:14px;font-weight:900;color:#b91c1c;margin-top:4px;">Tổng Hũ Lộc: ' + fmtGold(pool) + 'V · Phong Ấn Kỳ #' + wb.cycle + ': ' + fmtGold(wb.hp) + '/' + fmtGold(wb.maxHp) + '</div></div>';
 
-  return '<div id="s16TbbCard" class="tbb-card tbb-lv-' + tier + fxCls + '" style="position:relative;">' + head +
+  var myGoldNow = (AppState.profile && AppState.profile.gold) || 0;
+  var bongLocStrip = '<div class="tbb-wallet-bar"><div style="display:flex;align-items:center;gap:7px;min-width:0;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_bongloc', 'ev-mini-ic', 'Bổng Lộc', '💰') : '💰') + '<span class="tbb-wallet-lbl">BỔNG LỘC CỦA BẠN</span></div><div style="display:flex;align-items:baseline;gap:6px;"><span id="s16GoldMain" class="tbb-wallet-num">' + fmtGold(myGoldNow) + '</span><span class="tbb-wallet-unit">VÀNG</span></div></div>';
+  return '<div id="s16TbbCard" class="tbb-card tbb-lv-' + tier + fxCls + '" style="position:relative;">' + bongLocStrip + head +
     '<div class="tbb-hero-flex"><div class="tbb-pot-stage lv' + tier + '" data-act="openTbbTierGuide" title="Bấm xem chú thích 5 Cấp Tụ Bảo Bồn" style="cursor:pointer;">' + (tier >= 4 ? '<div class="tbb-fire-halo"></div>' : '') + getTuBaoBonSvg_(tier) + '<span class="tbb-lv-tag">CẤP ' + tier + '/5 ⓘ</span></div>' +
-      '<div style="flex:1;min-width:220px;">' +
+      '<div style="flex:1;min-width:200px;">' +
         '<div style="font-size:11.5px;font-weight:900;color:#92400e;">100% THUẾ 15% PVP/1V1 + 50% PHÍ KHO + 25% THUẾ SỔ ĐEN + 10% CHỢ ĐEN/VIP</div>' +
-        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0;"><span id="s16TbbPoolNum" class="gold-kpi-num" style="color:#991B1B;font-size:clamp(24px,5vw,34px);line-height:1.1;letter-spacing:-0.4px;">' + fmtGold(pool) + ' VÀNG</span>' + deltaBadge + '</div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0;"><span id="s16TbbPoolNum" class="gold-kpi-num tbb-pool-giant">' + fmtGold(pool) + ' VÀNG</span>' + deltaBadge + '</div>' +
         '<div class="tbb-grow-box"><div style="font-size:11px;font-weight:900;color:#9a3412;">✨ ' + growTxt + '</div><div class="tbb-grow-track"><div class="tbb-grow-fill" style="width:' + growPct + '%;"></div></div></div>' +
         '<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900;margin-top:6px;gap:6px;flex-wrap:wrap;"' + (wb.cycleEndMs ? (' data-exp="' + wb.cycleEndMs + '"') : '') + '><span id="s16BossHpTxt">🔥 Phong Ấn Hũ Lộc #' + wb.cycle + ': ' + fmtGold(wb.hp) + '/' + fmtGold(wb.maxHp) + '</span><span style="color:#b91c1c;">Vỡ Ấn chia 75% Hũ' + (wb.myDmg ? (' (Bạn: ' + wb.myPct + '%)') : '') + endNote + '</span></div>' +
         '<div class="boss-hp-track"><div id="s16BossHpFill" class="boss-hp-fill" style="width:' + hpPct + '%;"></div></div>' +
@@ -6372,22 +6633,20 @@ function renderTuBaoBonHtml() {
 function renderDashThienCoCardHtml_() {
   var pv = AppState.pvpState || {}, cost = getRuleNum('LOTTO_COST', 1500), pool = parseInt(pv.lottoPool, 10) || 0;
   var myT = Array.isArray(pv.myTickets) ? pv.myTickets : [], last = pv.lastLottoDraw || null;
-  var myPills = myT.length ? myT.map(function (t) { return '<span class="pill tc-num-pill">#' + escapeHtml(t.number) + '</span>'; }).join(' ') : '<span style="font-size:12.5px;color:#64748b;font-weight:700;">Tuần này bạn chưa chốt số nào</span>';
-  var lastTxt = last ? ('Kỳ trước: <b>#' + escapeHtml(last.winNum) + '</b> (' + fmtGold(last.pool || 0) + 'V)') : 'Quay thưởng định kỳ Chủ Nhật hàng tuần (00–99)';
+  var myPills = myT.length ? myT.map(function (t) { return '<span class="pill tc-num-pill">#' + escapeHtml(t.number) + '</span>'; }).join(' ') : '<span style="font-size:12px;color:#64748b;font-weight:700;">Chưa chốt số tuần này</span>';
+  var lastTxt = last ? ('Kỳ trước: <b>#' + escapeHtml(last.winNum) + '</b> (' + fmtGold(last.pool || 0) + 'V)') : 'Quay thưởng Chủ Nhật (00–99)';
   return '<div class="tbb-card tc-dash-card">' +
-    '<div class="tc-head"><b style="font-size:16px;color:#1e3a8a;">🎫 KIM BẢNG THIÊN CƠ TUẦN (00–99)</b><span class="pill" style="background:#2563eb;color:#fff;">' + fmtGold(cost) + 'V / VÉ</span></div>' +
-    '<div class="tc-hero-row">' +
-      '<div class="tc-icon-stage">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ev_lotto', 'tc-big-icon', 'Kim Bảng Thiên Cơ', '🎫') : '🎫') + '</div>' +
-      '<div style="flex:1;min-width:0;">' +
-        '<div style="font-size:12px;font-weight:800;color:#475569;">QUỸ THƯỞNG THIÊN CƠ TUẦN NÀY</div>' +
-        '<div class="gold-kpi-num tc-pool-num">' + fmtGold(pool) + ' VÀNG</div>' +
-        '<div style="font-size:12.5px;font-weight:700;color:#334155;margin-top:2px;">✦ ' + lastTxt + '</div>' +
-      '</div></div>' +
-    '<div class="tc-my-box"><div style="font-size:12px;font-weight:900;color:#1e3a8a;margin-bottom:4px;">🎟️ SỐ BẠN ĐÃ CHỐT (' + myT.length + ' VÉ):</div><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' + myPills + '</div></div>' +
-    '<div class="tc-buy-row">' +
-      '<input id="s16DashLottoNum" class="inp tc-num-inp" maxlength="2" inputmode="numeric" placeholder="00–99">' +
-      '<button type="button" class="btn btn-sm btn-yellow" data-act="randDashLotto" title="Chọn số may mắn ngẫu nhiên">🎲 NGẪU NHIÊN</button>' +
-      '<button type="button" class="btn btn-sm btn-blue" data-act="buyDashLotto">🎫 CHỐT SỐ (' + fmtGold(cost) + 'V)</button>' +
+    '<div class="tc-head"><b style="font-size:15px;color:#1e3a8a;">🎫 THIÊN CƠ TUẦN</b><span class="pill" style="background:#2563eb;color:#fff;">' + fmtGold(cost) + 'V/VÉ</span></div>' +
+    '<div class="tc-hero-col">' +
+      '<div class="tc-icon-stage tc-stage-xl">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ev_lotto', 'tc-big-icon', 'Kim Bảng Thiên Cơ', '🎫') : '🎫') + '</div>' +
+      '<div style="font-size:11.5px;font-weight:900;color:#475569;margin-top:4px;">QUỸ THƯỞNG THIÊN CƠ</div>' +
+      '<div class="gold-kpi-num tc-pool-num">' + fmtGold(pool) + ' VÀNG</div>' +
+      '<div style="font-size:12px;font-weight:700;color:#334155;">✦ ' + lastTxt + '</div>' +
+    '</div>' +
+    '<div class="tc-my-box"><div style="font-size:11.5px;font-weight:900;color:#1e3a8a;margin-bottom:3px;">🎟️ SỐ ĐÃ CHỐT (' + myT.length + '):</div><div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">' + myPills + '</div></div>' +
+    '<div class="tc-buy-stack">' +
+      '<div class="tc-buy-top"><input id="s16DashLottoNum" class="inp tc-num-inp" maxlength="2" inputmode="numeric" placeholder="00–99"><button type="button" class="btn btn-sm btn-yellow" data-act="randDashLotto" title="Chọn số may mắn">🎲 RANDOM</button></div>' +
+      '<button type="button" class="btn btn-sm btn-blue" style="width:100%;" data-act="buyDashLotto">🎫 CHỐT SỐ (' + fmtGold(cost) + 'V)</button>' +
     '</div></div>';
 }
 
@@ -6462,7 +6721,7 @@ function buildVipTabHtml(gold) {
   var gCpnCost = (gd.nextCost && cpnG) ? Math.round(gd.nextCost * (100 - cpnG.pct) / 100) : 0;
   var guardCard = !isPvV ? ('<div class="neo-card" style="background:linear-gradient(135deg,#eef2ff,#e0f2fe);border-color:#2563eb;margin-top:10px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-      '<div><b style="font-size:14.5px;color:#1e3a8a;">⚔️ LUYỆN LINH VỆ SĨ 5 CẢNH GIỚI — HIỆN TẠI: CẤP ' + gd.lv + ' [' + escapeHtml(gd.name) + ']</b>' +
+      '<div><b style="font-size:14.5px;color:#1e3a8a;">🛡️ BỔ TRỢ CẢNH GIỚI THI L1 (LINH VỆ SĨ CẤP ' + gd.lv + ' · ' + escapeHtml(gd.name) + ')</b>' +
       '<div style="font-size:12px;font-weight:800;color:#334155;margin-top:3px;">Thưởng Thi L1: <b style="color:#15803d;">+' + gd.l1Pct + '%</b> · Lương tuần: <b>' + fmtGold(gd.upkeep) + 'V/tuần</b> (hết tiền tạm nghỉ 0%, không trừ âm ví)' + (gd.resting ? ' <span class="pill" style="background:#dc2626;color:#fff;">ĐANG TẠM NGHỈ</span>' : '') + '</div></div>' +
       '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
         (gd.resting ? '<button class="btn btn-sm btn-green" data-act="payGuardUpkeep">⚡ TRẢ LƯƠNG TUẦN (' + fmtGold(gd.upkeep) + 'V)</button>' : '') +
@@ -6484,7 +6743,7 @@ function buildVipTabHtml(gold) {
         return '<button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-red') + '" style="flex:1;" data-act="buyVip" data-tier="' + t.id + '">' + (curV.active ? '⬆️ NÂNG CẤP' : 'KÍCH HOẠT') + '</button>';
       })() + '</div></div></div>';
   }).join('') + '</div>' +
-    (!isPvV ? '<div class="neo-card pet-sanc-banner" data-act="openPetSanctuary" role="button" style="margin-top:10px;"><div><b style="font-size:15.5px;color:#FEF08A;">🏛️ THÁNH ĐIỆN 24 LINH VỆ SĨ 3D CỔ TRANG (LV1 → LV5)</b><div style="font-size:12.5px;color:#E0F2FE;font-weight:700;margin-top:2px;">Sưu tầm 24 Linh Thú · Tiến hóa 5 cấp siêu bá khí · 7 Bộ Combo Rương &amp; 4 Mốc Vinh Quang!</div></div><button type="button" class="btn btn-sm btn-yellow" data-act="openPetSanctuary">🐉 VÀO THÁNH ĐIỆN</button></div>' : '') + guardCard;
+    (!isPvV ? '<div class="neo-card pet-sanc-banner" data-act="openPetSanctuary" role="button" style="margin-top:10px;"><div><b style="font-size:15.5px;color:#FEF08A;">🏛️ THÁNH ĐIỆN 24 LINH VỆ SĨ 3D CỔ TRANG (LV1 → LV5)</b><div style="font-size:12.5px;color:#E0F2FE;font-weight:700;margin-top:2px;">Sưu tầm 24 Linh Vệ Sĩ · Tiến hóa 5 cấp siêu bá khí · 7 Bộ Combo Rương &amp; 4 Mốc Vinh Quang!</div></div><button type="button" class="btn btn-sm btn-yellow" data-act="openPetSanctuary">🐉 VÀO THÁNH ĐIỆN</button></div>' : '') + guardCard;
 }
 
 function buildPerksTabHtml(gold) {
@@ -6525,7 +6784,10 @@ function renderTetCoupletsSideHtml() {
 function renderTetCoupletMobHtml() {
   if (Number(AppState.rules.TET_EVENT_ON) === 0 || AppState.liteMode) return '';
   var maiM = typeof s16ArtImg === 'function' ? s16ArtImg('mai', 'mob-arch-fl', 'Hoa Mai', '🌼') : '🌼', daoM = typeof s16ArtImg === 'function' ? s16ArtImg('dao', 'mob-arch-fl', 'Hoa Đào', '🌸') : '🌸';
-  return '<div class="tet-mob-arch" aria-hidden="true"><div class="tet-mob-row">' + maiM + '<div class="tet-mob-scrolls"><div class="tet-mob-plaque"><div class="tet-mob-en">STUDY SMART, GET 10/10</div><div class="tet-mob-vn">🌼 Học thông minh · Thi 10!</div></div><div class="tet-mob-plaque"><div class="tet-mob-en">NEW WORDS EVERY DAY</div><div class="tet-mob-vn">🌸 Từ mới mỗi ngày · Top!</div></div></div>' + daoM + '</div></div>';
+  var hlDone = !!(AppState.pvpState && AppState.pvpState.haiLocDoneToday);
+  var hlMob = (AppState.screen === 'dashboard' && !(typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()))
+    ? ('<button type="button" class="btn btn-sm ' + (hlDone ? 'btn-dark' : 'btn-yellow') + ' mob-hl-btn" data-act="startTetHaiLoc">' + (hlDone ? '✓ ĐÃ HÁI LỘC' : '🌸 HÁI LỘC') + '</button>') : '';
+  return '<div class="tet-mob-arch"><div class="tet-mob-row">' + maiM + '<div class="tet-mob-scrolls"><div class="tet-mob-plaque"><div class="tet-mob-en">STUDY SMART, GET 10/10</div><div class="tet-mob-vn">🌼 Học thông minh · Thi 10!</div></div><div class="tet-mob-plaque"><div class="tet-mob-en">NEW WORDS EVERY DAY</div><div class="tet-mob-vn">🌸 Từ mới mỗi ngày · Top!</div></div></div>' + hlMob + daoM + '</div></div>';
 }
 var _dashBuffClockId = null;
 function fmtCountdownFE_(expMs) {
@@ -6537,7 +6799,7 @@ function fmtCountdownFE_(expMs) {
 function startDashBuffClock_() {
   if (_dashBuffClockId) clearInterval(_dashBuffClockId);
   _dashBuffClockId = setInterval(function () {
-    if (AppState.screen !== 'dashboard') { clearInterval(_dashBuffClockId); _dashBuffClockId = null; return; }
+    if (AppState.screen !== 'dashboard' && AppState.screen !== 'ts10') { clearInterval(_dashBuffClockId); _dashBuffClockId = null; return; }
     if (typeof updateWingClockTick_ === 'function') updateWingClockTick_();
     document.querySelectorAll('[data-exp]').forEach(function (el) {
       var exp = parseInt(el.getAttribute('data-exp'), 10) || 0, lb = el.getAttribute('data-lbl') || '';
@@ -6571,6 +6833,9 @@ var PET_LV_NAMES_FE_ = ['', 'Lv1 Sơ Sinh', 'Lv2 Học Việc', 'Lv3 Chiến Tư
 function petImgCode_(pid, lv) {
   return 'v3_pet_' + String(Math.max(1, Math.min(24, parseInt(pid, 10) || 1))).padStart(2, '0') + '_lv' + Math.max(1, Math.min(5, parseInt(lv, 10) || 1));
 }
+function petAvaCode_(pid, lv) {
+  return 'v3_ava_' + String(Math.max(1, Math.min(24, parseInt(pid, 10) || 1))).padStart(2, '0') + '_lv' + Math.max(1, Math.min(5, parseInt(lv, 10) || 1));
+}
 
 function getPetStateFE_() {
   var pv = AppState.pvpState || {}, st = pv.petState;
@@ -6590,7 +6855,7 @@ function getPetStateFE_() {
 
 function buildPetInspectorHtml_(st, gold) {
   var pid = PetSanctuaryState.selId || st.activeId || 1;
-  var meta = (typeof PETS_S16 !== 'undefined' && PETS_S16[pid - 1]) || { id: pid, name: 'Linh Thú #' + pid, icon: '🐉' };
+  var meta = (typeof PETS_S16 !== 'undefined' && PETS_S16[pid - 1]) || { id: pid, name: 'Hộ Vệ #' + pid, icon: '🐉' };
   var curLv = parseInt((st.owned || {})[String(pid)], 10) || 0;
   var pLv = Math.max(1, Math.min(5, PetSanctuaryState.previewLv || curLv || 1));
   var cmb = PET_COMBOS_FE_.find(function (c) { return c.members.indexOf(pid) > -1; });
@@ -6599,7 +6864,7 @@ function buildPetInspectorHtml_(st, gold) {
   var stagesHtml = [1, 2, 3, 4, 5].map(function (lv) {
     var reached = curLv >= lv, sel = pLv === lv;
     return '<button type="button" class="pet-stg-btn pet-stg-lv' + lv + (reached ? ' owned' : '') + (sel ? ' sel' : '') + '" data-act="petPrevLv" data-lv="' + lv + '">' +
-      '<div class="pet-stg-orb' + (lv === 5 ? ' is-max' : '') + '">' + s16ArtImg(petImgCode_(pid, lv), 'pet-stg-thumb', meta.name + ' Lv' + lv, meta.icon) + '</div>' +
+      '<div class="pet-stg-orb' + (lv === 5 ? ' is-max' : '') + '">' + s16ArtImg(petAvaCode_(pid, lv), 'pet-stg-thumb', meta.name + ' Lv' + lv, meta.icon) + '</div>' +
       '<span class="pet-stg-lbl">Lv' + lv + (reached ? ' ✓' : '') + '</span></button>';
   }).join('');
 
@@ -6608,8 +6873,8 @@ function buildPetInspectorHtml_(st, gold) {
     var g = st.gate || { canBuy: false, price: 2000, reason: '' };
     actBtns = g.canBuy
       ? ('<button type="button" class="btn ' + (gold < g.price ? 'btn-disabled' : 'btn-green') + '" style="width:100%;" data-act="petBuy" data-id="' + pid + '">🐉 RƯỚC VỀ THÁNH ĐIỆN (' + fmtGold(g.price) + 'V · LV1)</button>')
-      : ('<div class="pet-lock-note">🔒 ' + escapeHtml(g.reason || 'Hãy nuôi Linh Thú Lv1 lên Lv2 trước!') + '</div>' +
-        (g.blockPetId ? ('<button type="button" class="btn btn-sm btn-yellow" style="width:100%;margin-top:6px;" data-act="petSelect" data-id="' + g.blockPetId + '">👉 ĐI TỚI LINH THÚ CẦN NUÔI</button>') : ''));
+      : ('<div class="pet-lock-note">🔒 ' + escapeHtml(g.reason || 'Hãy nuôi Hộ Vệ Lv1 lên Lv2 trước!') + '</div>' +
+        (g.blockPetId ? ('<button type="button" class="btn btn-sm btn-yellow" style="width:100%;margin-top:6px;" data-act="petSelect" data-id="' + g.blockPetId + '">👉 ĐI TỚI HỘ VỆ CẦN NUÔI</button>') : ''));
   } else {
     var upBtn = curLv < 5
       ? ('<button type="button" class="btn ' + (gold < PET_UP_COSTS_FE_[curLv + 1] ? 'btn-disabled' : 'btn-red') + '" style="flex:1;" data-act="petUpgrade" data-id="' + pid + '">⚡ TIẾN HÓA LV' + (curLv + 1) + ' (' + fmtGold(PET_UP_COSTS_FE_[curLv + 1]) + 'V)</button>')
@@ -6622,11 +6887,11 @@ function buildPetInspectorHtml_(st, gold) {
 
   return '<div class="pet-insp-card">' +
     '<div class="pet-insp-hero">' +
-      '<div class="pet-hero-col"><div class="pet-hero-stage' + (pLv >= 5 ? ' lv5-aura' : '') + '">' + s16ArtImg(petImgCode_(pid, pLv), 'pet-hero-img', meta.name, meta.icon) + '</div><div class="pet-hero-lv-pill' + (pLv >= 5 ? ' is-max' : '') + '">' + PET_LV_NAMES_FE_[pLv] + '</div></div>' +
+      '<div class="pet-hero-col"><button type="button" class="pet-hero-stage' + (pLv >= 5 ? ' lv5-aura' : '') + '" data-act="openPetZoom" data-id="' + pid + '" data-lv="' + pLv + '" title="Bấm phóng to toàn thân 3D">' + s16ArtImg(petImgCode_(pid, pLv), 'pet-hero-img', meta.name, meta.icon) + '<span class="pet-zoom-hint">🔍 Phóng to</span></button><div class="pet-hero-lv-pill' + (pLv >= 5 ? ' is-max' : '') + '">' + PET_LV_NAMES_FE_[pLv] + '</div></div>' +
       '<div style="flex:1;min-width:170px;">' +
         '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-family:var(--font-cond);font-size:23px;color:var(--ds-ink);">' + escapeHtml(meta.name) + '</b>' +
         (curLv > 0 ? ('<span class="pill" style="background:#dc2626;color:#fef08a;">Đang có: Lv' + curLv + '/5</span>') : '<span class="pill" style="background:#e2e8f0;color:#475569;">Chưa sở hữu</span>') + '</div>' +
-        (cmb ? ('<div style="font-size:12.5px;font-weight:800;color:#1e40af;margin:3px 0 6px 0;">✨ Bộ Duyên Phận: <b>' + escapeHtml(cmb.name) + '</b> (' + cmb.members.length + ' Linh Thú)</div>') : '') +
+        (cmb ? ('<div style="font-size:12.5px;font-weight:800;color:#1e40af;margin:3px 0 6px 0;">✨ Bộ Duyên Phận: <b>' + escapeHtml(cmb.name) + '</b> (' + cmb.members.length + ' Hộ Vệ)</div>') : '') +
         '<div class="pet-stg-strip">' + stagesHtml + '</div>' +
       '</div></div>' +
     '<div style="margin-top:8px;">' + actBtns + '</div></div>';
@@ -6654,7 +6919,7 @@ function buildPetCombosTabHtml_(st) {
       var lv = parseInt((st.owned || {})[String(mid)], 10) || 0;
       var mt = (typeof PETS_S16 !== 'undefined' && PETS_S16[mid - 1]) || { name: '#' + mid, icon: '🐉' };
       return '<button type="button" class="pet-cm-chip' + (lv > 0 ? ' has' : '') + '" data-act="petSelect" data-id="' + mid + '" title="' + escapeHtml(mt.name) + '">' +
-        s16ArtImg(petImgCode_(mid, lv || 1), 'pet-cm-ic', mt.name, mt.icon) +
+        s16ArtImg(petAvaCode_(mid, lv || 1), 'pet-cm-ic', mt.name, mt.icon) +
         '<span>' + escapeHtml(mt.name.split(' ').slice(-2).join(' ')) + '</span><b>' + (lv ? ('Lv' + lv) : '🔒') + '</b></button>';
     }).join('');
     var tierBtn = function (tNum, lbl, cnt, done, ready) {
@@ -6662,7 +6927,7 @@ function buildPetCombosTabHtml_(st) {
       if (ready) return '<button type="button" class="btn btn-sm btn-red" data-act="petClaimCombo" data-cid="' + c.id + '" data-tier="' + tNum + '">🎁 NHẬN MỐC ' + tNum + ' (' + lbl + ')</button>';
       return '<span class="pet-cm-prog">Mốc ' + tNum + ' (Lv' + (tNum === 1 ? 2 : (tNum === 2 ? 3 : 5)) + ' · ' + cnt + '/' + c.members.length + '): ' + lbl + '</span>';
     };
-    return '<div class="neo-card pet-cm-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><b style="font-size:15px;color:#1e3a8a;">✦ ' + escapeHtml(c.name) + ' (' + c.members.length + ' Linh Thú)</b></div>' +
+    return '<div class="neo-card pet-cm-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><b style="font-size:15px;color:#1e3a8a;">✦ ' + escapeHtml(c.name) + ' (' + c.members.length + ' Hộ Vệ)</b></div>' +
       '<div class="pet-cm-mems">' + mems + '</div>' +
       '<div class="pet-cm-tiers">' +
         tierBtn(1, c.m1, cs.c2, cs.t1Done, cs.t1Ready) +
@@ -6683,7 +6948,7 @@ function renderPetSanctuaryModal_() {
     '<span>💰 Ví: <b style="color:#15803d;">' + fmtGold(gold) + 'V</b></span>' +
     '<span class="pill" style="background:#fef9c3;color:#92400e;">Rước tuần này: ' + st.wkBuy + '/3</span></div>';
   var tabs = '<div class="grid-2" style="margin-bottom:10px;">' +
-    '<button type="button" class="btn btn-sm ' + (PetSanctuaryState.tab === 'roster' ? 'btn-red' : '') + '" style="' + (PetSanctuaryState.tab === 'roster' ? '' : 'background:#fff;') + '" data-act="petTab" data-tab="roster">🐉 KHO 24 LINH THÚ (LV1→LV5)</button>' +
+    '<button type="button" class="btn btn-sm ' + (PetSanctuaryState.tab === 'roster' ? 'btn-red' : '') + '" style="' + (PetSanctuaryState.tab === 'roster' ? '' : 'background:#fff;') + '" data-act="petTab" data-tab="roster">🐉 KHO 24 LINH VỆ SĨ (LV1→LV5)</button>' +
     '<button type="button" class="btn btn-sm ' + (PetSanctuaryState.tab === 'combos' ? 'btn-purple' : '') + '" style="' + (PetSanctuaryState.tab === 'combos' ? '' : 'background:#fff;') + '" data-act="petTab" data-tab="combos">👑 7 BỘ COMBO &amp; 4 MỐC' + (readyCnt ? (' (' + readyCnt + '🎁)') : '') + '</button></div>';
 
   var content = '';
@@ -6696,12 +6961,12 @@ function renderPetSanctuaryModal_() {
       return '<button type="button" class="pet-sanc-cell' + (lv > 0 ? ' owned' : ' locked') + (sel ? ' sel' : '') + (lv >= 5 ? ' maxlv' : '') + '" data-act="petSelect" data-id="' + p.id + '">' +
         (eq ? '<span class="pet-eq-star">⭐</span>' : '') +
         '<span class="pet-sanc-lv">' + (lv ? ('Lv' + lv) : '🔒') + '</span>' +
-        '<div class="pet-orb-frame' + (lv >= 5 ? ' is-max' : '') + '">' + s16ArtImg(petImgCode_(p.id, lv || 1), 'pet-sanc-ic', p.name, p.icon) + '</div>' +
+        '<div class="pet-orb-frame' + (lv >= 5 ? ' is-max' : '') + '">' + s16ArtImg(petAvaCode_(p.id, lv || 1), 'pet-sanc-ic', p.name, p.icon) + '</div>' +
         '<span class="pet-sanc-nm">' + escapeHtml(p.name) + '</span></button>';
     }).join('') + '</div>';
     content = insp + grid;
   }
-  AppUI.openModal('🏛️ THÁNH ĐIỆN LINH VỆ SĨ 3D (24 LINH THÚ)', topBar + tabs + content, '#7F1D1D', '#FEF08A', '<button class="btn btn-sm btn-yellow" data-act="closeModal">ĐÓNG THÁNH ĐIỆN</button>');
+  AppUI.openModal('🏛️ THÁNH ĐIỆN 24 LINH VỆ SĨ 3D', topBar + tabs + content, '#7F1D1D', '#FEF08A', '<button class="btn btn-sm btn-yellow" data-act="closeModal">ĐÓNG THÁNH ĐIỆN</button>');
 }
 
 async function openPetSanctuaryModal() {
@@ -6740,6 +7005,7 @@ async function openPetShowcaseModal_(targetSid) {
 }
 
 async function handlePetSanctuaryClick(act, el) {
+  if (act === 'openPetZoom') { openPetZoomModal_(el.getAttribute('data-id'), el.getAttribute('data-lv')); return true; }
   if (act === 'openPetSanctuary') { await openPetSanctuaryModal(); return true; }
   if (act === 'openPetShowcase') { await openPetShowcaseModal_(el.getAttribute('data-sid')); return true; }
   if (act === 'petTab') { PetSanctuaryState.tab = el.getAttribute('data-tab') || 'roster'; renderPetSanctuaryModal_(); return true; }
@@ -6781,24 +7047,47 @@ async function handlePetSanctuaryClick(act, el) {
   return false;
 }
 
+function openPetZoomModal_(pidIn, lvIn) {
+  var pid = Math.max(1, Math.min(24, parseInt(pidIn, 10) || 1));
+  var lv = Math.max(1, Math.min(5, parseInt(lvIn, 10) || 1));
+  var meta = (typeof PETS_S16 !== 'undefined' && PETS_S16[pid - 1]) || { id: pid, name: 'Hộ Vệ #' + pid, icon: '🐉' };
+  var cmb = PET_COMBOS_FE_.find(function (c) { return c.members.indexOf(pid) > -1; });
+  var lvTabs = [1, 2, 3, 4, 5].map(function (k) {
+    return '<button type="button" class="pet-zoom-tab' + (k === lv ? ' active' : '') + (k === 5 ? ' is-max' : '') + '" data-act="openPetZoom" data-id="' + pid + '" data-lv="' + k + '">Lv' + k + '</button>';
+  }).join('');
+  var body = '<div class="pet-zoom-wrap">' +
+    '<div class="pet-zoom-stage' + (lv === 5 ? ' is-max' : '') + '">' +
+      s16ArtImg(petImgCode_(pid, lv), 'pet-zoom-full-img', meta.name + ' Lv' + lv, meta.icon) +
+      '<span class="pet-zoom-badge' + (lv === 5 ? ' is-max' : '') + '">' + PET_LV_NAMES_FE_[lv] + '</span>' +
+    '</div>' +
+    '<div class="pet-zoom-tabs">' + lvTabs + '</div>' +
+    (cmb ? ('<div style="text-align:center;font-size:12.5px;font-weight:800;color:#1e40af;margin-top:4px;">✨ Bộ Duyên Phận: <b>' + escapeHtml(cmb.name) + '</b> (' + cmb.members.length + ' Hộ Vệ)</div>') : '') +
+  '</div>';
+  var foot = (AppState.screen === 'dashboard')
+    ? '<button class="btn btn-sm btn-yellow" data-act="openPetSanctuary">🏛️ VỀ THÁNH ĐIỆN</button><button class="btn btn-sm btn-dark" data-act="closeModal">ĐÓNG</button>'
+    : '<button class="btn btn-sm btn-red" style="width:100%;" data-act="closeModal">ĐÓNG XEM TOÀN THÂN</button>';
+  AppUI.openModal('✨ ' + meta.name.toUpperCase() + ' — TOÀN THÂN 3D', body, lv === 5 ? '#991B1B' : '#1E3A8A', '#FEF08A', foot);
+}
+
 function renderLoginPetShowcaseAndGridHtml_() {
   var list = (typeof PETS_S16 !== 'undefined' && Array.isArray(PETS_S16)) ? PETS_S16 : [];
   if (!list.length) return '';
   var selIdx = list.findIndex(function (x) { return x.name === AppState.petName; });
   var showPet = list[selIdx >= 0 ? selIdx : 0], showPid = (showPet && showPet.id) || 1;
-  var lvTags = ['', 'Lv1 · Sơ Sinh', 'Lv2 · Học Việc', 'Lv3 · Chiến Tướng', 'Lv4 · Đại Tông Sư', 'Lv5 · Chí Tôn MAX'];
+  var lvLong = ['', 'Lv1 · Sơ Sinh', 'Lv2 · Học Việc', 'Lv3 · Chiến Tướng', 'Lv4 · Tông Sư', 'Lv5 · Chí Tôn'];
   var evoHtml = '<div class="login-evo-showcase">' +
-    '<div class="login-evo-head"><div><span class="login-evo-kicker">✨ BẤM TỪNG LINH THÚ XEM TIẾN HÓA 5 CẤP</span><b class="login-evo-name">' + escapeHtml(showPet.name) + '</b></div>' +
-      '<span class="pill" style="background:#dc2626;color:#fef08a;">CUTE LV1 → BÁ KHÍ LV5</span></div>' +
+    '<div class="login-evo-head"><div><span class="login-evo-kicker">✨ BẤM HỘ VỆ ĐỂ CHỌN · BẤM CẤP ĐỘ PHÓNG TO TOÀN THÂN</span><b class="login-evo-name">' + escapeHtml(showPet.name) + '</b></div>' +
+      '<button type="button" class="btn btn-sm btn-red" style="padding:4px 9px !important;font-size:11.5px !important;" data-act="openPetZoom" data-id="' + showPid + '" data-lv="5">🔍 XEM TOÀN THÂN LV5</button></div>' +
     '<div class="login-evo-5">' + [1, 2, 3, 4, 5].map(function (lv) {
-      return '<div class="login-evo-card lv-slot-' + lv + (lv === 5 ? ' is-max' : '') + '">' +
-        '<div class="login-evo-orb' + (lv === 5 ? ' is-max' : '') + '">' + s16ArtImg(petImgCode_(showPid, lv), 'login-evo-img', showPet.name + ' Lv' + lv, showPet.icon) + '</div>' +
-        '<div class="login-evo-lv">' + lvTags[lv] + '</div></div>';
+      return '<button type="button" class="login-evo-card lv-slot-' + lv + (lv === 5 ? ' is-max' : '') + '" data-act="openPetZoom" data-id="' + showPid + '" data-lv="' + lv + '" title="Bấm xem toàn thân ' + escapeHtml(showPet.name) + ' Lv' + lv + '">' +
+        '<div class="login-evo-orb' + (lv === 5 ? ' is-max' : '') + '">' + s16ArtImg(petAvaCode_(showPid, lv), 'login-evo-img', showPet.name + ' Lv' + lv, showPet.icon) + '</div>' +
+        '<div class="login-evo-lv"><span class="lv-pc">' + lvLong[lv] + '</span><span class="lv-mob">Lv' + lv + '</span></div></button>';
     }).join('') + '</div></div>';
   var gridHtml = '<div class="pet-grid">' + list.map(function (p, idx) {
     var isSel = (selIdx >= 0 ? idx === selIdx : idx === 0);
+    var pid = p.id || (idx + 1);
     return '<button type="button" class="pet-btn pet-card-full' + (isSel ? ' selected' : '') + '" data-act="pickPet" data-idx="' + idx + '" title="' + escapeHtml(p.name) + '">' +
-      '<div class="pet-orb-frame">' + s16ArtImg(p.img || petImgCode_(p.id || (idx + 1), 1), 'pet-art-img', p.name, p.icon) + '</div>' +
+      '<div class="pet-orb-frame">' + s16ArtImg(petAvaCode_(pid, 1), 'pet-art-img', p.name, p.icon) + '</div>' +
       '<span class="pet-card-nm">' + escapeHtml(p.name) + '</span></button>';
   }).join('') + '</div>';
   return evoHtml + gridHtml;
@@ -7365,7 +7654,7 @@ function renderBxh5TabAndIeltsHtml_(isPrev, allStu, dc, p, vst) {
     rowsHtml = top5.map(function (u, idx) {
       var isMe = u.id === AppState.studentId;
       var pId = parseInt(u.petId, 10) || ((idx % 24) + 1), pLv = Math.max(1, Math.min(5, parseInt(u.petLv, 10) || 1));
-      var pIc = (typeof s16ArtImg === 'function') ? s16ArtImg('v3_pet_' + String(pId).padStart(2, '0') + '_lv' + pLv, 'bxh-pet-mini', 'Linh Thú', '🐉') : '';
+      var pIc = (typeof s16ArtImg === 'function') ? s16ArtImg('v3_ava_' + String(pId).padStart(2, '0') + '_lv' + pLv, 'bxh-pet-mini', 'Linh Vệ Sĩ', '🐉') : '';
       return '<div class="bxh-row-pro bxh-has-pet' + (idx === 0 ? ' top1' : '') + (isMe ? ' me' : '') + (idx >= 3 ? ' bxh-mob-extra' : '') + '" data-act="openPetShowcase" data-sid="' + escapeHtml(u.id || '') + '" title="Bấm xem Tủ Kính Vinh Quang của ' + escapeHtml(u.name || u.id) + '"><span class="bxh-name-wrap">' + (medals[idx] || ('#' + (idx + 1))) + pIc + '<span>' + escapeHtml(u.name || u.id) + (isMe ? ' (BẠN)' : '') + '</span></span><span style="color:#b91c1c;white-space:nowrap;">' + escapeHtml(fmt(u)) + '</span></div>';
     }).join('') || '<div style="padding:14px;text-align:center;font-size:13.5px;color:#64748b;font-weight:800;">Chưa có dữ liệu ở bảng này — hãy là người đầu tiên ghi danh nhé!</div>';
     if (top5.length > 3) {
@@ -7509,7 +7798,7 @@ function openSettingsModal_() {
     '<div class="set-row"><div><div class="set-row-title">🐞 Báo Lỗi 1 Chạm (Thợ Săn Lỗi)</div><div class="set-row-sub">Gửi lỗi cho thầy để nhận thưởng Vàng nếu phát hiện lỗi thật.</div></div><button class="btn btn-sm btn-yellow" data-act="openBugReport">GỬI BÁO LỖI</button></div>' +
     '<div class="set-row"><div><div class="set-row-title">🛡️ Hiến Chương Nhân Văn (10 Cam Kết)</div><div class="set-row-sub">Xem trọn bộ 10 cam kết bảo vệ &amp; công bằng học sinh.</div></div><button class="btn btn-sm btn-green" data-act="openCharter">ĐỌC 10 CAM KẾT</button></div>' +
     '<div class="set-row" style="background:#FFF5F5;border-color:#FCA5A5;"><div><div class="set-row-title" style="color:#991B1B;">🚪 Đăng Xuất Tài Khoản</div><div class="set-row-sub" style="color:#7F1D1D;">Phiên bản hiện hành: <b>' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</b></div></div><button class="btn btn-sm btn-red" data-act="logout">ĐĂNG XUẤT</button></div>';
-  AppUI.openModal('⚙️ CÀI ĐẶT & TIỆN ÍCH', html, '#0f172a', '#facc15', '');
+  AppUI.openModal('⚙️ CÀI ĐẶT & TIỆN ÍCH', '<div class="set-compact-wrap">' + html + '</div>', '#0f172a', '#facc15', '');
 }
 
 function handlePhaBUiClick(act, el) {
@@ -7639,7 +7928,7 @@ function renderTs10NavMobileBarHtml_(s) {
   var pct = Math.round((doneN * 100) / Math.max(1, tot));
   var curFlg = !!(s.flags && s.flags[s.idx]);
   return '<div class="ts10-nav-mob-bar">' +
-    '<button type="button" class="btn btn-sm ts10-mob-back-btn" data-act="ts10BackHub" title="Quay lại TS10">←</button>' +
+    '<button type="button" class="btn btn-sm ts10-mob-back-btn ts10-back-btn" data-act="ts10BackHub" title="Quay lại danh sách TS10">← Quay lại</button>' +
     '<button type="button" class="ts10-nav-prog-btn" data-act="ts10OpenNavSheet">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:12px;font-weight:900;">' +
         '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">CĐ' + escapeHtml(s.topic) + '·L' + s.level + ' · Câu ' + (s.idx + 1) + '/' + tot + ' · Đúng ' + (s.correctHashes || []).length + (flagN ? (' · ⚑' + flagN) : '') + '</span>' +
@@ -7652,23 +7941,28 @@ function renderTs10NavMobileBarHtml_(s) {
 
 function renderTs10NavHorizBarHtml_(s) {
   var tot = s.items.length, doneN = countTs10Answered_(s), curFlg = !!(s.flags && s.flags[s.idx]);
+  var mainCtaShown = !!(s.checked && s.idx + 1 >= tot);
+  var subBtn = mainCtaShown ? '' : (doneN >= tot
+    ? ('<button type="button" class="btn btn-sm btn-green" data-act="ts10SubmitNow">' + (s.serverRes ? '📊 Bảng điểm' : '🏁 Nộp bài &amp; nhận thưởng') + '</button>')
+    : (doneN > 0 ? ('<button type="button" class="btn btn-sm ts10-early-sub" data-act="ts10SubmitNow">Nộp sớm (' + doneN + '/' + tot + ')</button>') : ''));
   return '<div class="ts10-nav-horiz">' +
-    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1;"><b style="font-size:12.5px;color:var(--ds-ink);white-space:nowrap;">🗺️ Bản đồ (' + doneN + '/' + tot + '):</b><div class="ts10-qmap-horiz">' + buildTs10DotsHtml_(s, false) + '</div></div>' +
+    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1;"><b style="font-size:13px;color:var(--ds-ink);white-space:nowrap;">🗺️ Bản đồ (' + doneN + '/' + tot + '):</b><div class="ts10-qmap-horiz">' + buildTs10DotsHtml_(s, false) + '</div></div>' +
     '<div style="display:flex;gap:6px;flex-shrink:0;">' +
-      '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ Bỏ cờ' : '⚐ Gắn cờ') + '</button>' +
-      '<button type="button" class="btn btn-sm btn-green" data-act="ts10SubmitNow">📊 Xem kết quả (' + doneN + '/' + tot + ')</button>' +
+      '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ Bỏ cờ' : '⚐ Gắn cờ') + '</button>' + subBtn +
     '</div></div>';
 }
 
 function renderTs10NavSidebarHtml_(s) {
   var tot = s.items.length, doneN = countTs10Answered_(s), flagN = countTs10Flags_(s);
-  var curFlg = !!(s.flags && s.flags[s.idx]);
+  var curFlg = !!(s.flags && s.flags[s.idx]), mainCtaShown = !!(s.checked && s.idx + 1 >= tot);
+  var subBtn = mainCtaShown ? '' : (doneN >= tot
+    ? ('<button type="button" class="btn btn-sm btn-green" style="width:100%;margin-top:6px;" data-act="ts10SubmitNow">' + (s.serverRes ? '📊 QUAY LẠI BẢNG ĐIỂM' : '🏁 NỘP BÀI &amp; NHẬN THƯỞNG') + '</button>')
+    : (doneN > 0 ? ('<button type="button" class="btn btn-sm ts10-early-sub" style="width:100%;margin-top:6px;" data-act="ts10SubmitNow">Nộp sớm (' + doneN + '/' + tot + ')</button>') : ''));
   return '<aside class="neo-card ts10-nav-sidebar">' +
     '<div style="font-size:13.5px;font-weight:900;color:var(--ds-ink);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><span>🗺️ BẢN ĐỒ CÂU HỎI</span><span style="font-size:12px;color:var(--ds-accent-blue);">' + doneN + '/' + tot + '</span></div>' +
     '<div class="ts10-qmap-grid">' + buildTs10DotsHtml_(s, false) + '</div>' +
     '<div class="qmap-legend"><span><i class="lg-dot ok"></i>Đúng</span><span><i class="lg-dot bad"></i>Sai</span><span><i class="lg-dot flag"></i>Cờ (' + flagN + ')</span><span><i class="lg-dot todo"></i>Chưa</span></div>' +
-    '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="width:100%;margin-top:8px;' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ BỎ GẮN CỜ CÂU ' + (s.idx + 1) : '⚐ GẮN CỜ PHÂN VÂN') + '</button>' +
-    '<button type="button" class="btn btn-sm btn-green" style="width:100%;margin-top:6px;" data-act="ts10SubmitNow">📊 XEM KẾT QUẢ (' + doneN + '/' + tot + ')</button>' +
+    '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="width:100%;margin-top:8px;' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ BỎ GẮN CỜ CÂU ' + (s.idx + 1) : '⚐ GẮN CỜ PHÂN VÂN') + '</button>' + subBtn +
     '<div class="qmap-keys-tip">⌨️ Phím tắt PC: <b>←/→</b> Chuyển câu · <b>1–4</b> Chọn A–D · <b>F</b> Cờ · <b>Enter</b> Tiếp</div>' +
   '</aside>';
 }
@@ -7678,7 +7972,7 @@ function openTs10NavSheet_() {
   var doneN = countTs10Answered_(s), flagN = countTs10Flags_(s);
   var body = '<div class="qmap-legend" style="margin-bottom:10px;"><span><i class="lg-dot ok"></i>Đúng (' + (s.correctHashes || []).length + ')</span><span><i class="lg-dot bad"></i>Sai (' + (s.wrongItems || []).length + ')</span><span><i class="lg-dot flag"></i>Gắn cờ (' + flagN + ')</span><span><i class="lg-dot todo"></i>Chưa (' + Math.max(0, s.items.length - doneN) + ')</span></div>' +
     '<div class="ts10-qmap-grid sheet-grid">' + buildTs10DotsHtml_(s, true) + '</div>';
-  var foot = '<button class="btn btn-sm btn-green" style="width:100%;" data-act="ts10SubmitNow">📊 XEM KẾT QUẢ &amp; NHẬN THƯỞNG (' + doneN + '/' + s.items.length + ')</button>';
+  var foot = doneN > 0 ? ('<button class="btn btn-sm btn-green" style="width:100%;" data-act="ts10SubmitNow">🏁 NỘP BÀI &amp; NHẬN THƯỞNG (' + doneN + '/' + s.items.length + ')</button>') : '';
   if (typeof AppUI.openSheet === 'function') AppUI.openSheet('🗺️ BẢN ĐỒ CÂU HỎI TS10', body, '#1e3a8a', '#fff', foot, '', { group: 'TS10_NAV' });
   else AppUI.openModal('🗺️ BẢN ĐỒ CÂU HỎI TS10', body, '#1e3a8a', '#fff', foot);
 }
@@ -7864,7 +8158,12 @@ function updateTs10CountdownTick_() {
   [['s16Ts10CdD', String(cd.days)], ['s16Ts10CdH', cd.hours], ['s16Ts10CdM', cd.mins], ['s16Ts10CdS', cd.secs],
    ['s16Ts10HubD', String(cd.days)], ['s16Ts10HubH', cd.hours], ['s16Ts10HubM', cd.mins], ['s16Ts10HubS', cd.secs]].forEach(function (pair) {
     var el = document.getElementById(pair[0]);
-    if (el) el.textContent = pair[1];
+    if (el && el.textContent !== pair[1]) {
+      el.textContent = pair[1];
+      if (pair[0] === 's16Ts10CdS' || pair[0] === 's16Ts10HubS') {
+        el.classList.remove('cd-sec-pop'); void el.offsetWidth; el.classList.add('cd-sec-pop');
+      }
+    }
   });
 }
 
@@ -8006,25 +8305,42 @@ async function fetchTs10Json_(fileName) {
   return data;
 }
 
+function prewarmTs10Cache_() {
+  var g = String(AppState.grade || '').toUpperCase();
+  if (g !== '9' && g !== 'SANDBOX') return;
+  if (!Ts10State.matrix) fetchTs10Json_('matrix_hcm_2027.json').then(function (m) { Ts10State.matrix = m; try { S16Local.setItem('s16_ts10_mx', JSON.stringify(m)); } catch (e) {} }).catch(function () {});
+  if (!Ts10State.manifest) fetchTs10Json_('MANIFEST_TS10.json').then(function (mf) { Ts10State.manifest = mf; try { S16Local.setItem('s16_ts10_mf', JSON.stringify(mf)); } catch (e) {} }).catch(function () {});
+}
+
 async function enterTs10Hub() {
   var g = String(AppState.grade || '').toUpperCase();
   if (g !== '9' && g !== 'SANDBOX') {
     AppUI.toast('🎯 Chiến dịch Ôn Thi TS10 TP.HCM 2027 dành riêng cho Khối 9!');
     return;
   }
-  AppState.screen = 'ts10'; Ts10State.view = 'hub'; Ts10State.loading = true;
+  if (!Ts10State.matrix) { try { Ts10State.matrix = JSON.parse(S16Local.getItem('s16_ts10_mx') || 'null'); } catch (e) {} }
+  if (!Ts10State.manifest) { try { Ts10State.manifest = JSON.parse(S16Local.getItem('s16_ts10_mf') || 'null'); } catch (e) {} }
+  var svKey = 's16_ts10_sv_' + g + '_' + (AppState.studentId || '');
+  if (!Ts10State.server) { try { Ts10State.server = JSON.parse(S16Local.getItem(svKey) || 'null'); } catch (e) {} }
+
+  AppState.screen = 'ts10'; Ts10State.view = 'hub';
+  Ts10State.loading = !Ts10State.matrix;
   renderCurrentScreen();
-  try {
-    var tasks = [
-      fetchTs10Json_('matrix_hcm_2027.json').then(function (m) { Ts10State.matrix = m; }),
-      fetchTs10Json_('MANIFEST_TS10.json').then(function (mf) { Ts10State.manifest = mf; }).catch(function () {}),
-      ApiClient.get('ts10Action', { action: 'getState', studentId: AppState.studentId }, 20000).then(function (r) {
-        if (r && r.status === 'ok') Ts10State.server = r;
-      })
-    ];
-    await Promise.all(tasks);
-  } catch (e) { AppUI.toast('Lỗi nạp TS10: ' + e.message); }
-  finally { Ts10State.loading = false; if (AppState.screen === 'ts10') renderCurrentScreen(); }
+
+  var needMx = !Ts10State.matrix ? fetchTs10Json_('matrix_hcm_2027.json').then(function (m) { Ts10State.matrix = m; try { S16Local.setItem('s16_ts10_mx', JSON.stringify(m)); } catch (e) {} }) : Promise.resolve();
+  var needMf = !Ts10State.manifest ? fetchTs10Json_('MANIFEST_TS10.json').then(function (mf) { Ts10State.manifest = mf; try { S16Local.setItem('s16_ts10_mf', JSON.stringify(mf)); } catch (e) {} }).catch(function () {}) : Promise.resolve();
+  Promise.all([needMx, needMf]).then(function () {
+    Ts10State.loading = false;
+    if (AppState.screen === 'ts10' && Ts10State.view === 'hub') renderCurrentScreen();
+  }).catch(function (e) { Ts10State.loading = false; AppUI.toast('Lỗi nạp TS10: ' + e.message); });
+
+  ApiClient.get('ts10Action', { action: 'getState', studentId: AppState.studentId }, 20000).then(function (r) {
+    if (r && r.status === 'ok') {
+      Ts10State.server = r;
+      try { S16Local.setItem(svKey, JSON.stringify(r)); } catch (e) {}
+      if (AppState.screen === 'ts10' && Ts10State.view === 'hub') renderCurrentScreen();
+    }
+  }).catch(function () {});
 }
 
 function escapeRxTs10_(s) { return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -8083,9 +8399,9 @@ function renderTs10HubHtml_() {
         '<div style="display:flex;gap:4px;"><button class="btn btn-sm btn-yellow" data-act="ts10Start" data-t="' + escapeHtml(b.topic) + '" data-lv="' + b.level + '">ÔN LẠI</button><button class="btn btn-sm btn-green" data-act="ts10ClearErr" data-qh="' + escapeHtml(b.q_hash) + '">✓ ĐÃ THUỘC</button></div></div>';
     }).join('') : '<div style="font-size:12.5px;font-weight:800;color:#15803d;text-align:center;padding:8px;">🎉 Sổ Đen Chuyên Đề đang sạch 0 câu!</div>') + '</div>';
 
-  var crumbHub = typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'goDash' }, { lbl: '🎯 Chiến Dịch Ôn Thi TS10' }]) : '';
+  var hubTop = '<div class="ts10-hub-topbar"><button type="button" class="btn btn-sm ts10-back-btn" data-act="goDash">← QUAY LẠI SẢNH</button><span class="pill" style="background:#1E3A8A;color:#FEF08A;">🎯 TRUNG TÂM ÔN THI TS10 TP.HCM 2027</span></div>';
   var draftB = typeof renderTs10DraftBannerHtml_ === 'function' ? renderTs10DraftBannerHtml_() : '';
-  return crumbHub + draftB + hero + grid9 + bbHtml;
+  return hubTop + draftB + hero + grid9 + bbHtml;
 }
 
 function renderTs10PlayHtml_() {
@@ -8094,14 +8410,13 @@ function renderTs10PlayHtml_() {
   var hasPass = !!q.passage, isMcq = Array.isArray(q.options) && q.options.length > 0;
   var letters = ['A', 'B', 'C', 'D'];
 
-  var crumbPlay = typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'ts10GoDashSafe' }, { lbl: '🎯 TS10', act: 'ts10BackHub' }, { lbl: 'CĐ' + s.topic + ' · Lv' + s.level + ' (Câu ' + (s.idx + 1) + '/' + s.items.length + ')' }], 'ts10-play-crumb') : '';
   var mobNav = typeof renderTs10NavMobileBarHtml_ === 'function' ? renderTs10NavMobileBarHtml_(s) : '';
-  var topRow = crumbPlay + '<div class="ts10-play-toprow">' +
-    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="btn btn-sm" style="background:#fff;" data-act="ts10BackHub">⏸️ TẠM NGHỈ</button>' +
-    (s.idx > 0 ? '<button class="btn btn-sm" style="background:#fff;" data-act="ts10JumpQ" data-idx="' + (s.idx - 1) + '">← Câu ' + s.idx + '</button>' : '') +
-    '<span class="ts10-saved-tag">✓ Đã tự giữ tiến độ</span></div>' +
-    '<span class="pill" style="background:#111;color:#facc15;">CĐ' + escapeHtml(s.topic) + ': ' + escapeHtml(s.topicName) + ' · Lv' + s.level + '</span>' +
-    '<span class="pill" style="background:#2563eb;color:#fff;">Câu ' + (s.idx + 1) + '/' + s.items.length + ' · Đúng: ' + s.correctHashes.length + '</span></div>' + mobNav;
+  var topRow = '<div class="ts10-play-toprow ts10-fs-bar">' +
+    '<div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;"><button type="button" class="btn btn-sm ts10-back-btn" data-act="ts10BackHub">← QUAY LẠI</button>' +
+    (s.idx > 0 ? '<button type="button" class="btn btn-sm" style="background:#fff;" data-act="ts10JumpQ" data-idx="' + (s.idx - 1) + '">← Câu ' + s.idx + '</button>' : '') +
+    '<span class="ts10-saved-tag">✓ Tự lưu tiến độ</span></div>' +
+    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><span class="pill" style="background:#111;color:#facc15;">CĐ' + escapeHtml(s.topic) + ': ' + escapeHtml(s.topicName) + ' · Lv' + s.level + '</span>' +
+    '<span class="pill" style="background:#2563eb;color:#fff;">Câu ' + (s.idx + 1) + '/' + s.items.length + ' · Đúng: ' + s.correctHashes.length + '</span></div></div>' + mobNav;
 
   var mobFlip = hasPass ? ('<div class="ts10-mob-tabs">' +
     '<button class="btn btn-sm ' + (Ts10State.mobTab === 'p' ? 'btn-yellow' : 'btn-dark') + '" data-act="ts10MobTab" data-tab="p">📖 ĐOẠN VĂN / BÀI ĐỌC</button>' +
@@ -8154,7 +8469,7 @@ function renderTs10PlayHtml_() {
       '<div class="ts10-fb-acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">' +
         '<button class="btn btn-sm ' + (savedM ? 'btn-disabled' : 'btn-purple') + '" ' + (savedM ? 'disabled' : 'data-act="ts10SaveMem"') + '>' + (savedM ? '❤️ ĐÃ LƯU' : '❤️ LƯU KÝ ỨC') + '</button>' +
         (spkWord ? '<button class="btn btn-sm btn-yellow" data-act="speakText" data-txt="' + escapeHtml(spkWord) + '" data-acc="UK">🇬🇧 UK</button><button class="btn btn-sm btn-blue" data-act="speakText" data-txt="' + escapeHtml(spkWord) + '" data-acc="US">🇺🇸 US</button>' : '') +
-        '<button class="btn btn-sm btn-green ts10-next-btn" style="flex:1;" data-act="ts10Next">' + (s.idx + 1 < s.items.length ? 'CÂU TIẾP THEO →' : '📊 XEM KẾT QUẢ &amp; NHẬN THƯỞNG') + '</button>' +
+        '<button class="btn btn-sm btn-green ts10-next-btn" style="flex:1;" data-act="ts10Next">' + (s.idx + 1 < s.items.length ? 'CÂU TIẾP THEO →' : (s.serverRes ? '📊 QUAY LẠI BẢNG ĐIỂM' : '🏁 NỘP BÀI &amp; NHẬN THƯỞNG')) + '</button>' +
       '</div></div>';
   }
 
@@ -8180,10 +8495,14 @@ function renderTs10ResultHtml_() {
 }
 
 function renderTs10Screen(root) {
+  var isFs = (Ts10State.view === 'play' || Ts10State.view === 'result');
+  document.body.classList.toggle('ts10-fullscreen', isFs);
   var inner = Ts10State.loading ? '<div class="neo-card" style="text-align:center;padding:28px;font-weight:900;">⏳ Đang tải kho chuyên đề TS10 TP.HCM 2027...</div>'
     : (Ts10State.view === 'play' ? renderTs10PlayHtml_() : (Ts10State.view === 'result' ? renderTs10ResultHtml_() : renderTs10HubHtml_()));
-  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_('<span class="pill" style="background:#dc2626;color:#fef08a;">🎯 TS10 TP.HCM 2027</span>') +
-    '<div class="royal-body" style="background:var(--ds-canvas);">' + inner + '</div></div>';
+  var frameHead = isFs ? '' : buildStudyFrameHead_('<span class="pill" style="background:#dc2626;color:#fef08a;">🎯 TS10 TP.HCM 2027</span>');
+  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame' + (isFs ? ' ts10-fs-frame' : '') + '">' + frameHead +
+    '<div class="royal-body' + (isFs ? ' ts10-fs-body' : '') + '" style="background:var(--ds-canvas);">' + inner + '</div></div>';
+  if (typeof startDashBuffClock_ === 'function') startDashBuffClock_();
   if (Ts10State.view === 'play' && Ts10State.session && Ts10State.session.checked) {
     setTimeout(function () { var mk = document.getElementById('s16Ts10EvMark'); if (mk && mk.scrollIntoView) mk.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
   }
@@ -8197,10 +8516,10 @@ async function startTs10Practice_(topicId, lvNum) {
   var data = await fetchTs10Json_(meta.file), all = Array.isArray(data.items) ? data.items.slice() : [];
   var byLv = all.filter(function (x) { return Number(x.level) === lv; });
   var pool = byLv.length ? byLv : all;
-  if (!pool.length) { AppUI.toast('Chuyên đề này chưa có câu hỏi — hãy nạp file OCR qua 1_CLICK_XU_LY_OCR_TS10.bat!'); return; }
+  if (!pool.length) { AppUI.toast('Chuyên đề này chưa có câu hỏi — hãy nạp file OCR qua 6_NAP_DE_OCR_TS10.bat!'); return; }
   var seen = {}; ((Ts10State.server && Ts10State.server.seenHashes) || []).forEach(function (h) { seen[h] = true; });
   pool.sort(function (a, b) { return (seen[a.q_hash] ? 1 : 0) - (seen[b.q_hash] ? 1 : 0); });
-  Ts10State.session = { topic: tid, topicName: meta.name, level: lv, items: pool.slice(0, 10), idx: 0, answers: {}, flags: {}, checked: false, picked: '', userText: '', isRight: false, correctHashes: [], wrongItems: [], startMs: Date.now(), serverRes: null };
+  Ts10State.session = { topic: tid, topicName: meta.name, level: lv, items: pool.slice(0, 15), idx: 0, answers: {}, flags: {}, checked: false, picked: '', userText: '', isRight: false, correctHashes: [], wrongItems: [], startMs: Date.now(), serverRes: null };
   if (typeof Ts10DraftMgr !== 'undefined') Ts10DraftMgr.save(Ts10State.session);
   Ts10State.view = 'play'; Ts10State.mobTab = 'q'; Ts10State.showTrans = false;
   renderCurrentScreen();
@@ -8418,7 +8737,7 @@ function s16ArtImg(name, cls, alt, fbEmoji) {
   var safeName = String(name || '').replace(/[^A-Za-z0-9_-]/g, '');
   var safeCls = escapeHtml(cls || 's16-ic');
   var fb = escapeHtml(fbEmoji || '✨');
-  return '<img src="assets/' + safeName + '.webp?v=303" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
+  return '<img src="assets/' + safeName + '.webp?v=305" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
 }
 (function () {
   if (typeof document === 'undefined' || window.__s16ImgErrBound) return;
@@ -8440,7 +8759,7 @@ function s16PetAvatarHtml(prankObj, cls) {
   var invP = (AppState.profile && AppState.profile.inventory && AppState.profile.inventory._pets) || null;
   if (invP && invP.m && invP.o && invP.o[String(invP.m)]) {
     var apId = parseInt(invP.m, 10) || 1, apLv = Math.max(1, Math.min(5, parseInt(invP.o[String(apId)], 10) || 1));
-    var apImg = 'v3_pet_' + String(apId).padStart(2, '0') + '_lv' + apLv;
+    var apImg = 'v3_ava_' + String(apId).padStart(2, '0') + '_lv' + apLv;
     var apMeta = (typeof PETS_S16 !== 'undefined') ? PETS_S16[apId - 1] : null;
     return s16ArtImg(apImg, (cls || 'dash-pet-medallion') + (apLv >= 5 ? ' pet-lv5-glow' : ''), (apMeta && apMeta.name) || 'Linh Vệ Sĩ', (apMeta && apMeta.icon) || '🐉');
   }
@@ -8497,20 +8816,12 @@ function renderTallCoupletCol_(side) {
 
 // TANG 1: DAI TAI SAN (BONG LOC | GIO VANG FLASH SALE) + HOP VIEC CAN LAM NGAY
 function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
-  var hlDone = !!(pv && pv.haiLocDoneToday), tetOn = Number(AppState.rules.TET_EVENT_ON) !== 0;
-  var hlQuick = (!isPrev && tetOn)
-    ? '<button type="button" class="btn btn-sm ' + (hlDone ? 'btn-dark' : 'btn-yellow') + ' tier1-hl-btn" data-act="startTetHaiLoc">' + (hlDone ? '✓ ĐÃ HÁI LỘC' : '🌸 HÁI LỘC HÔM NAY') + '</button>' : '';
   var leftKpi = isPrev
     ? '<div class="tier1-card tier1-gold tier1-single mob-hide-prev">' +
         '<div class="tier1-lbl" style="display:flex;align-items:center;">' + s16ArtImg('ic_bongloc', 'ev-mini-ic', 'Bổng Lộc', '💰') + 'BỔNG LỘC CỦA BẠN</div>' +
         '<div class="tier1-val-lock">🔒 •••</div>' +
         '<div class="tier1-sub">Niêm phong chờ Khai Trương · Đã ôn <b>' + (AppState.previewDoneCount || 0) + ' bài Flashcard</b></div></div>'
-    : '<div class="tier1-card tier1-gold tier1-single">' +
-        '<div class="tier1-gold-row"><div>' +
-          '<div class="tier1-lbl" style="display:flex;align-items:center;">' + s16ArtImg('ic_bongloc', 'ev-mini-ic', 'Bổng Lộc', '💰') + 'BỔNG LỘC CỦA BẠN</div>' +
-          '<div id="s16GoldMain" class="gold-kpi-num" style="text-align:left;">' + fmtGold(p.gold) + '</div>' +
-          '<div class="tier1-sub">Ví học tập của bạn · ' + (AppState.grade === 'SANDBOX' ? 'Phòng Trải Nghiệm' : ('Khối ' + escapeHtml(AppState.grade))) + '</div>' +
-        '</div>' + hlQuick + '</div></div>';
+    : '';
   var rightKpi = '';
 
   var todoHtml = '';
@@ -8546,7 +8857,7 @@ function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
         }).join('') + '</div>';
     }
   }
-  return '<div class="tier1-grid tier1-solo">' + leftKpi + rightKpi + '</div>' + todoHtml;
+  return (leftKpi ? ('<div class="tier1-grid tier1-solo">' + leftKpi + rightKpi + '</div>') : '') + todoHtml;
 }
 
 // TANG 2: TRAM HOC & THI 1-CHAM (VAO THANG MON HOC TRONG 1 CLICK!)

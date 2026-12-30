@@ -19,25 +19,42 @@ async function fetchTs10Json_(fileName) {
   return data;
 }
 
+function prewarmTs10Cache_() {
+  var g = String(AppState.grade || '').toUpperCase();
+  if (g !== '9' && g !== 'SANDBOX') return;
+  if (!Ts10State.matrix) fetchTs10Json_('matrix_hcm_2027.json').then(function (m) { Ts10State.matrix = m; try { S16Local.setItem('s16_ts10_mx', JSON.stringify(m)); } catch (e) {} }).catch(function () {});
+  if (!Ts10State.manifest) fetchTs10Json_('MANIFEST_TS10.json').then(function (mf) { Ts10State.manifest = mf; try { S16Local.setItem('s16_ts10_mf', JSON.stringify(mf)); } catch (e) {} }).catch(function () {});
+}
+
 async function enterTs10Hub() {
   var g = String(AppState.grade || '').toUpperCase();
   if (g !== '9' && g !== 'SANDBOX') {
     AppUI.toast('🎯 Chiến dịch Ôn Thi TS10 TP.HCM 2027 dành riêng cho Khối 9!');
     return;
   }
-  AppState.screen = 'ts10'; Ts10State.view = 'hub'; Ts10State.loading = true;
+  if (!Ts10State.matrix) { try { Ts10State.matrix = JSON.parse(S16Local.getItem('s16_ts10_mx') || 'null'); } catch (e) {} }
+  if (!Ts10State.manifest) { try { Ts10State.manifest = JSON.parse(S16Local.getItem('s16_ts10_mf') || 'null'); } catch (e) {} }
+  var svKey = 's16_ts10_sv_' + g + '_' + (AppState.studentId || '');
+  if (!Ts10State.server) { try { Ts10State.server = JSON.parse(S16Local.getItem(svKey) || 'null'); } catch (e) {} }
+
+  AppState.screen = 'ts10'; Ts10State.view = 'hub';
+  Ts10State.loading = !Ts10State.matrix;
   renderCurrentScreen();
-  try {
-    var tasks = [
-      fetchTs10Json_('matrix_hcm_2027.json').then(function (m) { Ts10State.matrix = m; }),
-      fetchTs10Json_('MANIFEST_TS10.json').then(function (mf) { Ts10State.manifest = mf; }).catch(function () {}),
-      ApiClient.get('ts10Action', { action: 'getState', studentId: AppState.studentId }, 20000).then(function (r) {
-        if (r && r.status === 'ok') Ts10State.server = r;
-      })
-    ];
-    await Promise.all(tasks);
-  } catch (e) { AppUI.toast('Lỗi nạp TS10: ' + e.message); }
-  finally { Ts10State.loading = false; if (AppState.screen === 'ts10') renderCurrentScreen(); }
+
+  var needMx = !Ts10State.matrix ? fetchTs10Json_('matrix_hcm_2027.json').then(function (m) { Ts10State.matrix = m; try { S16Local.setItem('s16_ts10_mx', JSON.stringify(m)); } catch (e) {} }) : Promise.resolve();
+  var needMf = !Ts10State.manifest ? fetchTs10Json_('MANIFEST_TS10.json').then(function (mf) { Ts10State.manifest = mf; try { S16Local.setItem('s16_ts10_mf', JSON.stringify(mf)); } catch (e) {} }).catch(function () {}) : Promise.resolve();
+  Promise.all([needMx, needMf]).then(function () {
+    Ts10State.loading = false;
+    if (AppState.screen === 'ts10' && Ts10State.view === 'hub') renderCurrentScreen();
+  }).catch(function (e) { Ts10State.loading = false; AppUI.toast('Lỗi nạp TS10: ' + e.message); });
+
+  ApiClient.get('ts10Action', { action: 'getState', studentId: AppState.studentId }, 20000).then(function (r) {
+    if (r && r.status === 'ok') {
+      Ts10State.server = r;
+      try { S16Local.setItem(svKey, JSON.stringify(r)); } catch (e) {}
+      if (AppState.screen === 'ts10' && Ts10State.view === 'hub') renderCurrentScreen();
+    }
+  }).catch(function () {});
 }
 
 function escapeRxTs10_(s) { return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -96,9 +113,9 @@ function renderTs10HubHtml_() {
         '<div style="display:flex;gap:4px;"><button class="btn btn-sm btn-yellow" data-act="ts10Start" data-t="' + escapeHtml(b.topic) + '" data-lv="' + b.level + '">ÔN LẠI</button><button class="btn btn-sm btn-green" data-act="ts10ClearErr" data-qh="' + escapeHtml(b.q_hash) + '">✓ ĐÃ THUỘC</button></div></div>';
     }).join('') : '<div style="font-size:12.5px;font-weight:800;color:#15803d;text-align:center;padding:8px;">🎉 Sổ Đen Chuyên Đề đang sạch 0 câu!</div>') + '</div>';
 
-  var crumbHub = typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'goDash' }, { lbl: '🎯 Chiến Dịch Ôn Thi TS10' }]) : '';
+  var hubTop = '<div class="ts10-hub-topbar"><button type="button" class="btn btn-sm ts10-back-btn" data-act="goDash">← QUAY LẠI SẢNH</button><span class="pill" style="background:#1E3A8A;color:#FEF08A;">🎯 TRUNG TÂM ÔN THI TS10 TP.HCM 2027</span></div>';
   var draftB = typeof renderTs10DraftBannerHtml_ === 'function' ? renderTs10DraftBannerHtml_() : '';
-  return crumbHub + draftB + hero + grid9 + bbHtml;
+  return hubTop + draftB + hero + grid9 + bbHtml;
 }
 
 function renderTs10PlayHtml_() {
@@ -107,14 +124,13 @@ function renderTs10PlayHtml_() {
   var hasPass = !!q.passage, isMcq = Array.isArray(q.options) && q.options.length > 0;
   var letters = ['A', 'B', 'C', 'D'];
 
-  var crumbPlay = typeof renderStudyBreadcrumbHtml_ === 'function' ? renderStudyBreadcrumbHtml_([{ lbl: '🏠 Sảnh Chính', act: 'ts10GoDashSafe' }, { lbl: '🎯 TS10', act: 'ts10BackHub' }, { lbl: 'CĐ' + s.topic + ' · Lv' + s.level + ' (Câu ' + (s.idx + 1) + '/' + s.items.length + ')' }], 'ts10-play-crumb') : '';
   var mobNav = typeof renderTs10NavMobileBarHtml_ === 'function' ? renderTs10NavMobileBarHtml_(s) : '';
-  var topRow = crumbPlay + '<div class="ts10-play-toprow">' +
-    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="btn btn-sm" style="background:#fff;" data-act="ts10BackHub">⏸️ TẠM NGHỈ</button>' +
-    (s.idx > 0 ? '<button class="btn btn-sm" style="background:#fff;" data-act="ts10JumpQ" data-idx="' + (s.idx - 1) + '">← Câu ' + s.idx + '</button>' : '') +
-    '<span class="ts10-saved-tag">✓ Đã tự giữ tiến độ</span></div>' +
-    '<span class="pill" style="background:#111;color:#facc15;">CĐ' + escapeHtml(s.topic) + ': ' + escapeHtml(s.topicName) + ' · Lv' + s.level + '</span>' +
-    '<span class="pill" style="background:#2563eb;color:#fff;">Câu ' + (s.idx + 1) + '/' + s.items.length + ' · Đúng: ' + s.correctHashes.length + '</span></div>' + mobNav;
+  var topRow = '<div class="ts10-play-toprow ts10-fs-bar">' +
+    '<div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;"><button type="button" class="btn btn-sm ts10-back-btn" data-act="ts10BackHub">← QUAY LẠI</button>' +
+    (s.idx > 0 ? '<button type="button" class="btn btn-sm" style="background:#fff;" data-act="ts10JumpQ" data-idx="' + (s.idx - 1) + '">← Câu ' + s.idx + '</button>' : '') +
+    '<span class="ts10-saved-tag">✓ Tự lưu tiến độ</span></div>' +
+    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><span class="pill" style="background:#111;color:#facc15;">CĐ' + escapeHtml(s.topic) + ': ' + escapeHtml(s.topicName) + ' · Lv' + s.level + '</span>' +
+    '<span class="pill" style="background:#2563eb;color:#fff;">Câu ' + (s.idx + 1) + '/' + s.items.length + ' · Đúng: ' + s.correctHashes.length + '</span></div></div>' + mobNav;
 
   var mobFlip = hasPass ? ('<div class="ts10-mob-tabs">' +
     '<button class="btn btn-sm ' + (Ts10State.mobTab === 'p' ? 'btn-yellow' : 'btn-dark') + '" data-act="ts10MobTab" data-tab="p">📖 ĐOẠN VĂN / BÀI ĐỌC</button>' +
@@ -167,7 +183,7 @@ function renderTs10PlayHtml_() {
       '<div class="ts10-fb-acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">' +
         '<button class="btn btn-sm ' + (savedM ? 'btn-disabled' : 'btn-purple') + '" ' + (savedM ? 'disabled' : 'data-act="ts10SaveMem"') + '>' + (savedM ? '❤️ ĐÃ LƯU' : '❤️ LƯU KÝ ỨC') + '</button>' +
         (spkWord ? '<button class="btn btn-sm btn-yellow" data-act="speakText" data-txt="' + escapeHtml(spkWord) + '" data-acc="UK">🇬🇧 UK</button><button class="btn btn-sm btn-blue" data-act="speakText" data-txt="' + escapeHtml(spkWord) + '" data-acc="US">🇺🇸 US</button>' : '') +
-        '<button class="btn btn-sm btn-green ts10-next-btn" style="flex:1;" data-act="ts10Next">' + (s.idx + 1 < s.items.length ? 'CÂU TIẾP THEO →' : '📊 XEM KẾT QUẢ &amp; NHẬN THƯỞNG') + '</button>' +
+        '<button class="btn btn-sm btn-green ts10-next-btn" style="flex:1;" data-act="ts10Next">' + (s.idx + 1 < s.items.length ? 'CÂU TIẾP THEO →' : (s.serverRes ? '📊 QUAY LẠI BẢNG ĐIỂM' : '🏁 NỘP BÀI &amp; NHẬN THƯỞNG')) + '</button>' +
       '</div></div>';
   }
 
@@ -193,10 +209,14 @@ function renderTs10ResultHtml_() {
 }
 
 function renderTs10Screen(root) {
+  var isFs = (Ts10State.view === 'play' || Ts10State.view === 'result');
+  document.body.classList.toggle('ts10-fullscreen', isFs);
   var inner = Ts10State.loading ? '<div class="neo-card" style="text-align:center;padding:28px;font-weight:900;">⏳ Đang tải kho chuyên đề TS10 TP.HCM 2027...</div>'
     : (Ts10State.view === 'play' ? renderTs10PlayHtml_() : (Ts10State.view === 'result' ? renderTs10ResultHtml_() : renderTs10HubHtml_()));
-  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_('<span class="pill" style="background:#dc2626;color:#fef08a;">🎯 TS10 TP.HCM 2027</span>') +
-    '<div class="royal-body" style="background:var(--ds-canvas);">' + inner + '</div></div>';
+  var frameHead = isFs ? '' : buildStudyFrameHead_('<span class="pill" style="background:#dc2626;color:#fef08a;">🎯 TS10 TP.HCM 2027</span>');
+  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame' + (isFs ? ' ts10-fs-frame' : '') + '">' + frameHead +
+    '<div class="royal-body' + (isFs ? ' ts10-fs-body' : '') + '" style="background:var(--ds-canvas);">' + inner + '</div></div>';
+  if (typeof startDashBuffClock_ === 'function') startDashBuffClock_();
   if (Ts10State.view === 'play' && Ts10State.session && Ts10State.session.checked) {
     setTimeout(function () { var mk = document.getElementById('s16Ts10EvMark'); if (mk && mk.scrollIntoView) mk.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
   }
@@ -210,10 +230,10 @@ async function startTs10Practice_(topicId, lvNum) {
   var data = await fetchTs10Json_(meta.file), all = Array.isArray(data.items) ? data.items.slice() : [];
   var byLv = all.filter(function (x) { return Number(x.level) === lv; });
   var pool = byLv.length ? byLv : all;
-  if (!pool.length) { AppUI.toast('Chuyên đề này chưa có câu hỏi — hãy nạp file OCR qua 1_CLICK_XU_LY_OCR_TS10.bat!'); return; }
+  if (!pool.length) { AppUI.toast('Chuyên đề này chưa có câu hỏi — hãy nạp file OCR qua 6_NAP_DE_OCR_TS10.bat!'); return; }
   var seen = {}; ((Ts10State.server && Ts10State.server.seenHashes) || []).forEach(function (h) { seen[h] = true; });
   pool.sort(function (a, b) { return (seen[a.q_hash] ? 1 : 0) - (seen[b.q_hash] ? 1 : 0); });
-  Ts10State.session = { topic: tid, topicName: meta.name, level: lv, items: pool.slice(0, 10), idx: 0, answers: {}, flags: {}, checked: false, picked: '', userText: '', isRight: false, correctHashes: [], wrongItems: [], startMs: Date.now(), serverRes: null };
+  Ts10State.session = { topic: tid, topicName: meta.name, level: lv, items: pool.slice(0, 15), idx: 0, answers: {}, flags: {}, checked: false, picked: '', userText: '', isRight: false, correctHashes: [], wrongItems: [], startMs: Date.now(), serverRes: null };
   if (typeof Ts10DraftMgr !== 'undefined') Ts10DraftMgr.save(Ts10State.session);
   Ts10State.view = 'play'; Ts10State.mobTab = 'q'; Ts10State.showTrans = false;
   renderCurrentScreen();

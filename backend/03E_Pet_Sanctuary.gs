@@ -46,7 +46,7 @@ var PetSanctuaryS16 = (function () {
   var MILESTONES = [
     { id: 'M10', pts: 10, rew: { q: 1 }, label: '1 Rương Nhiệm Vụ' },
     { id: 'M25', pts: 25, rew: { v2: 1 }, label: '1 Rương Phú Hào' },
-    { id: 'M50', pts: 50, rew: { v3: 1, badge: 'Đại Sư Thuần Thú' }, label: '1 Siêu Rương Đế Vương + Danh hiệu' },
+    { id: 'M50', pts: 50, rew: { v3: 1, badge: 'Đại Sư Hộ Vệ' }, label: '1 Siêu Rương Đế Vương + Danh hiệu' },
     { id: 'M80', pts: 80, rew: { v3: 2, dg: 1, badge: 'Khung Hoàng Kim Vĩnh Viễn' }, label: '2 Siêu Rương + 1 Rương Đại Gia + Khung Hoàng Kim' }
   ];
 
@@ -107,14 +107,14 @@ var PetSanctuaryS16 = (function () {
       return { canBuy: false, price: price, maxSlots: maxSlots, blockKind: 'LV1', blockPetId: lv1Id, reason: 'Hãy nuôi [' + (p1 ? p1.name : ('#' + lv1Id)) + '] từ Lv1 lên Lv2 (3.000V) rồi mới rước thêm bạn mới!' };
     }
     if ((parseInt(ps.wb, 10) || 0) >= 3) return { canBuy: false, price: price, maxSlots: maxSlots, blockKind: 'WEEK', reason: 'Tuần này bạn đã rước tối đa 3 Linh Vệ Sĩ mới — hẹn Thứ 2 tuần sau nhé!' };
-    if (cnt >= 4 && cnt < 8 && c3 < (cnt - 3)) return { canBuy: false, price: price, maxSlots: maxSlots, blockKind: 'GATE2', reason: 'Cổng Thuần Thú: Cần ít nhất ' + (cnt - 3) + ' Linh Thú đạt Lv3 để mở ô thứ #' + (cnt + 1) + ' (hiện có ' + c3 + ')!' };
+    if (cnt >= 4 && cnt < 8 && c3 < (cnt - 3)) return { canBuy: false, price: price, maxSlots: maxSlots, blockKind: 'GATE2', reason: 'Cổng Hộ Vệ: Cần ít nhất ' + (cnt - 3) + ' Linh Vệ Sĩ đạt Lv3 để mở ô thứ #' + (cnt + 1) + ' (hiện có ' + c3 + ')!' };
     if (cnt >= 8 && cnt < 16) {
       var need4 = Math.ceil((cnt - 7) / 2);
-      if (c4 < need4) return { canBuy: false, price: price, maxSlots: maxSlots, blockKind: 'GATE3', reason: 'Cổng Tông Sư: Cần ít nhất ' + need4 + ' Linh Thú đạt Lv4 để mở ô #' + (cnt + 1) + ' (hiện có ' + c4 + ')!' };
+      if (c4 < need4) return { canBuy: false, price: price, maxSlots: maxSlots, blockKind: 'GATE3', reason: 'Cổng Tông Sư: Cần ít nhất ' + need4 + ' Linh Vệ Sĩ đạt Lv4 để mở ô #' + (cnt + 1) + ' (hiện có ' + c4 + ')!' };
     }
     if (cnt >= 16) {
       var need5 = Math.ceil((cnt - 15) / 2);
-      if (c5 < need5) return { canBuy: false, price: price, maxSlots: maxSlots, blockKind: 'GATE4', reason: 'Cổng Chí Tôn: Cần ít nhất ' + need5 + ' Linh Thú đạt Lv5 MAX để mở ô #' + (cnt + 1) + ' (hiện có ' + c5 + ')!' };
+      if (c5 < need5) return { canBuy: false, price: price, maxSlots: maxSlots, blockKind: 'GATE4', reason: 'Cổng Chí Tôn: Cần ít nhất ' + need5 + ' Linh Vệ Sĩ đạt Lv5 MAX để mở ô #' + (cnt + 1) + ' (hiện có ' + c5 + ')!' };
     }
     return { canBuy: true, price: price, maxSlots: maxSlots, reason: '' };
   }
@@ -187,7 +187,7 @@ var PetSanctuaryS16 = (function () {
       var inv0 = CoreHub.safeJsonParse(CoreHub.safeReadVault(f0.data[COL_MAP.STUDENTS.INV_JSON]), {});
       var ps0 = ensureStore_(inv0, 1);
       var topPets = Object.keys(ps0.o).map(function (k) {
-        var pid = parseInt(k, 10) || 1, meta = findPet_(pid) || { name: 'Linh Thú #' + pid, title: '' };
+        var pid = parseInt(k, 10) || 1, meta = findPet_(pid) || { name: 'Hộ Vệ #' + pid, title: '' };
         return { id: pid, lv: parseInt(ps0.o[k], 10) || 1, name: meta.name, title: meta.title };
       }).sort(function (a, b) { return (b.lv - a.lv) || (a.id - b.id); }).slice(0, 3);
       return { status: 'ok', studentId: tSid, studentName: String(f0.data[COL_MAP.STUDENTS.NAME] || tSid), activeId: ps0.m, ownedCount: Object.keys(ps0.o).length, points: calcPoints_(ps0), claimedCombos: Object.keys(ps0.cb || {}).length, badges: ps0.b || [], topPets: topPets };
@@ -225,7 +225,7 @@ var PetSanctuaryS16 = (function () {
         ps.o[String(bId)] = 1; ps.m = bId; ps.wb = (parseInt(ps.wb, 10) || 0) + 1; inv._pets = ps;
         if (rB.delta < 0 && typeof GuardVaultS16 !== 'undefined') GuardVaultS16.trackVipSpend(inv, Math.abs(rB.delta), nowMs);
         CoreHub.safeWriteVault(stuSh, f.row, S.INV_JSON + 1, JSON.stringify(inv), sid + '_INV');
-        if (typeof PvPS16 !== 'undefined') PvPS16.appendEvent(gSS, 'PERSONAL_LOG', 'SYS', sid, 'CONG_KHAI', 'DONE', nowMs + 72 * 3600000, { kind: 'WIN', tag: '🐉 RƯỚC LINH THÚ', txt: 'Chào đón ' + bMeta.name + ' (Lv1) gia nhập Thánh Điện!' });
+        if (typeof PvPS16 !== 'undefined') PvPS16.appendEvent(gSS, 'PERSONAL_LOG', 'SYS', sid, 'CONG_KHAI', 'DONE', nowMs + 72 * 3600000, { kind: 'WIN', tag: '🐉 RƯỚC HỘ VỆ', txt: 'Chào đón ' + bMeta.name + ' (Lv1) gia nhập Thánh Điện!' });
         return { status: 'ok', balance: rB.balance, goldDelta: rB.delta, inventory: inv, petState: getPetState(gSS, sid, inv, rules), message: '🎉 Đã rước thành công ' + bMeta.name + ' (Lv1)! Nuôi lên Lv2 để mở tiếp ô mới nhé!' };
       }
 

@@ -9,7 +9,7 @@ function s16ArtImg(name, cls, alt, fbEmoji) {
   var safeName = String(name || '').replace(/[^A-Za-z0-9_-]/g, '');
   var safeCls = escapeHtml(cls || 's16-ic');
   var fb = escapeHtml(fbEmoji || '✨');
-  return '<img src="assets/' + safeName + '.webp?v=303" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
+  return '<img src="assets/' + safeName + '.webp?v=305" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
 }
 (function () {
   if (typeof document === 'undefined' || window.__s16ImgErrBound) return;
@@ -31,7 +31,7 @@ function s16PetAvatarHtml(prankObj, cls) {
   var invP = (AppState.profile && AppState.profile.inventory && AppState.profile.inventory._pets) || null;
   if (invP && invP.m && invP.o && invP.o[String(invP.m)]) {
     var apId = parseInt(invP.m, 10) || 1, apLv = Math.max(1, Math.min(5, parseInt(invP.o[String(apId)], 10) || 1));
-    var apImg = 'v3_pet_' + String(apId).padStart(2, '0') + '_lv' + apLv;
+    var apImg = 'v3_ava_' + String(apId).padStart(2, '0') + '_lv' + apLv;
     var apMeta = (typeof PETS_S16 !== 'undefined') ? PETS_S16[apId - 1] : null;
     return s16ArtImg(apImg, (cls || 'dash-pet-medallion') + (apLv >= 5 ? ' pet-lv5-glow' : ''), (apMeta && apMeta.name) || 'Linh Vệ Sĩ', (apMeta && apMeta.icon) || '🐉');
   }
@@ -88,20 +88,12 @@ function renderTallCoupletCol_(side) {
 
 // TANG 1: DAI TAI SAN (BONG LOC | GIO VANG FLASH SALE) + HOP VIEC CAN LAM NGAY
 function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
-  var hlDone = !!(pv && pv.haiLocDoneToday), tetOn = Number(AppState.rules.TET_EVENT_ON) !== 0;
-  var hlQuick = (!isPrev && tetOn)
-    ? '<button type="button" class="btn btn-sm ' + (hlDone ? 'btn-dark' : 'btn-yellow') + ' tier1-hl-btn" data-act="startTetHaiLoc">' + (hlDone ? '✓ ĐÃ HÁI LỘC' : '🌸 HÁI LỘC HÔM NAY') + '</button>' : '';
   var leftKpi = isPrev
     ? '<div class="tier1-card tier1-gold tier1-single mob-hide-prev">' +
         '<div class="tier1-lbl" style="display:flex;align-items:center;">' + s16ArtImg('ic_bongloc', 'ev-mini-ic', 'Bổng Lộc', '💰') + 'BỔNG LỘC CỦA BẠN</div>' +
         '<div class="tier1-val-lock">🔒 •••</div>' +
         '<div class="tier1-sub">Niêm phong chờ Khai Trương · Đã ôn <b>' + (AppState.previewDoneCount || 0) + ' bài Flashcard</b></div></div>'
-    : '<div class="tier1-card tier1-gold tier1-single">' +
-        '<div class="tier1-gold-row"><div>' +
-          '<div class="tier1-lbl" style="display:flex;align-items:center;">' + s16ArtImg('ic_bongloc', 'ev-mini-ic', 'Bổng Lộc', '💰') + 'BỔNG LỘC CỦA BẠN</div>' +
-          '<div id="s16GoldMain" class="gold-kpi-num" style="text-align:left;">' + fmtGold(p.gold) + '</div>' +
-          '<div class="tier1-sub">Ví học tập của bạn · ' + (AppState.grade === 'SANDBOX' ? 'Phòng Trải Nghiệm' : ('Khối ' + escapeHtml(AppState.grade))) + '</div>' +
-        '</div>' + hlQuick + '</div></div>';
+    : '';
   var rightKpi = '';
 
   var todoHtml = '';
@@ -137,7 +129,7 @@ function renderTier1AssetsAndTodoHtml_(p, pv, isPrev, missDl, liveTodoRows) {
         }).join('') + '</div>';
     }
   }
-  return '<div class="tier1-grid tier1-solo">' + leftKpi + rightKpi + '</div>' + todoHtml;
+  return (leftKpi ? ('<div class="tier1-grid tier1-solo">' + leftKpi + rightKpi + '</div>') : '') + todoHtml;
 }
 
 // TANG 2: TRAM HOC & THI 1-CHAM (VAO THANG MON HOC TRONG 1 CLICK!)

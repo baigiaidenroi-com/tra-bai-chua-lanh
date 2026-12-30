@@ -13,6 +13,7 @@ function renderCurrentScreen() {
     document.body.classList.toggle('admin-wide', AppState.screen === 'admin');
   document.body.classList.toggle('dash-wide', AppState.screen === 'dashboard' && !AppState.liteMode);
     document.body.classList.toggle('login-mode', AppState.screen === 'login');
+    document.body.classList.toggle('ts10-fullscreen', AppState.screen === 'ts10' && typeof Ts10State !== 'undefined' && (Ts10State.view === 'play' || Ts10State.view === 'result'));
     if (AppState.screen === 'login') renderLoginScreen(root);
     else if (AppState.screen === 'dashboard') renderDashboardScreen(root);
     else if (AppState.screen === 'arena') renderArenaScreen(root);
@@ -60,7 +61,7 @@ function renderLoginScreen(root) {
     { g: '8', t: 'HỎA KÌ LÂN', s: '(LỚP 8)' }, { g: '9', t: 'CHÂN LONG', s: '(LỚP 9)' }
   ];
   var gBtns = royalGrades.map(function (it) {
-    var bIc = typeof s16ArtImg === 'function' ? s16ArtImg('grade_' + it.g, 'grade-beast-ic', it.t, '🐉') : '';
+    var bIc = typeof s16ArtImg === 'function' ? ('<span class="grade-orb-wrap">' + s16ArtImg('v3_grade_' + it.g, 'grade-beast-ic', it.t, '🐉') + '</span>') : '';
     return '<button class="btn grade-btn-vltk ' + (AppState.grade === it.g ? 'btn-red' : '') + '" data-act="pickGrade" data-val="' + it.g + '">' + bIc + '<div class="grade-txt-wrap"><div class="grade-title">' + it.t + '</div><div class="grade-sub">' + it.s + '</div></div></button>';
   }).join('');
   var showSb = S16_CONFIG.ENV_MODE === 'SANDBOX' && (AppState.showSbBtn || /[?&](sb|admin)=1/i.test(window.location.search) || AppState.grade === 'SANDBOX');
@@ -89,6 +90,8 @@ function renderLoginScreen(root) {
         '<div class="login-submit-row login-one-row"><input id="s16LoginId" class="inp" placeholder="Mã HS (VD: 91)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
         '<button id="s16BtnLogin" class="btn btn-red" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button></div>' +
       '</div></div>';
+  var lgWarm = AppState.grade || S16Local.getItem('s16_last_grade') || (/[?&]sb=1/i.test(window.location.search) ? 'SANDBOX' : '');
+  if (lgWarm) prewarmGradeInit(lgWarm);
 }
 function openApiUrlModal() {
   var html = '<p style="margin-top:0;font-size:13px;font-weight:700;">Dán đường link Web App (/exec) duy nhất của dự án <b>TRA_BAI_S16_MASTER_BRAIN</b>:</p>' +
@@ -141,8 +144,11 @@ async function performLogin() {
       if (typeof enterAdminSuite === 'function') await enterAdminSuite();
       return;
     }
+    try { S16Local.setItem('s16_last_grade', AppState.grade); } catch (eG) {}
+    var selPetObj = (typeof PETS_S16 !== 'undefined') ? PETS_S16.find(function (x) { return x.name === AppState.petName; }) : null;
+    var selPetId = (selPetObj && selPetObj.id) || 1;
     var swr = (typeof S16SwrCache !== 'undefined') ? S16SwrCache.load(AppState.grade, id) : null;
-    if (swr && Number((swr.rules || {}).TU_HUYET_GATE_ON) !== 1 && swr.fleetStatus === 'LIVE') {
+    if (swr && Number((swr.rules || {}).TU_HUYET_GATE_ON) !== 1 && swr.fleetStatus !== 'MAINTENANCE') {
       S16SwrCache.apply(swr, id); AppState._syncingLogin = true;
       IDBStore.get('bank_' + AppState.grade + '_' + AppState.vocabVersion).then(function (cb) { if (cb) { AppState.bank = cb; if (AppState.screen === 'dashboard') renderCurrentScreen(); } });
       AppState.screen = 'dashboard'; renderCurrentScreen();
@@ -154,9 +160,9 @@ async function performLogin() {
         if (init && init.status === 'maintenance') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.alert('THÔNG BÁO BẢO TRÌ', init.message); return; }
         if (!init || init.status !== 'ok') init = null;
       }
-      if (init) sync = await ApiClient.get('loginSync', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', fast: '1' }, 35000);
+      if (init) sync = await ApiClient.get('loginSync', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', petId: selPetId, fast: '1' }, 35000);
       else {
-        var bun = await ApiClient.get('loginFast', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '' }, 35000);
+        var bun = await ApiClient.get('loginFast', { studentId: id, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', petId: selPetId }, 35000);
         if (typeof EpochGuard !== 'undefined' && EpochGuard.reloading) return;
         if (bun && bun.status === 'maintenance') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.alert('THÔNG BÁO BẢO TRÌ', bun.message); return; }
         if (!bun || bun.status !== 'ok') { AppState._syncingLogin = false; AppState.screen = 'login'; renderCurrentScreen(); AppUI.toast((bun && bun.message) || 'Đăng nhập thất bại!'); return; }
@@ -345,6 +351,7 @@ function renderDashboardScreen(root) {
     '<button id="s16FloatTopBtn" class="float-top-btn" data-act="scrollTop" title="Lên đầu trang">▲</button>';
 
   if (typeof startDashBuffClock_ === 'function') startDashBuffClock_();
+  if (!isPrev && typeof prewarmTs10Cache_ === 'function') prewarmTs10Cache_();
   if (AppState.playGoldFx && !isPrev) {
     AppState.playGoldFx = false;
     setTimeout(function () { animateGoldRoll('s16GoldMain', p.gold, true); }, 60);

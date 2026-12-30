@@ -147,6 +147,10 @@ function s16ApiLoginSync_(grade, fRec, params) {
   }
   var fresh = (attRes.awarded || taxRes.taxed || demoTop) ? Ledger.findStudentRow_(stuSh, sid) : found, row = fresh ? fresh.data : [];
   var invRow = isPrevLock ? {} : CoreHub.safeJsonParse(CoreHub.safeReadVault(row[S.INV_JSON]), {});
+  var prefPet = parseInt(params.petId, 10) || 0;
+  if (!isPrevLock && prefPet >= 1 && prefPet <= 24 && (!invRow._pets || !invRow._pets.o) && typeof PetSanctuaryS16 !== 'undefined') {
+    try { CoreHub.withGradeLock(grade, function () { var fP = Ledger.findStudentRow_(stuSh, sid); if (!fP) return; var ivP = CoreHub.safeJsonParse(CoreHub.safeReadVault(fP.data[S.INV_JSON]), {}); if (ivP._pets && ivP._pets.o) return; var lg = (ivP._guard && parseInt(ivP._guard.lv, 10) > 1) ? Math.min(5, parseInt(ivP._guard.lv, 10)) : 1; ivP._pets = { m: prefPet, o: {}, cb: {}, ms: {}, b: [], wk: Utilities.formatDate(CoreHub.nowVN(), S16_META.tz, "yyyy-'W'ww"), wb: 0 }; ivP._pets.o[String(prefPet)] = lg; CoreHub.safeWriteVault(stuSh, fP.row, S.INV_JSON + 1, JSON.stringify(ivP), sid + '_INV'); invRow = ivP; }, 8000); } catch (eP) {}
+  }
   if (!isPrevLock && invRow && invRow._hasGhost && typeof PvPS16 !== 'undefined' && PvPS16.tickGhostLogins) PvPS16.tickGhostLogins(gSS, sid);
   var skipPvp = isPrevLock || String(params.fast || '') === '1', page = s16ApiGetLogsPage_(grade, { studentId: sid, offset: 0, limit: skipPvp ? 20 : 30 });
   var prevFcCnt = isPrevLock ? page.logs.filter(function (x) { return x.act === 'PREVIEW_FLASHCARD' && x.secStatus === 'OK'; }).length : 0;

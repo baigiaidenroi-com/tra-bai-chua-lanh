@@ -40,7 +40,7 @@ function renderBxh5TabAndIeltsHtml_(isPrev, allStu, dc, p, vst) {
     rowsHtml = top5.map(function (u, idx) {
       var isMe = u.id === AppState.studentId;
       var pId = parseInt(u.petId, 10) || ((idx % 24) + 1), pLv = Math.max(1, Math.min(5, parseInt(u.petLv, 10) || 1));
-      var pIc = (typeof s16ArtImg === 'function') ? s16ArtImg('v3_pet_' + String(pId).padStart(2, '0') + '_lv' + pLv, 'bxh-pet-mini', 'Linh Thú', '🐉') : '';
+      var pIc = (typeof s16ArtImg === 'function') ? s16ArtImg('v3_ava_' + String(pId).padStart(2, '0') + '_lv' + pLv, 'bxh-pet-mini', 'Linh Vệ Sĩ', '🐉') : '';
       return '<div class="bxh-row-pro bxh-has-pet' + (idx === 0 ? ' top1' : '') + (isMe ? ' me' : '') + (idx >= 3 ? ' bxh-mob-extra' : '') + '" data-act="openPetShowcase" data-sid="' + escapeHtml(u.id || '') + '" title="Bấm xem Tủ Kính Vinh Quang của ' + escapeHtml(u.name || u.id) + '"><span class="bxh-name-wrap">' + (medals[idx] || ('#' + (idx + 1))) + pIc + '<span>' + escapeHtml(u.name || u.id) + (isMe ? ' (BẠN)' : '') + '</span></span><span style="color:#b91c1c;white-space:nowrap;">' + escapeHtml(fmt(u)) + '</span></div>';
     }).join('') || '<div style="padding:14px;text-align:center;font-size:13.5px;color:#64748b;font-weight:800;">Chưa có dữ liệu ở bảng này — hãy là người đầu tiên ghi danh nhé!</div>';
     if (top5.length > 3) {
@@ -184,7 +184,7 @@ function openSettingsModal_() {
     '<div class="set-row"><div><div class="set-row-title">🐞 Báo Lỗi 1 Chạm (Thợ Săn Lỗi)</div><div class="set-row-sub">Gửi lỗi cho thầy để nhận thưởng Vàng nếu phát hiện lỗi thật.</div></div><button class="btn btn-sm btn-yellow" data-act="openBugReport">GỬI BÁO LỖI</button></div>' +
     '<div class="set-row"><div><div class="set-row-title">🛡️ Hiến Chương Nhân Văn (10 Cam Kết)</div><div class="set-row-sub">Xem trọn bộ 10 cam kết bảo vệ &amp; công bằng học sinh.</div></div><button class="btn btn-sm btn-green" data-act="openCharter">ĐỌC 10 CAM KẾT</button></div>' +
     '<div class="set-row" style="background:#FFF5F5;border-color:#FCA5A5;"><div><div class="set-row-title" style="color:#991B1B;">🚪 Đăng Xuất Tài Khoản</div><div class="set-row-sub" style="color:#7F1D1D;">Phiên bản hiện hành: <b>' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</b></div></div><button class="btn btn-sm btn-red" data-act="logout">ĐĂNG XUẤT</button></div>';
-  AppUI.openModal('⚙️ CÀI ĐẶT & TIỆN ÍCH', html, '#0f172a', '#facc15', '');
+  AppUI.openModal('⚙️ CÀI ĐẶT & TIỆN ÍCH', '<div class="set-compact-wrap">' + html + '</div>', '#0f172a', '#facc15', '');
 }
 
 function handlePhaBUiClick(act, el) {

@@ -101,11 +101,13 @@ function renderTuBaoBonHtml() {
     '<div style="display:flex;gap:5px;"><button id="s16TbbLogBtn" class="btn btn-sm" style="background:#fff;" data-act="openTreasuryLog">📜 SỔ KÊ KHAI LỘC KHỐ</button><button class="btn btn-sm btn-dark" data-act="toggleTbb">' + (collapsed ? 'MỞ RỘNG' : 'THU GỌN') + '</button></div></div>';
   if (collapsed) return '<div class="tbb-card">' + head + '<div style="font-size:14px;font-weight:900;color:#b91c1c;margin-top:4px;">Tổng Hũ Lộc: ' + fmtGold(pool) + 'V · Phong Ấn Kỳ #' + wb.cycle + ': ' + fmtGold(wb.hp) + '/' + fmtGold(wb.maxHp) + '</div></div>';
 
-  return '<div id="s16TbbCard" class="tbb-card tbb-lv-' + tier + fxCls + '" style="position:relative;">' + head +
+  var myGoldNow = (AppState.profile && AppState.profile.gold) || 0;
+  var bongLocStrip = '<div class="tbb-wallet-bar"><div style="display:flex;align-items:center;gap:7px;min-width:0;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_bongloc', 'ev-mini-ic', 'Bổng Lộc', '💰') : '💰') + '<span class="tbb-wallet-lbl">BỔNG LỘC CỦA BẠN</span></div><div style="display:flex;align-items:baseline;gap:6px;"><span id="s16GoldMain" class="tbb-wallet-num">' + fmtGold(myGoldNow) + '</span><span class="tbb-wallet-unit">VÀNG</span></div></div>';
+  return '<div id="s16TbbCard" class="tbb-card tbb-lv-' + tier + fxCls + '" style="position:relative;">' + bongLocStrip + head +
     '<div class="tbb-hero-flex"><div class="tbb-pot-stage lv' + tier + '" data-act="openTbbTierGuide" title="Bấm xem chú thích 5 Cấp Tụ Bảo Bồn" style="cursor:pointer;">' + (tier >= 4 ? '<div class="tbb-fire-halo"></div>' : '') + getTuBaoBonSvg_(tier) + '<span class="tbb-lv-tag">CẤP ' + tier + '/5 ⓘ</span></div>' +
-      '<div style="flex:1;min-width:220px;">' +
+      '<div style="flex:1;min-width:200px;">' +
         '<div style="font-size:11.5px;font-weight:900;color:#92400e;">100% THUẾ 15% PVP/1V1 + 50% PHÍ KHO + 25% THUẾ SỔ ĐEN + 10% CHỢ ĐEN/VIP</div>' +
-        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0;"><span id="s16TbbPoolNum" class="gold-kpi-num" style="color:#991B1B;font-size:clamp(24px,5vw,34px);line-height:1.1;letter-spacing:-0.4px;">' + fmtGold(pool) + ' VÀNG</span>' + deltaBadge + '</div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0;"><span id="s16TbbPoolNum" class="gold-kpi-num tbb-pool-giant">' + fmtGold(pool) + ' VÀNG</span>' + deltaBadge + '</div>' +
         '<div class="tbb-grow-box"><div style="font-size:11px;font-weight:900;color:#9a3412;">✨ ' + growTxt + '</div><div class="tbb-grow-track"><div class="tbb-grow-fill" style="width:' + growPct + '%;"></div></div></div>' +
         '<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900;margin-top:6px;gap:6px;flex-wrap:wrap;"' + (wb.cycleEndMs ? (' data-exp="' + wb.cycleEndMs + '"') : '') + '><span id="s16BossHpTxt">🔥 Phong Ấn Hũ Lộc #' + wb.cycle + ': ' + fmtGold(wb.hp) + '/' + fmtGold(wb.maxHp) + '</span><span style="color:#b91c1c;">Vỡ Ấn chia 75% Hũ' + (wb.myDmg ? (' (Bạn: ' + wb.myPct + '%)') : '') + endNote + '</span></div>' +
         '<div class="boss-hp-track"><div id="s16BossHpFill" class="boss-hp-fill" style="width:' + hpPct + '%;"></div></div>' +
@@ -120,22 +122,20 @@ function renderTuBaoBonHtml() {
 function renderDashThienCoCardHtml_() {
   var pv = AppState.pvpState || {}, cost = getRuleNum('LOTTO_COST', 1500), pool = parseInt(pv.lottoPool, 10) || 0;
   var myT = Array.isArray(pv.myTickets) ? pv.myTickets : [], last = pv.lastLottoDraw || null;
-  var myPills = myT.length ? myT.map(function (t) { return '<span class="pill tc-num-pill">#' + escapeHtml(t.number) + '</span>'; }).join(' ') : '<span style="font-size:12.5px;color:#64748b;font-weight:700;">Tuần này bạn chưa chốt số nào</span>';
-  var lastTxt = last ? ('Kỳ trước: <b>#' + escapeHtml(last.winNum) + '</b> (' + fmtGold(last.pool || 0) + 'V)') : 'Quay thưởng định kỳ Chủ Nhật hàng tuần (00–99)';
+  var myPills = myT.length ? myT.map(function (t) { return '<span class="pill tc-num-pill">#' + escapeHtml(t.number) + '</span>'; }).join(' ') : '<span style="font-size:12px;color:#64748b;font-weight:700;">Chưa chốt số tuần này</span>';
+  var lastTxt = last ? ('Kỳ trước: <b>#' + escapeHtml(last.winNum) + '</b> (' + fmtGold(last.pool || 0) + 'V)') : 'Quay thưởng Chủ Nhật (00–99)';
   return '<div class="tbb-card tc-dash-card">' +
-    '<div class="tc-head"><b style="font-size:16px;color:#1e3a8a;">🎫 KIM BẢNG THIÊN CƠ TUẦN (00–99)</b><span class="pill" style="background:#2563eb;color:#fff;">' + fmtGold(cost) + 'V / VÉ</span></div>' +
-    '<div class="tc-hero-row">' +
-      '<div class="tc-icon-stage">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ev_lotto', 'tc-big-icon', 'Kim Bảng Thiên Cơ', '🎫') : '🎫') + '</div>' +
-      '<div style="flex:1;min-width:0;">' +
-        '<div style="font-size:12px;font-weight:800;color:#475569;">QUỸ THƯỞNG THIÊN CƠ TUẦN NÀY</div>' +
-        '<div class="gold-kpi-num tc-pool-num">' + fmtGold(pool) + ' VÀNG</div>' +
-        '<div style="font-size:12.5px;font-weight:700;color:#334155;margin-top:2px;">✦ ' + lastTxt + '</div>' +
-      '</div></div>' +
-    '<div class="tc-my-box"><div style="font-size:12px;font-weight:900;color:#1e3a8a;margin-bottom:4px;">🎟️ SỐ BẠN ĐÃ CHỐT (' + myT.length + ' VÉ):</div><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' + myPills + '</div></div>' +
-    '<div class="tc-buy-row">' +
-      '<input id="s16DashLottoNum" class="inp tc-num-inp" maxlength="2" inputmode="numeric" placeholder="00–99">' +
-      '<button type="button" class="btn btn-sm btn-yellow" data-act="randDashLotto" title="Chọn số may mắn ngẫu nhiên">🎲 NGẪU NHIÊN</button>' +
-      '<button type="button" class="btn btn-sm btn-blue" data-act="buyDashLotto">🎫 CHỐT SỐ (' + fmtGold(cost) + 'V)</button>' +
+    '<div class="tc-head"><b style="font-size:15px;color:#1e3a8a;">🎫 THIÊN CƠ TUẦN</b><span class="pill" style="background:#2563eb;color:#fff;">' + fmtGold(cost) + 'V/VÉ</span></div>' +
+    '<div class="tc-hero-col">' +
+      '<div class="tc-icon-stage tc-stage-xl">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ev_lotto', 'tc-big-icon', 'Kim Bảng Thiên Cơ', '🎫') : '🎫') + '</div>' +
+      '<div style="font-size:11.5px;font-weight:900;color:#475569;margin-top:4px;">QUỸ THƯỞNG THIÊN CƠ</div>' +
+      '<div class="gold-kpi-num tc-pool-num">' + fmtGold(pool) + ' VÀNG</div>' +
+      '<div style="font-size:12px;font-weight:700;color:#334155;">✦ ' + lastTxt + '</div>' +
+    '</div>' +
+    '<div class="tc-my-box"><div style="font-size:11.5px;font-weight:900;color:#1e3a8a;margin-bottom:3px;">🎟️ SỐ ĐÃ CHỐT (' + myT.length + '):</div><div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">' + myPills + '</div></div>' +
+    '<div class="tc-buy-stack">' +
+      '<div class="tc-buy-top"><input id="s16DashLottoNum" class="inp tc-num-inp" maxlength="2" inputmode="numeric" placeholder="00–99"><button type="button" class="btn btn-sm btn-yellow" data-act="randDashLotto" title="Chọn số may mắn">🎲 RANDOM</button></div>' +
+      '<button type="button" class="btn btn-sm btn-blue" style="width:100%;" data-act="buyDashLotto">🎫 CHỐT SỐ (' + fmtGold(cost) + 'V)</button>' +
     '</div></div>';
 }
 
@@ -210,7 +210,7 @@ function buildVipTabHtml(gold) {
   var gCpnCost = (gd.nextCost && cpnG) ? Math.round(gd.nextCost * (100 - cpnG.pct) / 100) : 0;
   var guardCard = !isPvV ? ('<div class="neo-card" style="background:linear-gradient(135deg,#eef2ff,#e0f2fe);border-color:#2563eb;margin-top:10px;">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-      '<div><b style="font-size:14.5px;color:#1e3a8a;">⚔️ LUYỆN LINH VỆ SĨ 5 CẢNH GIỚI — HIỆN TẠI: CẤP ' + gd.lv + ' [' + escapeHtml(gd.name) + ']</b>' +
+      '<div><b style="font-size:14.5px;color:#1e3a8a;">🛡️ BỔ TRỢ CẢNH GIỚI THI L1 (LINH VỆ SĨ CẤP ' + gd.lv + ' · ' + escapeHtml(gd.name) + ')</b>' +
       '<div style="font-size:12px;font-weight:800;color:#334155;margin-top:3px;">Thưởng Thi L1: <b style="color:#15803d;">+' + gd.l1Pct + '%</b> · Lương tuần: <b>' + fmtGold(gd.upkeep) + 'V/tuần</b> (hết tiền tạm nghỉ 0%, không trừ âm ví)' + (gd.resting ? ' <span class="pill" style="background:#dc2626;color:#fff;">ĐANG TẠM NGHỈ</span>' : '') + '</div></div>' +
       '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
         (gd.resting ? '<button class="btn btn-sm btn-green" data-act="payGuardUpkeep">⚡ TRẢ LƯƠNG TUẦN (' + fmtGold(gd.upkeep) + 'V)</button>' : '') +
@@ -232,7 +232,7 @@ function buildVipTabHtml(gold) {
         return '<button class="btn btn-sm ' + (poor ? 'btn-disabled' : 'btn-red') + '" style="flex:1;" data-act="buyVip" data-tier="' + t.id + '">' + (curV.active ? '⬆️ NÂNG CẤP' : 'KÍCH HOẠT') + '</button>';
       })() + '</div></div></div>';
   }).join('') + '</div>' +
-    (!isPvV ? '<div class="neo-card pet-sanc-banner" data-act="openPetSanctuary" role="button" style="margin-top:10px;"><div><b style="font-size:15.5px;color:#FEF08A;">🏛️ THÁNH ĐIỆN 24 LINH VỆ SĨ 3D CỔ TRANG (LV1 → LV5)</b><div style="font-size:12.5px;color:#E0F2FE;font-weight:700;margin-top:2px;">Sưu tầm 24 Linh Thú · Tiến hóa 5 cấp siêu bá khí · 7 Bộ Combo Rương &amp; 4 Mốc Vinh Quang!</div></div><button type="button" class="btn btn-sm btn-yellow" data-act="openPetSanctuary">🐉 VÀO THÁNH ĐIỆN</button></div>' : '') + guardCard;
+    (!isPvV ? '<div class="neo-card pet-sanc-banner" data-act="openPetSanctuary" role="button" style="margin-top:10px;"><div><b style="font-size:15.5px;color:#FEF08A;">🏛️ THÁNH ĐIỆN 24 LINH VỆ SĨ 3D CỔ TRANG (LV1 → LV5)</b><div style="font-size:12.5px;color:#E0F2FE;font-weight:700;margin-top:2px;">Sưu tầm 24 Linh Vệ Sĩ · Tiến hóa 5 cấp siêu bá khí · 7 Bộ Combo Rương &amp; 4 Mốc Vinh Quang!</div></div><button type="button" class="btn btn-sm btn-yellow" data-act="openPetSanctuary">🐉 VÀO THÁNH ĐIỆN</button></div>' : '') + guardCard;
 }
 
 function buildPerksTabHtml(gold) {
@@ -273,7 +273,10 @@ function renderTetCoupletsSideHtml() {
 function renderTetCoupletMobHtml() {
   if (Number(AppState.rules.TET_EVENT_ON) === 0 || AppState.liteMode) return '';
   var maiM = typeof s16ArtImg === 'function' ? s16ArtImg('mai', 'mob-arch-fl', 'Hoa Mai', '🌼') : '🌼', daoM = typeof s16ArtImg === 'function' ? s16ArtImg('dao', 'mob-arch-fl', 'Hoa Đào', '🌸') : '🌸';
-  return '<div class="tet-mob-arch" aria-hidden="true"><div class="tet-mob-row">' + maiM + '<div class="tet-mob-scrolls"><div class="tet-mob-plaque"><div class="tet-mob-en">STUDY SMART, GET 10/10</div><div class="tet-mob-vn">🌼 Học thông minh · Thi 10!</div></div><div class="tet-mob-plaque"><div class="tet-mob-en">NEW WORDS EVERY DAY</div><div class="tet-mob-vn">🌸 Từ mới mỗi ngày · Top!</div></div></div>' + daoM + '</div></div>';
+  var hlDone = !!(AppState.pvpState && AppState.pvpState.haiLocDoneToday);
+  var hlMob = (AppState.screen === 'dashboard' && !(typeof isStudentPreviewMode === 'function' && isStudentPreviewMode()))
+    ? ('<button type="button" class="btn btn-sm ' + (hlDone ? 'btn-dark' : 'btn-yellow') + ' mob-hl-btn" data-act="startTetHaiLoc">' + (hlDone ? '✓ ĐÃ HÁI LỘC' : '🌸 HÁI LỘC') + '</button>') : '';
+  return '<div class="tet-mob-arch"><div class="tet-mob-row">' + maiM + '<div class="tet-mob-scrolls"><div class="tet-mob-plaque"><div class="tet-mob-en">STUDY SMART, GET 10/10</div><div class="tet-mob-vn">🌼 Học thông minh · Thi 10!</div></div><div class="tet-mob-plaque"><div class="tet-mob-en">NEW WORDS EVERY DAY</div><div class="tet-mob-vn">🌸 Từ mới mỗi ngày · Top!</div></div></div>' + hlMob + daoM + '</div></div>';
 }
 var _dashBuffClockId = null;
 function fmtCountdownFE_(expMs) {
@@ -285,7 +288,7 @@ function fmtCountdownFE_(expMs) {
 function startDashBuffClock_() {
   if (_dashBuffClockId) clearInterval(_dashBuffClockId);
   _dashBuffClockId = setInterval(function () {
-    if (AppState.screen !== 'dashboard') { clearInterval(_dashBuffClockId); _dashBuffClockId = null; return; }
+    if (AppState.screen !== 'dashboard' && AppState.screen !== 'ts10') { clearInterval(_dashBuffClockId); _dashBuffClockId = null; return; }
     if (typeof updateWingClockTick_ === 'function') updateWingClockTick_();
     document.querySelectorAll('[data-exp]').forEach(function (el) {
       var exp = parseInt(el.getAttribute('data-exp'), 10) || 0, lb = el.getAttribute('data-lbl') || '';

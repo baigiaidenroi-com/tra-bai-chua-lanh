@@ -114,7 +114,7 @@ function renderTs10NavMobileBarHtml_(s) {
   var pct = Math.round((doneN * 100) / Math.max(1, tot));
   var curFlg = !!(s.flags && s.flags[s.idx]);
   return '<div class="ts10-nav-mob-bar">' +
-    '<button type="button" class="btn btn-sm ts10-mob-back-btn" data-act="ts10BackHub" title="Quay lại TS10">←</button>' +
+    '<button type="button" class="btn btn-sm ts10-mob-back-btn ts10-back-btn" data-act="ts10BackHub" title="Quay lại danh sách TS10">← Quay lại</button>' +
     '<button type="button" class="ts10-nav-prog-btn" data-act="ts10OpenNavSheet">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:12px;font-weight:900;">' +
         '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">CĐ' + escapeHtml(s.topic) + '·L' + s.level + ' · Câu ' + (s.idx + 1) + '/' + tot + ' · Đúng ' + (s.correctHashes || []).length + (flagN ? (' · ⚑' + flagN) : '') + '</span>' +
@@ -127,23 +127,28 @@ function renderTs10NavMobileBarHtml_(s) {
 
 function renderTs10NavHorizBarHtml_(s) {
   var tot = s.items.length, doneN = countTs10Answered_(s), curFlg = !!(s.flags && s.flags[s.idx]);
+  var mainCtaShown = !!(s.checked && s.idx + 1 >= tot);
+  var subBtn = mainCtaShown ? '' : (doneN >= tot
+    ? ('<button type="button" class="btn btn-sm btn-green" data-act="ts10SubmitNow">' + (s.serverRes ? '📊 Bảng điểm' : '🏁 Nộp bài &amp; nhận thưởng') + '</button>')
+    : (doneN > 0 ? ('<button type="button" class="btn btn-sm ts10-early-sub" data-act="ts10SubmitNow">Nộp sớm (' + doneN + '/' + tot + ')</button>') : ''));
   return '<div class="ts10-nav-horiz">' +
-    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1;"><b style="font-size:12.5px;color:var(--ds-ink);white-space:nowrap;">🗺️ Bản đồ (' + doneN + '/' + tot + '):</b><div class="ts10-qmap-horiz">' + buildTs10DotsHtml_(s, false) + '</div></div>' +
+    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1;"><b style="font-size:13px;color:var(--ds-ink);white-space:nowrap;">🗺️ Bản đồ (' + doneN + '/' + tot + '):</b><div class="ts10-qmap-horiz">' + buildTs10DotsHtml_(s, false) + '</div></div>' +
     '<div style="display:flex;gap:6px;flex-shrink:0;">' +
-      '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ Bỏ cờ' : '⚐ Gắn cờ') + '</button>' +
-      '<button type="button" class="btn btn-sm btn-green" data-act="ts10SubmitNow">📊 Xem kết quả (' + doneN + '/' + tot + ')</button>' +
+      '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ Bỏ cờ' : '⚐ Gắn cờ') + '</button>' + subBtn +
     '</div></div>';
 }
 
 function renderTs10NavSidebarHtml_(s) {
   var tot = s.items.length, doneN = countTs10Answered_(s), flagN = countTs10Flags_(s);
-  var curFlg = !!(s.flags && s.flags[s.idx]);
+  var curFlg = !!(s.flags && s.flags[s.idx]), mainCtaShown = !!(s.checked && s.idx + 1 >= tot);
+  var subBtn = mainCtaShown ? '' : (doneN >= tot
+    ? ('<button type="button" class="btn btn-sm btn-green" style="width:100%;margin-top:6px;" data-act="ts10SubmitNow">' + (s.serverRes ? '📊 QUAY LẠI BẢNG ĐIỂM' : '🏁 NỘP BÀI &amp; NHẬN THƯỞNG') + '</button>')
+    : (doneN > 0 ? ('<button type="button" class="btn btn-sm ts10-early-sub" style="width:100%;margin-top:6px;" data-act="ts10SubmitNow">Nộp sớm (' + doneN + '/' + tot + ')</button>') : ''));
   return '<aside class="neo-card ts10-nav-sidebar">' +
     '<div style="font-size:13.5px;font-weight:900;color:var(--ds-ink);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><span>🗺️ BẢN ĐỒ CÂU HỎI</span><span style="font-size:12px;color:var(--ds-accent-blue);">' + doneN + '/' + tot + '</span></div>' +
     '<div class="ts10-qmap-grid">' + buildTs10DotsHtml_(s, false) + '</div>' +
     '<div class="qmap-legend"><span><i class="lg-dot ok"></i>Đúng</span><span><i class="lg-dot bad"></i>Sai</span><span><i class="lg-dot flag"></i>Cờ (' + flagN + ')</span><span><i class="lg-dot todo"></i>Chưa</span></div>' +
-    '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="width:100%;margin-top:8px;' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ BỎ GẮN CỜ CÂU ' + (s.idx + 1) : '⚐ GẮN CỜ PHÂN VÂN') + '</button>' +
-    '<button type="button" class="btn btn-sm btn-green" style="width:100%;margin-top:6px;" data-act="ts10SubmitNow">📊 XEM KẾT QUẢ (' + doneN + '/' + tot + ')</button>' +
+    '<button type="button" class="btn btn-sm ' + (curFlg ? 'btn-yellow' : '') + '" style="width:100%;margin-top:8px;' + (curFlg ? '' : 'background:#fff;') + '" data-act="ts10FlagQ">' + (curFlg ? '⚑ BỎ GẮN CỜ CÂU ' + (s.idx + 1) : '⚐ GẮN CỜ PHÂN VÂN') + '</button>' + subBtn +
     '<div class="qmap-keys-tip">⌨️ Phím tắt PC: <b>←/→</b> Chuyển câu · <b>1–4</b> Chọn A–D · <b>F</b> Cờ · <b>Enter</b> Tiếp</div>' +
   '</aside>';
 }
@@ -153,7 +158,7 @@ function openTs10NavSheet_() {
   var doneN = countTs10Answered_(s), flagN = countTs10Flags_(s);
   var body = '<div class="qmap-legend" style="margin-bottom:10px;"><span><i class="lg-dot ok"></i>Đúng (' + (s.correctHashes || []).length + ')</span><span><i class="lg-dot bad"></i>Sai (' + (s.wrongItems || []).length + ')</span><span><i class="lg-dot flag"></i>Gắn cờ (' + flagN + ')</span><span><i class="lg-dot todo"></i>Chưa (' + Math.max(0, s.items.length - doneN) + ')</span></div>' +
     '<div class="ts10-qmap-grid sheet-grid">' + buildTs10DotsHtml_(s, true) + '</div>';
-  var foot = '<button class="btn btn-sm btn-green" style="width:100%;" data-act="ts10SubmitNow">📊 XEM KẾT QUẢ &amp; NHẬN THƯỞNG (' + doneN + '/' + s.items.length + ')</button>';
+  var foot = doneN > 0 ? ('<button class="btn btn-sm btn-green" style="width:100%;" data-act="ts10SubmitNow">🏁 NỘP BÀI &amp; NHẬN THƯỞNG (' + doneN + '/' + s.items.length + ')</button>') : '';
   if (typeof AppUI.openSheet === 'function') AppUI.openSheet('🗺️ BẢN ĐỒ CÂU HỎI TS10', body, '#1e3a8a', '#fff', foot, '', { group: 'TS10_NAV' });
   else AppUI.openModal('🗺️ BẢN ĐỒ CÂU HỎI TS10', body, '#1e3a8a', '#fff', foot);
 }

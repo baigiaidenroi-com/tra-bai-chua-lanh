@@ -101,3 +101,70 @@
   .parent-log-pc { display: none !important; }
   .parent-log-mob { display: block !important; }
 }
+
+/* =========================================================================
+   v3.06 GD3: TS10 FULL-SCREEN PRACTICE OVERLAY (100VW, LARGE CRISP TEXT,
+   PROMINENT ← QUAY LẠI BUTTON & ZERO DUPLICATE SUBMIT BUTTONS)
+   ========================================================================= */
+
+.ts10-hub-topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 10px;
+}
+.ts10-back-btn {
+  background: #1E293B !important; color: #FFFFFF !important;
+  border: 2px solid #0F172A !important; font-weight: 900 !important;
+  padding: 6px 13px !important; white-space: nowrap;
+}
+.ts10-back-btn:hover { background: #0F172A !important; color: #FEF08A !important; }
+.ts10-early-sub {
+  background: #FFFFFF !important; color: #15803D !important;
+  border: 1.5px solid #86EFAC !important; font-weight: 800 !important;
+}
+
+/* TRUE 100VW FULL-SCREEN WORKSPACE FOR TS10 PRACTICE & RESULT */
+body.ts10-fullscreen .app-shell {
+  max-width: 100vw !important; width: 100% !important;
+  padding: 0 !important; margin: 0 !important;
+}
+body.ts10-fullscreen .ts10-fs-frame {
+  max-width: 100% !important; width: 100% !important; min-height: 100dvh !important;
+  border-radius: 0 !important; border: none !important; box-shadow: none !important; margin: 0 !important;
+}
+body.ts10-fullscreen .ts10-fs-body {
+  padding: 10px 20px 26px 20px !important; min-height: 100dvh;
+}
+body.ts10-fullscreen .ts10-fs-bar {
+  background: #FFFFFF; border: 1.5px solid var(--ds-border-strong); border-radius: 12px;
+  padding: 8px 12px !important; margin-bottom: 10px !important;
+  box-shadow: 0 2px 8px rgba(20, 18, 16, 0.06);
+}
+body.ts10-fullscreen .ts10-read-split {
+  display: grid !important; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+  gap: 16px !important; align-items: start !important;
+}
+body.ts10-fullscreen .ts10-play-shell {
+  grid-template-columns: minmax(0, 1fr) 264px !important; gap: 16px !important;
+}
+body.ts10-fullscreen .ts10-q-col.s16-read-cap { max-width: 100% !important; }
+body.ts10-fullscreen .ts10-pass-text {
+  font-size: clamp(16px, 1.25vw, 18.5px) !important; line-height: 1.78 !important;
+}
+body.ts10-fullscreen .ts10-prompt-txt {
+  font-size: clamp(16.5px, 1.35vw, 19.5px) !important; line-height: 1.55 !important;
+}
+body.ts10-fullscreen .ts10-opt-btn {
+  font-size: clamp(15.5px, 1.2vw, 17.5px) !important; padding: 11px 14px !important;
+}
+body.ts10-fullscreen .ts10-para-pair { font-size: 15.5px !important; }
+
+@media (max-width: 900px) {
+  body.ts10-fullscreen .ts10-read-split { grid-template-columns: 1fr !important; gap: 10px !important; }
+  body.ts10-fullscreen .ts10-play-shell { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 640px) {
+  body.ts10-fullscreen .ts10-fs-body { padding: 7px 8px 20px 8px !important; }
+  .ts10-mob-back-btn.ts10-back-btn { padding: 5px 9px !important; font-size: 12px !important; width: auto !important; }
+  body.ts10-fullscreen .ts10-pass-text { font-size: 15.5px !important; }
+  body.ts10-fullscreen .ts10-prompt-txt { font-size: 16.5px !important; }
+}

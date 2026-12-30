@@ -21,6 +21,9 @@ var PET_LV_NAMES_FE_ = ['', 'Lv1 Sơ Sinh', 'Lv2 Học Việc', 'Lv3 Chiến Tư
 function petImgCode_(pid, lv) {
   return 'v3_pet_' + String(Math.max(1, Math.min(24, parseInt(pid, 10) || 1))).padStart(2, '0') + '_lv' + Math.max(1, Math.min(5, parseInt(lv, 10) || 1));
 }
+function petAvaCode_(pid, lv) {
+  return 'v3_ava_' + String(Math.max(1, Math.min(24, parseInt(pid, 10) || 1))).padStart(2, '0') + '_lv' + Math.max(1, Math.min(5, parseInt(lv, 10) || 1));
+}
 
 function getPetStateFE_() {
   var pv = AppState.pvpState || {}, st = pv.petState;
@@ -40,7 +43,7 @@ function getPetStateFE_() {
 
 function buildPetInspectorHtml_(st, gold) {
   var pid = PetSanctuaryState.selId || st.activeId || 1;
-  var meta = (typeof PETS_S16 !== 'undefined' && PETS_S16[pid - 1]) || { id: pid, name: 'Linh Thú #' + pid, icon: '🐉' };
+  var meta = (typeof PETS_S16 !== 'undefined' && PETS_S16[pid - 1]) || { id: pid, name: 'Hộ Vệ #' + pid, icon: '🐉' };
   var curLv = parseInt((st.owned || {})[String(pid)], 10) || 0;
   var pLv = Math.max(1, Math.min(5, PetSanctuaryState.previewLv || curLv || 1));
   var cmb = PET_COMBOS_FE_.find(function (c) { return c.members.indexOf(pid) > -1; });
@@ -49,7 +52,7 @@ function buildPetInspectorHtml_(st, gold) {
   var stagesHtml = [1, 2, 3, 4, 5].map(function (lv) {
     var reached = curLv >= lv, sel = pLv === lv;
     return '<button type="button" class="pet-stg-btn pet-stg-lv' + lv + (reached ? ' owned' : '') + (sel ? ' sel' : '') + '" data-act="petPrevLv" data-lv="' + lv + '">' +
-      '<div class="pet-stg-orb' + (lv === 5 ? ' is-max' : '') + '">' + s16ArtImg(petImgCode_(pid, lv), 'pet-stg-thumb', meta.name + ' Lv' + lv, meta.icon) + '</div>' +
+      '<div class="pet-stg-orb' + (lv === 5 ? ' is-max' : '') + '">' + s16ArtImg(petAvaCode_(pid, lv), 'pet-stg-thumb', meta.name + ' Lv' + lv, meta.icon) + '</div>' +
       '<span class="pet-stg-lbl">Lv' + lv + (reached ? ' ✓' : '') + '</span></button>';
   }).join('');
 
@@ -58,8 +61,8 @@ function buildPetInspectorHtml_(st, gold) {
     var g = st.gate || { canBuy: false, price: 2000, reason: '' };
     actBtns = g.canBuy
       ? ('<button type="button" class="btn ' + (gold < g.price ? 'btn-disabled' : 'btn-green') + '" style="width:100%;" data-act="petBuy" data-id="' + pid + '">🐉 RƯỚC VỀ THÁNH ĐIỆN (' + fmtGold(g.price) + 'V · LV1)</button>')
-      : ('<div class="pet-lock-note">🔒 ' + escapeHtml(g.reason || 'Hãy nuôi Linh Thú Lv1 lên Lv2 trước!') + '</div>' +
-        (g.blockPetId ? ('<button type="button" class="btn btn-sm btn-yellow" style="width:100%;margin-top:6px;" data-act="petSelect" data-id="' + g.blockPetId + '">👉 ĐI TỚI LINH THÚ CẦN NUÔI</button>') : ''));
+      : ('<div class="pet-lock-note">🔒 ' + escapeHtml(g.reason || 'Hãy nuôi Hộ Vệ Lv1 lên Lv2 trước!') + '</div>' +
+        (g.blockPetId ? ('<button type="button" class="btn btn-sm btn-yellow" style="width:100%;margin-top:6px;" data-act="petSelect" data-id="' + g.blockPetId + '">👉 ĐI TỚI HỘ VỆ CẦN NUÔI</button>') : ''));
   } else {
     var upBtn = curLv < 5
       ? ('<button type="button" class="btn ' + (gold < PET_UP_COSTS_FE_[curLv + 1] ? 'btn-disabled' : 'btn-red') + '" style="flex:1;" data-act="petUpgrade" data-id="' + pid + '">⚡ TIẾN HÓA LV' + (curLv + 1) + ' (' + fmtGold(PET_UP_COSTS_FE_[curLv + 1]) + 'V)</button>')
@@ -72,11 +75,11 @@ function buildPetInspectorHtml_(st, gold) {
 
   return '<div class="pet-insp-card">' +
     '<div class="pet-insp-hero">' +
-      '<div class="pet-hero-col"><div class="pet-hero-stage' + (pLv >= 5 ? ' lv5-aura' : '') + '">' + s16ArtImg(petImgCode_(pid, pLv), 'pet-hero-img', meta.name, meta.icon) + '</div><div class="pet-hero-lv-pill' + (pLv >= 5 ? ' is-max' : '') + '">' + PET_LV_NAMES_FE_[pLv] + '</div></div>' +
+      '<div class="pet-hero-col"><button type="button" class="pet-hero-stage' + (pLv >= 5 ? ' lv5-aura' : '') + '" data-act="openPetZoom" data-id="' + pid + '" data-lv="' + pLv + '" title="Bấm phóng to toàn thân 3D">' + s16ArtImg(petImgCode_(pid, pLv), 'pet-hero-img', meta.name, meta.icon) + '<span class="pet-zoom-hint">🔍 Phóng to</span></button><div class="pet-hero-lv-pill' + (pLv >= 5 ? ' is-max' : '') + '">' + PET_LV_NAMES_FE_[pLv] + '</div></div>' +
       '<div style="flex:1;min-width:170px;">' +
         '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><b style="font-family:var(--font-cond);font-size:23px;color:var(--ds-ink);">' + escapeHtml(meta.name) + '</b>' +
         (curLv > 0 ? ('<span class="pill" style="background:#dc2626;color:#fef08a;">Đang có: Lv' + curLv + '/5</span>') : '<span class="pill" style="background:#e2e8f0;color:#475569;">Chưa sở hữu</span>') + '</div>' +
-        (cmb ? ('<div style="font-size:12.5px;font-weight:800;color:#1e40af;margin:3px 0 6px 0;">✨ Bộ Duyên Phận: <b>' + escapeHtml(cmb.name) + '</b> (' + cmb.members.length + ' Linh Thú)</div>') : '') +
+        (cmb ? ('<div style="font-size:12.5px;font-weight:800;color:#1e40af;margin:3px 0 6px 0;">✨ Bộ Duyên Phận: <b>' + escapeHtml(cmb.name) + '</b> (' + cmb.members.length + ' Hộ Vệ)</div>') : '') +
         '<div class="pet-stg-strip">' + stagesHtml + '</div>' +
       '</div></div>' +
     '<div style="margin-top:8px;">' + actBtns + '</div></div>';
@@ -104,7 +107,7 @@ function buildPetCombosTabHtml_(st) {
       var lv = parseInt((st.owned || {})[String(mid)], 10) || 0;
       var mt = (typeof PETS_S16 !== 'undefined' && PETS_S16[mid - 1]) || { name: '#' + mid, icon: '🐉' };
       return '<button type="button" class="pet-cm-chip' + (lv > 0 ? ' has' : '') + '" data-act="petSelect" data-id="' + mid + '" title="' + escapeHtml(mt.name) + '">' +
-        s16ArtImg(petImgCode_(mid, lv || 1), 'pet-cm-ic', mt.name, mt.icon) +
+        s16ArtImg(petAvaCode_(mid, lv || 1), 'pet-cm-ic', mt.name, mt.icon) +
         '<span>' + escapeHtml(mt.name.split(' ').slice(-2).join(' ')) + '</span><b>' + (lv ? ('Lv' + lv) : '🔒') + '</b></button>';
     }).join('');
     var tierBtn = function (tNum, lbl, cnt, done, ready) {
@@ -112,7 +115,7 @@ function buildPetCombosTabHtml_(st) {
       if (ready) return '<button type="button" class="btn btn-sm btn-red" data-act="petClaimCombo" data-cid="' + c.id + '" data-tier="' + tNum + '">🎁 NHẬN MỐC ' + tNum + ' (' + lbl + ')</button>';
       return '<span class="pet-cm-prog">Mốc ' + tNum + ' (Lv' + (tNum === 1 ? 2 : (tNum === 2 ? 3 : 5)) + ' · ' + cnt + '/' + c.members.length + '): ' + lbl + '</span>';
     };
-    return '<div class="neo-card pet-cm-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><b style="font-size:15px;color:#1e3a8a;">✦ ' + escapeHtml(c.name) + ' (' + c.members.length + ' Linh Thú)</b></div>' +
+    return '<div class="neo-card pet-cm-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><b style="font-size:15px;color:#1e3a8a;">✦ ' + escapeHtml(c.name) + ' (' + c.members.length + ' Hộ Vệ)</b></div>' +
       '<div class="pet-cm-mems">' + mems + '</div>' +
       '<div class="pet-cm-tiers">' +
         tierBtn(1, c.m1, cs.c2, cs.t1Done, cs.t1Ready) +
@@ -133,7 +136,7 @@ function renderPetSanctuaryModal_() {
     '<span>💰 Ví: <b style="color:#15803d;">' + fmtGold(gold) + 'V</b></span>' +
     '<span class="pill" style="background:#fef9c3;color:#92400e;">Rước tuần này: ' + st.wkBuy + '/3</span></div>';
   var tabs = '<div class="grid-2" style="margin-bottom:10px;">' +
-    '<button type="button" class="btn btn-sm ' + (PetSanctuaryState.tab === 'roster' ? 'btn-red' : '') + '" style="' + (PetSanctuaryState.tab === 'roster' ? '' : 'background:#fff;') + '" data-act="petTab" data-tab="roster">🐉 KHO 24 LINH THÚ (LV1→LV5)</button>' +
+    '<button type="button" class="btn btn-sm ' + (PetSanctuaryState.tab === 'roster' ? 'btn-red' : '') + '" style="' + (PetSanctuaryState.tab === 'roster' ? '' : 'background:#fff;') + '" data-act="petTab" data-tab="roster">🐉 KHO 24 LINH VỆ SĨ (LV1→LV5)</button>' +
     '<button type="button" class="btn btn-sm ' + (PetSanctuaryState.tab === 'combos' ? 'btn-purple' : '') + '" style="' + (PetSanctuaryState.tab === 'combos' ? '' : 'background:#fff;') + '" data-act="petTab" data-tab="combos">👑 7 BỘ COMBO &amp; 4 MỐC' + (readyCnt ? (' (' + readyCnt + '🎁)') : '') + '</button></div>';
 
   var content = '';
@@ -146,12 +149,12 @@ function renderPetSanctuaryModal_() {
       return '<button type="button" class="pet-sanc-cell' + (lv > 0 ? ' owned' : ' locked') + (sel ? ' sel' : '') + (lv >= 5 ? ' maxlv' : '') + '" data-act="petSelect" data-id="' + p.id + '">' +
         (eq ? '<span class="pet-eq-star">⭐</span>' : '') +
         '<span class="pet-sanc-lv">' + (lv ? ('Lv' + lv) : '🔒') + '</span>' +
-        '<div class="pet-orb-frame' + (lv >= 5 ? ' is-max' : '') + '">' + s16ArtImg(petImgCode_(p.id, lv || 1), 'pet-sanc-ic', p.name, p.icon) + '</div>' +
+        '<div class="pet-orb-frame' + (lv >= 5 ? ' is-max' : '') + '">' + s16ArtImg(petAvaCode_(p.id, lv || 1), 'pet-sanc-ic', p.name, p.icon) + '</div>' +
         '<span class="pet-sanc-nm">' + escapeHtml(p.name) + '</span></button>';
     }).join('') + '</div>';
     content = insp + grid;
   }
-  AppUI.openModal('🏛️ THÁNH ĐIỆN LINH VỆ SĨ 3D (24 LINH THÚ)', topBar + tabs + content, '#7F1D1D', '#FEF08A', '<button class="btn btn-sm btn-yellow" data-act="closeModal">ĐÓNG THÁNH ĐIỆN</button>');
+  AppUI.openModal('🏛️ THÁNH ĐIỆN 24 LINH VỆ SĨ 3D', topBar + tabs + content, '#7F1D1D', '#FEF08A', '<button class="btn btn-sm btn-yellow" data-act="closeModal">ĐÓNG THÁNH ĐIỆN</button>');
 }
 
 async function openPetSanctuaryModal() {
@@ -190,6 +193,7 @@ async function openPetShowcaseModal_(targetSid) {
 }
 
 async function handlePetSanctuaryClick(act, el) {
+  if (act === 'openPetZoom') { openPetZoomModal_(el.getAttribute('data-id'), el.getAttribute('data-lv')); return true; }
   if (act === 'openPetSanctuary') { await openPetSanctuaryModal(); return true; }
   if (act === 'openPetShowcase') { await openPetShowcaseModal_(el.getAttribute('data-sid')); return true; }
   if (act === 'petTab') { PetSanctuaryState.tab = el.getAttribute('data-tab') || 'roster'; renderPetSanctuaryModal_(); return true; }
@@ -231,24 +235,47 @@ async function handlePetSanctuaryClick(act, el) {
   return false;
 }
 
+function openPetZoomModal_(pidIn, lvIn) {
+  var pid = Math.max(1, Math.min(24, parseInt(pidIn, 10) || 1));
+  var lv = Math.max(1, Math.min(5, parseInt(lvIn, 10) || 1));
+  var meta = (typeof PETS_S16 !== 'undefined' && PETS_S16[pid - 1]) || { id: pid, name: 'Hộ Vệ #' + pid, icon: '🐉' };
+  var cmb = PET_COMBOS_FE_.find(function (c) { return c.members.indexOf(pid) > -1; });
+  var lvTabs = [1, 2, 3, 4, 5].map(function (k) {
+    return '<button type="button" class="pet-zoom-tab' + (k === lv ? ' active' : '') + (k === 5 ? ' is-max' : '') + '" data-act="openPetZoom" data-id="' + pid + '" data-lv="' + k + '">Lv' + k + '</button>';
+  }).join('');
+  var body = '<div class="pet-zoom-wrap">' +
+    '<div class="pet-zoom-stage' + (lv === 5 ? ' is-max' : '') + '">' +
+      s16ArtImg(petImgCode_(pid, lv), 'pet-zoom-full-img', meta.name + ' Lv' + lv, meta.icon) +
+      '<span class="pet-zoom-badge' + (lv === 5 ? ' is-max' : '') + '">' + PET_LV_NAMES_FE_[lv] + '</span>' +
+    '</div>' +
+    '<div class="pet-zoom-tabs">' + lvTabs + '</div>' +
+    (cmb ? ('<div style="text-align:center;font-size:12.5px;font-weight:800;color:#1e40af;margin-top:4px;">✨ Bộ Duyên Phận: <b>' + escapeHtml(cmb.name) + '</b> (' + cmb.members.length + ' Hộ Vệ)</div>') : '') +
+  '</div>';
+  var foot = (AppState.screen === 'dashboard')
+    ? '<button class="btn btn-sm btn-yellow" data-act="openPetSanctuary">🏛️ VỀ THÁNH ĐIỆN</button><button class="btn btn-sm btn-dark" data-act="closeModal">ĐÓNG</button>'
+    : '<button class="btn btn-sm btn-red" style="width:100%;" data-act="closeModal">ĐÓNG XEM TOÀN THÂN</button>';
+  AppUI.openModal('✨ ' + meta.name.toUpperCase() + ' — TOÀN THÂN 3D', body, lv === 5 ? '#991B1B' : '#1E3A8A', '#FEF08A', foot);
+}
+
 function renderLoginPetShowcaseAndGridHtml_() {
   var list = (typeof PETS_S16 !== 'undefined' && Array.isArray(PETS_S16)) ? PETS_S16 : [];
   if (!list.length) return '';
   var selIdx = list.findIndex(function (x) { return x.name === AppState.petName; });
   var showPet = list[selIdx >= 0 ? selIdx : 0], showPid = (showPet && showPet.id) || 1;
-  var lvTags = ['', 'Lv1 · Sơ Sinh', 'Lv2 · Học Việc', 'Lv3 · Chiến Tướng', 'Lv4 · Đại Tông Sư', 'Lv5 · Chí Tôn MAX'];
+  var lvLong = ['', 'Lv1 · Sơ Sinh', 'Lv2 · Học Việc', 'Lv3 · Chiến Tướng', 'Lv4 · Tông Sư', 'Lv5 · Chí Tôn'];
   var evoHtml = '<div class="login-evo-showcase">' +
-    '<div class="login-evo-head"><div><span class="login-evo-kicker">✨ BẤM TỪNG LINH THÚ XEM TIẾN HÓA 5 CẤP</span><b class="login-evo-name">' + escapeHtml(showPet.name) + '</b></div>' +
-      '<span class="pill" style="background:#dc2626;color:#fef08a;">CUTE LV1 → BÁ KHÍ LV5</span></div>' +
+    '<div class="login-evo-head"><div><span class="login-evo-kicker">✨ BẤM HỘ VỆ ĐỂ CHỌN · BẤM CẤP ĐỘ PHÓNG TO TOÀN THÂN</span><b class="login-evo-name">' + escapeHtml(showPet.name) + '</b></div>' +
+      '<button type="button" class="btn btn-sm btn-red" style="padding:4px 9px !important;font-size:11.5px !important;" data-act="openPetZoom" data-id="' + showPid + '" data-lv="5">🔍 XEM TOÀN THÂN LV5</button></div>' +
     '<div class="login-evo-5">' + [1, 2, 3, 4, 5].map(function (lv) {
-      return '<div class="login-evo-card lv-slot-' + lv + (lv === 5 ? ' is-max' : '') + '">' +
-        '<div class="login-evo-orb' + (lv === 5 ? ' is-max' : '') + '">' + s16ArtImg(petImgCode_(showPid, lv), 'login-evo-img', showPet.name + ' Lv' + lv, showPet.icon) + '</div>' +
-        '<div class="login-evo-lv">' + lvTags[lv] + '</div></div>';
+      return '<button type="button" class="login-evo-card lv-slot-' + lv + (lv === 5 ? ' is-max' : '') + '" data-act="openPetZoom" data-id="' + showPid + '" data-lv="' + lv + '" title="Bấm xem toàn thân ' + escapeHtml(showPet.name) + ' Lv' + lv + '">' +
+        '<div class="login-evo-orb' + (lv === 5 ? ' is-max' : '') + '">' + s16ArtImg(petAvaCode_(showPid, lv), 'login-evo-img', showPet.name + ' Lv' + lv, showPet.icon) + '</div>' +
+        '<div class="login-evo-lv"><span class="lv-pc">' + lvLong[lv] + '</span><span class="lv-mob">Lv' + lv + '</span></div></button>';
     }).join('') + '</div></div>';
   var gridHtml = '<div class="pet-grid">' + list.map(function (p, idx) {
     var isSel = (selIdx >= 0 ? idx === selIdx : idx === 0);
+    var pid = p.id || (idx + 1);
     return '<button type="button" class="pet-btn pet-card-full' + (isSel ? ' selected' : '') + '" data-act="pickPet" data-idx="' + idx + '" title="' + escapeHtml(p.name) + '">' +
-      '<div class="pet-orb-frame">' + s16ArtImg(p.img || petImgCode_(p.id || (idx + 1), 1), 'pet-art-img', p.name, p.icon) + '</div>' +
+      '<div class="pet-orb-frame">' + s16ArtImg(petAvaCode_(pid, 1), 'pet-art-img', p.name, p.icon) + '</div>' +
       '<span class="pet-card-nm">' + escapeHtml(p.name) + '</span></button>';
   }).join('') + '</div>';
   return evoHtml + gridHtml;

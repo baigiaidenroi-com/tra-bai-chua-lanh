@@ -17,7 +17,7 @@ python scripts\build_s16_html.py
 if errorlevel 1 goto :ERR_STOP
 echo.
 echo HOAN TAT 100 PERCENT! Kiem tra thu muc 02_DA_NHAP_APP hoac 03_LOI_CAN_XEM.
-echo Bam 1_CLICK_UP_GITHUB_S16.bat de day kho TS10 moi len Staging/Live.
+echo Bam 2_CAP_NHAT_1_CLICK.bat de day kho TS10 moi len GitHub/Vercel.
 pause
 exit /b 0
 :ERR_STOP

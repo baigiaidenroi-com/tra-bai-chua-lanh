@@ -25,7 +25,12 @@ function updateTs10CountdownTick_() {
   [['s16Ts10CdD', String(cd.days)], ['s16Ts10CdH', cd.hours], ['s16Ts10CdM', cd.mins], ['s16Ts10CdS', cd.secs],
    ['s16Ts10HubD', String(cd.days)], ['s16Ts10HubH', cd.hours], ['s16Ts10HubM', cd.mins], ['s16Ts10HubS', cd.secs]].forEach(function (pair) {
     var el = document.getElementById(pair[0]);
-    if (el) el.textContent = pair[1];
+    if (el && el.textContent !== pair[1]) {
+      el.textContent = pair[1];
+      if (pair[0] === 's16Ts10CdS' || pair[0] === 's16Ts10HubS') {
+        el.classList.remove('cd-sec-pop'); void el.offsetWidth; el.classList.add('cd-sec-pop');
+      }
+    }
   });
 }
 
