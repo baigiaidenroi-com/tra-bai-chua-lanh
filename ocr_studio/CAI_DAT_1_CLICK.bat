@@ -4,7 +4,7 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 echo ============================================================
-echo   CAI DAT 1-CLICK TU DONG: S16 HYBRID 5-STAGE OCR (v3.18)
+echo   CAI DAT 1-CLICK TU DONG: S16 HYBRID 5-STAGE OCR (v3.20)
 echo   Toi uu cho Windows i5-8250U / 12GB RAM / MX130 2GB VRAM
 echo ============================================================
 if not exist "keys.txt" if exist "keys.example.txt" (
@@ -63,7 +63,7 @@ echo [4/4] Kiem tra nhanh cum module Tang 1-5...
 ".venv\Scripts\python.exe" main.py --inspect-only
 if errorlevel 1 goto :ERR_STOP
 echo.
-echo [HOAN TAT 100%%] San sang chay! Dan key vao ocr_studio\keys.txt roi bam CHAY_1_CLICK.bat.
+echo [HOAN TAT 100%%] San sang chay! Bam CHAY_1_CLICK.bat (hoac 6_NAP_DE_OCR_TS10.bat chon 0) de mo Web AI Key Hub Pro!
 if /i not "%~1"=="--no-pause" pause
 exit /b 0
 

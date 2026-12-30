@@ -4,27 +4,38 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 echo =============================================================
-echo   S16 v3.18 - 1-CLICK XUONG OCR HYBRID 5 TANG ^& DONG BO DRIVE
+echo   S16 v3.20 - XUONG OCR HYBRID 5 TANG ^& AI KEY HUB PRO
 echo =============================================================
 if not exist "RAW_OCR_TS10\01_CHO_XU_LY" mkdir "RAW_OCR_TS10\01_CHO_XU_LY"
 if not exist "RAW_OCR_TS10\02_DA_NHAP_APP" mkdir "RAW_OCR_TS10\02_DA_NHAP_APP"
 if not exist "RAW_OCR_TS10\03_LOI_CAN_XEM" mkdir "RAW_OCR_TS10\03_LOI_CAN_XEM"
 if not exist "ocr_studio\benchmark_input" mkdir "ocr_studio\benchmark_input"
+echo   [0] MO WEB AI KEY HUB PRO (Quan ly Gmail + Key AQ./AIza + Soi LIVE + Chay OCR 1-Click)
 echo   [1] Chay Xuong OCR Hybrid 5 Tang (docqual Re-OCR + Va ^<=2 luot + DOCX + TS10 + Drive)
 echo   [2] Chay 100%% Offline CPU (RapidOCR ONNX + Xuat Prompt Duong Ray 2)
 echo   [3] Chi nap JSON trong RAW_OCR_TS10\01_CHO_XU_LY vao App + Rebuild HTML
-echo   [4] Cai dat moi truong .venv cho ocr_studio (1-Click lan dau)
+echo   [4] Cai dat moi truong .venv cho ocr_studio (1-Click tu dong)
 echo   [5] Chay Benchmark tu dong 5 mau de kho nhat (Word, 2-cot, Scan, Anh, Sach 52tr)
 echo   [6] Dong bo trang thai Xuong OCR ^& Manifest TS10 len Google Drive / Web Admin
 echo.
-set /p "S16_OCR_OPT=Chon chuc nang (1/2/3/4/5/6, mac dinh 3): "
-if "%S16_OCR_OPT%"=="" set "S16_OCR_OPT=3"
+set /p "S16_OCR_OPT=Chon chuc nang (0/1/2/3/4/5/6, mac dinh 0 - Mo Web Key Hub): "
+if "%S16_OCR_OPT%"=="" set "S16_OCR_OPT=0"
+if "%S16_OCR_OPT%"=="0" goto :OPT_WEB
 if "%S16_OCR_OPT%"=="4" goto :OPT_INSTALL
 if "%S16_OCR_OPT%"=="5" goto :OPT_BENCH
 if "%S16_OCR_OPT%"=="6" goto :OPT_SYNC
 if "%S16_OCR_OPT%"=="1" goto :OPT_HYBRID
 if "%S16_OCR_OPT%"=="2" goto :OPT_OFFLINE
 goto :STEP_TS10
+
+:OPT_WEB
+if exist "ocr_studio\.venv\Scripts\python.exe" (
+    "ocr_studio\.venv\Scripts\python.exe" "ocr_studio\modules\key_hub_server.py"
+) else (
+    python "ocr_studio\modules\key_hub_server.py"
+)
+pause
+exit /b 0
 
 :OPT_INSTALL
 call "ocr_studio\CAI_DAT_1_CLICK.bat"

@@ -38,3 +38,10 @@
 - **Backend GAS (`backend/10B_OCR_Ingest_Sync.gs` + `10_TS10_Exam_Engine.gs` + `00C_Audit_Gateway.gs`):** 3 lệnh chỉ Admin (`getIngestStatus`, `pushIngestJob`, `syncTs10Manifest`) có khóa `CoreHub.withGradeLock`, lưu `MANIFEST.json` từng mẻ vào `S16_INGEST_JOBS/<JobID>/`, chỉ mục 40 mẻ gần nhất `INDEX.json` và bản đối chiếu `MANIFEST_SYNC.json` trên Drive (không sửa `COL_MAP` Sheet).
 - **Web Admin Tab 7.4 (`frontend/js_admin_ts10_ingest.js` + `js_admin_ts10.js`):** Tuân thủ tuyệt đối **Zero-DOM-Text** — chỉ hiển thị Stepper 4 Trạm, thanh tiến độ 2 tầng (`% tổng`, `Phase`, `Step`, `Mẻ/Trang`, `ETA`), nút **`[📂 MỞ DRIVE]`**, trạng thái khớp kho `Drive ↔ Vercel` và nút **`[☁️ ĐỒNG BỘ MANIFEST]`**.
 - **Cầu nối Python chuẩn thư viện gốc (`ocr_studio/modules/stage7_s16_sync.py`):** 0 cài thêm gói pip; tự tạo `latest_ingest_job.json`, xác thực `T11` qua `verifyAdminLogin` (Audit Protocol 2) và đẩy trạng thái mẻ + `MANIFEST_TS10.json` lên GAS/Drive qua cờ `--sync-gas`, `--sync-only` hoặc mục `[6]` trong `6_NAP_DE_OCR_TS10.bat`.
+
+## 6. Phân Vai Lai Gemini (`AQ.`/`AIza`) + Groq (`gsk_`) Tiết Kiệm 70–100% Token (`v3.20`)
+- **AI Key Hub Pro (`key_hub_store.py`, `key_hub_probe.py`, `key_hub_groq.py`, `key_hub_ui.py`, `key_hub_server.py`):** Quản lý trực quan theo từng tài khoản Gmail trên trình duyệt cục bộ `127.0.0.1:8765` (lưu tại `ocr_studio/keys_vault.json`, 0% lộ lên GitHub), hỗ trợ cả 3 loại khóa `AQ.` (Vertex Express), `AIza` (AI Studio) và `gsk_` (Groq).
+- **Phân vai chống cháy quota Gemini:**
+  - **Tầng 1–2 & 5:** 100% chạy cục bộ (`0` token AI).
+  - **Tầng 3 (Vision OCR ảnh mờ / 2 cột / bảng / gạch chân):** Gemini `AQ./AIza` làm chính → Groq Vision (`meta-llama/llama-4-scout-17b-16e-instruct`) dự phòng #1 → RapidOCR CPU dự phòng #2 offline.
+  - **Tầng 4 & 4C (Ép khuôn JSON Ngân hàng Đề + Vá phẫu thuật 5 Cổng `<= 2` lượt):** **Groq `gsk_` (`llama-3.3-70b-versatile` / `qwen/qwen3-32b` / `llama-3.1-8b-instant`) chạy TRƯỚC** → Gemini dự phòng → Regex Offline, giúp đề `.docx`/PDF chữ tốn `0` token Gemini và sách scan giảm `65–75%` lượng gọi Gemini.

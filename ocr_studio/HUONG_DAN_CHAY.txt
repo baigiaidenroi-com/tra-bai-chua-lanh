@@ -1,13 +1,14 @@
-HƯỚNG DẪN VẬN HÀNH 1-CLICK — S16 HYBRID 5-STAGE OCR STUDIO (v3.18 — GĐ3 KHÉP KÍN DRIVE & WEB ADMIN)
+HƯỚNG DẪN VẬN HÀNH 1-CLICK — S16 AI KEY HUB PRO (GEMINI AQ./AIza + GROQ gsk_) & OCR STUDIO (v3.20)
 ====================================================================================================
 
-1. CẤU HÌNH PHẦN CỨNG MỤC TIÊU
-   - Máy Windows i5-8250U / 12GB RAM / NVIDIA MX130 (2GB VRAM riêng).
-   - Giữ cứng 8 gói pip nhẹ trong requirements.txt (0 Docling, 0 Unstructured, 0 MinerU, 0 Java/Stirling-PDF, 0 Tesseract, 0 VLM GGUF).
+1. PHÂN VAI THÔNG MINH ĐỂ TIẾT KIỆM 70–100% TOKEN GEMINI
+   - Tầng 1–2 (Gác cổng Word/PDF text + OpenCV xoay/khử bóng): 100% chạy cục bộ trên máy, 0 tốn API.
+   - Tầng 3 (OCR ảnh chụp / trang scan mờ / 2 cột / gạch chân): Gemini AQ./AIza làm chính -> Dự phòng #1 Groq Vision (Llama 4 Scout) -> Dự phòng #2 RapidOCR CPU 100% Offline.
+   - Tầng 4 & 4C (Ép khuôn Ngân hàng Đề JSON + Kiểm toán 5 Cổng + Vá phẫu thuật <=2 lượt): Ưu tiên GROQ gsk_ (Llama-3.3-70B / Qwen3-32B) chạy trước để tiết kiệm 100% token Gemini cho các khâu xử lý chữ -> Dự phòng Gemini -> Regex Offline.
+   - Tầng 5 (Xuất Word tiết kiệm mực giữ gạch chân thật + Nạp TS10): 100% chạy cục bộ, 0 tốn API.
 
-2. QUY TRÌNH KHÉP KÍN TỪ MÁY TÍNH LÊN GOOGLE DRIVE & WEB ADMIN S16
-   - Bước 1: Bấm đúp 6_NAP_DE_OCR_TS10.bat -> chọn [4] (cài .venv lần đầu) và dán API key vào ocr_studio\keys.txt.
-   - Bước 2: Thả đề vào ocr_studio\benchmark_input\ -> bấm 6_NAP_DE_OCR_TS10.bat chọn [1] (Hybrid + tự đồng bộ Drive) hoặc [2] (100% Offline CPU + Đường Ray 2).
-   - Bước 3: Hoặc chọn [6] bất kỳ lúc nào để đẩy latest_ingest_job.json và data\ts10\MANIFEST_TS10.json lên Google Drive (S16_INGEST_JOBS\).
-   - Bước 4: Mở Web Admin T11 -> Tab [7. KHO TS10] -> [4. XƯỞNG OCR & DRIVE] để xem Stepper 4 Trạm, thanh tiến độ 2 tầng (Zero-DOM-Text), bấm [Mở Drive] xem nguyên bản mẻ chạy và đối chiếu lệch kho Drive ↔ Vercel.
-   - Bước 5: Khi có câu mới trong data\ts10\, bấm 2_CAP_NHAT_1_CLICK.bat để đẩy kho bài tập lên GitHub [staging] / Vercel cho học sinh ôn thi.
+2. MỞ GIAO DIỆN WEB QUẢN LÝ KEY TRỰC QUAN
+   - Bấm đúp 6_NAP_DE_OCR_TS10.bat -> bấm Enter (mặc định [0]) HOẶC bấm đúp ocr_studio\CHAY_1_CLICK.bat.
+   - Vào tab [⚙️ Quản Lý & Thêm Key] dán cả dàn Gmail + Key AQ./AIza và dàn Gmail + Key GROQ (gsk_...) hoặc dán nguyên JSON xuất từ VAM PRO.
+   - Bấm [⚡ Soi Thật LIVE] để xem Ma Trận (Gemini theo từng Model, GROQ hiển thị 200 & 1/1 sống).
+   - Chuyển sang tab [🚀 Chạy Xưởng OCR 1-Click], mở benchmark_input thả đề vào rồi bấm chạy!

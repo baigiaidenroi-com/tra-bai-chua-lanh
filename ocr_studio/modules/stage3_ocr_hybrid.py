@@ -183,12 +183,15 @@ def ocr_image_gemini(
     extra_hint: str = "",
     max_attempts: int | None = None,
 ) -> tuple[str, str]:
-    """Run Vision OCR on a single PNG page via google-genai with key rotation."""
+    """Run Vision OCR via multi-gateway REST supporting BOTH AQ. (Vertex Express) & AIza keys."""
     if not rotator.has_live_keys():
         raise RuntimeError("No live Gemini API keys available.")
-
-    from google import genai
-    from google.genai import types
+    try:
+        from modules.key_hub_probe import call_gemini_rest
+        from modules.key_hub_store import record_key_usage
+    except ImportError:
+        from ocr_studio.modules.key_hub_probe import call_gemini_rest
+        from ocr_studio.modules.key_hub_store import record_key_usage
 
     col_hint = " Trang này có bố cục 2 CỘT: đọc trọn cột trái từ trên xuống rồi mới đọc cột phải." if two_column else ""
     user_prompt = (
@@ -197,44 +200,44 @@ def ocr_image_gemini(
         + (f" LƯU Ý BỔ SUNG: {extra_hint}" if extra_hint else "")
     )
 
-    last_err: Exception | None = None
+    last_err = "No attempts executed"
     attempts = max(1, int(max_attempts)) if max_attempts is not None else rotator.try_budget(cap=48)
     for attempt in range(attempts):
         key, model, wait_sec = rotator.acquire()
-        if not key or not model:
-            break
-        if wait_sec > 15.0:
+        if not key or not model or wait_sec > 15.0:
             break
         if wait_sec > 0:
             time.sleep(min(wait_sec, 8.0))
-        try:
-            client = genai.Client(api_key=key)
-            resp = client.models.generate_content(
-                model=model,
-                contents=[
-                    types.Part.from_bytes(data=img_bytes, mime_type="image/png"),
-                    user_prompt,
-                ],
-                config=types.GenerateContentConfig(
-                    system_instruction=OCR_SYSTEM_PROMPT,
-                    temperature=0.05,
-                ),
-            )
-            txt = normalize_ipa_and_unicode(_extract_gemini_text(resp))
+        res = call_gemini_rest(
+            api_key=key,
+            model=model,
+            prompt_text=user_prompt,
+            image_bytes=img_bytes,
+            image_mime="image/png",
+            system_instruction=OCR_SYSTEM_PROMPT,
+            temperature=0.05,
+        )
+        record_key_usage(key, model, res["status"], res["code"], res["gateway"], res["error"])
+        if res["ok"]:
+            txt = normalize_ipa_and_unicode(res["text"])
             if txt:
-                return txt, f"gemini:{model}"
-            last_err = RuntimeError("Empty response from Gemini Vision OCR.")
-        except Exception as exc:
-            last_err = exc
-            kind = _classify_api_error(exc)
-            if kind == "invalid_key":
-                rotator.mark_dead(key)
-            elif kind == "rate_limit":
-                rotator.mark_rate_limited(key, model, cooldown_sec=min(60.0, 12.0 * (attempt + 1)))
-            elif kind == "model_missing":
-                rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
-            else:
-                time.sleep(min(4.0, 0.8 * (attempt + 1)))
+                return txt, f"gemini:{res['gateway']}:{model}"
+            last_err = "Empty response from Gemini Vision OCR."
+            continue
+        last_err = f"{res['gateway']}/{model} [{res['badge']}]: {res['error'][:120]}"
+        st = res["status"]
+        if st == "INVALID":
+            rotator.mark_dead(key)
+        elif st == "RPD":
+            rotator.mark_rate_limited(key, model, cooldown_sec=43200.0)
+        elif st == "RPM":
+            rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
+        elif st == "NOT_FOUND":
+            rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
+        elif st == "OVERLOAD":
+            rotator.mark_rate_limited(key, model, cooldown_sec=20.0)
+        else:
+            time.sleep(min(3.0, 0.7 * (attempt + 1)))
 
     raise RuntimeError(f"Gemini Vision OCR failed on page {page_no}: {last_err}")
 
@@ -339,6 +342,8 @@ def ocr_pages_hybrid(
     offline_fn=None,
     cloud_fn=None,
     reocr_threshold: int = 75,
+    groq_vision_rotator: KeyRotator | None = None,
+    groq_vision_fn=None,
 ) -> dict[int, dict[str, Any]]:
     """Process rendered PNG pages with checkpoint resume, docqual Re-OCR & offline fallback."""
     done = load_checkpoint(ckpt_path)
@@ -372,6 +377,28 @@ def ocr_pages_hybrid(
                         pass
             except Exception as exc:
                 print(f"    [WARN] Trang {pno}: Gemini OCR lỗi ({str(exc)[:90]}) -> chuyển RapidOCR CPU.")
+        if not text and (not offline_only) and groq_vision_rotator is not None and groq_vision_rotator.has_live_keys():
+            try:
+                if groq_vision_fn is not None:
+                    text, engine = groq_vision_fn(png_bytes, groq_vision_rotator, pno, pno in two_col_set)
+                else:
+                    try:
+                        from modules.key_hub_groq import call_groq_pool
+                    except ImportError:
+                        from ocr_studio.modules.key_hub_groq import call_groq_pool
+                    col_h = " Đọc trọn cột trái trước rồi sang cột phải." if (pno in two_col_set) else ""
+                    g_res = call_groq_pool(
+                        groq_vision_rotator,
+                        prompt_text=f"OCR trang {pno} sang Markdown chuẩn, giữ <u>...</u> cho mọi chữ gạch chân.{col_h}",
+                        system_instruction=OCR_SYSTEM_PROMPT,
+                        image_bytes=png_bytes,
+                        image_mime="image/png",
+                    )
+                    if g_res.get("ok"):
+                        text = normalize_ipa_and_unicode(g_res["text"])
+                        engine = f"groq_vision:{g_res.get('model', 'llama4')}"
+            except Exception as exc:
+                print(f"    [WARN] Trang {pno}: Groq Vision dự phòng lỗi ({str(exc)[:80]}) -> chuyển RapidOCR CPU.")
         if not text:
             try:
                 text = normalize_ipa_and_unicode(cpu_ocr(png_bytes))

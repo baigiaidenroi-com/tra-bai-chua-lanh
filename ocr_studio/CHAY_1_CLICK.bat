@@ -4,9 +4,8 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 echo ============================================================
-echo   S16 HYBRID 5-STAGE OCR STUDIO (v3.18)
+echo   S16 AI KEY HUB PRO ^& OCR STUDIO (v3.20) - 1-CLICK WEB UI
 echo ============================================================
-if not exist "keys.txt" if exist "keys.example.txt" copy /y "keys.example.txt" "keys.txt" >nul
 if not exist ".venv\Scripts\python.exe" (
     call CAI_DAT_1_CLICK.bat --no-pause
     if errorlevel 1 (
@@ -14,6 +13,6 @@ if not exist ".venv\Scripts\python.exe" (
         exit /b 1
     )
 )
-".venv\Scripts\python.exe" main.py --menu
+".venv\Scripts\python.exe" "modules\key_hub_server.py"
 pause
 exit /b 0

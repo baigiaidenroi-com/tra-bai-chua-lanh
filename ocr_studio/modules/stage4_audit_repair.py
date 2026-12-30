@@ -158,6 +158,7 @@ def surgical_repair_questions(
     max_passes: int = 2,
     batch_size: int = 6,
     repair_fn=None,
+    groq_rotator=None,
 ) -> dict[str, Any]:
     """Run <=2 surgical micro-batch repair passes ONLY on failed questions."""
     passes_used = 0
@@ -171,7 +172,9 @@ def surgical_repair_questions(
         ]
         if not fixable:
             break
-        if repair_fn is None and (rotator is None or not rotator.has_live_keys()):
+        has_g = groq_rotator is not None and groq_rotator.has_live_keys()
+        has_m = rotator is not None and rotator.has_live_keys()
+        if repair_fn is None and not has_g and not has_m:
             break
         passes_used += 1
         pass_fixed = 0
@@ -193,7 +196,7 @@ def surgical_repair_questions(
                     "answer": q.answer,
                 })
 
-            patches = (repair_fn(payload) or []) if repair_fn is not None else _call_gemini_surgical_repair(payload, rotator)
+            patches = (repair_fn(payload) or []) if repair_fn is not None else _call_gemini_surgical_repair(payload, rotator, groq_rotator=groq_rotator)
             for patch in patches:
                 if not isinstance(patch, dict):
                     continue
@@ -213,43 +216,61 @@ def surgical_repair_questions(
     }
 
 
-def _call_gemini_surgical_repair(payload: list[dict[str, Any]], rotator) -> list[dict[str, Any]]:
-    from google import genai
-    from google.genai import types
-
+def _call_gemini_surgical_repair(payload: list[dict[str, Any]], rotator, groq_rotator=None) -> list[dict[str, Any]]:
     prompt = (
         "Vá bổ sung chính xác các trường còn thiếu cho danh sách câu hỏi JSON sau và trả về JSON Array:\n"
         + json.dumps(payload, ensure_ascii=False, indent=2)
     )
+    if groq_rotator is not None and groq_rotator.has_live_keys():
+        try:
+            try:
+                from modules.key_hub_groq import call_groq_pool
+            except ImportError:
+                from ocr_studio.modules.key_hub_groq import call_groq_pool
+            g_res = call_groq_pool(groq_rotator, prompt_text=prompt, system_instruction=SURGICAL_SYSTEM_PROMPT)
+            if g_res.get("ok"):
+                repaired = repair_json_array(g_res["text"])
+                if repaired:
+                    return repaired
+        except Exception:
+            pass
+    if not rotator or not rotator.has_live_keys():
+        return []
+    try:
+        from modules.key_hub_probe import call_gemini_rest
+        from modules.key_hub_store import record_key_usage
+    except ImportError:
+        from ocr_studio.modules.key_hub_probe import call_gemini_rest
+        from ocr_studio.modules.key_hub_store import record_key_usage
     budget = rotator.try_budget(cap=36) if hasattr(rotator, "try_budget") else max(len(rotator.keys), 2)
     for attempt in range(budget):
         key, model, wait_sec = rotator.acquire()
-        if not key or not model:
-            break
-        if wait_sec > 15.0:
+        if not key or not model or wait_sec > 15.0:
             break
         if wait_sec > 0:
             time.sleep(min(wait_sec, 8.0))
-        try:
-            client = genai.Client(api_key=key)
-            resp = client.models.generate_content(
-                model=model,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=SURGICAL_SYSTEM_PROMPT,
-                    response_mime_type="application/json",
-                    temperature=0.05,
-                ),
-            )
-            return repair_json_array(_extract_gemini_text(resp))
-        except Exception as exc:
-            msg = str(exc).lower()
-            if any(k in msg for k in ("429", "quota", "resource_exhausted")):
-                rotator.mark_rate_limited(key, model, cooldown_sec=15.0 * (attempt + 1))
-            elif any(k in msg for k in ("401", "403", "api_key_invalid")):
-                rotator.mark_dead(key)
-            elif any(k in msg for k in ("404", "not found", "model")):
-                rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
+        res = call_gemini_rest(
+            api_key=key,
+            model=model,
+            prompt_text=prompt,
+            system_instruction=SURGICAL_SYSTEM_PROMPT,
+            response_mime_type="application/json",
+            temperature=0.05,
+        )
+        record_key_usage(key, model, res["status"], res["code"], res["gateway"], res["error"])
+        if res["ok"]:
+            return repair_json_array(res["text"])
+        st = res["status"]
+        if st == "INVALID":
+            rotator.mark_dead(key)
+        elif st == "RPD":
+            rotator.mark_rate_limited(key, model, cooldown_sec=43200.0)
+        elif st == "RPM":
+            rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
+        elif st == "NOT_FOUND":
+            rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
+        elif st == "OVERLOAD":
+            rotator.mark_rate_limited(key, model, cooldown_sec=20.0)
     return []
 
 

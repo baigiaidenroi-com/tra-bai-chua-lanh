@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Localhost Web Server (127.0.0.1) for S16 AI Key Hub Pro & 1-Click OCR Console."""
+from __future__ import annotations
+import argparse
+import http.server
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import threading
+import webbrowser
+from pathlib import Path
+from typing import Any
+
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+from config import INPUT_DIR, OUTPUT_DIR, S16_ROOT, SUPPORTED_DOC_EXTS
+from modules.key_hub_probe import clear_all_cooldowns, discover_models_live, probe_matrix_live, test_rotation_live
+from modules.key_hub_store import (
+    VAULT_FILE,
+    add_or_bulk_import_keys,
+    delete_key_entry,
+    get_public_vault_view,
+    load_vault,
+    update_key_entry,
+)
+from modules.key_hub_ui import KEY_HUB_HTML
+
+_OCR_LOCK = threading.Lock()
+_OCR_STATE: dict[str, Any] = {"running": False, "mode": "", "log": ""}
+
+
+def _rapidocr_status_label() -> str:
+    if importlib.util.find_spec("rapidocr_onnxruntime"):
+        return "Sẵn sàng (rapidocr_onnxruntime)"
+    if importlib.util.find_spec("rapidocr"):
+        return "Sẵn sàng (rapidocr v2/v3)"
+    return "Chưa cài (dùng nhánh chính Gemini AQ./AIza)"
+
+
+def _count_input_files() -> int:
+    INPUT_DIR.mkdir(parents=True, exist_ok=True)
+    return sum(
+        1 for p in INPUT_DIR.iterdir()
+        if p.is_file() and not p.name.startswith("_") and p.suffix.lower() in SUPPORTED_DOC_EXTS
+    )
+
+
+def _run_ocr_bg(mode: str) -> None:
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    py_exe = sys.executable
+    if mode == "hybrid":
+        cmds = [
+            [py_exe, str(BASE_DIR / "main.py"), "--sync-gas"],
+            [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")],
+            [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")],
+        ]
+    elif mode == "offline":
+        cmds = [
+            [py_exe, str(BASE_DIR / "main.py"), "--offline"],
+            [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")],
+            [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")],
+        ]
+    elif mode == "benchmark":
+        cmds = [[py_exe, str(BASE_DIR / "main.py"), "--benchmark"]]
+    else:
+        cmds = [[py_exe, str(BASE_DIR / "modules" / "stage7_s16_sync.py"), "--sync-only"]]
+
+    logs: list[str] = [f"=== BẮT ĐẦU TÁC VỤ: {mode.upper()} ==="]
+    try:
+        for cmd in cmds:
+            logs.append(f"\n>>> {Path(cmd[1]).name} {' '.join(cmd[2:])}")
+            with _OCR_LOCK:
+                _OCR_STATE["log"] = "\n".join(logs)
+            r = subprocess.run(cmd, cwd=str(S16_ROOT), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if r.stdout:
+                logs.append(r.stdout.strip()[-3500:])
+            if r.stderr and r.returncode != 0:
+                logs.append("[STDERR] " + r.stderr.strip()[-1200:])
+            if r.returncode != 0:
+                logs.append(f"[DỪNG] Mã thoát {r.returncode}")
+                break
+        logs.append("\n=== HOÀN TẤT ===")
+    except Exception as exc:
+        logs.append(f"\n[LỖI] {exc}")
+    finally:
+        with _OCR_LOCK:
+            _OCR_STATE["log"] = "\n".join(logs)[-12000:]
+            _OCR_STATE["running"] = False
+
+
+def make_handler(vault_path: Path = VAULT_FILE):
+    class KeyHubHandler(http.server.BaseHTTPRequestHandler):
+        def log_message(self, fmt: str, *args: Any) -> None:
+            return
+
+        def _send_json(self, obj: dict[str, Any], code: int = 200) -> None:
+            raw = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _send_html(self, html: str) -> None:
+            raw = html.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _read_json(self) -> dict[str, Any]:
+            ln = int(self.headers.get("Content-Length", "0") or "0")
+            if ln <= 0:
+                return {}
+            try:
+                return json.loads(self.rfile.read(ln).decode("utf-8", errors="replace"))
+            except Exception:
+                return {}
+
+        def do_GET(self) -> None:
+            path = self.path.split("?", 1)[0]
+            if path in ("/", "/index.html"):
+                self._send_html(KEY_HUB_HTML)
+                return
+            if path == "/api/state":
+                with _OCR_LOCK:
+                    ocr_snap = {
+                        "running": _OCR_STATE["running"],
+                        "mode": _OCR_STATE["mode"],
+                        "log": _OCR_STATE["log"],
+                        "input_count": _count_input_files(),
+                        "rapidocr_status": _rapidocr_status_label(),
+                    }
+                self._send_json({"status": "ok", "vault": get_public_vault_view(vault_path), "ocr": ocr_snap})
+                return
+            if path == "/api/keys/export":
+                v = load_vault(vault_path)
+                raw = json.dumps({"schema": "S16_KEY_HUB_BACKUP_V1", "keys": v.get("keys", [])}, ensure_ascii=False, indent=2).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Disposition", 'attachment; filename="s16_keys_backup.json"')
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+            self._send_json({"status": "error", "message": "Not found"}, code=404)
+
+        def do_POST(self) -> None:
+            path = self.path.split("?", 1)[0]
+            body = self._read_json()
+            if path == "/api/keys/import":
+                res = add_or_bulk_import_keys(
+                    raw_text=str(body.get("raw_text") or ""),
+                    single_key=str(body.get("single_key") or ""),
+                    email=str(body.get("email") or ""),
+                    note=str(body.get("note") or ""),
+                    vault_path=vault_path,
+                )
+                self._send_json({"status": "ok", **res})
+                return
+            if path == "/api/keys/update":
+                ok = update_key_entry(
+                    key_id=str(body.get("id") or ""),
+                    email=body.get("email"),
+                    note=body.get("note"),
+                    enabled=body.get("enabled"),
+                    vault_path=vault_path,
+                )
+                self._send_json({"status": "ok" if ok else "error"})
+                return
+            if path == "/api/keys/delete":
+                ok = delete_key_entry(str(body.get("id") or ""), vault_path=vault_path)
+                self._send_json({"status": "ok" if ok else "error"})
+                return
+            if path == "/api/probe":
+                self._send_json({"status": "ok", **probe_matrix_live(vault_path=vault_path)})
+                return
+            if path == "/api/models/sync":
+                self._send_json({"status": "ok", **discover_models_live(vault_path=vault_path)})
+                return
+            if path == "/api/test_rotation":
+                self._send_json(test_rotation_live(vault_path=vault_path))
+                return
+            if path == "/api/cooldown/clear":
+                self._send_json({"status": "ok", **clear_all_cooldowns(vault_path=vault_path)})
+                return
+            if path == "/api/open_folder":
+                tgt = INPUT_DIR if body.get("which") == "input" else OUTPUT_DIR
+                tgt.mkdir(parents=True, exist_ok=True)
+                if os.name == "nt":
+                    try:
+                        os.startfile(str(tgt))
+                    except Exception:
+                        pass
+                self._send_json({"status": "ok", "path": str(tgt)})
+                return
+            if path == "/api/ocr/run":
+                mode = str(body.get("mode") or "hybrid")
+                with _OCR_LOCK:
+                    if _OCR_STATE["running"]:
+                        self._send_json({"status": "busy", "message": "Đang có tác vụ OCR chạy, vui lòng chờ xong!"})
+                        return
+                    _OCR_STATE["running"] = True
+                    _OCR_STATE["mode"] = mode
+                    _OCR_STATE["log"] = f"Đang khởi động {mode}..."
+                threading.Thread(target=_run_ocr_bg, args=(mode,), daemon=True).start()
+                self._send_json({"status": "ok", "message": f"Đã khởi chạy tác vụ {mode.upper()}!"})
+                return
+            self._send_json({"status": "error", "message": "Unknown endpoint"}, code=404)
+
+    return KeyHubHandler
+
+
+def serve_key_hub(host: str = "127.0.0.1", port: int = 8765, open_browser: bool = True, vault_path: Path = VAULT_FILE) -> None:
+    server = http.server.ThreadingHTTPServer((host, port), make_handler(vault_path))
+    actual_port = server.server_address[1]
+    url = f"http://{host}:{actual_port}/"
+    print("=" * 64)
+    print(f"  S16 AI KEY HUB PRO ĐANG CHẠY TẠI: {url}")
+    print("  Giữ cửa sổ này mở khi thao tác trên trình duyệt (Ctrl+C để tắt).")
+    print("=" * 64)
+    if open_browser:
+        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nĐã đóng S16 AI Key Hub Pro.")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="S16 Local Web AI Key Hub Pro (AQ. & AIza)")
+    ap.add_argument("--port", type=int, default=8765, help="Cổng localhost mặc định 8765")
+    ap.add_argument("--no-browser", action="store_true", help="Không tự mở trình duyệt")
+    args = ap.parse_args()
+    serve_key_hub(port=args.port, open_browser=not args.no_browser)

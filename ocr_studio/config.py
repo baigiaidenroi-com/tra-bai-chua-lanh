@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Central configuration for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.18)."""
+"""Central configuration for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.20)."""
 from __future__ import annotations
 from pathlib import Path
 import shutil
 
-OCR_STUDIO_VERSION = "v3.18"
+OCR_STUDIO_VERSION = "v3.20"
 BASE_DIR = Path(__file__).resolve().parent
 S16_ROOT = BASE_DIR.parent
 INPUT_DIR = BASE_DIR / "benchmark_input"
@@ -101,17 +101,59 @@ def ensure_keys_file(keys_file: Path | None = None) -> Path:
 
 
 def load_api_keys(keys_file: Path | None = None) -> list[str]:
-    """Load non-comment, deduplicated Gemini API keys from keys.txt."""
-    path = keys_file or KEYS_FILE
-    if not path.exists():
-        return []
-    seen: set[str] = set()
-    keys: list[str] = []
-    for raw in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
-        s = raw.strip()
-        if not s or s.startswith("#") or "DAN_KEY" in s.upper() or "KEY_CUA_THAY" in s.upper():
-            continue
-        if s not in seen:
-            seen.add(s)
-            keys.append(s)
-    return keys
+    """Load active AQ. & AIza API keys from keys_vault.json (or explicit keys_file fallback)."""
+    if keys_file is not None:
+        if not keys_file.exists():
+            return []
+        seen: set[str] = set()
+        keys: list[str] = []
+        for raw in keys_file.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+            s = raw.strip()
+            if not s or s.startswith("#") or "DAN_KEY" in s.upper() or "KEY_CUA_THAY" in s.upper():
+                continue
+            if s not in seen:
+                seen.add(s)
+                keys.append(s)
+        return keys
+    try:
+        try:
+            from modules.key_hub_store import get_active_keys_and_models
+        except ImportError:
+            from ocr_studio.modules.key_hub_store import get_active_keys_and_models
+        k_list, _ = get_active_keys_and_models()
+        return k_list
+    except Exception:
+        return load_api_keys(KEYS_FILE)
+
+
+def load_all_key_pools() -> dict[str, list[str]]:
+    """Return separated active Gemini (AQ./AIza) & Groq (gsk_) pools from AI Key Hub Pro."""
+    try:
+        try:
+            from modules.key_hub_groq import GROQ_TEXT_MODELS, GROQ_VISION_MODELS
+            from modules.key_hub_store import get_active_pools
+        except ImportError:
+            from ocr_studio.modules.key_hub_groq import GROQ_TEXT_MODELS, GROQ_VISION_MODELS
+            from ocr_studio.modules.key_hub_store import get_active_pools
+        p = get_active_pools()
+        return {
+            "gemini_keys": p["gemini_keys"],
+            "gemini_models": p["gemini_models"],
+            "groq_keys": p["groq_keys"],
+            "groq_text_models": list(GROQ_TEXT_MODELS),
+            "groq_vision_models": list(GROQ_VISION_MODELS),
+        }
+    except Exception:
+        return {
+            "gemini_keys": load_api_keys(KEYS_FILE),
+            "gemini_models": list(GEMINI_MODELS),
+            "groq_keys": [],
+            "groq_text_models": ["llama-3.3-70b-versatile", "qwen/qwen3-32b", "llama-3.1-8b-instant"],
+            "groq_vision_models": ["meta-llama/llama-4-scout-17b-16e-instruct"],
+        }
+
+
+def load_key_pool_and_models() -> tuple[list[str], list[str]]:
+    """Return (active_gemini_keys, gemini_model_ids) from Web AI Key Hub Pro vault."""
+    p = load_all_key_pools()
+    return p["gemini_keys"], p["gemini_models"]

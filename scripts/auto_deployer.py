@@ -48,7 +48,7 @@ BACKUP_SKIP_DIRS = {
 PROTECTED_LOCAL_FILES = {
     "config_deploy.json", "build-config.json", ".s16_gas_staging_id.txt",
     ".s16_gas_staging_id", ".s16_gas_deploy_id", ".s16_gas_deploy_id.txt",
-    ".s16_pov_pass_cache.json", "ocr_studio/keys.txt"
+    ".s16_pov_pass_cache.json", "ocr_studio/keys.txt", "ocr_studio/keys_vault.json"
 }
 
 

@@ -282,52 +282,80 @@ def extract_questions_offline_regex(text: str, source_file: str, page_hint: int 
     return questions
 
 
-def extract_questions_gemini(chunk_text: str, source_file: str, page_hint: int, rotator) -> list[ExamQuestion]:
-    """Extract structured ExamQuestion list from Markdown chunk via Gemini Flash JSON mode."""
-    if not rotator or not rotator.has_live_keys():
-        return extract_questions_offline_regex(chunk_text, source_file, page_hint)
-
-    from google import genai
-    from google.genai import types
-
+def extract_questions_gemini(
+    chunk_text: str,
+    source_file: str,
+    page_hint: int,
+    rotator,
+    groq_rotator=None,
+    groq_call_fn=None,
+) -> list[ExamQuestion]:
+    """Extract ExamQuestion list: tries Groq (gsk_) FIRST to save Gemini quota, falls back to Gemini -> Regex."""
     topics_str = ", ".join(EXAM_TOPICS)
     prompt = (
         f"Danh sách chuyên đề hợp lệ: [{topics_str}].\n"
         f"Trích xuất toàn bộ câu hỏi trong đoạn văn bản sau (tệp: {source_file}, trang ~{page_hint}) "
         f"thành JSON Array chuẩn, giữ nguyên thẻ <u>...</u>:\n\n{chunk_text}"
     )
+    if groq_rotator is not None and groq_rotator.has_live_keys():
+        try:
+            if groq_call_fn is not None:
+                g_res = groq_call_fn(groq_rotator, prompt, EXTRACT_SYSTEM_PROMPT)
+            else:
+                try:
+                    from modules.key_hub_groq import call_groq_pool
+                except ImportError:
+                    from ocr_studio.modules.key_hub_groq import call_groq_pool
+                g_res = call_groq_pool(groq_rotator, prompt_text=prompt, system_instruction=EXTRACT_SYSTEM_PROMPT)
+            if isinstance(g_res, dict) and g_res.get("ok"):
+                items = repair_json_array(g_res.get("text") or "")
+                out = [q for raw in items if isinstance(raw, dict) and (q := _build_question(raw, source_file, page_hint))]
+                if out:
+                    return out
+        except Exception:
+            pass
+
+    if not rotator or not rotator.has_live_keys():
+        return extract_questions_offline_regex(chunk_text, source_file, page_hint)
+    try:
+        from modules.key_hub_probe import call_gemini_rest
+        from modules.key_hub_store import record_key_usage
+    except ImportError:
+        from ocr_studio.modules.key_hub_probe import call_gemini_rest
+        from ocr_studio.modules.key_hub_store import record_key_usage
     budget = rotator.try_budget(cap=36) if hasattr(rotator, "try_budget") else max(len(rotator.keys), 2)
     for attempt in range(budget):
         key, model, wait_sec = rotator.acquire()
-        if not key or not model:
-            break
-        if wait_sec > 15.0:
+        if not key or not model or wait_sec > 15.0:
             break
         if wait_sec > 0:
             time.sleep(min(wait_sec, 8.0))
-        try:
-            client = genai.Client(api_key=key)
-            resp = client.models.generate_content(
-                model=model,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=EXTRACT_SYSTEM_PROMPT,
-                    response_mime_type="application/json",
-                    temperature=0.05,
-                ),
-            )
-            items = repair_json_array(_extract_gemini_text(resp))
+        res = call_gemini_rest(
+            api_key=key,
+            model=model,
+            prompt_text=prompt,
+            system_instruction=EXTRACT_SYSTEM_PROMPT,
+            response_mime_type="application/json",
+            temperature=0.05,
+        )
+        record_key_usage(key, model, res["status"], res["code"], res["gateway"], res["error"])
+        if res["ok"]:
+            items = repair_json_array(res["text"])
             out = [q for raw in items if isinstance(raw, dict) and (q := _build_question(raw, source_file, page_hint))]
             if out:
                 return out
-        except Exception as exc:
-            msg = str(exc).lower()
-            if any(k in msg for k in ("429", "quota", "resource_exhausted")):
-                rotator.mark_rate_limited(key, model, cooldown_sec=18.0 * (attempt + 1))
-            elif any(k in msg for k in ("401", "403", "api_key_invalid")):
-                rotator.mark_dead(key)
-            elif any(k in msg for k in ("404", "not found", "model")):
-                rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
+            continue
+        st = res["status"]
+        if st == "INVALID":
+            rotator.mark_dead(key)
+        elif st == "RPD":
+            rotator.mark_rate_limited(key, model, cooldown_sec=43200.0)
+        elif st == "RPM":
+            rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
+        elif st == "NOT_FOUND":
+            rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
+        elif st == "OVERLOAD":
+            rotator.mark_rate_limited(key, model, cooldown_sec=20.0)
     return extract_questions_offline_regex(chunk_text, source_file, page_hint)
 
 

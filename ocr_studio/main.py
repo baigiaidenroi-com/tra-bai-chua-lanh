@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Entry point for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.18)."""
+"""Entry point for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.20)."""
 from __future__ import annotations
 import argparse
 import datetime
@@ -19,7 +19,7 @@ from config import (
     GEMINI_MODELS, INPUT_DIR, MAX_PAGES_PER_BATCH, MAX_SURGICAL_REPAIR_PASSES,
     MIN_TEXT_CHARS_PER_PAGE, OUTPUT_DIR, PAGES_PER_BATCH, PDF_RENDER_DPI,
     QUALITY_REOCR_THRESHOLD, SUPPORTED_DOC_EXTS, SURGICAL_MICRO_BATCH_SIZE,
-    TS10_INBOX_DIR, ensure_keys_file, load_api_keys,
+    TS10_INBOX_DIR, ensure_keys_file, load_all_key_pools,
 )
 from modules.stage1_gatekeeper import triage_input_file
 from modules.stage2_preprocess import analyze_image_quality, clean_scan_image, plan_pdf_batches, render_pdf_batch
@@ -61,21 +61,11 @@ def _chunk_page_hint(chunk_text: str, fallback: int) -> int:
 
 
 def inspect_workspace(input_dir: Path = INPUT_DIR) -> list[Path]:
-    ensure_keys_file()
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    keys = load_api_keys()
-    files = _list_input_files(input_dir)
-    rapid_lbl = "Chưa có"
-    try:
-        import rapidocr_onnxruntime  # noqa: F401
-        rapid_lbl = "Sẵn sàng (rapidocr_onnxruntime)"
-    except Exception:
-        try:
-            import rapidocr  # noqa: F401
-            rapid_lbl = "Sẵn sàng (rapidocr v2/v3)"
-        except Exception:
-            pass
-    print(f"[S16 OCR STUDIO v3.18] API Keys: {len(keys)} | RapidOCR Offline: {rapid_lbl} | Tệp trong {input_dir.name}/: {len(files)}")
+    ensure_keys_file(); OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    pools = load_all_key_pools(); files = _list_input_files(input_dir)
+    import importlib.util as _iu
+    rapid_lbl = "Sẵn sàng (rapidocr_onnxruntime)" if _iu.find_spec("rapidocr_onnxruntime") else ("Sẵn sàng (rapidocr v2/v3)" if _iu.find_spec("rapidocr") else "Chưa có")
+    print(f"[S16 OCR STUDIO v3.20] Gemini: {len(pools['gemini_keys'])} | Groq: {len(pools['groq_keys'])} | RapidOCR Offline: {rapid_lbl} | Tệp trong {input_dir.name}/: {len(files)}")
     for fp in files:
         info = triage_input_file(fp, min_chars=MIN_TEXT_CHARS_PER_PAGE)
         pages = info["pages"]
@@ -99,6 +89,8 @@ def _process_single_file(
     offline_only: bool = False,
     no_extract_ai: bool = False,
     batch_size: int = PAGES_PER_BATCH,
+    groq_text_rotator: KeyRotator | None = None,
+    groq_vision_rotator: KeyRotator | None = None,
 ) -> tuple[str, list[ExamQuestion], dict]:
     info = triage_input_file(fp, min_chars=MIN_TEXT_CHARS_PER_PAGE)
     pages = info["pages"]
@@ -120,7 +112,7 @@ def _process_single_file(
         stats["batches_total"] = 1
         res = ocr_pages_hybrid(
             [(1, cleaned)], ocr_ckpt, rotator=rotator, offline_only=offline_only,
-            reocr_threshold=QUALITY_REOCR_THRESHOLD,
+            reocr_threshold=QUALITY_REOCR_THRESHOLD, groq_vision_rotator=groq_vision_rotator,
         )
         rec = res.get(1, {})
         md_parts.append((1, rec.get("markdown", "")))
@@ -142,7 +134,7 @@ def _process_single_file(
             rendered = render_pdf_batch(fp, batch_pages, dpi=PDF_RENDER_DPI, enhance=True)
             ocr_map = ocr_pages_hybrid(
                 rendered, ocr_ckpt, rotator=rotator, offline_only=offline_only,
-                two_col_pages=two_col_set, reocr_threshold=QUALITY_REOCR_THRESHOLD,
+                two_col_pages=two_col_set, reocr_threshold=QUALITY_REOCR_THRESHOLD, groq_vision_rotator=groq_vision_rotator,
             )
             stats["batches_done"] += 1
         for p in pages:
@@ -182,10 +174,11 @@ def _process_single_file(
                 except Exception:
                     pass
             continue
-        if offline_only or no_extract_ai or not rotator.has_live_keys():
+        has_ai = rotator.has_live_keys() or (groq_text_rotator is not None and groq_text_rotator.has_live_keys())
+        if offline_only or no_extract_ai or not has_ai:
             qs = extract_questions_offline_regex(ch_txt, source_file=fp.name, page_hint=p_hint)
         else:
-            qs = extract_questions_gemini(ch_txt, source_file=fp.name, page_hint=p_hint, rotator=rotator)
+            qs = extract_questions_gemini(ch_txt, source_file=fp.name, page_hint=p_hint, rotator=rotator, groq_rotator=groq_text_rotator)
         file_qs.extend(qs)
         ext_ckpt.parent.mkdir(parents=True, exist_ok=True)
         with ext_ckpt.open("a", encoding="utf-8") as f:
@@ -212,10 +205,13 @@ def run_full_pipeline(
         print(f"[THÔNG BÁO] Chưa có tệp đề nào trong {input_dir}. Hãy thả .docx/.pdf/.jpg vào rồi chạy lại.")
         return {"files": 0, "unique_questions": 0}
 
-    keys = [] if offline_only else load_api_keys()
-    rotator = KeyRotator(keys=keys, models=GEMINI_MODELS)
-    mode_lbl = "OFFLINE CPU (RapidOCR ONNX)" if (offline_only or not keys) else f"HYBRID (Gemini {len(keys)} keys + RapidOCR)"
-    print(f"=== S16 OCR -> NGÂN HÀNG ĐỀ (v3.18) | Chế độ: {mode_lbl} ===")
+    pools = {"gemini_keys": [], "gemini_models": GEMINI_MODELS, "groq_keys": [], "groq_text_models": [], "groq_vision_models": []} if offline_only else load_all_key_pools()
+    rotator = KeyRotator(keys=pools["gemini_keys"], models=pools["gemini_models"])
+    groq_txt_rot = KeyRotator(keys=pools["groq_keys"], models=pools["groq_text_models"])
+    groq_vis_rot = KeyRotator(keys=pools["groq_keys"], models=pools["groq_vision_models"])
+    g_cnt, q_cnt = len(pools["gemini_keys"]), len(pools["groq_keys"])
+    mode_lbl = "OFFLINE CPU (RapidOCR ONNX)" if (offline_only or (g_cnt == 0 and q_cnt == 0)) else f"HYBRID (Gemini {g_cnt} + Groq {q_cnt} + RapidOCR)"
+    print(f"=== S16 OCR -> NGÂN HÀNG ĐỀ (v3.20) | Chế độ: {mode_lbl} ===")
 
     all_qs: list[ExamQuestion] = []
     failed_files: list[dict] = []
@@ -223,7 +219,7 @@ def run_full_pipeline(
     for fp in files:
         try:
             _, f_qs, f_st = _process_single_file(
-                fp, rotator=rotator, offline_only=offline_only, no_extract_ai=no_extract_ai, batch_size=batch_size
+                fp, rotator=rotator, offline_only=offline_only, no_extract_ai=no_extract_ai, batch_size=batch_size, groq_text_rotator=groq_txt_rot, groq_vision_rotator=groq_vis_rot
             )
             all_qs.extend(f_qs)
             tot_pages += f_st["pages_total"]
@@ -239,7 +235,7 @@ def run_full_pipeline(
 
     repair_res = surgical_repair_questions(
         unique_qs,
-        rotator=None if (offline_only or no_extract_ai) else rotator,
+        rotator=None if (offline_only or no_extract_ai) else rotator, groq_rotator=None if (offline_only or no_extract_ai) else groq_txt_rot,
         max_passes=MAX_SURGICAL_REPAIR_PASSES,
         batch_size=SURGICAL_MICRO_BATCH_SIZE,
     )
@@ -264,7 +260,7 @@ def run_full_pipeline(
     master_path = OUTPUT_DIR / "exam_bank_master.json"
     report_path = OUTPUT_DIR / "exam_bank_report.json"
     master_payload = {
-        "version": "S16_OCR_EXAMBANK_v3.18",
+        "version": "S16_OCR_EXAMBANK_v3.20",
         "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "mode": mode_lbl,
         "report": report,
@@ -308,7 +304,7 @@ def run_full_pipeline(
     gas_sync_res = sync_all_to_s16_drive(job_manifest=job_mf, use_live=use_live_gas) if sync_gas else None
 
     print(
-        f"\n=== HOÀN TẤT S16 OCR STUDIO v3.18 ===\n"
+        f"\n=== HOÀN TẤT S16 OCR STUDIO v3.20 ===\n"
         f"  Tệp / Trang / Mẻ: {len(files)} tệp · {tot_pages_done}/{tot_pages} trang · {tot_batches_done}/{tot_batches} mẻ OCR\n"
         f"  Câu hỏi sạch    : {report['total_unique']} (lọc trùng {dups}, có <u>: {report['with_underline']}, kế thừa passage: {inherited_pas})\n"
         f"  Kiểm toán 5C    : Đạt {audit['passed_count']}/{audit['total']} ({audit['pass_rate_pct']}%) | Vá phẫu thuật: {repair_res['repaired_count']} câu\n"
@@ -325,7 +321,7 @@ def run_full_pipeline(
 def interactive_menu() -> int:
     ensure_keys_file()
     print("============================================================")
-    print("  S16 HYBRID 5-STAGE OCR STUDIO (v3.18 - HARDENED RELEASE)")
+    print("  S16 HYBRID 5-STAGE OCR STUDIO (v3.20 - HARDENED RELEASE)")
     print("============================================================")
     print("  [1] Chạy toàn trình Hybrid (Gemini xoay Key + docqual Re-OCR + Vá <=2 lượt)")
     print("  [2] Chạy 100% Offline CPU (RapidOCR ONNX, 0 GPU, tự xuất Prompt Đường Ray 2)")
@@ -370,7 +366,8 @@ def interactive_menu() -> int:
 
 
 def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.18)")
+    ap = argparse.ArgumentParser(description="S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.20)")
+    ap.add_argument("--web", action="store_true", help="Mở Web Quản Lý AI Key Hub Pro (Gmail + AQ./AIza + Soi LIVE)")
     ap.add_argument("--menu", action="store_true", help="Mở menu tương tác")
     ap.add_argument("--inspect-only", action="store_true", help="Chỉ soi đầu vào bằng Tầng 1 Gatekeeper")
     ap.add_argument("--benchmark", action="store_true", help="Chạy bộ kiểm thử thực chiến 5 mẫu đề khó nhất")
@@ -393,6 +390,9 @@ if __name__ == "__main__":
         res = sync_all_to_s16_drive(use_live=args.live)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         sys.exit(0)
+    if args.web:
+        from modules.key_hub_server import serve_key_hub
+        serve_key_hub(); sys.exit(0)
     if args.menu:
         sys.exit(interactive_menu())
     if args.benchmark:

@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.18 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.20 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.18\""
+            "\"clientVersion\": \"v3.20\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.18'"
+            "clientVersion: 'v3.20'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.18'"
+            "CLIENT_VERSION: 'v3.20'"
           ]
         },
         {
@@ -753,6 +753,142 @@
             "CHECK_RAPIDOCR",
             "winget install --id Python.Python.3.12",
             "FIND_PY312_OR_DEFAULT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-024",
+      "category": "KEY_HUB_PRO_V319",
+      "title": "Khoa S16 AI Key Hub Pro truc quan (ho tro Key AQ. Vertex Express + AIza, luu kem Gmail, Ma tran Soi LIVE, 1-Click Web Server)",
+      "added_in": "v3.19",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/key_hub_store.py",
+          "contains": [
+            "AQ_VERTEX",
+            "AIZA_STUDIO",
+            "parse_bulk_keys_text",
+            "get_public_vault_view"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_probe.py",
+          "contains": [
+            "VERTEX_V1",
+            "VERTEX_V1B1",
+            "AI_STUDIO",
+            "call_gemini_rest",
+            "probe_matrix_live",
+            "classify_http_result"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_server.py",
+          "contains": [
+            "127.0.0.1",
+            "/api/probe",
+            "/api/keys/import",
+            "/api/test_rotation"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage3_ocr_hybrid.py",
+          "contains": [
+            "call_gemini_rest",
+            "record_key_usage"
+          ]
+        },
+        {
+          "file": "6_NAP_DE_OCR_TS10.bat",
+          "contains": [
+            "key_hub_server.py",
+            "[0] MO WEB AI KEY HUB PRO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-025",
+      "category": "KEY_HUB_PRO_V319",
+      "title": "Khoa bao mat keys_vault.json (co trong .gitignore, PROTECTED_LOCAL_FILES, PACK_EXCLUDE_FILES va CAM co trong DEPLOY_FILES.json)",
+      "added_in": "v3.19",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": ".gitignore",
+          "contains": [
+            "ocr_studio/keys_vault.json"
+          ]
+        },
+        {
+          "file": "scripts/auto_deployer.py",
+          "contains": [
+            "ocr_studio/keys_vault.json"
+          ]
+        },
+        {
+          "file": "scripts/deployer_pack.py",
+          "contains": [
+            "keys_vault.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-026",
+      "category": "GROQ_HYBRID_V320",
+      "title": "Khoa tich hop dan key GROQ (gsk_): Tang 4/4C uu tien Groq tiet kiem 70-100% token Gemini, Tang 3 Groq Vision du phong #1, Key Hub Web UI soi LIVE 1/1",
+      "added_in": "v3.20",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/key_hub_groq.py",
+          "contains": [
+            "GROQ_CHAT_URL",
+            "GROQ_TEXT_MODELS",
+            "GROQ_VISION_MODELS",
+            "call_groq_rest",
+            "call_groq_pool",
+            "probe_groq_key"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_store.py",
+          "contains": [
+            "gsk_",
+            "get_active_pools",
+            "groq_alive"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_exambank_extract.py",
+          "contains": [
+            "groq_rotator",
+            "call_groq_pool"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_audit_repair.py",
+          "contains": [
+            "groq_rotator",
+            "call_groq_pool"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage3_ocr_hybrid.py",
+          "contains": [
+            "groq_vision_rotator",
+            "groq_vision:"
+          ]
+        },
+        {
+          "file": "ocr_studio/main.py",
+          "contains": [
+            "load_all_key_pools",
+            "groq_txt_rot",
+            "groq_vis_rot"
           ]
         }
       ]
