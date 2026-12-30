@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.22 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.23 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: 1. Chay 100% TRUC TIEP TRONG T11 (PC & Mobile 24/7 — KHONG CAN .BAT!).
 //        2. Nhap 1 lan nho mai tren Cloud Drive Vault (0% lo key ra HTML/Sheet).
 //        3. Soi That LIVE tung cot Model song song (0 timeout 35s, 0 tu ban RPM).
@@ -48,7 +48,7 @@ async function loadAdminKeyHub_(force) {
       AdmKeyHubState.cloudReady = true;
       AdmKeyHubState.lastErr = '';
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.22 (hãy chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.23 (hãy chạy 2_CAP_NHAT_1_CLICK.bat đẩy backend 10C/10D).');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub từ GAS: ' + String((e && e.message) || e);
@@ -209,20 +209,32 @@ async function runProgressiveCloudProbe_() {
   if ((v.gemini_enabled || 0) > 0) {
     (v.models || []).forEach(function (m) { queue.push({ id: m.id, label: m.label + ' (' + m.id + ')' }); });
   }
-  AdmKeyHubState.busy = true; AdmKeyHubState.diagMsg = '';
+  if (!queue.length) { AppUI.toast('Tất cả các key đang bị tắt!'); return; }
+  AdmKeyHubState.busy = true; AdmKeyHubState.diagMsg = ''; AdmKeyHubState.lastErr = '';
+  var okCols = 0, errs = [];
   try {
     for (var i = 0; i < queue.length; i++) {
       AdmKeyHubState.probeProg = { cur: i + 1, total: queue.length, label: queue[i].label };
       renderCurrentScreen();
-      var r = await ApiClient.post({ mode: 'ts10Action', cmd: 'khProbeColumn', modelId: queue[i].id }, 30000);
-      if (r && r.status === 'ok' && r.vault) AdmKeyHubState.vault = r.vault;
-      else if (r && r.message) AdmKeyHubState.diagMsg = 'Cột ' + queue[i].label + ': ' + r.message;
+      try {
+        var r = await ApiClient.post({ mode: 'ts10Action', cmd: 'khProbeColumn', modelId: queue[i].id }, 35000);
+        if (r && r.status === 'ok' && r.vault) {
+          AdmKeyHubState.vault = r.vault;
+          AdmKeyHubState.cloudReady = true;
+          okCols++;
+        } else {
+          errs.push(queue[i].label + ': ' + ((r && r.message) || 'Phản hồi lỗi'));
+        }
+      } catch (eCol) {
+        errs.push(queue[i].label + ': ' + String((eCol && eCol.message) || eCol));
+      }
+      if (errs.length) AdmKeyHubState.diagMsg = errs.slice(-2).join(' | ');
       renderCurrentScreen();
       if (i + 1 < queue.length) await new Promise(function (rs) { setTimeout(rs, 350); });
     }
-    AppUI.toast('✅ Đã soi xong LIVE toàn bộ ' + queue.length + ' cột trên Cloud GAS!');
-  } catch (e) {
-    AppUI.toast('Lỗi soi LIVE: ' + e.message);
+    if (okCols === queue.length) AppUI.toast('✅ Đã soi xong LIVE toàn bộ ' + okCols + '/' + queue.length + ' cột trên Cloud GAS!');
+    else if (okCols > 0) AppUI.toast('⚠️ Soi được ' + okCols + '/' + queue.length + ' cột (xem hộp vàng chi tiết lỗi).');
+    else { AdmKeyHubState.lastErr = 'Không soi được cột nào: ' + errs.slice(0, 2).join(' | '); AppUI.toast('❌ Lỗi soi LIVE! Xem thông báo đỏ phía trên.'); }
   } finally {
     AdmKeyHubState.busy = false; AdmKeyHubState.probeProg = null; renderCurrentScreen();
   }

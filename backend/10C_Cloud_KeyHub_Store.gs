@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.22 — CLOUD AI KEY HUB VAULT (24/7)
+// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.23 — CLOUD AI KEY HUB VAULT (24/7)
 // MO TA: 1. Luu vinh vien dan Key (AQ. Vertex + AIza Studio + GROQ gsk_)
 //           kem Gmail vao 04_DRIVE_JSON_VAULT/S16_CLOUD_KEY_HUB_VAULT.json.
 //        2. TUYET DOI KHONG luu ra Google Sheets, KHONG bao gio tra key goc
@@ -95,6 +95,7 @@ var CloudKeyHubStoreS16 = (function () {
       }
       if (!Array.isArray(parsed.groqLiveModels)) parsed.groqLiveModels = [];
       if (!parsed.routingMode) parsed.routingMode = 'SAVE_GEMINI_GROQ_FIRST';
+      parsed.keys.forEach(function (r) { if (r && r.key) r.kind = detectKind_(r.key); });
       return parsed;
     } catch (e) {
       return defaultVault_();
@@ -188,7 +189,7 @@ var CloudKeyHubStoreS16 = (function () {
     var enabledCnt = 0, gemEn = 0, groqEn = 0, groqAlive = 0, pubKeys = [];
 
     (v.keys || []).forEach(function (r, idx) {
-      var en = r.enabled !== false, kind = r.kind || detectKind_(r.key), pr = r.probe || {};
+      var en = r.enabled !== false, kind = detectKind_(r.key), pr = r.probe || {};
       if (en) { enabledCnt++; if (kind === 'GROQ') groqEn++; else gemEn++; }
       var alive = 0, totM = kind === 'GROQ' ? 1 : models.length;
       if (kind === 'GROQ') {
@@ -282,7 +283,7 @@ var CloudKeyHubStoreS16 = (function () {
     var gems = [], groqs = [];
     (v.keys || []).forEach(function (r) {
       if (r.enabled === false || !r.key) return;
-      if ((r.kind || detectKind_(r.key)) === 'GROQ') groqs.push(r.key);
+      if (detectKind_(r.key) === 'GROQ') groqs.push(r.key);
       else gems.push(r.key);
     });
     return wantGroq ? { primary: groqs, fallback: gems, groqModels: v.groqLiveModels || [] } : { primary: gems, fallback: groqs, groqModels: v.groqLiveModels || [] };

@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.22 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.23 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.22\""
+            "\"clientVersion\": \"v3.23\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.22'"
+            "clientVersion: 'v3.23'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.22'"
+            "CLIENT_VERSION: 'v3.23'"
           ]
         },
         {
@@ -1048,6 +1048,19 @@
             "getKeyHubState"
           ]
         }
+      ]
+    },
+    {
+      "id": "R-031",
+      "category": "GAS_HOTFIX_V323",
+      "title": "Cam header bi chan 'User-Agent' trong backend/10D_Cloud_KeyHub_Probe.gs (gay sap UrlFetchApp tren GAS that)",
+      "added_in": "v3.23",
+      "type": "glob_must_not_contain",
+      "globs": [
+        "backend/10D_Cloud_KeyHub_Probe.gs"
+      ],
+      "forbidden": [
+        "User-Agent"
       ]
     }
   ]

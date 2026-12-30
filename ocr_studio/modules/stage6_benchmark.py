@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Stage 6: 5 Hardest Exam Benchmark Generator & Hardware-Safe Quality Profiler (v3.22)."""
+"""Stage 6: 5 Hardest Exam Benchmark Generator & Hardware-Safe Quality Profiler (v3.23)."""
 from __future__ import annotations
 from pathlib import Path
 from typing import Any

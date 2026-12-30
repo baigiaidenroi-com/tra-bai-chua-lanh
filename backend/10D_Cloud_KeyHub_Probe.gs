@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.22 — CLOUD LIVE PROBER (24/7 GAS)
+// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.23 — CLOUD LIVE PROBER (24/7 GAS)
 // MO TA: 1. Soi LIVE tung cot Model bang UrlFetchApp.fetchAll (1 request/key
 //           song song -> 0 tu ban 429 RPM, 0 timeout 35s, 0 giu ScriptLock!).
 //        2. Tu dong do GET /openai/v1/models cho GROQ (het 404 gia!).
@@ -59,10 +59,23 @@ var CloudKeyHubProbeS16 = (function () {
   function fetchBatchSafe_(reqs) {
     if (!reqs.length) return [];
     if (typeof UrlFetchApp.fetchAll === 'function') {
-      return UrlFetchApp.fetchAll(reqs);
+      try {
+        return UrlFetchApp.fetchAll(reqs);
+      } catch (eAll) {}
     }
     return reqs.map(function (r) {
-      return UrlFetchApp.fetch(r.url, { method: r.method || 'post', contentType: r.contentType, headers: r.headers, payload: r.payload, muteHttpExceptions: true });
+      try {
+        var opt = { method: r.method || 'post', muteHttpExceptions: true };
+        if (r.contentType) opt.contentType = r.contentType;
+        if (r.headers) opt.headers = r.headers;
+        if (r.payload !== undefined) opt.payload = r.payload;
+        return UrlFetchApp.fetch(r.url, opt);
+      } catch (eOne) {
+        return {
+          getResponseCode: function () { return 0; },
+          getContentText: function () { return String(eOne && eOne.message || eOne); }
+        };
+      }
     });
   }
 
@@ -70,7 +83,7 @@ var CloudKeyHubProbeS16 = (function () {
     try {
       var resp = UrlFetchApp.fetch(GROQ_MODELS_URL, {
         method: 'get', muteHttpExceptions: true,
-        headers: { Authorization: 'Bearer ' + groqKey, Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 S16CloudKeyHub/3.22' }
+        headers: { Authorization: 'Bearer ' + groqKey, Accept: 'application/json' }
       });
       var code = resp.getResponseCode(), body = resp.getContentText();
       if (code !== 200) return { ok: false, code: code, models: [], error: parseErr_(body) };
@@ -86,16 +99,16 @@ var CloudKeyHubProbeS16 = (function () {
 
   function probeGroqColumn_(groqRecs, vault) {
     var outMap = {}, liveModels = Array.isArray(vault.groqLiveModels) ? vault.groqLiveModels.slice() : [];
-    if (groqRecs.length) {
-      var disc = discoverGroqLiveModels_(groqRecs[0].key);
-      if (disc.ok && disc.models.length) liveModels = disc.models;
+    for (var gi = 0; gi < Math.min(3, groqRecs.length); gi++) {
+      var disc = discoverGroqLiveModels_(groqRecs[gi].key);
+      if (disc.ok && disc.models.length) { liveModels = disc.models; break; }
     }
     var mdl = liveModels.length ? liveModels[0] : GROQ_PREFERRED[0];
     var payloadStr = JSON.stringify({ model: mdl, messages: [{ role: 'user', content: 'Reply OK' }], temperature: 0, max_tokens: 16 });
     var reqs = groqRecs.map(function (r) {
       return {
         url: GROQ_CHAT_URL, method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-        headers: { Authorization: 'Bearer ' + r.key, Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 S16CloudKeyHub/3.22' },
+        headers: { Authorization: 'Bearer ' + r.key, Accept: 'application/json' },
         payload: payloadStr
       };
     });
@@ -122,7 +135,7 @@ var CloudKeyHubProbeS16 = (function () {
     var t0 = Date.now();
     // Pass 1: Primary gateway per key (AQ. -> VERTEX_V1, AIza -> AI_STUDIO) — 1 parallel call per key!
     var pass1Gws = gemRecs.map(function (r) {
-      return (r.kind || CloudKeyHubStoreS16.detectKind_(r.key)) === 'AQ_VERTEX' ? 'VERTEX_V1' : 'AI_STUDIO';
+      return CloudKeyHubStoreS16.detectKind_(r.key) === 'AQ_VERTEX' ? 'VERTEX_V1' : 'AI_STUDIO';
     });
     var reqs1 = gemRecs.map(function (r, i) {
       return { url: gatewayUrl_(pass1Gws[i], modelId, r.key), method: 'post', contentType: 'application/json', payload: payloadStr, muteHttpExceptions: true };
@@ -171,8 +184,8 @@ var CloudKeyHubProbeS16 = (function () {
     var colId = String(params.modelId || params.column || 'GROQ').trim();
     var snap = CloudKeyHubStoreS16.readVaultRaw();
     var active = (snap.keys || []).filter(function (r) { return r.enabled !== false && r.key; });
-    var groqs = active.filter(function (r) { return (r.kind || CloudKeyHubStoreS16.detectKind_(r.key)) === 'GROQ'; });
-    var gems = active.filter(function (r) { return (r.kind || CloudKeyHubStoreS16.detectKind_(r.key)) !== 'GROQ'; });
+    var groqs = active.filter(function (r) { return CloudKeyHubStoreS16.detectKind_(r.key) === 'GROQ'; });
+    var gems = active.filter(function (r) { return CloudKeyHubStoreS16.detectKind_(r.key) !== 'GROQ'; });
 
     var cellMap = {}, newGroqModels = null;
     if (colId === 'GROQ') {
@@ -243,8 +256,8 @@ var CloudKeyHubProbeS16 = (function () {
     var active = (snap.keys || []).filter(function (r) { return r.enabled !== false && r.key; });
     if (!active.length) return { status: 'error', message: 'Chưa có key nào đang bật trong Cloud Key Hub!' };
 
-    var groqs = active.filter(function (r) { return (r.kind || CloudKeyHubStoreS16.detectKind_(r.key)) === 'GROQ'; });
-    var gems = active.filter(function (r) { return (r.kind || CloudKeyHubStoreS16.detectKind_(r.key)) !== 'GROQ'; });
+    var groqs = active.filter(function (r) { return CloudKeyHubStoreS16.detectKind_(r.key) === 'GROQ'; });
+    var gems = active.filter(function (r) { return CloudKeyHubStoreS16.detectKind_(r.key) !== 'GROQ'; });
     var win = null, tried = 0, lastErr = '';
 
     if (groqs.length) {
