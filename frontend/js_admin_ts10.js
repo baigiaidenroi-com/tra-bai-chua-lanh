@@ -19,7 +19,8 @@ async function loadAdminTs10Data_(force) {
     var pMx = fetch('data/ts10/matrix_hcm_2027.json' + bust, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     var tG = AppState.grade === 'SANDBOX' ? 'SANDBOX' : '9';
     var pRd = ApiClient.get('ts10Action', { cmd: 'getAdminRadar', targetGrade: tG }, 20000).catch(function () { return null; });
-    var res = await Promise.all([pMf, pMx, pRd]);
+    var pIg = (typeof loadAdminTs10Ingest_ === 'function') ? loadAdminTs10Ingest_(force).catch(function () { return null; }) : Promise.resolve(null);
+    var res = await Promise.all([pMf, pMx, pRd, pIg]);
     if (res[0]) AdmTs10State.manifest = res[0];
     if (res[1]) AdmTs10State.matrix = res[1];
     if (res[2] && res[2].status === 'ok') AdmTs10State.radar = res[2];
@@ -55,7 +56,7 @@ function renderAdmTs10MatrixHtml_() {
         return '<td style="background:' + cellBg(v, tgt) + 'cursor:pointer;font-weight:900;" data-act="admTs10OpenCell" data-t="' + tp.id + '" data-lv="' + lv + '">' + v + '/' + tgt + '</td>';
       }).join('') +
       '<td><button class="btn btn-sm btn-blue" data-act="admTs10OpenCell" data-t="' + tp.id + '" data-lv="0">Soi (' + (rec.total || 0) + ')</button></td></tr>';
-  }).join('') || '<tr><td colspan="5">Chưa đọc được data/ts10/MANIFEST_TS10.json (hãy chạy 1_CLICK_XU_LY_OCR_TS10.bat &amp; đẩy lên Staging).</td></tr>';
+  }).join('') || '<tr><td colspan="5">Chưa đọc được data/ts10/MANIFEST_TS10.json (hãy chạy 6_NAP_DE_OCR_TS10.bat &amp; đẩy lên Staging).</td></tr>';
 
   var ledger = (mf.files_ledger || []).slice().reverse().slice(0, 25);
   var ledRows = ledger.map(function (f) {
@@ -64,13 +65,13 @@ function renderAdmTs10MatrixHtml_() {
       '<td><span class="pill" style="background:' + (ok ? '#16a34a;color:#fff;' : '#dc2626;color:#fff;') + '">' + escapeHtml(f.status) + '</span></td>' +
       '<td>+' + (f.added || 0) + ' mới · ' + (f.duplicates || 0) + ' trùng · ' + (f.errors || 0) + ' lỗi</td>' +
       '<td style="text-align:left;font-size:11px;">' + escapeHtml(f.note || '') + '</td><td>' + escapeHtml(String(f.time || '').slice(0, 16)) + '</td></tr>';
-  }).join('') || '<tr><td colspan="5" style="color:var(--muted);">Chưa có file OCR nào trong sổ — thả file .json vào <b>RAW_OCR_TS10\\01_CHO_XU_LY\\</b> rồi bấm đúp <b>1_CLICK_XU_LY_OCR_TS10.bat</b>!</td></tr>';
+  }).join('') || '<tr><td colspan="5" style="color:var(--muted);">Chưa có file OCR nào trong sổ — thả file .json vào <b>RAW_OCR_TS10\\01_CHO_XU_LY\\</b> rồi bấm đúp <b>6_NAP_DE_OCR_TS10.bat</b>!</td></tr>';
 
   return '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
       '<div><b style="font-size:14px;color:#1e3a8a;">🎯 MA TRẬN MÀU KHO TS10 (9×3) — TỔNG: ' + (mf.total_questions || 0) + ' CÂU HỎI</b><div style="font-size:11.5px;font-weight:700;color:#475569;">Cập nhật MANIFEST: ' + escapeHtml(mf.updated_at || '—') + ' · Bấm vào bất kỳ ô màu nào để soi/sửa câu hỏi!</div></div>' +
       '<button class="btn btn-sm btn-yellow" data-act="admTs10Reload">🔄 TẢI LẠI KHO</button></div>' +
     '<div class="neo-card"><div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Chuyên Đề (9 Chuyên Đề TP.HCM 2027)</th><th>Lv1 Cơ Bản</th><th>Lv2 Khá</th><th>Lv3 Vận Dụng Cao</th><th>Trình Soi</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
-    '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:6px;">📂 SỔ THEO DÕI FILE OCR (3 NGĂN + SHA-256 · 1_CLICK_XU_LY_OCR_TS10.bat)</div>' +
+    '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:6px;">📂 SỔ THEO DÕI FILE OCR (3 NGĂN + SHA-256 · 6_NAP_DE_OCR_TS10.bat)</div>' +
       '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Tệp OCR &amp; SHA-256</th><th>Trạng Thái</th><th>Kết Quả</th><th>Ghi Chú</th><th>Lúc</th></tr></thead><tbody>' + ledRows + '</tbody></table></div></div>';
 }
 
@@ -101,7 +102,7 @@ function renderAdmTs10EditorHtml_() {
   var listHtml = shown.map(function (x) {
     var q = x.it, okAudit = true, auditLbl = '✅ Chuẩn';
     if ((q.topic === '01' || q.topic === '02') && (!Array.isArray(q.ipa) || q.ipa.length !== 4)) { okAudit = false; auditLbl = '⚠️ Thiếu 4 IPA'; }
-    if ((q.topic === '05' || q.topic === '06' || q.topic === '08') && (!q.evidence_quote || String(q.passage || '').toLowerCase().indexOf(String(q.evidence_quote).trim().toLowerCase()) === -1)) { okAudit = false; auditLbl = '⚠️ Lệch evidence_quote'; }
+    if ((q.topic === '05' || q.topic === '06' || q.topic === '08') && (!q.evidence_quote || String(q.passage || '').toLowerCase().replace(/\s+/g, ' ').indexOf(String(q.evidence_quote).trim().toLowerCase().replace(/\s+/g, ' ')) === -1)) { okAudit = false; auditLbl = '⚠️ Lệch evidence_quote'; }
     return '<div class="neo-card" style="padding:9px;margin-bottom:7px;background:#fff;">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
         '<div><span class="pill" style="background:#111;color:#facc15;">' + escapeHtml(q.id || ('#' + (x.idx + 1))) + ' · Lv' + q.level + '</span> <span class="pill" style="background:' + (okAudit ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#b91c1c;') + '">' + auditLbl + '</span></div>' +
@@ -128,7 +129,7 @@ function renderAdmTs10RadarHtml_() {
     return '<tr><td>' + (i + 1) + '</td><td style="text-align:left;"><b>' + escapeHtml(s.id) + '</b> — ' + escapeHtml(s.name) + '</td><td>' + escapeHtml(s.lop || '') + '</td><td><b>' + s.seenCount + '</b></td><td><b style="color:' + (s.accPct >= 80 ? '#15803d' : (s.accPct >= 60 ? '#d97706' : '#dc2626')) + ';">' + s.accPct + '%</b> (' + s.totalAnswered + ')</td><td>' + s.bbCount + ' câu</td><td style="text-align:left;font-size:11.5px;font-weight:800;color:#b91c1c;">' + escapeHtml(s.weakestTopic) + '</td></tr>';
   }).join('') || '<tr><td colspan="7">Chưa có học sinh Lớp 9 luyện TS10.</td></tr>';
 
-  return '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;"><b>📡 RA-ĐA LỚP 9 (KHỐI ' + escapeHtml(rd.grade) + ' · CÒN ' + rd.daysLeft + ' NGÀY TỚI THI 06/06/2027)</b> — Đã luyện: <b>' + rd.activeStudents + '/' + rd.totalStudents + ' HS</b></div>' +
+  return '<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;"><b>📡 RA-ĐA LỚP 9 (KHỐI ' + escapeHtml(rd.grade) + ' · CÒN ' + rd.daysLeft + ' NGÀY TỚI THI ' + escapeHtml(String(rd.examDateIso || '2027-06-01').split('-').reverse().join('/')) + ')</b> — Đã luyện: <b>' + rd.activeStudents + '/' + rd.totalStudents + ' HS</b></div>' +
     '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:7px;">1. TỶ LỆ ĐÚNG TRUNG BÌNH 9 CHUYÊN ĐỀ</div>' + tGrid + '</div>' +
     '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:7px;">2. BẢNG THEO DÕI HỌC SINH LỚP 9 (XẾP TỪ YẾU NHẤT LÊN ĐỂ KÈM)</div><div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>#</th><th>Học Sinh</th><th>Lớp</th><th>Câu Mới</th><th>% Đúng</th><th>Sổ Đen CĐ</th><th>Chuyên Đề Yếu Nhất</th></tr></thead><tbody>' + sRows + '</tbody></table></div></div>';
 }
@@ -138,8 +139,9 @@ function renderAdmTabTs10_() {
   var bar = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
     '<button class="btn btn-sm ' + (st === 'matrix' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="matrix">📊 1. MA TRẬN 9×3 &amp; SỔ OCR</button>' +
     '<button class="btn btn-sm ' + (st === 'editor' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="editor">✏️ 2. SOI &amp; SỬA CÂU HỎI</button>' +
-    '<button class="btn btn-sm ' + (st === 'radar' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="radar">📡 3. RA-ĐA LỚP 9</button></div>';
-  var body = st === 'editor' ? renderAdmTs10EditorHtml_() : (st === 'radar' ? renderAdmTs10RadarHtml_() : renderAdmTs10MatrixHtml_());
+    '<button class="btn btn-sm ' + (st === 'radar' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="radar">📡 3. RA-ĐA LỚP 9</button>' +
+    '<button class="btn btn-sm ' + (st === 'ingest' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="ingest">🏭 4. XƯỞNG OCR &amp; DRIVE</button></div>';
+  var body = st === 'editor' ? renderAdmTs10EditorHtml_() : (st === 'radar' ? renderAdmTs10RadarHtml_() : (st === 'ingest' && typeof renderAdmTs10IngestHtml_ === 'function' ? renderAdmTs10IngestHtml_() : renderAdmTs10MatrixHtml_()));
   return bar + body;
 }
 
@@ -148,9 +150,11 @@ async function handleAdminTs10Click(act, el) {
   if (act === 'admTs10Sub') {
     AdmTs10State.subTab = el.getAttribute('data-val') || 'matrix';
     if (AdmTs10State.subTab === 'editor' && !AdmTs10State.topicData) await loadAdminTs10TopicFile_(AdmTs10State.selTopic);
+    else if (AdmTs10State.subTab === 'ingest' && typeof loadAdminTs10Ingest_ === 'function') await loadAdminTs10Ingest_(false);
     else renderCurrentScreen();
     return true;
   }
+  if (typeof handleAdminTs10IngestClick_ === 'function' && (await handleAdminTs10IngestClick_(act, el))) return true;
   if (act === 'admTs10OpenCell') {
     AdmTs10State.subTab = 'editor';
     AdmTs10State.selLevel = parseInt(el.getAttribute('data-lv'), 10) || 0;
@@ -178,8 +182,8 @@ async function handleAdminTs10Click(act, el) {
     var mx = AdmTs10State.matrix || { topics: [] }, tp = (mx.topics || []).find(function (t) { return t.id === AdmTs10State.selTopic; });
     var fn = (tp && tp.file) || ('ts10_' + AdmTs10State.selTopic + '.json');
     var blob = new Blob([JSON.stringify(AdmTs10State.topicData, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn;
-    document.body.appendChild(a); a.click(); a.remove();
+    var dlUrl = URL.createObjectURL(blob); var a = document.createElement('a'); a.href = dlUrl; a.download = fn;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(dlUrl); }, 1000);
     AdmTs10State.dirty = false; AppUI.toast('💾 Đã tải về ' + fn + '! Thả vào data/ts10/ rồi chạy build & push.');
     renderCurrentScreen(); return true;
   }

@@ -1,0 +1,198 @@
+// =========================================================================
+// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.16 — GD3 OCR INGEST & DRIVE SYNC
+// MO TA: 1. Luu MANIFEST.json tung job vao Drive S16_INGEST_JOBS/<JobID>/.
+//        2. Duy tri S16_INGEST_JOBS/INDEX.json (40 job gan nhat, Zero-DOM-Text).
+//        3. Luu S16_INGEST_JOBS/MANIFEST_SYNC.json doi chieu kho TS10.
+//        4. 100% chi Admin T11, co Mutex lock, khong doi COL_MAP Sheet.
+// =========================================================================
+
+var OcrIngestS16 = (function () {
+  var ROOT_INGEST_DIR = 'S16_INGEST_JOBS';
+  var INDEX_FILE = 'INDEX.json';
+  var MANIFEST_SYNC_FILE = 'MANIFEST_SYNC.json';
+  var MAX_INDEX_JOBS = 40;
+
+  function getIngestRoot_() {
+    return CoreHub.getOrCreateFolder(CoreHub.getRootFolder(), ROOT_INGEST_DIR);
+  }
+
+  function readJsonFile_(folder, name, fallback) {
+    try {
+      var it = folder.getFilesByName(name);
+      if (!it.hasNext()) return fallback;
+      var txt = it.next().getBlob().getDataAsString('UTF-8');
+      return CoreHub.safeJsonParse(txt, fallback);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function writeJsonFile_(folder, name, obj) {
+    var it = folder.getFilesByName(name);
+    while (it.hasNext()) {
+      try { it.next().setTrashed(true); } catch (e) {}
+    }
+    var raw = JSON.stringify(obj || {}, null, 2);
+    return folder.createFile(name, raw);
+  }
+
+  function safeJobId_(raw) {
+    var clean = String(raw || '').trim().replace(/[^A-Za-z0-9_-]+/g, '_').slice(0, 64);
+    if (clean.length < 3) clean = 'JOB_' + CoreHub.todayKeyCompact() + '_' + String(Date.now()).slice(-4);
+    return clean;
+  }
+
+  function clampNum_(v, lo, hi, defVal) {
+    var n = Number(v);
+    if (!isFinite(n)) return defVal;
+    return Math.max(lo, Math.min(hi, Math.round(n)));
+  }
+
+  function sanitizeJobRecord_(rawJob, jobId, driveUrl) {
+    var j = (rawJob && typeof rawJob === 'object') ? rawJob : {};
+    var aud = (j.audit5Gates && typeof j.audit5Gates === 'object') ? j.audit5Gates : {};
+    var statusRaw = String(j.status || 'DONE').toUpperCase();
+    var okStatuses = { QUEUED: 1, RUNNING: 1, DONE: 1, PARTIAL: 1, ERROR: 1 };
+    return {
+      jobId: jobId,
+      sourceName: String(j.sourceName || 'benchmark_input').slice(0, 120),
+      mode: String(j.mode || 'HYBRID').slice(0, 64),
+      status: okStatuses[statusRaw] ? statusRaw : 'DONE',
+      phase: clampNum_(j.phase, 1, 4, 4),
+      step: String(j.step || 'Hoàn tất đồng bộ').slice(0, 100),
+      pct: clampNum_(j.pct, 0, 100, 100),
+      batchesDone: clampNum_(j.batchesDone, 0, 9999, 0),
+      batchesTotal: clampNum_(j.batchesTotal, 0, 9999, 0),
+      pagesDone: clampNum_(j.pagesDone, 0, 99999, 0),
+      pagesTotal: clampNum_(j.pagesTotal, 0, 99999, 0),
+      etaSec: clampNum_(j.etaSec, 0, 86400, 0),
+      filesCount: clampNum_(j.filesCount, 0, 500, 0),
+      uniqueQuestions: clampNum_(j.uniqueQuestions, 0, 50000, 0),
+      underlineCount: clampNum_(j.underlineCount, 0, 50000, 0),
+      ts10Ready: clampNum_(j.ts10Ready, 0, 50000, 0),
+      ts10Review: clampNum_(j.ts10Review, 0, 50000, 0),
+      audit5Gates: {
+        passed: clampNum_(aud.passed, 0, 50000, 0),
+        failed: clampNum_(aud.failed, 0, 50000, 0),
+        passRatePct: clampNum_(aud.passRatePct, 0, 100, 0)
+      },
+      driveUrl: String(driveUrl || ''),
+      updatedAtVN: CoreHub.formatDateVN(new Date(), true)
+    };
+  }
+
+  function saveJobSnapshot(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) {
+      return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị để đồng bộ Xưởng OCR!' };
+    }
+    var lockGrade = CoreHub.normalizeGrade(grade || 'SANDBOX');
+    return CoreHub.withGradeLock(lockGrade, function () {
+      var rootDir = getIngestRoot_();
+      var rawJob = params.job || params.manifest || {};
+      var jobId = safeJobId_(params.jobId || rawJob.jobId);
+      var jobDir = CoreHub.getOrCreateFolder(rootDir, jobId);
+      var driveUrl = jobDir.getUrl ? jobDir.getUrl() : '';
+      var rec = sanitizeJobRecord_(rawJob, jobId, driveUrl);
+
+      writeJsonFile_(jobDir, 'MANIFEST.json', rec);
+
+      var idxObj = readJsonFile_(rootDir, INDEX_FILE, { version: 'S16_INGEST_INDEX_V1', jobs: [] });
+      var list = Array.isArray(idxObj.jobs) ? idxObj.jobs : [];
+      var filtered = list.filter(function (x) { return x && x.jobId !== jobId; });
+      filtered.unshift(rec);
+      if (filtered.length > MAX_INDEX_JOBS) filtered = filtered.slice(0, MAX_INDEX_JOBS);
+
+      var newIdx = {
+        version: 'S16_INGEST_INDEX_V1',
+        updatedAtVN: rec.updatedAtVN,
+        totalJobs: filtered.length,
+        jobs: filtered
+      };
+      writeJsonFile_(rootDir, INDEX_FILE, newIdx);
+      return {
+        status: 'ok',
+        jobId: jobId,
+        driveUrl: driveUrl,
+        rootDriveUrl: rootDir.getUrl ? rootDir.getUrl() : '',
+        totalJobs: filtered.length,
+        job: rec
+      };
+    });
+  }
+
+  function syncManifestSnapshot(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) {
+      return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị để đồng bộ Manifest TS10!' };
+    }
+    var lockGrade = CoreHub.normalizeGrade(grade || 'SANDBOX');
+    return CoreHub.withGradeLock(lockGrade, function () {
+      var rootDir = getIngestRoot_();
+      var mf = (params.manifest && typeof params.manifest === 'object') ? params.manifest : {};
+      var rawM9 = (mf.matrix_9x3 && typeof mf.matrix_9x3 === 'object') ? mf.matrix_9x3 : {};
+      var m9 = {};
+      ['01', '02', '03', '04', '05', '06', '07', '08', '09'].forEach(function (tid) {
+        var r = rawM9[tid];
+        if (r && typeof r === 'object') {
+          m9[tid] = {
+            lv1: clampNum_(r.lv1, 0, 50000, 0),
+            lv2: clampNum_(r.lv2, 0, 50000, 0),
+            lv3: clampNum_(r.lv3, 0, 50000, 0),
+            total: clampNum_(r.total, 0, 150000, 0)
+          };
+        }
+      });
+      var led = Array.isArray(mf.files_ledger) ? mf.files_ledger.slice(-20) : [];
+      var snap = {
+        version: String(mf.version || 'TS10_MANIFEST_V1').slice(0, 40),
+        updated_at: String(mf.updated_at || CoreHub.formatDateVN(new Date(), true)).slice(0, 40),
+        syncedAtVN: CoreHub.formatDateVN(new Date(), true),
+        source: String(params.source || 'LOCAL_OCR_STUDIO').slice(0, 60),
+        total_questions: clampNum_(mf.total_questions, 0, 500000, 0),
+        q_hashes_count: clampNum_(mf.q_hashes_count, 0, 500000, 0),
+        matrix_9x3: m9,
+        recentLedger: led.map(function (r) {
+          return {
+            file: String((r && r.file) || '').slice(0, 120),
+            status: String((r && r.status) || '').slice(0, 24),
+            added: clampNum_(r && r.added, 0, 50000, 0),
+            duplicates: clampNum_(r && r.duplicates, 0, 50000, 0),
+            errors: clampNum_(r && r.errors, 0, 50000, 0),
+            time: String((r && r.time) || '').slice(0, 24)
+          };
+        })
+      };
+      var f = writeJsonFile_(rootDir, MANIFEST_SYNC_FILE, snap);
+      return {
+        status: 'ok',
+        rootDriveUrl: rootDir.getUrl ? rootDir.getUrl() : '',
+        fileUrl: f && f.getUrl ? f.getUrl() : '',
+        manifestSync: snap
+      };
+    });
+  }
+
+  function listJobs(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) {
+      return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị để xem Xưởng OCR!' };
+    }
+    var rootDir = getIngestRoot_();
+    var idxObj = readJsonFile_(rootDir, INDEX_FILE, { version: 'S16_INGEST_INDEX_V1', jobs: [] });
+    var syncObj = readJsonFile_(rootDir, MANIFEST_SYNC_FILE, null);
+    var jobs = Array.isArray(idxObj.jobs) ? idxObj.jobs : [];
+    return {
+      status: 'ok',
+      rootDriveUrl: rootDir.getUrl ? rootDir.getUrl() : '',
+      updatedAtVN: idxObj.updatedAtVN || '',
+      totalJobs: jobs.length,
+      jobs: jobs,
+      manifestSync: syncObj
+    };
+  }
+
+  return {
+    ROOT_INGEST_DIR: ROOT_INGEST_DIR,
+    saveJobSnapshot: saveJobSnapshot,
+    syncManifestSnapshot: syncManifestSnapshot,
+    listJobs: listJobs
+  };
+})();

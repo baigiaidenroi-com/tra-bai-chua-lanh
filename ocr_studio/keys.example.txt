@@ -1,0 +1,6 @@
+# MAU DANH SACH GEMINI API KEY CHO S16 OCR STUDIO (v3.16)
+# File nay tu dong duoc sao chep thanh keys.txt khi cai dat hoac chay lan dau.
+# Dan moi Gemini API key tren 1 dong vao tep keys.txt (bo dau # o dau dong):
+# DAN_KEY_SO_1_VAO_DAY
+# DAN_KEY_SO_2_VAO_DAY
+# Luu y bao mat: keys.txt nam trong .gitignore va KHONG thuoc DEPLOY_FILES.json nen 0% lo len GitHub.

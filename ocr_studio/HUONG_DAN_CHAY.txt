@@ -1,0 +1,13 @@
+HƯỚNG DẪN VẬN HÀNH 1-CLICK — S16 HYBRID 5-STAGE OCR STUDIO (v3.16 — GĐ3 KHÉP KÍN DRIVE & WEB ADMIN)
+====================================================================================================
+
+1. CẤU HÌNH PHẦN CỨNG MỤC TIÊU
+   - Máy Windows i5-8250U / 12GB RAM / NVIDIA MX130 (2GB VRAM riêng).
+   - Giữ cứng 8 gói pip nhẹ trong requirements.txt (0 Docling, 0 Unstructured, 0 MinerU, 0 Java/Stirling-PDF, 0 Tesseract, 0 VLM GGUF).
+
+2. QUY TRÌNH KHÉP KÍN TỪ MÁY TÍNH LÊN GOOGLE DRIVE & WEB ADMIN S16
+   - Bước 1: Bấm đúp 6_NAP_DE_OCR_TS10.bat -> chọn [4] (cài .venv lần đầu) và dán API key vào ocr_studio\keys.txt.
+   - Bước 2: Thả đề vào ocr_studio\benchmark_input\ -> bấm 6_NAP_DE_OCR_TS10.bat chọn [1] (Hybrid + tự đồng bộ Drive) hoặc [2] (100% Offline CPU + Đường Ray 2).
+   - Bước 3: Hoặc chọn [6] bất kỳ lúc nào để đẩy latest_ingest_job.json và data\ts10\MANIFEST_TS10.json lên Google Drive (S16_INGEST_JOBS\).
+   - Bước 4: Mở Web Admin T11 -> Tab [7. KHO TS10] -> [4. XƯỞNG OCR & DRIVE] để xem Stepper 4 Trạm, thanh tiến độ 2 tầng (Zero-DOM-Text), bấm [Mở Drive] xem nguyên bản mẻ chạy và đối chiếu lệch kho Drive ↔ Vercel.
+   - Bước 5: Khi có câu mới trong data\ts10\, bấm 2_CAP_NHAT_1_CLICK.bat để đẩy kho bài tập lên GitHub [staging] / Vercel cho học sinh ôn thi.

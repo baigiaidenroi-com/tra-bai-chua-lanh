@@ -4,22 +4,83 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 echo =============================================================
-echo   S16 V9.0 - 1-CLICK XU LY KHO OCR TS10 TP.HCM 2027
+echo   S16 v3.16 - 1-CLICK XUONG OCR HYBRID 5 TANG ^& DONG BO DRIVE
 echo =============================================================
 if not exist "RAW_OCR_TS10\01_CHO_XU_LY" mkdir "RAW_OCR_TS10\01_CHO_XU_LY"
 if not exist "RAW_OCR_TS10\02_DA_NHAP_APP" mkdir "RAW_OCR_TS10\02_DA_NHAP_APP"
 if not exist "RAW_OCR_TS10\03_LOI_CAN_XEM" mkdir "RAW_OCR_TS10\03_LOI_CAN_XEM"
+if not exist "ocr_studio\benchmark_input" mkdir "ocr_studio\benchmark_input"
+echo   [1] Chay Xuong OCR Hybrid 5 Tang (docqual Re-OCR + Va ^<=2 luot + DOCX + TS10 + Drive)
+echo   [2] Chay 100%% Offline CPU (RapidOCR ONNX + Xuat Prompt Duong Ray 2)
+echo   [3] Chi nap JSON trong RAW_OCR_TS10\01_CHO_XU_LY vao App + Rebuild HTML
+echo   [4] Cai dat moi truong .venv cho ocr_studio (1-Click lan dau)
+echo   [5] Chay Benchmark tu dong 5 mau de kho nhat (Word, 2-cot, Scan, Anh, Sach 52tr)
+echo   [6] Dong bo trang thai Xuong OCR ^& Manifest TS10 len Google Drive / Web Admin
+echo.
+set /p "S16_OCR_OPT=Chon chuc nang (1/2/3/4/5/6, mac dinh 3): "
+if "%S16_OCR_OPT%"=="" set "S16_OCR_OPT=3"
+if "%S16_OCR_OPT%"=="4" goto :OPT_INSTALL
+if "%S16_OCR_OPT%"=="5" goto :OPT_BENCH
+if "%S16_OCR_OPT%"=="6" goto :OPT_SYNC
+if "%S16_OCR_OPT%"=="1" goto :OPT_HYBRID
+if "%S16_OCR_OPT%"=="2" goto :OPT_OFFLINE
+goto :STEP_TS10
+
+:OPT_INSTALL
+call "ocr_studio\CAI_DAT_1_CLICK.bat"
+exit /b %errorlevel%
+
+:OPT_BENCH
+if not exist "ocr_studio\.venv\Scripts\python.exe" (
+    call "ocr_studio\CAI_DAT_1_CLICK.bat" --no-pause
+    if errorlevel 1 goto :ERR_STOP
+)
+"ocr_studio\.venv\Scripts\python.exe" "ocr_studio\main.py" --benchmark
+if errorlevel 1 goto :ERR_STOP
+pause
+exit /b 0
+
+:OPT_SYNC
+python "ocr_studio\modules\stage7_s16_sync.py" --sync-only
+if errorlevel 1 goto :ERR_STOP
+pause
+exit /b 0
+
+:OPT_HYBRID
+if not exist "ocr_studio\.venv\Scripts\python.exe" (
+    call "ocr_studio\CAI_DAT_1_CLICK.bat" --no-pause
+    if errorlevel 1 goto :ERR_STOP
+)
+"ocr_studio\.venv\Scripts\python.exe" "ocr_studio\main.py" --sync-gas
+if errorlevel 1 goto :ERR_STOP
+goto :STEP_TS10
+
+:OPT_OFFLINE
+if not exist "ocr_studio\.venv\Scripts\python.exe" (
+    call "ocr_studio\CAI_DAT_1_CLICK.bat" --no-pause
+    if errorlevel 1 goto :ERR_STOP
+)
+"ocr_studio\.venv\Scripts\python.exe" "ocr_studio\main.py" --offline
+if errorlevel 1 goto :ERR_STOP
+goto :STEP_TS10
+
+:STEP_TS10
 echo [BUOC 1] Dang quet SHA-256, kiem dinh Reading va gop JSON TS10...
 python scripts\ts10_ocr_pipeline.py
 if errorlevel 1 goto :ERR_STOP
 echo [BUOC 2] Dang dong bo BUILD_MANIFEST.json va HTML...
 python scripts\build_s16_html.py
 if errorlevel 1 goto :ERR_STOP
+if "%S16_OCR_OPT%"=="1" (
+    echo [BUOC 3] Dang dong bo Manifest TS10 moi nhat len Google Drive / Web Admin...
+    python "ocr_studio\modules\stage7_s16_sync.py" --sync-only
+)
 echo.
-echo HOAN TAT 100 PERCENT! Kiem tra thu muc 02_DA_NHAP_APP hoac 03_LOI_CAN_XEM.
+echo HOAN TAT 100 PERCENT! Kiem tra ocr_studio\output\, RAW_OCR_TS10\02_DA_NHAP_APP\ va Admin Tab 7.4.
 echo Bam 2_CAP_NHAT_1_CLICK.bat de day kho TS10 moi len GitHub/Vercel.
 pause
 exit /b 0
+
 :ERR_STOP
 echo.
 echo CO LOI XAY RA! Vui long xem dong bao loi phia tren.

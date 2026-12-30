@@ -38,17 +38,17 @@ CFG_PATH = ROOT / "config_deploy.json"
 
 KNOWN_ROOT_DIRS = {
     "backend", "frontend", "scripts", "tests", "audit", "docs",
-    "assets", "data", "GS_CAN_EDIT", "RAW_OCR_TS10"
+    "assets", "data", "GS_CAN_EDIT", "RAW_OCR_TS10", "ocr_studio"
 }
 BACKUP_SKIP_DIRS = {
     ".git", "node_modules", ".pov_chrome_profile", ".pov_chrome_profile_t2",
     ".pov_engine", "_BAO_CAO_ROBOT_POV", "BACKUPS", "ARCHIVE_ZIPS",
-    "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel", ".s16_clasp_stage", "dist"
+    "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel", ".s16_clasp_stage", "dist", ".venv", "benchmark_samples_auto"
 }
 PROTECTED_LOCAL_FILES = {
     "config_deploy.json", "build-config.json", ".s16_gas_staging_id.txt",
     ".s16_gas_staging_id", ".s16_gas_deploy_id", ".s16_gas_deploy_id.txt",
-    ".s16_pov_pass_cache.json"
+    ".s16_pov_pass_cache.json", "ocr_studio/keys.txt"
 }
 
 
@@ -117,10 +117,11 @@ def create_backup():
             dirnames[:] = [d for d in dirnames if d not in BACKUP_SKIP_DIRS and not d.startswith(".pov_")]
             for fn in filenames:
                 p = Path(dirpath) / fn
-                if p.suffix.lower() in (".zip", ".pyc") or fn in ("index.html", "sandbox.html"):
+                rel_bk = p.relative_to(ROOT).as_posix()
+                if p.suffix.lower() in (".zip", ".pyc") or fn in ("index.html", "sandbox.html") or rel_bk.startswith("ocr_studio/output/"):
                     continue
                 try:
-                    zf.write(p, p.relative_to(ROOT).as_posix())
+                    zf.write(p, rel_bk)
                     cnt += 1
                 except Exception:
                     pass

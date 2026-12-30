@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Stage 3: Hybrid OCR - Gemini Flash rotation + RapidOCR CPU + docqual Re-OCR + IPA repair."""
+from __future__ import annotations
+from pathlib import Path
+from typing import Any
+import json
+import re
+import time
+
+OCR_SYSTEM_PROMPT = (
+    "Bạn là chuyên gia OCR đề thi Tiếng Anh và sách ôn thi học thuật. "
+    "Chuyển toàn bộ nội dung ảnh sang Markdown sạch, giữ đúng thứ tự đọc 2 cột (đọc hết cột trái rồi sang cột phải), "
+    "giữ nguyên bảng biểu dưới dạng Markdown table. "
+    "QUY TẮC SỐNG CÒN: Mọi ký tự hoặc cụm từ có gạch chân (underline) trong câu Phát âm (Phonetics) "
+    "hoặc Tìm lỗi sai (Error Identification) BẮT BUỘC bọc bằng thẻ <u>...</u> (ví dụ: work<u>ed</u>, <u>ch</u>ildren). "
+    "Không bỏ sót câu hỏi nào, không tự bịa nội dung, không thêm lời bình luận."
+)
+
+PHONETIC_CUE_RX = re.compile(
+    r"(?:underlined\s+part|pronounced\s+differently|ph[aá]t\s*[aâ]m\s+kh[aá]c|g[aạ]ch\s+ch[aâ]n|mistake|l[oỗ]i\s+sai)",
+    re.IGNORECASE,
+)
+IPA_SLASH_RX = re.compile(r"(?<![<a-zA-Z0-9])/([^/<>\n\r]{2,28})/")
+_RAPID_OCR_SINGLETON: Any = None
+
+
+def normalize_ipa_and_unicode(text: str) -> str:
+    """Repair common OCR Unicode/IPA artifacts while preserving <u>...</u> tags cleanly."""
+    if not text:
+        return ""
+    out = text.replace("\ufeff", "").replace("\u200b", "").replace("\u00a0", " ")
+    out = out.replace("“", '"').replace("”", '"').replace("’", "'").replace("‘", "'")
+    out = re.sub(r"</u><u>", "", out)
+    out = re.sub(r"<u>(\s*)</u>", r"\1", out)
+
+    def _fix_ipa_match(m: re.Match) -> str:
+        inner = m.group(1)
+        low = inner.lower()
+        # Only rewrite ASCII colon inside genuine phonetic IPA tokens (never timestamps/URLs)
+        if any(ch.isdigit() for ch in inner) or "http" in low or "www" in low or inner.count(" ") > 1:
+            return m.group(0)
+        if ":" in inner and (any(ch in inner for ch in "ɪʊəɜɔæʌʃʒθðŋˈˌ") or re.fullmatch(r"[a-zA-Zː:'.,ˈˌ -]{2,24}", inner)):
+            inner = inner.replace(":", "ː")
+        return f"/{inner}/"
+
+    out = IPA_SLASH_RX.sub(_fix_ipa_match, out)
+    return out.strip()
+
+
+def score_ocr_page_quality(markdown: str, expect_underline: bool = False) -> dict[str, Any]:
+    """Page-level docqual quality scorer (0..100) to trigger surgical Re-OCR only on weak pages."""
+    s = (markdown or "").strip()
+    score = 100
+    reasons: list[str] = []
+    if len(s) < 15:
+        return {"score": 0, "suspect": True, "reasons": ["too_short"]}
+
+    bad_chars = len(re.findall(r"[\ufffd\x00-\x08\x0b\x0c\x0e-\x1f]", s))
+    if bad_chars / max(1, len(s)) >= 0.02:
+        score -= 35
+        reasons.append("high_garbage_ratio")
+
+    open_u = len(re.findall(r"<u>", s, re.IGNORECASE))
+    close_u = len(re.findall(r"</u>", s, re.IGNORECASE))
+    if open_u != close_u:
+        score -= 20
+        reasons.append("unbalanced_underline_tags")
+
+    if s.count("```") % 2 == 1 or re.search(r"(?:^|\n)[A-D][\.\)]\s*$", s):
+        score -= 30
+        reasons.append("truncated_tail")
+
+    needs_u = expect_underline or bool(PHONETIC_CUE_RX.search(s))
+    if needs_u and open_u == 0:
+        score -= 30
+        reasons.append("missing_underline_in_phonetics")
+
+    score = max(0, score)
+    return {"score": score, "suspect": score < 75, "reasons": reasons}
+
+
+def is_ocr_text_suspect(markdown: str, expect_underline: bool = False) -> bool:
+    return bool(score_ocr_page_quality(markdown, expect_underline=expect_underline)["suspect"])
+
+
+class KeyRotator:
+    """Model-First + Key-Pool rotator with per-key 429 cooldown & dead-key quarantine."""
+
+    def __init__(self, keys: list[str], models: list[str] | None = None):
+        self.keys = [k.strip() for k in (keys or []) if k and k.strip()]
+        self.models = list(models or ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"])
+        self.idx = 0
+        self.cooldown_until: dict[tuple[str, str], float] = {}
+        self.dead_keys: set[str] = set()
+
+    def has_live_keys(self) -> bool:
+        return any(k not in self.dead_keys for k in self.keys)
+
+    def next_key(self) -> str | None:
+        live = [k for k in self.keys if k not in self.dead_keys]
+        if not live:
+            return None
+        key = live[self.idx % len(live)]
+        self.idx += 1
+        return key
+
+    def acquire(self, model: str | None = None) -> tuple[str | None, str | None, float]:
+        """Return (api_key, model_name, wait_seconds) picking first non-cooled pair."""
+        live = [k for k in self.keys if k not in self.dead_keys]
+        if not live:
+            return None, None, 0.0
+        target_models = [model] if model else self.models
+        now = time.monotonic()
+        best_wait = 1e9
+        best_pair: tuple[str, str] | None = None
+
+        for mdl in target_models:
+            for offset in range(len(live)):
+                key = live[(self.idx + offset) % len(live)]
+                until = self.cooldown_until.get((key, mdl), 0.0)
+                if until <= now:
+                    self.idx = (self.idx + offset + 1) % len(live)
+                    return key, mdl, 0.0
+                wait = until - now
+                if wait < best_wait:
+                    best_wait = wait
+                    best_pair = (key, mdl)
+
+        if best_pair:
+            return best_pair[0], best_pair[1], max(0.0, best_wait)
+        return None, None, 0.0
+
+    def mark_rate_limited(self, key: str, model: str, cooldown_sec: float = 20.0) -> None:
+        self.cooldown_until[(key, model)] = time.monotonic() + cooldown_sec
+
+    def mark_dead(self, key: str) -> None:
+        self.dead_keys.add(key)
+
+    def try_budget(self, cap: int = 48) -> int:
+        """Compute rotation budget spanning ALL live keys x models without premature cutoff."""
+        live_cnt = sum(1 for k in self.keys if k not in self.dead_keys)
+        return max(1, min(cap, max(live_cnt * max(1, len(self.models)), live_cnt + 2, 3)))
+
+
+def _classify_api_error(exc: Exception) -> str:
+    msg = str(exc).lower()
+    if any(t in msg for t in ("429", "resource_exhausted", "quota", "rate limit", "too many requests")):
+        return "rate_limit"
+    if any(t in msg for t in ("401", "403", "api_key_invalid", "permission_denied", "invalid api key")):
+        return "invalid_key"
+    if any(t in msg for t in ("404", "not found", "model")):
+        return "model_missing"
+    return "transient"
+
+
+def _extract_gemini_text(resp: Any) -> str:
+    """Safely extract text from google-genai response even if .text raises ValueError on safety block."""
+    try:
+        t = getattr(resp, "text", None)
+        if t:
+            return str(t)
+    except Exception:
+        pass
+    try:
+        parts = []
+        for cand in (getattr(resp, "candidates", None) or []):
+            content = getattr(cand, "content", None)
+            for pt in (getattr(content, "parts", None) or []):
+                pt_txt = getattr(pt, "text", None)
+                if pt_txt:
+                    parts.append(str(pt_txt))
+        return "\n".join(parts)
+    except Exception:
+        return ""
+
+
+def ocr_image_gemini(
+    img_bytes: bytes,
+    rotator: KeyRotator,
+    page_no: int = 1,
+    two_column: bool = False,
+    extra_hint: str = "",
+    max_attempts: int | None = None,
+) -> tuple[str, str]:
+    """Run Vision OCR on a single PNG page via google-genai with key rotation."""
+    if not rotator.has_live_keys():
+        raise RuntimeError("No live Gemini API keys available.")
+
+    from google import genai
+    from google.genai import types
+
+    col_hint = " Trang này có bố cục 2 CỘT: đọc trọn cột trái từ trên xuống rồi mới đọc cột phải." if two_column else ""
+    user_prompt = (
+        f"OCR trang {page_no} sang Markdown chuẩn. Giữ nguyên số câu, các đáp án A/B/C/D, bảng biểu "
+        f"và bọc <u>...</u> cho mọi ký tự/từ bị gạch chân.{col_hint}"
+        + (f" LƯU Ý BỔ SUNG: {extra_hint}" if extra_hint else "")
+    )
+
+    last_err: Exception | None = None
+    attempts = max(1, int(max_attempts)) if max_attempts is not None else rotator.try_budget(cap=48)
+    for attempt in range(attempts):
+        key, model, wait_sec = rotator.acquire()
+        if not key or not model:
+            break
+        if wait_sec > 15.0:
+            break
+        if wait_sec > 0:
+            time.sleep(min(wait_sec, 8.0))
+        try:
+            client = genai.Client(api_key=key)
+            resp = client.models.generate_content(
+                model=model,
+                contents=[
+                    types.Part.from_bytes(data=img_bytes, mime_type="image/png"),
+                    user_prompt,
+                ],
+                config=types.GenerateContentConfig(
+                    system_instruction=OCR_SYSTEM_PROMPT,
+                    temperature=0.05,
+                ),
+            )
+            txt = normalize_ipa_and_unicode(_extract_gemini_text(resp))
+            if txt:
+                return txt, f"gemini:{model}"
+            last_err = RuntimeError("Empty response from Gemini Vision OCR.")
+        except Exception as exc:
+            last_err = exc
+            kind = _classify_api_error(exc)
+            if kind == "invalid_key":
+                rotator.mark_dead(key)
+            elif kind == "rate_limit":
+                rotator.mark_rate_limited(key, model, cooldown_sec=min(60.0, 12.0 * (attempt + 1)))
+            elif kind == "model_missing":
+                rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
+            else:
+                time.sleep(min(4.0, 0.8 * (attempt + 1)))
+
+    raise RuntimeError(f"Gemini Vision OCR failed on page {page_no}: {last_err}")
+
+
+def _sort_rapidocr_reading_order(result: list[Any]) -> str:
+    """Order RapidOCR boxes cleanly; handles 2-column exam pages on CPU."""
+    items: list[tuple[float, float, float, str]] = []
+    max_x = 1.0
+    for row in result:
+        if len(row) < 2:
+            continue
+        box, txt = row[0], str(row[1]).strip()
+        if not txt or not box:
+            continue
+        xs = [pt[0] for pt in box]
+        ys = [pt[1] for pt in box]
+        x0, x1, y0 = min(xs), max(xs), min(ys)
+        max_x = max(max_x, x1)
+        items.append((x0, x1, y0, txt))
+    if not items:
+        return ""
+
+    mid = max_x * 0.50
+    left = [it for it in items if it[1] < mid * 1.06]
+    right = [it for it in items if it[0] > mid * 0.94]
+    is_two_col = len(left) >= 6 and len(right) >= 6 and (len(left) + len(right)) >= int(len(items) * 0.72)
+
+    if is_two_col:
+        col_ids = {id(x) for x in left} | {id(x) for x in right}
+        full_span = [it for it in items if id(it) not in col_ids]
+        ordered = (
+            sorted(full_span, key=lambda t: (round(t[2] / 14.0), t[0]))
+            + sorted(left, key=lambda t: (round(t[2] / 14.0), t[0]))
+            + sorted(right, key=lambda t: (round(t[2] / 14.0), t[0]))
+        )
+    else:
+        ordered = sorted(items, key=lambda t: (round(t[2] / 14.0), t[0]))
+    return "\n".join(it[3] for it in ordered)
+
+
+def ocr_offline_cpu_onnx(img_bytes: bytes) -> str:
+    """Offline 100% CPU fallback using RapidOCR (ONNX Runtime, <200MB RAM, 0GB VRAM)."""
+    global _RAPID_OCR_SINGLETON
+    if _RAPID_OCR_SINGLETON is None:
+        from rapidocr_onnxruntime import RapidOCR
+        _RAPID_OCR_SINGLETON = RapidOCR()
+    result, _ = _RAPID_OCR_SINGLETON(img_bytes)
+    if not result:
+        return ""
+    return normalize_ipa_and_unicode(_sort_rapidocr_reading_order(result))
+
+
+def load_checkpoint(ckpt_path: Path) -> dict[int, dict[str, Any]]:
+    """Load page -> {markdown, engine, quality_score} checkpoint map from JSONL."""
+    done: dict[int, dict[str, Any]] = {}
+    if not ckpt_path.exists():
+        return done
+    for line in ckpt_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        try:
+            rec = json.loads(s)
+            pno = int(rec["page"])
+            done[pno] = {
+                "markdown": str(rec.get("markdown", "")),
+                "engine": str(rec.get("engine", "ckpt")),
+                "quality_score": int(rec.get("quality_score", 100)),
+            }
+        except Exception:
+            continue
+    return done
+
+
+def append_checkpoint(ckpt_path: Path, page: int, markdown: str, engine: str, quality_score: int = 100) -> None:
+    ckpt_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"page": int(page), "engine": engine, "quality_score": int(quality_score), "markdown": markdown}
+    with ckpt_path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(payload, ensure_ascii=False) + "\n")
+        f.flush()
+
+
+def ocr_pages_hybrid(
+    rendered_pages: list[tuple[int, bytes]],
+    ckpt_path: Path,
+    rotator: KeyRotator | None = None,
+    offline_only: bool = False,
+    two_col_pages: set[int] | None = None,
+    offline_fn=None,
+    cloud_fn=None,
+    reocr_threshold: int = 75,
+) -> dict[int, dict[str, Any]]:
+    """Process rendered PNG pages with checkpoint resume, docqual Re-OCR & offline fallback."""
+    done = load_checkpoint(ckpt_path)
+    two_col_set = two_col_pages or set()
+    cpu_ocr = offline_fn or ocr_offline_cpu_onnx
+    cloud_ocr = cloud_fn or ocr_image_gemini
+
+    for pno, png_bytes in rendered_pages:
+        if pno in done:
+            prev_eng = str(done[pno].get("engine", ""))
+            prev_md = str(done[pno].get("markdown", ""))
+            if (not is_ocr_text_suspect(prev_md)) or ("+reocr" in prev_eng) or (offline_only and prev_eng.startswith("rapidocr")):
+                continue
+        text = ""
+        engine = ""
+        use_cloud = (not offline_only) and (rotator is not None) and rotator.has_live_keys()
+        if use_cloud:
+            try:
+                text, engine = cloud_ocr(png_bytes, rotator=rotator, page_no=pno, two_column=(pno in two_col_set))
+                qual = score_ocr_page_quality(text)
+                if qual["score"] < reocr_threshold and rotator.has_live_keys():
+                    hint = "Khắc phục lỗi: " + ", ".join(qual["reasons"]) + ". Bắt buộc đủ thẻ <u>...</u> và không cắt cụt."
+                    try:
+                        text2, eng2 = cloud_ocr(
+                            png_bytes, rotator=rotator, page_no=pno, two_column=(pno in two_col_set), extra_hint=hint
+                        )
+                        qual2 = score_ocr_page_quality(text2)
+                        if qual2["score"] > qual["score"]:
+                            text, engine, qual = text2, eng2 + "+reocr", qual2
+                    except Exception:
+                        pass
+            except Exception as exc:
+                print(f"    [WARN] Trang {pno}: Gemini OCR lỗi ({str(exc)[:90]}) -> chuyển RapidOCR CPU.")
+        if not text:
+            try:
+                text = normalize_ipa_and_unicode(cpu_ocr(png_bytes))
+                engine = "rapidocr:cpu_onnx"
+            except Exception as exc:
+                text = ""
+                engine = f"error:{type(exc).__name__}"
+                print(f"    [ERR] Trang {pno}: RapidOCR CPU không khả dụng ({exc})")
+        q_score = score_ocr_page_quality(text)["score"]
+        done[pno] = {"markdown": text, "engine": engine, "quality_score": q_score}
+        append_checkpoint(ckpt_path, pno, text, engine, quality_score=q_score)
+    return done

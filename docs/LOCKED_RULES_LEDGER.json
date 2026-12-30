@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo cache-buster ?v=308 va version v3.08 giua version.json, 00_Core_Hub.gs, js_core.js, js_pc_wings.js",
+      "title": "Dong bo version v3.16 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.08\""
+            "\"clientVersion\": \"v3.16\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.08'"
+            "clientVersion: 'v3.16'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.08'"
+            "CLIENT_VERSION: 'v3.16'"
           ]
         },
         {
@@ -155,6 +155,550 @@
             "v3_mai_full",
             "v3_dao_full",
             "couplet-festive-red"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-008",
+      "category": "OCR_STUDIO_V309",
+      "title": "Toan bo tep Python trong ocr_studio/ bat buoc <= 420 dong/tep",
+      "added_in": "v3.09",
+      "type": "max_lines_glob",
+      "globs": [
+        "ocr_studio/*.py",
+        "ocr_studio/modules/*.py"
+      ],
+      "max_lines": 420
+    },
+    {
+      "id": "R-009",
+      "category": "OCR_STUDIO_V309",
+      "title": "Cam dua framework nang/Java/Tesseract (Docling, Unstructured, MinerU, Stirling, Tesseract) vao ocr_studio/requirements.txt",
+      "added_in": "v3.09",
+      "type": "glob_must_not_contain",
+      "globs": [
+        "ocr_studio/requirements.txt"
+      ],
+      "forbidden": [
+        "docling",
+        "unstructured",
+        "mineru",
+        "stirling",
+        "tesseract"
+      ]
+    },
+    {
+      "id": "R-010",
+      "category": "OCR_STUDIO_V309",
+      "title": "Khoa cung kien truc Hybrid 5 Tang (giu <u>, checkpoint JSONL, RapidOCR CPU, xuat DOCX, bao ve keys.txt, 6_NAP_DE_OCR_TS10.bat)",
+      "added_in": "v3.09",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage1_gatekeeper.py",
+          "contains": [
+            "extract_docx_with_underline",
+            "<u>",
+            "classify_pdf_pages"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage2_preprocess.py",
+          "contains": [
+            "clean_scan_image",
+            "plan_pdf_batches",
+            "render_pdf_batch"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage3_ocr_hybrid.py",
+          "contains": [
+            "KeyRotator",
+            "RapidOCR",
+            "append_checkpoint",
+            "ocr_pages_hybrid"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_exambank_extract.py",
+          "contains": [
+            "deduplicate_questions",
+            "repair_json_array",
+            "extract_questions_gemini"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage5_export_docx.py",
+          "contains": [
+            "export_exambank_to_docx",
+            "run.underline = True"
+          ]
+        },
+        {
+          "file": "scripts/auto_deployer.py",
+          "contains": [
+            "ocr_studio/keys.txt",
+            "\"ocr_studio\""
+          ]
+        },
+        {
+          "file": "6_NAP_DE_OCR_TS10.bat",
+          "contains": [
+            "chcp 65001",
+            "ocr_studio\\main.py",
+            "ts10_ocr_pipeline.py"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-011",
+      "category": "OCR_STUDIO_V310",
+      "title": "Khoa tinh chinh thuc chien GD2 (XY-Cut 2 cot, loc Header/Footer, adaptive OpenCV, docqual Re-OCR, IPA fix)",
+      "added_in": "v3.10",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage1_gatekeeper.py",
+          "contains": [
+            "sort_two_column_blocks",
+            "strip_repeated_headers_footers"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage2_preprocess.py",
+          "contains": [
+            "analyze_image_quality",
+            "heavy_phone_shadow",
+            "soft_photocopy"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage3_ocr_hybrid.py",
+          "contains": [
+            "score_ocr_page_quality",
+            "normalize_ipa_and_unicode",
+            "reocr_threshold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-012",
+      "category": "OCR_STUDIO_V310",
+      "title": "Khoa Kiem toan 5 Cong, Ke thua Passage, Va phau thuat <=2 luot, Duong Ray 2 Web AI va Benchmark 5 mau de kho",
+      "added_in": "v3.10",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage4_audit_repair.py",
+          "contains": [
+            "propagate_shared_passages",
+            "audit_questions_5gates",
+            "surgical_repair_questions",
+            "export_web_ai_repair_prompts"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage6_benchmark.py",
+          "contains": [
+            "generate_5_hard_benchmark_samples",
+            "run_benchmark_suite",
+            "05_mau_sach_on_thi_52_trang.pdf"
+          ]
+        },
+        {
+          "file": "ocr_studio/main.py",
+          "contains": [
+            "--benchmark",
+            "surgical_repair_questions",
+            "export_web_ai_repair_prompts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-013",
+      "category": "OCR_STUDIO_V311",
+      "title": "Khoa Backend GAS Drive Sync S16_INGEST_JOBS (10B_OCR_Ingest_Sync.gs + 10_TS10_Exam_Engine.gs + Gateway readCommands)",
+      "added_in": "v3.11",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10B_OCR_Ingest_Sync.gs",
+          "contains": [
+            "S16_INGEST_JOBS",
+            "saveJobSnapshot",
+            "syncManifestSnapshot",
+            "listJobs",
+            "withGradeLock"
+          ]
+        },
+        {
+          "file": "backend/10_TS10_Exam_Engine.gs",
+          "contains": [
+            "getIngestStatus",
+            "pushIngestJob",
+            "syncTs10Manifest"
+          ]
+        },
+        {
+          "file": "backend/00C_Audit_Gateway.gs",
+          "contains": [
+            "'getIngestStatus'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-014",
+      "category": "OCR_STUDIO_V311",
+      "title": "Khoa Web Admin Tab 7.4 Zero-DOM-Text (Stepper 4 Tram, Progress 2 tang, Mo Drive) & Cau noi Python stage7_s16_sync.py",
+      "added_in": "v3.11",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_admin_ts10_ingest.js",
+          "contains": [
+            "renderAdmTs10IngestHtml_",
+            "renderAdmTs10StepperHtml_",
+            "admTs10SyncManifest",
+            "admTs10ReloadIngest",
+            "ZERO-DOM-TEXT"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10.js",
+          "contains": [
+            "renderAdmTs10IngestHtml_",
+            "handleAdminTs10IngestClick_",
+            "XƯỞNG OCR"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage7_s16_sync.py",
+          "contains": [
+            "build_zero_dom_job_manifest",
+            "sync_all_to_s16_drive",
+            "pushIngestJob",
+            "syncTs10Manifest"
+          ]
+        },
+        {
+          "file": "scripts/build_s16_html.py",
+          "contains": [
+            "'js_admin_ts10_ingest.js'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-015",
+      "category": "DEEP_DIVE_V312",
+      "title": "Khoa 12 ban va Deep-Dive (ApiClient.post({mode}), requestId GAS, safeDriveUrl_, &lt;u&gt;, pure-stdlib CLI, keys.example.txt)",
+      "added_in": "v3.12",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_admin_ts10_ingest.js",
+          "contains": [
+            "ApiClient.post({",
+            "mode: 'ts10Action'",
+            "safeDriveUrl_",
+            "(&lt;u&gt;:"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage7_s16_sync.py",
+          "contains": [
+            "_make_request_id",
+            "\"requestId\":",
+            "\"studentId\": \"T11\"",
+            "def _cli("
+          ]
+        },
+        {
+          "file": "6_NAP_DE_OCR_TS10.bat",
+          "contains": [
+            "stage7_s16_sync.py\" --sync-only",
+            "--no-pause"
+          ]
+        },
+        {
+          "file": ".gitignore",
+          "contains": [
+            "ocr_studio/keys.txt",
+            "ocr_studio/.venv/"
+          ]
+        },
+        {
+          "file": "ocr_studio/config.py",
+          "contains": [
+            "ensure_keys_file",
+            "keys.example.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-016",
+      "category": "DEEP_DIVE_V312",
+      "title": "Cam dua ocr_studio/keys.txt vao DEPLOY_FILES.json va cam goi sai ApiClient.post('ts10Action') hoac (<u>: trong JS",
+      "added_in": "v3.12",
+      "type": "glob_must_not_contain",
+      "globs": [
+        "DEPLOY_FILES.json",
+        "frontend/js_admin_ts10_ingest.js"
+      ],
+      "forbidden": [
+        "\"ocr_studio/keys.txt\"",
+        "ApiClient.post('ts10Action'",
+        "(<u>:"
+      ]
+    },
+    {
+      "id": "R-017",
+      "category": "DEEP_DIVE_V313",
+      "title": "Gate 10 tu dong kiem tra cu phap py_compile cho 100% tep Python trong ocr_studio/ (0 can thu vien ngoai)",
+      "added_in": "v3.13",
+      "type": "py_compile_glob",
+      "globs": [
+        "ocr_studio/*.py",
+        "ocr_studio/modules/*.py"
+      ]
+    },
+    {
+      "id": "R-018",
+      "category": "DEEP_DIVE_V313",
+      "title": "Khoa 9 ban va Deep-Dive Vong 2 (Gateway ts10AdminCmd, 18+ Key budget, Markdown bold regex, UTF-8 BOM, pack/backup exclusions, GAS error surfacing)",
+      "added_in": "v3.13",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/00C_Audit_Gateway.gs",
+          "contains": [
+            "var ts10AdminCmd =",
+            "getIngestStatus|pushIngestJob|syncTs10Manifest"
+          ]
+        },
+        {
+          "file": "scripts/deployer_pack.py",
+          "contains": [
+            "ocr_studio/output/",
+            "ocr_studio/benchmark_input/",
+            "benchmark_samples_auto"
+          ]
+        },
+        {
+          "file": "scripts/auto_deployer.py",
+          "contains": [
+            "ocr_studio/output/",
+            "benchmark_samples_auto"
+          ]
+        },
+        {
+          "file": "scripts/ts10_ocr_pipeline.py",
+          "contains": [
+            "utf-8-sig"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage3_ocr_hybrid.py",
+          "contains": [
+            "def try_budget(",
+            "rotator.try_budget("
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage7_s16_sync.py",
+          "contains": [
+            "if errs:",
+            "return 0 if res.get(\"status\") in (\"ok\", \"skipped\") else 1"
+          ]
+        },
+        {
+          "file": "tests/integration_runtime.cjs",
+          "contains": [
+            "OcrIngest: student blocked",
+            "pushIngestJob",
+            "syncTs10Manifest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-019",
+      "category": "DEEP_DIVE_V314",
+      "title": "Khoa 10 ban va Deep-Dive Vong 3 (Py3.9 future annotations, cmd||action 10_TS10, RGBA white bg, Word w:del & mc:Fallback, **A.**, ANS_RX khong cat 'correct answer:', GAS HTML error, grade cache)",
+      "added_in": "v3.14",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10_TS10_Exam_Engine.gs",
+          "contains": [
+            "var act = String(params.cmd || params.action || '').trim();"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_ingest.js",
+          "contains": [
+            "loadedGrade:",
+            "AdmTs10IngestState.loadedGrade === curG"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage1_gatekeeper.py",
+          "contains": [
+            "from __future__ import annotations",
+            "_collect_txbx_paragraphs",
+            "}del",
+            "}Fallback"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage2_preprocess.py",
+          "contains": [
+            "from __future__ import annotations",
+            "_decode_to_gray_white_bg",
+            "IMREAD_UNCHANGED"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_exambank_extract.py",
+          "contains": [
+            "from __future__ import annotations",
+            "([A-Da-d])",
+            "(?:^|\\n|[ \\t]{2,}|\\|)"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_ts10_bridge.py",
+          "contains": [
+            "from __future__ import annotations",
+            "re.search(r\"(?:^|\\s)A[\\.\\)]\\s+\", prompt)"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage7_s16_sync.py",
+          "contains": [
+            "from __future__ import annotations",
+            "json.JSONDecodeError"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-020",
+      "category": "DEEP_DIVE_V315",
+      "title": "Khoa 7 ban va Deep-Dive Vong 4 (XML sanitize python-docx, EXIF phone auto-rotate, 16-bit PNG, PDF encrypted unlock, safe _extract_gemini_text, trailing ĐÁP ÁN backfill, per-file error isolation)",
+      "added_in": "v3.15",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage5_export_docx.py",
+          "contains": [
+            "XML_ILLEGAL_RX",
+            "def _sanitize_xml_text("
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage2_preprocess.py",
+          "contains": [
+            "exif_transpose",
+            "def _to_uint8(",
+            "pdf.is_encrypted"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage1_gatekeeper.py",
+          "contains": [
+            "pdf.is_encrypted",
+            "reader.is_encrypted"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage3_ocr_hybrid.py",
+          "contains": [
+            "def _extract_gemini_text("
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_exambank_extract.py",
+          "contains": [
+            "def apply_trailing_answer_key(",
+            "ANSWER_KEY_HDR_RX"
+          ]
+        },
+        {
+          "file": "ocr_studio/main.py",
+          "contains": [
+            "failed_files",
+            "LỖI TỆP - BỎ QUA AN TOÀN",
+            "apply_trailing_answer_key"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-021",
+      "category": "DEEP_DIVE_V316",
+      "title": "Khoa ban va Deep-Dive Vong 5 (lowercase/paren options, OPT_START_RX tranh grade A., Question N -, infer_topic Reading+<u>, clean MCQ answer C./c), stem hash, ext_ckpt md_sha, js_admin_ts10 2027-06-01 + norm whitespace + revokeObjectURL, python -m pip, ts10 --strict)",
+      "added_in": "v3.16",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage4_exambank_extract.py",
+          "contains": [
+            "OPT_START_RX",
+            "([A-Da-d])",
+            "if passage:"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_ts10_bridge.py",
+          "contains": [
+            "m_ltr = re.match("
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_audit_repair.py",
+          "contains": [
+            "m_ans = re.match("
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage5_export_docx.py",
+          "contains": [
+            "_add_formatted_runs(row[3].paragraphs[0]"
+          ]
+        },
+        {
+          "file": "ocr_studio/main.py",
+          "contains": [
+            "hashlib.sha1(path.name.encode",
+            "md_sha"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10.js",
+          "contains": [
+            "rd.examDateIso || '2027-06-01'",
+            "URL.revokeObjectURL(dlUrl)",
+            "replace(/\\s+/g, ' ')"
+          ]
+        },
+        {
+          "file": "ocr_studio/CAI_DAT_1_CLICK.bat",
+          "contains": [
+            "\".venv\\Scripts\\python.exe\" -m pip install -r requirements.txt"
+          ]
+        },
+        {
+          "file": "scripts/ts10_ocr_pipeline.py",
+          "contains": [
+            "--strict",
+            "[CANH BAO]"
           ]
         }
       ]

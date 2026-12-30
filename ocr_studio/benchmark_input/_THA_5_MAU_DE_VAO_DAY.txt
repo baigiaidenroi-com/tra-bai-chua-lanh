@@ -1,0 +1,7 @@
+HƯỚNG DẪN TEST 5 MẪU ĐỀ KHÓ NHẤT (S16 OCR STUDIO v3.16)
+Thả tối đa 5 mẫu đề vào thư mục này:
+1. Đề Word (.docx) có gạch chân Phát âm / Tìm lỗi sai -> kiểm tra giữ 100% <u>...</u>.
+2. Đề PDF 2 cột điện tử -> kiểm tra đọc đúng cột trái trước, cột phải sau.
+3. Đề PDF scan mờ có bảng biểu -> kiểm tra làm nét CLAHE + Markdown table.
+4. Ảnh chụp điện thoại nghiêng, có bóng tối (.jpg/.png) -> kiểm tra tự xoay thẳng & khử bóng.
+5. Sách ôn thi > 50 trang -> kiểm tra cắt mẻ 5-6 trang + tắt cửa sổ mở lại chạy tiếp từ checkpoint JSONL.

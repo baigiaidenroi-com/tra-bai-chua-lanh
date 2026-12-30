@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """GATE 10 — S16 PERMANENT RULE LOCK GUARD (ANTI-REGRESSION ENFORCER)"""
-import glob, json, sys
+import glob, json, py_compile, sys
 from pathlib import Path
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -70,6 +70,13 @@ def main():
                     errors.append(f"[{rid}] {info}")
                 elif float(info) < min_pct:
                     errors.append(f"[{rid}] Anh {rel} trong suot {info:.1f}% < {min_pct}%")
+        elif rtype == 'py_compile_glob':
+            for pat in r.get('globs', []):
+                for fp in sorted(glob.glob(str(ROOT / pat))):
+                    try:
+                        py_compile.compile(fp, doraise=True)
+                    except Exception as exc:
+                        errors.append(f"[{rid}] Loi cu phap Python tai {Path(fp).relative_to(ROOT).as_posix()}: {exc}")
         else:
             errors.append(f"[{rid}] Loai quy tac khong ho tro: {rtype}")
     if errors:

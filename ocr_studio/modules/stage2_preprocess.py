@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Stage 2: Adaptive OpenCV preprocessing (single-pass decode/deskew, shadow fix) & PDF batching."""
+from __future__ import annotations
+from pathlib import Path
+from typing import Any
+import gc
+import cv2
+import numpy as np
+
+
+def _ensure_safe_dimensions(img: np.ndarray, max_edge: int = 2200, min_sign_edge: int = 420) -> np.ndarray:
+    """Keep RAM usage bounded on 12GB PCs while upscaling tiny signs/notices."""
+    h, w = img.shape[:2]
+    longest = max(h, w)
+    if longest > max_edge:
+        scale = max_edge / float(longest)
+        return cv2.resize(img, (max(1, int(w * scale)), max(1, int(h * scale))), interpolation=cv2.INTER_AREA)
+    if 0 < longest < min_sign_edge:
+        scale = min(2.0, 720.0 / float(longest))
+        return cv2.resize(img, (max(1, int(w * scale)), max(1, int(h * scale))), interpolation=cv2.INTER_CUBIC)
+    return img
+
+
+def _estimate_skew_angle(gray: np.ndarray) -> float:
+    """Estimate document tilt angle in degrees using Hough line segments."""
+    edges = cv2.Canny(gray, 50, 150, apertureSize=3)
+    h, w = gray.shape[:2]
+    min_len = max(40, w // 12)
+    lines = cv2.HoughLinesP(edges, 1, np.pi / 180.0, threshold=70, minLineLength=min_len, maxLineGap=15)
+    angles: list[float] = []
+    if lines is not None:
+        for seg in lines[:250]:
+            x1, y1, x2, y2 = seg[0]
+            dx, dy = float(x2 - x1), float(y2 - y1)
+            if abs(dx) < 10:
+                continue
+            ang = float(np.degrees(np.arctan2(dy, dx)))
+            if -15.0 <= ang <= 15.0:
+                angles.append(ang)
+    if len(angles) >= 3:
+        return float(np.median(angles))
+
+    coords = np.column_stack(np.where(gray < 170))
+    if len(coords) > 250:
+        ang = float(cv2.minAreaRect(coords)[-1])
+        ang = -(90.0 + ang) if ang < -45.0 else -ang
+        if -15.0 <= ang <= 15.0:
+            return ang
+    return 0.0
+
+
+def _analyze_gray_quality(gray: np.ndarray) -> dict[str, Any]:
+    h, w = gray.shape[:2]
+    blur_score = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+    grid_vals: list[float] = []
+    gh, gw = max(1, h // 4), max(1, w // 4)
+    for r in range(4):
+        for c in range(4):
+            patch = gray[r * gh : min(h, (r + 1) * gh), c * gw : min(w, (c + 1) * gw)]
+            if patch.size:
+                grid_vals.append(float(np.percentile(patch, 85)))
+    shadow_std = float(np.std(grid_vals)) if grid_vals else 0.0
+    bg_median = float(np.median(grid_vals)) if grid_vals else 255.0
+    skew_deg = round(_estimate_skew_angle(gray), 2)
+
+    if shadow_std >= 14.0 or bg_median < 195.0:
+        profile = "heavy_phone_shadow"
+    elif blur_score < 180.0 or bg_median < 238.0:
+        profile = "soft_photocopy"
+    else:
+        profile = "clean_digital"
+
+    return {
+        "width": w,
+        "height": h,
+        "blur_score": round(blur_score, 1),
+        "shadow_std": round(shadow_std, 1),
+        "bg_median": round(bg_median, 1),
+        "skew_deg": skew_deg,
+        "profile": profile,
+    }
+
+
+def _to_uint8(arr: np.ndarray) -> np.ndarray:
+    if arr.dtype == np.uint8:
+        return arr
+    if arr.dtype == np.uint16:
+        return (arr >> 8).astype(np.uint8)
+    if np.issubdtype(arr.dtype, np.floating):
+        hi = 255.0 if float(arr.max() if arr.size else 1.0) <= 1.0 else 1.0
+        return np.clip(arr * hi, 0, 255).astype(np.uint8)
+    return np.clip(arr, 0, 255).astype(np.uint8)
+
+
+def _decode_to_gray_white_bg(img_bytes: bytes) -> np.ndarray | None:
+    """Decode any image (EXIF phone photo, 16-bit scan PNG, RGBA transparent) -> upright 8-bit gray."""
+    try:
+        import io
+        from PIL import Image, ImageOps
+
+        with Image.open(io.BytesIO(img_bytes)) as pil_im:
+            pil_im = ImageOps.exif_transpose(pil_im)
+            if pil_im.mode in ("I;16", "I;16B", "I;16L", "I", "F"):
+                arr_raw = np.array(pil_im)
+                max_v = float(arr_raw.max()) if arr_raw.size else 0.0
+                if max_v > 255.0:
+                    arr_u8 = np.clip((arr_raw.astype(np.float32) / max_v) * 255.0, 0, 255).astype(np.uint8)
+                else:
+                    arr_u8 = np.clip(arr_raw, 0, 255).astype(np.uint8)
+                return arr_u8
+            if pil_im.mode in ("RGBA", "LA") or (pil_im.mode == "P" and "transparency" in pil_im.info):
+                rgba = pil_im.convert("RGBA")
+                bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+                merged = Image.alpha_composite(bg, rgba).convert("L")
+                return np.array(merged, dtype=np.uint8)
+            return np.array(pil_im.convert("L"), dtype=np.uint8)
+    except Exception:
+        pass
+
+    arr = np.frombuffer(img_bytes, np.uint8)
+    raw = cv2.imdecode(arr, cv2.IMREAD_UNCHANGED)
+    if raw is None:
+        return None
+    raw = _to_uint8(raw)
+    if raw.ndim == 2:
+        return raw
+    if raw.shape[2] == 4:
+        alpha = raw[:, :, 3:4].astype(np.float32) / 255.0
+        bgr = raw[:, :, :3].astype(np.float32)
+        comp = np.clip(bgr * alpha + 255.0 * (1.0 - alpha), 0, 255).astype(np.uint8)
+        return cv2.cvtColor(comp, cv2.COLOR_BGR2GRAY)
+    return cv2.cvtColor(raw[:, :, :3], cv2.COLOR_BGR2GRAY)
+
+
+def analyze_image_quality(img_bytes: bytes) -> dict[str, Any]:
+    """Measure sharpness, lighting unevenness & tilt to pick optimal preprocessing profile."""
+    gray = _decode_to_gray_white_bg(img_bytes)
+    if gray is None:
+        return {"width": 0, "height": 0, "blur_score": 0.0, "shadow_std": 0.0, "skew_deg": 0.0, "profile": "soft_photocopy"}
+    return _analyze_gray_quality(gray)
+
+
+def _remove_phone_shadows(gray: np.ndarray, strength: str = "heavy") -> np.ndarray:
+    """Suppress uneven lighting / camera shadows while preserving thin table lines & <u>."""
+    h, w = gray.shape[:2]
+    div = 24 if strength == "heavy" else 30
+    k = max(21, min(55, (min(h, w) // div) | 1))
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+    bg = cv2.morphologyEx(gray, cv2.MORPH_CLOSE, kernel)
+    bg = cv2.medianBlur(bg, min(25, k))
+    bg = np.where(bg < 12, 12, bg)
+    return np.clip((gray.astype(np.float32) / bg.astype(np.float32)) * 255.0, 0, 255).astype(np.uint8)
+
+
+def _rotate_if_skewed(gray: np.ndarray, angle: float) -> np.ndarray:
+    if 0.5 < abs(angle) < 15.0:
+        h, w = gray.shape[:2]
+        mat = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), angle, 1.0)
+        return cv2.warpAffine(
+            gray, mat, (w, h),
+            flags=cv2.INTER_CUBIC,
+            borderMode=cv2.BORDER_CONSTANT,
+            borderValue=255,
+        )
+    return gray
+
+
+def _trim_dark_margins(gray: np.ndarray, pad: int = 16) -> np.ndarray:
+    """Trim outer dark phone-table borders without cropping exam text."""
+    h, w = gray.shape[:2]
+    if h < 120 or w < 120:
+        return gray
+    _, thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
+    opened = cv2.morphologyEx(thresh, cv2.MORPH_OPEN, kernel)
+    ys, xs = np.where(opened > 0)
+    if len(xs) < 100 or len(ys) < 100:
+        return gray
+    x0, x1 = max(0, int(xs.min()) - pad), min(w, int(xs.max()) + pad)
+    y0, y1 = max(0, int(ys.min()) - pad), min(h, int(ys.max()) + pad)
+    if (x1 - x0) * (y1 - y0) >= 0.45 * h * w and (x1 - x0) < w * 0.98:
+        return gray[y0:y1, x0:x1]
+    return gray
+
+
+def clean_scan_image(
+    img_bytes: bytes,
+    max_edge: int = 2200,
+    min_sign_edge: int = 420,
+    trim_margins: bool = True,
+) -> bytes:
+    """Single-decode adaptive enhancer for camera photos & scans -> clean PNG bytes."""
+    gray = _decode_to_gray_white_bg(img_bytes)
+    if gray is None:
+        return img_bytes
+
+    gray = _ensure_safe_dimensions(gray, max_edge=max_edge, min_sign_edge=min_sign_edge)
+    quality = _analyze_gray_quality(gray)
+    profile = quality["profile"]
+    skew_deg = float(quality["skew_deg"])
+
+    if profile == "clean_digital":
+        processed = _rotate_if_skewed(gray, skew_deg)
+    elif profile == "soft_photocopy":
+        norm = _remove_phone_shadows(gray, strength="soft")
+        clahe = cv2.createCLAHE(clipLimit=1.5, tileGridSize=(8, 8))
+        enhanced = clahe.apply(norm)
+        blurred = cv2.GaussianBlur(enhanced, (0, 0), sigmaX=0.9)
+        sharpened = cv2.addWeighted(enhanced, 1.28, blurred, -0.28, 0)
+        processed = _rotate_if_skewed(sharpened, skew_deg)
+    else:
+        norm = _remove_phone_shadows(gray, strength="heavy")
+        clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+        enhanced = clahe.apply(norm)
+        blurred = cv2.GaussianBlur(enhanced, (0, 0), sigmaX=1.0)
+        sharpened = cv2.addWeighted(enhanced, 1.38, blurred, -0.38, 0)
+        processed = _rotate_if_skewed(sharpened, skew_deg)
+
+    final_img = _trim_dark_margins(processed) if (trim_margins and profile != "clean_digital") else processed
+    ok, encoded = cv2.imencode(".png", final_img, [cv2.IMWRITE_PNG_COMPRESSION, 3])
+    return encoded.tobytes() if ok else img_bytes
+
+
+def plan_pdf_batches(
+    pages_meta: list[dict[str, Any]],
+    batch_size: int = 5,
+    max_batch_size: int = 6,
+) -> list[list[int]]:
+    """Group OCR-needed pages into 5-6 page batches, breaking cleanly at chapter headings."""
+    ocr_pages = [p for p in pages_meta if p.get("needs_ocr")]
+    if not ocr_pages:
+        return []
+    batches: list[list[int]] = []
+    cur: list[int] = []
+    for p in ocr_pages:
+        pno = int(p["page"])
+        has_heading = bool(p.get("heading"))
+        if cur and (len(cur) >= max_batch_size or (len(cur) >= max(3, batch_size - 1) and has_heading)):
+            batches.append(cur)
+            cur = [pno]
+        else:
+            cur.append(pno)
+            if len(cur) >= batch_size and not has_heading:
+                batches.append(cur)
+                cur = []
+    if cur:
+        batches.append(cur)
+    return batches
+
+
+def render_pdf_batch(
+    pdf_path: Path,
+    page_numbers: list[int],
+    dpi: int = 220,
+    enhance: bool = True,
+) -> list[tuple[int, bytes]]:
+    """Render 1-indexed PDF pages into clean PNG bytes with explicit RAM cleanup."""
+    out: list[tuple[int, bytes]] = []
+    try:
+        import fitz  # PyMuPDF
+
+        zoom = dpi / 72.0
+        mat = fitz.Matrix(zoom, zoom)
+        with fitz.open(str(pdf_path)) as pdf:
+            if pdf.is_encrypted and not pdf.authenticate(""):
+                raise RuntimeError(f"PDF bị khóa mật khẩu mở tệp: {pdf_path.name}")
+            for pno in page_numbers:
+                if pno < 1 or pno > len(pdf):
+                    continue
+                pix = pdf[pno - 1].get_pixmap(matrix=mat, alpha=False)
+                raw = pix.tobytes("png")
+                del pix
+                out.append((pno, clean_scan_image(raw) if enhance else raw))
+    except ImportError:
+        import io
+        import pypdfium2 as pdfium
+
+        doc = pdfium.PdfDocument(str(pdf_path))
+        scale = min(2.0, dpi / 72.0)
+        for pno in page_numbers:
+            if pno < 1 or pno > len(doc):
+                continue
+            page = doc[pno - 1]
+            pil_img = page.render(scale=scale).to_pil()
+            buf = io.BytesIO()
+            pil_img.save(buf, format="PNG")
+            raw = buf.getvalue()
+            del pil_img
+            out.append((pno, clean_scan_image(raw) if enhance else raw))
+        doc.close()
+    gc.collect()
+    return out

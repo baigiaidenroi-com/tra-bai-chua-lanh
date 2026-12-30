@@ -16,3 +16,7 @@ config_deploy.json
 .s16_gas_staging_id.txt
 DEPLOY_LOG.txt
 GUI_AI_CHAT_MOI/
+ocr_studio/keys.txt
+ocr_studio/.venv/
+ocr_studio/output/
+ocr_studio/benchmark_samples_auto/

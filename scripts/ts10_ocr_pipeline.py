@@ -256,7 +256,7 @@ def run_pipeline(rebuild_only=False):
                 continue
 
             try:
-                raw_items = parse_txt_or_md_items(fpath.read_text(encoding="utf-8"))
+                raw_items = parse_txt_or_md_items(fpath.read_text(encoding="utf-8-sig"))
             except Exception as exc:
                 err_files += 1
                 dest_err = ERR_DIR / fpath.name
@@ -337,4 +337,6 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(encoding="utf-8")
     rb = "--rebuild-manifest" in sys.argv
     ok = run_pipeline(rebuild_only=rb)
-    sys.exit(0 if ok else 0)
+    if not ok:
+        print("[CANH BAO] Co tep loi da chuyen sang RAW_OCR_TS10/03_LOI_CAN_XEM/ — xem tep .ERR.txt de sua!")
+    sys.exit(0 if (ok or "--strict" not in sys.argv) else 1)

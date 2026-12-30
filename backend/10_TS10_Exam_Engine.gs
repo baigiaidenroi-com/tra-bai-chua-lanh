@@ -264,7 +264,7 @@ var Ts10S16 = (function () {
   }
 
   function handleAction(grade, params) {
-    var act = String(params.action || params.cmd || '').trim();
+    var act = String(params.cmd || params.action || '').trim();
     if (act === 'getState') return getState(grade, params);
     if (act === 'submitBatch') return submitBatch(grade, params);
     if (act === 'clearTopicError') return clearTopicError(grade, params);
@@ -272,6 +272,9 @@ var Ts10S16 = (function () {
       if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị!' };
       return getAdminRadar(params.targetGrade || grade);
     }
+    if (act === 'getIngestStatus' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.listJobs(grade, params);
+    if (act === 'pushIngestJob' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.saveJobSnapshot(grade, params);
+    if (act === 'syncTs10Manifest' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.syncManifestSnapshot(grade, params);
     return { status: 'error', message: 'Không hỗ trợ ts10Action: ' + act };
   }
 

@@ -34,17 +34,17 @@ PACK_EXCLUDE_DIRS = {
     ".git", "node_modules", ".pov_chrome_profile", ".pov_chrome_profile_t2",
     ".pov_engine", "_BAO_CAO_ROBOT_POV", "BACKUPS", "ARCHIVE_ZIPS",
     "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
-    ".s16_clasp_stage", "GS_CAN_EDIT", "dist"
+    ".s16_clasp_stage", "GS_CAN_EDIT", "dist", ".venv", "benchmark_samples_auto"
 }
 PACK_EXCLUDE_FILES = {
     "index.html", "sandbox.html", "S16_FULL_CODE_FOR_AI.zip",
     "S16_FULL_APP_CODEBASE.zip", ".s16_pov_pass_cache.json", ".clasprc.json",
     "DEPLOY_LOG.txt", "PROMPT_MO_CHAT_MOI.txt", "00_PROMPT_MO_CHAT_MOI.txt",
-    "config_deploy.json", ".s16_gas_deploy_id", ".s16_gh_config.json"
+    "config_deploy.json", ".s16_gas_deploy_id", ".s16_gh_config.json", "keys.txt"
 }
 PACK_EXCLUDE_EXTS = {
     ".zip", ".rar", ".7z", ".png", ".jpg", ".jpeg", ".gif",
-    ".mp4", ".mp3", ".wav", ".ico", ".exe", ".dll", ".pdf", ".key", ".pem", ".pyc"
+    ".mp4", ".mp3", ".wav", ".ico", ".exe", ".dll", ".pdf", ".docx", ".jsonl", ".key", ".pem", ".pyc"
 }
 SECRET_PATTERNS = [
     (re.compile(r"ghp_[A-Za-z0-9_]{20,}"), "[REDACTED_GITHUB_TOKEN]"),
@@ -111,7 +111,7 @@ def copy_clipboard_windows(text, prompt_file):
 
 
 def read_version_info():
-    ver, bld = "v3.08", "BLD-S16"
+    ver, bld = "v3.16", "BLD-S16"
     vp = ROOT / "version.json"
     if vp.exists():
         try:
@@ -203,7 +203,12 @@ def cmd_pack(with_assets=False):
                 continue
             if ext == ".webp" and not with_assets:
                 continue
-            included.append((p.relative_to(ROOT).as_posix(), p))
+            rel_s = p.relative_to(ROOT).as_posix()
+            if rel_s.startswith(("ocr_studio/output/", "RAW_OCR_TS10/02_DA_NHAP_APP/", "RAW_OCR_TS10/03_LOI_CAN_XEM/")):
+                continue
+            if rel_s.startswith("ocr_studio/benchmark_input/") and not fn.startswith("_"):
+                continue
+            included.append((rel_s, p))
 
     assets_dir = ROOT / "assets"
     asset_rows = []
@@ -225,6 +230,8 @@ def cmd_pack(with_assets=False):
                 zf.write(p, rel)
             else:
                 clean = scrub_secrets(p.read_text(encoding="utf-8", errors="replace"))
+                if p.suffix.lower() == ".bat":
+                    clean = clean.replace("\r\n", "\n").replace("\n", "\r\n")
                 zf.writestr(rel, clean.encode("utf-8"))
 
     zip_kb = max(1, zip_path.stat().st_size // 1024)

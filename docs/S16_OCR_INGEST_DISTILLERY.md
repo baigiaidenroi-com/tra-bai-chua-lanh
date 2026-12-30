@@ -17,3 +17,24 @@
 3. **Giữ gạch chân Phát âm `<u>...</u>`:** `.docx` bắt trực tiếp `<w:u>` từ `word/document.xml`; `.pdf` có trang Phát âm tự chuyển Vision OCR.
 4. **Nối câu vắt trang (15 dòng đuôi Mẻ k-1)** + mã chống trùng `q_hash` (SHA-256).
 5. **Meta-Prompt 10 Khuôn Rời + Micro-batch 5–8 câu/request + 2 Đường Ray** (Tự động xoay Key & Xuất Prompt dán AI Web Pro) + **Kiểm toán 5 Cổng** (bắt buộc `evidence_quote` khớp nguyên văn `passage`, đủ 4 IPA Phát âm, vá phẫu thuật <= 2 lượt).
+
+## 3. Thực Thi Giai Đoạn 1 — Xưởng `ocr_studio/` Hybrid 5 Tầng (`v3.09`)
+- **Phần cứng mục tiêu:** Windows PC `i5-8250U / 12GB RAM / NVIDIA MX130 2GB VRAM` — cấm cài Docling, Unstructured, MinerU, Java/Stirling-PDF, Tesseract hay chạy VLM GGUF nặng lên GPU 2GB.
+- **5 Tầng sản xuất trong `ocr_studio/` (100% `<= 420` dòng/tệp):**
+  1. `stage1_gatekeeper.py`: Bóc `.docx` thẳng từ XML `word/document.xml` (đoạn văn, bảng, textbox) bảo toàn 100% `<w:u>` thành `<u>...</u>`; phân loại trang `.pdf` bằng `PyMuPDF` (tỷ lệ ảnh, chữ vỡ font, bố cục 2 cột, phục hồi nét gạch vector hoặc chuyển Vision OCR cho trang Phát âm).
+  2. `stage2_preprocess.py`: OpenCV khử bóng chụp điện thoại, CLAHE + làm nét nhẹ giữ gạch chân mảnh, xoay thẳng góc nghiêng `0.5°–15°`, cắt lề thừa và tách mẻ `5–6` trang/mẻ kèm `gc.collect()`.
+  3. `stage3_ocr_hybrid.py`: Xoay vòng pool API key Gemini Flash (`KeyRotator` có cooldown 429 & cách ly key hỏng) làm nhánh chính + tự động chuyển `RapidOCR` (`rapidocr-onnxruntime` CPU `<200MB RAM`, 0 VRAM) khi offline/hết key + lưu checkpoint JSONL từng trang chống mất tiến độ.
+  4. `stage4_exambank_extract.py` + `stage4_ts10_bridge.py`: Ép khuôn Ngân hàng Đề JSON chuẩn có vá cắt cụt JSON + bộ tách Regex offline + lọc trùng giữ bản đầy đủ hơn + tự tách tệp đạt chuẩn 100% vào `RAW_OCR_TS10/01_CHO_XU_LY/` và tệp cần bổ sung nhanh vào `ocr_studio/output/`.
+  5. `stage5_export_docx.py`: Xuất tệp `.docx` lề hẹp tiết kiệm mực, chuyển ngược `<u>...</u>` thành gạch chân Word thật (`run.underline = True`) kèm bảng đáp án & giải thích.
+
+## 4. Tinh Chỉnh Thực Chiến Giai Đoạn 2 — Kiểm Toán 5 Cổng & Benchmark 5 Mẫu Đề Khó (`v3.10`)
+- **Tầng 1 (`stage1_gatekeeper.py`):** Bổ sung `sort_two_column_blocks` (XY-Cut sắp thứ tự đọc đúng cột trái -> cột phải cho PDF 2 cột) và `strip_repeated_headers_footers` (tự lọc tiêu đề đầu/chân trang & số trang lặp lại ở sách `>50` trang).
+- **Tầng 2 (`stage2_preprocess.py`):** Bổ sung `analyze_image_quality` đo độ mờ Laplacian, độ lệch sáng cục bộ và góc nghiêng để tự chọn profile xử lý thích ứng (`clean_digital` / `soft_photocopy` / `heavy_phone_shadow`), tránh làm mất nét gạch chân mảnh và đường kẻ bảng biểu.
+- **Tầng 3 (`stage3_ocr_hybrid.py`):** Chấm điểm chất lượng trang `score_ocr_page_quality` (`docqual` 0–100), tự Re-OCR phẫu thuật tối đa 1 lượt đúng trang điểm `< 75` và chuẩn hóa IPA/Unicode (`normalize_ipa_and_unicode`).
+- **Tầng 4C (`stage4_audit_repair.py`):** Kế thừa đoạn văn mẹ (`propagate_shared_passages`) cho cụm câu Đọc hiểu/Cloze liên tiếp, Kiểm toán 5 Cổng (`audit_questions_5gates`), Vá phẫu thuật micro-batch `<= 2` lượt (`surgical_repair_questions`) và xuất Đường Ray 2 (`export_web_ai_repair_prompts`) tạo gói Prompt dán AI Web Pro.
+- **Tầng 6 (`stage6_benchmark.py`):** Tự động sinh & chấm điểm 5 mẫu đề khó nhất (Word gạch chân, PDF 2 cột, PDF scan mờ có bảng, ảnh chụp nghiêng có bóng, sách ôn thi 52 trang) đo tốc độ và RAM đỉnh Python.
+
+## 5. Khép Kín Giai Đoạn 3 — Đồng Bộ Google Drive `S16_INGEST_JOBS` & Giám Sát Web Admin Tab 7.4 (`v3.11`)
+- **Backend GAS (`backend/10B_OCR_Ingest_Sync.gs` + `10_TS10_Exam_Engine.gs` + `00C_Audit_Gateway.gs`):** 3 lệnh chỉ Admin (`getIngestStatus`, `pushIngestJob`, `syncTs10Manifest`) có khóa `CoreHub.withGradeLock`, lưu `MANIFEST.json` từng mẻ vào `S16_INGEST_JOBS/<JobID>/`, chỉ mục 40 mẻ gần nhất `INDEX.json` và bản đối chiếu `MANIFEST_SYNC.json` trên Drive (không sửa `COL_MAP` Sheet).
+- **Web Admin Tab 7.4 (`frontend/js_admin_ts10_ingest.js` + `js_admin_ts10.js`):** Tuân thủ tuyệt đối **Zero-DOM-Text** — chỉ hiển thị Stepper 4 Trạm, thanh tiến độ 2 tầng (`% tổng`, `Phase`, `Step`, `Mẻ/Trang`, `ETA`), nút **`[📂 MỞ DRIVE]`**, trạng thái khớp kho `Drive ↔ Vercel` và nút **`[☁️ ĐỒNG BỘ MANIFEST]`**.
+- **Cầu nối Python chuẩn thư viện gốc (`ocr_studio/modules/stage7_s16_sync.py`):** 0 cài thêm gói pip; tự tạo `latest_ingest_job.json`, xác thực `T11` qua `verifyAdminLogin` (Audit Protocol 2) và đẩy trạng thái mẻ + `MANIFEST_TS10.json` lên GAS/Drive qua cờ `--sync-gas`, `--sync-only` hoặc mục `[6]` trong `6_NAP_DE_OCR_TS10.bat`.
