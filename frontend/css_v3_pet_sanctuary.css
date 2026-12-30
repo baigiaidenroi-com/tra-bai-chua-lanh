@@ -1,84 +1,175 @@
 /* =========================================================================
-   FILE: css_v3_pet_sanctuary.css | S16 v3.00 (BIG UPDATE: THANH DIEN 24 PETS 3D)
+   FILE: css_v3_pet_sanctuary.css | S16 v3.03
+   TRUE RGBA CIRCULAR MEDALLION PORTRAITS (ZERO SEAMS, ZERO BLEED),
+   3+2 MOBILE 5-LEVEL SHOWCASE, FULL UNTRUNCATED NAMES & CLEAN MODAL FLEX
    ========================================================================= */
 
+/* Modal flex safety so Sanctuary top bar NEVER clips under header on Mobile */
+.modal-box { display: flex !important; flex-direction: column !important; max-height: 92dvh !important; overflow: hidden !important; }
+.modal-head { flex-shrink: 0 !important; }
+.modal-body { flex: 1 1 auto !important; overflow-y: auto !important; overflow-x: hidden !important; }
+.modal-foot { flex-shrink: 0 !important; }
+
+/* 1. True 1-Row Login Input */
+.login-submit-row.login-one-row {
+  display: grid !important; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+  gap: 8px !important; max-width: 680px !important; margin: 0 auto !important; align-items: stretch !important;
+}
+.login-submit-row.login-one-row #s16LoginId { grid-column: auto !important; width: 100% !important; height: 48px !important; font-size: 16px !important; }
+.login-submit-row.login-one-row #s16BtnLogin { grid-column: auto !important; width: 100% !important; height: 48px !important; font-size: 15px !important; }
+
+/* 2. Dashboard Top Avatar Medallion */
 .dash-pet-btn {
   position: relative; background: transparent; border: none; padding: 0; cursor: pointer;
   flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
 }
-.dash-pet-btn .dash-pet-medallion { border-radius: 14px; border: 2px solid #D97706; background: #FAF5E8; object-fit: cover; }
+.dash-pet-btn .dash-pet-medallion {
+  border-radius: 50% !important; border: 2.5px solid #D97706 !important;
+  background: radial-gradient(circle at 50% 42%, #FFFDF8 0%, #F6ECDA 72%, #EAD7B7 100%) !important;
+  object-fit: contain !important; padding: 2px;
+}
 .dash-pet-btn .dash-pet-medallion.pet-lv5-glow {
   border-color: #DC2626 !important;
-  box-shadow: 0 0 14px rgba(250, 204, 21, 0.85), 0 0 0 2px #FACC15 !important;
+  background: radial-gradient(circle at 50% 42%, #FFFBEB 0%, #FEF08A 55%, #FCA5A5 100%) !important;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.9), 0 0 0 2px #FACC15 !important;
 }
 .dash-pet-lv-tag {
   position: absolute; bottom: -4px; right: -4px; background: #B91C1C; color: #FEF08A;
-  font-family: var(--font-cond); font-size: 11px; font-weight: 900; padding: 1px 5px;
+  font-family: var(--font-cond); font-size: 11px; font-weight: 900; padding: 1px 6px;
   border-radius: 999px; border: 1.5px solid #FFFFFF; line-height: 1.1;
 }
 
+/* 3. Shared Circular Studio Medallion Frame for Transparent RGBA Cutouts */
+.pet-orb-frame, .login-evo-orb, .pet-stg-orb {
+  width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; padding: 3px; box-sizing: border-box;
+  background: radial-gradient(circle at 50% 42%, #FFFDF8 0%, #F8EFE0 66%, #EADAC0 100%);
+  border: 2px solid #E5D4B3; box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.8), 0 3px 8px rgba(20, 18, 16, 0.10);
+}
+.pet-orb-frame.is-max, .login-evo-orb.is-max, .pet-stg-orb.is-max {
+  background: radial-gradient(circle at 50% 40%, #FFFDF5 0%, #FEF08A 52%, #FCA5A5 100%);
+  border: 2.5px solid #DC2626; box-shadow: 0 0 0 2px #FACC15, 0 4px 14px rgba(220, 38, 38, 0.34);
+}
+.pet-orb-frame img, .login-evo-orb img, .pet-stg-orb img {
+  width: 100% !important; height: 100% !important; object-fit: contain !important;
+  display: block !important; filter: drop-shadow(0 3px 4px rgba(20, 18, 16, 0.18));
+}
+
+/* 4. Login Instant 5-Level Showcase (PC: 5 cols | Mobile: 3+2 WOW Grid — ALL 5 VISIBLE!) */
+.login-evo-showcase {
+  background: linear-gradient(155deg, #FFFDF7 0%, #FEF3C7 52%, #FEE2E2 100%);
+  border: 2.5px solid #B91C1C; border-radius: 16px; padding: 10px; margin: 8px 0 11px 0;
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.12);
+}
+.login-evo-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.login-evo-kicker { display: block; font-size: 11px; font-weight: 900; color: #9A3412; letter-spacing: 0.2px; }
+.login-evo-name { font-family: var(--font-cond); font-size: 25px; font-weight: 900; color: #7F1D1D; line-height: 1.05; }
+.login-evo-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+.login-evo-card {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 6px; border-radius: 14px; background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid #E2D5BE;
+}
+.login-evo-card.is-max { background: linear-gradient(180deg, #FFFBEB 0%, #FEF2F2 100%); border: 2px solid #DC2626; }
+.login-evo-lv {
+  font-family: var(--font-cond); font-size: 13.5px; font-weight: 900; color: #1E293B;
+  text-align: center; line-height: 1.1; white-space: nowrap;
+}
+.login-evo-card.is-max .login-evo-lv { color: #B91C1C; }
+
+/* 5. Login 24-Pet Grid: Circular Cutout + FULL UNTRUNCATED NAME BELOW (Zero `...`!) */
+.pet-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
+.pet-btn.pet-card-full {
+  display: flex !important; flex-direction: column !important; align-items: center !important;
+  justify-content: flex-start !important; gap: 4px !important; width: 100% !important;
+  min-height: 0 !important; padding: 6px 4px 5px 4px !important; border-radius: 14px !important;
+  background: #FFFFFF !important; border: 1.5px solid #E2D9C8 !important; cursor: pointer;
+}
+.pet-btn.pet-card-full.selected {
+  background: #FFF7ED !important; border: 2.5px solid #DC2626 !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.22), 0 5px 12px rgba(185, 28, 28, 0.18) !important;
+}
+.pet-btn.pet-card-full.selected .pet-orb-frame { border-color: #DC2626; }
+.pet-card-nm {
+  display: block; width: 100%; font-family: var(--font-cond); font-size: 13.5px; font-weight: 800;
+  color: #141210; text-align: center; line-height: 1.08;
+  white-space: normal; word-break: break-word; overflow: visible;
+}
+
+/* 6. Sanctuary Modal: Banner, Top Bar, Hero Stage, 5-Stage Strip & 24-Pet Grid */
 .pet-sanc-banner {
   background: linear-gradient(135deg, #7F1D1D 0%, #991B1B 55%, #B45309 100%) !important;
   border: 2px solid #FACC15 !important; cursor: pointer;
   display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
   margin-bottom: 10px !important;
 }
-
 .pet-top-bar {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
   background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 10px;
-  padding: 8px 10px; margin-bottom: 9px; font-size: 13px; font-weight: 800;
+  padding: 7px 9px; margin-bottom: 8px; font-size: 13px; font-weight: 800;
 }
-
 .pet-insp-card {
   background: linear-gradient(160deg, #FFFDF7 0%, #FAF3E3 100%);
   border: 2px solid #D97706; border-radius: 14px; padding: 11px; margin-bottom: 11px;
 }
-.pet-insp-hero { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.pet-insp-hero { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.pet-hero-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
 .pet-hero-stage {
-  position: relative; width: 156px; height: 156px; flex-shrink: 0; border-radius: 16px;
-  background: #F5EFE2; border: 2px solid #D6C7A9; overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
+  width: 210px; height: 210px; border-radius: 50%; overflow: hidden; padding: 6px; box-sizing: border-box;
+  background: radial-gradient(circle at 50% 42%, #FFFDF8 0%, #F6ECDA 68%, #E6D2B0 100%);
+  border: 3px solid #D97706; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(20, 18, 16, 0.14);
 }
 .pet-hero-stage.lv5-aura {
   border-color: #DC2626;
-  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.55), 0 0 22px rgba(220, 38, 38, 0.4);
+  background: radial-gradient(circle at 50% 40%, #FFFDF5 0%, #FEF08A 50%, #FCA5A5 100%);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.65), 0 0 24px rgba(220, 38, 38, 0.42);
 }
-.pet-hero-img { width: 100%; height: 100%; object-fit: cover; }
-.pet-hero-lv {
-  position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  background: rgba(20, 18, 16, 0.86); color: #FEF08A; font-size: 11px; font-weight: 900;
-  padding: 2px 8px; border-radius: 999px;
+.pet-hero-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(20, 18, 16, 0.2)); }
+.pet-hero-lv-pill {
+  background: #141210; color: #FEF08A; font-family: var(--font-cond); font-size: 14px; font-weight: 900;
+  padding: 2px 12px; border-radius: 999px; letter-spacing: 0.3px;
 }
+.pet-hero-lv-pill.is-max { background: #DC2626; color: #FFFFFF; }
 
-.pet-stg-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.pet-stg-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
 .pet-stg-btn {
-  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px;
-  border-radius: 9px; border: 1.5px solid #CBD5E1; background: #FFFFFF; cursor: pointer;
-  opacity: 0.72; font-size: 11px; font-weight: 800; color: #475569;
+  display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 4px;
+  border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; cursor: pointer;
+  opacity: 0.78; width: 100%;
 }
-.pet-stg-btn.owned { opacity: 1; border-color: #16A34A; background: #F0FDF4; color: #166534; }
-.pet-stg-btn.sel { opacity: 1; border: 2px solid #B91C1C; box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.2); }
-.pet-stg-thumb { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; }
+.pet-stg-btn.owned { opacity: 1; border-color: #16A34A; background: #F0FDF4; }
+.pet-stg-btn.sel { opacity: 1; border: 2.5px solid #B91C1C; box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.2); }
+.pet-stg-lbl { font-family: var(--font-cond); font-size: 13.5px; font-weight: 900; color: #1E293B; line-height: 1; }
+.pet-stg-btn.owned .pet-stg-lbl { color: #166534; }
 .pet-lock-note {
   background: #FEF2F2; border: 1.5px dashed #DC2626; border-radius: 9px;
   padding: 7px 10px; font-size: 12.5px; font-weight: 800; color: #991B1B;
 }
 
-.pet-sanc-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.pet-sanc-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .pet-sanc-cell {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 4px; border-radius: 11px; border: 1.5px solid #E2D9C8; background: #FFFFFF; cursor: pointer;
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 6px 4px 5px 4px; border-radius: 13px; border: 1.5px solid #E2D9C8; background: #FFFFFF; cursor: pointer;
 }
-.pet-sanc-cell.locked { opacity: 0.62; filter: grayscale(0.45); }
+.pet-sanc-cell.locked { opacity: 0.68; }
+.pet-sanc-cell.locked .pet-orb-frame { filter: grayscale(0.45); }
 .pet-sanc-cell.owned { border-color: #D97706; background: #FFFDF5; }
 .pet-sanc-cell.maxlv { border-color: #DC2626; background: linear-gradient(180deg, #FFFBEB, #FEF2F2); }
-.pet-sanc-cell.sel { border: 2.5px solid #1D4ED8; box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.22); opacity: 1; filter: none; }
-.pet-sanc-ic { width: 76px; height: 76px; border-radius: 9px; object-fit: cover; }
-.pet-sanc-nm { font-size: 11px; font-weight: 800; color: var(--ds-ink); text-align: center; line-height: 1.15; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pet-sanc-lv { font-size: 10.5px; font-weight: 900; color: #B91C1C; }
-.pet-eq-star { position: absolute; top: 2px; left: 3px; font-size: 13px; z-index: 2; }
+.pet-sanc-cell.sel { border: 2.5px solid #1D4ED8; box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.22); opacity: 1; }
+.pet-sanc-cell.sel .pet-orb-frame { filter: none; }
+.pet-sanc-nm {
+  display: block; width: 100%; font-family: var(--font-cond); font-size: 13px; font-weight: 800;
+  color: #141210; text-align: center; line-height: 1.08; white-space: normal; word-break: break-word;
+}
+.pet-sanc-lv {
+  position: absolute; top: 3px; right: 3px; z-index: 3; padding: 1px 6px; border-radius: 999px;
+  background: #B91C1C; color: #FEF08A; font-size: 10.5px; font-weight: 900; border: 1px solid #FFFFFF;
+}
+.pet-sanc-cell.locked .pet-sanc-lv { background: rgba(20, 18, 16, 0.72); color: #F1F5F9; }
+.pet-eq-star { position: absolute; top: 2px; left: 4px; font-size: 13px; z-index: 3; }
 
+/* 7. Combos, Milestones & BXH Tủ Kính Vinh Quang */
 .pet-ms-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .pet-ms-box { background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 7px; text-align: center; }
 .pet-ms-box.done { background: #F0FDF4; border-color: #86EFAC; }
@@ -86,147 +177,45 @@
 .pet-cm-card { margin-bottom: 9px !important; padding: 10px !important; }
 .pet-cm-mems { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
 .pet-cm-chip {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 74px;
-  padding: 4px; border-radius: 9px; border: 1.5px solid #CBD5E1; background: #F8FAFC; cursor: pointer; opacity: 0.72;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 76px;
+  padding: 5px 4px; border-radius: 10px; border: 1.5px solid #CBD5E1; background: #F8FAFC; cursor: pointer; opacity: 0.74;
 }
 .pet-cm-chip.has { opacity: 1; border-color: #D97706; background: #FFFBEB; }
-.pet-cm-ic { width: 52px; height: 52px; border-radius: 7px; object-fit: cover; }
-.pet-cm-chip span { font-size: 10px; font-weight: 800; color: var(--ds-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pet-cm-ic { width: 54px; height: 54px; border-radius: 50%; object-fit: contain; background: radial-gradient(circle, #FFFDF8, #EFE2C8); padding: 2px; }
+.pet-cm-chip span { font-size: 11px; font-weight: 800; color: var(--ds-ink); text-align: center; line-height: 1.1; }
 .pet-cm-chip b { font-size: 10.5px; color: #B91C1C; }
 .pet-cm-tiers { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #334155; }
 .pet-cm-prog { background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 7px; padding: 4px 8px; }
 
 .bxh-row-pro.bxh-has-pet { cursor: pointer; }
 .bxh-name-wrap { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
-.bxh-pet-mini { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; border: 1px solid #D97706; flex-shrink: 0; }
+.bxh-pet-mini { width: 26px; height: 26px; border-radius: 50%; object-fit: contain; background: #FAF3E3; border: 1.5px solid #D97706; flex-shrink: 0; padding: 1px; }
 .pet-sc-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pet-sc-item {
   display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px;
   border-radius: 12px; border: 1.5px solid #E2D9C8; background: #FFFDF7;
 }
-.pet-sc-big { width: 96px; height: 96px; border-radius: 10px; object-fit: cover; }
+.pet-sc-big { width: 96px; height: 96px; border-radius: 50%; object-fit: contain; background: radial-gradient(circle, #FFFDF8, #EADAC0); padding: 4px; border: 2px solid #D97706; }
 
+/* 8. MOBILE 3+2 WOW SHOWCASE (ALL 5 LEVELS VISIBLE AT ONCE, ZERO SCROLL, ZERO CLIP!) */
 @media (max-width: 640px) {
-  .pet-sanc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
-  .pet-sanc-ic { width: 64px; height: 64px; }
-  .pet-hero-stage { width: 124px; height: 124px; margin: 0 auto; }
-  .pet-stg-thumb { width: 38px; height: 38px; }
-  .pet-ms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pet-sc-big { width: 76px; height: 76px; }
-}
-
-/* =========================================================================
-   v3.02 STUDIO PORTRAIT UPGRADE: FULL-BLEED HUGE PETS ON LOGIN + SANCTUARY,
-   INSTANT 5-LEVEL EVOLUTION SHOWCASE ON LOGIN & TRUE 1-ROW LOGIN INPUT
-   ========================================================================= */
-
-/* 1. True 1-Row Login Input (override legacy grid-column: 1 / -1 from css_v15_addons.css!) */
-.login-submit-row.login-one-row {
-  display: grid !important; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
-  gap: 8px !important; max-width: 680px !important; margin: 0 auto !important; align-items: stretch !important;
-}
-.login-submit-row.login-one-row #s16LoginId { grid-column: auto !important; width: 100% !important; height: 48px !important; }
-.login-submit-row.login-one-row #s16BtnLogin { grid-column: auto !important; width: 100% !important; height: 48px !important; }
-
-/* 2. Login Instant 5-Level Evolution Showcase (HUGE WOW Strip!) */
-.login-evo-showcase {
-  background: linear-gradient(155deg, #FFFDF5 0%, #FEF3C7 48%, #FEE2E2 100%);
-  border: 2.5px solid #B91C1C; border-radius: 16px; padding: 10px; margin: 8px 0 11px 0;
-  box-shadow: 0 8px 22px rgba(185, 28, 28, 0.14);
-}
-.login-evo-head {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  flex-wrap: wrap; margin-bottom: 8px;
-}
-.login-evo-kicker { display: block; font-size: 11px; font-weight: 900; color: #9A3412; letter-spacing: 0.3px; }
-.login-evo-name { font-family: var(--font-cond); font-size: 26px; font-weight: 900; color: #7F1D1D; line-height: 1.05; }
-.login-evo-5 {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
-}
-.login-evo-card {
-  position: relative; aspect-ratio: 1 / 1; border-radius: 13px; overflow: hidden;
-  border: 2px solid #D97706; background: #F5EFE2;
-  box-shadow: 0 4px 10px rgba(20, 18, 16, 0.12);
-}
-.login-evo-card.is-max {
-  border: 2.5px solid #DC2626;
-  box-shadow: 0 0 0 2px #FACC15, 0 6px 18px rgba(220, 38, 38, 0.38);
-}
-.login-evo-img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
-.login-evo-lv {
-  position: absolute; left: 0; right: 0; bottom: 0; text-align: center;
-  padding: 4px 4px 3px 4px; font-family: var(--font-cond); font-size: 13.5px; font-weight: 900;
-  color: #FEF08A; background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.86) 45%);
-  letter-spacing: 0.3px;
-}
-.login-evo-card.is-max .login-evo-lv {
-  color: #FFFFFF; background: linear-gradient(180deg, transparent 0%, rgba(185, 28, 28, 0.94) 45%);
-}
-
-/* 3. Login 24-Pet Grid: 100% Full-Bleed Edge-to-Edge Portraits (Zero White Void!) */
-.pet-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
-.pet-btn.pet-card-full {
-  position: relative !important; padding: 0 !important; min-height: 0 !important;
-  aspect-ratio: 1 / 1 !important; overflow: hidden !important; border-radius: 13px !important;
-  border: 2px solid #D6C7A9 !important; background: #F5EFE2 !important; cursor: pointer;
-  display: block !important; width: 100% !important;
-}
-.pet-btn.pet-card-full.selected {
-  border: 3px solid #DC2626 !important;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25), 0 6px 14px rgba(185, 28, 28, 0.22) !important;
-  transform: translateY(-2px);
-}
-.pet-btn.pet-card-full .pet-art-img {
-  width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important;
-}
-.pet-card-nm {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 4px 3px 4px;
-  font-size: 11px; font-weight: 900; color: #FFFFFF; text-align: center;
-  background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.84) 55%);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-
-/* 4. Sanctuary Modal: HUGE Hero (220px), FULL-BLEED 5-Stage Evolution Strip & FULL-BLEED 24-Pet Grid! */
-.pet-hero-stage { width: 220px !important; height: 220px !important; border-radius: 18px !important; }
-.pet-stg-strip { gap: 8px !important; }
-.pet-stg-btn {
-  position: relative !important; padding: 0 !important; overflow: hidden !important;
-  aspect-ratio: 1 / 1 !important; border-radius: 12px !important; display: block !important; width: 100% !important;
-}
-.pet-stg-thumb { width: 100% !important; height: 100% !important; border-radius: 0 !important; object-fit: cover !important; display: block !important; }
-.pet-stg-btn span {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 3px 3px 3px;
-  text-align: center; font-family: var(--font-cond); font-size: 13px; font-weight: 900;
-  color: #FEF08A; background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.86) 52%);
-}
-.pet-sanc-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
-.pet-sanc-cell {
-  position: relative !important; padding: 0 !important; overflow: hidden !important;
-  aspect-ratio: 1 / 1 !important; border-radius: 13px !important; display: block !important; width: 100% !important;
-}
-.pet-sanc-ic { width: 100% !important; height: 100% !important; border-radius: 0 !important; object-fit: cover !important; display: block !important; }
-.pet-sanc-nm {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 3px 4px;
-  color: #FFFFFF !important; font-size: 11.5px !important; font-weight: 900 !important;
-  background: linear-gradient(180deg, transparent 0%, rgba(20, 18, 16, 0.88) 55%);
-}
-.pet-sanc-lv {
-  position: absolute; top: 4px; right: 4px; z-index: 2; padding: 1px 6px; border-radius: 999px;
-  background: rgba(185, 28, 28, 0.92); color: #FEF08A !important; font-size: 11px !important; font-weight: 900;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-}
-.pet-sanc-cell.locked .pet-sanc-lv { background: rgba(20, 18, 16, 0.78); color: #E2E8F0 !important; }
-
-@media (max-width: 640px) {
-  .login-evo-5 {
-    display: flex !important; overflow-x: auto !important; gap: 7px !important;
-    scroll-snap-type: x mandatory; padding-bottom: 4px; -webkit-overflow-scrolling: touch;
-  }
-  .login-evo-card { flex: 0 0 112px !important; width: 112px !important; height: 112px !important; scroll-snap-align: start; }
+  .login-evo-5 { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 6px !important; overflow: visible !important; }
+  .login-evo-card.lv-slot-1, .login-evo-card.lv-slot-2, .login-evo-card.lv-slot-3 { grid-column: span 2; }
+  .login-evo-card.lv-slot-4, .login-evo-card.lv-slot-5 { grid-column: span 3; }
+  .login-evo-card { padding: 5px 4px; gap: 3px; }
+  .login-evo-lv { font-size: 12.5px; }
   .login-evo-name { font-size: 21px; }
-  .pet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
-  .pet-sanc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; }
-  .pet-hero-stage { width: 168px !important; height: 168px !important; margin: 0 auto; }
-  .pet-stg-strip { gap: 5px !important; }
+  .pet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
+  .pet-card-nm { font-size: 12px; }
+  .pet-sanc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
+  .pet-sanc-nm { font-size: 11.5px; }
+  .pet-hero-col { margin: 0 auto; }
+  .pet-hero-stage { width: 184px; height: 184px; }
+  .pet-stg-strip { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 5px !important; }
+  .pet-stg-btn.pet-stg-lv1, .pet-stg-btn.pet-stg-lv2, .pet-stg-btn.pet-stg-lv3 { grid-column: span 2; }
+  .pet-stg-btn.pet-stg-lv4, .pet-stg-btn.pet-stg-lv5 { grid-column: span 3; }
+  .pet-ms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pet-sc-big { width: 78px; height: 78px; }
   .login-submit-row.login-one-row { grid-template-columns: minmax(0, 1fr) auto !important; gap: 6px !important; }
+  .login-submit-row.login-one-row #s16BtnLogin { font-size: 13.5px !important; padding: 0 11px !important; }
 }

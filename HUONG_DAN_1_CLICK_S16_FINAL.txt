@@ -1,12 +1,12 @@
 ================================================================================
-  HƯỚNG DẪN 1-CLICK TOÀN DIỆN HỆ THỐNG S16 (v3.02 — MASTER FULL FINAL)
+  HƯỚNG DẪN 1-CLICK TOÀN DIỆN HỆ THỐNG S16 (v3.03 — MASTER FULL FINAL)
   Dành cho thầy Nguyễn Tiến (MR.TIEN) — Gọn sạch đúng 7 nút 0 => 6
 ================================================================================
 
 PHẦN 1: 7 NÚT 1-CLICK DUY NHẤT Ở THƯ MỤC GỐC
 --------------------------------------------------------------------------------
 - 0_GOM_CODE_GUI_AI.bat    : Tạo ngay thư mục GUI_AI_CHAT_MOI\ gồm đầy đủ
-  (1) S16_FULL_CODE_v3.02.zip + (2) 01_HO_SO_BAN_GIAO_TUC_THI.md + (3) Super
+  (1) S16_FULL_CODE_v3.03.zip + (2) 01_HO_SO_BAN_GIAO_TUC_THI.md + (3) Super
   Prompt tự copy sẵn vào Clipboard để chuyển sang phòng chat AI mới 0% mất ngữ cảnh.
 - 1_CAI_DAT_LAN_DAU.bat    : Chạy 1 lần duy nhất sau khi giải nén (tự nhận sẵn
   Repo GitHub, nhánh staging, GAS Script ID, Deployment ID và Token trên máy).
@@ -21,16 +21,16 @@ PHẦN 1: 7 NÚT 1-CLICK DUY NHẤT Ở THƯ MỤC GỐC
 - 5_TEST_2_CUA_SO_POV.bat  : Chạy Robot 2 cửa sổ Chrome T1 <-> T2 đủ 12 Màn.
 - 6_NAP_DE_OCR_TS10.bat    : Chạy đường ống OCR nạp đề TS10 TP.HCM 2027.
 
-PHẦN 2: QUY TRÌNH DÙNG NGAY SAU KHI GIẢI NÉN S16_v3.02_MASTER_FULL_FINAL.zip
+PHẦN 2: QUY TRÌNH DÙNG NGAY SAU KHI GIẢI NÉN S16_v3.03_MASTER_FULL_FINAL.zip
 --------------------------------------------------------------------------------
-1. Giải nén vào 1 thư mục cố định sạch (ví dụ: D:\S16_v3.02_MASTER\).
+1. Giải nén vào 1 thư mục cố định sạch (ví dụ: D:\S16_v3.03_MASTER\).
 2. Bấm đúp 1_CAI_DAT_LAN_DAU.bat (tự lưu 100% thông số có sẵn trong 2 giây).
-3. Bấm đúp 2_CAP_NHAT_1_CLICK.bat để đồng bộ ngay bản v3.02 lên cả Vercel Staging
+3. Bấm đúp 2_CAP_NHAT_1_CLICK.bat để đồng bộ ngay bản v3.03 lên cả Vercel Staging
    và Google Apps Script (chờ 30 giây, mở sandbox.html?sb=1 bấm Ctrl+Shift+R).
 
 PHẦN 3: KHI PHÒNG CHAT AI QUÁ DÀI MUỐN SANG CHAT MỚI
 --------------------------------------------------------------------------------
 1. Bấm đúp 0_GOM_CODE_GUI_AI.bat => Cửa sổ thư mục GUI_AI_CHAT_MOI\ tự bật lên
    và Super Prompt đã nằm sẵn trong Clipboard.
-2. Mở phòng chat AI mới => Kéo thả file S16_FULL_CODE_v3.02.zip vào khung chat
+2. Mở phòng chat AI mới => Kéo thả file S16_FULL_CODE_v3.03.zip vào khung chat
    => Nhấn Ctrl + V dán Super Prompt => Gõ yêu cầu mới ở dòng cuối rồi Gửi!

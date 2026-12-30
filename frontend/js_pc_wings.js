@@ -9,7 +9,7 @@ function s16ArtImg(name, cls, alt, fbEmoji) {
   var safeName = String(name || '').replace(/[^A-Za-z0-9_-]/g, '');
   var safeCls = escapeHtml(cls || 's16-ic');
   var fb = escapeHtml(fbEmoji || '✨');
-  return '<img src="assets/' + safeName + '.webp?v=158" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
+  return '<img src="assets/' + safeName + '.webp?v=303" class="' + safeCls + '" alt="' + escapeHtml(alt || '') + '" data-s16-fb="' + fb + '" loading="lazy" decoding="async">';
 }
 (function () {
   if (typeof document === 'undefined' || window.__s16ImgErrBound) return;

@@ -86,7 +86,7 @@ function renderLoginScreen(root) {
         '<div style="text-align:center;font-weight:900;font-size:13.5px;color:var(--ds-ink);margin:12px 0 6px 0;">2. CHỌN LINH VỆ SĨ HỘ MỆNH</div>' +
         petBlockHtml +
         '<div style="border-top:1px dashed var(--ds-border-strong);padding-top:10px;text-align:center;font-weight:900;font-size:13.5px;color:#991B1B;margin-bottom:7px;">3. NHẬP MÃ HỌC SINH VÀO SẢNH</div>' +
-        '<div class="login-submit-row login-one-row"><input id="s16LoginId" class="inp" placeholder="Nhập Mã HS (VD: 91, 92...)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
+        '<div class="login-submit-row login-one-row"><input id="s16LoginId" class="inp" placeholder="Mã HS (VD: 91)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
         '<button id="s16BtnLogin" class="btn btn-red" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button></div>' +
       '</div></div>';
 }
