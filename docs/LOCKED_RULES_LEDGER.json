@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.21 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.22 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.21\""
+            "\"clientVersion\": \"v3.22\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.21'"
+            "clientVersion: 'v3.22'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.21'"
+            "CLIENT_VERSION: 'v3.22'"
           ]
         },
         {
@@ -913,8 +913,8 @@
           "contains": [
             "allow_thought_fallback",
             "max_output_tokens=64",
-            "def _probe_one_key(",
-            "time.sleep(0.35)"
+            "discover_gemini_gateway",
+            "time.sleep(0.45)"
           ]
         },
         {
@@ -940,7 +940,7 @@
             "renderAdmTs10KeyHubHtml_",
             "handleAdminKeyHubClick_",
             "127.0.0.1:8765",
-            "syncKeyHubSummary"
+            "khProbeLive"
           ]
         },
         {
@@ -976,6 +976,82 @@
           "contains": [
             "syncKeyHubSummary",
             "KEY_HUB_STATUS.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-029",
+      "category": "CLOUD_KEYHUB_V322",
+      "title": "Khoa Cloud AI Key Hub chay thang trong Web Admin T11 qua GAS Drive (10C_AI_Key_Hub_Cloud.gs, 0 can .bat, noi 09_Penalty_And_VisionAI)",
+      "added_in": "v3.22",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10C_AI_Key_Hub_Cloud.gs",
+          "contains": [
+            "S16_AI_KEY_VAULT_PRIVATE.json",
+            "discoverGatewaysAndModels_",
+            "fetchAllSafe_",
+            "getLiveGeminiKeys"
+          ]
+        },
+        {
+          "file": "backend/10_TS10_Exam_Engine.gs",
+          "contains": [
+            "S16KeyHubCloud.getState",
+            "S16KeyHubCloud.probeLive",
+            "S16KeyHubCloud.importKeys"
+          ]
+        },
+        {
+          "file": "backend/00C_Audit_Gateway.gs",
+          "contains": [
+            "khGetState|khImport|khUpdate|khDelete|khSyncModels|khProbeLive|khTestRotation|khClearCooldown"
+          ]
+        },
+        {
+          "file": "backend/09_Penalty_And_VisionAI.gs",
+          "contains": [
+            "S16KeyHubCloud.getLiveGeminiKeys"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub.js",
+          "contains": [
+            "renderAdmKhRoutingPlanHtml_",
+            "khGetState",
+            "khImport",
+            "khProbeLive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-030",
+      "category": "CLOUD_KEYHUB_V322",
+      "title": "Khoa fix loi 401 gia cho key AQ. (luon giu cong AI_STUDIO uu tien + tu do GET /v1beta/models truoc khi soi song)",
+      "added_in": "v3.22",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/key_hub_probe.py",
+          "contains": [
+            "AI_STUDIO_LIST_URL",
+            "return [\"AI_STUDIO\", \"VERTEX_V1\", \"VERTEX_V1B1\"]"
+          ]
+        },
+        {
+          "file": "backend/09_Penalty_And_VisionAI.gs",
+          "contains": [
+            "var gateways = isAq ? ['AI_STUDIO', 'VERTEX_V1', 'VERTEX_V1B1'] : ['AI_STUDIO', 'VERTEX_V1'];"
+          ]
+        },
+        {
+          "file": "tests/integration_runtime.cjs",
+          "contains": [
+            "CloudKeyHub: student blocked",
+            "S16KeyHubCloud.getLiveGeminiKeys"
           ]
         }
       ]

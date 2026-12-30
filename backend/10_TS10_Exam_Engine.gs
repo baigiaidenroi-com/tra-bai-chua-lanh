@@ -276,6 +276,16 @@ var Ts10S16 = (function () {
     if (act === 'pushIngestJob' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.saveJobSnapshot(grade, params);
     if (act === 'syncTs10Manifest' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.syncManifestSnapshot(grade, params);
     if (act === 'syncKeyHubSummary' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.syncKeyHubSummary(grade, params);
+    if (typeof S16KeyHubCloud !== 'undefined') {
+      if (act === 'khGetState') return S16KeyHubCloud.getState(grade, params);
+      if (act === 'khImport') return S16KeyHubCloud.importKeys(grade, params);
+      if (act === 'khUpdate') return S16KeyHubCloud.updateKey(grade, params);
+      if (act === 'khDelete') return S16KeyHubCloud.deleteKey(grade, params);
+      if (act === 'khSyncModels') return S16KeyHubCloud.syncModels(grade, params);
+      if (act === 'khProbeLive') return S16KeyHubCloud.probeLive(grade, params);
+      if (act === 'khTestRotation') return S16KeyHubCloud.testRotation(grade, params);
+      if (act === 'khClearCooldown') return S16KeyHubCloud.clearCooldown(grade, params);
+    }
     return { status: 'error', message: 'Không hỗ trợ ts10Action: ' + act };
   }
 

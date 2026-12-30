@@ -139,7 +139,7 @@ def run_tests() -> int:
     lv = (ROOT / "index.html").read_text(encoding="utf-8")
     check("V321-07: vercel.json CSP allows 127.0.0.1:8765 & compiled HTML embeds Admin Tab 7.5 Key Hub",
           "http://127.0.0.1:8765" in vj and "renderAdmTs10KeyHubHtml_" in sb and "renderAdmTs10KeyHubHtml_" in lv
-          and "admKhProbe" in sb and "syncKeyHubSummary" in sb)
+          and "admKhProbe" in sb and "khProbeLive" in sb)
 
     print(f"\nALL {passed}/{passed} S16 v3.21 TESTS PASSED!")
     return 0
