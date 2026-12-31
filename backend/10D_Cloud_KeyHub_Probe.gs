@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.36 — FAST BATCH FORENSIC PROBER
+// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.37 — FAST BATCH FORENSIC PROBER
 // MO TA: 1. Doc TRON ErrorInfo.metadata (quota_limit_value, quota_location)
 //           + QuotaFailure.violations -> phan biet chinh xac HAN=0 vs RPM/RPD!
 //        2. probeBatch gom 3 cot/1 luot GAS (1 lan ghi Drive) -> nhanh gap 3x!
@@ -164,9 +164,11 @@ var CloudKeyHubProbeS16 = (function () {
     return { cells: outMap, liveModels: liveModels };
   }
 
-  function buildGeminiPayload_(modelId) {
-    var isV3 = /gemini-(?:3|4|helium|argon|hydrogen)/i.test(String(modelId || ''));
-    return JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '1' }] }], generationConfig: { temperature: 0, maxOutputTokens: isV3 ? 32 : 16 } });
+  function buildGeminiPayload_(modelId, noThinkCfg) {
+    var m = String(modelId || ''), isV3 = /gemini-(?:3|4|helium|argon|hydrogen)/i.test(m);
+    var genCfg = { temperature: 0, maxOutputTokens: isV3 ? 32 : 16 };
+    if (!noThinkCfg && /gemini-(?:2\.5|3|4|helium|argon|hydrogen)/i.test(m) && !/^gemma/i.test(m)) genCfg.thinkingConfig = { thinkingBudget: 0 };
+    return JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '1' }] }], generationConfig: genCfg });
   }
 
   function gatewayOrderFor_(rec) {
@@ -183,7 +185,7 @@ var CloudKeyHubProbeS16 = (function () {
       if (pass > 0 && (Date.now() - colStart) > 8000) break;
       var t0 = Date.now();
       var reqs = pending.map(function (x) {
-        return { url: gatewayUrl_(x.gws[pass], modelId, x.rec.key), method: 'post', contentType: 'application/json', payload: payloadStr, muteHttpExceptions: true };
+        return { url: gatewayUrl_(x.gws[pass], modelId, x.rec.key), method: 'post', contentType: 'application/json', payload: x.noThink ? buildGeminiPayload_(modelId, true) : payloadStr, muteHttpExceptions: true };
       });
       var resps = fetchBatchSafe_(reqs), nextPending = [];
       pending.forEach(function (x, i) {
@@ -201,6 +203,7 @@ var CloudKeyHubProbeS16 = (function () {
             message: info.summary.slice(0, 220), checked_at: nowStr
           };
         }
+        if (code === 400 && /thinking|budget/i.test(String(body || '')) && !x.noThink) { x.noThink = true; x.gws = [gw, gw]; nextPending.push(x); return; }
         if (cl.status === 'INVALID' && pass + 1 < x.gws.length) nextPending.push(x);
       });
       pending = nextPending;

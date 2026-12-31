@@ -83,7 +83,7 @@ var S16Gateway = (function () {
       if (['simAction'].indexOf(mode) >= 0 && grade !== 'SANDBOX') throw new Error('M\u00f4 ph\u1ecfng ch\u1ec9 \u0111\u01b0\u1ee3c ch\u1ea1y tr\u00ean SANDBOX.');
       var cmd = String(p.cmd || p.action || '');
       var readCommands = {
-        adminAction: ['getCockpit','getRadar','getStudentDossier','exportZalo','exportWordOutline','getDynamicRules','getAdminPerks','lookupStudentAllGrades','getPinMessage','auditProperties','auditLedger','getSheetLinks'],
+        adminAction: ['getCockpit','getRadar','getStudentDossier','exportZalo','exportWordOutline','getDynamicRules','getAdminPerks','lookupStudentAllGrades','getPinMessage','auditProperties','auditLedger','auditFullSandboxSheets','getSheetLinks'],
         deployAction: ['getOldLinks','dryRunAuditGrade','getSandboxPersonas'],
         penaltyAction: ['getMatrix','exportUnitSheet','getSubmissions','testGeminiKey'],
         vaultAction: ['getVault','testGitHubToken'],
@@ -134,7 +134,7 @@ var S16Gateway = (function () {
         checkCurrent();
         return (reading && !/^(deployAction|simAction|communityAction)$/.test(mode)) || mode === 'runPhase1SmokeTest' ? s16RouteGet_(mode, p) : s16RoutePost_(p);
       }
-      var sbAdminMaint = (grade === 'SANDBOX' && admin && mode === 'adminAction' && /^(prepDualDemo|setFleetStatus|resolveStaleAudits)$/.test(cmd));
+      var sbAdminMaint = (grade === 'SANDBOX' && admin && mode === 'adminAction' && /^(prepDualDemo|setFleetStatus|resolveStaleAudits|sandboxSnapshot|sandboxRestoreSnapshot)$/.test(cmd));
       if (!reading && !sbAdminMaint && !khCloudCmd && !khInspCmd && (journalModes.indexOf(mode) >= 0 || (adminModes.indexOf(mode) >= 0 && !exclusive && mode !== 'vaultAction') || (mode === 'betaAction' && /^(submitBugReport|reviewBugReport|toggleBetaItem)$/.test(cmd)))) {
         if (mode === 'studyAction' && /^submit(Flashcard|Test|Revenge|GhostCheck)$/.test(cmd)) {
           var normalized;

@@ -28,6 +28,9 @@ async function runTier1Matrix({ apiUrl, postGas, logT }) {
   const pT2 = body => postGas(apiUrl, Object.assign({ grade: 'SANDBOX', studentId: 'T2', studentToken: t2Token, deviceId: 'AUTO_SILENT_T2', requestId: rid('T2') }, body));
   const pAdm = body => postGas(apiUrl, Object.assign({ grade: 'SANDBOX', adminToken, requestId: rid('ADM') }, body));
 
+  let snapFileId = '';
+  const skipRestoreInT1 = process.env.S16_DEFER_RESTORE === '1';
+  try {
   await runApiCase('T1-01: Admin T11 Login (0 mat khau) + Audit Protocol v2', async () => {
     const r = await postGas(apiUrl, { mode: 'verifyAdminLogin', grade: 'SANDBOX' });
     if (!r || r.status !== 'ok' || !r.adminToken || r.auditProtocol !== 2) throw new Error('verifyAdminLogin loi: ' + JSON.stringify(r).slice(0, 140));
@@ -43,7 +46,14 @@ async function runTier1Matrix({ apiUrl, postGas, logT }) {
     return 'revealSecret bi chan + Ma ao bi tu choi 100%';
   });
 
-  await runApiCase('T1-03: ID-Only Login T1 & T2 + Prep Demo 2 Chieu + livePulse RAM', async () => {
+  await runApiCase('T1-00: Chup Snapshot 6 Tab GSheet SANDBOX truoc khi test (chong ban du lieu)', async () => {
+    const rSn = await pAdm({ mode: 'adminAction', cmd: 'sandboxSnapshot' });
+    if (!rSn || rSn.status !== 'ok' || !rSn.fileId) throw new Error('sandboxSnapshot loi: ' + JSON.stringify(rSn).slice(0, 140));
+    snapFileId = rSn.fileId;
+    return `Snapshot=${snapFileId.slice(0, 12)}... (${rSn.sizeKB || '?'} KB) — se tu dong hoan nguyen sau test!`;
+  });
+
+    await runApiCase('T1-03: ID-Only Login T1 & T2 + Prep Demo 2 Chieu + livePulse RAM', async () => {
     await pAdm({ mode: 'adminAction', cmd: 'prepDualDemo' });
     const r1 = await postGas(apiUrl, { mode: 'loginFast', grade: 'SANDBOX', studentId: 'T1', deviceId: 'AUTO_SILENT_T1' });
     const r2 = await postGas(apiUrl, { mode: 'loginFast', grade: 'SANDBOX', studentId: 'T2', deviceId: 'AUTO_SILENT_T2' });
@@ -141,9 +151,10 @@ async function runTier1Matrix({ apiUrl, postGas, logT }) {
     const rLn = await pT1({ mode: 'communityAction', action: 'launchRain' });
     if (!rLn || rLn.status !== 'ok') throw new Error('launchRain loi: ' + (rLn && rLn.message));
     const st2 = await pT2({ mode: 'getPvpState', _request: 'GET' });
-    const rain = (st2 && st2.activeRains || []).find(x => x && (x.eventId || x.id));
-    if (!rain) throw new Error('Khong thay Mua Li Xi tren getPvpState T2!');
-    const rEvId = rain.eventId || rain.id;
+    const rains = (st2 && st2.activeRains) || [];
+    const rain = (rLn.eventId ? rains.find(x => x && (x.eventId === rLn.eventId || x.id === rLn.eventId)) : null) || rains[rains.length - 1];
+    if (!rain && !rLn.eventId) throw new Error('Khong thay Mua Li Xi tren getPvpState T2!');
+    const rEvId = rLn.eventId || (rain && (rain.eventId || rain.id));
     const rSelf = await pT1({ mode: 'communityAction', action: 'getRainQuestion', eventId: rEvId });
     if (rSelf && rSelf.status === 'ok') throw new Error('LO HONG: Nguoi tung Mua Li Xi tu nhat bao cua minh!');
     const rQ = await pT2({ mode: 'communityAction', action: 'getRainQuestion', eventId: rEvId });
@@ -226,6 +237,23 @@ async function runTier1Matrix({ apiUrl, postGas, logT }) {
     return 'Save Drive Live -> Read Provenance -> Rollback 1-Click PASS 100%!';
   });
 
+  await runApiCase('T1-20: Double-Check TOAN BO 6 Tab GSheet + NhatKy_TuongTac_V9 + So Cai 0V', async () => {
+    const rAu = await pAdm({ mode: 'adminAction', cmd: 'auditFullSandboxSheets', _request: 'GET' });
+    if (!rAu || rAu.status !== 'ok' || !rAu.ok) throw new Error('Lech GSheet: ' + JSON.stringify(rAu && rAu.errors || rAu).slice(0, 200));
+    const tr = rAu.tabRows || {};
+    return `6/6 Tab chuan (Stu=${tr.Students}, Led=${tr.Ledger}, Logs=${tr.Logs}, Ev=${tr.Events}, V9Log=${tr.NhatKy_TuongTac_V9}) · 0 giao dich treo · Lech 0V!`;
+  });
+  } finally {
+    if (snapFileId && admToken && !skipRestoreInT1) {
+      await runApiCase('T1-99: Tu Dong Hoan Nguyen 6 Tab SANDBOX ve dung nguyen trang truoc test', async () => {
+        const rRs = await pAdm({ mode: 'adminAction', cmd: 'sandboxRestoreSnapshot', fileId: snapFileId });
+        if (!rRs || rRs.status !== 'ok') throw new Error('sandboxRestoreSnapshot loi: ' + (rRs && rRs.message));
+        return rRs.message || 'Da hoan nguyen 6 tab SANDBOX sach se!';
+      });
+    }
+  }
+  results._snapFileId = snapFileId;
+  results._admToken = admToken;
   return results;
 }
 

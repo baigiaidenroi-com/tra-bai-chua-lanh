@@ -19,7 +19,7 @@ def check_rgba_transparent_pct(rel_path):
     try:
         from PIL import Image
         im = Image.open(fp).convert('RGBA')
-        alpha = im.getchannel('A').getdata()
+        alpha = im.getchannel('A').tobytes()
         total = len(alpha)
         transp = sum(1 for a in alpha if a < 20)
         return True, (transp * 100.0 / total) if total else 0.0

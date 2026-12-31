@@ -136,9 +136,9 @@ var CommunityS16 = (function () {
         }
         var qList = pickVocabWords_(gSS, nP);
         var rRn = Ledger.commitInternal_(gSS, { txId: 'RAINL_' + sid + '_' + nowMs, studentId: sid, category: 'SHOP', description: 'Tung Mưa Lì Xì Kiến Thức', deltaGold: -rules.RAIN_COST });
-        PvPS16.appendEvent(gSS, 'RAIN_LIXI', sid, 'ALL', 'CONG_KHAI', 'ACTIVE', nowMs + 24 * 3600000, { packs: packs, questions: qList, claimedBy: [] });
+        var rainEvId = PvPS16.appendEvent(gSS, 'RAIN_LIXI', sid, 'ALL', 'CONG_KHAI', 'ACTIVE', nowMs + 24 * 3600000, { packs: packs, questions: qList, claimedBy: [] });
         PvPS16.appendEvent(gSS, 'SP_HOA3', sid, 'ALL', 'CONG_KHAI', 'ACTIVE', nowMs + 12 * 3600000, { msg: '🧧 Mưa Lì Xì (' + nP + ' bao) từ ' + me.name + '! Trả lời 1 từ nhận ngay!' });
-        return { status: 'ok', balance: rRn.balance, goldDelta: rRn.delta, message: 'Đã tung ' + nP + ' phong bao Lì Xì Kiến Thức!' };
+        return { status: 'ok', eventId: rainEvId, balance: rRn.balance, goldDelta: rRn.delta, message: 'Đã tung ' + nP + ' phong bao Lì Xì Kiến Thức!' };
       }
       if (act === 'getRainQuestion') {
         var evR = events.find(function (e) { return e.id === params.eventId && e.type === 'RAIN_LIXI' && e.state === 'ACTIVE' && e.expMs > nowMs; });

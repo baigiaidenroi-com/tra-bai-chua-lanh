@@ -49,7 +49,7 @@ def run_tests() -> int:
 
         # Unchanged file (set old mtime to verify 0 rewrite!)
         unch = rt / "frontend" / "js_same.js"
-        unch.write_text("var SAME = 1;\n", encoding="utf-8")
+        unch.write_bytes(b"var SAME = 1;\n")
         old_mt = time.time() - 3600
         os.utime(unch, (old_mt, old_mt))
 

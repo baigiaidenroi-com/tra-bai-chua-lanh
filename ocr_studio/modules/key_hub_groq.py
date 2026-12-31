@@ -214,7 +214,10 @@ def probe_groq_key(
     if model:
         cand_models.append(model)
     else:
-        disc = discover_groq_models(api_key, timeout_sec=min(10.0, timeout_sec), models_url=models_url)
+        eff_models_url = models_url
+        if endpoint_url != GROQ_CHAT_URL and models_url == GROQ_MODELS_URL:
+            eff_models_url = re.sub(r"/chat/completions/?$", "/models", endpoint_url)
+        disc = discover_groq_models(api_key, timeout_sec=min(10.0, timeout_sec), models_url=eff_models_url)
         if not disc["ok"] and disc["status"] in ("INVALID", "RPM", "RPD"):
             return {
                 "status": disc["status"], "badge": disc["badge"], "code": int(disc["code"]),

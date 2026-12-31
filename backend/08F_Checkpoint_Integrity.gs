@@ -84,5 +84,31 @@ var S16Checkpoints = (function () {
       } catch (err) { throw new Error('KH\u00d4I PH\u1ee4C CH\u01afA HO\u00c0N T\u1ea4T. Gi\u1eef MAINTENANCE, d\u1eebng trigger. B\u1ea3n tr\u01b0\u1edbc ghi: ' + backup.fileId + '. ' + err.message); }
     }, 15000);
   }
-  return { create: create, restore: restore, validate: validate, encode: encode, decode: decode };
+  function restoreSandboxAutoTest(fileId, folder) {
+    return CoreHub.withGradeLock('SANDBOX', function () {
+      var file = DriveApp.getFileById(String(fileId || '')), parents = file.getParents(), owned = false;
+      while (parents.hasNext()) if (parents.next().getId() === folder.getId()) owned = true;
+      if (!owned || file.getSize() > 16000000) throw new Error('Tep snapshot SANDBOX khong hop le.');
+      var snap = JSON.parse(file.getBlob().getDataAsString('UTF-8')), decoded = validate(snap);
+      if (!snap.meta || snap.meta.grade !== 'SANDBOX' || snap.meta.note !== 'AUTO_TEST_SANDBOX_PRE') {
+        throw new Error('Chi cho phep hoan nguyen tu dong bang snapshot AUTO_TEST_SANDBOX_PRE tren SANDBOX!');
+      }
+      var ss = CoreHub.getGradeSS('SANDBOX'), master = CoreHub.getMasterSS();
+      if (snap.meta.sheetId !== ss.getId() || snap.meta.masterId !== master.getId()) throw new Error('Snapshot khong khop SANDBOX hien tai.');
+      tabs.forEach(function (name) {
+        var sh = ss.getSheetByName(name), rows = decoded[name];
+        if (!sh || !rows || !rows.length) return;
+        var vals = rows.map(function (r) { return r.map(function (v) { return typeof v === 'string' && v[0] === '=' ? "'" + v : v; }); });
+        if (sh.getMaxRows() < vals.length) sh.insertRowsAfter(sh.getMaxRows(), vals.length - sh.getMaxRows());
+        if (sh.getMaxColumns() < vals[0].length) sh.insertColumnsAfter(sh.getMaxColumns(), vals[0].length - sh.getMaxColumns());
+        sh.clearContents(); sh.getRange(1, 1, vals.length, vals[0].length).setValues(vals);
+      });
+      SpreadsheetApp.flush();
+      try { file.setTrashed(true); } catch (eT) {}
+      CoreHub.invalidateFleetCache();
+      try { CacheService.getScriptCache().removeAll(['S16_INIT_SANDBOX', 'S16_DASH_SANDBOX', 'S16_COCKPIT_V1']); } catch (eC) {}
+      return { status: 'ok', restoredTabs: tabs.length, message: 'Da hoan nguyen sach se 6 tab SANDBOX ve dung nguyen trang truoc khi test!' };
+    }, 15000);
+  }
+  return { create: create, restore: restore, restoreSandboxAutoTest: restoreSandboxAutoTest, validate: validate, encode: encode, decode: decode };
 })();

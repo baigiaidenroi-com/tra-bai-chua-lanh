@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.36 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.37 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.36\""
+            "\"clientVersion\": \"v3.37\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.36'"
+            "clientVersion: 'v3.37'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.36'"
+            "CLIENT_VERSION: 'v3.37'"
           ]
         },
         {
@@ -1755,6 +1755,74 @@
             "function fmtClock()",
             "function findOcrPython(",
             "LATEST_AI_FIX_PROMPT.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-048",
+      "category": "ZERO_FAIL_SNAPSHOT_AUDIT_FASTPROBE_V337",
+      "title": "Khoa 11 ban va Zero-Fail tren Windows + Chu trinh Auto-Test Chup Snapshot 6 Tab -> Test Full khong hack -> Double-Check 6 Tab GSheet + So Cai 0V -> Tu dong Hoan nguyen + Soi Key thinkingBudget=0 + check_syntax quet toan bo .cjs",
+      "added_in": "v3.37",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage2_preprocess.py",
+          "contains": [
+            ".astype(np.float32)"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_groq.py",
+          "contains": [
+            "eff_models_url"
+          ]
+        },
+        {
+          "file": "scripts/check_syntax.cjs",
+          "contains": [
+            "/\\.cjs$/"
+          ]
+        },
+        {
+          "file": "backend/05_Community_Recovery.gs",
+          "contains": [
+            "eventId: rainEvId"
+          ]
+        },
+        {
+          "file": "backend/08F_Checkpoint_Integrity.gs",
+          "contains": [
+            "function restoreSandboxAutoTest("
+          ]
+        },
+        {
+          "file": "backend/07_Admin_Cockpit.gs",
+          "contains": [
+            "cmd === 'sandboxSnapshot'",
+            "cmd === 'sandboxRestoreSnapshot'",
+            "cmd === 'auditFullSandboxSheets'",
+            "RAIN_LIXI: 1"
+          ]
+        },
+        {
+          "file": "backend/10D_Cloud_KeyHub_Probe.gs",
+          "contains": [
+            "thinkingBudget: 0"
+          ]
+        },
+        {
+          "file": "scripts/tier1_interactions_api.cjs",
+          "contains": [
+            "T1-00:",
+            "T1-20:",
+            "sandboxRestoreSnapshot"
+          ]
+        },
+        {
+          "file": "tests/integration_runtime.cjs",
+          "contains": [
+            "assert.deepEqual([...pTxt.primary]"
           ]
         }
       ]

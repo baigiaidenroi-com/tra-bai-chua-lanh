@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Central configuration for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.36)."""
+"""Central configuration for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.37)."""
 from __future__ import annotations
 from pathlib import Path
 import shutil
 
-OCR_STUDIO_VERSION = "v3.36"
+OCR_STUDIO_VERSION = "v3.37"
 BASE_DIR = Path(__file__).resolve().parent
 S16_ROOT = BASE_DIR.parent
 INPUT_DIR = BASE_DIR / "benchmark_input"

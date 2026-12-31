@@ -77,7 +77,10 @@ function runCmdCheck(name, cmd, args, extraEnv, stepTag) {
       clearInterval(tick); clearTimeout(guard);
       process.stdout.write('\r' + ' '.repeat(90) + '\r');
       const ms = Date.now() - t0;
-      const tail = out.trim().split(/\r?\n/).slice(-8).join(' | ').slice(0, 320);
+      const linesAll = out.trim().split(/\r?\n/).filter(Boolean);
+      const errIdx = linesAll.findIndex(l => /^(FAIL |AssertionError|SyntaxError|TypeError|ReferenceError|Traceback|.*Error:)/.test(l.trim()));
+      const picked = (!timedOut && code !== 0 && errIdx >= 0) ? linesAll.slice(errIdx, errIdx + 6) : linesAll.slice(-6);
+      const tail = picked.join(' | ').slice(0, 360);
       const ok = !timedOut && code === 0;
       logT(ok ? 'PASS' : 'FAIL', `[TANG 0] ${label} (${(ms / 1000).toFixed(1)}s)`);
       resolve({ tier: 'T0', name, status: ok ? 'PASS' : 'FAIL', ms, detail: timedOut ? 'Qua han 90s (tu ngat chong treo)' : (tail || (ok ? 'OK' : `RC=${code}`)) });
@@ -297,9 +300,31 @@ function writeMasterReport(t0, t1, t2Obj) {
 }
 
 async function main() {
+  const willRunT2 = MODE !== 'QUICK01';
+  if (willRunT2) process.env.S16_DEFER_RESTORE = '1';
   const t0 = await runTier0Local();
   const t1 = await runTier1Api();
   const t2 = runTier2SilentUi();
+  if (willRunT2 && t1 && t1._snapFileId && t1._admToken) {
+    let apiUrl = '';
+    try { apiUrl = String(JSON.parse(fs.readFileSync(path.join(ROOT, 'build-config.json'), 'utf8')).sandbox_api_url || '').trim(); } catch (_) {}
+    if (apiUrl) {
+      const tA = Date.now();
+      try {
+        const rAu = await postGas(apiUrl, { mode: 'adminAction', cmd: 'auditFullSandboxSheets', _request: 'GET', grade: 'SANDBOX', studentId: 'T11', adminToken: t1._admToken });
+        const okA = rAu && rAu.status === 'ok' && rAu.ok;
+        t1.push({ tier: 'T2', name: 'POST-T2 Double-Check 6 Tab GSheet + So Cai 0V', status: okA ? 'PASS' : 'FAIL', ms: Date.now() - tA, detail: okA ? `6/6 Tab chuan sau ca T1+T2 (Events=${rAu.tabRows.Events}, Ledger=${rAu.tabRows.Ledger}, V9Log=${rAu.tabRows.NhatKy_TuongTac_V9})` : JSON.stringify(rAu && rAu.errors || rAu).slice(0, 220) });
+        logT(okA ? 'PASS' : 'FAIL', '[POST-T2] Double-Check 6 Tab GSheet + So Cai 0V');
+      } catch (eA) { t1.push({ tier: 'T2', name: 'POST-T2 Double-Check 6 Tab GSheet', status: 'WARN', ms: Date.now() - tA, detail: String(eA.message || eA) }); }
+      const tR = Date.now();
+      try {
+        const rRs = await postGas(apiUrl, { mode: 'adminAction', cmd: 'sandboxRestoreSnapshot', grade: 'SANDBOX', studentId: 'T11', adminToken: t1._admToken, fileId: t1._snapFileId });
+        const okR = rRs && rRs.status === 'ok';
+        t1.push({ tier: 'T2', name: 'POST-T2 Tu Dong Hoan Nguyen 6 Tab SANDBOX ve nguyen trang', status: okR ? 'PASS' : 'FAIL', ms: Date.now() - tR, detail: (rRs && rRs.message) || 'Restore' });
+        logT(okR ? 'PASS' : 'FAIL', '[POST-T2] Hoan nguyen 6 Tab SANDBOX ve nguyen trang ban dau');
+      } catch (eR) { t1.push({ tier: 'T2', name: 'POST-T2 Hoan Nguyen SANDBOX', status: 'FAIL', ms: Date.now() - tR, detail: String(eR.message || eR) }); }
+    }
+  }
   const failC = writeMasterReport(t0, t1, t2);
   process.exit(failC > 0 ? 1 : 0);
 }

@@ -635,6 +635,7 @@
   "tests/test_v334_adversarial_audit.py",
   "tests/test_v335_deep_audit_r2.py",
   "tests/test_v336_ux_auth_probe_fixes.py",
+  "tests/test_v337_zero_fail_e2e_snapshot.py",
   "tests/uploader_runtime.py",
   "vercel.json",
   "version.json"

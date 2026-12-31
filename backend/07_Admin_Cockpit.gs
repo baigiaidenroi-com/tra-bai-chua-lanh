@@ -141,6 +141,32 @@ var AdminS16 = (function () {
     if (cmd === 'approvePerk' && typeof EconomyS16 !== 'undefined') return EconomyS16.adminApprovePerk(g, params.eventId);
     if (cmd === 'settleAuction' && typeof EconomyS16 !== 'undefined') return EconomyS16.adminSettleAuction(g);
     if (cmd === 'auditLedger') return { status: 'ok', results: String(params.studentIds || params.studentId || '').split(/[\s,;]+/).map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean).slice(0, 2).map(function (id) { return Ledger.auditStudentLedger(g, id); }) };
+    if (cmd === 'sandboxSnapshot') {
+      if (g !== 'SANDBOX') return { status: 'error', message: 'Snapshot Auto-Test chi chay tren SANDBOX!' };
+      var cpDir = CoreHub.getOrCreateFolder(CoreHub.getRootFolder(), '02_CHECKPOINTS_BACKUP');
+      return S16Checkpoints.create('SANDBOX', 'AUTO_TEST_SANDBOX_PRE', cpDir);
+    }
+    if (cmd === 'sandboxRestoreSnapshot') {
+      if (g !== 'SANDBOX') return { status: 'error', message: 'Restore Auto-Test chi chay tren SANDBOX!' };
+      var cpDir2 = CoreHub.getOrCreateFolder(CoreHub.getRootFolder(), '02_CHECKPOINTS_BACKUP');
+      return S16Checkpoints.restoreSandboxAutoTest(params.fileId, cpDir2);
+    }
+    if (cmd === 'auditFullSandboxSheets') {
+      if (g !== 'SANDBOX') return { status: 'error', message: 'Chi doi soat toan bo tab tren SANDBOX!' };
+      var gSS = CoreHub.getGradeSS('SANDBOX'), tabsNeed = ['Students', 'VocabBank', 'Config_LichHoc', 'Logs', 'Ledger', 'Events'], tabRows = {}, errs = [];
+      tabsNeed.forEach(function (tn) { var sh = gSS.getSheetByName(tn); if (!sh) errs.push('Thieu tab ' + tn); else tabRows[tn] = sh.getLastRow(); });
+      var hSh = gSS.getSheetByName('NhatKy_TuongTac_V9'); tabRows.NhatKy_TuongTac_V9 = hSh ? hSh.getLastRow() : 0;
+      if ((tabRows.VocabBank || 0) < 2) errs.push('VocabBank rong');
+      if ((tabRows.Config_LichHoc || 0) < 2) errs.push('Config_LichHoc rong');
+      var ledRes = ['T1', 'T2'].map(function (id) { return Ledger.auditStudentLedger('SANDBOX', id); });
+      ledRes.forEach(function (lr) { if (!lr.matched || lr.diff !== 0) errs.push('Lech So Cai ' + lr.studentId + ': ' + lr.diff + 'V'); });
+      var pendAu = S16Operations.records(gSS, 'AUDIT_REQUEST').filter(function (x) { return /^(STARTED|IN_DOUBT)$/.test(String(x.state || '')); }).length;
+      if (pendAu > 0) errs.push('Con ' + pendAu + ' giao dich treo AUDIT_REQUEST');
+      var evList = PvPS16.readEvents(gSS), evByType = {}, badJson = 0;
+      evList.forEach(function (e) { evByType[e.type] = (evByType[e.type] || 0) + 1; if (!e.payload || typeof e.payload !== 'object') badJson++; });
+      if (badJson > 0) errs.push('Co ' + badJson + ' dong Events hong JSON');
+      return { status: errs.length ? 'error' : 'ok', ok: errs.length === 0, errors: errs, tabRows: tabRows, ledger: ledRes, eventTypes: evByType, pendingAudits: pendAu };
+    }
     if (cmd === 'setFleetStatus') {
       var newSt = String(params.status || 'LIVE').toUpperCase();
       if (['LIVE', 'PREVIEW', 'MAINTENANCE', 'EXAM_LOCK'].indexOf(newSt) === -1) return { status: 'error', message: 'Trạng thái không hợp lệ!' };
@@ -165,11 +191,11 @@ var AdminS16 = (function () {
           return { status: 'ok', message: 'Đã gỡ Kim Thân & Khiên T2 trên SANDBOX!' };
         }
         if (evSh && evSh.getLastRow() > 1) {
-          var evs = evSh.getDataRange().getValues(), clearTypes = { HARD_PROTECT: 1, PEACE_SHIELD: 1, REFLECT_7D: 1, SHIELD_AUTO: 1, SP_THO1: 1, SP_THO2: 1, SP_MOC1: 1, SP_MOC2: 1, PVP_ALERT: 1, SP_KIM1: 1, SP_BREAK: 1, DUEL_1V1: 1 }; if (params.clearGhost !== false) clearTypes.GHOST_QUEST = 1;
+          var evs = evSh.getDataRange().getValues(), clearTypes = { HARD_PROTECT: 1, PEACE_SHIELD: 1, REFLECT_7D: 1, SHIELD_AUTO: 1, SP_THO1: 1, SP_THO2: 1, SP_MOC1: 1, SP_MOC2: 1, PVP_ALERT: 1, SP_KIM1: 1, SP_BREAK: 1, DUEL_1V1: 1, RAIN_LIXI: 1, AUCTION_BID: 1, SHOUT_ALL: 1 }; if (params.clearGhost !== false) clearTypes.GHOST_QUEST = 1;
           for (var j = 1; j < evs.length; j++) {
             var tp = String(evs[j][E.TYPE] || ''), sd = String(evs[j][E.SENDER] || '').toUpperCase(), tg = String(evs[j][E.TARGET] || '').toUpperCase(), stE = String(evs[j][E.STATE] || '').toUpperCase();
             if (tp === 'AUDIT_REQUEST' && /^(ADMIN|T1|T2|T11)$/.test(sd) && /^(STARTED|IN_DOUBT)$/.test(stE)) { evSh.getRange(j + 1, E.STATE + 1).setValue('RESOLVED_DEMO'); continue; }
-            if (clearTypes[tp] && (sd === 'T1' || sd === 'T2' || tg === 'T1' || tg === 'T2') && /^(ACTIVE|UNREAD|PENDING|DONE|BLOCKED|WAITING_VICTIM)$/.test(stE)) evSh.getRange(j + 1, E.STATE + 1).setValue('CLEARED_DEMO');
+            if (clearTypes[tp] && (sd === 'T1' || sd === 'T2' || tg === 'T1' || tg === 'T2') && stE !== 'CLEARED_DEMO') evSh.getRange(j + 1, E.STATE + 1).setValue('CLEARED_DEMO');
           }
         }
         var nowMs = Date.now(), expVip = nowMs + 30 * 86400000;

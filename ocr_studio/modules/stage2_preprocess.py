@@ -43,10 +43,14 @@ def _estimate_skew_angle(gray: np.ndarray) -> float:
 
     coords = np.column_stack(np.where(gray < 170))
     if len(coords) > 250:
-        ang = float(cv2.minAreaRect(coords)[-1])
-        ang = -(90.0 + ang) if ang < -45.0 else -ang
-        if -15.0 <= ang <= 15.0:
-            return ang
+        try:
+            pts = coords[:, ::-1].astype(np.float32)
+            ang = float(cv2.minAreaRect(pts)[-1])
+            ang = -(90.0 + ang) if ang < -45.0 else -ang
+            if -15.0 <= ang <= 15.0:
+                return ang
+        except Exception:
+            return 0.0
     return 0.0
 
 

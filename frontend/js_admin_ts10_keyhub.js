@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.36 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.37 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Chuyen tab 0ms khong lag, soi gom 3 cot/luot nhanh gap 3x,
 //        xep hang Model tu XIN NHAT (S+) -> DOM NHAT (D), co nut soi rieng
 //        cac key vang/loi trong 3 giay & dich loi Google/Groq chuan xac.
@@ -64,7 +64,7 @@ async function loadAdminKeyHub_(force) {
         }).catch(function () {});
       }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.36.');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.37.');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub: ' + String((e && e.message) || e);
@@ -258,7 +258,7 @@ async function runProgressiveCloudProbe_(onlyKeyIds) {
     renderCurrentScreen();
     var targetIds = (onlyKeyIds && onlyKeyIds.length) ? onlyKeyIds : (useSmartFilter && item.id !== 'GROQ' && smartGemIds && smartGemIds.length ? smartGemIds : null);
     try {
-      var r = await postColIds_(item.id, targetIds, 55000);
+      var r = await postColIds_(item.id, targetIds, 35000);
       if (r && r.status === 'ok' && r.vault) {
         if ((r.savedAtMs || 0) >= maxSavedMs) { maxSavedMs = r.savedAtMs || Date.now(); AdmKeyHubState.vault = r.vault; }
         AdmKeyHubState.cloudReady = true; okCols++;
@@ -268,13 +268,13 @@ async function runProgressiveCloudProbe_(onlyKeyIds) {
       if (item.id !== 'GROQ' && allGemIds.length >= 2) {
         try {
           var mid = Math.ceil(allGemIds.length / 2);
-          var r1 = await postColIds_(item.id, allGemIds.slice(0, mid), 45000);
-          var r2 = await postColIds_(item.id, allGemIds.slice(mid), 45000);
+          var r1 = await postColIds_(item.id, allGemIds.slice(0, mid), 24000);
+          var r2 = await postColIds_(item.id, allGemIds.slice(mid), 24000);
           var bestR = (r2 && r2.status === 'ok' && r2.vault) ? r2 : ((r1 && r1.status === 'ok' && r1.vault) ? r1 : null);
           if (bestR) { AdmKeyHubState.vault = bestR.vault; AdmKeyHubState.cloudReady = true; okCols++; }
           else errs.push(item.label + ': Google quá tải (bấm ↻ Soi riêng cột này)');
         } catch (eSplit) { errs.push(item.label + ': Google đang bận chậm — bấm ↻ Soi riêng sau 30s'); }
-      } else { errs.push(item.label + ': Quá hạn 55s (bấm ↻ Soi riêng cột này)'); }
+      } else { errs.push(item.label + ': Quá hạn 35s (bấm ↻ Soi riêng cột này)'); }
     } finally {
       doneCnt++;
       inFlight = inFlight.filter(function (x) { return x !== item.label; });

@@ -1,4 +1,4 @@
-# MAU DANH SACH GEMINI API KEY CHO S16 OCR STUDIO (v3.36)
+# MAU DANH SACH GEMINI API KEY CHO S16 OCR STUDIO (v3.37)
 # File nay tu dong duoc sao chep thanh keys.txt khi cai dat hoac chay lan dau.
 # Dan moi Gemini API key tren 1 dong vao tep keys.txt (bo dau # o dau dong):
 # DAN_KEY_SO_1_VAO_DAY

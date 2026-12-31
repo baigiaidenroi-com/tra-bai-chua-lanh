@@ -89,6 +89,14 @@ def run_tests() -> int:
         def log_message(self, fmt, *args):
             return
 
+        def do_GET(self):
+            out = json.dumps({"data": [{"id": "llama-3.3-70b-versatile"}]}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
+
         def do_POST(self):
             auth = self.headers.get("Authorization", "")
             ln = int(self.headers.get("Content-Length", "0"))
