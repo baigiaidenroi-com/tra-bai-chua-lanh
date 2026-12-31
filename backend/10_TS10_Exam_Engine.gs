@@ -282,6 +282,7 @@ var Ts10S16 = (function () {
     }
     if (act === 'khImportKeys' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.importKeys(grade, params);
     if (act === 'khUpdateKey' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.updateKey(grade, params);
+    if (act === 'khDisableKeys' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.disableKeysBatch(grade, params);
     if (act === 'khDeleteKey' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.deleteKey(grade, params);
     if (act === 'khSaveTaskPolicy' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.saveTaskPolicy(grade, params);
     if (act === 'khToggleModel' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.toggleModelColumn(grade, params);

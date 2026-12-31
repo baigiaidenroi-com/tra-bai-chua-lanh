@@ -1,9 +1,9 @@
 {
   "project": "TRA_BAI_CHUA_LANH_S16",
-  "clientVersion": "v3.29",
-  "buildId": "BLD-20261230-S16-v3.29",
+  "clientVersion": "v3.30",
+  "buildId": "BLD-20261230-S16-v3.30",
   "auditProtocol": 2,
-  "updatedAtVN": "2026-12-30 23:18:00 +07:00",
+  "updatedAtVN": "2026-12-31 07:05:00 +07:00",
   "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
   "policies": {
     "T11_passwordless": true,
@@ -65,7 +65,8 @@
     "v326_forensic_quota_details_truthful_429_real_models_sync_and_inspect_key": true,
     "v327_nontech_vietnamese_keyhub_guide_verdict_and_freetier_model_filter": true,
     "v328_all_10_models_hydrogen_38_36_autosync_and_model_picker": true,
-    "v329_instant_tab74_75_fast_3col_batch_probe_tier_splus_to_d_and_metadata_limit0": true
+    "v329_instant_tab74_75_fast_3col_batch_probe_tier_splus_to_d_and_metadata_limit0": true,
+    "v330_isolated_2worker_probe_fast_first_limit0_priority_and_1click_disable": true
   },
   "versionPolicy": {
     "format": "vMAJOR.MINOR (2 chu so phan nho)",

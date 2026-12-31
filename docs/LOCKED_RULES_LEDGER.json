@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.29 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.30 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.29\""
+            "\"clientVersion\": \"v3.30\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.29'"
+            "clientVersion: 'v3.30'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.29'"
+            "CLIENT_VERSION: 'v3.30'"
           ]
         },
         {
@@ -1104,7 +1104,7 @@
           "contains": [
             "inspectGoogleError_",
             "if (best && allGws.indexOf(best) >= 0) return [best];",
-            "(Date.now() - colStart) > 10000",
+            "(Date.now() - colStart) > 8000",
             "elapsedMs:"
           ]
         },
@@ -1287,7 +1287,7 @@
         {
           "file": "frontend/js_admin_ts10_keyhub.js",
           "contains": [
-            "khProbeBatch",
+            "khProbeSpeedOrder_",
             "admKhRetryBad",
             "checkPcBridgeBg_"
           ]
@@ -1315,6 +1315,56 @@
           "contains": [
             "function khTierBadgeHtml_(",
             "khTierBadgeHtml_('S+')"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-039",
+      "category": "ZERO_TIMEOUT_PROBE_V330",
+      "title": "Khoa soi doc lap 1 cot/lenh GAS + 2 luong song song (khProbeSpeedOrder_ cot nhanh truoc, savedAtMs chong de, khPickPrimaryRowErr_ uu tien HAN=0, nut tat nhanh admKhDisableLimit0)",
+      "added_in": "v3.30",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_admin_ts10_keyhub.js",
+          "contains": [
+            "function khProbeSpeedOrder_(",
+            "admKhDisableLimit0",
+            "khDisableKeys",
+            "maxSavedMs"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub_guide.js",
+          "contains": [
+            "function khIsLimit0Key_(",
+            "function khPickPrimaryRowErr_(",
+            "admKhDisableLimit0"
+          ]
+        },
+        {
+          "file": "backend/10C_Cloud_KeyHub_Store.gs",
+          "contains": [
+            "function disableKeysBatch("
+          ]
+        },
+        {
+          "file": "backend/10D_Cloud_KeyHub_Probe.gs",
+          "contains": [
+            "savedAtMs: Date.now()"
+          ]
+        },
+        {
+          "file": "backend/10_TS10_Exam_Engine.gs",
+          "contains": [
+            "khDisableKeys"
+          ]
+        },
+        {
+          "file": "backend/00C_Audit_Gateway.gs",
+          "contains": [
+            "khDisableKeys"
           ]
         }
       ]

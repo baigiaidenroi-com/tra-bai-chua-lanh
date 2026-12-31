@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.29 — FAST BATCH FORENSIC PROBER
+// FILE: 10D_Cloud_KeyHub_Probe.gs | S16 v3.30 — FAST BATCH FORENSIC PROBER
 // MO TA: 1. Doc TRON ErrorInfo.metadata (quota_limit_value, quota_location)
 //           + QuotaFailure.violations -> phan biet chinh xac HAN=0 vs RPM/RPD!
 //        2. probeBatch gom 3 cot/1 luot GAS (1 lan ghi Drive) -> nhanh gap 3x!
@@ -180,7 +180,7 @@ var CloudKeyHubProbeS16 = (function () {
     var outMap = {}, payloadStr = buildGeminiPayload_(modelId), nowStr = CoreHub.formatDateVN(new Date(), true), colStart = Date.now();
     var pending = gemRecs.map(function (r) { return { rec: r, gws: gatewayOrderFor_(r) }; });
     for (var pass = 0; pass < 2 && pending.length; pass++) {
-      if (pass > 0 && (Date.now() - colStart) > 10000) break;
+      if (pass > 0 && (Date.now() - colStart) > 8000) break;
       var t0 = Date.now();
       var reqs = pending.map(function (x) {
         return { url: gatewayUrl_(x.gws[pass], modelId, x.rec.key), method: 'post', contentType: 'application/json', payload: payloadStr, muteHttpExceptions: true };
@@ -255,7 +255,7 @@ var CloudKeyHubProbeS16 = (function () {
       });
       v.lastProbeAt = CoreHub.formatDateVN(new Date(), true);
       CloudKeyHubStoreS16.writeVaultRaw(v);
-      return { status: 'ok', columns: doneCols, elapsedMs: Date.now() - startMs, vault: CloudKeyHubStoreS16.buildPublicView(v) };
+      return { status: 'ok', columns: doneCols, savedAtMs: Date.now(), elapsedMs: Date.now() - startMs, vault: CloudKeyHubStoreS16.buildPublicView(v) };
     });
   }
 

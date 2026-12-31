@@ -64,8 +64,8 @@ def run_tests() -> int:
     check("V329-04: Models ranked strictly S+ -> S -> A+ -> A -> B -> C -> D & skips flash-latest aliases",
           "tierCode: 'S+'" in b10c and "tierCode: 'D'" in b10c and "gemini-flash-latest" in b10d and "khTierBadgeHtml_" in jg)
     check("V329-05: Frontend uses khProbeBatch, non-blocking checkPcBridgeBg_ & admKhRetryBad in compiled HTML",
-          "khProbeBatch" in jkh and "admKhRetryBad" in jkh and "checkPcBridgeBg_" in jkh
-          and "khProbeBatch" in sb and "admKhRetryBad" in sb and "khTierBadgeHtml_" in sb)
+          "khProbeSpeedOrder_" in jkh and "admKhRetryBad" in jkh and "checkPcBridgeBg_" in jkh
+          and "khProbeSpeedOrder_" in sb and "admKhRetryBad" in sb and "khTierBadgeHtml_" in sb)
 
     print(f"\nALL {passed}/{passed} S16 v3.29 INSTANT-TAB, FAST-BATCH & TIER TESTS PASSED!")
     return 0

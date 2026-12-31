@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.29 — CLOUD AI KEY HUB VAULT (24/7)
+// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.30 — CLOUD AI KEY HUB VAULT (24/7)
 // MO TA: 1. Luu vinh vien dan Key (AQ. Vertex + AIza Studio + GROQ gsk_)
 //           kem Gmail vao 04_DRIVE_JSON_VAULT/S16_CLOUD_KEY_HUB_VAULT.json.
 //        2. TUYET DOI KHONG luu ra Google Sheets, KHONG bao gio tra key goc
@@ -290,6 +290,20 @@ var CloudKeyHubStoreS16 = (function () {
     });
   }
 
+
+  function disableKeysBatch(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị!' };
+    var ids = Array.isArray(params.ids) ? params.ids : [];
+    if (!ids.length) return { status: 'error', message: 'Không có key nào cần tắt!' };
+    var set = {}; ids.forEach(function (x) { set[String(x)] = true; });
+    return CoreHub.withGradeLock(CoreHub.normalizeGrade(grade || 'SANDBOX'), function () {
+      var v = readVaultRaw(), cnt = 0;
+      (v.keys || []).forEach(function (r) { if (set[r.id] && r.enabled !== false) { r.enabled = false; cnt++; } });
+      writeVaultRaw(v);
+      return { status: 'ok', disabledCount: cnt, vault: buildPublicView(v) };
+    });
+  }
+
   function deleteKey(grade, params) {
     if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị!' };
     var kid = String(params.id || '').trim();
@@ -356,7 +370,7 @@ var CloudKeyHubStoreS16 = (function () {
     DEFAULT_MODELS: DEFAULT_MODELS, DEFAULT_TASKS: DEFAULT_TASKS,
     detectKind_: detectKind_, maskKey_: maskKey_, tierMetaFor_: tierMetaFor_,
     readVaultRaw: readVaultRaw, writeVaultRaw: writeVaultRaw, buildPublicView: buildPublicView,
-    importKeys: importKeys, updateKey: updateKey, deleteKey: deleteKey,
+    importKeys: importKeys, updateKey: updateKey, disableKeysBatch: disableKeysBatch, deleteKey: deleteKey,
     saveTaskPolicy: saveTaskPolicy, toggleModelColumn: toggleModelColumn, getPoolForTask: getPoolForTask, getGeminiKeyPool: getGeminiKeyPool
   };
 })();

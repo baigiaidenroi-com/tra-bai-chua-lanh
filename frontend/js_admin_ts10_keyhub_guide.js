@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.29 — CAM NANG & XEP HANG TIER
+// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.30 — CAM NANG & XEP HANG TIER
 // MO TA: 1. Phan loai & gan huy hieu Tier tu XIN NHAT -> DOM NHAT:
 //           S+ (4 Argon, 4 Hydrogen) -> S (Helium) -> A+ (3.8/3.7 Flash)
 //           -> A (3.6/3.5/3 Flash) -> B (3.5/3.1 Lite 500/ngay)
@@ -59,19 +59,43 @@ function khBadgeHtml_(c) {
   return '<button type="button" class="pill" style="' + style + 'border:1px solid #cbd5e1;cursor:pointer;white-space:nowrap;" data-act="admKhShowDiag" data-msg="' + escapeHtml(fullTip) + '" title="' + escapeHtml(fullTip) + '">' + escapeHtml(lbl) + '</button>';
 }
 
+function khIsLimit0Key_(k) {
+  if (!k || !k.enabled || (k.alive_count || 0) > 0 || !k.probe) return false;
+  return Object.keys(k.probe).some(function (m) { return k.probe[m] && k.probe[m].status === 'LIMIT0'; });
+}
+
+function khPickPrimaryRowErr_(probe) {
+  if (!probe) return '';
+  var prio = { LIMIT0: 1, INVALID: 2, RPD: 3, QUOTA_429: 4, RPM: 5, OVERLOAD: 6, NOT_FOUND: 7, ERR: 8 };
+  var best = null, bestP = 99;
+  Object.keys(probe).forEach(function (m) {
+    var c = probe[m];
+    if (!c || !c.message || c.status === 'OK') return;
+    var p = prio[c.status] || 9;
+    if (p < bestP) { bestP = p; best = c; }
+  });
+  if (!best) return '';
+  var vi = best.status === 'LIMIT0' ? '⛔ Khóa HẠN=0 (Google khóa Free Tier Gmail này — không tự hồi)'
+    : (best.status === 'INVALID' ? '❌ Key hỏng/bị thu hồi'
+    : (best.status === 'RPD' ? '🔴 Hết ngày (tự hồi ~15h chiều mai)'
+    : (best.status === 'RPM' ? '🟡 Giới hạn phút (chờ 60s)' : '🟠 Lỗi ' + (best.code || 0))));
+  return vi + ' · ' + best.message;
+}
+
 function renderKhHealthVerdictHtml_(v) {
   var keys = (v && v.keys) || [];
-  var groqLive = 0, groqTot = 0, gemLive = 0, gemTot = 0, probedAny = false;
+  var groqLive = 0, groqTot = 0, gemLive = 0, gemTot = 0, lim0Cnt = 0, probedAny = false;
   keys.forEach(function (k) {
     if (!k.enabled) return;
     if (k.probe && Object.keys(k.probe).length) probedAny = true;
+    if (khIsLimit0Key_(k)) lim0Cnt++;
     if (k.kind === 'GROQ') { groqTot++; if ((k.alive_count || 0) > 0) groqLive++; }
     else { gemTot++; if ((k.alive_count || 0) > 0) gemLive++; }
   });
   if (!keys.length) return '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:12.5px;font-weight:800;color:#92400e;">💡 <b>CHƯA CÓ KEY NÀO:</b> Bấm sang mục <b>[⚙️ 2. THÊM / XÓA KEY]</b> dán dàn Gmail + Key 1 lần để App nhớ mãi.</div>';
-  if (!probedAny) return '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;font-size:12.5px;font-weight:800;color:#1e3a8a;">ℹ️ Đã lưu <b>' + gemTot + ' key Gemini</b> &amp; <b>' + groqTot + ' key Groq</b>. Bấm <b>[⚡ KIỂM TRA SIÊU TỐC]</b> để soi gọn toàn bảng trong ~15 giây!</div>';
+  if (!probedAny) return '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;font-size:12.5px;font-weight:800;color:#1e3a8a;">ℹ️ Đã lưu <b>' + gemTot + ' key Gemini</b> &amp; <b>' + groqTot + ' key Groq</b>. Bấm <b>[⚡ KIỂM TRA SIÊU TỐC]</b> để soi gọn toàn bảng!</div>';
   var bg = '#f0fdf4;border-color:#16a34a;color:#14532d;', title = '✅ DÀN KEY ĐANG RẤT KHỎE — SẴN SÀNG CHẠY MƯỢT!';
-  var advice = 'Đang có <b>' + gemLive + '/' + gemTot + ' key Gemini sống</b> (nhìn ảnh viết phạt &amp; OCR mờ) + <b>' + groqLive + '/' + groqTot + ' key Groq sống</b> (ép khuôn JSON &amp; giải thích). Chỉ cần giữ 3–5 key xanh là chạy dư sức!';
+  var advice = 'Đang có <b>' + gemLive + '/' + gemTot + ' key Gemini sống</b> (chấm viết phạt &amp; OCR mờ) + <b>' + groqLive + '/' + groqTot + ' key Groq sống</b> (ép khuôn JSON &amp; giải thích). Chỉ cần giữ 3–5 key xanh là chạy dư sức!';
   if (gemLive === 0 && groqLive === 0) {
     bg = '#fef2f2;border-color:#dc2626;color:#991b1b;'; title = '🚨 CHƯA CÓ KEY NÀO SẴN SÀNG CHẠY!';
     advice = 'Bấm [🔍 Soi] cạnh 1 Gmail bất kỳ để xem phản hồi gốc từ Google, hoặc bấm [🔄 SOI LẠI KEY VÀNG/LỖI] sau 60 giây.';
@@ -79,7 +103,10 @@ function renderKhHealthVerdictHtml_(v) {
     bg = '#fffbeb;border-color:#d97706;color:#92400e;'; title = '⚠️ GROQ KHỎE (' + groqLive + '/' + groqTot + '), TẠM THIẾU GEMINI NHÌN ẢNH!';
     advice = 'Phần chữ/JSON vẫn chạy mượt bằng Groq. Để chấm ảnh viết phạt &amp; OCR ảnh mờ, chờ qua 15h chiều mai hoặc thêm 1–2 Gmail mới.';
   }
-  return '<div class="neo-card" style="background:' + bg + 'font-size:12.5px;line-height:1.45;"><div style="font-weight:900;font-size:13.5px;margin-bottom:3px;">' + title + '</div><div style="font-weight:700;">' + advice + '</div></div>';
+  var limBtn = lim0Cnt > 0
+    ? '<div style="margin-top:7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span style="color:#991b1b;font-weight:800;">⛔ Phát hiện <b>' + lim0Cnt + ' Gmail</b> bị Google khóa Free Tier <b>HẠN=0</b> (chờ 1 phút hay 1 ngày cũng không hồi):</span><button type="button" class="btn btn-sm btn-red" data-act="admKhDisableLimit0">🔇 TẮT NHANH ' + lim0Cnt + ' KEY HẠN=0 (SOI NHANH GẤP ĐÔI)</button></div>'
+    : '';
+  return '<div class="neo-card" style="background:' + bg + 'font-size:12.5px;line-height:1.45;"><div style="font-weight:900;font-size:13.5px;margin-bottom:3px;">' + title + '</div><div style="font-weight:700;">' + advice + '</div>' + limBtn + '</div>';
 }
 
 function renderKhNonTechGuideHtml_(isOpen) {
