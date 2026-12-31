@@ -38,10 +38,28 @@ var ApiClient = (function () {
       throw netErr;
     } finally { clearTimeout(tid); }
   }
+  async function refreshAdminTokenOnce_(url) {
+    if (AppState._adminAuthPromise) return await AppState._adminAuthPromise;
+    AppState._adminAuthPromise = (async function () {
+      try {
+        var rAuth = await sendOnce_(url, { grade: AppState.grade || 'SANDBOX', studentId: 'T11', deviceId: AppState.deviceId, mode: 'verifyAdminLogin', password: '', requestId: requestId() }, 'verifyAdminLogin', { mode: 'verifyAdminLogin' }, 22000);
+        if (rAuth && rAuth.res && rAuth.res.authorized && rAuth.res.adminToken) {
+          AppState.adminToken = rAuth.res.adminToken;
+          try { S16Session.setItem('s16_adm_tk', AppState.adminToken); } catch (eS) {}
+          return AppState.adminToken;
+        }
+      } catch (eA) {}
+      return '';
+    })();
+    try { return await AppState._adminAuthPromise; } finally { AppState._adminAuthPromise = null; }
+  }
   async function send(payload, timeoutMs) {
     var mReq = String((payload && payload.mode) || '');
     if (AppState._loginSyncPromise && !/^(ping|init|loginFast|loginSync|verifyAdminLogin|logoutSession)$/.test(mReq)) {
       try { await AppState._loginSyncPromise; } catch (eSwr) {}
+    }
+    if (AppState._adminAuthPromise && mReq !== 'verifyAdminLogin') {
+      try { await AppState._adminAuthPromise; } catch (eAdW) {}
     }
     var url = getApiUrl();
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/(exec|dev)$/.test(url)) throw new Error('Link API ph\u1ea3i l\u00e0 Web App Google Apps Script /exec h\u1ee3p l\u1ec7.');
@@ -58,6 +76,17 @@ var ApiClient = (function () {
       await new Promise(function (rs) { setTimeout(rs, delays[attempt]); });
     }
     var res = out.res;
+    if (res && res.authRequired && mReq !== 'verifyAdminLogin' && (AppState.screen === 'admin' || AppState.studentId === 'T11')) {
+      AppState.adminToken = '';
+      try { S16Session.removeItem('s16_adm_tk'); } catch (eRm) {}
+      var newAdmTk = await refreshAdminTokenOnce_(url);
+      if (newAdmTk) {
+        body.adminToken = newAdmTk;
+        body.requestId = requestId();
+        out = await sendOnce_(url, body, mReq, payload, timeoutMs);
+        res = out.res;
+      }
+    }
     if (res.inDoubt && typeof AppUI !== 'undefined') AppUI.toast('Hệ thống đang kiểm tra lại giao dịch. Bạn chờ vài giây, không bấm lại nhé!', 9000);
     if (typeof S16FlightLog !== 'undefined') {
       var aTag = String(body.mode || '') + ':' + String(body.cmd || body.action || '') + ' (' + out.ms + 'ms)';
@@ -72,7 +101,7 @@ var ApiClient = (function () {
     if (!payload.requestId) payload.requestId = requestId();
     return send(payload, timeoutMs);
   }
-  return { get: get, post: post, requestId: requestId };
+  return { get: get, post: post, requestId: requestId, refreshAdminToken: function () { return refreshAdminTokenOnce_(getApiUrl()); } };
 })();
 async function s16BeginExam(opts) {
   var p = { mode: 'beginAssessment', assessmentMode: opts.mode || 'test', subject: opts.subj || 'vocab', unitPart: opts.unitPart,

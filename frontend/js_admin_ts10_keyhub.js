@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.35 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.36 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Chuyen tab 0ms khong lag, soi gom 3 cot/luot nhanh gap 3x,
 //        xep hang Model tu XIN NHAT (S+) -> DOM NHAT (D), co nut soi rieng
 //        cac key vang/loi trong 3 giay & dich loi Google/Groq chuan xac.
@@ -64,7 +64,7 @@ async function loadAdminKeyHub_(force) {
         }).catch(function () {});
       }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.35.');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.36.');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub: ' + String((e && e.message) || e);
@@ -102,7 +102,7 @@ function renderAdmTs10KeyHubHtml_() {
   if (AdmKeyHubState.probeProg) {
     var pp = AdmKeyHubState.probeProg, pct = Math.min(100, Math.round((pp.cur * 100) / Math.max(1, pp.total)));
     progBox = '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;">' +
-      '<div style="font-size:12px;font-weight:900;color:#1e3a8a;">⏳ Đã xong ' + pp.cur + '/' + pp.total + ': <b>' + escapeHtml(pp.label) + '</b> (chạy song song 2 luồng độc lập — 1 cột/lệnh GAS nên 0 mất dữ liệu, cột nhanh chạy trước)...</div>' +
+      '<div style="font-size:12px;font-weight:900;color:#1e3a8a;">⏳ [' + escapeHtml(pp.elapsedTxt || '00:00') + '] Đã xong ' + pp.cur + '/' + pp.total + ': <b>' + escapeHtml(pp.label) + '</b> (tự né key HẠN=0 + chia nhỏ tự thử lại nếu Google chậm)...</div>' +
       '<div style="height:10px;background:#dbeafe;border:1.5px solid #1e3a8a;border-radius:6px;overflow:hidden;margin-top:5px;"><div style="height:100%;width:' + pct + '%;background:#2563eb;"></div></div></div>';
   }
 
@@ -239,62 +239,73 @@ async function runProgressiveCloudProbe_(onlyKeyIds) {
   if ((v.groq_enabled || 0) > 0) queue.push({ id: 'GROQ', label: '⚡GROQ' });
   if ((v.gemini_enabled || 0) > 0) (v.models || []).forEach(function (m) { queue.push({ id: m.id, label: m.label }); });
   if (!queue.length) { AppUI.toast('Tất cả các key đang bị tắt!'); return; }
-  // Run fastest columns FIRST to warm bestGw in 2s, while table stays sorted strictly S+ -> D!
   queue.sort(function (a, b) { return khProbeSpeedOrder_(a.id) - khProbeSpeedOrder_(b.id); });
 
   AdmKeyHubState.busy = true; AdmKeyHubState.diagMsg = ''; AdmKeyHubState.lastErr = '';
-  var doneCnt = 0, okCols = 0, errs = [], cursor = 0, maxSavedMs = 0, inFlight = [];
+  var doneCnt = 0, okCols = 0, errs = [], cursor = 0, maxSavedMs = 0, inFlight = [], startT = Date.now(), smartGemIds = null;
+  var fmtEl = function () { var s = Math.max(0, Math.floor((Date.now() - startT) / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  var tickId = setInterval(function () { if (AdmKeyHubState.probeProg) { AdmKeyHubState.probeProg.elapsedTxt = fmtEl(); renderCurrentScreen(); } }, 2000);
 
-  async function runOneCol_(item) {
+  async function postColIds_(colId, idsOpt, timeoutMs) {
+    var pay = { mode: 'ts10Action', cmd: 'khProbeColumn', modelId: colId };
+    if (idsOpt && idsOpt.length) pay.onlyKeyIds = idsOpt;
+    return await ApiClient.post(pay, timeoutMs || 55000);
+  }
+
+  async function runOneCol_(item, useSmartFilter) {
     inFlight.push(item.label);
-    AdmKeyHubState.probeProg = { cur: doneCnt, total: queue.length, label: inFlight.join(' & ') };
+    AdmKeyHubState.probeProg = { cur: doneCnt, total: queue.length, label: inFlight.join(' & '), elapsedTxt: fmtEl() };
     renderCurrentScreen();
+    var targetIds = (onlyKeyIds && onlyKeyIds.length) ? onlyKeyIds : (useSmartFilter && item.id !== 'GROQ' && smartGemIds && smartGemIds.length ? smartGemIds : null);
     try {
-      var pay = { mode: 'ts10Action', cmd: 'khProbeColumn', modelId: item.id };
-      if (onlyKeyIds && onlyKeyIds.length) pay.onlyKeyIds = onlyKeyIds;
-      var r = await ApiClient.post(pay, 65000);
+      var r = await postColIds_(item.id, targetIds, 55000);
       if (r && r.status === 'ok' && r.vault) {
         if ((r.savedAtMs || 0) >= maxSavedMs) { maxSavedMs = r.savedAtMs || Date.now(); AdmKeyHubState.vault = r.vault; }
         AdmKeyHubState.cloudReady = true; okCols++;
-      } else {
-        errs.push(item.label + ': ' + ((r && r.message) || 'Lỗi'));
-      }
+      } else { errs.push(item.label + ': ' + ((r && r.message) || 'Lỗi')); }
     } catch (eC) {
-      errs.push(item.label + ': Quá hạn 65s (model Google đang phản hồi chậm — bấm ↻ Soi riêng cột này)');
+      var allGemIds = targetIds || ((AdmKeyHubState.vault && AdmKeyHubState.vault.keys) || []).filter(function (k) { return k.enabled && k.kind !== 'GROQ'; }).map(function (k) { return k.id; });
+      if (item.id !== 'GROQ' && allGemIds.length >= 2) {
+        try {
+          var mid = Math.ceil(allGemIds.length / 2);
+          var r1 = await postColIds_(item.id, allGemIds.slice(0, mid), 45000);
+          var r2 = await postColIds_(item.id, allGemIds.slice(mid), 45000);
+          var bestR = (r2 && r2.status === 'ok' && r2.vault) ? r2 : ((r1 && r1.status === 'ok' && r1.vault) ? r1 : null);
+          if (bestR) { AdmKeyHubState.vault = bestR.vault; AdmKeyHubState.cloudReady = true; okCols++; }
+          else errs.push(item.label + ': Google quá tải (bấm ↻ Soi riêng cột này)');
+        } catch (eSplit) { errs.push(item.label + ': Google đang bận chậm — bấm ↻ Soi riêng sau 30s'); }
+      } else { errs.push(item.label + ': Quá hạn 55s (bấm ↻ Soi riêng cột này)'); }
     } finally {
       doneCnt++;
       inFlight = inFlight.filter(function (x) { return x !== item.label; });
       if (errs.length) AdmKeyHubState.diagMsg = errs.slice(-2).join(' | ');
-      AdmKeyHubState.probeProg = { cur: doneCnt, total: queue.length, label: inFlight.join(' & ') || item.label };
+      AdmKeyHubState.probeProg = { cur: doneCnt, total: queue.length, label: inFlight.join(' & ') || item.label, elapsedTxt: fmtEl() };
       renderCurrentScreen();
     }
   }
 
   try {
-    // Warm step 1: run GROQ + first fast Gemini column in parallel (disjoint key pools) so ALL Gemini keys learn bestGw immediately!
     var warmTasks = [];
-    if (cursor < queue.length && queue[cursor].id === 'GROQ') warmTasks.push(runOneCol_(queue[cursor++]));
-    if (cursor < queue.length) warmTasks.push(runOneCol_(queue[cursor++]));
+    if (cursor < queue.length && queue[cursor].id === 'GROQ') warmTasks.push(runOneCol_(queue[cursor++], false));
+    if (cursor < queue.length) warmTasks.push(runOneCol_(queue[cursor++], false));
     if (warmTasks.length) await Promise.all(warmTasks);
-    // Run remaining columns with 2 concurrent independent GAS calls (1 col = 1 call -> 0 cascading timeouts!)
-    async function worker_() {
-      while (cursor < queue.length) {
-        var nextItem = queue[cursor++];
-        await runOneCol_(nextItem);
-      }
+    if (!onlyKeyIds && AdmKeyHubState.vault && Array.isArray(AdmKeyHubState.vault.keys)) {
+      var aliveGem = AdmKeyHubState.vault.keys.filter(function (k) {
+        if (!k.enabled || k.kind === 'GROQ') return false;
+        var pr = k.probe || {}, ks = Object.keys(pr);
+        return !ks.length || !ks.every(function (m) { return pr[m] && (pr[m].status === 'LIMIT0' || pr[m].status === 'INVALID'); });
+      }).map(function (k) { return k.id; });
+      if (aliveGem.length) smartGemIds = aliveGem;
     }
-    var workers = [worker_()];
-    if (cursor < queue.length) workers.push(worker_());
-    await Promise.all(workers);
-    // Final fresh snapshot from Drive so all concurrent columns are 100% synced in UI
+    while (cursor < queue.length) { await runOneCol_(queue[cursor++], true); }
     try {
       var fin = await ApiClient.get('ts10Action', { cmd: 'getKeyHubState' }, 15000);
       if (fin && fin.status === 'ok' && fin.vault) AdmKeyHubState.vault = fin.vault;
     } catch (eFin) {}
-    if (okCols === queue.length) AppUI.toast('✅ Kiểm tra siêu tốc hoàn tất trọn vẹn ' + okCols + '/' + queue.length + ' cột!');
-    else if (okCols > 0) AppUI.toast('⚠️ Đã xong ' + okCols + '/' + queue.length + ' cột (cột quá chậm không làm mất cột khác — bấm ↻ Soi riêng nếu cần).');
+    if (okCols === queue.length) AppUI.toast('✅ Kiểm tra xong trọn vẹn ' + okCols + '/' + queue.length + ' cột (' + fmtEl() + ')!');
+    else if (okCols > 0) AppUI.toast('⚠️ Đã xong ' + okCols + '/' + queue.length + ' cột (' + fmtEl() + ') — bấm ↻ Soi riêng cột chậm nếu cần.');
     else { AdmKeyHubState.lastErr = 'Lỗi kiểm tra: ' + errs.slice(0, 2).join(' | '); AppUI.toast('❌ Lỗi kiểm tra! Xem hộp đỏ.'); }
-  } finally { AdmKeyHubState.busy = false; AdmKeyHubState.probeProg = null; renderCurrentScreen(); }
+  } finally { clearInterval(tickId); AdmKeyHubState.busy = false; AdmKeyHubState.probeProg = null; renderCurrentScreen(); }
 }
 
 async function handleAdminKeyHubClick_(act, el) {

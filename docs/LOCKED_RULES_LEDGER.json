@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.35 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.36 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.35\""
+            "\"clientVersion\": \"v3.36\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.35'"
+            "clientVersion: 'v3.36'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.35'"
+            "CLIENT_VERSION: 'v3.36'"
           ]
         },
         {
@@ -1696,6 +1696,65 @@
           "file": "scripts/qa_auditor_s16.py",
           "contains": [
             "GATE 2B BE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-047",
+      "category": "UX_AUTH_PROBE_CMD_V336",
+      "title": "Khoa thu muc _00_DROP_ZIP_HERE len top #1, tu gia han token Admin 0 loi 'Can dang nhap quan tri' / 0 hieu nham mat key, soi Key Hub ne HAN=0 + tu chia doi retry + dong ho giay, va 4_TEST_NGAM_A_Z giu cua so CMD + dong ho tien do song",
+      "added_in": "v3.36",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "scripts/auto_deployer.py",
+          "contains": [
+            "DROP_DIR = ROOT / \"_00_DROP_ZIP_HERE\"",
+            "LEGACY_DROP_DIR = ROOT / \"DROP_ZIP_HERE\""
+          ]
+        },
+        {
+          "file": "frontend/js_api_secure.js",
+          "contains": [
+            "function refreshAdminTokenOnce_(",
+            "AppState._adminAuthPromise"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_suite.js",
+          "contains": [
+            "loadAdminKeyHub_(force)"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub_guide.js",
+          "contains": [
+            "KhTopLedState.bootLoading",
+            "ĐANG KẾT NỐI CLOUD DRIVE NẠP DÀN KEY"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub.js",
+          "contains": [
+            "smartGemIds",
+            "allGemIds.slice(0, mid)",
+            "elapsedTxt"
+          ]
+        },
+        {
+          "file": "4_TEST_NGAM_A_Z.bat",
+          "contains": [
+            "choice /c OPX /n /m",
+            "LATEST_AI_FIX_PROMPT.txt"
+          ]
+        },
+        {
+          "file": "robot_auto_silent.cjs",
+          "contains": [
+            "function fmtClock()",
+            "function findOcrPython(",
+            "LATEST_AI_FIX_PROMPT.txt"
           ]
         }
       ]

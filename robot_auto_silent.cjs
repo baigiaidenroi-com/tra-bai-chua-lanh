@@ -35,58 +35,89 @@ function findPython() {
   }
   return null;
 }
+function fmtClock() {
+  const s = Math.max(0, Math.floor((Date.now() - START_MS) / 1000));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+function findOcrPython(fallbackPy) {
+  const venvPy = path.join(ROOT, 'ocr_studio', '.venv', 'Scripts', 'python.exe');
+  if (fs.existsSync(venvPy)) return { cmd: venvPy, args: [] };
+  return fallbackPy;
+}
 function logT(tag, msg) {
   const clr = tag === 'FAIL' ? '\x1b[31m' : (tag === 'PASS' ? '\x1b[32m' : (tag === 'WARN' ? '\x1b[33m' : '\x1b[36m'));
-  console.log(`${clr}[${tag}] ${msg}\x1b[0m`);
+  console.log(`${clr}[${fmtClock()}][${tag}] ${msg}\x1b[0m`);
 }
 
-function runCmdCheck(name, cmd, args, extraEnv) {
-  const t0 = Date.now();
-  const r = cp.spawnSync(cmd, args, {
-    cwd: ROOT, encoding: 'utf8', windowsHide: true,
-    env: Object.assign({}, process.env, { PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' }, extraEnv || {})
+function runCmdCheck(name, cmd, args, extraEnv, stepTag) {
+  return new Promise(resolve => {
+    const t0 = Date.now(), label = stepTag ? `[${stepTag}] ${name}` : name;
+    let out = '', timedOut = false;
+    const child = cp.spawn(cmd, args, {
+      cwd: ROOT, windowsHide: true,
+      env: Object.assign({}, process.env, { PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' }, extraEnv || {})
+    });
+    const tick = setInterval(() => {
+      const sec = Math.floor((Date.now() - t0) / 1000);
+      process.stdout.write(`\r  [${fmtClock()}] Dang chay ${label}... (${sec}s)   `);
+    }, 1000);
+    const guard = setTimeout(() => {
+      timedOut = true;
+      try { child.kill('SIGKILL'); } catch (_) {}
+    }, 90000);
+    child.stdout.on('data', d => { out += String(d); });
+    child.stderr.on('data', d => { out += String(d); });
+    child.on('error', err => {
+      clearInterval(tick); clearTimeout(guard);
+      process.stdout.write('\r' + ' '.repeat(90) + '\r');
+      logT('FAIL', `[TANG 0] ${label} (${Date.now() - t0}ms) -> ${err.message}`);
+      resolve({ tier: 'T0', name, status: 'FAIL', ms: Date.now() - t0, detail: String(err.message || err) });
+    });
+    child.on('close', code => {
+      clearInterval(tick); clearTimeout(guard);
+      process.stdout.write('\r' + ' '.repeat(90) + '\r');
+      const ms = Date.now() - t0;
+      const tail = out.trim().split(/\r?\n/).slice(-8).join(' | ').slice(0, 320);
+      const ok = !timedOut && code === 0;
+      logT(ok ? 'PASS' : 'FAIL', `[TANG 0] ${label} (${(ms / 1000).toFixed(1)}s)`);
+      resolve({ tier: 'T0', name, status: ok ? 'PASS' : 'FAIL', ms, detail: timedOut ? 'Qua han 90s (tu ngat chong treo)' : (tail || (ok ? 'OK' : `RC=${code}`)) });
+    });
   });
-  const ms = Date.now() - t0;
-  const out = ((r.stdout || '') + '\n' + (r.stderr || '')).trim();
-  const tail = out.split(/\r?\n/).slice(-8).join(' | ').slice(0, 320);
-  const ok = r.status === 0;
-  logT(ok ? 'PASS' : 'FAIL', `[TANG 0] ${name} (${ms}ms)`);
-  return { tier: 'T0', name, status: ok ? 'PASS' : 'FAIL', ms, detail: tail || (ok ? 'OK' : `RC=${r.status}`) };
 }
 
-function runTier0Local() {
+async function runTier0Local() {
   const results = [];
   if (MODE === 'UI_ONLY') return results;
-  logT('INFO', '=== TANG 0: KIEM DINH LOCAL (QA 9 CONG + R2 + SYNTAX + KHO TS10) ===');
-  const py = findPython();
+  logT('INFO', '=== TANG 0: KIEM DINH LOCAL (~25-45s | QA 10 Cong + Rule Lock + Py Suites + OCR + Node) ===');
+  const py = findPython(), ocrPy = findOcrPython(py), jobs = [];
   if (py) {
-    results.push(runCmdCheck('Build HTML & BUILD_MANIFEST', py.cmd, [...py.args, 'scripts/build_s16_html.py']));
+    jobs.push(['Build HTML & BUILD_MANIFEST', py.cmd, [...py.args, 'scripts/build_s16_html.py']]);
     if (fs.existsSync(path.join(ROOT, 'assets', 'mai.webp'))) {
-      results.push(runCmdCheck('Khoa SHA-256 & Dong bo GAS (check_package)', py.cmd, [...py.args, 'scripts/check_package.py']));
-      results.push(runCmdCheck('10-Gate QA Auditor (Full 10 Cong)', py.cmd, [...py.args, 'scripts/qa_auditor_s16.py']));
+      jobs.push(['Khoa SHA-256 & Dong bo GAS (check_package)', py.cmd, [...py.args, 'scripts/check_package.py']]);
+      jobs.push(['10-Gate QA Auditor (Full 10 Cong)', py.cmd, [...py.args, 'scripts/qa_auditor_s16.py']]);
     } else {
       results.push({ tier: 'T0', name: 'check_package / 149 WebP', status: 'WARN', ms: 0, detail: 'Khong thay thu muc assets/ cuc bo (bo qua kiem tra anh dia).' });
     }
     if (fs.existsSync(path.join(ROOT, 'scripts', 'rule_lock_guard.py'))) {
-      results.push(runCmdCheck('Gate 10 Permanent Rule Lock', py.cmd, [...py.args, 'scripts/rule_lock_guard.py']));
+      jobs.push(['Gate 10 Permanent Rule Lock', py.cmd, [...py.args, 'scripts/rule_lock_guard.py']]);
     }
     const pyTests = fs.existsSync(path.join(ROOT, 'tests'))
       ? fs.readdirSync(path.join(ROOT, 'tests')).filter(f => /^test_.*\.py$/i.test(f)).sort()
       : [];
-    for (const pt of pyTests) {
-      results.push(runCmdCheck(`Py Suite (${pt})`, py.cmd, [...py.args, path.join('tests', pt)]));
-    }
+    for (const pt of pyTests) jobs.push([`Py Suite (${pt})`, ocrPy.cmd, [...ocrPy.args, path.join('tests', pt)]]);
     if (fs.existsSync(path.join(ROOT, 'ocr_studio', 'main.py'))) {
-      results.push(runCmdCheck('OCR 5-Stage Benchmark (5 mau kho)', py.cmd, [...py.args, 'ocr_studio/main.py', '--benchmark']));
+      jobs.push(['OCR 5-Stage Benchmark (5 mau kho)', ocrPy.cmd, [...ocrPy.args, 'ocr_studio/main.py', '--benchmark']]);
     }
   } else {
     results.push({ tier: 'T0', name: 'Python 3 Local Checks', status: 'WARN', ms: 0, detail: 'May chua cai Python 3 — bo qua script .py.' });
   }
-  results.push(runCmdCheck('Node Syntax Check (check_syntax.cjs)', process.execPath, ['scripts/check_syntax.cjs']));
+  jobs.push(['Node Syntax Check (check_syntax.cjs)', process.execPath, ['scripts/check_syntax.cjs']]);
   for (const tf of ['tests/security_runtime.cjs', 'tests/integration_runtime.cjs', 'tests/interactions_runtime.cjs', 'tests/deployment_runtime.cjs']) {
-    if (fs.existsSync(path.join(ROOT, tf))) {
-      results.push(runCmdCheck(`Node Runtime Test (${tf})`, process.execPath, [tf]));
-    }
+    if (fs.existsSync(path.join(ROOT, tf))) jobs.push([`Node Runtime Test (${tf})`, process.execPath, [tf]]);
+  }
+  for (let ji = 0; ji < jobs.length; ji++) {
+    const [jn, jc, ja] = jobs[ji];
+    results.push(await runCmdCheck(jn, jc, ja, null, `${ji + 1}/${jobs.length}`));
   }
   // Kiem dinh 11 tep JSON Kho TS10 + evidence_quote nguyen van
   const t0 = Date.now();
@@ -135,7 +166,7 @@ async function postGas(apiUrl, body) {
 async function runTier1Api() {
   const results = [];
   if (MODE === 'UI_ONLY') return results;
-  logT('INFO', '=== TANG 1: KIEM DINH API BIEN V9.0 TREN SANDBOX (0 MB CHROME RAM) ===');
+  logT('INFO', '=== TANG 1: KIEM DINH API BIEN V9.0 TREN SANDBOX (~30-50s · 0 MB CHROME RAM) ===');
   let apiUrl = '';
   try {
     const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'build-config.json'), 'utf8'));
@@ -152,7 +183,7 @@ async function runTier1Api() {
 
 function runTier2SilentUi() {
   if (MODE === 'QUICK01') return { skipped: true, summary: null, results: [] };
-  logT('INFO', `=== TANG 2: FULL UI E2E HEADLESS NGAM (${GROUPS} · 1 CHROMIUM · ~280MB RAM) ===`);
+  logT('INFO', `=== TANG 2: FULL UI E2E HEADLESS NGAM (~2-3 phut · ${GROUPS} · 1 CHROMIUM · ~280MB RAM) ===`);
   const uiDir = path.join(RUN_DIR, 'ui_headless');
   fs.mkdirSync(uiDir, { recursive: true });
   const r = cp.spawnSync(process.execPath, [path.join(ROOT, 'robot_pov_s16.cjs')], {
@@ -254,6 +285,7 @@ function writeMasterReport(t0, t1, t2Obj) {
   fs.writeFileSync(jsonPath, JSON.stringify({ stamp: STAMP, mode: MODE, durationSec: durSec, passC, warnC, failC, htmlPath, txtPath, results: all }, null, 2), 'utf8');
   fs.writeFileSync(txtPath, aiPrompt, 'utf8');
   fs.writeFileSync(path.join(REPORT_ROOT, 'LATEST_AUTO_SILENT_REPORT.txt'), htmlPath, 'utf8');
+  fs.writeFileSync(path.join(REPORT_ROOT, 'LATEST_AI_FIX_PROMPT.txt'), txtPath, 'utf8');
 
   console.log('\n========================================================================');
   console.log(`  TONG KET AUTO-TEST NGAM S16 V9.0 [${MODE}] (${durSec}s)`);
@@ -265,7 +297,7 @@ function writeMasterReport(t0, t1, t2Obj) {
 }
 
 async function main() {
-  const t0 = runTier0Local();
+  const t0 = await runTier0Local();
   const t1 = await runTier1Api();
   const t2 = runTier2SilentUi();
   const failC = writeMasterReport(t0, t1, t2);

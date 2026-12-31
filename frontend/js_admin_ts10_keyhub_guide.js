@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.35 — TOP BAR LED, TIER BEST & CAM NANG
+// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.36 — TOP BAR LED, TIER BEST & CAM NANG
 // MO TA: 1. Dan den chip LED LIVE tren Top Bar Admin (nhap nhay that khi AI chay).
 //        2. Chu thich day du moi ky hieu (Ban 503, HAN=0, Nghi 1p, Het ngay, Ko mo...).
 //        3. Bang tu van "Tier nao xai viec gi la BEST" thong minh, gon mat.
@@ -200,14 +200,16 @@ window.s16KhLedPulseEnd = function (ok, res, ms) {
 };
 
 function ensureKeyHubLedLoaded_() {
-  if (KhTopLedState.bootFetched || (typeof AdmKeyHubState !== 'undefined' && AdmKeyHubState.vault)) return;
-  KhTopLedState.bootFetched = true;
-  ApiClient.get('ts10Action', { cmd: 'getKeyHubState' }, 15000).then(function (r) {
+  if (KhTopLedState.bootFetched || KhTopLedState.bootLoading || (typeof AdmKeyHubState !== 'undefined' && AdmKeyHubState.vault)) return;
+  KhTopLedState.bootLoading = true;
+  ApiClient.get('ts10Action', { cmd: 'getKeyHubState' }, 20000).then(function (r) {
     if (r && r.status === 'ok' && r.vault && typeof AdmKeyHubState !== 'undefined') {
-      AdmKeyHubState.vault = r.vault; AdmKeyHubState.cloudReady = true;
+      KhTopLedState.bootFetched = true;
+      AdmKeyHubState.vault = r.vault; AdmKeyHubState.cloudReady = true; AdmKeyHubState.lastErr = '';
       updateTopKeyLedBarDom_();
+      if (AppState.screen === 'admin' && AdminState.tab === 'ts10' && typeof AdmTs10State !== 'undefined' && AdmTs10State.subTab === 'keyhub') renderCurrentScreen();
     }
-  }).catch(function () {});
+  }).catch(function () {}).finally(function () { KhTopLedState.bootLoading = false; });
 }
 
 function renderKhSymbolLegendBarHtml_() {
@@ -255,6 +257,9 @@ function renderKhHealthVerdictHtml_(v) {
     if (k.kind === 'GROQ') { groqTot++; if ((k.alive_count || 0) > 0) groqLive++; }
     else { gemTot++; if ((k.alive_count || 0) > 0) gemLive++; }
   });
+  if (typeof AdmKeyHubState !== 'undefined' && !AdmKeyHubState.cloudReady) {
+    return '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;font-size:12.5px;font-weight:800;color:#1e3a8a;">⏳ <b>ĐANG KẾT NỐI CLOUD DRIVE NẠP DÀN KEY ĐÃ LƯU...</b> (Các key của thầy vẫn an toàn 100% trên Drive — chờ 2–4 giây hoặc bấm <b>[🔄 TẢI LẠI]</b> nếu mạng chậm).</div>';
+  }
   if (!keys.length) return '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:12.5px;font-weight:800;color:#92400e;">💡 <b>CHƯA CÓ KEY NÀO:</b> Bấm sang mục <b>[⚙️ 2. THÊM / XÓA KEY]</b> dán dàn Gmail + Key 1 lần để App nhớ mãi.</div>';
   if (!probedAny) return '<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;font-size:12.5px;font-weight:800;color:#1e3a8a;">ℹ️ Đã lưu <b>' + gemTot + ' key Gemini</b> &amp; <b>' + groqTot + ' key Groq</b>. Bấm <b>[⚡ KIỂM TRA SIÊU TỐC]</b> để soi toàn bảng!</div>';
   var bg = '#f0fdf4;border-color:#16a34a;color:#14532d;', title = '✅ DÀN KEY ĐANG RẤT KHỎE — SẴN SÀNG CHẠY MƯỢT!';

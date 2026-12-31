@@ -75,6 +75,7 @@ async function loadAdminTabData(force) {
       if (typeof loadBetaAndCheckpoints_ === 'function') tasks.push(loadBetaAndCheckpoints_(force));
     }
     if (AdminState.tab === 'ts10' && typeof loadAdminTs10Data_ === 'function') tasks.push(loadAdminTs10Data_(force));
+    if (AdminState.tab === 'ts10' && typeof AdmTs10State !== 'undefined' && AdmTs10State.subTab === 'keyhub' && typeof loadAdminKeyHub_ === 'function') tasks.push(loadAdminKeyHub_(force));
     if (AdminState.tab === 'deploy') {
       if (typeof loadMigrationState_ === 'function') tasks.push(loadMigrationState_(force));
       if (typeof loadBetaAndCheckpoints_ === 'function') tasks.push(loadBetaAndCheckpoints_(force));

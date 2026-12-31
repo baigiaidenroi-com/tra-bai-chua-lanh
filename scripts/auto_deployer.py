@@ -35,7 +35,8 @@ import deployer_remote
 
 UTF8_ENV = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
 ROOT = SCRIPTS_DIR.parent
-DROP_DIR = ROOT / "DROP_ZIP_HERE"
+DROP_DIR = ROOT / "_00_DROP_ZIP_HERE"
+LEGACY_DROP_DIR = ROOT / "DROP_ZIP_HERE"
 BACKUP_DIR = ROOT / "BACKUPS"
 ARCHIVE_DIR = ROOT / "ARCHIVE_ZIPS"
 LOG_FILE = ROOT / "DEPLOY_LOG.txt"
@@ -46,7 +47,7 @@ KNOWN_ROOT_DIRS = cleanroom.KNOWN_ROOT_DIRS
 BACKUP_SKIP_DIRS = {
     ".git", "node_modules", ".pov_chrome_profile", ".pov_chrome_profile_t2",
     ".pov_engine", "_BAO_CAO_ROBOT_POV", "BACKUPS", "ARCHIVE_ZIPS",
-    "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
+    "_00_DROP_ZIP_HERE", "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
     ".s16_clasp_stage", "dist", ".venv", "benchmark_samples_auto",
     "assets", "GS_CAN_EDIT"
 }
@@ -79,9 +80,19 @@ def log_line(msg):
 def ensure_dirs():
     for d in (DROP_DIR, BACKUP_DIR, ARCHIVE_DIR):
         d.mkdir(parents=True, exist_ok=True)
+    # Tu dong di chuyen ZIP tu thu muc cu DROP_ZIP_HERE -> _00_DROP_ZIP_HERE (day len top #1) & don thu muc cu neu trong!
+    if LEGACY_DROP_DIR.is_dir():
+        for old_z in list(LEGACY_DROP_DIR.glob("*.zip")):
+            try:
+                shutil.move(str(old_z), str(DROP_DIR / old_z.name))
+            except Exception:
+                pass
+        rem = [x for x in LEGACY_DROP_DIR.iterdir() if x.name != "_THA_FILE_ZIP_VAO_DAY.txt"]
+        if not rem:
+            shutil.rmtree(LEGACY_DROP_DIR, ignore_errors=True)
     note = DROP_DIR / "_THA_FILE_ZIP_VAO_DAY.txt"
     if not note.exists():
-        note.write_text("Tha file .ZIP tai tu AI vao thu muc nay roi bam dup 2_CAP_NHAT_1_CLICK.bat.\n", encoding="utf-8")
+        note.write_text("Tha file .ZIP tai tu AI vao thu muc nay (_00_DROP_ZIP_HERE - nam tren cung) roi bam dup 2_CAP_NHAT_1_CLICK.bat.\n", encoding="utf-8")
 
 
 def read_text_safe(p):
@@ -189,7 +200,7 @@ def cmd_deploy(dry_run=False, overwrite_config=False, force_gas=False):
     print("=" * 72)
     print("  2. CAP NHAT 1-CLICK S16 V3.2 - CLEAN-ROOM SIEU TOC (GIT + GAS SONG SONG)")
     print("=" * 72)
-    zips = sorted(DROP_DIR.glob("*.zip"), key=lambda x: x.stat().st_mtime)
+    zips = sorted(list(DROP_DIR.glob("*.zip")) + (list(LEGACY_DROP_DIR.glob("*.zip")) if LEGACY_DROP_DIR.is_dir() else []), key=lambda x: x.stat().st_mtime)
     ts_str = ts_now()
     mode_lbl = ", ".join(z.name for z in zips) if zips else "FULL-SYNC-CODE-HIEN-TAI"
     log_line(f"=== BAT DAU 1-CLICK UPDATE ALL ({mode_lbl}) ===")
@@ -217,13 +228,13 @@ def cmd_deploy(dry_run=False, overwrite_config=False, force_gas=False):
     else:
         force_gas = True
         synced = sync_backend_to_gs_can_edit()
-        log_line(f"[2-3/7 FULL SYNC] DROP_ZIP_HERE trong -> Dong bo FULL ma hien tai (sync {synced} GS).")
+        log_line(f"[2-3/7 FULL SYNC] _00_DROP_ZIP_HERE trong -> Dong bo FULL ma hien tai (sync {synced} GS).")
 
     if not run_build_and_qa():
         log_line("[TU DONG QUAY LUI] QA/Build that bai -> Khoi phuc lai tu backup an toan!")
         restore_from_zip(bk_path)
         subprocess.run([sys.executable, str(ROOT / "scripts" / "build_s16_html.py")], cwd=str(ROOT), env=UTF8_ENV, capture_output=True)
-        log_line("[DUNG AN TOAN] Khong day gi len GitHub/GAS. Giu nguyen ZIP trong DROP_ZIP_HERE.")
+        log_line("[DUNG AN TOAN] Khong day gi len GitHub/GAS. Giu nguyen ZIP trong _00_DROP_ZIP_HERE.")
         return 1
 
     if dry_run:

@@ -144,9 +144,9 @@ def run_wizard(edit_mode=False, auto_only=False):
     clasp_exe = find_win_cmd("clasp")
     clasprc = Path.home() / ".clasprc.json"
 
-    for d in ("DROP_ZIP_HERE", "BACKUPS", "ARCHIVE_ZIPS"):
+    for d in ("_00__00_DROP_ZIP_HERE", "BACKUPS", "ARCHIVE_ZIPS"):
         (ROOT / d).mkdir(parents=True, exist_ok=True)
-    drop_note = ROOT / "DROP_ZIP_HERE" / "_THA_FILE_ZIP_VAO_DAY.txt"
+    drop_note = ROOT / "_00__00_DROP_ZIP_HERE" / "_THA_FILE_ZIP_VAO_DAY.txt"
     if not drop_note.exists():
         drop_note.write_text("Tha file .ZIP tai tu AI vao thu muc nay roi bam dup 2_CAP_NHAT_1_CLICK.bat.\n", encoding="utf-8")
 
@@ -197,8 +197,8 @@ def run_wizard(edit_mode=False, auto_only=False):
     ready_gas = bool(clasp_exe and clasprc.exists() and len(cfg.get("gas_script_id", "")) >= 20)
     print("\n" + "-" * 72)
     print(f"  TRANG THAI SAN SANG: GitHub/Vercel={'OK' if ready_git else 'CAN TOKEN'} | Apps Script={'OK' if ready_gas else 'CAN NODE/CLASP LOGIN'}")
-    print("  => TU GIO CHI CAN THA FILE .ZIP VAO DROP_ZIP_HERE\\ VA BAM DUP 2_CAP_NHAT_1_CLICK.bat!")
-    print("  => (Neu DROP_ZIP_HERE trong, bam 2_CAP_NHAT_1_CLICK.bat se tu dong day FULL code hien tai len ca Git + Apps Script!)")
+    print("  => TU GIO CHI CAN THA FILE .ZIP VAO _00_DROP_ZIP_HERE\\ VA BAM DUP 2_CAP_NHAT_1_CLICK.bat!")
+    print("  => (Neu _00_DROP_ZIP_HERE trong, bam 2_CAP_NHAT_1_CLICK.bat se tu dong day FULL code hien tai len ca Git + Apps Script!)")
     print("-" * 72)
     return 0
 

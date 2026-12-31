@@ -634,6 +634,7 @@
   "tests/test_v333_diff_superprompt_drive.py",
   "tests/test_v334_adversarial_audit.py",
   "tests/test_v335_deep_audit_r2.py",
+  "tests/test_v336_ux_auth_probe_fixes.py",
   "tests/uploader_runtime.py",
   "vercel.json",
   "version.json"

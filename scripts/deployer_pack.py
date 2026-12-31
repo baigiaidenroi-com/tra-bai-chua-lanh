@@ -33,7 +33,7 @@ LOG_FILE = ROOT / "DEPLOY_LOG.txt"
 PACK_EXCLUDE_DIRS = {
     ".git", "node_modules", ".pov_chrome_profile", ".pov_chrome_profile_t2",
     ".pov_engine", "_BAO_CAO_ROBOT_POV", "BACKUPS", "ARCHIVE_ZIPS",
-    "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
+    "_00_DROP_ZIP_HERE", "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
     ".s16_clasp_stage", "GS_CAN_EDIT", "dist", ".venv", "benchmark_samples_auto"
 }
 PACK_EXCLUDE_FILES = {
@@ -111,7 +111,7 @@ def copy_clipboard_windows(text, prompt_file):
 
 
 def read_version_info():
-    ver, bld = "v3.35", "BLD-S16"
+    ver, bld = "v3.36", "BLD-S16"
     vp = ROOT / "version.json"
     if vp.exists():
         try:
@@ -174,7 +174,7 @@ def build_super_prompt(ver, zip_name, zip_kb, total_files, asset_cnt):
         "- Quy ước phiên bản bắt buộc: bắt đầu từ v1.00; cập nhật nhỏ/vá lỗi tăng phần lẻ (v1.01, v1.02...), CHỈ tăng số lớn (v2.00, v3.00...) khi có Big Update.\n"
         "- Mọi tệp backend/*.gs, frontend/*.js/.css, scripts/*.py bắt buộc <= 420 dòng.\n"
         "- Khóa quy tắc mới vào docs/LOCKED_RULES_LEDGER.json rồi chạy scripts/check_all.py (10 Cổng + Rule Lock Guard) + test_s16_r2_audit_fixes đạt 0 LỖI.\n"
-        "- Xuất đúng 1 tệp .ZIP chuẩn (cấu trúc gốc backend/..., frontend/..., scripts/...) để tôi thả vào DROP_ZIP_HERE\\ rồi bấm đúp 2_CAP_NHAT_1_CLICK.bat tự động cập nhật cả GitHub [staging] lẫn Google Apps Script.\n\n"
+        "- Xuất đúng 1 tệp .ZIP chuẩn (cấu trúc gốc backend/..., frontend/..., scripts/...) để tôi thả vào _00_DROP_ZIP_HERE\\ rồi bấm đúp 2_CAP_NHAT_1_CLICK.bat tự động cập nhật cả GitHub [staging] lẫn Google Apps Script.\n\n"
         "YÊU CẦU PHIÊN MỚI CỦA TÔI:\n"
         "=> [GÕ YÊU CẦU TIẾP THEO CỦA THẦY VÀO ĐÂY]\n"
     )
