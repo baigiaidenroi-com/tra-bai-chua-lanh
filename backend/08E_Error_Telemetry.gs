@@ -18,7 +18,10 @@ var ErrorTelemetryS16 = (function () {
     { id: 'FIX_20261226_HAILOC', fpPattern: 'HAILOC_EMPTY_OR_EXPIRED', matchRx: /(startTetHaiLoc|submitTetHaiLoc|Lượt Hái Lộc đã hết hạn|s16TetAns)/i, fixedInVersion: 'V16.15.2-PURE', fixedAt: '26/12/2026 00:00', summary: 'Vá Hái Lộc tái dùng phiên ACTIVE & chặn nộp đáp án rỗng' },
     { id: 'FIX_20261226_LEGACY_CHEST', fpPattern: 'LEGACY_SPINCHEST_MBOX', matchRx: /(spinChest|buyMysteryBox|MYSTERY_BOX|openChestWithAnim_)/i, fixedInVersion: 'V16.15.2-PURE', fixedAt: '26/12/2026 00:00', summary: 'Xóa nhánh Rương cũ, hợp nhất 3 Rương · 1 Chìa' },
     { id: 'FIX_20261229_TS10_NULL_TOPIC', fpPattern: 'TS10_NULL_TOPIC', matchRx: /(reading 'topic'|renderTs10ResultHtml_)/i, fixedInVersion: 'v2.06', fixedAt: '29/12/2026 23:30', summary: 'Reset Ts10State.view=hub trước khi xóa session và thêm null-guard ở renderTs10ResultHtml_' },
-    { id: 'FIX_20261229_READ_LOCK', fpPattern: 'KHO_DANG_BAN_READ', matchRx: /(Kho đang bận.*getPvpState|Kho đang bận.*heartbeat)/i, fixedInVersion: 'v2.06', fixedAt: '29/12/2026 23:30', summary: 'Gỡ ScriptLock khỏi đường đọc thuần trong 00C_Audit_Gateway.gs' }
+    { id: 'FIX_20261229_READ_LOCK', fpPattern: 'KHO_DANG_BAN_READ', matchRx: /(Kho đang bận.*getPvpState|Kho đang bận.*heartbeat)/i, fixedInVersion: 'v2.06', fixedAt: '29/12/2026 23:30', summary: 'Gỡ ScriptLock khỏi đường đọc thuần trong 00C_Audit_Gateway.gs' },
+    { id: 'FIX_20261231_VERCEL_LIVE', fpPattern: 'VERCEL_FEEDBACK_NOISE', matchRx: /vercel\.live\/_next-live\/feedback/i, fixedInVersion: 'v3.33', fixedAt: '31/12/2026 09:00', summary: 'Lọc bỏ script preview của Vercel khỏi RES_ERR' },
+    { id: 'FIX_20261231_LEGACY_KH', fpPattern: 'LEGACY_KH_CMDS', matchRx: /Không hỗ trợ ts10Action:\s*(khProbeLive|khImport)\b/i, fixedInVersion: 'v3.23', fixedAt: '30/12/2026 21:30', summary: 'Chuẩn hóa lệnh Cloud Key Hub sang khImportKeys và khProbeColumn' },
+    { id: 'FIX_20261231_EXPIRED_PULSE', fpPattern: 'EXPIRED_PULSE_STOP', matchRx: /(livePulse:.*Phiên đăng nhập hết hạn|heartbeat:.*Phiên học sinh hết hạn)/i, fixedInVersion: 'v3.33', fixedAt: '31/12/2026 09:00', summary: 'Tự dừng HeartbeatMgr & LivePulseMgr khi phiên hết hạn' }
   ];
 
   function parseVnDateMs_(s) {

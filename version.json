@@ -1,9 +1,9 @@
 {
   "project": "TRA_BAI_CHUA_LANH_S16",
-  "clientVersion": "v3.32",
-  "buildId": "BLD-20261231-S16-v3.32",
+  "clientVersion": "v3.35",
+  "buildId": "BLD-20261231-S16-v3.35",
   "auditProtocol": 2,
-  "updatedAtVN": "2026-12-31 08:20:00 +07:00",
+  "updatedAtVN": "2026-12-31 09:42:00 +07:00",
   "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
   "policies": {
     "T11_passwordless": true,
@@ -68,7 +68,10 @@
     "v329_instant_tab74_75_fast_3col_batch_probe_tier_splus_to_d_and_metadata_limit0": true,
     "v330_isolated_2worker_probe_fast_first_limit0_priority_and_1click_disable": true,
     "v331_cleanroom_mirror_diff_write_ts10_smart_merge_and_parallel_git_gas": true,
-    "v332_top_bar_live_led_chips_tier_best_advisory_and_strict_cleanroom": true
+    "v332_top_bar_live_led_chips_tier_best_advisory_and_strict_cleanroom": true,
+    "v333_side_by_side_diff_super_prompt_drive_live_overrides_and_full_e2e_g10": true,
+    "v334_adversarial_audit_12_fixes_health_sorted_pool_impersonate_safe_and_full_diff": true,
+    "v335_adversarial_r2_pvps16_events_drycompare_batch_5gate_preview_and_gate2b": true
   },
   "versionPolicy": {
     "format": "vMAJOR.MINOR (2 chu so phan nho)",

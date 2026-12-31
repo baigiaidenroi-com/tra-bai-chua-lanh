@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.32 — CLOUD AI KEY HUB VAULT (24/7)
+// FILE: 10C_Cloud_KeyHub_Store.gs | S16 v3.35 — CLOUD AI KEY HUB VAULT (24/7)
 // MO TA: 1. Luu vinh vien dan Key (AQ. Vertex + AIza Studio + GROQ gsk_)
 //           kem Gmail vao 04_DRIVE_JSON_VAULT/S16_CLOUD_KEY_HUB_VAULT.json.
 //        2. TUYET DOI KHONG luu ra Google Sheets, KHONG bao gio tra key goc
@@ -28,12 +28,12 @@ var CloudKeyHubStoreS16 = (function () {
   var DEFAULT_TASKS = [
     {
       id: 'PENALTY_VISION', name: '1. Chấm Ảnh Viết Phạt AI Vision (Cloud 24/7)',
-      primary: 'GEMINI', primaryModels: ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite-preview', 'gemini-2.5-flash'],
+      primary: 'GEMINI', primaryModels: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.8-flash', 'gemini-4-hydrogen'],
       fallback: 'GROQ_VISION', note: 'Cần nhận diện chữ viết tay nét cao; dùng dòng Lite tiết kiệm quota.'
     },
     {
       id: 'OCR_SCAN_VISION', name: '2. OCR Ảnh Scan Mờ / 2 Cột / Gạch Chân <u> (Tầng 3)',
-      primary: 'GEMINI', primaryModels: ['gemini-3-flash-preview', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-2.5-flash'],
+      primary: 'GEMINI', primaryModels: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3-flash-preview', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen'],
       fallback: 'GROQ_VISION -> RAPIDOCR_CPU', note: 'Chỉ dành Gemini cho trang ảnh mờ/gạch chân; Word & PDF chữ tốn 0 token.'
     },
     {
@@ -53,9 +53,7 @@ var CloudKeyHubStoreS16 = (function () {
     }
   ];
 
-  function getVaultDir_() {
-    return CoreHub.getOrCreateFolder(CoreHub.getRootFolder(), S16_META.vaultFolderName);
-  }
+  function getVaultDir_() { return CoreHub.getOrCreateFolder(CoreHub.getRootFolder(), S16_META.vaultFolderName); }
 
 
   function tierMetaFor_(id) {
@@ -77,24 +75,11 @@ var CloudKeyHubStoreS16 = (function () {
     return { tierCode: 'C', tierRank: 45, tier: '20/ngày' };
   }
 
-  function detectKind_(rawKey) {
-    var s = String(rawKey || '').trim();
-    if (/^AQ\./i.test(s)) return 'AQ_VERTEX';
-    if (/^AIza/.test(s)) return 'AIZA_STUDIO';
-    if (/^gsk_/i.test(s)) return 'GROQ';
-    return 'OTHER';
-  }
+  function detectKind_(rawKey) { var s = String(rawKey || '').trim(); return /^AQ\./i.test(s) ? 'AQ_VERTEX' : (/^AIza/.test(s) ? 'AIZA_STUDIO' : (/^gsk_/i.test(s) ? 'GROQ' : 'OTHER')); }
 
-  function maskKey_(rawKey) {
-    var s = String(rawKey || '').trim();
-    if (!s) return '';
-    if (s.length <= 12) return s.substring(0, 3) + '...' + s.slice(-2);
-    return s.substring(0, 6) + '...' + s.slice(-4);
-  }
+  function maskKey_(rawKey) { var s = String(rawKey || '').trim(); return !s ? '' : (s.length <= 12 ? (s.substring(0, 3) + '...' + s.slice(-2)) : (s.substring(0, 6) + '...' + s.slice(-4))); }
 
-  function keyId_(rawKey) {
-    return 'CK_' + CoreHub.sha256Hex(String(rawKey || '').trim()).substring(0, 12);
-  }
+  function keyId_(rawKey) { return 'CK_' + CoreHub.sha256Hex(String(rawKey || '').trim()).substring(0, 12); }
 
   function defaultVault_() {
     return {
@@ -102,6 +87,7 @@ var CloudKeyHubStoreS16 = (function () {
       updatedAtVN: CoreHub.formatDateVN(new Date(), true),
       lastProbeAt: '',
       routingMode: 'SAVE_GEMINI_GROQ_FIRST',
+      taskModels: {},
       groqLiveModels: [],
       models: DEFAULT_MODELS.map(function (m) { return Object.assign({}, m); }),
       keys: []
@@ -119,6 +105,7 @@ var CloudKeyHubStoreS16 = (function () {
       }
       if (!Array.isArray(parsed.groqLiveModels)) parsed.groqLiveModels = [];
       if (!parsed.routingMode) parsed.routingMode = 'SAVE_GEMINI_GROQ_FIRST';
+      if (!parsed.taskModels || typeof parsed.taskModels !== 'object') parsed.taskModels = {};
       var hasDead25 = parsed.models.some(function (m) { return m && m.id === 'gemini-2.5-flash'; });
       if (hasDead25 && parsed.models.length <= 6 && !parsed.modelsSynced) {
         parsed.models = DEFAULT_MODELS.map(function (m) { return Object.assign({}, m); });
@@ -130,15 +117,7 @@ var CloudKeyHubStoreS16 = (function () {
     }
   }
 
-  function writeVaultRaw(vault) {
-    vault.updatedAtVN = CoreHub.formatDateVN(new Date(), true);
-    var dir = getVaultDir_(), it = dir.getFilesByName(VAULT_FILENAME);
-    while (it.hasNext()) {
-      try { it.next().setTrashed(true); } catch (e) {}
-    }
-    dir.createFile(VAULT_FILENAME, JSON.stringify(vault));
-    return vault;
-  }
+  function writeVaultRaw(vault) { vault.updatedAtVN = CoreHub.formatDateVN(new Date(), true); var dir = getVaultDir_(), it = dir.getFilesByName(VAULT_FILENAME); while (it.hasNext()) { try { it.next().setTrashed(true); } catch (e) {} } dir.createFile(VAULT_FILENAME, JSON.stringify(vault)); return vault; }
 
   function parseBulkText_(rawText) {
     var txt = String(rawText || '').trim();
@@ -195,17 +174,7 @@ var CloudKeyHubStoreS16 = (function () {
       }
     }
     if (vault.keys.length >= MAX_KEYS) throw new Error('Tối đa ' + MAX_KEYS + ' API key trong Cloud Key Hub.');
-    vault.keys.push({
-      id: kid,
-      email: (String(email || '').trim() || ('gmail_' + (vault.keys.length + 1) + '@chua-gan')).slice(0, 90),
-      key: k,
-      kind: kind,
-      enabled: true,
-      note: String(note || '').trim().slice(0, 120),
-      uses: 0,
-      createdAtVN: CoreHub.formatDateVN(new Date(), true),
-      probe: {}
-    });
+    vault.keys.push({ id: kid, email: (String(email || '').trim() || ('gmail_' + (vault.keys.length + 1) + '@chua-gan')).slice(0, 90), key: k, kind: kind, enabled: true, note: String(note || '').trim().slice(0, 120), uses: 0, createdAtVN: CoreHub.formatDateVN(new Date(), true), probe: {} });
     return true;
   }
 
@@ -241,6 +210,8 @@ var CloudKeyHubStoreS16 = (function () {
       last_probe_at: v.lastProbeAt || '',
       models_synced: !!v.modelsSynced,
       routing_mode: v.routingMode || 'SAVE_GEMINI_GROQ_FIRST',
+      task_models: v.taskModels || {},
+      all_models_catalog: buildAllModelsCatalog_(v),
       groq_live_models: v.groqLiveModels || [],
       all_discovered_models: (Array.isArray(v.allDiscoveredModels) ? v.allDiscoveredModels : []).map(function (m) {
         var tm = tierMetaFor_(m.id);
@@ -316,6 +287,56 @@ var CloudKeyHubStoreS16 = (function () {
     });
   }
 
+
+  function buildAllModelsCatalog_(v) {
+    var src = (Array.isArray(v.allDiscoveredModels) && v.allDiscoveredModels.length) ? v.allDiscoveredModels : ((Array.isArray(v.models) && v.models.length) ? v.models : DEFAULT_MODELS);
+    var seen = {}, list = [];
+    src.concat(DEFAULT_MODELS).forEach(function (m) {
+      if (!m || !m.id || seen[m.id]) return;
+      seen[m.id] = true;
+      var tm = tierMetaFor_(m.id);
+      list.push({ id: m.id, label: m.label || m.id, tierCode: m.tierCode || tm.tierCode, tierRank: m.tierRank || tm.tierRank, tier: m.tier || tm.tier, provider: 'GEMINI' });
+    });
+    list.sort(function (a, b) { return a.tierRank - b.tierRank; });
+    (Array.isArray(v.groqLiveModels) ? v.groqLiveModels : []).slice(0, 6).forEach(function (gid, gi) {
+      var id = 'groq:' + gid;
+      if (!seen[id]) { seen[id] = true; list.push({ id: id, label: 'GROQ · ' + gid, tierCode: 'GROQ', tierRank: 5 + gi, tier: 'Siêu nhanh', provider: 'GROQ' }); }
+    });
+    return list;
+  }
+
+  function saveTaskModel(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị!' };
+    var tid = String(params.taskId || '').trim(), mid = String(params.modelId || 'AUTO').trim().slice(0, 80);
+    if (!/^(PENALTY_VISION|OCR_SCAN_VISION|EXAM_JSON_EXTRACT|AUDIT_SURGICAL_REPAIR|VOCAB_EXPLAIN_CLOUD)$/.test(tid)) return { status: 'error', message: 'Mã công đoạn không hợp lệ: ' + tid };
+    return CoreHub.withGradeLock(CoreHub.normalizeGrade(grade || 'SANDBOX'), function () {
+      var v = readVaultRaw();
+      if (!v.taskModels || typeof v.taskModels !== 'object') v.taskModels = {};
+      if (!mid || mid === 'AUTO') delete v.taskModels[tid]; else v.taskModels[tid] = mid;
+      writeVaultRaw(v);
+      return { status: 'ok', taskId: tid, modelId: mid || 'AUTO', vault: buildPublicView(v) };
+    });
+  }
+
+  function getTaskModelOrder(taskId, overrideModel) {
+    var v = readVaultRaw(), tid = String(taskId || 'PENALTY_VISION').trim();
+    var ov = String(overrideModel || '').trim(), saved = (v.taskModels && v.taskModels[tid]) ? String(v.taskModels[tid]).trim() : '';
+    var chosen = (ov && ov !== 'AUTO') ? ov : ((saved && saved !== 'AUTO') ? saved : '');
+    var taskDef = null;
+    for (var i = 0; i < DEFAULT_TASKS.length; i++) if (DEFAULT_TASKS[i].id === tid) { taskDef = DEFAULT_TASKS[i]; break; }
+    var groqText = (v.groqLiveModels && v.groqLiveModels.length) ? v.groqLiveModels.slice(0, 4) : ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'qwen/qwen3-32b'];
+    var gemDef = (taskDef && taskDef.primary === 'GEMINI' && taskDef.primaryModels) ? taskDef.primaryModels.slice() : ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-4-helium', 'gemini-4-hydrogen'];
+    if (chosen) {
+      if (chosen.indexOf('groq:') === 0) return { provider: 'GROQ', models: [chosen.slice(5)].concat(groqText), fallbackProvider: 'GEMINI', fallbackModels: gemDef };
+      if (chosen === 'GROQ_AUTO') return { provider: 'GROQ', models: groqText, fallbackProvider: 'GEMINI', fallbackModels: gemDef };
+      return { provider: 'GEMINI', models: [chosen].concat(gemDef.filter(function (m) { return m !== chosen; })), fallbackProvider: 'GROQ', fallbackModels: groqText };
+    }
+    var preferGroq = (v.routingMode !== 'GEMINI_PRIORITY') && taskDef && taskDef.primary === 'GROQ';
+    return preferGroq
+      ? { provider: 'GROQ', models: groqText, fallbackProvider: 'GEMINI', fallbackModels: ['gemma-4-31b-it'].concat(gemDef) }
+      : { provider: 'GEMINI', models: gemDef, fallbackProvider: 'GROQ', fallbackModels: groqText };
+  }
+
   function saveTaskPolicy(grade, params) {
     if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị!' };
     var mode = String(params.routingMode || 'SAVE_GEMINI_GROQ_FIRST').trim();
@@ -351,26 +372,45 @@ var CloudKeyHubStoreS16 = (function () {
     });
   }
 
+  function keyHealthScore_(rec) {
+    var pr = (rec && rec.probe) || {}, ks = Object.keys(pr);
+    if (!ks.length) return 2;
+    var hasOk = false, hasLim0 = false, hasInv = false;
+    ks.forEach(function (m) {
+      var st = pr[m] && pr[m].status;
+      if (st === 'OK') hasOk = true;
+      else if (st === 'LIMIT0') hasLim0 = true;
+      else if (st === 'INVALID') hasInv = true;
+    });
+    if (hasOk) return 0;
+    if (hasInv) return 9;
+    if (hasLim0) return 8;
+    return 3;
+  }
+
   function getPoolForTask(taskId) {
     var v = readVaultRaw(), wantGroq = /^(EXAM_JSON_EXTRACT|AUDIT_SURGICAL_REPAIR|VOCAB_EXPLAIN_CLOUD)$/.test(String(taskId || ''));
-    var gems = [], groqs = [];
+    var gemRecs = [], groqRecs = [];
     (v.keys || []).forEach(function (r) {
       if (r.enabled === false || !r.key) return;
-      if (detectKind_(r.key) === 'GROQ') groqs.push(r.key);
-      else gems.push(r.key);
+      if (detectKind_(r.key) === 'GROQ') groqRecs.push(r); else gemRecs.push(r);
     });
+    var rankExtract = function (arr) {
+      arr.sort(function (a, b) { return keyHealthScore_(a) - keyHealthScore_(b); });
+      var healthy = arr.filter(function (r) { return keyHealthScore_(r) < 8; });
+      return (healthy.length ? healthy : arr).map(function (r) { return r.key; });
+    };
+    var gems = rankExtract(gemRecs), groqs = rankExtract(groqRecs);
     return wantGroq ? { primary: groqs, fallback: gems, groqModels: v.groqLiveModels || [] } : { primary: gems, fallback: groqs, groqModels: v.groqLiveModels || [] };
   }
 
-  function getGeminiKeyPool() {
-    return getPoolForTask('PENALTY_VISION').primary;
-  }
+  function getGeminiKeyPool() { return getPoolForTask('PENALTY_VISION').primary; }
 
   return {
     DEFAULT_MODELS: DEFAULT_MODELS, DEFAULT_TASKS: DEFAULT_TASKS,
     detectKind_: detectKind_, maskKey_: maskKey_, tierMetaFor_: tierMetaFor_,
     readVaultRaw: readVaultRaw, writeVaultRaw: writeVaultRaw, buildPublicView: buildPublicView,
     importKeys: importKeys, updateKey: updateKey, disableKeysBatch: disableKeysBatch, deleteKey: deleteKey,
-    saveTaskPolicy: saveTaskPolicy, toggleModelColumn: toggleModelColumn, getPoolForTask: getPoolForTask, getGeminiKeyPool: getGeminiKeyPool
+    saveTaskPolicy: saveTaskPolicy, saveTaskModel: saveTaskModel, getTaskModelOrder: getTaskModelOrder, buildAllModelsCatalog_: buildAllModelsCatalog_, toggleModelColumn: toggleModelColumn, getPoolForTask: getPoolForTask, getGeminiKeyPool: getGeminiKeyPool
   };
 })();

@@ -111,7 +111,7 @@ def copy_clipboard_windows(text, prompt_file):
 
 
 def read_version_info():
-    ver, bld = "v3.32", "BLD-S16"
+    ver, bld = "v3.35", "BLD-S16"
     vp = ROOT / "version.json"
     if vp.exists():
         try:

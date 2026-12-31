@@ -200,16 +200,16 @@ var PenaltyAiS16 = (function () {
     return parsed;
   }
 
-  function callGeminiWithPool_(primaryKey, promptText, imagesArr) {
+  function callGeminiWithPool_(primaryKey, promptText, imagesArr, overrideModel) {
     var pool = getPool_(); if (primaryKey && pool.indexOf(primaryKey) === -1) pool.unshift(primaryKey);
     if (!pool.length) return { ok: false, message: 'Chưa có Gemini API Key nào!' };
-    if (pool.length === 1) return callGeminiVision_(pool[0], promptText, imagesArr);
+    if (pool.length === 1) return callGeminiVision_(pool[0], promptText, imagesArr, overrideModel);
     var c = CacheService.getScriptCache(), idx = (parseInt(c.get('S16_AI_RR_IDX') || '0', 10) || 0) % pool.length, errs = [];
     try { c.put('S16_AI_RR_IDX', String((idx + 1) % pool.length), 21600); } catch (e) {}
-    for (var k = 0; k < pool.length; k++) { var sl = (idx + k) % pool.length, r = callGeminiVision_(pool[sl], promptText, imagesArr); if (r.ok) { r.keySlot = (sl + 1) + '/' + pool.length; return r; } errs.push('Key#' + (sl + 1) + ': ' + r.message); }
+    for (var k = 0; k < pool.length; k++) { var sl = (idx + k) % pool.length, r = callGeminiVision_(pool[sl], promptText, imagesArr, overrideModel); if (r.ok) { r.keySlot = (sl + 1) + '/' + pool.length; return r; } errs.push('Key#' + (sl + 1) + ': ' + r.message); }
     return { ok: false, message: 'Tất cả ' + pool.length + ' AI Key đều bận/lỗi: ' + errs.slice(0, 2).join(' || ') };
   }
-  function callGeminiVision_(apiKey, promptText, imagesArr) {
+  function callGeminiVision_(apiKey, promptText, imagesArr, overrideModel) {
     var parts = [{ text: promptText }];
     (imagesArr || []).forEach(function (img) {
       var b64 = String(img.data || '').replace(/^data:[^;]+;base64,/, '').trim();
@@ -218,16 +218,21 @@ var PenaltyAiS16 = (function () {
     var body = { contents: [{ role: 'user', parts: parts }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json' } };
 
     var sp = PropertiesService.getScriptProperties(), isAq = /^AQ/i.test(apiKey);
-    var customModel = String(sp.getProperty(PROP_GEMINI_MODEL) || 'AUTO').trim();
-    var cachedRoute = String(sp.getProperty(PROP_GEMINI_ROUTE) || '').trim();
-    var baseModels = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemma-4-31b-it'];
-    if (customModel && customModel !== 'AUTO') baseModels.unshift(customModel);
+    var ovM = String(overrideModel || '').trim().replace(/^groq:/i, '');
+    var taskOrd = (typeof CloudKeyHubStoreS16 !== 'undefined' && CloudKeyHubStoreS16.getTaskModelOrder) ? CloudKeyHubStoreS16.getTaskModelOrder('PENALTY_VISION', ovM) : null;
+    var customModel = (ovM && ovM !== 'AUTO') ? ovM : String(sp.getProperty(PROP_GEMINI_MODEL) || 'AUTO').trim();
+    var cachedRoute = (ovM && ovM !== 'AUTO') ? '' : String(sp.getProperty(PROP_GEMINI_ROUTE) || '').trim();
+    var baseModels = (taskOrd && taskOrd.provider === 'GEMINI' && taskOrd.models.length) ? taskOrd.models.slice() : ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.8-flash', 'gemini-4-hydrogen'];
+    if (customModel && customModel !== 'AUTO' && baseModels.indexOf(customModel) !== 0) baseModels.unshift(customModel);
 
-    // Neu dang thu tren AI Studio, thu quet nhanh danh sach model thuc cua tai khoan
-    var disc = discoverAiStudioModels_(apiKey);
-    if (disc.models.length) {
+    // Chi quet du phong khi AUTO va danh sach it model — TUYET DOI KHONG unshift de len overrideModel!
+    var hasExplicitOv = !!(ovM && ovM !== 'AUTO'), disc = { models: [], error: '' };
+    if (hasExplicitOv) {
+      baseModels = [ovM];
+    } else if (baseModels.length < 3) {
+      disc = discoverAiStudioModels_(apiKey);
       disc.models.filter(function (m) { return /flash-lite|flash/i.test(m); }).slice(0, 4).forEach(function (m) {
-        if (baseModels.indexOf(m) === -1) baseModels.unshift(m);
+        if (baseModels.indexOf(m) === -1) baseModels.push(m);
       });
     }
 
@@ -246,7 +251,7 @@ var PenaltyAiS16 = (function () {
       if (res.code === 200) {
         var parsed = extractJsonFromGemini_(res.text);
         if (parsed && typeof parsed === 'object') {
-          try { sp.setProperty(PROP_GEMINI_ROUTE, rt.gw + '|' + rt.m); } catch (eS) {}
+          if (!hasExplicitOv) { try { sp.setProperty(PROP_GEMINI_ROUTE, rt.gw + '|' + rt.m); } catch (eS) {} }
           return { ok: true, gateway: rt.gw, model: rt.m, data: parsed };
         }
         gwErrors[rt.gw] = 'JSON không đọc được (' + rt.m + ')';
@@ -358,7 +363,7 @@ var PenaltyAiS16 = (function () {
 
     var wordLines = expected.map(function (w, i) { return (i + 1) + '. [' + (w.subj || 'VOCAB') + '] "' + w.en + '" (' + w.vn + ')'; }).join('\n');
     var prompt = buildGradingPrompt({ studentName: stu.name, sid: sid, unit: unit, reqCount: reqCount, imgCount: imgs.length, wordCount: expected.length, wordLines: wordLines, strictness: strictness });
-    var aiRes = callGeminiWithPool_(apiKey, prompt, imgs);
+    var aiRes = callGeminiWithPool_(apiKey, prompt, imgs, params.overrideModel);
     if (!aiRes.ok) return { status: 'error', message: 'Lỗi AI Vision: ' + aiRes.message };
 
     var report = evaluateVerdict(aiRes.data, stu.name, unit, reqCount, strictness, '');

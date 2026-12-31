@@ -201,6 +201,31 @@ def run_full_audit(base_dir):
         if re.search(r'(nổ hũ|vé số|độc đắc|thắng cược|cược trạng nguyên)', clean_be, re.I):
             errors.append(f"[GATE 5 SCHOOL-COPY] Forbidden gambling term in backend/{fn}")
 
+    # GATE 2B: Cross-file Backend IIFE Module.Method existence guard (prevents undefined method calls!)
+    mod_exports = {}
+    be_cache = {}
+    for fn in be_files:
+        txt = open(os.path.join(be_dir, fn), encoding='utf-8').read()
+        be_cache[fn] = txt
+        m_mod = re.search(r'^var\s+([A-Za-z0-9_]+)\s*=\s*\(function\s*\(\)', txt, re.M)
+        if not m_mod: continue
+        ie = txt.rfind('})();')
+        ir = txt.rfind('return {', 0, ie) if ie > 0 else -1
+        if ir < 0: continue
+        sb, dp, eb = txt.find('{', ir), 0, ir
+        for pos in range(sb, ie):
+            if txt[pos] == '{': dp += 1
+            elif txt[pos] == '}':
+                dp -= 1
+                if dp == 0: eb = pos; break
+        mod_exports[m_mod.group(1)] = set(re.findall(r'\b([A-Za-z0-9_]+)\s*:', txt[sb+1:eb]))
+    for fn, txt in be_cache.items():
+        for li, ltxt in enumerate(strip_comments(txt).splitlines(), 1):
+            for mod, ex in mod_exports.items():
+                for mm in re.finditer(r'\b' + re.escape(mod) + r'\.([A-Za-z0-9_]+)\b', ltxt):
+                    if mm.group(1) not in ex:
+                        errors.append(f"[GATE 2B BE] Undefined method {mod}.{mm.group(1)} in backend/{fn}:{li}")
+
     # 3. Audit Frontend (.css, .js)
     js_funcs = {}
     fe_files = sorted(os.listdir(fe_dir))

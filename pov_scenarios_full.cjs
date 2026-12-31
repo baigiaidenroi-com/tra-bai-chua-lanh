@@ -1449,6 +1449,42 @@ async function runAllPhases(ctx) {
       return { detail: `G9 TS10 & V9 ĐẠT 100%: ${done.join(' · ')}!`, shot, sheetLinks: [sl] };
     }
   });
+  // NHÓM G10: 🤖 AI KEY HUB PRO, TOP BAR LED, DIFF SONG SONG, SUPER PROMPT & T1/T11 PROVENANCE
+  await runStep({
+    groupId: 'G10', phaseName: 'AI KEY HUB, LED, DIFF & SUPER PROMPT', stepId: 'G10_01_ADMIN_KEYHUB_OCR_AND_T1_PROVENANCE', requireRole: 'T11', account: '👑 T11 + 👤 T1 (Full AI Governance E2E)',
+    title: 'Kiểm thử toàn diện T11 (Top Bar LED, Tab 7.4 OCR, Tab 7.5 Key Hub + Tier S+->D + Task Model, Tab 7.2 Super Prompt Batch) & T1 (Nguồn Model + AI Chạy Lại + Super Prompt + Gắn Cờ)',
+    expected: 'Top Bar LED hiện cố định · Tab 7.4/7.5 chuyển mượt 0ms · Đủ chú thích Bận 503/HẠN=0 · Super Prompt xuất JSON sạch · T1 thấy thanh Nguồn Model + AI Chạy Lại!',
+    action: async () => {
+      const done = [];
+      await page().waitForSelector('#s16TopKeyLedBar', { timeout: 12000 });
+      done.push('Top Bar LED LIVE OK');
+      await povClick('[data-act="admTab"][data-val="ts10"]', 'Mở Admin Tab 7 (KHO TS10)');
+      await page().waitForSelector('[data-act="admTs10Sub"][data-val="ingest"]', { timeout: 10000 });
+      await povClick('[data-act="admTs10Sub"][data-val="ingest"]', 'Mở Tab 7.4 Xưởng OCR & Drive (0ms)');
+      await povWait(400, 'Xác minh giao diện Xưởng OCR & Drive hiển thị ngay...');
+      done.push('Tab 7.4 OCR 0ms OK');
+      await povClick('[data-act="admTs10Sub"][data-val="keyhub"]', 'Mở Tab 7.5 AI Key Hub Pro');
+      await page().waitForSelector('[data-act="admKhProbe"]', { timeout: 10000 });
+      const khTxt = await page().locator('body').innerText();
+      if (!khTxt.includes('503') || !khTxt.includes('HẠN=0')) throw new Error('Tab 7.5 thiếu thanh chú thích Bận 503 / HẠN=0!');
+      await povClick('[data-act="admKhToggleTierBest"]', 'Mở bảng tư vấn Tier BEST');
+      await povWait(300, 'Kiểm tra bảng tư vấn Tier S+ -> D');
+      await povClick('[data-act="admKhView"][data-val="tasks"]', 'Mở mục 3. Chia Việc Cho AI & OCR PC');
+      await page().waitForSelector('[data-in="admKhTaskModel"]', { timeout: 8000 });
+      done.push('Tab 7.5 KeyHub + Tier BEST + Task Selector OK');
+      await povClick('[data-act="admTs10Sub"][data-val="editor"]', 'Mở Tab 7.2 Soi & Sửa Câu Hỏi TS10');
+      await page().waitForSelector('[data-act="aiOpenSuperPromptBatch"]', { timeout: 10000 });
+      await povClick('[data-act="aiOpenSuperPromptBatch"]', 'Mở ⚡ SUPER PROMPT HÀNG LOẠT');
+      await page().waitForSelector('#s16SpOutTxt', { timeout: 8000 });
+      const spVal = await page().locator('#s16SpOutTxt').inputValue();
+      if (!spVal.includes('KIỂM ĐỊNH 5 CỔNG') || !spVal.includes('JSON')) throw new Error('Super Prompt thiếu khung kiểm định 5 cổng!');
+      const shot = await takeShot('g10_super_prompt_and_keyhub');
+      await povClick('[data-act="closeModal"]', 'Đóng hộp Super Prompt');
+      done.push('Tab 7.2 Super Prompt Batch OK');
+      return { detail: `G10 AI GOVERNANCE ĐẠT 100%: ${done.join(' · ')}!`, shot };
+    }
+  });
+
 }
 
 module.exports = { runAllPhases };

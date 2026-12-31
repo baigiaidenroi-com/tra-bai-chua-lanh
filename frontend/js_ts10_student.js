@@ -36,6 +36,7 @@ async function enterTs10Hub() {
   if (!Ts10State.manifest) { try { Ts10State.manifest = JSON.parse(S16Local.getItem('s16_ts10_mf') || 'null'); } catch (e) {} }
   var svKey = 's16_ts10_sv_' + g + '_' + (AppState.studentId || '');
   if (!Ts10State.server) { try { Ts10State.server = JSON.parse(S16Local.getItem(svKey) || 'null'); } catch (e) {} }
+  if (Ts10State.server && Ts10State.server.liveOverrides && typeof setTs10LiveOverrides_ === 'function') setTs10LiveOverrides_(Ts10State.server.liveOverrides);
 
   AppState.screen = 'ts10'; Ts10State.view = 'hub';
   Ts10State.loading = !Ts10State.matrix;
@@ -51,8 +52,10 @@ async function enterTs10Hub() {
   ApiClient.get('ts10Action', { action: 'getState', studentId: AppState.studentId }, 20000).then(function (r) {
     if (r && r.status === 'ok') {
       Ts10State.server = r;
+      if (r.liveOverrides && typeof setTs10LiveOverrides_ === 'function') setTs10LiveOverrides_(r.liveOverrides);
+      if (Ts10State.session && Array.isArray(Ts10State.session.items) && typeof applyTs10LiveOverrides_ === 'function') applyTs10LiveOverrides_(Ts10State.session.items);
       try { S16Local.setItem(svKey, JSON.stringify(r)); } catch (e) {}
-      if (AppState.screen === 'ts10' && Ts10State.view === 'hub') renderCurrentScreen();
+      if (AppState.screen === 'ts10') renderCurrentScreen();
     }
   }).catch(function () {});
 }
@@ -179,6 +182,7 @@ function renderTs10PlayHtml_() {
       '<div style="font-size:15px;font-weight:900;color:' + (s.isRight ? '#15803d' : '#b91c1c') + ';margin-bottom:5px;">' + (s.isRight ? '✅ CHÍNH XÁC TUYỆT VỜI!' : ('❌ CHƯA ĐÚNG — Đáp án chuẩn: ' + escapeHtml(q.answer))) + '</div>' +
       (typeof renderTs10FormulaFeedbackHtml_ === 'function' ? renderTs10FormulaFeedbackHtml_(q, s, isMcq) : ((q.formula ? ('<div>📐 <b>Công thức:</b> ' + escapeHtml(q.formula) + '</div>') : '') + (q.explain_vi ? ('<div>💡 ' + escapeHtml(q.explain_vi) + '</div>') : ''))) +
       (q.trap_note ? ('<div class="ts10-trap-box">⚡ BẪY SỞ GD: ' + escapeHtml(q.trap_note) + '</div>') : '') +
+      (typeof renderTs10InspectorBarHtml_ === 'function' ? renderTs10InspectorBarHtml_(q, 'play') : '') +
       paraHtml +
       '<div class="ts10-fb-acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">' +
         '<button class="btn btn-sm ' + (savedM ? 'btn-disabled' : 'btn-purple') + '" ' + (savedM ? 'disabled' : 'data-act="ts10SaveMem"') + '>' + (savedM ? '❤️ ĐÃ LƯU' : '❤️ LƯU KÝ ỨC') + '</button>' +
@@ -227,7 +231,8 @@ async function startTs10Practice_(topicId, lvNum) {
   if (!Ts10State.matrix) Ts10State.matrix = await fetchTs10Json_('matrix_hcm_2027.json');
   var meta = (Ts10State.matrix.topics || []).find(function (t) { return t.id === tid; });
   if (!meta) { AppUI.toast('Không tìm thấy chuyên đề ' + tid); return; }
-  var data = await fetchTs10Json_(meta.file), all = Array.isArray(data.items) ? data.items.slice() : [];
+  var data = await fetchTs10Json_(meta.file), all = Array.isArray(data.items) ? data.items.map(function (it) { return Object.assign({}, it); }) : [];
+  if (typeof applyTs10LiveOverrides_ === 'function') applyTs10LiveOverrides_(all);
   var byLv = all.filter(function (x) { return Number(x.level) === lv; });
   var pool = byLv.length ? byLv : all;
   if (!pool.length) { AppUI.toast('Chuyên đề này chưa có câu hỏi — hãy nạp file OCR qua 6_NAP_DE_OCR_TS10.bat!'); return; }
@@ -284,6 +289,7 @@ async function finishTs10Batch_() {
 }
 
 async function handleTs10Click(act, el) {
+  if (typeof handleAiInspectorClick_ === 'function' && (await handleAiInspectorClick_(act, el))) return true;
   if (act === 'openTs10') { await enterTs10Hub(); return true; }
   if (act === 'ts10BackHub') { if (typeof confirmLeaveTs10Session_ === 'function') await confirmLeaveTs10Session_('hub'); else { Ts10State.view = 'hub'; Ts10State.session = null; renderCurrentScreen(); } return true; }
   if (act === 'ts10PickLv') { Ts10State.selLv = Math.max(1, Math.min(3, parseInt(el.getAttribute('data-lv'), 10) || 1)); renderCurrentScreen(); return true; }

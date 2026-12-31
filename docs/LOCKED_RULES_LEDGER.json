@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.32 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.35 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.32\""
+            "\"clientVersion\": \"v3.35\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.32'"
+            "clientVersion: 'v3.35'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.32'"
+            "CLIENT_VERSION: 'v3.35'"
           ]
         },
         {
@@ -1450,6 +1450,252 @@
           "contains": [
             "if \"__pycache__\" in dns:",
             "HUONG_DAN_V"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-042",
+      "category": "AI_DIFF_SUPERPROMPT_DRIVE_V333",
+      "title": "Khoa So Sanh Song Song (Ban Cu vs Ban Moi + 5-Gate Audit + Cherry-Pick), Super Prompt don/hang loat & Drive Live Overrides (TS10_LIVE_OVERRIDES.json + Rollback 1-Click)",
+      "added_in": "v3.33",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10E_Cloud_AI_Dispatcher.gs",
+          "contains": [
+            "TS10_LIVE_OVERRIDES.json",
+            "getLiveOverridesForClient",
+            "function saveTs10Override(",
+            "function rollbackTs10Override(",
+            "function rerunTs10Question(",
+            "function commitPenaltyRerun("
+          ]
+        },
+        {
+          "file": "frontend/js_ai_diff_studio.js",
+          "contains": [
+            "auditTs10Candidate5Gates_",
+            "buildTs10SuperPrompt_",
+            "renderTs10DiffModal_",
+            "openPenaltyDiffStudio_",
+            "aiDiffSaveDrive",
+            "aiOpenSuperPromptBatch"
+          ]
+        },
+        {
+          "file": "frontend/js_ai_inspector.js",
+          "contains": [
+            "applyTs10LiveOverrides_",
+            "renderTs10InspectorBarHtml_",
+            "renderPenaltyInspectorBarHtml_",
+            "/^(T1|T2|T11)$/i"
+          ]
+        },
+        {
+          "file": "backend/09B_Student_Penalty_Submit.gs",
+          "contains": [
+            "model: isInspStu ? aiRes.model : ''"
+          ]
+        },
+        {
+          "file": "backend/10C_Cloud_KeyHub_Store.gs",
+          "contains": [
+            "function saveTaskModel(",
+            "function getTaskModelOrder("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-043",
+      "category": "TELEMETRY_HYGIENE_V333",
+      "title": "Khoa loc nhieu vercel.live khoi RES_ERR, tu dung HeartbeatMgr/LivePulseMgr khi het phien & dong bo BUILTIN_FIXES trong 08E",
+      "added_in": "v3.33",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_flight_log.js",
+          "contains": [
+            "vercel.live/_next-live/"
+          ]
+        },
+        {
+          "file": "frontend/js_core.js",
+          "contains": [
+            "res.authRequired"
+          ]
+        },
+        {
+          "file": "frontend/js_v9_charter_live.js",
+          "contains": [
+            "res.authRequired"
+          ]
+        },
+        {
+          "file": "backend/08E_Error_Telemetry.gs",
+          "contains": [
+            "FIX_20261231_VERCEL_LIVE",
+            "FIX_20261231_EXPIRED_PULSE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-044",
+      "category": "FULL_E2E_SILENT_TEST_V333",
+      "title": "Khoa Auto-Test Ngam Full A-Z (chay ALL test_*.py + Gate 10 + OCR Benchmark + Tier-1 KeyHub/Drive + UI Group G10)",
+      "added_in": "v3.33",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "robot_auto_silent.cjs",
+          "contains": [
+            "rule_lock_guard.py",
+            "ocr_studio/main.py",
+            "G1,G2,G3,G4,G5,G6,G7,G8,G9,G10"
+          ]
+        },
+        {
+          "file": "4_TEST_NGAM_A_Z.bat",
+          "contains": [
+            "G1,G2,G3,G4,G5,G6,G7,G8,G9,G10"
+          ]
+        },
+        {
+          "file": "scripts/tier1_interactions_api.cjs",
+          "contains": [
+            "T1-18:",
+            "T1-19:"
+          ]
+        },
+        {
+          "file": "pov_scenarios_full.cjs",
+          "contains": [
+            "G10_01_ADMIN_KEYHUB_OCR_AND_T1_PROVENANCE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-045",
+      "category": "ADVERSARIAL_AUDIT_V334",
+      "title": "Khoa 12 ban va phan bien v3.34 (Super Prompt Batch nut that + strip _ keys JSON + auto-fetch matrix + snapshot/restore Origin + health-sorted key pool bo HAN=0 + strict overrideModel + Diff song song ca 3 luong Viet Phat + Impersonate an 100%)",
+      "added_in": "v3.34",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_admin_ts10.js",
+          "contains": [
+            "aiOpenSuperPromptBatch",
+            "cleanExport",
+            "matrix_hcm_2027.json?v="
+          ]
+        },
+        {
+          "file": "frontend/js_ai_inspector.js",
+          "contains": [
+            "function snapshotTs10Origin_(",
+            "function restoreTs10Origin_(",
+            "var hasContent = false;"
+          ]
+        },
+        {
+          "file": "frontend/js_ai_diff_studio.js",
+          "contains": [
+            "S16DiffState.ctx === 'penAdmin'",
+            "S16DiffState.ctx === 'penStu'",
+            "restoreTs10Origin_(qF)"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_penalty.js",
+          "contains": [
+            "ctx: 'penAdmin'"
+          ]
+        },
+        {
+          "file": "frontend/js_student_penalty.js",
+          "contains": [
+            "ctx: 'penStu'"
+          ]
+        },
+        {
+          "file": "backend/09_Penalty_And_VisionAI.gs",
+          "contains": [
+            "var hasExplicitOv =",
+            "if (!hasExplicitOv)"
+          ]
+        },
+        {
+          "file": "backend/10C_Cloud_KeyHub_Store.gs",
+          "contains": [
+            "function keyHealthScore_("
+          ]
+        },
+        {
+          "file": "backend/10E_Cloud_AI_Dispatcher.gs",
+          "contains": [
+            "function sortHealthyPool_(",
+            "var isStrictOv ="
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub.js",
+          "contains": [
+            "var warmTasks = [];"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-046",
+      "category": "ADVERSARIAL_R2_PRODUCTION_HARDENING_V335",
+      "title": "Khoa 8 ban va phan bien vong 2 v3.35 (10E dung PvPS16.readEvents/updateEvent, 09B tra model & dryCompare T1/T2 0 ghi rac Drive, GROQ uu tien truoc GPT, restoreTs10Origin_ khi rollback, 5-Gate song dong tren ban ghep, Batch Super Prompt Preview Modal & GATE 2B chong goi ham khong ton tai)",
+      "added_in": "v3.35",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10E_Cloud_AI_Dispatcher.gs",
+          "contains": [
+            "PvPS16.readEvents(gSS)",
+            "PvPS16.updateEvent(gSS, targetEv.rowNum"
+          ]
+        },
+        {
+          "file": "backend/09B_Student_Penalty_Submit.gs",
+          "contains": [
+            "var dryCompare = isInspStu",
+            "model: pl.model || ''"
+          ]
+        },
+        {
+          "file": "frontend/js_student_penalty.js",
+          "contains": [
+            "dryCompare: !!isCompare"
+          ]
+        },
+        {
+          "file": "frontend/js_ai_inspector.js",
+          "contains": [
+            "restoreTs10Origin_(q); return;",
+            "s.indexOf('gpt-oss') >= 0"
+          ]
+        },
+        {
+          "file": "frontend/js_ai_diff_studio.js",
+          "contains": [
+            "var mergedPreview = {};",
+            "function renderBatchSuperPromptPreview_(",
+            "aiBatchToggleItem",
+            "aiBatchCommitDrive",
+            "syncAdminEdFormToQ_"
+          ]
+        },
+        {
+          "file": "scripts/qa_auditor_s16.py",
+          "contains": [
+            "GATE 2B BE"
           ]
         }
       ]

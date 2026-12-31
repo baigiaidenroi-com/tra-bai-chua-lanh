@@ -200,6 +200,7 @@ function openSubmissionReviewModal_(evId) {
   var foot = '<button class="btn btn-sm" data-act="penRevSub" data-ev="' + escapeHtml(s.eventId) + '" data-dec="confirm">ĐÃ XEM (XÁC NHẬN)</button>' +
     '<button class="btn btn-sm btn-green" data-act="penRevSub" data-ev="' + escapeHtml(s.eventId) + '" data-dec="approve">DUYỆT &amp; TICK HOÀN THÀNH</button>' +
     '<button class="btn btn-sm btn-red" data-act="penRevSub" data-ev="' + escapeHtml(s.eventId) + '" data-dec="reject">HỦY TICK &amp; BẮT VIẾT LẠI</button>';
+  body = (typeof renderPenaltyInspectorBarHtml_ === 'function' ? renderPenaltyInspectorBarHtml_(s.model || '', 'penInboxRerunModelSel', 'aiRerunPenInbox', 'data-ev="' + escapeHtml(s.eventId) + '"', true) : '') + body;
   AppUI.openModal('HẬU KIỂM ẢNH VIẾT PHẠT: ' + s.studentName + ' (U' + s.unit + ')', body, '#ea580c', '#fff', foot);
 }
 
@@ -258,6 +259,7 @@ function renderPenaltyAiModalBody_() {
       '<div class="tbl-wrap" style="margin-bottom:10px;"><table class="s16-tbl"><thead><tr><th>Từ Yêu Cầu</th><th>Số Lần Viết</th><th>Đánh Giá</th><th>Nhận Xét AI</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<div style="font-size:11px;font-weight:900;margin-bottom:4px;">TIN NHẮN PHẢN HỒI PHỤ HUYNH (ZALO):</div>' +
       '<textarea id="s16AiZaloReply" class="inp" style="height:86px;font-size:12px;margin-bottom:8px;">' + escapeHtml(d.zaloReply || '') + '</textarea>' +
+      (typeof renderPenaltyInspectorBarHtml_ === 'function' ? renderPenaltyInspectorBarHtml_(rep.model || '', 'penAdmRerunModelSel', 'aiRerunPenAdmin', '', true) : '') +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
         '<button class="btn btn-sm btn-green" data-act="penCopyAiZalo">COPY GỬI ZALO PHỤ HUYNH</button>' +
         (!rep.autoTicked ? '<button class="btn btn-sm btn-blue" data-act="penForceTick" data-id="' + escapeHtml(st.id) + '">DUYỆT TAY &amp; TICK HOÀN THÀNH</button>' : '') +
@@ -327,6 +329,26 @@ async function handlePenaltyChange(target) {
   return false;
 }
 
+async function runAdminPenaltyAiGrade_(overrideModel, isCompare) {
+  if (!PenaltyState.aiStu || !PenaltyState.aiImages.length) return;
+  var prevRep = isCompare ? PenaltyState.aiReport : null, t0 = Date.now();
+  PenaltyState.aiRunning = true; if (!isCompare) PenaltyState.aiReport = null; renderPenaltyAiModalBody_();
+  try {
+    var imgsPayload = PenaltyState.aiImages.map(function (im) { return { mimeType: im.mimeType, data: im.data }; });
+    var rAi = await ApiClient.post({ mode: 'penaltyAction', cmd: 'aiCheckImages', studentId: PenaltyState.aiStu.id, unit: PenaltyState.unit, requiredCount: PenaltyState.aiReqCount, autoTick: isCompare ? false : PenaltyState.aiAutoTick, overrideModel: overrideModel || 'AUTO', images: imgsPayload }, 90000);
+    if (rAi && rAi.status === 'ok') {
+      if (isCompare && prevRep && typeof openPenaltyDiffStudio_ === 'function') {
+        PenaltyState.aiRunning = false;
+        openPenaltyDiffStudio_(prevRep, rAi, { ctx: 'penAdmin', ms: Date.now() - t0 });
+        return;
+      }
+      PenaltyState.aiReport = rAi;
+      if (rAi.autoTicked) loadPenaltyMatrix(true, PenaltyState.unit);
+      AppUI.toast('✅ AI (' + (rAi.model || '') + ') đã chấm xong!');
+    } else { AppUI.toast((rAi && rAi.message) || 'Lỗi chấm ảnh AI!'); }
+  } finally { if (PenaltyState.aiRunning) { PenaltyState.aiRunning = false; renderPenaltyAiModalBody_(); } }
+}
+
 async function handlePenaltyClick(act, el) {
   if (act === 'closeModal') { PenaltyState.aiModalOpen = false; return false; }
   if (act === 'penUnit') { loadPenaltyMatrix(true, parseInt(el.getAttribute('data-u'), 10)); return true; }
@@ -351,19 +373,7 @@ async function handlePenaltyClick(act, el) {
     else AppUI.toast((rEx && rEx.message) || 'Lỗi xuất sheet!');
     return true;
   }
-  if (act === 'penRunAi') {
-    if (!PenaltyState.aiStu || !PenaltyState.aiImages.length) return true;
-    PenaltyState.aiRunning = true; PenaltyState.aiReport = null; renderPenaltyAiModalBody_();
-    try {
-      var imgsPayload = PenaltyState.aiImages.map(function (im) { return { mimeType: im.mimeType, data: im.data }; });
-      var rAi = await ApiClient.post({ mode: 'penaltyAction', cmd: 'aiCheckImages', studentId: PenaltyState.aiStu.id, unit: PenaltyState.unit, requiredCount: PenaltyState.aiReqCount, autoTick: PenaltyState.aiAutoTick, images: imgsPayload }, 90000);
-      if (rAi && rAi.status === 'ok') {
-        PenaltyState.aiReport = rAi;
-        if (rAi.autoTicked) loadPenaltyMatrix(true, PenaltyState.unit);
-      } else { AppUI.toast((rAi && rAi.message) || 'Lỗi chấm ảnh AI!'); }
-    } finally { PenaltyState.aiRunning = false; renderPenaltyAiModalBody_(); }
-    return true;
-  }
+  if (act === 'penRunAi') { await runAdminPenaltyAiGrade_('AUTO'); return true; }
   if (act === 'penCopyAiZalo') { copyPlainText((document.getElementById('s16AiZaloReply') || {}).value || '', 'Đã copy tin nhắn phản hồi Zalo cho Phụ Huynh!'); return true; }
   if (act === 'penForceTick') {
     var rFt = await ApiClient.post({ mode: 'penaltyAction', cmd: 'toggleTick', studentId: el.getAttribute('data-id'), unit: PenaltyState.unit, ticked: true });

@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.32 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.35 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Chuyen tab 0ms khong lag, soi gom 3 cot/luot nhanh gap 3x,
 //        xep hang Model tu XIN NHAT (S+) -> DOM NHAT (D), co nut soi rieng
 //        cac key vang/loi trong 3 giay & dich loi Google/Groq chuan xac.
@@ -64,7 +64,7 @@ async function loadAdminKeyHub_(force) {
         }).catch(function () {});
       }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.32.');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.35.');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub: ' + String((e && e.message) || e);
@@ -146,11 +146,17 @@ function renderAdmTs10KeyHubHtml_() {
 
   if (AdmKeyHubState.view === 'tasks') {
     var mode = v.routing_mode || 'SAVE_GEMINI_GROQ_FIRST';
+    var taskMap = v.task_models || {};
     var tRows = (v.tasks || []).map(function (t) {
       var pBg = t.primary === 'GROQ' ? '#d1fae5;color:#065f46;' : '#ede9fe;color:#5b21b6;';
+      var isVis = (t.id === 'PENALTY_VISION' || t.id === 'OCR_SCAN_VISION');
+      var selVal = taskMap[t.id] || 'AUTO';
+      var pickHtml = typeof renderAiModelSelectHtml_ === 'function'
+        ? renderAiModelSelectHtml_('', selVal, { visionOnly: isVis, dataAttr: 'data-in="admKhTaskModel" data-task="' + escapeHtml(t.id) + '"' })
+        : '<code>' + escapeHtml(selVal) + '</code>';
       return '<tr><td style="text-align:left;"><b>' + escapeHtml(t.name) + '</b><br><small style="color:#475569;">' + escapeHtml(t.note) + '</small></td>' +
         '<td><span class="pill" style="background:' + pBg + 'font-weight:900;">' + escapeHtml(t.primary) + '</span></td>' +
-        '<td style="text-align:left;font-size:11.5px;"><code>' + escapeHtml((t.primaryModels || []).join(' → ')) + '</code></td>' +
+        '<td style="text-align:left;">' + pickHtml + '<div style="font-size:10px;color:#64748b;margin-top:2px;">Mặc định: ' + escapeHtml((t.primaryModels || []).slice(0, 3).join(' → ')) + '</div></td>' +
         '<td style="text-align:left;font-size:11.5px;">' + escapeHtml(t.fallback || '') + '</td></tr>';
     }).join('');
 
@@ -246,7 +252,7 @@ async function runProgressiveCloudProbe_(onlyKeyIds) {
     try {
       var pay = { mode: 'ts10Action', cmd: 'khProbeColumn', modelId: item.id };
       if (onlyKeyIds && onlyKeyIds.length) pay.onlyKeyIds = onlyKeyIds;
-      var r = await ApiClient.post(pay, 48000);
+      var r = await ApiClient.post(pay, 65000);
       if (r && r.status === 'ok' && r.vault) {
         if ((r.savedAtMs || 0) >= maxSavedMs) { maxSavedMs = r.savedAtMs || Date.now(); AdmKeyHubState.vault = r.vault; }
         AdmKeyHubState.cloudReady = true; okCols++;
@@ -254,7 +260,7 @@ async function runProgressiveCloudProbe_(onlyKeyIds) {
         errs.push(item.label + ': ' + ((r && r.message) || 'Lỗi'));
       }
     } catch (eC) {
-      errs.push(item.label + ': Quá hạn 48s (model Google đang phản hồi chậm — bấm ↻ Soi riêng cột này)');
+      errs.push(item.label + ': Quá hạn 65s (model Google đang phản hồi chậm — bấm ↻ Soi riêng cột này)');
     } finally {
       doneCnt++;
       inFlight = inFlight.filter(function (x) { return x !== item.label; });
@@ -265,8 +271,11 @@ async function runProgressiveCloudProbe_(onlyKeyIds) {
   }
 
   try {
-    // Warm step 1: run first fast Gemini/Groq column alone so all keys learn bestGw immediately!
-    if (queue.length) { await runOneCol_(queue[cursor++]); }
+    // Warm step 1: run GROQ + first fast Gemini column in parallel (disjoint key pools) so ALL Gemini keys learn bestGw immediately!
+    var warmTasks = [];
+    if (cursor < queue.length && queue[cursor].id === 'GROQ') warmTasks.push(runOneCol_(queue[cursor++]));
+    if (cursor < queue.length) warmTasks.push(runOneCol_(queue[cursor++]));
+    if (warmTasks.length) await Promise.all(warmTasks);
     // Run remaining columns with 2 concurrent independent GAS calls (1 col = 1 call -> 0 cascading timeouts!)
     async function worker_() {
       while (cursor < queue.length) {

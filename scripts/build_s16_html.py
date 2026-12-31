@@ -50,6 +50,8 @@ JS_ORDER = [
     'js_admin_ts10.js',
     'js_admin_ts10_ingest.js',
     'js_admin_ts10_keyhub_guide.js',
+    'js_ai_inspector.js',
+    'js_ai_diff_studio.js',
     'js_admin_ts10_keyhub.js',
     'js_admin_penalty.js',
     'js_admin_penalty_tools.js',

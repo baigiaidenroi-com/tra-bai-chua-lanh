@@ -117,6 +117,7 @@ var LivePulseMgr = (function () {
     if (_busy) { schedule_(nextDelayMs_()); return; }
     _busy = true;
     ApiClient.get('livePulse', { studentId: AppState.studentId }, 8000).then(function (res) {
+      if (res && (res.authRequired || (res.status === 'error' && /hết hạn|đăng nhập/i.test(String(res.message || ''))))) { stop(); return; }
       if (res && res.status === 'ok' && res.live) applyLivePayload_(res.live, !!res.hasAlert);
     }).catch(function () {}).finally(function () { _busy = false; if (_tid) schedule_(nextDelayMs_()); });
   }

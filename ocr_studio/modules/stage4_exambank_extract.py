@@ -193,6 +193,7 @@ def _build_question(raw: dict[str, Any], source_file: str, page_hint: int) -> Ex
     acc_list = [str(x).strip() for x in acc_raw if str(x).strip()] if isinstance(acc_raw, list) else []
     q = ExamQuestion(
         source_file=source_file,
+        ai_model=str(raw.get("ai_model") or "offline_regex").strip(),
         page=int(raw.get("page") or page_hint or 1),
         question_no=str(raw.get("question_no") or "").strip(),
         topic=topic,
@@ -309,7 +310,8 @@ def extract_questions_gemini(
                 g_res = call_groq_pool(groq_rotator, prompt_text=prompt, system_instruction=EXTRACT_SYSTEM_PROMPT)
             if isinstance(g_res, dict) and g_res.get("ok"):
                 items = repair_json_array(g_res.get("text") or "")
-                out = [q for raw in items if isinstance(raw, dict) and (q := _build_question(raw, source_file, page_hint))]
+                g_tag = f"groq:{g_res.get('model') or 'groq'}"
+                out = [q for raw in items if isinstance(raw, dict) and (q := _build_question({**raw, "ai_model": g_tag}, source_file, page_hint))]
                 if out:
                     return out
         except Exception:
@@ -341,7 +343,7 @@ def extract_questions_gemini(
         record_key_usage(key, model, res["status"], res["code"], res["gateway"], res["error"])
         if res["ok"]:
             items = repair_json_array(res["text"])
-            out = [q for raw in items if isinstance(raw, dict) and (q := _build_question(raw, source_file, page_hint))]
+            out = [q for raw in items if isinstance(raw, dict) and (q := _build_question({**raw, "ai_model": model}, source_file, page_hint))]
             if out:
                 return out
             continue

@@ -65,6 +65,7 @@ def to_ts10_item(q) -> tuple[dict[str, Any], list[str]]:
         "explain_vi": q.explanation,
         "formula": q.formula,
         "source_file": q.source_file,
+        "ai_model": getattr(q, "ai_model", "") or "ocr_local",
     }
     if tid in ("01", "02"):
         item["ipa"] = q.ipa

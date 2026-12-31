@@ -31,12 +31,22 @@ async function loadAdminTs10Data_(force) {
 async function loadAdminTs10TopicFile_(topicId) {
   var tid = String(topicId || '01').padStart(2, '0');
   AdmTs10State.selTopic = tid; AdmTs10State.editIdx = -1; AdmTs10State.dirty = false;
+  if (!AdmTs10State.matrix) {
+    try { var rMx = await fetch('data/ts10/matrix_hcm_2027.json?v=' + Date.now(), { cache: 'no-store' }); if (rMx.ok) AdmTs10State.matrix = await rMx.json(); } catch (eMx) {}
+  }
   var mx = AdmTs10State.matrix || { topics: [] };
   var tp = (mx.topics || []).find(function (t) { return t.id === tid; });
   if (!tp) return;
   try {
+    try {
+      var rOv = await ApiClient.get('ts10Action', { cmd: 'khGetLiveOverrides', studentId: AppState.studentId || 'T11' }, 15000);
+      if (rOv && rOv.status === 'ok' && rOv.liveOverrides && typeof setTs10LiveOverrides_ === 'function') setTs10LiveOverrides_(rOv.liveOverrides);
+    } catch (eOv) {}
     var r = await fetch('data/ts10/' + tp.file + '?v=' + Date.now(), { cache: 'no-store' });
-    if (r.ok) AdmTs10State.topicData = await r.json();
+    if (r.ok) {
+      AdmTs10State.topicData = await r.json();
+      if (typeof applyTs10LiveOverrides_ === 'function' && AdmTs10State.topicData && Array.isArray(AdmTs10State.topicData.items)) applyTs10LiveOverrides_(AdmTs10State.topicData.items);
+    }
   } catch (e) { AppUI.toast('Không tải được file ' + tp.file); }
   renderCurrentScreen();
 }
@@ -96,7 +106,8 @@ function renderAdmTs10EditorHtml_() {
       '<div class="grid-2" style="margin-bottom:6px;"><div><label style="font-size:11px;font-weight:900;">Đáp án chuẩn (answer):</label><input id="admTs10EdAns" class="inp" style="padding:6px;font-size:12px;" value="' + escapeHtml(eq.answer || '') + '"></div><div><label style="font-size:11px;font-weight:900;">Evidence Quote (Reading/Cloze):</label><input id="admTs10EdQuote" class="inp" style="padding:6px;font-size:12px;" value="' + escapeHtml(eq.evidence_quote || '') + '"></div></div>' +
       '<label style="font-size:11px;font-weight:900;">Công thức / Giải thích:</label><input id="admTs10EdExp" class="inp" style="padding:6px;font-size:12px;margin-bottom:6px;" value="' + escapeHtml(eq.explain_vi || eq.formula || '') + '">' +
       '<label style="font-size:11px;font-weight:900;">Bẫy Sở GD (trap_note):</label><input id="admTs10EdTrap" class="inp" style="padding:6px;font-size:12px;margin-bottom:8px;" value="' + escapeHtml(eq.trap_note || '') + '">' +
-      '<div style="display:flex;gap:6px;"><button class="btn btn-sm btn-green" data-act="admTs10SaveQ">💾 LƯU TẠM CÂU NÀY</button><button class="btn btn-sm" data-act="admTs10CancelEd">HỦY</button></div></div>';
+      (typeof renderTs10InspectorBarHtml_ === 'function' ? renderTs10InspectorBarHtml_(eq, 'admin', AdmTs10State.editIdx) : '') +
+      '<div style="display:flex;gap:6px;margin-top:6px;"><button class="btn btn-sm btn-green" data-act="admTs10SaveQ">💾 LƯU LÊN DRIVE LIVE (HS NHẬN NGAY)</button><button class="btn btn-sm" data-act="admTs10CancelEd">HỦY</button></div></div>';
   }
 
   var listHtml = shown.map(function (x) {
@@ -105,7 +116,7 @@ function renderAdmTs10EditorHtml_() {
     if ((q.topic === '05' || q.topic === '06' || q.topic === '08') && (!q.evidence_quote || String(q.passage || '').toLowerCase().replace(/\s+/g, ' ').indexOf(String(q.evidence_quote).trim().toLowerCase().replace(/\s+/g, ' ')) === -1)) { okAudit = false; auditLbl = '⚠️ Lệch evidence_quote'; }
     return '<div class="neo-card" style="padding:9px;margin-bottom:7px;background:#fff;">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
-        '<div><span class="pill" style="background:#111;color:#facc15;">' + escapeHtml(q.id || ('#' + (x.idx + 1))) + ' · Lv' + q.level + '</span> <span class="pill" style="background:' + (okAudit ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#b91c1c;') + '">' + auditLbl + '</span></div>' +
+        '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;"><span class="pill" style="background:#111;color:#facc15;">' + escapeHtml(q.id || ('#' + (x.idx + 1))) + ' · Lv' + q.level + '</span> <span class="pill" style="background:' + (okAudit ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#b91c1c;') + '">' + auditLbl + '</span> ' + (q._fromDrive ? '<span class="pill" style="background:#dcfce7;color:#14532d;font-size:9.5px;">☁️ Drive Live</span> ' : '') + (q._flagged ? '<span class="pill" style="background:#fee2e2;color:#b91c1c;font-size:9.5px;">🚩 Gắn cờ</span> ' : '') + (typeof khFormatModelBadgeHtml_ === 'function' ? khFormatModelBadgeHtml_(q.ai_model || q.source_engine || '', 'Bộ đề gốc') : '') + '</div>' +
         '<button class="btn btn-sm btn-yellow" data-act="admTs10EditQ" data-idx="' + x.idx + '">✏️ SỬA</button></div>' +
       '<div style="font-size:12.5px;font-weight:800;color:#0f172a;">' + escapeHtml(q.prompt || '') + '</div>' +
       '<div style="font-size:12px;font-weight:800;color:#15803d;margin-top:3px;">Đáp án: ' + escapeHtml(q.answer || '') + (Array.isArray(q.ipa) ? (' · IPA: ' + escapeHtml(q.ipa.join(' | '))) : '') + '</div>' +
@@ -114,7 +125,8 @@ function renderAdmTs10EditorHtml_() {
 
   return '<div class="neo-card"><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px;">' + tBtns + '</div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><div style="display:flex;gap:5px;">' + lvBtns + '</div>' +
-    '<button class="btn btn-sm ' + (AdmTs10State.dirty ? 'btn-red' : 'btn-green') + '" data-act="admTs10DownloadJson">💾 TẢI FILE JSON ' + (AdmTs10State.dirty ? '(CÓ SỬA!)' : '') + '</button></div></div>' + editForm + listHtml;
+    '<div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm" style="background:#7c3aed;color:#fff;" data-act="aiOpenSuperPromptBatch">⚡ SUPER PROMPT HÀNG LOẠT</button>' +
+    '<button class="btn btn-sm ' + (AdmTs10State.dirty ? 'btn-red' : 'btn-green') + '" data-act="admTs10DownloadJson">💾 TẢI FILE JSON ' + (AdmTs10State.dirty ? '(CÓ SỬA!)' : '') + '</button></div></div></div>' + editForm + listHtml;
 }
 
 function renderAdmTs10RadarHtml_() {
@@ -158,6 +170,7 @@ async function handleAdminTs10Click(act, el) {
   }
   if (typeof handleAdminTs10IngestClick_ === 'function' && (await handleAdminTs10IngestClick_(act, el))) return true;
   if (typeof handleAdminKeyHubClick_ === 'function' && (await handleAdminKeyHubClick_(act, el))) return true;
+  if (typeof handleAiInspectorClick_ === 'function' && (await handleAiInspectorClick_(act, el))) return true;
   if (act === 'admTs10OpenCell') {
     AdmTs10State.subTab = 'editor';
     AdmTs10State.selLevel = parseInt(el.getAttribute('data-lv'), 10) || 0;
@@ -177,14 +190,22 @@ async function handleAdminTs10Click(act, el) {
     q.explain_vi = String((document.getElementById('admTs10EdExp') || {}).value || '');
     q.trap_note = String((document.getElementById('admTs10EdTrap') || {}).value || '');
     AdmTs10State.dirty = true; AdmTs10State.editIdx = -1;
-    AppUI.toast('✅ Đã lưu tạm! Bấm [💾 TẢI FILE JSON] để xuất file đè vào data/ts10/.');
+    q.ai_model = q.ai_model || 'GV sửa tay';
+    try {
+      var rSq = await ApiClient.post({ mode: 'ts10Action', cmd: 'khSaveTs10Override', studentId: AppState.studentId || 'T11', entry: { id: q.id || '', q_hash: q.q_hash || '', topic: q.topic || '', prompt: q.prompt, answer: q.answer, explain_vi: q.explain_vi, trap_note: q.trap_note, evidence_quote: q.evidence_quote || '', ai_model: q.ai_model } }, 20000);
+      if (rSq && rSq.status === 'ok') { if (rSq.liveOverrides && typeof setTs10LiveOverrides_ === 'function') setTs10LiveOverrides_(rSq.liveOverrides); q._fromDrive = true; AppUI.toast('✅ Đã lưu thẳng lên Drive Live! Học sinh mở bài sẽ nhận ngay.'); }
+      else { AppUI.toast('✅ Đã lưu tạm (Drive chưa nối) — bấm [💾 TẢI FILE JSON] để xuất.'); }
+    } catch (eSq) { AppUI.toast('✅ Đã lưu tạm — bấm [💾 TẢI FILE JSON] để xuất.'); }
     renderCurrentScreen(); return true;
   }
   if (act === 'admTs10DownloadJson') {
     if (!AdmTs10State.topicData) { AppUI.toast('Chưa mở file chuyên đề nào!'); return true; }
     var mx = AdmTs10State.matrix || { topics: [] }, tp = (mx.topics || []).find(function (t) { return t.id === AdmTs10State.selTopic; });
     var fn = (tp && tp.file) || ('ts10_' + AdmTs10State.selTopic + '.json');
-    var blob = new Blob([JSON.stringify(AdmTs10State.topicData, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
+    var cleanExport = Object.assign({}, AdmTs10State.topicData, { items: (AdmTs10State.topicData.items || []).map(function (it) {
+      var o = {}; Object.keys(it || {}).forEach(function (k) { if (k.charAt(0) !== '_') o[k] = it[k]; }); return o;
+    }) });
+    var blob = new Blob([JSON.stringify(cleanExport, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
     var dlUrl = URL.createObjectURL(blob); var a = document.createElement('a'); a.href = dlUrl; a.download = fn;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(dlUrl); }, 1000);
     AdmTs10State.dirty = false; AppUI.toast('💾 Đã tải về ' + fn + '! Thả vào data/ts10/ rồi chạy build & push.');

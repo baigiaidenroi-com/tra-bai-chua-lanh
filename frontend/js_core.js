@@ -7,8 +7,8 @@
 var S16_CONFIG = {
   API_URL: '__MASTER_EXEC_URL__',
   ENV_MODE: '__ENV_MODE__',
-  CLIENT_VERSION: 'v3.32',
-  BUILD_ID: 'BLD-20261231-S16-v3.32'
+  CLIENT_VERSION: 'v3.35',
+  BUILD_ID: 'BLD-20261231-S16-v3.35'
 };
 var PETS_S16 = [
   { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
@@ -305,6 +305,7 @@ var HeartbeatMgr = (function () {
     if (document.hidden || AppState.impersonating || !AppState.studentId || AppState.studentId === 'T11') return;
     ApiClient.get('heartbeat', { studentId: AppState.studentId, deviceId: AppState.deviceId, token: AppState.sessionToken }, 15000).then(function (res) {
       if (!res) return;
+      if (res.authRequired || (res.status === 'error' && /hết hạn|đăng nhập lại/i.test(String(res.message || '')))) { stop(); return; }
       if (res.status === 'kicked') {
         stop();
         if (typeof showSkullKickOverlay === 'function') showSkullKickOverlay(AppState.studentId);

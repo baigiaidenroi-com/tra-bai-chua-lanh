@@ -93,7 +93,8 @@ var Ts10S16 = (function () {
       },
       daily: ts.daily, seenCount: Object.keys(ts.seen).length, seenHashes: Object.keys(ts.seen).slice(-600),
       bbCount: ts.bb.length, bb: ts.bb.slice(0, 60),
-      missions: ad.missions, topicSummary: ad.topicSummary, weakestTwo: ad.weakestTwo
+      missions: ad.missions, topicSummary: ad.topicSummary, weakestTwo: ad.weakestTwo,
+      liveOverrides: (typeof CloudAiDispatcherS16 !== 'undefined') ? CloudAiDispatcherS16.getLiveOverridesForClient(/^(T1|T2|T11)$/i.test(sid) || S16Security.isAdmin(params && params.adminToken)) : null
     };
   }
 
@@ -285,6 +286,15 @@ var Ts10S16 = (function () {
     if (act === 'khDisableKeys' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.disableKeysBatch(grade, params);
     if (act === 'khDeleteKey' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.deleteKey(grade, params);
     if (act === 'khSaveTaskPolicy' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.saveTaskPolicy(grade, params);
+    if (act === 'khSaveTaskModel' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.saveTaskModel(grade, params);
+    if (act === 'khGetAllModelsPublic' && typeof CloudAiDispatcherS16 !== 'undefined') return CloudAiDispatcherS16.getPublicModelCatalog(grade, params);
+    if (act === 'khGetLiveOverrides' && typeof CloudAiDispatcherS16 !== 'undefined') return CloudAiDispatcherS16.getLiveOverrides(grade, params);
+    if (act === 'khRerunTs10Question' && typeof CloudAiDispatcherS16 !== 'undefined') return CloudAiDispatcherS16.rerunTs10Question(grade, params);
+    if (act === 'khSaveTs10Override' && typeof CloudAiDispatcherS16 !== 'undefined') return CloudAiDispatcherS16.saveTs10Override(grade, params);
+    if (act === 'khRollbackTs10Override' && typeof CloudAiDispatcherS16 !== 'undefined') return CloudAiDispatcherS16.rollbackTs10Override(grade, params);
+    if (act === 'khFlagTs10Question' && typeof CloudAiDispatcherS16 !== 'undefined') return CloudAiDispatcherS16.toggleFlagTs10Question(grade, params);
+    if (act === 'khRerunPenaltySubmission' && typeof CloudAiDispatcherS16 !== 'undefined') return CloudAiDispatcherS16.rerunPenaltySubmission(grade, params);
+    if (act === 'khCommitPenaltyRerun' && typeof CloudAiDispatcherS16 !== 'undefined') return CloudAiDispatcherS16.commitPenaltyRerun(grade, params);
     if (act === 'khToggleModel' && typeof CloudKeyHubStoreS16 !== 'undefined') return CloudKeyHubStoreS16.toggleModelColumn(grade, params);
     if (act === 'khProbeColumn' && typeof CloudKeyHubProbeS16 !== 'undefined') return CloudKeyHubProbeS16.probeColumn(grade, params);
     if (act === 'khProbeBatch' && typeof CloudKeyHubProbeS16 !== 'undefined') return CloudKeyHubProbeS16.probeBatch(grade, params);

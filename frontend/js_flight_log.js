@@ -16,7 +16,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.32', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.35', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -154,7 +154,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.32',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.35',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -213,7 +213,8 @@ var S16FlightLog = (function () {
 
   window.addEventListener('error', function (ev) {
     if (ev && ev.target && ev.target !== window && (ev.target.src || ev.target.href)) {
-      record('RES_ERR', 'Lỗi tải tài nguyên: ' + (ev.target.tagName || '') + ' ' + (ev.target.src || ev.target.href));
+      var uRes = String(ev.target.src || ev.target.href || ''); if (uRes.indexOf('vercel.live/_next-live/') >= 0) return;
+      record('RES_ERR', 'Lỗi tải tài nguyên: ' + (ev.target.tagName || '') + ' ' + uRes);
       return;
     }
     record('JS_ERR', (ev && ev.message) || 'Unknown JS error', {

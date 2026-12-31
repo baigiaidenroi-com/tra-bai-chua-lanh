@@ -128,7 +128,9 @@ var StudentPenaltyS16 = (function () {
 
     var tasks = getStudentTasks(g, sid);
     if (tasks.status !== 'ok') return tasks;
-    if (tasks.usedToday >= tasks.maxPerDay) {
+    var isInspStu = /^(T1|T2|T11)$/i.test(sid);
+    var dryCompare = isInspStu && (params.dryCompare === true || params.dryCompare === '1');
+    if (!dryCompare && tasks.usedToday >= tasks.maxPerDay) {
       return { status: 'error', message: 'Hôm nay bạn đã nộp đủ tối đa ' + tasks.maxPerDay + ' lượt chấm AI! Hãy kiểm tra kỹ bài trước khi nộp vào ngày mai.' };
     }
     var uObj = tasks.units.find(function (x) { return x.unit === unit; });
@@ -147,15 +149,15 @@ var StudentPenaltyS16 = (function () {
       }
     }
 
-    // 2. Luu anh vao Drive (05_ANH_VIET_PHAT/Khoi_X/U_Y) de Admin hau kiem 1-Click
-    var savedPhotos = savePhotosToDrive_(g, unit, sid, imgs);
+    // 2. Luu anh vao Drive (05_ANH_VIET_PHAT/Khoi_X/U_Y) — bo qua khi T1/T2 dang so sanh dryCompare!
+    var savedPhotos = dryCompare ? [] : savePhotosToDrive_(g, unit, sid, imgs);
 
     // 3. Goi Gemini Vision AI bang bo Prompt & Quy tac 3 tang chong bat oan + chong viet nhang cuoi
     var wordLines = uObj.errors.map(function (w, idx) { return (idx + 1) + '. [' + w.subj + '] "' + w.en + '" (' + w.vn + ')'; }).join('\n');
     var strictness = parseInt(rules.PENALTY_STRICTNESS, 10) === 2 ? 2 : 1;
     var prompt = PenaltyAiS16.buildGradingPrompt({ studentName: tasks.studentName, sid: sid, unit: unit, reqCount: reqCount, imgCount: imgs.length, wordCount: uObj.errors.length, wordLines: wordLines, strictness: strictness });
 
-    var aiRes = PenaltyAiS16.callGeminiVision(apiKey, prompt, imgs);
+    var aiRes = PenaltyAiS16.callGeminiVision(apiKey, prompt, imgs, isInspStu ? String(params.overrideModel || '').trim() : '');
     if (!aiRes.ok) return { status: 'error', message: 'AI Vision tạm bận: ' + aiRes.message };
 
     var rep = PenaltyAiS16.evaluateVerdict(aiRes.data, tasks.studentName, unit, reqCount, strictness, dupOther ? 'OTHER_SUBMISSION' : '');
@@ -183,6 +185,9 @@ var StudentPenaltyS16 = (function () {
       mailBody = 'BÀI VIẾT PHẠT UNIT ' + unit + ' CẦN BỔ SUNG RIÊNG CÁC TỪ SAU (các từ đạt rồi KHÔNG cần chép lại):\n' + missText;
     }
 
+    if (dryCompare) {
+      return { status: 'ok', dryCompare: true, eventId: '', unit: unit, passed: finalPass, autoTicked: false, isHandwritten: isHand, duplicateSuspect: dupSuspect, duplicateOf: '', penaltyChecked: newPenChecked, photos: [], model: aiRes.model, verdictTier: tier, legibilityScore: rep.legibilityScore || 7, report: rep, mailSent: '' };
+    }
     var evId = '';
     CoreHub.withGradeLock(g, function () {
       var nowMs = Date.now();
@@ -201,7 +206,7 @@ var StudentPenaltyS16 = (function () {
     return {
       status: 'ok', eventId: evId, unit: unit, passed: finalPass, autoTicked: autoTicked,
       isHandwritten: isHand, duplicateSuspect: dupSuspect, duplicateOf: '',
-      penaltyChecked: newPenChecked, photos: savedPhotos, model: aiRes.model,
+      penaltyChecked: newPenChecked, photos: savedPhotos, model: isInspStu ? aiRes.model : '',
       verdictTier: tier, legibilityScore: rep.legibilityScore || 7, report: rep, mailSent: mailBody
     };
   }
@@ -219,7 +224,7 @@ var StudentPenaltyS16 = (function () {
       if (list.length < 60) {
         list.push({
           eventId: e.id, time: e.timeStr, studentId: e.sender, studentName: pl.studentName || e.sender,
-          unit: uN, state: e.state, passed: !!pl.passed, autoTicked: !!pl.autoTicked,
+          unit: uN, state: e.state, model: pl.model || '', passed: !!pl.passed, autoTicked: !!pl.autoTicked,
           isHandwritten: pl.isHandwritten !== false, duplicateSuspect: !!pl.duplicateSuspect, duplicateOf: pl.duplicateOf || '',
           confidence: pl.confidence || 'MEDIUM', legibilityScore: pl.legibilityScore || 7, isScribbled: !!pl.isScribbled, verdictTier: pl.verdictTier || '', summary: pl.summary || '', reqCount: pl.reqCount || 5,
           items: pl.items || [], zaloReply: pl.zaloReply || '', photos: pl.photos || [], adminNote: pl.adminNote || ''

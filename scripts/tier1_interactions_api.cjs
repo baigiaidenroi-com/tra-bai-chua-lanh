@@ -203,6 +203,29 @@ async function runTier1Matrix({ apiUrl, postGas, logT }) {
     return rAu.results.map(x => `${x.studentId}=${x.walletGold}V (lech ${x.diff}V, ${x.txCount} gd)`).join(' | ');
   });
 
+
+  await runApiCase('T1-18: Cloud Key Hub Admin-Only & 0 Key Leak + Model Catalog T1/T11', async () => {
+    const rAdm = await pAdm({ mode: 'ts10Action', cmd: 'getKeyHubState', _request: 'GET' });
+    if (!rAdm || rAdm.status !== 'ok' || !rAdm.vault) throw new Error('Admin getKeyHubState loi');
+    if (/(?:AIza[0-9A-Za-z_\-]{30,}|gsk_[0-9A-Za-z]{25,})/.test(JSON.stringify(rAdm))) throw new Error('LO BAO MAT: Lo raw API key trong getKeyHubState!');
+    const rCat = await pT1({ mode: 'ts10Action', cmd: 'khGetAllModelsPublic', _request: 'GET' });
+    if (!rCat || rCat.status !== 'ok' || !Array.isArray(rCat.catalog) || !rCat.catalog.length) throw new Error('T1 khGetAllModelsPublic loi');
+    const rIg = await pAdm({ mode: 'ts10Action', cmd: 'getIngestStatus', _request: 'GET' });
+    if (!rIg || rIg.status !== 'ok') throw new Error('Admin getIngestStatus loi');
+    return `KeyHub=${rAdm.vault.total_keys} keys (0 leak) · Catalog=${rCat.catalog.length} models · Ingest OK`;
+  });
+
+  await runApiCase('T1-19: Drive Live Override Save -> Live Read -> Rollback sach se', async () => {
+    const testKey = 'T1_LIVE_OV_TEST_' + Date.now();
+    const rSv = await pT1({ mode: 'ts10Action', cmd: 'khSaveTs10Override', entry: { id: testKey, q_hash: testKey, topic: '01', answer: 'C', explain_vi: 'Giai thich thu nghiem Drive Live v3.33', ai_model: 'gemini-4-hydrogen', ai_tier: 'S+' } });
+    if (!rSv || rSv.status !== 'ok' || !rSv.liveOverrides || !rSv.liveOverrides.items[testKey]) throw new Error('khSaveTs10Override loi: ' + JSON.stringify(rSv).slice(0, 140));
+    const rRd = await pT1({ mode: 'ts10Action', cmd: 'khGetLiveOverrides', _request: 'GET' });
+    if (!rRd || rRd.status !== 'ok' || !rRd.liveOverrides.items[testKey] || rRd.liveOverrides.items[testKey].ai_model !== 'gemini-4-hydrogen') throw new Error('T1 khong doc duoc ai_model tu Drive Live!');
+    const rRb = await pT1({ mode: 'ts10Action', cmd: 'khRollbackTs10Override', key: testKey, toOrigin: true });
+    if (!rRb || rRb.status !== 'ok' || (rRb.liveOverrides && rRb.liveOverrides.items && rRb.liveOverrides.items[testKey])) throw new Error('khRollbackTs10Override khong xoa sach ban test!');
+    return 'Save Drive Live -> Read Provenance -> Rollback 1-Click PASS 100%!';
+  });
+
   return results;
 }
 

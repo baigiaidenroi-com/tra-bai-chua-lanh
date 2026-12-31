@@ -30,7 +30,7 @@ const TARGET_URL = process.env.S16_POV_URL || 'https://tra-bai-chua-lanh-git-sta
 const SILENT_MODE = process.env.S16_SILENT_MODE === '1';
 const NO_OPEN_REPORT = SILENT_MODE || process.env.S16_NO_OPEN_REPORT === '1';
 const SKIP_PASSED = process.env.S16_SKIP_PASSED === '1';
-const INIT_GROUPS = (process.env.S16_GROUPS || 'G1,G2,G3,G4,G5,G6,G7,G8,G9').split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
+const INIT_GROUPS = (process.env.S16_GROUPS || 'G1,G2,G3,G4,G5,G6,G7,G8,G9,G10').split(',').map(x => x.trim().toUpperCase()).filter(Boolean);
 const OPEN_FILTER_AT_START = !SILENT_MODE && process.env.S16_OPEN_FILTER === '1';
 const PASS_CACHE_PATH = path.join(__dirname, '.s16_pov_pass_cache.json');
 

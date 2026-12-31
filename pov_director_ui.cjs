@@ -20,6 +20,7 @@ const EVENT_GROUPS = [
   { id: 'G7', label: '⚔️ G7. TƯƠNG TÁC 2 CHIỀU LIVE (T1 ↔ T2 — 12 MÀN FULL A–Z!)', desc: '12 Màn đủ 100%: 3 Tầng Bơm, Kim Thân 12h, Xóa Dấu, Phản Đòn, 4 Quà Ẩn Danh, 1v1 (Đấu & Từ chối hoàn 100%), Đấu Giá 2 HS, Loa 48h, Mật Thư, Boss 0-dame & Sổ Cái 0V!' },
   { id: 'G8', label: '👑 G8. Admin T11 Full 7 Tab (VNĐ, Hòa Bình, Tab 7 TS10 & Smoke 8)', desc: 'Quy đổi VNĐ 10V=1đ, Hòa Bình Khối 6, Mở Unit 72h, Tab 7 🎯 KHO TS10, Két Sắt R2-02 & Smoke 8' },
   { id: 'G9', label: '🎯 G9. Ôn Thi TS10 TP.HCM 2027, Linh Vệ Sĩ 5 Cấp & livePulse', desc: 'livePulse 0.2s, Luyện Linh Vệ Sĩ, TS10 Countdown 2027, 4 IPA & Reading tô sáng evidence_quote!' }
+  { id: 'G10', label: '🤖 G10. AI Key Hub Pro, Top Bar LED, Diff Song Song & Super Prompt (T1/T11)', desc: 'Top Bar LED nhấp nháy, Tab 7.4/7.5, Tier S+->D, Task-Model Selector, T1 Provenance + Super Prompt + Diff' },
 ];
 
 const CODE_MAP_LOOKUP = {
@@ -498,7 +499,7 @@ const DIRECTOR_INIT_SCRIPT = () => {
     document.getElementById('preCombo').onclick = () => setFilterChecked(['G4', 'G5', 'G6']);
     document.getElementById('preStudy').onclick = () => setFilterChecked(['G2', 'G3']);
     document.getElementById('preAdmin').onclick = () => setFilterChecked(['G8']);
-    document.getElementById('preAll').onclick = () => setFilterChecked(['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8']);
+    document.getElementById('preAll').onclick = () => setFilterChecked(['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10']);
     document.getElementById('btnApplyFilter').onclick = () => {
       const sel = getFilterChecked();
       if (!sel.length) { flashCopy('⚠️ Hãy chọn ít nhất 1 nhóm sự kiện!'); return; }

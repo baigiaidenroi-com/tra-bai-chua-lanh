@@ -14,7 +14,7 @@ const cp = require('node:child_process');
 const ROOT = __dirname;
 const MODE = String(process.env.S16_AUTO_MODE || 'FULL').toUpperCase(); // FULL | QUICK01 | UI_ONLY
 const TARGET_URL = process.env.S16_POV_URL || 'https://tra-bai-chua-lanh-git-staging-bai-giai-den-roi.vercel.app/sandbox.html?sb=1';
-const GROUPS = process.env.S16_GROUPS || 'G1,G2,G3,G4,G5,G6,G7,G8,G9';
+const GROUPS = process.env.S16_GROUPS || 'G1,G2,G3,G4,G5,G6,G7,G8,G9,G10';
 const STAMP = (() => {
   const d = new Date(), p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
@@ -63,12 +63,21 @@ function runTier0Local() {
     results.push(runCmdCheck('Build HTML & BUILD_MANIFEST', py.cmd, [...py.args, 'scripts/build_s16_html.py']));
     if (fs.existsSync(path.join(ROOT, 'assets', 'mai.webp'))) {
       results.push(runCmdCheck('Khoa SHA-256 & Dong bo GAS (check_package)', py.cmd, [...py.args, 'scripts/check_package.py']));
-      results.push(runCmdCheck('9-Gate QA Auditor (Full 9 Cong)', py.cmd, [...py.args, 'scripts/qa_auditor_s16.py']));
+      results.push(runCmdCheck('10-Gate QA Auditor (Full 10 Cong)', py.cmd, [...py.args, 'scripts/qa_auditor_s16.py']));
     } else {
       results.push({ tier: 'T0', name: 'check_package / 149 WebP', status: 'WARN', ms: 0, detail: 'Khong thay thu muc assets/ cuc bo (bo qua kiem tra anh dia).' });
     }
-    if (fs.existsSync(path.join(ROOT, 'tests', 'test_s16_r2_audit_fixes.py'))) {
-      results.push(runCmdCheck('Unit & Regression R2 (29/29)', py.cmd, [...py.args, 'tests/test_s16_r2_audit_fixes.py']));
+    if (fs.existsSync(path.join(ROOT, 'scripts', 'rule_lock_guard.py'))) {
+      results.push(runCmdCheck('Gate 10 Permanent Rule Lock', py.cmd, [...py.args, 'scripts/rule_lock_guard.py']));
+    }
+    const pyTests = fs.existsSync(path.join(ROOT, 'tests'))
+      ? fs.readdirSync(path.join(ROOT, 'tests')).filter(f => /^test_.*\.py$/i.test(f)).sort()
+      : [];
+    for (const pt of pyTests) {
+      results.push(runCmdCheck(`Py Suite (${pt})`, py.cmd, [...py.args, path.join('tests', pt)]));
+    }
+    if (fs.existsSync(path.join(ROOT, 'ocr_studio', 'main.py'))) {
+      results.push(runCmdCheck('OCR 5-Stage Benchmark (5 mau kho)', py.cmd, [...py.args, 'ocr_studio/main.py', '--benchmark']));
     }
   } else {
     results.push({ tier: 'T0', name: 'Python 3 Local Checks', status: 'WARN', ms: 0, detail: 'May chua cai Python 3 — bo qua script .py.' });

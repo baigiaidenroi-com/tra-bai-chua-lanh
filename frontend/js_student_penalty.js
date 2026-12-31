@@ -112,6 +112,7 @@ function renderStudentPenaltyModal_() {
     resHtml = '<div class="neo-card" style="background:' + (rs.passed ? '#f0fdf4;border-color:#16a34a;' : '#fef2f2;border-color:#dc2626;') + '">' +
       '<div style="font-size:13px;font-weight:900;color:' + (rs.passed ? '#166534' : '#b91c1c') + ';margin-bottom:6px;">' + headline + '</div>' +
       '<div style="font-size:12px;font-weight:700;margin-bottom:8px;">' + escapeHtml(rp.summary || '') + '</div>' +
+      (typeof renderPenaltyInspectorBarHtml_ === 'function' ? renderPenaltyInspectorBarHtml_(rs.model || '', 'penStuRerunModelSel', 'aiRerunPenStu', '', true) : '') +
       (rows ? '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Từ Yêu Cầu</th><th>Số Lần Viết</th><th>Kết Quả</th><th>Nhận Xét</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') + '</div>';
   }
 
@@ -159,14 +160,25 @@ async function handleStudentPenaltyClick(act, el) {
   if (act === 'spPickUnit') { StuPenState.unit = parseInt(el.getAttribute('data-u'), 10) || 7; StuPenState.images = []; StuPenState.lastResult = null; renderStudentPenaltyModal_(); return true; }
   if (act === 'spPickFiles') { var fi = document.getElementById('s16SpFileInp'); if (fi) fi.click(); return true; }
   if (act === 'spDelImg') { StuPenState.images.splice(parseInt(el.getAttribute('data-idx'), 10), 1); renderStudentPenaltyModal_(); return true; }
-  if (act === 'spRunAi') {
-    if (AppState.impersonating && AppState.impReadOnly) { AppUI.toast('Đang khóa CHỈ ĐỌC! Bấm nút [CHỈ ĐỌC] trên thanh vàng để mở Test Thật.'); return true; }
-    if (!StuPenState.images.length || StuPenState.submitting) return true;
-    StuPenState.submitting = true; StuPenState.lastResult = null; renderStudentPenaltyModal_();
+  if (act === 'spRunAi') { await submitStudentPenaltyImages_('AUTO'); return true; }
+  return false;
+}
+async function submitStudentPenaltyImages_(overrideModel, isCompare) {
+    if (AppState.impersonating && AppState.impReadOnly) { AppUI.toast('Đang khóa CHỈ ĐỌC! Bấm nút [CHỈ ĐỌC] trên thanh vàng để mở Test Thật.'); return; }
+    var srcImgs = StuPenState.images.length ? StuPenState.images : (StuPenState.lastImages || []);
+    if (!srcImgs.length || StuPenState.submitting) { AppUI.toast('Hãy chọn ít nhất 1 ảnh bài viết phạt!'); return; }
+    var prevRes = isCompare ? StuPenState.lastResult : null, t0 = Date.now();
+    StuPenState.submitting = true; if (!isCompare) StuPenState.lastResult = null; renderStudentPenaltyModal_();
     try {
-      var imgsPay = StuPenState.images.map(function (im) { return { mimeType: im.mimeType, data: im.data }; });
-      var r = await ApiClient.post({ mode: 'studentPenaltyAction', cmd: 'submitImages', studentId: AppState.studentId, unit: StuPenState.unit, images: imgsPay }, 95000);
+      var imgsPay = srcImgs.map(function (im) { return { mimeType: im.mimeType, data: im.data }; });
+      StuPenState.lastImages = srcImgs.slice();
+      var r = await ApiClient.post({ mode: 'studentPenaltyAction', cmd: 'submitImages', studentId: AppState.studentId, unit: StuPenState.unit, overrideModel: overrideModel || 'AUTO', dryCompare: !!isCompare, images: imgsPay }, 95000);
       if (r && r.status === 'ok') {
+        if (isCompare && prevRes && typeof openPenaltyDiffStudio_ === 'function') {
+          StuPenState.submitting = false;
+          openPenaltyDiffStudio_(prevRes, r, { ctx: 'penStu', ms: Date.now() - t0 });
+          return;
+        }
         StuPenState.lastResult = r;
         StuPenState.images = [];
         if (AppState.profile && r.penaltyChecked !== undefined) AppState.profile.penaltyChecked = r.penaltyChecked;
@@ -178,8 +190,5 @@ async function handleStudentPenaltyClick(act, el) {
         if (r.passed && typeof pushLocalPersonalLog_ === 'function') pushLocalPersonalLog_('📸 CHÉP PHẠT AI', 'Hoàn thành viết phạt Unit ' + StuPenState.unit + ' — AI đã tự tick Cổng Phụ Huynh!', 'WIN');
         AppUI.toast(r.passed ? 'ĐẠT 100%! Đã tự Tick Cổng Phụ Huynh & gửi thông báo vào Hòm Thư!' : 'AI đã chấm xong — Xem chi tiết kết quả & Hòm Thư!');
       } else { AppUI.alert('THÔNG BÁO NỘP PHẠT', (r && r.message) || 'Không thể chấm ảnh lúc này!'); }
-    } finally { StuPenState.submitting = false; renderStudentPenaltyModal_(); }
-    return true;
-  }
-  return false;
+    } finally { if (StuPenState.submitting) { StuPenState.submitting = false; renderStudentPenaltyModal_(); } }
 }

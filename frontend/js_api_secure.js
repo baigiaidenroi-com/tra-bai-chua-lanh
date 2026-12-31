@@ -11,7 +11,7 @@ var ApiClient = (function () {
   }
   function aiLedMeta_(payload) {
     var cmd = String((payload && (payload.cmd || payload.action)) || '');
-    if (/^(khProbeColumn|khProbeBatch|khTestRotation|khInspectKey|khSyncModels|testGeminiKey|gradePenaltyWithAI|autoGradeSubmission|aiGenVocab)$/.test(cmd)) {
+    if (/^(khProbeColumn|khProbeBatch|khTestRotation|khInspectKey|khSyncModels|khRerunTs10Question|khRerunPenaltySubmission|testGeminiKey|aiCheckImages|submitImages|gradePenaltyWithAI|autoGradeSubmission|aiGenVocab)$/.test(cmd)) {
       var mid = String((payload && (payload.modelId || (Array.isArray(payload.modelIds) && payload.modelIds[0]))) || '');
       var prov = mid === 'GROQ' ? 'GROQ' : (cmd === 'gradePenaltyWithAI' || cmd === 'testGeminiKey' || (mid && mid !== 'GROQ') ? 'GEMINI' : 'ALL');
       return { label: mid || cmd, provider: prov };
@@ -98,6 +98,8 @@ function s16Logout() {
   AppState.studentToken = ''; AppState.parentToken = ''; AppState.adminToken = ''; S16Session.removeItem('s16_adm_tk');
   AppState.studentId = ''; AppState.profile = null; AppState.exam = null; AppState.recentLogs = []; AppState.students = [];
   AppState.dashboardCache = {}; AppState.pvpState = null; AppState.impersonating = false; AppState.impReadOnly = false;
+  if (typeof S16AiInspState !== 'undefined') { S16AiInspState.liveOverrides = null; S16AiInspState.catalog = []; S16AiInspState.loaded = false; }
+  if (typeof Ts10State !== 'undefined') { Ts10State.server = null; Ts10State.cache = {}; Ts10State.session = null; }
   AppState.fleetStatus = 'LIVE'; AppState.previewDoneCount = 0; AppUI.closeModal(); goScreen('login');
 }
 
