@@ -590,6 +590,7 @@
   "scripts/check_package.py",
   "scripts/check_syntax.cjs",
   "scripts/configure_sandbox.py",
+  "scripts/deployer_cleanroom.py",
   "scripts/deployer_pack.py",
   "scripts/deployer_remote.py",
   "scripts/push_review.py",
@@ -613,6 +614,7 @@
   "tests/test_cloud_keyhub_v327_nontech.py",
   "tests/test_cloud_keyhub_v328_allmodels.py",
   "tests/test_cloud_keyhub_v329_tier_speed.py",
+  "tests/test_deployer_v331_cleanroom.py",
   "tests/test_ocr_groq_v320.py",
   "tests/test_ocr_key_hub_v319.py",
   "tests/test_ocr_key_hub_v321.py",
@@ -625,6 +627,7 @@
   "tests/test_ocr_studio_v315_hardened.py",
   "tests/test_ocr_studio_v316_audit.py",
   "tests/test_s16_r2_audit_fixes.py",
+  "tests/test_top_led_tier_best_v332.py",
   "tests/uploader_runtime.py",
   "vercel.json",
   "version.json"

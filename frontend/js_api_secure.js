@@ -9,8 +9,19 @@ var ApiClient = (function () {
     if (window.crypto && typeof window.crypto.randomUUID === 'function') return 'RQ_' + window.crypto.randomUUID();
     return 'RQ_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2) + '_' + Math.random().toString(36).slice(2);
   }
+  function aiLedMeta_(payload) {
+    var cmd = String((payload && (payload.cmd || payload.action)) || '');
+    if (/^(khProbeColumn|khProbeBatch|khTestRotation|khInspectKey|khSyncModels|testGeminiKey|gradePenaltyWithAI|autoGradeSubmission|aiGenVocab)$/.test(cmd)) {
+      var mid = String((payload && (payload.modelId || (Array.isArray(payload.modelIds) && payload.modelIds[0]))) || '');
+      var prov = mid === 'GROQ' ? 'GROQ' : (cmd === 'gradePenaltyWithAI' || cmd === 'testGeminiKey' || (mid && mid !== 'GROQ') ? 'GEMINI' : 'ALL');
+      return { label: mid || cmd, provider: prov };
+    }
+    return null;
+  }
   async function sendOnce_(url, body, mReq, payload, timeoutMs) {
     var ctrl = new AbortController(), start = Date.now(), tid = setTimeout(function () { ctrl.abort(); }, timeoutMs || 35000);
+    var led = aiLedMeta_(payload);
+    if (led && typeof window !== 'undefined' && typeof window.s16KhLedPulseStart === 'function') window.s16KhLedPulseStart(led.label, led.provider);
     try {
       var resp = await fetch(url, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctrl.signal, cache: 'no-store', credentials: 'omit' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -19,8 +30,10 @@ var ApiClient = (function () {
       if (res.auditProtocol !== 2) throw new Error('Backend GAS chưa là bản audit mới. Cần cập nhật GAS và frontend đồng bộ.');
       if (res.epochBoot && typeof EpochGuard !== 'undefined') EpochGuard.check(res.epochBoot);
       if (res.clientVersion && isServerVerNewer_(res.clientVersion, S16_CONFIG.CLIENT_VERSION) && typeof AppUI !== 'undefined') AppUI.showUpdateBanner(res.clientVersion);
+      if (led && typeof window !== 'undefined' && typeof window.s16KhLedPulseEnd === 'function') window.s16KhLedPulseEnd(res.status === 'ok', res, Date.now() - start);
       return { res: res, ms: Date.now() - start };
     } catch (netErr) {
+      if (led && typeof window !== 'undefined' && typeof window.s16KhLedPulseEnd === 'function') window.s16KhLedPulseEnd(false, null, Date.now() - start);
       if (typeof S16FlightLog !== 'undefined' && mReq !== 'telemetryAction') S16FlightLog.record('NET_ERR', mReq + ':' + String((payload && (payload.cmd || payload.action)) || '') + ' -> ' + (netErr && netErr.message || netErr));
       throw netErr;
     } finally { clearTimeout(tid); }

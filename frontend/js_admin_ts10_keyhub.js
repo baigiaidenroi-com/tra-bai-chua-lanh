@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.30 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.32 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Chuyen tab 0ms khong lag, soi gom 3 cot/luot nhanh gap 3x,
 //        xep hang Model tu XIN NHAT (S+) -> DOM NHAT (D), co nut soi rieng
 //        cac key vang/loi trong 3 giay & dich loi Google/Groq chuan xac.
@@ -13,6 +13,7 @@ var AdmKeyHubState = {
   loading: false,
   busy: false,
   showGuide: false,
+  showTierBest: false,
   probeProg: null,
   view: 'matrix',
   vault: null,
@@ -63,7 +64,7 @@ async function loadAdminKeyHub_(force) {
         }).catch(function () {});
       }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.30.');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.32.');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub: ' + String((e && e.message) || e);
@@ -107,6 +108,7 @@ function renderAdmTs10KeyHubHtml_() {
 
   var verdictCard = typeof renderKhHealthVerdictHtml_ === 'function' ? renderKhHealthVerdictHtml_(v) : '';
   var guideCard = typeof renderKhNonTechGuideHtml_ === 'function' ? renderKhNonTechGuideHtml_(AdmKeyHubState.showGuide) : '';
+  var tierBestCard = typeof renderKhTierBestGuideHtml_ === 'function' ? renderKhTierBestGuideHtml_(AdmKeyHubState.showTierBest) : '';
 
   var subBar = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
     '<button class="btn btn-sm ' + (AdmKeyHubState.view === 'matrix' ? 'btn-yellow' : 'btn-dark') + '" data-act="admKhView" data-val="matrix">📊 1. BẢNG SỨC KHỎE KEY</button>' +
@@ -175,6 +177,7 @@ function renderAdmTs10KeyHubHtml_() {
       (oc.log ? ('<pre style="background:#0f172a;color:#e2e8f0;padding:8px;border-radius:8px;max-height:160px;overflow:auto;font-size:11px;white-space:pre-wrap;margin:0;">' + escapeHtml(oc.log) + '</pre>') : '') + '</div>';
 
     return headCard + errBox + progBox + subBar + modeBar +
+      (typeof renderKhTierBestGuideHtml_ === 'function' ? renderKhTierBestGuideHtml_(true) : '') +
       '<div class="neo-card"><div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Công Đoạn Trong App S16</th><th>AI Chạy Chính</th><th>Thứ Tự Model</th><th>Dự Phòng Tự Động</th></tr></thead><tbody>' + tRows + '</tbody></table></div></div>' + pcCard;
   }
 
@@ -188,7 +191,7 @@ function renderAdmTs10KeyHubHtml_() {
     ? '<div class="neo-card" style="background:#fffbeb;border-color:#d97706;font-size:12px;font-weight:800;color:#92400e;">🔍 Chẩn đoán thật từ Google/Groq: ' + escapeHtml(AdmKeyHubState.diagMsg) + '</div>' : '';
 
   var cols = (v.models || []).map(function (m) {
-    return '<th>' + khTierBadgeHtml_(m.tierCode || 'C') + '<div style="margin-top:2px;">' + escapeHtml(m.label) + '</div><small style="opacity:.85;">' + escapeHtml(m.tier || '') + '</small><br><button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:10px;margin-top:2px;" data-act="admKhProbeOne" data-model="' + escapeHtml(m.id) + '" data-label="' + escapeHtml(m.label) + '"' + dis + '>↻ Soi</button></th>';
+    return '<th>' + khTierBadgeHtml_(m.tierCode || 'C') + '<div style="margin-top:2px;">' + escapeHtml(m.label) + '</div><small style="opacity:.85;">' + escapeHtml(m.tier || '') + '</small><div style="font-size:9.5px;color:#0f766e;font-weight:800;">' + (typeof khTierShortRole_ === 'function' ? khTierShortRole_(m.tierCode) : '') + '</div><button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:10px;margin-top:2px;" data-act="admKhProbeOne" data-model="' + escapeHtml(m.id) + '" data-label="' + escapeHtml(m.label) + '"' + dis + '>↻ Soi</button></th>';
   }).join('');
 
   var rows = (v.keys || []).map(function (k) {
@@ -205,8 +208,9 @@ function renderAdmTs10KeyHubHtml_() {
   }).join('') || '<tr><td colspan="12">Chưa có key nào — bấm sang mục [⚙️ 2. THÊM / XÓA KEY] để dán 1 lần nhớ mãi!</td></tr>';
 
   var pickerCard = typeof renderKhModelPickerHtml_ === 'function' ? renderKhModelPickerHtml_(v, dis) : '';
-  return headCard + errBox + progBox + verdictCard + guideCard + subBar + pickerCard + diagBox +
-    '<div class="neo-card"><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">' + gPill + ' ' + mPills + '</div>' +
+  var legendBar = typeof renderKhSymbolLegendBarHtml_ === 'function' ? renderKhSymbolLegendBarHtml_() : '';
+  return headCard + errBox + progBox + verdictCard + tierBestCard + guideCard + subBar + pickerCard + diagBox +
+    '<div class="neo-card">' + legendBar + '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">' + gPill + ' ' + mPills + '</div>' +
     '<div style="font-size:11.5px;color:#475569;margin-bottom:6px;">Xếp cột từ <b>XỊN NHẤT (Hạng S+) → DỎM NHẤT (Hạng D)</b> · Bấm ô màu để xem giải thích · Lần kiểm tra gần nhất: <b>' + escapeHtml(v.last_probe_at || 'Chưa kiểm tra') + '</b></div>' +
     '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Tài khoản Gmail &amp; Key</th>' + cols + '<th>Sống</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
 }
@@ -286,6 +290,8 @@ async function runProgressiveCloudProbe_(onlyKeyIds) {
 
 async function handleAdminKeyHubClick_(act, el) {
   if (act === 'admKhToggleGuide') { AdmKeyHubState.showGuide = !AdmKeyHubState.showGuide; renderCurrentScreen(); return true; }
+  if (act === 'admKhToggleTierBest') { AdmKeyHubState.showTierBest = !AdmKeyHubState.showTierBest; renderCurrentScreen(); return true; }
+  if (act === 'admKhJumpLed') { AdminState.tab = 'ts10'; AdmTs10State.subTab = 'keyhub'; renderCurrentScreen(); loadAdminKeyHub_(false); return true; }
   if (act === 'admKhReload') { await loadAdminKeyHub_(true); AppUI.toast('🔄 Đã làm mới danh sách Key!'); return true; }
   if (act === 'admKhView') {
     AdmKeyHubState.view = el.getAttribute('data-val') || 'matrix';

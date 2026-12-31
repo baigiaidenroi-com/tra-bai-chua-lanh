@@ -4,7 +4,7 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 echo ============================================================
-echo   CAI DAT 1-CLICK TU DONG: S16 HYBRID 5-STAGE OCR (v3.30)
+echo   CAI DAT 1-CLICK TU DONG: S16 HYBRID 5-STAGE OCR (v3.32)
 echo   Toi uu cho Windows i5-8250U / 12GB RAM / MX130 2GB VRAM
 echo ============================================================
 if not exist "keys.txt" if exist "keys.example.txt" (

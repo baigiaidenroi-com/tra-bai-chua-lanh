@@ -21,3 +21,4 @@ ocr_studio/.venv/
 ocr_studio/output/
 ocr_studio/benchmark_samples_auto/
 ocr_studio/keys_vault.json
+.s16_last_gas_sha.txt

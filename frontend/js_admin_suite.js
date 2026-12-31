@@ -80,6 +80,7 @@ async function loadAdminTabData(force) {
       if (typeof loadBetaAndCheckpoints_ === 'function') tasks.push(loadBetaAndCheckpoints_(force));
       if (typeof loadSecretVault_ === 'function') tasks.push(loadSecretVault_(force));
     }
+    if (typeof ensureKeyHubLedLoaded_ === 'function') ensureKeyHubLedLoaded_();
     if (tasks.length) await Promise.all(tasks);
     if (AppState.screen === 'admin') renderCurrentScreen();
   } catch (e) { AppUI.toast('Lỗi nạp dữ liệu Admin: ' + e.message); }
@@ -120,6 +121,7 @@ function renderAdminSuiteScreen(root) {
         '<button class="btn btn-sm btn-yellow" data-act="admRefresh">LÀM MỚI</button>' +
         '<button class="btn btn-sm" data-act="logout">THOÁT</button>' +
       '</div></div>' +
+    (typeof renderAdminTopKeyLedBarHtml_ === 'function' ? renderAdminTopKeyLedBarHtml_() : '') +
     (typeof renderErrorDigestBannerHtml === 'function' ? renderErrorDigestBannerHtml() : '') +
     (typeof renderVaultTopAlertBannerHtml === 'function' ? renderVaultTopAlertBannerHtml() : '') +
     '<div class="tab-bar">' + tabs.map(function (t) {

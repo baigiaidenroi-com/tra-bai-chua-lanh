@@ -40,7 +40,7 @@ PACK_EXCLUDE_FILES = {
     "index.html", "sandbox.html", "S16_FULL_CODE_FOR_AI.zip",
     "S16_FULL_APP_CODEBASE.zip", ".s16_pov_pass_cache.json", ".clasprc.json",
     "DEPLOY_LOG.txt", "PROMPT_MO_CHAT_MOI.txt", "00_PROMPT_MO_CHAT_MOI.txt",
-    "config_deploy.json", ".s16_gas_deploy_id", ".s16_gh_config.json", "keys.txt", "keys_vault.json"
+    "config_deploy.json", ".s16_gas_deploy_id", ".s16_gh_config.json", "keys.txt", "keys_vault.json", ".s16_last_gas_sha.txt"
 }
 PACK_EXCLUDE_EXTS = {
     ".zip", ".rar", ".7z", ".png", ".jpg", ".jpeg", ".gif",
@@ -111,7 +111,7 @@ def copy_clipboard_windows(text, prompt_file):
 
 
 def read_version_info():
-    ver, bld = "v3.30", "BLD-S16"
+    ver, bld = "v3.32", "BLD-S16"
     vp = ROOT / "version.json"
     if vp.exists():
         try:

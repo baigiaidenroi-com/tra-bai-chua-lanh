@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.30 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.32 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.30\""
+            "\"clientVersion\": \"v3.32\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.30'"
+            "clientVersion: 'v3.32'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.30'"
+            "CLIENT_VERSION: 'v3.32'"
           ]
         },
         {
@@ -1314,7 +1314,7 @@
           "file": "frontend/js_admin_ts10_keyhub_guide.js",
           "contains": [
             "function khTierBadgeHtml_(",
-            "khTierBadgeHtml_('S+')"
+            "if (tc === 'S+')"
           ]
         }
       ]
@@ -1365,6 +1365,91 @@
           "file": "backend/00C_Audit_Gateway.gs",
           "contains": [
             "khDisableKeys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-040",
+      "category": "CLEANROOM_DEPLOYER_V331",
+      "title": "Khoa Clean-Room Mirror + Diff-Write (chong chong cheo tep cu, tang toc unzip 10x), TS10 Smart-Merge, Backup nhe (bo assets/GS_CAN_EDIT), day song song Git+GAS & Smart GAS SHA Skip",
+      "added_in": "v3.31",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "scripts/deployer_cleanroom.py",
+          "contains": [
+            "def write_bytes_if_changed(",
+            "def is_full_release_zip(",
+            "def smart_merge_ts10_topic(",
+            "def prune_orphan_code_files(",
+            "MANAGED_CODE_DIRS"
+          ]
+        },
+        {
+          "file": "scripts/auto_deployer.py",
+          "contains": [
+            "import deployer_cleanroom as cleanroom",
+            "ThreadPoolExecutor(max_workers=2)",
+            "\"assets\", \"GS_CAN_EDIT\"",
+            "deployer_remote.auto_push_github"
+          ]
+        },
+        {
+          "file": "scripts/deployer_remote.py",
+          "contains": [
+            "def backend_gas_fingerprint(",
+            ".s16_last_gas_sha.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-041",
+      "category": "LIVE_LED_TIER_BEST_V332",
+      "title": "Khoa dan den chip LED LIVE tren Top Bar Admin (nhap nhay khi goi AI), thanh chu thich day du Ban 503/HAN=0, bang tu van Tier BEST & Clean-Room quet sach __pycache__ + tep bat/cjs thua goc",
+      "added_in": "v3.32",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_admin_ts10_keyhub_guide.js",
+          "contains": [
+            "renderAdminTopKeyLedBarHtml_",
+            "s16KhLedPulseStart",
+            "s16KhLedPulseEnd",
+            "renderKhSymbolLegendBarHtml_",
+            "renderKhTierBestGuideHtml_",
+            "khTierShortRole_"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_suite.js",
+          "contains": [
+            "renderAdminTopKeyLedBarHtml_",
+            "ensureKeyHubLedLoaded_"
+          ]
+        },
+        {
+          "file": "frontend/js_api_secure.js",
+          "contains": [
+            "aiLedMeta_",
+            "s16KhLedPulseStart",
+            "s16KhLedPulseEnd"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_keyhub.js",
+          "contains": [
+            "admKhToggleTierBest",
+            "admKhJumpLed",
+            "renderKhSymbolLegendBarHtml_"
+          ]
+        },
+        {
+          "file": "scripts/deployer_cleanroom.py",
+          "contains": [
+            "if \"__pycache__\" in dns:",
+            "HUONG_DAN_V"
           ]
         }
       ]

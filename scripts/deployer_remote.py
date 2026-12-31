@@ -188,8 +188,29 @@ def find_live_deployment_id(clasp_cmd, stage_dir):
     return cands[-1] if cands else ""
 
 
-def auto_deploy_gas(root, cfg, ts_str, log_fn):
+
+def backend_gas_fingerprint(root, script_id, deploy_id):
+    h = hashlib.sha256()
+    h.update(f"{script_id}|{deploy_id}\n".encode("utf-8"))
+    be_dir = Path(root) / "backend"
+    if be_dir.is_dir():
+        for f in sorted(be_dir.glob("*.gs")):
+            h.update(f.name.encode("utf-8"))
+            h.update(b":")
+            h.update(hashlib.sha256(f.read_bytes()).hexdigest().encode("ascii"))
+            h.update(b"\n")
+    return h.hexdigest()
+
+def auto_deploy_gas(root, cfg, ts_str, log_fn, force_gas=False):
     script_id = cfg.get("gas_script_id", "").strip()
+    dep_cfg = cfg.get("gas_deploy_id", "").strip()
+    sha_file = Path(root) / ".s16_last_gas_sha.txt"
+    cur_sha = backend_gas_fingerprint(root, script_id, dep_cfg)
+    if not force_gas and sha_file.is_file() and sha_file.read_text(encoding="utf-8", errors="ignore").strip() == cur_sha:
+        gs_n = len(list((Path(root) / "backend").glob("*.gs")))
+        log_line_msg = f"[6B/7 GAS] {gs_n} tep .gs khop 100% ban da day gan nhat -> Bo qua clasp push (tiet kiem ~20s)!"
+        log_fn(log_line_msg)
+        return True
     clasp_cmd = find_clasp_cmd()
     clasprc = Path.home() / ".clasprc.json"
     if clasp_cmd and clasprc.exists() and len(script_id) >= 20:
@@ -227,6 +248,7 @@ def auto_deploy_gas(root, cfg, ts_str, log_fn):
                     log_fn(f"[6B/7 GAS LOI DEPLOY] {(rd.stderr or rd.stdout).strip()[:240]}")
                     return False
                 (root / ".s16_gas_deploy_id").write_text(dep_id + "\n", encoding="utf-8")
+                sha_file.write_text(backend_gas_fingerprint(root, script_id, dep_id) + "\n", encoding="utf-8")
                 log_fn(f"[6B/7 GAS] THANH CONG 100%! Da day {gs_cnt} tep .gs & cap nhat Deployment ID ({dep_id[:14]}...) GIU NGUYEN link /exec!")
                 return True
 
@@ -235,6 +257,7 @@ def auto_deploy_gas(root, cfg, ts_str, log_fn):
                 m_new = re.search(r"(AKfycb[A-Za-z0-9_\-]+)", rd_new.stdout or "")
                 if m_new:
                     (root / ".s16_gas_deploy_id").write_text(m_new.group(1) + "\n", encoding="utf-8")
+                sha_file.write_text(cur_sha + "\n", encoding="utf-8")
                 log_fn(f"[6B/7 GAS] Da day {gs_cnt} tep .gs va tao ban trien khai Web App thanh cong!")
                 return True
             log_fn(f"[6B/7 GAS] Da day {gs_cnt} tep .gs (can bat Web App 1 lan tren GAS).")

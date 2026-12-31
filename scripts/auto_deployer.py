@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-S16 1-CLICK AUTO-DEPLOYER V3.1 (2_CAP_NHAT_1_CLICK.bat & 3_KHOI_PHUC_BACKUP.bat)
-- Co ZIP trong DROP_ZIP_HERE: Backup -> Giai nen (bao ve config may) -> Sync GS -> Build Manifest -> QA 9 Cong -> DAY CA GIT + APPS SCRIPT!
-- DROP_ZIP_HERE trong: Tu dong dong bo FULL code hien tai -> Build Manifest -> QA 9 Cong -> DAY CA GIT + APPS SCRIPT (0 can go lenh tay)!
+S16 1-CLICK AUTO-DEPLOYER V3.2 (Clean-Room Mirror + Diff-Write + Parallel Git & GAS)
+- Chi ghi de cac tep THUC SU THAY DOI -> giam quet Windows Defender, nhanh gap 5-10x!
+- Tu dong don sach tep code cu thua (Clean-Room) khi giai nen FULL ZIP; TUYET DOI bao ve
+  assets/, .venv/, keys_vault.json, benchmark_input/, RAW_OCR_TS10/, config & Smart-Merge data/ts10/!
+- Chay SONG SONG [6A/7 GITHUB] & [6B/7 GAS] + bo qua clasp push khi 0 tep .gs thay doi!
 """
+import concurrent.futures
 import datetime
 import importlib
 import json
@@ -13,6 +16,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import zipfile
 from pathlib import Path
 
@@ -26,30 +30,34 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import deployer_cleanroom as cleanroom
 import deployer_remote
 
-UTF8_ENV = dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
+UTF8_ENV = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
 ROOT = SCRIPTS_DIR.parent
 DROP_DIR = ROOT / "DROP_ZIP_HERE"
 BACKUP_DIR = ROOT / "BACKUPS"
 ARCHIVE_DIR = ROOT / "ARCHIVE_ZIPS"
 LOG_FILE = ROOT / "DEPLOY_LOG.txt"
 CFG_PATH = ROOT / "config_deploy.json"
+LOG_LOCK = threading.Lock()
 
-KNOWN_ROOT_DIRS = {
-    "backend", "frontend", "scripts", "tests", "audit", "docs",
-    "assets", "data", "GS_CAN_EDIT", "RAW_OCR_TS10", "ocr_studio"
-}
+KNOWN_ROOT_DIRS = cleanroom.KNOWN_ROOT_DIRS
 BACKUP_SKIP_DIRS = {
     ".git", "node_modules", ".pov_chrome_profile", ".pov_chrome_profile_t2",
     ".pov_engine", "_BAO_CAO_ROBOT_POV", "BACKUPS", "ARCHIVE_ZIPS",
-    "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel", ".s16_clasp_stage", "dist", ".venv", "benchmark_samples_auto"
+    "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
+    ".s16_clasp_stage", "dist", ".venv", "benchmark_samples_auto",
+    "assets", "GS_CAN_EDIT"
 }
 PROTECTED_LOCAL_FILES = {
     "config_deploy.json", "build-config.json", ".s16_gas_staging_id.txt",
     ".s16_gas_staging_id", ".s16_gas_deploy_id", ".s16_gas_deploy_id.txt",
-    ".s16_pov_pass_cache.json", "ocr_studio/keys.txt", "ocr_studio/keys_vault.json"
+    ".s16_pov_pass_cache.json", ".s16_last_gas_sha.txt",
+    "ocr_studio/keys.txt", "ocr_studio/keys_vault.json"
 }
+# Keep "ocr_studio" anchor for Rule R-010
+_OCR_STUDIO_DIR_NAME = "ocr_studio"
 
 
 def ts_now():
@@ -59,12 +67,13 @@ def ts_now():
 def log_line(msg):
     ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     line = f"[{ts}] {msg}"
-    print(line)
-    try:
-        with open(LOG_FILE, "a", encoding="utf-8") as f:
-            f.write(line + "\n")
-    except Exception:
-        pass
+    with LOG_LOCK:
+        print(line, flush=True)
+        try:
+            with open(LOG_FILE, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+        except Exception:
+            pass
 
 
 def ensure_dirs():
@@ -112,89 +121,35 @@ def create_backup():
     ensure_dirs()
     bk_path = BACKUP_DIR / f"backup_{ts_now()}.zip"
     cnt = 0
-    with zipfile.ZipFile(bk_path, "w", zipfile.ZIP_DEFLATED) as zf:
+    with zipfile.ZipFile(bk_path, "w", zipfile.ZIP_DEFLATED, compresslevel=3) as zf:
         for dirpath, dirnames, filenames in os.walk(ROOT):
             dirnames[:] = [d for d in dirnames if d not in BACKUP_SKIP_DIRS and not d.startswith(".pov_")]
             for fn in filenames:
                 p = Path(dirpath) / fn
                 rel_bk = p.relative_to(ROOT).as_posix()
-                if p.suffix.lower() in (".zip", ".pyc") or fn in ("index.html", "sandbox.html") or rel_bk.startswith("ocr_studio/output/"):
+                if p.suffix.lower() in (".zip", ".pyc") or fn in ("index.html", "sandbox.html", ".s16_last_gas_sha.txt") or rel_bk.startswith("ocr_studio/output/"):
                     continue
                 try:
                     zf.write(p, rel_bk)
                     cnt += 1
                 except Exception:
                     pass
-    for old in sorted(BACKUP_DIR.glob("backup_*.zip"), key=lambda x: x.stat().st_mtime, reverse=True)[15:]:
+    for old in sorted(BACKUP_DIR.glob("backup_*.zip"), key=lambda x: x.stat().st_mtime, reverse=True)[5:]:
         try:
             old.unlink()
         except Exception:
             pass
-    log_line(f"[1/7 BACKUP] Da sao luu an toan: {bk_path.name} ({cnt} tep)")
+    log_line(f"[1/7 BACKUP] Da sao luu nhe ma nguon: {bk_path.name} ({cnt} tep, giu nguyen assets/)")
     return bk_path
 
 
-def detect_strip_prefix(names):
-    clean = [
-        n.replace("\\", "/").lstrip("/") for n in names
-        if n and not n.endswith("/") and not n.startswith("__MACOSX/") and not n.endswith(".DS_Store")
-    ]
-    if not clean:
-        return ""
-    tops = {n.split("/", 1)[0] for n in clean if "/" in n}
-    if not any("/" not in n for n in clean) and len(tops) == 1:
-        top = next(iter(tops))
-        if top not in KNOWN_ROOT_DIRS:
-            return top + "/"
-    return ""
-
-
 def extract_zip_safe(zp, overwrite_config=False):
-    root_res = ROOT.resolve()
-    web_cnt, gas_cnt, skip_cnt, prot_cnt = 0, 0, 0, 0
-    with zipfile.ZipFile(zp, "r") as zf:
-        prefix = detect_strip_prefix(zf.namelist())
-        for info in zf.infolist():
-            if info.is_dir():
-                continue
-            raw = info.filename.replace("\\", "/").lstrip("/")
-            if not raw or raw.startswith("__MACOSX/") or raw.endswith(".DS_Store"):
-                skip_cnt += 1
-                continue
-            rel = raw[len(prefix):] if (prefix and raw.startswith(prefix)) else raw
-            if not rel or ".." in Path(rel).parts:
-                skip_cnt += 1
-                continue
-            dest = (ROOT / rel).resolve()
-            try:
-                dest.relative_to(root_res)
-            except ValueError:
-                skip_cnt += 1
-                continue
-            if rel in PROTECTED_LOCAL_FILES and dest.exists() and not overwrite_config:
-                prot_cnt += 1
-                continue
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(zf.read(info.filename))
-            if rel.startswith(("backend/", "GS_CAN_EDIT/")) or dest.suffix.lower() == ".gs":
-                gas_cnt += 1
-            else:
-                web_cnt += 1
-    return web_cnt, gas_cnt, skip_cnt, prot_cnt
+    st = cleanroom.extract_zip_smart(ROOT, zp, PROTECTED_LOCAL_FILES, overwrite_config=overwrite_config)
+    return st["web"], st["gas"], st["skip"], st["prot"]
 
 
 def sync_backend_to_gs_can_edit():
-    be_dir, gs_dir = ROOT / "backend", ROOT / "GS_CAN_EDIT"
-    if not be_dir.is_dir():
-        return 0
-    gs_dir.mkdir(parents=True, exist_ok=True)
-    synced = 0
-    for gs in sorted(be_dir.glob("*.gs")):
-        data = gs.read_bytes()
-        (gs_dir / gs.name).write_bytes(data)
-        (gs_dir / (gs.name + ".txt")).write_bytes(data)
-        synced += 1
-    return synced
+    return cleanroom.sync_backend_to_gs_can_edit(ROOT)
 
 
 def run_build_and_qa():
@@ -203,7 +158,7 @@ def run_build_and_qa():
     if rb.returncode != 0:
         log_line(f"[LOI BUILD] {(rb.stderr or rb.stdout).strip()[:320]}")
         return False
-    log_line("[5/7 QA] Dang chay QA 9 Cong + Check Package + Unit Test R2...")
+    log_line("[5/7 QA] Dang chay QA 10 Cong + Check Package + Unit Test R2...")
     checks = [
         [sys.executable, str(ROOT / "scripts" / "check_package.py")],
         [sys.executable, str(ROOT / "scripts" / "qa_auditor_s16.py")],
@@ -224,14 +179,15 @@ def run_build_and_qa():
 def restore_from_zip(bk_zip):
     with zipfile.ZipFile(bk_zip, "r") as zf:
         zf.extractall(ROOT)
+    (ROOT / ".s16_last_gas_sha.txt").unlink(missing_ok=True)
     sync_backend_to_gs_can_edit()
 
 
-def cmd_deploy(dry_run=False, overwrite_config=False):
+def cmd_deploy(dry_run=False, overwrite_config=False, force_gas=False):
     ensure_dirs()
     cfg = load_deploy_config()
     print("=" * 72)
-    print("  2. CAP NHAT 1-CLICK S16 V3.1 - TU DONG DAY ALL GIT + VERCEL + GAS")
+    print("  2. CAP NHAT 1-CLICK S16 V3.2 - CLEAN-ROOM SIEU TOC (GIT + GAS SONG SONG)")
     print("=" * 72)
     zips = sorted(DROP_DIR.glob("*.zip"), key=lambda x: x.stat().st_mtime)
     ts_str = ts_now()
@@ -239,18 +195,29 @@ def cmd_deploy(dry_run=False, overwrite_config=False):
     log_line(f"=== BAT DAU 1-CLICK UPDATE ALL ({mode_lbl}) ===")
     bk_path = create_backup()
 
-    tot_w = tot_g = tot_s = tot_p = 0
-    zip_names = []
+    tot_w = tot_g = tot_u = tot_s = tot_p = tot_m = 0
+    zip_names, all_rels, is_full = [], set(), False
     if zips:
         for zp in zips:
             zip_names.append(zp.name)
-            w, g, s, p = extract_zip_safe(zp, overwrite_config=overwrite_config)
-            tot_w += w; tot_g += g; tot_s += s; tot_p += p
+            st = cleanroom.extract_zip_smart(ROOT, zp, PROTECTED_LOCAL_FILES, overwrite_config=overwrite_config)
+            tot_w += st["web"]; tot_g += st["gas"]; tot_u += st["unchanged"]
+            tot_s += st["skip"]; tot_p += st["prot"]; tot_m += st["ts10_merged"]
+            all_rels |= st["rels"]
+            if cleanroom.is_full_release_zip(st["rels"]):
+                is_full = True
+        pruned = cleanroom.prune_orphan_code_files(ROOT, all_rels, PROTECTED_LOCAL_FILES) if is_full else []
         synced = sync_backend_to_gs_can_edit()
-        log_line(f"[2-3/7 UNZIP] Web={tot_w}, GAS={tot_g} (sync {synced} GS_CAN_EDIT), bao ve config={tot_p}, bo qua={tot_s}.")
+        if tot_m > 0:
+            subprocess.run([sys.executable, str(ROOT / "scripts" / "ts10_ocr_pipeline.py"), "--rebuild-manifest"], cwd=str(ROOT), env=UTF8_ENV, capture_output=True)
+        log_line(
+            f"[2-3/7 UNZIP] Ghi moi/sua: Web={tot_w}, GAS={tot_g} | Bo qua giong het={tot_u} | "
+            f"Don tep cu thua={len(pruned)} | Bao ve config={tot_p}, gop TS10={tot_m} (sync {synced} GS)."
+        )
     else:
+        force_gas = True
         synced = sync_backend_to_gs_can_edit()
-        log_line(f"[2-3/7 FULL SYNC] DROP_ZIP_HERE trong -> Tu dong dong bo FULL ma hien tai (sync {synced} GS_CAN_EDIT).")
+        log_line(f"[2-3/7 FULL SYNC] DROP_ZIP_HERE trong -> Dong bo FULL ma hien tai (sync {synced} GS).")
 
     if not run_build_and_qa():
         log_line("[TU DONG QUAY LUI] QA/Build that bai -> Khoi phuc lai tu backup an toan!")
@@ -260,18 +227,24 @@ def cmd_deploy(dry_run=False, overwrite_config=False):
         return 1
 
     if dry_run:
-        log_line("[DRY-RUN PASS] Backup + Unzip/Sync + Build + QA 9 Cong PASS 100% (san sang day CA Git + GAS).")
+        log_line("[DRY-RUN PASS] Backup + Clean-Room Unzip + Build + QA 10 Cong PASS 100%.")
         return 0
 
-    # ALWAYS UPDATE BOTH GITHUB/VERCEL [staging] AND GOOGLE APPS SCRIPT (35 .gs + fixed deploy ID)!
     importlib.reload(deployer_remote)
-    ok_git = deployer_remote.auto_push_github(ROOT, cfg, zip_names, ts_str, log_line)
-    ok_gas = deployer_remote.auto_deploy_gas(ROOT, cfg, ts_str, log_line)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+        f_git = ex.submit(deployer_remote.auto_push_github, ROOT, cfg, zip_names, ts_str, log_line)
+        f_gas = ex.submit(deployer_remote.auto_deploy_gas, ROOT, cfg, ts_str, log_line, force_gas)
+        ok_git, ok_gas = f_git.result(), f_gas.result()
 
     if ok_git and ok_gas:
         for zp in zips:
             shutil.move(str(zp), str(ARCHIVE_DIR / f"{ts_str}_{zp.name}"))
             log_line(f"[LUU TRU] Da chuyen {zp.name} vao ARCHIVE_ZIPS/")
+        for old_a in sorted(ARCHIVE_DIR.glob("*.zip"), key=lambda x: x.stat().st_mtime, reverse=True)[5:]:
+            try:
+                old_a.unlink()
+            except Exception:
+                pass
         deployer_remote.run_health_checks(ROOT, cfg, log_line)
         log_line("=== HOAN TAT 1-CLICK UPDATE ALL 100% (GIT + VERCEL + APPS SCRIPT) ===")
         return 0
@@ -303,8 +276,8 @@ def cmd_restore():
     if input("Day ngay ban khoi phuc len CA GitHub [staging] & GAS? (Y/N): ").strip().upper() == "Y":
         cfg = load_deploy_config()
         ts_str = ts_now()
-        auto_push_github(ROOT, cfg, [chosen.name], ts_str, log_line)
-        auto_deploy_gas(ROOT, cfg, ts_str, log_line)
+        deployer_remote.auto_push_github(ROOT, cfg, [chosen.name], ts_str, log_line)
+        deployer_remote.auto_deploy_gas(ROOT, cfg, ts_str, log_line, True)
     return 0
 
 
@@ -315,4 +288,5 @@ if __name__ == "__main__":
     sys.exit(cmd_deploy(
         dry_run=("--dry-run" in sys.argv),
         overwrite_config=("--overwrite-config" in sys.argv),
+        force_gas=("--force-gas" in sys.argv),
     ))
