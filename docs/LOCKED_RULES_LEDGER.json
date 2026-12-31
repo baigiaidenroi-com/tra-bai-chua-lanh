@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.37 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.38 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.37\""
+            "\"clientVersion\": \"v3.38\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.37'"
+            "clientVersion: 'v3.38'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.37'"
+            "CLIENT_VERSION: 'v3.38'"
           ]
         },
         {
@@ -1745,7 +1745,7 @@
         {
           "file": "4_TEST_NGAM_A_Z.bat",
           "contains": [
-            "choice /c OPX /n /m",
+            "choice /c OPFX /n /m",
             "LATEST_AI_FIX_PROMPT.txt"
           ]
         },
@@ -1823,6 +1823,49 @@
           "file": "tests/integration_runtime.cjs",
           "contains": [
             "assert.deepEqual([...pTxt.primary]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-049",
+      "category": "CRASHPROOF_SILENT_REPORT_AND_AUTOOPEN_V338",
+      "title": "Khoa sua loi ReferenceError admToken -> adminToken, ghi LIVE_LOG.txt ngay tu giay 0 (khong bao gio trong thu muc), ghi FULL stack loi (4000 ky tu) trong AI_FIX_PROMPT.txt & tu dong bat Notepad/HTML khi chay xong + chong race G10",
+      "added_in": "v3.38",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "scripts/tier1_interactions_api.cjs",
+          "contains": [
+            "snapFileId && adminToken",
+            "results._admToken = adminToken;"
+          ]
+        },
+        {
+          "file": "robot_auto_silent.cjs",
+          "contains": [
+            "LIVE_LOG.txt",
+            "FULL LOG LOI",
+            "catch (fatalErr)"
+          ]
+        },
+        {
+          "file": "4_TEST_NGAM_A_Z.bat",
+          "contains": [
+            "start \"\" notepad \"%LAST_TXT%\"",
+            "choice /c OPFX /n /m"
+          ]
+        },
+        {
+          "file": "pov_scenarios_full.cjs",
+          "contains": [
+            "[data-act=\"admTs10EditQ\"]"
+          ]
+        },
+        {
+          "file": "frontend/js_ai_diff_studio.js",
+          "contains": [
+            "await loadAdminTs10TopicFile_(AdmTs10State.selTopic)"
           ]
         }
       ]

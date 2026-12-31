@@ -1473,6 +1473,7 @@ async function runAllPhases(ctx) {
       await page().waitForSelector('[data-in="admKhTaskModel"]', { timeout: 8000 });
       done.push('Tab 7.5 KeyHub + Tier BEST + Task Selector OK');
       await povClick('[data-act="admTs10Sub"][data-val="editor"]', 'Mở Tab 7.2 Soi & Sửa Câu Hỏi TS10');
+      await page().waitForSelector('[data-act="admTs10EditQ"]', { timeout: 15000 });
       await page().waitForSelector('[data-act="aiOpenSuperPromptBatch"]', { timeout: 10000 });
       await povClick('[data-act="aiOpenSuperPromptBatch"]', 'Mở ⚡ SUPER PROMPT HÀNG LOẠT');
       await page().waitForSelector('#s16SpOutTxt', { timeout: 8000 });

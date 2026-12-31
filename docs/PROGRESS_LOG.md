@@ -166,3 +166,11 @@
   - Vá `T1-11` (`prepDualDemo` dọn sạch mọi trạng thái kể cả `DECLINED` & `RAIN_LIXI`/`AUCTION_BID`/`SHOUT_ALL`) và `T1-12` (`launchRain` trả trực tiếp `eventId`).
 - **Chu trình Auto-Test Không Hack + Double-Check 6 Tab GSheet + Tự Hoàn Nguyên (`07_Admin_Cockpit.gs`, `08F_Checkpoint_Integrity.gs`, `tier1_interactions_api.cjs`, `robot_auto_silent.cjs`):** Tự chụp `sandboxSnapshot` trước khi test → chạy full tính năng thật → `auditFullSandboxSheets` đối soát đủ 6 Tab (`Students` ↔ `Ledger` 0V, `Logs`, `Events`, `NhatKy_TuongTac_V9`, `Config_LichHoc`, `VocabBank`, 0 giao dịch treo) → tự động `sandboxRestoreSnapshot` trả SANDBOX về nguyên trạng trong khối `finally`.
 - **Tăng tốc Soi Key Hub (`10D_Cloud_KeyHub_Probe.gs`, `js_admin_ts10_keyhub.js`):** Bổ sung `thinkingConfig: { thinkingBudget: 0 }` (tự fallback nếu 400) giúp rút thời gian soi 11 cột từ 8 phút xuống ~35–50 giây (`R-048`).
+
+## v3.38 — Vá Lỗi `admToken` Làm Trắng Thư Mục `AUTO_SILENT`, Ghi `LIVE_LOG.txt` Từ Giây 0, Xuất Full Stack Lỗi & Tự Bật Notepad Khi Xong (`BLD-20261231-S16-v3.38`)
+- **Vá triệt để lỗi làm trắng thư mục `AUTO_SILENT_<STAMP>` (`scripts/tier1_interactions_api.cjs`):** Sửa tên biến gõ nhầm `admToken` → `adminToken` ở dòng 247 & 256 (nguyên nhân khiến Tầng 1 văng `ReferenceError` ở khối `finally`, nhảy qua Tầng 2 và bỏ qua bước ghi báo cáo).
+- **Chống trắng thư mục vĩnh viễn & Xuất FULL Lỗi không cắt cụt (`robot_auto_silent.cjs`, `4_TEST_NGAM_A_Z.bat`):**
+  - Khởi tạo `LIVE_LOG.txt` ngay từ giây 0 và ghi nối từng bước `[PASS]/[FAIL]` kèm **FULL stack trace (tối đa 4.000 ký tự/lỗi)** vào `AI_FIX_PROMPT.txt` (không còn cắt cụt 360 ký tự).
+  - Bọc toàn bộ `main()` trong `try / catch (fatalErr) / finally` đảm bảo mọi tình huống đều ghi đủ 4 tệp báo cáo và tự hoàn nguyên 6 Tab SANDBOX.
+  - Khi chạy xong: **nếu có lỗi tự động bật ngay Notepad mở `AI_FIX_PROMPT.txt` (chứa FULL lỗi)** để thầy copy dán AI trong 1 giây; nếu đạt 100% tự động mở Báo cáo HTML; giữ nguyên cửa sổ CMD với menu `[O]/[P]/[F]/[X]`.
+- **Chống race condition ở G10 (`pov_scenarios_full.cjs`, `js_ai_diff_studio.js`):** Đợi danh sách câu hỏi Tab `7.2` tải xong (`admTs10EditQ`) trước khi bấm `⚡ SUPER PROMPT HÀNG LOẠT` (`R-049`).

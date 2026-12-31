@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_ai_diff_studio.js | S16 v3.37 — DIFF SONG SONG & SUPER PROMPT
+// FILE: js_ai_diff_studio.js | S16 v3.38 — DIFF SONG SONG & SUPER PROMPT
 // MO TA: 1. So sanh SONG SONG Ban Cu vs Ban Moi (AI Chay Lai / Super Prompt)
 //           kem Kiem dinh 5 Cong + Chon ghep tung truong (Cherry-Pick).
 //        2. Xuat Super Prompt (Don le & Hang loat) mang ra Chat Neon/Pro
@@ -289,6 +289,7 @@ async function handleAiInspectorClick_(act, el) {
   if (act === 'aiOpenSuperPrompt' || act === 'aiOpenSuperPromptBatch') {
     if (!isS16AiInspector_()) return true;
     if (act === 'aiOpenSuperPromptBatch') {
+      if ((!AdmTs10State.topicData || !Array.isArray(AdmTs10State.topicData.items)) && typeof loadAdminTs10TopicFile_ === 'function') await loadAdminTs10TopicFile_(AdmTs10State.selTopic);
       var allIt = (AdmTs10State.topicData && AdmTs10State.topicData.items) || [];
       var pick = allIt.filter(function (x) { return x._flagged; });
       if (!pick.length) pick = allIt.filter(function (x) { return ((x.topic === '01' || x.topic === '02') && (!Array.isArray(x.ipa) || x.ipa.length !== 4)) || ((x.topic === '05' || x.topic === '06' || x.topic === '08') && !x.evidence_quote); });

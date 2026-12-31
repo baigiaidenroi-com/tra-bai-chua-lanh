@@ -244,7 +244,7 @@ async function runTier1Matrix({ apiUrl, postGas, logT }) {
     return `6/6 Tab chuan (Stu=${tr.Students}, Led=${tr.Ledger}, Logs=${tr.Logs}, Ev=${tr.Events}, V9Log=${tr.NhatKy_TuongTac_V9}) · 0 giao dich treo · Lech 0V!`;
   });
   } finally {
-    if (snapFileId && admToken && !skipRestoreInT1) {
+    if (snapFileId && adminToken && !skipRestoreInT1) {
       await runApiCase('T1-99: Tu Dong Hoan Nguyen 6 Tab SANDBOX ve dung nguyen trang truoc test', async () => {
         const rRs = await pAdm({ mode: 'adminAction', cmd: 'sandboxRestoreSnapshot', fileId: snapFileId });
         if (!rRs || rRs.status !== 'ok') throw new Error('sandboxRestoreSnapshot loi: ' + (rRs && rRs.message));
@@ -253,7 +253,7 @@ async function runTier1Matrix({ apiUrl, postGas, logT }) {
     }
   }
   results._snapFileId = snapFileId;
-  results._admToken = admToken;
+  results._admToken = adminToken;
   return results;
 }
 

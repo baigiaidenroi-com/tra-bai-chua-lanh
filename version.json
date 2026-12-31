@@ -1,9 +1,9 @@
 {
   "project": "TRA_BAI_CHUA_LANH_S16",
-  "clientVersion": "v3.37",
-  "buildId": "BLD-20261231-S16-v3.37",
+  "clientVersion": "v3.38",
+  "buildId": "BLD-20261231-S16-v3.38",
   "auditProtocol": 2,
-  "updatedAtVN": "2026-12-31 10:45:00 +07:00",
+  "updatedAtVN": "2026-12-31 11:08:00 +07:00",
   "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
   "policies": {
     "T11_passwordless": true,
@@ -73,7 +73,8 @@
     "v334_adversarial_audit_12_fixes_health_sorted_pool_impersonate_safe_and_full_diff": true,
     "v335_adversarial_r2_pvps16_events_drycompare_batch_5gate_preview_and_gate2b": true,
     "v336_top_drop_folder_admin_auto_reauth_smart_probe_and_no_autoclose_cmd": true,
-    "v337_zero_fail_11_fixes_sandbox_snapshot_6tab_audit_restore_and_fast_probe": true
+    "v337_zero_fail_11_fixes_sandbox_snapshot_6tab_audit_restore_and_fast_probe": true,
+    "v338_fix_admtoken_crash_live_log_full_error_auto_open_and_g10_wait": true
   },
   "versionPolicy": {
     "format": "vMAJOR.MINOR (2 chu so phan nho)",

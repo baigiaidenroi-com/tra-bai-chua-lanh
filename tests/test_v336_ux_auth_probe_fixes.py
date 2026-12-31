@@ -45,7 +45,7 @@ def run_tests() -> int:
           "smartGemIds" in jkh and "allGemIds.slice(0, mid)" in jkh and "elapsedTxt" in jkh)
 
     check("V336-04: 4_TEST_NGAM_A_Z.bat NEVER auto-closes (no /t 15 /d X) & robot_auto_silent.cjs has live timer + 90s guard + .venv OCR",
-          "/t 15 /d X" not in bat4 and "choice /c OPX /n /m" in bat4
+          "/t 15 /d X" not in bat4 and "choice /c OPFX /n /m" in bat4
           and "function fmtClock()" in ras and "function findOcrPython(" in ras and "90000" in ras)
 
     print(f"\nALL {passed}/{passed} S16 v3.36 UX, AUTH, PROBE & CMD TIMER TESTS PASSED!")
