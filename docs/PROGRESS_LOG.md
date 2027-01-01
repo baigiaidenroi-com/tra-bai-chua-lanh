@@ -267,3 +267,9 @@
 - **Đưa toàn bộ Điều Khiển Drive Tổng + Cào Web (YHW/TVNT) + Google Radar + OCR 5× + Đẩy Staging vào thẳng Chrome → Admin `T11` → Tab `7.4` (`js_admin_ts10_studio.js`, `js_admin_ts10_ingest.js`, `js_admin_ts10.js`, `studio_extra_api.py`):**
   - Kiến trúc **0% ảnh hưởng Học sinh** và **0 Lag trên Chrome**: toàn bộ OCR/OpenCV/SQLite/Playwright chạy trong tiến trình Python cục bộ, Chrome chỉ hiển thị bảng điều khiển gọn và cập nhật trực tiếp `#s16PcStudioLog.textContent` (không vẽ lại toàn trang, tự dừng poll khi rời Tab `7.4`).
   - Nhận diện định danh `"app": "S16_STUDIO"` chống nhầm cổng `8765` với ExamRadar cũ; thêm nút **`☁️ Đẩy Đề Lên Staging`** (`POST /api/ocr/deploy_staging`) và file **`ocr_studio/BAT_DONG_CO_NGAM_WINDOWS.bat`** (bấm 1 lần duy nhất để tự chạy ngầm cùng Windows, 0 cửa sổ đen, từ sau chỉ cần mở Chrome bấm nút) (`R-062`).
+
+## v3.54 — Vá Triệt Để `ModuleNotFoundError`, Bố Cục 4 Bước Khoa Học, Chữ To 125% Giảm In Đậm, Kéo Thả Nguyên Box, Tự Tải File Hoàn Thiện Lên Drive & Progress Bar % (`BLD-20270101-S16-v3.54`)
+- **Vá dứt điểm `ModuleNotFoundError`:** Nạp `sys.path` trong 4 CLI + `PYTHONPATH` cho mọi tiến trình con; tự phóng to cửa sổ Edge ra trước mắt (`--start-maximized` + `bring_to_front()`).
+- **Vá `PARTIAL (100%)` & `LỆCH KHO 1420 vs 1420`:** Khóa cứng chỉ `DONE` mới `100%`, đối chiếu đúng tổng câu Drive ↔ Vercel.
+- **Tự động tải file hoàn thiện (`.docx` + `.md`) lên Google Drive (`pushOcrArtifact` → `HOAN_THIEN/`):** Nút mở thẳng thư mục + từng file hoàn thiện ngay tại Bước 3.
+- **Giao diện dễ nhìn 125% & 4 Bước mạch lạc (`css_v3_readability.css`, `js_admin_ts10_studio.js`, `js_admin_ts10_ingest.js`):** Giảm in đậm, xóa nút Mở Input, kéo thả file trực tiếp vào nguyên khung Trạm Điều Khiển, thêm `Chọn tất cả / Bỏ chọn tất cả` cho Cào Web, Progress Bar `%` & nút `⬇ Tải Full Log (.txt)` (`R-063`).

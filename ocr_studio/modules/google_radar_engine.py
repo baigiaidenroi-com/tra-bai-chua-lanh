@@ -24,6 +24,10 @@ if hasattr(sys.stdout, "reconfigure"):
     except Exception:
         pass
 
+for _sp in (str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[2])):
+    if _sp not in sys.path:
+        sys.path.insert(0, _sp)
+
 try:
     from config import BASE_DIR, CHECKPOINT_DIR, INPUT_DIR
     from modules.checkpoint_verifier import atomic_write_json

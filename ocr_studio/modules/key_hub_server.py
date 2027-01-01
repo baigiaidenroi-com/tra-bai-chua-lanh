@@ -10,6 +10,7 @@ import os
 import subprocess
 import sys
 import threading
+import urllib.parse
 import webbrowser
 from pathlib import Path
 from typing import Any
@@ -35,10 +36,10 @@ from modules.key_hub_store import (
     update_key_entry,
 )
 from modules.key_hub_ui import KEY_HUB_HTML
-from modules.studio_extra_api import handle_extra_get, handle_extra_post
+from modules.studio_extra_api import append_session_log, build_studio_env, get_session_log_path, handle_extra_get, handle_extra_post, list_input_files_detail, parse_progress_from_line, save_dropped_input_file
 
 _OCR_LOCK = threading.Lock()
-_OCR_STATE: dict[str, Any] = {"running": False, "mode": "", "log": ""}
+_OCR_STATE: dict[str, Any] = {"running": False, "mode": "", "log": "", "progress": {"pct": 0, "step": "Sẵn sàng", "done": 0, "total": 0}}
 
 
 def _rapidocr_status_label() -> str:
@@ -58,7 +59,7 @@ def _count_input_files() -> int:
 
 
 def _run_drive_auto_bg(drive_url: str, auto_ocr: bool = True, max_files: int = 200, max_pages: int = 80) -> None:
-    env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    env = build_studio_env()
     py_exe = sys.executable
     cmds = [
         [py_exe, str(BASE_DIR / "modules" / "drive_folder_intake.py"), "--url", drive_url, "--max-files", str(max_files), "--max-pages", str(max_pages)],
@@ -85,7 +86,10 @@ def _run_drive_auto_bg(drive_url: str, auto_ocr: bool = True, max_files: int = 2
             for raw_ln in proc.stdout:
                 logs.append(raw_ln.rstrip())
                 if len(logs) > 400: logs = logs[-320:]
-                with _OCR_LOCK: _OCR_STATE["log"] = "\n".join(logs)[-12000:]
+                append_session_log(raw_ln.rstrip(), "OUT")
+                with _OCR_LOCK:
+                    _OCR_STATE["log"] = "\n".join(logs)[-14000:]
+                    _OCR_STATE["progress"] = parse_progress_from_line(raw_ln, _OCR_STATE.get("progress") or {})
             rc = proc.wait()
             if rc != 0:
                 logs.append(f"[DỪNG] Mã thoát {rc}"); break
@@ -99,7 +103,7 @@ def _run_drive_auto_bg(drive_url: str, auto_ocr: bool = True, max_files: int = 2
 
 
 def _run_ocr_bg(mode: str) -> None:
-    env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    env = build_studio_env()
     py_exe = sys.executable
     if mode == "hybrid":
         cmds = [
@@ -129,7 +133,10 @@ def _run_ocr_bg(mode: str) -> None:
             for raw_ln in proc.stdout:
                 logs.append(raw_ln.rstrip())
                 if len(logs) > 400: logs = logs[-320:]
-                with _OCR_LOCK: _OCR_STATE["log"] = "\n".join(logs)[-12000:]
+                append_session_log(raw_ln.rstrip(), "OUT")
+                with _OCR_LOCK:
+                    _OCR_STATE["log"] = "\n".join(logs)[-14000:]
+                    _OCR_STATE["progress"] = parse_progress_from_line(raw_ln, _OCR_STATE.get("progress") or {})
             rc = proc.wait()
             if rc != 0:
                 logs.append(f"[DỪNG] Mã thoát {rc}")
@@ -200,10 +207,26 @@ def make_handler(vault_path: Path = VAULT_FILE):
                         "mode": _OCR_STATE["mode"],
                         "log": _OCR_STATE["log"],
                         "input_count": _count_input_files(),
+                        "input_files": list_input_files_detail(60),
+                        "progress": dict(_OCR_STATE.get("progress") or {"pct": 0, "step": "Sẵn sàng"}),
                         "rapidocr_status": _rapidocr_status_label(),
                     }
-                self._send_json({"status": "ok", "app": "S16_STUDIO", "version": "v3.53", "vault": get_public_vault_view(vault_path), "ocr": ocr_snap})
+                self._send_json({"status": "ok", "app": "S16_STUDIO", "version": "v3.54", "vault": get_public_vault_view(vault_path), "ocr": ocr_snap})
                 return
+            if path == "/api/logs/download":
+                lp = get_session_log_path()
+                parts_l = [lp.read_text(encoding="utf-8", errors="replace")] if lp.is_file() else []
+                try:
+                    try: from modules.flight_logger import read_latest_flight_log
+                    except ImportError: from ocr_studio.modules.flight_logger import read_latest_flight_log
+                    fl = read_latest_flight_log()
+                    if fl.get("text"): parts_l.append("\n=== LATEST OCR FLIGHT LOG ===\n" + str(fl["text"]))
+                except Exception: pass
+                raw_log = ("\n".join(parts_l) or "Chưa có nhật ký hoạt động.\n").encode("utf-8")
+                self.send_response(200); self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.send_header("Content-Disposition", f'attachment; filename="{lp.name}.txt"')
+                self.send_header("Access-Control-Allow-Origin", "*"); self.send_header("Access-Control-Allow-Private-Network", "true")
+                self.send_header("Content-Length", str(len(raw_log))); self.end_headers(); self.wfile.write(raw_log); return
             if path == "/api/logs/latest":
                 try:
                     from modules.flight_logger import read_latest_flight_log
@@ -224,7 +247,17 @@ def make_handler(vault_path: Path = VAULT_FILE):
             self._send_json({"status": "error", "message": "Not found"}, code=404)
 
         def do_POST(self) -> None:
-            path = self.path.split("?", 1)[0]
+            sp_p = urllib.parse.urlsplit(self.path); path, pq = sp_p.path, urllib.parse.parse_qs(sp_p.query)
+            if path == "/api/ocr/upload_input":
+                try:
+                    ln_b = int(self.headers.get("Content-Length", "0") or 0)
+                    raw_b = self.rfile.read(ln_b) if ln_b > 0 else b""
+                    fn_q = urllib.parse.unquote((pq.get("filename") or ["dropped_file.pdf"])[0])
+                    saved_p = save_dropped_input_file(fn_q, raw_b)
+                    self._send_json({"status": "ok", "name": saved_p.name, "size_kb": max(1, round(len(raw_b)/1024, 1)), "message": f"✅ Đã nhận {saved_p.name}!"})
+                except Exception as exc:
+                    append_session_log(f"UPLOAD ERR: {exc}", "ERROR"); self._send_json({"status": "error", "message": str(exc)[:180]}, code=400)
+                return
             body = self._read_json()
             if path == "/api/keys/import":
                 res = add_or_bulk_import_keys(

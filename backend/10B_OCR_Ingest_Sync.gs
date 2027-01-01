@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.53 — GD3 OCR INGEST & DRIVE SYNC
+// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.54 — GD3 OCR INGEST & DRIVE SYNC
 // MO TA: 1. Luu MANIFEST.json tung job vao Drive S16_INGEST_JOBS/<JobID>/.
 //        2. Duy tri S16_INGEST_JOBS/INDEX.json (40 job gan nhat, Zero-DOM-Text).
 //        3. Luu S16_INGEST_JOBS/MANIFEST_SYNC.json doi chieu kho TS10.
@@ -64,7 +64,7 @@ var OcrIngestS16 = (function () {
       status: okStatuses[statusRaw] ? statusRaw : 'DONE',
       phase: clampNum_(j.phase, 1, 4, 4),
       step: String(j.step || 'Hoàn tất đồng bộ').slice(0, 100),
-      pct: clampNum_(j.pct, 0, 100, 100),
+      pct: (statusRaw === 'DONE') ? 100 : (statusRaw === 'ERROR' ? 0 : Math.min(99, clampNum_(j.pct, 0, 99, 50))),
       batchesDone: clampNum_(j.batchesDone, 0, 9999, 0),
       batchesTotal: clampNum_(j.batchesTotal, 0, 9999, 0),
       pagesDone: clampNum_(j.pagesDone, 0, 99999, 0),
@@ -99,6 +99,8 @@ var OcrIngestS16 = (function () {
       failedCount: clampNum_(j.failedCount, 0, 500, 0),
       errorSummary: CoreHub.scrubSecrets(String(j.errorSummary || '')).slice(0, 360),
       driveUrl: String(driveUrl || ''),
+      artifactsDriveUrl: String(j.artifactsDriveUrl || '').slice(0, 300),
+      artifacts: Array.isArray(j.artifacts) ? j.artifacts.slice(0, 40) : [],
       updatedAtVN: CoreHub.formatDateVN(new Date(), true)
     };
   }
@@ -330,6 +332,43 @@ var OcrIngestS16 = (function () {
     return { status: 'ok', fileKey: fk, deltaName: dn, gzipB64: b64, sha256: rec.sha256 || '' };
   }
 
+
+  function pushOcrArtifact(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị để tải file hoàn thiện lên Drive!' };
+    var jobId = safeJobId_(params.jobId), rawName = String(params.fileName || '').trim();
+    var safeName = rawName.replace(/[^A-Za-z0-9_.\-\u00C0-\u024F\u1E00-\u1EFF ]+/g, '_').trim().slice(0, 96);
+    var b64 = String(params.contentB64 || '').trim(), kind = String(params.kind || 'DOCX').toUpperCase().slice(0, 12);
+    if (!safeName || !/\.(docx|md|pdf|json|txt)$/i.test(safeName)) return { status: 'error', message: 'Định dạng file không hỗ trợ (.docx/.md/.pdf/.json/.txt)!' };
+    if (!b64 || b64.length > 1400000 || !/^[A-Za-z0-9+/=\r\n]+$/.test(b64)) return { status: 'error', message: 'File vượt giới hạn 1MB Base64/lần đẩy!' };
+    var mimeMap = { '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.pdf': 'application/pdf', '.md': 'text/markdown', '.json': 'application/json', '.txt': 'text/plain' };
+    var extM = (safeName.match(/\.[a-z0-9]+$/i) || ['.txt'])[0].toLowerCase();
+    var lockGrade = CoreHub.normalizeGrade(grade || 'SANDBOX');
+    return CoreHub.withGradeLock(lockGrade, function () {
+      var root = getIngestRoot_(), jobDir = CoreHub.getOrCreateFolder(root, jobId);
+      var artDir = CoreHub.getOrCreateFolder(jobDir, 'HOAN_THIEN');
+      var oldIt = artDir.getFilesByName(safeName);
+      while (oldIt.hasNext()) { try { oldIt.next().setTrashed(true); } catch (e) {} }
+      var bytes = Utilities.base64Decode(b64);
+      var blob = Utilities.newBlob(bytes, mimeMap[extM] || 'application/octet-stream', safeName);
+      var f = artDir.createFile(blob);
+      var fUrl = f.getUrl ? f.getUrl() : '', dirUrl = artDir.getUrl ? artDir.getUrl() : '';
+      var sizeKb = Math.max(1, Math.round((bytes.length || b64.length * 0.75) / 1024));
+      var entry = { name: safeName, kind: kind, sizeKb: sizeKb, url: fUrl, uploadedAtVN: CoreHub.formatDateVN(new Date(), true) };
+      var mf = readJsonFile_(jobDir, 'MANIFEST.json', { jobId: jobId, artifacts: [] });
+      mf.artifactsDriveUrl = dirUrl;
+      mf.artifacts = (Array.isArray(mf.artifacts) ? mf.artifacts : []).filter(function (x) { return x && x.name !== safeName; });
+      mf.artifacts.push(entry); mf.artifacts = mf.artifacts.slice(-40);
+      writeJsonFile_(jobDir, 'MANIFEST.json', mf);
+      var idxObj = readJsonFile_(root, INDEX_FILE, { version: 'S16_INGEST_V1', jobs: [] });
+      (idxObj.jobs || []).forEach(function (j) {
+        if (j && j.jobId === jobId) { j.artifactsDriveUrl = dirUrl; j.artifacts = mf.artifacts; }
+      });
+      idxObj.updatedAtVN = CoreHub.formatDateVN(new Date(), true);
+      writeJsonFile_(root, INDEX_FILE, idxObj);
+      return { status: 'ok', jobId: jobId, fileName: safeName, fileUrl: fUrl, artifactsDriveUrl: dirUrl, sizeKb: sizeKb };
+    });
+  }
+
   return {
     ROOT_INGEST_DIR: ROOT_INGEST_DIR,
     ROOT_CP_VAULT_DIR: ROOT_CP_VAULT_DIR,
@@ -339,6 +378,7 @@ var OcrIngestS16 = (function () {
     listJobs: listJobs,
     pushCpDelta: pushCpDelta,
     getCpManifest: getCpManifest,
-    pullCpDelta: pullCpDelta
+    pullCpDelta: pullCpDelta,
+    pushOcrArtifact: pushOcrArtifact
   };
 })();

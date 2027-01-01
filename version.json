@@ -1,9 +1,9 @@
 {
   "project": "TRA_BAI_CHUA_LANH_S16",
-  "clientVersion": "v3.53",
-  "buildId": "BLD-20270101-S16-v3.53",
+  "clientVersion": "v3.54",
+  "buildId": "BLD-20270101-S16-v3.54",
   "auditProtocol": 2,
-  "updatedAtVN": "2027-01-01 22:50:00 +07:00",
+  "updatedAtVN": "2027-01-01 23:05:00 +07:00",
   "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
   "policies": {
     "T11_passwordless": true,
@@ -89,7 +89,8 @@
     "v350_nhip2_graceful_stop_q_webui_and_drive_delta_gzip_cp_vault_sync": true,
     "v351_fast_boot_lazy_chartjs_and_1click_recursive_drive_intake": true,
     "v352_all_in_one_s16_studio_drive_web_crawler_and_google_radar": true,
-    "v353_chrome_admin_pc_studio_cockpit_silent_agent_and_switchtab_fix": true
+    "v353_chrome_admin_pc_studio_cockpit_silent_agent_and_switchtab_fix": true,
+    "v354_125pct_readability_4step_studio_dragdrop_artifacts_drive_and_syspath_fix": true
   },
   "versionPolicy": {
     "format": "vMAJOR.MINOR (2 chu so phan nho)",

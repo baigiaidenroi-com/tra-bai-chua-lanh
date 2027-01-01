@@ -21,6 +21,10 @@ if hasattr(sys.stdout, "reconfigure"):
     except Exception:
         pass
 
+for _sp in (str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[2])):
+    if _sp not in sys.path:
+        sys.path.insert(0, _sp)
+
 try:
     from config import BASE_DIR, CHECKPOINT_DIR, INPUT_DIR
     from modules.checkpoint_verifier import atomic_write_json
@@ -270,9 +274,11 @@ def capture_drive_root_to_input(
     with sync_playwright() as pw:
         ctx = pw.chromium.launch_persistent_context(
             str(EDGE_PROFILE_DIR), channel="msedge", headless=False,
-            locale="vi-VN", viewport={"width": 1366, "height": 900},
+            locale="vi-VN", viewport={"width": 1366, "height": 860}, args=["--start-maximized"],
         )
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        try: page.bring_to_front()
+        except Exception: pass
         try:
             m_single = re.search(r"/(?:file|document)/d/([A-Za-z0-9_-]+)", clean_url)
             if m_single and "/folders/" not in clean_url:

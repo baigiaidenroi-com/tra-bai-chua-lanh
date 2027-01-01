@@ -21,6 +21,10 @@ if hasattr(sys.stdout, "reconfigure"):
     except Exception:
         pass
 
+for _sp in (str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[2])):
+    if _sp not in sys.path:
+        sys.path.insert(0, _sp)
+
 try:
     from config import BASE_DIR, CHECKPOINT_DIR, INPUT_DIR
     from modules.checkpoint_verifier import atomic_write_json
@@ -303,10 +307,12 @@ def crawl_web_urls_to_input(
     with sync_playwright() as pw:
         ctx = pw.chromium.launch_persistent_context(
             str(EDGE_WEB_PROFILE), channel="msedge", headless=False,
-            locale="vi-VN", viewport={"width": 1366, "height": 900},
+            locale="vi-VN", viewport={"width": 1366, "height": 860}, args=["--start-maximized"],
         )
         _install_adblock(ctx)
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        try: page.bring_to_front()
+        except Exception: pass
         try:
             for idx, u in enumerate(expanded, 1):
                 if stop_flag_path(CHECKPOINT_DIR).is_file():

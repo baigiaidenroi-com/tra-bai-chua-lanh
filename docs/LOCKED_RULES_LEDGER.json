@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.53 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.54 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.53\""
+            "\"clientVersion\": \"v3.54\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.53'"
+            "clientVersion: 'v3.54'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.53'"
+            "CLIENT_VERSION: 'v3.54'"
           ]
         },
         {
@@ -2585,6 +2585,74 @@
           "contains": [
             "S16_Studio_Silent_Agent.vbs",
             "--no-browser"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-063",
+      "category": "READABILITY_125_4STEP_DRAGDROP_ARTIFACTS_DRIVE_V354",
+      "title": "Khoa fix dut diem ModuleNotFoundError config/ocr_studio (sys.path + PYTHONPATH), fix PARTIAL khong bao gio 100%, fix LECH KHO 1420 vs 1420, tu dong tai file hoan thien (.docx/.md) len Google Drive (pushOcrArtifact), chu to 125% de nhin & giam in dam (css_v3_readability.css), keo tha nguyen box (upload_input), Tick All/None Cao Web, Progress Bar % & Full Log Download",
+      "added_in": "v3.54",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/css_v3_readability.css",
+          "contains": [
+            "s16-step-card",
+            "s16-drop-active",
+            "s16-prog-fill"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_studio.js",
+          "contains": [
+            "bindFullBoxDragDropOnce_",
+            "pcStWebSelAll",
+            "pcStWebSelNone",
+            "s16PcProgBar",
+            "/api/logs/download",
+            "/api/ocr/upload_input"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_ingest.js",
+          "contains": [
+            "normJobPct_",
+            "artifactsDriveUrl",
+            "BƯỚC 3",
+            "BƯỚC 4"
+          ]
+        },
+        {
+          "file": "backend/10B_OCR_Ingest_Sync.gs",
+          "contains": [
+            "function pushOcrArtifact(",
+            "HOAN_THIEN",
+            "artifactsDriveUrl"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage7_s16_sync.py",
+          "contains": [
+            "def upload_perfect_artifacts_to_drive(",
+            "pushOcrArtifact"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/studio_extra_api.py",
+          "contains": [
+            "build_studio_env",
+            "parse_progress_from_line",
+            "save_dropped_input_file",
+            "append_session_log"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_server.py",
+          "contains": [
+            "/api/logs/download",
+            "/api/ocr/upload_input"
           ]
         }
       ]

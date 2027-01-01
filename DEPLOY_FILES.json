@@ -509,6 +509,7 @@
   "frontend/css_v2_study_pro.css",
   "frontend/css_v2_tbb_chest_pro.css",
   "frontend/css_v3_pet_sanctuary.css",
+  "frontend/css_v3_readability.css",
   "frontend/js_admin_mig_ui.js",
   "frontend/js_admin_penalty.js",
   "frontend/js_admin_penalty_tools.js",
@@ -669,6 +670,7 @@
   "tests/test_v351_fast_boot_and_drive_recursive_intake.py",
   "tests/test_v352_web_crawler_and_google_radar.py",
   "tests/test_v353_chrome_admin_cockpit_and_silent_agent.py",
+  "tests/test_v354_readability_dragdrop_artifacts_and_syspath.py",
   "tests/uploader_runtime.py",
   "vercel.json",
   "version.json"

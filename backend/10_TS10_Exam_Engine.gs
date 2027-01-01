@@ -280,6 +280,7 @@ var Ts10S16 = (function () {
     if (act === 'pushCpDelta' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.pushCpDelta(grade, params);
     if (act === 'getCpManifest' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.getCpManifest(grade, params);
     if (act === 'pullCpDelta' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.pullCpDelta(grade, params);
+    if (act === 'pushOcrArtifact' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.pushOcrArtifact(grade, params);
     if (act === 'getKeyHubState' && typeof CloudKeyHubStoreS16 !== 'undefined') {
       if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị!' };
       return { status: 'ok', vault: CloudKeyHubStoreS16.buildPublicView() };

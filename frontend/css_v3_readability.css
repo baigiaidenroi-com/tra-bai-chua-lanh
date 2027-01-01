@@ -1,0 +1,33 @@
+/* =========================================================================
+ * FILE: css_v3_readability.css | S16 v3.54 — 125% READABILITY & CALM HIERARCHY
+ * Additive layer (ZERO mutations to the 7 SHA-256 locked base stylesheets):
+ * 1) Comfortable 125% visual scale at 100% browser zoom on desktop.
+ * 2) Clean typographic hierarchy: normal weight (400/500) for body/tables/hints;
+ *    bold (700) strictly reserved for important section headings & primary buttons.
+ * ========================================================================= */
+
+@media (min-width: 960px) {
+  body { font-size: 16.5px; line-height: 1.52; font-weight: 400; }
+  .app-shell { max-width: 1180px; }
+  .neo-card { font-size: 15.5px; font-weight: 400; line-height: 1.5; }
+  .s16-tbl th { font-size: 14.5px; font-weight: 700; }
+  .s16-tbl td { font-size: 14.5px; font-weight: 400; }
+  .btn { font-size: 14.5px; font-weight: 500; }
+  .btn-sm { font-size: 13.5px; padding: 7px 12px; font-weight: 500; }
+  .btn-green, .btn-red, .btn-blue, .btn-yellow, .btn-primary { font-weight: 700; }
+  .inp, select.inp, textarea.inp { font-size: 15px; font-weight: 400; padding: 9px 12px; }
+  .pill { font-size: 13px; font-weight: 500; padding: 4px 10px; }
+  small { font-size: 13.5px; font-weight: 400; }
+}
+
+.s16-step-card { position: relative; background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; font-weight: 400; }
+.s16-step-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+.s16-step-title { font-size: 17px; font-weight: 700; color: #0f172a; letter-spacing: -0.01em; }
+.s16-step-sub { font-size: 14px; font-weight: 400; color: #475569; margin-top: 2px; }
+.s16-drop-active { border-color: #2563eb !important; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25) !important; background: #eff6ff !important; }
+.s16-drop-ov { display: none; position: absolute; inset: 0; z-index: 40; background: rgba(37, 99, 235, 0.90); color: #fff; border-radius: 10px; align-items: center; justify-content: center; flex-direction: column; text-align: center; pointer-events: none; font-size: 20px; font-weight: 700; padding: 20px; }
+.s16-drop-active > .s16-drop-ov { display: flex; }
+.s16-prog-wrap { height: 16px; background: #e2e8f0; border: 1.5px solid #334155; border-radius: 999px; overflow: hidden; margin: 6px 0 8px 0; }
+.s16-prog-fill { height: 100%; background: linear-gradient(90deg, #16a34a, #22c55e); transition: width 0.25s ease; }
+.s16-file-chip { display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px 10px; font-size: 13.5px; font-weight: 400; color: #1e293b; }
+.s16-log-pre { background: #0f172a; color: #e2e8f0; border: 1.5px solid #1e293b; border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 400; line-height: 1.48; max-height: 220px; overflow: auto; white-space: pre-wrap; margin: 8px 0 0 0; }

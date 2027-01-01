@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Stage 7 (GĐ3): Pure-Stdlib Closed-Loop Zero-DOM-Text Sync -> GAS Drive & Web Admin (v3.53)."""
+"""Stage 7 (GĐ3): Pure-Stdlib Closed-Loop Zero-DOM-Text Sync -> GAS Drive & Web Admin (v3.54)."""
 from __future__ import annotations
 import argparse
+import base64
 import datetime
 import json
 import sys
@@ -17,6 +18,10 @@ if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
+
+for _sp in (str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[2])):
+    if _sp not in sys.path:
+        sys.path.insert(0, _sp)
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 S16_ROOT = BASE_DIR.parent
@@ -193,7 +198,7 @@ def push_ts10_manifest_to_gas(
     manifest_path: Path = MANIFEST_TS10_PATH,
     grade: str = "SANDBOX",
     admin_token: str = "",
-    source: str = "LOCAL_OCR_STUDIO_v3.53",
+    source: str = "LOCAL_OCR_STUDIO_v3.54",
     timeout_sec: int = 25,
 ) -> dict[str, Any]:
     if not manifest_path.is_file():
@@ -215,6 +220,37 @@ def push_ts10_manifest_to_gas(
         },
         timeout_sec=timeout_sec,
     )
+
+
+
+
+def upload_perfect_artifacts_to_drive(
+    job_id: str, api_url: str, grade: str = "SANDBOX", admin_token: str = "",
+    output_dir: Path = OUTPUT_DIR, max_files: int = 24, max_raw_bytes: int = 950_000,
+) -> dict[str, Any]:
+    """Auto-upload finished perfect .docx (master + per-source + per-topic) & clean .md files to Drive S16_INGEST_JOBS/<jobId>/HOAN_THIEN/."""
+    cands: list[tuple[str, Path]] = []
+    master_dx = output_dir / "de_on_thi_tiet_kiem_muc.docx"
+    if master_dx.is_file(): cands.append(("WORD_TONG", master_dx))
+    for sub, kind in (("theo_nguon_de", "WORD_NGUON"), ("theo_chuyen_de", "WORD_CD"), ("markdown", "OCR_MD")):
+        d = output_dir / sub
+        if d.is_dir():
+            for fp in sorted(d.iterdir()):
+                if fp.is_file() and fp.suffix.lower() in (".docx", ".md", ".pdf"):
+                    cands.append((kind, fp))
+    uploaded, skipped, dir_url = [], [], ""
+    token = admin_token or acquire_admin_token(api_url, grade=grade, timeout_sec=18)
+    for kind, fp in cands[:max_files]:
+        try:
+            raw = fp.read_bytes()
+            if len(raw) < 100 or len(raw) > max_raw_bytes: skipped.append(fp.name); continue
+            r = _post_json(api_url, {"mode": "ts10Action", "cmd": "pushOcrArtifact", "grade": grade, "studentId": "T11", "adminToken": token, "requestId": _make_request_id("RQ_ART"), "auditProtocol": 2, "jobId": job_id, "fileName": fp.name, "kind": kind, "contentB64": base64.b64encode(raw).decode("ascii")}, timeout_sec=28)
+            if isinstance(r, dict) and r.get("status") == "ok":
+                dir_url = r.get("artifactsDriveUrl") or dir_url
+                uploaded.append({"name": fp.name, "kind": kind, "url": r.get("fileUrl", ""), "sizeKb": r.get("sizeKb", 0)})
+            else: skipped.append(fp.name)
+        except Exception: skipped.append(fp.name)
+    return {"uploaded": len(uploaded), "skipped": len(skipped), "artifactsDriveUrl": dir_url, "files": uploaded}
 
 
 def sync_all_to_s16_drive(
@@ -252,6 +288,11 @@ def sync_all_to_s16_drive(
             out["manifest_sync"] = mr
             if mr.get("status") != "ok":
                 errs.append(f"syncTs10Manifest: {mr.get('message') or mr}")
+        if job_manifest and job_manifest.get("jobId"):
+            ar = upload_perfect_artifacts_to_drive(str(job_manifest["jobId"]), api_url, grade=grade, admin_token=token, output_dir=OUTPUT_DIR)
+            out["artifacts_sync"] = ar
+            if ar.get("artifactsDriveUrl"):
+                print(f"[DRIVE HOÀN THIỆN] Đã tải {ar.get('uploaded', 0)} file hoàn thiện (.docx/.md) lên Drive: {ar['artifactsDriveUrl']}", flush=True)
         if errs:
             out["status"] = "error"
             out["message"] = " | ".join(errs)
@@ -262,7 +303,7 @@ def sync_all_to_s16_drive(
 
 
 def _cli() -> int:
-    ap = argparse.ArgumentParser(description="S16 Pure-Stdlib Drive & Manifest Sync CLI (v3.53)")
+    ap = argparse.ArgumentParser(description="S16 Pure-Stdlib Drive & Manifest Sync CLI (v3.54)")
     ap.add_argument("--sync-only", action="store_true", help="Đồng bộ latest_ingest_job.json & MANIFEST_TS10.json lên GAS Drive")
     ap.add_argument("--live", action="store_true", help="Dùng live_api_url thay vì sandbox_api_url")
     ap.add_argument("--url", type=str, default="", help="Ghi đè URL GAS /exec")
