@@ -48,6 +48,7 @@ JS_ORDER = [
     'js_parent_social.js',
     'js_admin_suite.js',
     'js_admin_ts10.js',
+    'js_admin_ts10_studio_panels.js',
     'js_admin_ts10_studio.js',
     'js_admin_ts10_ingest.js',
     'js_admin_ts10_keyhub_guide.js',

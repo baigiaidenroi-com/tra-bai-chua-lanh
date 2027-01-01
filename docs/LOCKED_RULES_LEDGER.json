@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.54 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.55 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.54\""
+            "\"clientVersion\": \"v3.55\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.54'"
+            "clientVersion: 'v3.55'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.54'"
+            "CLIENT_VERSION: 'v3.55'"
           ]
         },
         {
@@ -2608,8 +2608,6 @@
           "file": "frontend/js_admin_ts10_studio.js",
           "contains": [
             "bindFullBoxDragDropOnce_",
-            "pcStWebSelAll",
-            "pcStWebSelNone",
             "s16PcProgBar",
             "/api/logs/download",
             "/api/ocr/upload_input"
@@ -2653,6 +2651,66 @@
           "contains": [
             "/api/logs/download",
             "/api/ocr/upload_input"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-064",
+      "category": "COMPLETE_4CARDS_STUDIO_AND_ALL_TOOLS_PARITY_V355",
+      "title": "Khoa 100% day du tinh nang trong Chrome Admin Tab 7.4 (4 The Nguon Pastel lon 1A-1D + Cao Web day du Preset/Loc/Chon-BoChon/Force/EN-Only + Google Radar day du Loc 5 Tang/Reaudit/Reset/Copy TIER 1/Script F12 + Checkpoint Soi/Xa Outbox/Xoa + Nap JSON + Benchmark + Mo Output)",
+      "added_in": "v3.55",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/css_v3_readability.css",
+          "contains": [
+            "s16-src-grid",
+            "s16-src-card",
+            "s16-src-open"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_studio.js",
+          "contains": [
+            "s16-src-grid",
+            "pcStInspectCp",
+            "pcStSyncCpOnly",
+            "pcStClearCp",
+            "pcStIngestJson",
+            "pcStOpenOutput",
+            "pcStCopyDriveF12"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_studio_panels.js",
+          "contains": [
+            "renderPcStudioWebPanel_",
+            "renderPcStudioRadarPanel_",
+            "pcStWebSelAll",
+            "pcStWebSelNone",
+            "pcStRadarReaudit",
+            "pcStRadarResetCp",
+            "pcStCopyTier1",
+            "pcStCopyGoogleF12"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/studio_extra_api.py",
+          "contains": [
+            "/api/ocr/checkpoints",
+            "/api/ocr/clear_checkpoints",
+            "/api/ocr/sync_cp_only",
+            "/api/ocr/ingest_json_only",
+            "/api/radar/reset_checkpoint",
+            "/api/drive/f12_script"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/google_radar_engine.py",
+          "contains": [
+            "def reset_radar_queries(",
+            "--reaudit"
           ]
         }
       ]

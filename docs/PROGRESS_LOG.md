@@ -273,3 +273,12 @@
 - **Vá `PARTIAL (100%)` & `LỆCH KHO 1420 vs 1420`:** Khóa cứng chỉ `DONE` mới `100%`, đối chiếu đúng tổng câu Drive ↔ Vercel.
 - **Tự động tải file hoàn thiện (`.docx` + `.md`) lên Google Drive (`pushOcrArtifact` → `HOAN_THIEN/`):** Nút mở thẳng thư mục + từng file hoàn thiện ngay tại Bước 3.
 - **Giao diện dễ nhìn 125% & 4 Bước mạch lạc (`css_v3_readability.css`, `js_admin_ts10_studio.js`, `js_admin_ts10_ingest.js`):** Giảm in đậm, xóa nút Mở Input, kéo thả file trực tiếp vào nguyên khung Trạm Điều Khiển, thêm `Chọn tất cả / Bỏ chọn tất cả` cho Cào Web, Progress Bar `%` & nút `⬇ Tải Full Log (.txt)` (`R-063`).
+
+## v3.55 — Bố Cục 4 Thẻ Nguồn Pastel Trực Quan & Khôi Phục 100% Tính Năng (Cào Web, Google Radar, Checkpoint, JSON, Benchmark, F12) Ngay Trong Chrome Tab `7.4` (`BLD-20270101-S16-v3.55`)
+- **4 Thẻ Nguồn Lớn Pastel dễ nhìn ngay Bước 1 (`css_v3_readability.css`, `js_admin_ts10_studio.js`, `js_admin_ts10_studio_panels.js`):** Nâng cấp 4 nút nhỏ mờ thành **4 Thẻ Lớn Pastel có nhãn `ĐANG MỞ`** (`📁 1A. Kéo Thả File Máy Tính`, `🌐 1B. Folder Google Drive`, `🚀 1C. Cào Web Đề Tự Động`, `🔍 1D. Google Radar 10 Trang`), giúp nhìn 1 giây thấy trọn vẹn mọi công cụ mà không rối mắt.
+- **Đầy đủ 100% tính năng — không còn thiếu bất kỳ nút nào từ ExamRadar hay `.bat`:**
+  - **1A Kéo thả:** Kéo thả nguyên box + hiển thị huy hiệu trạng thái Checkpoint (`✅ Xong` / `🟡 CPU` / `🔄 Resume` / `🆕 Mới`) ngay trên từng tệp.
+  - **1B Drive Tổng:** Chọn `Tối đa tệp` (200), `Trang/file` (80), nút xác nhận Edge + `<details>` copy Script F12 dự phòng.
+  - **1C Cào Web:** Đủ 4 preset web (`YourHomework`, `Thư Viện Nhà Trường`, `Thư Viện Học Liệu`, `Tài Liệu Mới`), số trang, `☑ Chọn tất cả` / `☐ Bỏ chọn tất cả`, ô **Lọc nhanh tiêu đề**, `Chỉ Tiếng Anh`, `Cào lại đề cũ`, `Tự chạy OCR 5×`.
+  - **1D Google Radar:** Đủ Bộ lọc 5 Tầng (`ALL`, `TIER_1..5`, `PENDING`), Tìm kiếm, `Kiểm lại link lỗi` (`--reaudit`), `Reset Checkpoint từ khóa`, `Copy tất cả link TIER 1` và `Copy Script F12 lấy link Google (0đ)`.
+  - **Bước 2 Xưởng OCR & Checkpoint:** Bổ sung đầy đủ `🔍 Soi trạng thái Checkpoint`, `☁️ Xả Outbox CP lên Drive`, `📥 Chỉ nạp JSON sẵn có`, `📂 Mở thư mục Word Output`, `🧪 Benchmark 5 mẫu khó`, `🗑 Xóa Checkpoint` (có hộp xác nhận), `📋 Xem Log Lỗi` và `⬇ Tải Full Log (.txt)` (`R-064`).

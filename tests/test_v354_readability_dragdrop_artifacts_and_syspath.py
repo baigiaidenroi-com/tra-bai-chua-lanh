@@ -64,7 +64,7 @@ def run_tests() -> int:
     sb_html = (ROOT / "sandbox.html").read_text(encoding="utf-8")
     check("V354-04: Tab 7.4 removes 'Mở Input' btn, wires Full-Box Drag-Drop, Tick All/None, Progress Bar %, Download Log & 4-Step Workflow",
           "Mở Input" not in st_js and "MỞ INPUT" not in st_js
-          and "bindFullBoxDragDropOnce_" in st_js and "pcStWebSelAll" in st_js and "pcStWebSelNone" in st_js
+          and "bindFullBoxDragDropOnce_" in st_js and "pcStWebSelAll" in sb_html and "pcStWebSelNone" in sb_html
           and "s16PcProgBar" in st_js and "/api/logs/download" in st_js
           and "BƯỚC 1" in st_js and "BƯỚC 2" in st_js and "BƯỚC 3" in ing_js and "BƯỚC 4" in ing_js
           and "s16-step-card" in sb_html and "font-size: 16.5px;" in sb_html)

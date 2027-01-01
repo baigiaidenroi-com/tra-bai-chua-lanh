@@ -211,7 +211,7 @@ def make_handler(vault_path: Path = VAULT_FILE):
                         "progress": dict(_OCR_STATE.get("progress") or {"pct": 0, "step": "Sẵn sàng"}),
                         "rapidocr_status": _rapidocr_status_label(),
                     }
-                self._send_json({"status": "ok", "app": "S16_STUDIO", "version": "v3.54", "vault": get_public_vault_view(vault_path), "ocr": ocr_snap})
+                self._send_json({"status": "ok", "app": "S16_STUDIO", "version": "v3.55", "vault": get_public_vault_view(vault_path), "ocr": ocr_snap})
                 return
             if path == "/api/logs/download":
                 lp = get_session_log_path()

@@ -351,12 +351,21 @@ def download_direct_file_to_input(url: str, dest_root: Path = INPUT_DIR) -> Path
     return out_p
 
 
+def reset_radar_queries(db_path: Path = RADAR_DB) -> int:
+    init_radar_db(db_path)
+    with _DB_LOCK, _conn(db_path) as con:
+        cnt = con.execute("SELECT COUNT(*) FROM radar_queries").fetchone()[0]
+        con.execute("DELETE FROM radar_queries")
+    return int(cnt or 0)
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="S16 Google Radar CLI (v3.52)")
+    ap = argparse.ArgumentParser(description="S16 Google Radar CLI (v3.55)")
     ap.add_argument("--action", choices=("harvest", "audit", "full"), default="full")
     ap.add_argument("--max-pages", type=int, default=10)
+    ap.add_argument("--reaudit", action="store_true", help="Kiem dinh lai cac link TIER_5 loi")
     a = ap.parse_args()
     if a.action in ("harvest", "full"):
         run_radar_harvest_serper(max_pages=a.max_pages)
     if a.action in ("audit", "full"):
-        run_radar_audit_all()
+        run_radar_audit_all(reaudit_errors=bool(a.reaudit))

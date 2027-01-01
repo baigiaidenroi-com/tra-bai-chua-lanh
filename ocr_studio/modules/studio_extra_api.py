@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Local Studio API Extension (v3.54): PYTHONPATH Fix, Live Progress Bar %, Full Session Log Download, Drag-Drop Upload, Web & Radar."""
+"""Local Studio API Extension (v3.55): Full Drive/Web/Radar/Checkpoint/JSON-Ingest/Progress/Log Endpoints."""
 from __future__ import annotations
 from pathlib import Path
 from typing import Any
@@ -8,26 +8,49 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
 
 try:
     from config import BASE_DIR, CHECKPOINT_DIR, INPUT_DIR, S16_ROOT
+    from modules.checkpoint_verifier import verify_file_checkpoint_full
     from modules.drive_pdf_builder import safe_drive_slug
-    from modules.google_radar_engine import download_direct_file_to_input, get_public_radar_config, list_radar_links, save_radar_config, upsert_radar_links
+    from modules.google_radar_engine import (
+        download_direct_file_to_input,
+        get_public_radar_config,
+        list_radar_links,
+        reset_radar_queries,
+        save_radar_config,
+        upsert_radar_links,
+    )
     from modules.graceful_stop import clear_stop_flag
+    from modules.stage1_smart_intake import discover_and_classify_inputs
     from modules.web_exam_crawler import discover_tvnt_links, discover_yhw_links
 except ImportError:
     from ocr_studio.config import BASE_DIR, CHECKPOINT_DIR, INPUT_DIR, S16_ROOT
+    from ocr_studio.modules.checkpoint_verifier import verify_file_checkpoint_full
     from ocr_studio.modules.drive_pdf_builder import safe_drive_slug
-    from ocr_studio.modules.google_radar_engine import download_direct_file_to_input, get_public_radar_config, list_radar_links, save_radar_config, upsert_radar_links
+    from ocr_studio.modules.google_radar_engine import (
+        download_direct_file_to_input,
+        get_public_radar_config,
+        list_radar_links,
+        reset_radar_queries,
+        save_radar_config,
+        upsert_radar_links,
+    )
     from ocr_studio.modules.graceful_stop import clear_stop_flag
+    from ocr_studio.modules.stage1_smart_intake import discover_and_classify_inputs
     from ocr_studio.modules.web_exam_crawler import discover_tvnt_links, discover_yhw_links
 
 LOG_DIR = S16_ROOT / "_LOGS_HE_THONG"
 _LOG_FILE_LOCK = threading.Lock()
 ALLOWED_DROP_EXTS = {".pdf", ".docx", ".doc", ".jpg", ".jpeg", ".png", ".webp", ".zip", ".json", ".txt", ".md"}
+
+DRIVE_F12_FALLBACK_JS = r"""(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms)),pgs=new Map();const ims=()=>Array.from(document.querySelectorAll('img[src^="blob:"]'));if(!ims().length){alert('Hãy mở sẵn 1 file Drive xem trước rồi chạy lại!');return;}let sc=document.scrollingElement;for(const im of ims()){let e=im.parentElement;while(e&&e!==document.body){const s=getComputedStyle(e);if((s.overflowY==='auto'||s.overflowY==='scroll')&&e.scrollHeight>e.clientHeight+100){sc=e;break;}e=e.parentElement;}}const grab=()=>ims().forEach(im=>{if(!im.complete||im.naturalWidth<420)return;const m=(im.alt||'').match(/(\d+)/),k=m?+m[1]:Math.round((im.getBoundingClientRect().top+sc.scrollTop)/380);if(pgs.has(k)&&pgs.get(k).w>=im.naturalWidth)return;try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);pgs.set(k,{k,w:im.naturalWidth,h:im.naturalHeight,b64:c.toDataURL('image/jpeg',0.9).split(',')[1]});}catch(e){}});sc.scrollTop=0;await sl(900);grab();for(let i=0,st=0;i<260;i++){const b=sc.scrollTop;sc.scrollTop+=Math.max(460,Math.round(sc.clientHeight*0.75));await sl(850);grab();if(Math.abs(sc.scrollTop-b)<5){if(++st>=3)break;}else st=0;}alert('Đã chụp xong '+pgs.size+' trang! Copy/lưu hoặc dùng Tab Drive S16 để gom tự động.');})();"""
+
+GOOGLE_F12_HARVEST_JS = r"""(()=>{const out=new Set();document.querySelectorAll('a[href]').forEach(a=>{const h=a.href||'';if(!h.startsWith('http')||/google\.(com|com\.vn)\/(search|preferences|url|imgres)|accounts\.google|support\.google/i.test(h))return;const t=(a.innerText||'').replace(/\s+/g,' ').trim().slice(0,110);out.add(t?(h+' | '+t):h);});const txt=Array.from(out).join('\n');copy(txt);alert('Đã copy '+out.size+' link! Dán vào ô Nhập Link Tay (0đ) trong S16.');})();"""
 
 
 def get_session_log_path() -> Path:
@@ -80,6 +103,19 @@ def list_input_files_detail(limit: int = 80) -> list[dict[str, Any]]:
         if not p.is_file() or p.name.startswith("_") or p.suffix.lower() not in ALLOWED_DROP_EXTS: continue
         rows.append({"rel": p.relative_to(INPUT_DIR).as_posix(), "name": p.name, "size_kb": max(1, round(p.stat().st_size / 1024, 1))})
         if len(rows) >= limit: break
+    return rows
+
+
+def inspect_checkpoints_summary() -> list[dict[str, Any]]:
+    CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+    intake = discover_and_classify_inputs(INPUT_DIR, temp_root=None)
+    rows: list[dict[str, Any]] = []
+    for it in intake["items"]:
+        fp: Path = it["path"]
+        h = __import__("hashlib").md5(str(fp.resolve()).encode("utf-8")).hexdigest()[:6]
+        stem = f"{re.sub(r'[^A-Za-z0-9._-]+', '_', fp.name)[:64]}_{h}"
+        res = verify_file_checkpoint_full(fp, stem, CHECKPOINT_DIR, force_rebuild=False)
+        rows.append({"name": fp.name, "route": it["route"], "status": res["status"], "reason": res["reason"]})
     return rows
 
 
@@ -141,6 +177,11 @@ def handle_extra_get(path: str, query_dict: dict[str, list[str]]) -> tuple[bool,
     if path == "/api/ocr/inputs":
         items = list_input_files_detail()
         return True, {"status": "ok", "count": len(items), "files": items}, 200
+    if path == "/api/ocr/checkpoints":
+        rows = inspect_checkpoints_summary()
+        return True, {"status": "ok", "count": len(rows), "items": rows}, 200
+    if path == "/api/drive/f12_script":
+        return True, {"status": "ok", "drive_js": DRIVE_F12_FALLBACK_JS, "google_js": GOOGLE_F12_HARVEST_JS}, 200
     return False, {}, 404
 
 
@@ -160,11 +201,38 @@ def handle_extra_post(path: str, body: dict[str, Any], ocr_lock: threading.Lock,
         tgt.unlink(missing_ok=True); append_session_log(f"DELETE INPUT: {rel}", "UI")
         return True, {"status": "ok", "message": f"Đã xóa {tgt.name}."}, 200
 
+    if path == "/api/ocr/clear_checkpoints":
+        with ocr_lock:
+            if ocr_state["running"]: return True, {"status": "error", "message": "Đang chạy OCR, không thể xóa Checkpoint lúc này!"}, 409
+        if CHECKPOINT_DIR.is_dir():
+            shutil.rmtree(CHECKPOINT_DIR, ignore_errors=True)
+        CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+        append_session_log("CLEARED checkpoints_vault by Admin UI", "WARN")
+        return True, {"status": "ok", "message": "🧹 Đã xóa sạch kho Checkpoint — lần chạy tới sẽ quét mới 100% từ đầu!"}, 200
+
+    if path == "/api/ocr/sync_cp_only":
+        with ocr_lock:
+            if ocr_state["running"]: return True, {"status": "error", "message": "Tiến trình khác đang chạy!"}, 409
+            ocr_state["running"] = True; ocr_state["mode"] = "sync_cp"
+            ocr_state["progress"] = {"pct": 10, "step": "Đang xả hàng đợi Checkpoint lên Drive Vault...", "done": 0, "total": 1}
+        threading.Thread(target=_spawn_cmd_chain_bg, args=([[py_exe, str(BASE_DIR / "main.py"), "--sync-cp-only"]], "XẢ OUTBOX CHECKPOINT LÊN DRIVE", "sync_cp", ocr_lock, ocr_state), daemon=True).start()
+        return True, {"status": "ok", "message": "☁️ Đang xả hàng đợi Checkpoint lên Google Drive Vault!"}, 200
+
+    if path == "/api/ocr/ingest_json_only":
+        with ocr_lock:
+            if ocr_state["running"]: return True, {"status": "error", "message": "Tiến trình khác đang chạy!"}, 409
+            ocr_state["running"] = True; ocr_state["mode"] = "ingest_json"
+            ocr_state["progress"] = {"pct": 10, "step": "Đang nạp JSON trong RAW_OCR_TS10 & build HTML...", "done": 0, "total": 2}
+        cmds = [[py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")], [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")]]
+        threading.Thread(target=_spawn_cmd_chain_bg, args=(cmds, "NẠP JSON SẴN CÓ VÀO APP TS10", "ingest_json", ocr_lock, ocr_state), daemon=True).start()
+        return True, {"status": "ok", "message": "📥 Đang nạp JSON sẵn có vào App + Rebuild HTML!"}, 200
+
     if path == "/api/web/discover":
         mode = str(body.get("mode") or "yhw").lower(); url = str(body.get("url") or "").strip()
         if not url.startswith("http"): return True, {"status": "error", "message": "URL không hợp lệ!"}, 400
         append_session_log(f"WEB DISCOVER ({mode}): {url}", "UI")
-        items = discover_yhw_links(url, max_pages=max(1, min(15, int(body.get("max_pages") or 6)))) if mode == "yhw" else discover_tvnt_links(url, max_pages=max(1, min(15, int(body.get("max_pages") or 6))), english_only=bool(body.get("english_only", True)))
+        mp = max(1, min(15, int(body.get("max_pages") or 6)))
+        items = discover_yhw_links(url, max_pages=mp) if mode == "yhw" else discover_tvnt_links(url, max_pages=mp, english_only=bool(body.get("english_only", True)))
         return True, {"status": "ok", "count": len(items), "items": items}, 200
 
     if path == "/api/web/crawl":
@@ -187,6 +255,11 @@ def handle_extra_post(path: str, body: dict[str, Any], ocr_lock: threading.Lock,
         save_radar_config(serper_keys=([ln.strip() for ln in str(rk).splitlines() if ln.strip()] if rk is not None and str(rk).strip() else None), keywords=([ln.strip() for ln in str(rkw).splitlines() if ln.strip()] if rkw is not None else None), max_pages=(int(mp) if mp is not None else None))
         return True, {"status": "ok", "config": get_public_radar_config(), "message": "💾 Đã lưu cấu hình Google Radar!"}, 200
 
+    if path == "/api/radar/reset_checkpoint":
+        n_clr = reset_radar_queries()
+        append_session_log(f"RESET RADAR QUERIES: {n_clr}", "UI")
+        return True, {"status": "ok", "cleared": n_clr, "message": f"↺ Đã reset {n_clr} từ khóa đã quét — bấm Quét 10 trang để quét lại!"}, 200
+
     if path == "/api/radar/import_manual":
         rows = []
         for ln in str(body.get("raw_text") or "").splitlines():
@@ -203,13 +276,16 @@ def handle_extra_post(path: str, body: dict[str, Any], ocr_lock: threading.Lock,
         act = str(body.get("action") or "full").lower()
         if act not in ("harvest", "audit", "full"): act = "full"
         mp = max(1, min(10, int(body.get("max_pages") or 10)))
+        reaud = bool(body.get("reaudit", False))
         with ocr_lock:
             if ocr_state["running"]: return True, {"status": "error", "message": "Tiến trình khác đang chạy!"}, 409
             ocr_state["running"] = True; ocr_state["mode"] = "radar"
             ocr_state["progress"] = {"pct": 3, "step": f"Chạy Google Radar ({act.upper()})...", "done": 0, "total": mp}
             ocr_state["log"] = f"Đang khởi chạy Google Radar ({act.upper()})..."
-        threading.Thread(target=_spawn_cmd_chain_bg, args=([[py_exe, str(BASE_DIR / "modules" / "google_radar_engine.py"), "--action", act, "--max-pages", str(mp)]], f"GOOGLE RADAR ({act.upper()})", "radar", ocr_lock, ocr_state), daemon=True).start()
-        return True, {"status": "ok", "message": f"🔍 Đã bắt đầu Google Radar ({act.upper()})!"}, 200
+        r_cmd = [py_exe, str(BASE_DIR / "modules" / "google_radar_engine.py"), "--action", act, "--max-pages", str(mp)]
+        if reaud: r_cmd.append("--reaudit")
+        threading.Thread(target=_spawn_cmd_chain_bg, args=([r_cmd], f"GOOGLE RADAR ({act.upper()})", "radar", ocr_lock, ocr_state), daemon=True).start()
+        return True, {"status": "ok", "message": f"🔍 Đang chạy Google Radar ({act.upper()})!"}, 200
 
     if path == "/api/radar/download_direct":
         u = str(body.get("url") or "").strip()

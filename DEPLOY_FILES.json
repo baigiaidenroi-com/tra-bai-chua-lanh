@@ -520,6 +520,7 @@
   "frontend/js_admin_ts10_keyhub.js",
   "frontend/js_admin_ts10_keyhub_guide.js",
   "frontend/js_admin_ts10_studio.js",
+  "frontend/js_admin_ts10_studio_panels.js",
   "frontend/js_admin_vault.js",
   "frontend/js_ai_diff_studio.js",
   "frontend/js_ai_inspector.js",
@@ -671,6 +672,7 @@
   "tests/test_v352_web_crawler_and_google_radar.py",
   "tests/test_v353_chrome_admin_cockpit_and_silent_agent.py",
   "tests/test_v354_readability_dragdrop_artifacts_and_syspath.py",
+  "tests/test_v355_complete_4cards_studio_ui.py",
   "tests/uploader_runtime.py",
   "vercel.json",
   "version.json"
