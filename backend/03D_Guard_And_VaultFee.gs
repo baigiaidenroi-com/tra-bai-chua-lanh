@@ -49,7 +49,7 @@ var GuardVaultS16 = (function () {
     }
     if (curBal < tier.upkeep) {
       if (!inv._guard.resting) { inv._guard.resting = true; writeInv_(stuSh, rowNum, sid, inv); }
-      return { charged: false, amount: 0, resting: true, needGold: tier.upkeep, balance: curBal, message: 'Linh Vệ Sĩ [' + tier.name + '] tạm nghỉ tuần này do chưa đủ ' + tier.upkeep.toLocaleString('vi-VN') + 'V lương tuần (0% bonus, không trừ âm ví).' };
+      return { charged: false, amount: 0, resting: true, needGold: tier.upkeep, balance: curBal, message: '🍑 Linh Vệ Sĩ [' + tier.name + '] kêu đói rồi! Chưa đủ ' + tier.upkeep.toLocaleString('vi-VN') + 'V tiền Đào Tiên & Trà Sữa tuần này nên tạm đắp chăn nghỉ phép (không trừ âm ví).' };
     }
     var rU = Ledger.commitInternal_(gSS, {
       txId: 'GRDUP_' + wk + '_' + sid, studentId: sid, category: 'SHOP',
@@ -66,9 +66,11 @@ var GuardVaultS16 = (function () {
     if (st.lv >= 5) return { status: 'error', message: 'Linh Vệ Sĩ đã đạt đỉnh Cấp 5 (Chí Tôn · +12% L1 & Khung Hoàng Kim)!' };
     var next = GUARD_TIERS[st.lv];
     var cpn = useCoupon ? peekBestCoupon(inv, 'GUARD', nowMs) : null;
+    var expDisc = (typeof V4RebootS16 !== 'undefined') ? (V4RebootS16.computeAfkAndExpState(inv, false, nowMs).upgradeDiscPct || 0) : 0;
+    var expBaseCost = Math.max(0, Math.round(next.upCost * (100 - expDisc) / 100));
     var pr = (typeof EconomyS16 !== 'undefined' && EconomyS16.calcShopPrice)
-      ? EconomyS16.calcShopPrice(next.upCost, rules, inv, { allowVip: true, allowFlash: false, couponPct: cpn ? cpn.pct : 0 })
-      : { finalPrice: next.upCost, discPct: 0, usedCoupon: false };
+      ? EconomyS16.calcShopPrice(expBaseCost, rules, inv, { allowVip: true, allowFlash: false, couponPct: cpn ? cpn.pct : 0 })
+      : { finalPrice: expBaseCost, discPct: 0, usedCoupon: false };
     if (bal < pr.finalPrice) return { status: 'error', message: 'Không đủ ' + pr.finalPrice.toLocaleString('vi-VN') + ' Vàng để đột phá lên [' + next.name + ']!' };
     var rG = Ledger.commitInternal_(gSS, {
       txId: 'GRD_' + next.lv + '_' + sid + '_' + nowMs, studentId: sid, category: 'SHOP',
@@ -82,7 +84,7 @@ var GuardVaultS16 = (function () {
     var nextSt = getGuardState(inv);
     return {
       status: 'ok', balance: rG.balance, goldDelta: rG.delta, inventory: inv, guardState: nextSt,
-      message: '⚔️ ĐỘT PHÁ THÀNH CÔNG! Linh Vệ Sĩ lên Cấp ' + next.lv + ' [' + next.name + '] (+' + next.l1Pct + '% Thi L1 · Lương ' + next.upkeep.toLocaleString('vi-VN') + 'V/tuần)' + (next.goldFrame ? ' + KHUNG HOÀNG KIM!' : '!') + (tyMsg ? (' ' + tyMsg) : '')
+      message: '⚡ ĐỘ KIẾP THĂNG TIÊN THÀNH CÔNG! Linh Vệ Sĩ lên Cấp ' + next.lv + ' [' + next.name + ']' + (expDisc ? (' (Linh Khí giảm -' + expDisc + '%)') : '') + ' · 🍑 Đào Tiên: ' + next.upkeep.toLocaleString('vi-VN') + 'V/tuần' + (next.goldFrame ? ' + KHUNG HOÀNG KIM!' : '!') + (tyMsg ? (' ' + tyMsg) : '')
     };
   }
 

@@ -60,3 +60,5 @@ Production cần chốt S16_ALLOW_PRODUCTION sau nghiệm thu. Mọi giới hạ
 - `config_deploy.json`: Lưu cấu hình không chứa bí mật (`github_repo`, `github_branch=staging`, `gas_script_id`, `gas_deploy_id`, `vercel_staging_url`), được bảo vệ tự động khi giải nén ZIP.
 - `%USERPROFILE%\.gh_universal_token.json` & `%USERPROFILE%\.clasprc.json`: Lưu token GitHub và phiên đăng nhập Google ngoài thư mục dự án.
 - `scripts/build_s16_html.py`: Xóa hoàn toàn URL GAS mặc định cứng; bắt buộc đọc duy nhất từ `build-config.json`.
+| `S16_DEV_WATCH_V1` | ScriptProperties | Theo dõi lịch sử đổi thiết bị 7 ngày gần nhất theo học sinh (`grade:sid`) để tự động bật cảnh báo đỏ trên Admin T11 khi `>= 3` máy hoặc `>= 3` lần đổi (`v3.56`). |
+| `S16_V4_ADMIN_BOARD_V1` | ScriptProperties | Lưu cấu hình Công Tắc Thế Giới B (`FULL_OPEN`/`LIMIT_30M`/`LIMIT_20M`/`LIMIT_15M`/`WEEKEND_ONLY`/`EXAM_OFF`) và trạng thái tick ẩn của Bảng Việc Cần Chốt trên Admin T11 (`v3.57`). |

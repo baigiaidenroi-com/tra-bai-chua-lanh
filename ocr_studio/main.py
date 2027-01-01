@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Entry point for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.55)."""
+"""Entry point for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.57)."""
 from __future__ import annotations
 import argparse
 import datetime
@@ -72,7 +72,7 @@ def inspect_workspace(input_dir: Path = INPUT_DIR) -> list[Path]:
     pools = load_all_key_pools(); files = _list_input_files(input_dir)
     import importlib.util as _iu
     rapid_lbl = "Sẵn sàng (rapidocr_onnxruntime)" if _iu.find_spec("rapidocr_onnxruntime") else ("Sẵn sàng (rapidocr v2/v3)" if _iu.find_spec("rapidocr") else "Chưa có")
-    print(f"[S16 OCR STUDIO v3.55] Gemini: {len(pools['gemini_keys'])} | Groq: {len(pools['groq_keys'])} | RapidOCR Offline: {rapid_lbl} | Tệp trong {input_dir.name}/: {len(files)}")
+    print(f"[S16 OCR STUDIO v3.57] Gemini: {len(pools['gemini_keys'])} | Groq: {len(pools['groq_keys'])} | RapidOCR Offline: {rapid_lbl} | Tệp trong {input_dir.name}/: {len(files)}")
     for fp in files:
         info = triage_input_file(fp, min_chars=MIN_TEXT_CHARS_PER_PAGE)
         pages = info["pages"]
@@ -197,7 +197,7 @@ def _process_single_file(
     if not cert_saved: print(f"  [CP CHƯA CHỐT FULL] Còn {failed_ocr_pages} trang OCR lỗi / {failed_batches} mẻ lỗi -> giữ nguyên các trang sạch để lượt sau tự RESUME!", flush=True)
     return full_md, file_qs, stats
 
-def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, no_extract_ai: bool = False, export_docx: bool = True, sync_ts10: bool = True, sync_gas: bool = False, use_live_gas: bool = False, batch_size: int = PAGES_PER_BATCH, auto_open_log_folder: bool = False, force_rebuild: bool = False) -> dict:
+def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, no_extract_ai: bool = False, export_docx: bool = True, sync_ts10: bool = True, sync_gas: bool = False, use_live_gas: bool = False, batch_size: int = PAGES_PER_BATCH, auto_open_log_folder: bool = False, force_rebuild: bool = False, only_files: list[str] | None = None) -> dict:
     ensure_keys_file(); OUTPUT_DIR.mkdir(parents=True, exist_ok=True); CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
     migrated_cp = migrate_legacy_checkpoints(OUTPUT_DIR / 'checkpoints', CHECKPOINT_DIR)
     if migrated_cp: print(f'[CP VAULT] Đã cứu {migrated_cp} tệp checkpoint cũ sang ocr_studio/checkpoints_vault/!', flush=True)
@@ -212,6 +212,11 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
     tmp_zip_obj = tempfile.TemporaryDirectory(prefix="s16_intake_")
     intake = discover_and_classify_inputs(input_dir, temp_root=Path(tmp_zip_obj.name))
     intake_items, skipped_files = intake["items"], intake["skipped"]
+    if only_files:
+        want_set = {str(x).replace("\\", "/").strip() for x in only_files if str(x).strip()}
+        in_res = input_dir.resolve()
+        intake_items = [it for it in intake_items if (it["path"].name in want_set or (str(it["path"].resolve()).startswith(str(in_res)) and it["path"].resolve().relative_to(in_res).as_posix() in want_set))]
+        print(f"[CHỌN LỌC FILE] Chỉ chạy OCR đúng {len(intake_items)} tệp thầy đã tick chọn!", flush=True)
     files = [x["path"] for x in intake_items]
     if not intake_items:
         tmp_zip_obj.cleanup(); stop_ctrl.stop_watchers(); flog.uninstall_runtime_hooks()
@@ -232,7 +237,7 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
     groq_vis_rot = KeyRotator(keys=pools["groq_keys"], models=g_vis_models)
     g_cnt, q_cnt = len(pools["gemini_keys"]), len(pools["groq_keys"])
     mode_lbl = "OFFLINE CPU (RapidOCR ONNX)" if (offline_only or (g_cnt == 0 and q_cnt == 0)) else f"HYBRID (Gemini {g_cnt} + Groq {q_cnt} + RapidOCR)"
-    print(f"=== S16 OCR -> NGÂN HÀNG ĐỀ (v3.55) | Chế độ: {mode_lbl} ===\n💡 PHANH MỀM AN TOÀN: Nhấn phím [Q] (hoặc Ctrl+C 1 lần / nút 🛑 Web UI) để dừng êm + lưu Local & đẩy Drive!", flush=True)
+    print(f"=== S16 OCR -> NGÂN HÀNG ĐỀ (v3.57) | Chế độ: {mode_lbl} ===\n💡 PHANH MỀM AN TOÀN: Nhấn phím [Q] (hoặc Ctrl+C 1 lần / nút 🛑 Web UI) để dừng êm + lưu Local & đẩy Drive!", flush=True)
 
     all_qs, file_records, failed_files, cp_audit = [], [], [], []
     tot_pages = tot_pages_done = tot_batches = tot_batches_done = 0
@@ -271,9 +276,11 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
         return {"status": "graceful_stop", "reason": stop_ctrl.reason, "position": stop_ctrl.snapshot_position(), "drive_cp_sync": sync_res, "files": len(files)}
     cite_stats = link_batch_citations_and_apply(file_records)
 
+    print('[Hậu kỳ 1/5] Đang khử trùng & chuẩn hóa từ điển phát âm/trọng âm...', flush=True)
     pp = post_process_exam_bank(all_qs, rotator=None if (offline_only or no_extract_ai) else rotator, groq_rotator=None if (offline_only or no_extract_ai) else groq_txt_rot, run_crosscheck=not (offline_only or no_extract_ai))
     unique_qs, dups, inherited_pas, polished_cnt, ed_fixed = pp["unique_qs"], pp["dups"], pp["inherited_pas"], pp["polished_cnt"], pp["ed_s_fixed"]
 
+    print('[Hậu kỳ 2/5] Đang kiểm toán 5 Cổng & vá phẫu thuật câu thiếu...', flush=True)
     repair_res = surgical_repair_questions(unique_qs, rotator=None if (offline_only or no_extract_ai) else rotator, groq_rotator=None if (offline_only or no_extract_ai) else groq_txt_rot, max_passes=MAX_SURGICAL_REPAIR_PASSES, batch_size=SURGICAL_MICRO_BATCH_SIZE)
     audit = repair_res["audit"]
     tag = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -288,11 +295,12 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
     report_path = OUTPUT_DIR / "exam_bank_report.json"
     err_diag_path = flog.finalize_report(report)
     report.update({"phonetics_auto_verified": ed_fixed, "lexicon_stress_fixed": pp["lexicon_stress_fixed"], "lexicon_vowel_fixed": pp["lexicon_vowel_fixed"], "crosscheck_stats": pp["crosscheck"], "stems_polished": polished_cnt, "flight_log_file": str(flog.live_path), "error_diag_file": err_diag_path})
-    master_payload = {"version": "S16_OCR_EXAMBANK_v3.55", "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "mode": mode_lbl, "report": report, "questions": [q.model_dump() for q in unique_qs]}
+    master_payload = {"version": "S16_OCR_EXAMBANK_v3.57", "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "mode": mode_lbl, "report": report, "questions": [q.model_dump() for q in unique_qs]}
     master_path.write_text(json.dumps(master_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     docx_path, split_docx_info = "", {}
+    print('[Hậu kỳ 3/5] Đang xuất file Word tổng + tách chuyên đề & nguồn đề...', flush=True)
     if export_docx and unique_qs:
         out_docx = OUTPUT_DIR / "de_on_thi_tiet_kiem_muc.docx"
         export_exambank_to_docx(unique_qs, out_docx); docx_path = str(out_docx)
@@ -316,9 +324,10 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
         split_docx=split_docx_info, failed_count=len(failed_files), error_summary="; ".join(f"{x['file']}: {x['error'][:60]}" for x in failed_files[:3]),
     )
     job_path = save_local_job_manifest(job_mf)
+    if sync_gas: print('[Hậu kỳ 5/5] Đang tải file hoàn thiện (.docx/.md) & Manifest lên Google Drive...', flush=True)
     gas_sync_res = sync_all_to_s16_drive(job_manifest=job_mf, use_live=use_live_gas) if sync_gas else None
 
-    print(f"\n=== HOÀN TẤT S16 OCR STUDIO v3.55 ===\n  Tệp/Trang/Mẻ: {len(files)} tệp · {tot_pages_done}/{tot_pages} tr · {tot_batches_done}/{tot_batches} mẻ | Câu sạch: {report['total_unique']} (5C: {audit['pass_rate_pct']}%)\n  Word: {docx_path or '-'} | TS10 sẵn sàng: {ts10_info.get('ready_count', 0)} | Vault CP: {CHECKPOINT_DIR}", flush=True)
+    print(f"\n=== HOÀN TẤT S16 OCR STUDIO v3.57 ===\n  Tệp/Trang/Mẻ: {len(files)} tệp · {tot_pages_done}/{tot_pages} tr · {tot_batches_done}/{tot_batches} mẻ | Câu sạch: {report['total_unique']} (5C: {audit['pass_rate_pct']}%)\n  Word: {docx_path or '-'} | TS10 sẵn sàng: {ts10_info.get('ready_count', 0)} | Vault CP: {CHECKPOINT_DIR}", flush=True)
     if gas_sync_res:
         print(f"  Đồng bộ Drive   : {gas_sync_res.get('status')} ({gas_sync_res.get('message') or 'Đã đẩy Job & Manifest lên S16_INGEST_JOBS/'})")
     flog.uninstall_runtime_hooks()
@@ -328,7 +337,7 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
 def interactive_menu() -> int:
     ensure_keys_file()
     print("============================================================")
-    print("  S16 HYBRID 5-STAGE OCR STUDIO (v3.55 - HARDENED RELEASE)")
+    print("  S16 HYBRID 5-STAGE OCR STUDIO (v3.57 - HARDENED RELEASE)")
     print("============================================================")
     print("  [1] Chạy toàn trình Hybrid (Gemini xoay Key + docqual Re-OCR + Vá <=2 lượt)")
     print("  [2] Chạy 100% Offline CPU (RapidOCR ONNX, 0 GPU, tự xuất Prompt Đường Ray 2)")
@@ -370,7 +379,7 @@ def interactive_menu() -> int:
     return 0
 
 def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.55)")
+    ap = argparse.ArgumentParser(description="S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.57)")
     ap.add_argument("--web", action="store_true", help="Mở Web Quản Lý AI Key Hub Pro (Gmail + AQ./AIza + Soi LIVE)")
     ap.add_argument("--menu", action="store_true", help="Mở menu tương tác")
     ap.add_argument("--inspect-only", action="store_true", help="Chỉ soi đầu vào bằng Tầng 1 Gatekeeper")
@@ -387,32 +396,19 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--inspect-checkpoints", action="store_true", help="Chỉ soi trạng thái Checkpoint từng tệp (không chạy OCR)")
     ap.add_argument("--sync-cp-only", action="store_true", help="Đồng bộ 2 chiều kho Checkpoint Local <-> Google Drive Vault")
     ap.add_argument("--input", type=str, default="", help="Thư mục chứa đề thi đầu vào")
+    ap.add_argument("--only-files-json", type=str, default="", help="JSON mảng tên/đường dẫn tệp cần chạy chọn lọc")
     ap.add_argument("--batch-size", type=int, default=PAGES_PER_BATCH, help="Số trang/mẻ PDF (5-6)")
     return ap.parse_args()
 
 if __name__ == "__main__":
     args = parse_args()
     in_dir = Path(args.input) if args.input else INPUT_DIR
-    if args.sync_only:
-        print(json.dumps(sync_all_to_s16_drive(use_live=args.live), ensure_ascii=False, indent=2)); sys.exit(0)
-    if args.web:
-        from modules.key_hub_server import serve_key_hub; serve_key_hub(); sys.exit(0)
+    if args.sync_only: print(json.dumps(sync_all_to_s16_drive(use_live=args.live), ensure_ascii=False, indent=2)); sys.exit(0)
+    if args.web: from modules.key_hub_server import serve_key_hub; serve_key_hub(); sys.exit(0)
     if args.menu: sys.exit(interactive_menu())
-    if args.benchmark:
-        print(json.dumps(run_benchmark_suite(BENCHMARK_SAMPLES_DIR, OUTPUT_DIR), ensure_ascii=False, indent=2)); sys.exit(0)
-    if args.sync_cp_only:
-        mgr = DriveCpSyncManager(CHECKPOINT_DIR, enabled=True, use_live=args.live)
-        fl_r = mgr.sync_now(deadline_sec=25.0); print(json.dumps(fl_r, ensure_ascii=False, indent=2)); sys.exit(0)
-    if args.inspect_checkpoints:
-        migrate_legacy_checkpoints(OUTPUT_DIR / "checkpoints", CHECKPOINT_DIR)
-        print_checkpoint_status_report(in_dir, CHECKPOINT_DIR, _safe_stem, discover_and_classify_inputs)
-        sys.exit(0)
-    if args.inspect_only:
-        inspect_workspace(in_dir); sys.exit(0)
-    run_full_pipeline(
-        input_dir=in_dir, offline_only=args.offline, no_extract_ai=args.no_extract_ai,
-        export_docx=not args.no_docx, sync_ts10=not args.no_ts10, sync_gas=args.sync_gas,
-        use_live_gas=args.live, batch_size=max(1, min(MAX_PAGES_PER_BATCH, args.batch_size)),
-        auto_open_log_folder=bool(args.open_log_folder), force_rebuild=bool(args.force_rebuild),
-    )
+    if args.benchmark: print(json.dumps(run_benchmark_suite(BENCHMARK_SAMPLES_DIR, OUTPUT_DIR), ensure_ascii=False, indent=2)); sys.exit(0)
+    if args.sync_cp_only: print(json.dumps(DriveCpSyncManager(CHECKPOINT_DIR, enabled=True, use_live=args.live).sync_now(deadline_sec=25.0), ensure_ascii=False, indent=2)); sys.exit(0)
+    if args.inspect_checkpoints: migrate_legacy_checkpoints(OUTPUT_DIR / "checkpoints", CHECKPOINT_DIR); print_checkpoint_status_report(in_dir, CHECKPOINT_DIR, _safe_stem, discover_and_classify_inputs); sys.exit(0)
+    if args.inspect_only: inspect_workspace(in_dir); sys.exit(0)
+    run_full_pipeline(input_dir=in_dir, offline_only=args.offline, no_extract_ai=args.no_extract_ai, export_docx=not args.no_docx, sync_ts10=not args.no_ts10, sync_gas=args.sync_gas, use_live_gas=args.live, batch_size=max(1, min(MAX_PAGES_PER_BATCH, args.batch_size)), auto_open_log_folder=bool(args.open_log_folder), force_rebuild=bool(args.force_rebuild), only_files=(json.loads(args.only_files_json) if args.only_files_json else None))
     sys.exit(0)

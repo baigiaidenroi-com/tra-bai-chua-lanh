@@ -167,7 +167,8 @@ var PetSanctuaryS16 = (function () {
       activeId: ps.m, activeLv: parseInt(ps.o[String(ps.m)], 10) || 1,
       owned: ps.o, ownedCount: Object.keys(ps.o).length, points: pts, maxPoints: 96,
       wkBuy: parseInt(ps.wb, 10) || 0, badges: ps.b || [], claimedCombos: claimedCnt,
-      gate: gate, combos: comboStatus, milestones: msStatus
+      gate: gate, combos: comboStatus, milestones: msStatus,
+      afkState: (typeof V4RebootS16 !== 'undefined') ? V4RebootS16.computeAfkAndExpState(inv, false, Date.now()) : null
     };
   }
 
@@ -201,6 +202,14 @@ var PetSanctuaryS16 = (function () {
       var ps = ensureStore_(inv, params.petId);
 
       if (act === 'getState') return { status: 'ok', balance: bal, inventory: inv, petState: getPetState(gSS, sid, inv, rules) };
+      if (act === 'claimAfkJar' && typeof V4RebootS16 !== 'undefined') {
+        var rAfk = V4RebootS16.claimAfkJar(gSS, stuSh, f.row, sid, inv, false);
+        rAfk.petState = getPetState(gSS, sid, inv, rules); return rAfk;
+      }
+      if (act === 'claimLv5Chest' && typeof V4RebootS16 !== 'undefined') {
+        var rOv = V4RebootS16.claimLv5OverflowChest(gSS, stuSh, f.row, sid, inv);
+        rOv.petState = getPetState(gSS, sid, inv, rules); return rOv;
+      }
 
       if (act === 'equipPet') {
         var eId = parseInt(params.petId, 10) || 0, eMeta = findPet_(eId);

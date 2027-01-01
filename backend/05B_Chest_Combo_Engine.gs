@@ -10,13 +10,13 @@
 
 var ChestS16 = (function () {
   var ITEM_NAMES = {
-    ITM1: '🔮 Gương Soi Đề', ITM2: '🍵 Linh Đan Tập Trung 25p', ITM3: '🔔 Chuông Đỡ Phạt',
+    ITM2: '🍡 Linh Đan Vệ Sĩ (+150 Linh Khí)', GR_SCISSOR: '✂️ [THỦY] Kéo 50/50', GR_SCROLL: '📜 [MỘC] Bí Kíp Công Thức', GR_SEAL: '🏆 [KIM] Kim Ấn Ngữ Pháp', FC_MAGNET: '🧲 [HỎA] La Bàn Từ Yếu', FC_ECHO: '🎧 [THỔ] Bùa Âm Vang', ITM3: '🔔 Chuông Đỡ Phạt',
     ITM5: '📜 Thánh Chỉ Ân Xá', LOUPE: '🔍 Kính Lúp Soi Chữ', STREAK: '🩹 Bùa Vá Chuỗi',
-    SP_KIM2: '⚡ Bùa Kim - Phản Đòn', SP_KIM3: '🏅 Bùa Kim - Nhân Điểm 10',
-    SP_HOA2: '🔥 Bùa Hỏa - Giữ Chuỗi L1', SP_THO3: '⏳ Bùa Thổ - Thêm 45 Giây',
+    SP_KIM2: '⚡ Bùa Kim - Phản Đòn',
+    
     SP_THUY3: '❄️ Bùa Thủy - Hoãn Thuế 72h', PEACE_3D: '🛡️ Bùa Thổ - Bình An 3N', KEY_ROYAL: '🗝️ Chìa Khóa Rương'
   };
-  var COMBO_TRIOS = [['ITM1', 'SP_KIM3', 'SP_HOA2'], ['ITM3', 'LOUPE', 'SP_THUY3'], ['PEACE_3D', 'SP_KIM2', 'SP_THUY3']];
+  var COMBO_TRIOS = [['GR_SCROLL', 'GR_SCISSOR', 'FC_ECHO'], ['ITM3', 'LOUPE', 'SP_THUY3'], ['PEACE_3D', 'SP_KIM2', 'SP_THUY3']];
 
   function getInv_(row) { return CoreHub.safeJsonParse(CoreHub.safeReadVault(row[COL_MAP.STUDENTS.INV_JSON]), {}); }
   function writeInv_(stuSh, rowNum, sid, inv) { CoreHub.safeWriteVault(stuSh, rowNum, COL_MAP.STUDENTS.INV_JSON + 1, JSON.stringify(inv || {}), sid + '_INV'); }
@@ -69,18 +69,18 @@ var ChestS16 = (function () {
       ],
       quest: [
         { name: 'Bậc 1 — Cơ Bản', rarity: 'COMMON', v0: 45, v1: 35, v2: 22, v3: 0, desc: 'Phiếu giảm 40–50% (48h) / Hoãn Thuế 72h / +1.200V / Mảnh Combo' },
-        { name: 'Bậc 2 — Cao Cấp', rarity: 'COMMON', v0: 40, v1: 43, v2: 48, v3: 55, desc: 'Gương Soi Đề / Phản Đòn / Linh Đan 25p / Bình An 1N / Phiếu 45%' },
+        { name: 'Bậc 2 — Cao Cấp', rarity: 'COMMON', v0: 40, v1: 43, v2: 48, v3: 55, desc: 'Bùa Ngũ Hành Học Tập / Phản Đòn / Linh Đan Vệ Sĩ / Bình An 1N / Phiếu 45%' },
         { name: 'Bậc 3 — Hiếm', rarity: 'RARE', v0: 12, v1: 17, v2: 23, v3: 33, desc: 'Bình An 3N / Thánh Chỉ Ân Xá / Cặp Combo + Phiếu 50%' },
         { name: 'Bậc 4 — Siêu Hiếm', rarity: 'EPIC', v0: 3, v1: 5, v2: 7, v3: 12, desc: 'Bình An 7N (12kV) / Cặp Học Bá VIP / 👑 Kim Nguyên Bảo +6.000V!' }
       ],
       vip2: [
-        { pct: 55, tier: 'Bộ Đôi Phú Hào', rarity: 'RARE', desc: 'Gương Soi Đề + Linh Đan 25p + Phiếu Co-Pay 45% (48h)' },
+        { pct: 55, tier: 'Bộ Đôi Phú Hào', rarity: 'RARE', desc: '[KIM] Kim Ấn Ngữ Pháp + Linh Đan Vệ Sĩ + Phiếu Co-Pay 45% (48h)' },
         { pct: 30, tier: 'Bộ Đôi Hộ Mệnh', rarity: 'RARE', desc: 'Bình An 3N + Thánh Chỉ Ân Xá + 1 Chìa Khóa' },
-        { pct: 15, tier: '👑 Siêu Phẩm Phú Hào', rarity: 'EPIC', desc: 'Bình An 7N (5 Giáp) + Gương Soi Đề + Phiếu Giảm 50% (48h)!' }
+        { pct: 15, tier: '👑 Siêu Phẩm Phú Hào', rarity: 'EPIC', desc: 'Bình An 7N (5 Giáp) + [HỎA] La Bàn Từ Yếu + Phiếu Giảm 50% (48h)!' }
       ],
       vip3: [
-        { pct: 50, tier: 'Gói 3 Món Đế Vương', rarity: 'RARE', desc: '2 Gương Soi Đề + Linh Đan 25p + Thánh Chỉ + Phiếu 50% (48h)' },
-        { pct: 35, tier: '👑 Siêu Phẩm Hoàng Kim', rarity: 'EPIC', desc: 'Gói Phản Đòn 7N (4 lần) + Bình An 7N (5 Giáp) + Gương Soi Đề!' },
+        { pct: 50, tier: 'Gói 3 Món Đế Vương', rarity: 'RARE', desc: '2 Bùa Ngũ Hành Học Tập + Linh Đan Vệ Sĩ + Thánh Chỉ + Phiếu 50% (48h)' },
+        { pct: 35, tier: '👑 Siêu Phẩm Hoàng Kim', rarity: 'EPIC', desc: 'Gói Phản Đòn 7N (4 lần) + Bình An 7N (5 Giáp) + [KIM] Kim Ấn Ngữ Pháp!' },
         { pct: 15, tier: '👑 ĐỘC QUYỀN CHÍ TÔN', rarity: 'LEGEND', desc: '👑 CHIẾN GIÁP ĐẾ VƯƠNG 14 NGÀY (6 Giáp 85% + 4 Phản Đòn) + Cặp Săn Điểm 10!' }
       ]
     };
@@ -239,8 +239,8 @@ var ChestS16 = (function () {
         if (cD > 0) inv._cDaily = cD - 1; else inv._freeChest = cF - 1;
         var r1 = Math.random() * 100, rar = 'COMMON', rewards = [], gWin = 0;
         if (r1 < 45) { gWin = pick_([200, 250, 300, 400]); bal = Ledger.commitInternal_(gSS, { txId: 'CHD_' + sid + '_' + nowMs, studentId: sid, category: 'LOTTERY', description: 'Mở Rương Chuyên Cần (+' + gWin + 'V)', deltaGold: gWin }).balance; rewards.push('💰 +' + gWin + ' Vàng'); }
-        else if (r1 < 85) { var pD = pick_(['LOUPE', 'SP_THO3', 'ITM3', 'COUPON']); if (pD === 'COUPON') awardCoupon_(inv, rewards, nowMs); else awardDropSmart_(inv, pD, rewards, nowMs); }
-        else { rar = 'RARE'; var itR = pick_(['SP_KIM3', 'SP_HOA2', 'KEY_ROYAL']); if (itR === 'KEY_ROYAL') { addInv_(inv, '_keys', 1); rewards.push('✨ ' + ITEM_NAMES.KEY_ROYAL); } else awardDropSmart_(inv, itR, rewards, nowMs); }
+        else if (r1 < 85) { var pD = pick_(['LOUPE', 'GR_SCROLL', 'ITM3', 'COUPON']); if (pD === 'COUPON') awardCoupon_(inv, rewards, nowMs); else awardDropSmart_(inv, pD, rewards, nowMs); }
+        else { rar = 'RARE'; var itR = pick_(['GR_SCISSOR', 'FC_ECHO', 'KEY_ROYAL']); if (itR === 'KEY_ROYAL') { addInv_(inv, '_keys', 1); rewards.push('✨ ' + ITEM_NAMES.KEY_ROYAL); } else awardDropSmart_(inv, itR, rewards, nowMs); }
         writeInv_(stuSh, f.row, sid, inv);
         return { status: 'ok', chestType: 'DAILY', rarity: rar, rewards: rewards, balance: bal, goldDelta: gWin, inventory: inv, chestState: getStudentChestState(inv, rules, events, sid), message: 'Mở Rương Chuyên Cần nhận: ' + rewards.join(' + ') };
       }
@@ -266,12 +266,12 @@ var ChestS16 = (function () {
         inv._cQuest = cQ - 1;
         var rts = getQuestRates_(vip.tier), roll = Math.random() * 100, rarQ = 'COMMON', rewQ = [], gWinQ = 0;
         if (roll < rts[0]) {
-          var p1 = pick_(['COUPON', 'SP_KIM3', 'SP_HOA2', 'SP_THUY3', 'GOLD1200']);
+          var p1 = pick_(['COUPON', 'GR_SCROLL', 'GR_SCISSOR', 'SP_THUY3', 'GOLD1200']);
           if (p1 === 'GOLD1200') { gWinQ = 1200; bal = Ledger.commitInternal_(gSS, { txId: 'CHQW_' + sid + '_' + nowMs, studentId: sid, category: 'LOTTERY', description: 'Rương Nhiệm Vụ: +1.200V', deltaGold: 1200 }).balance; rewQ.push('💰 +1.200 Vàng'); }
           else if (p1 === 'COUPON') awardCoupon_(inv, rewQ, nowMs);
           else awardDropSmart_(inv, p1, rewQ, nowMs);
         } else if (roll < rts[0] + rts[1]) {
-          var p2 = pick_(['ITM1', 'ITM2', 'SP_KIM2', 'COUPON', 'PEACE24']);
+          var p2 = pick_(['GR_SEAL', 'ITM2', 'SP_KIM2', 'COUPON', 'PEACE24']);
           if (p2 === 'PEACE24') { grantPeaceOrReflect_(gSS, sid, sName, 24, 2, 70, false); rewQ.push('🛡️ Bùa Bình An 1N (2 Giáp)'); }
           else if (p2 === 'COUPON') awardCoupon_(inv, rewQ, nowMs);
           else awardDropSmart_(inv, p2, rewQ, nowMs);
@@ -279,11 +279,11 @@ var ChestS16 = (function () {
           rarQ = 'RARE'; var p3 = pick_(['PEACE3D', 'ITM5', 'COMBO_CPN']);
           if (p3 === 'PEACE3D') { awardDropSmart_(inv, 'PEACE_3D', rewQ, nowMs); }
           else if (p3 === 'ITM5') { addInv_(inv, 'ITM5', 1); rewQ.push(ITEM_NAMES.ITM5); }
-          else { awardDropSmart_(inv, 'SP_KIM3', rewQ, nowMs); awardCoupon_(inv, rewQ, nowMs); }
+          else { awardDropSmart_(inv, 'GR_SEAL', rewQ, nowMs); awardCoupon_(inv, rewQ, nowMs); }
         } else {
           rarQ = 'EPIC'; var p4 = pick_(['PEACE7D', 'COMBO_VIP', 'GOLD6000']);
           if (p4 === 'PEACE7D') { grantPeaceOrReflect_(gSS, sid, sName, 168, 5, 80, false); rewQ.push('👑 Bùa Bình An 7N (5 Giáp)'); }
-          else if (p4 === 'COMBO_VIP') { awardDropSmart_(inv, 'ITM1', rewQ, nowMs); addInv_(inv, 'ITM2', 1); rewQ.push(ITEM_NAMES.ITM2); }
+          else if (p4 === 'COMBO_VIP') { awardDropSmart_(inv, 'FC_MAGNET', rewQ, nowMs); addInv_(inv, 'ITM2', 1); rewQ.push(ITEM_NAMES.ITM2); }
           else { gWinQ = 6000; bal = Ledger.commitInternal_(gSS, { txId: 'CHQJ_' + sid + '_' + nowMs, studentId: sid, category: 'LOTTERY', description: 'Rương Nhiệm Vụ: Kim Nguyên Bảo +6.000V', deltaGold: 6000 }).balance; rewQ.push('👑 KIM NGUYÊN BẢO +6.000 Vàng!'); }
           PvPS16.appendEvent(gSS, 'HOT_NEWS', sid, 'ALL', 'CONG_KHAI', 'ACTIVE', nowMs + 48 * 3600000, { tag: '🎁 RƯƠNG HIẾM', msg: sName + ' mở Rương Nhiệm Vụ trúng đồ SIÊU HIẾM: ' + rewQ.join(' + ') + '!' });
         }
@@ -297,7 +297,7 @@ var ChestS16 = (function () {
         inv._cTycoon = cTy - 1; if (inv._cTycoon <= 0) delete inv._cTycoon;
         var rewTy = [];
         awardCoupon_(inv, rewTy, nowMs);
-        awardDropSmart_(inv, pick_(['ITM1', 'SP_KIM3', 'SP_HOA2', 'SP_KIM2', 'SP_THUY3']), rewTy, nowMs);
+        awardDropSmart_(inv, pick_(['GR_SEAL', 'FC_MAGNET', 'FC_ECHO', 'SP_KIM2', 'SP_THUY3']), rewTy, nowMs);
         writeInv_(stuSh, f.row, sid, inv);
         return { status: 'ok', chestType: 'TYCOON', rarity: 'EPIC', rewards: rewTy, balance: bal, goldDelta: 0, inventory: inv, chestState: getStudentChestState(inv, rules, events, sid), message: '👑 Mở Rương Đại Gia nhận: ' + rewTy.join(' + ') + '!' };
       }
@@ -318,13 +318,13 @@ var ChestS16 = (function () {
         }
         var rv = Math.random() * 100, rarV = 'RARE', rewV = [];
         if (!isV3) {
-          if (rv < 55) { awardDropSmart_(inv, 'ITM1', rewV, nowMs); addInv_(inv, 'ITM2', 1); rewV.push(ITEM_NAMES.ITM2); awardCoupon_(inv, rewV, nowMs); }
+          if (rv < 55) { awardDropSmart_(inv, 'GR_SEAL', rewV, nowMs); addInv_(inv, 'ITM2', 1); rewV.push(ITEM_NAMES.ITM2); awardCoupon_(inv, rewV, nowMs); }
           else if (rv < 85) { grantPeaceOrReflect_(gSS, sid, sName, 72, 3, 75, false); addInv_(inv, 'ITM5', 1); addInv_(inv, '_keys', 1); rewV = ['🛡️ Bình An 3N (3 Giáp)', ITEM_NAMES.ITM5, ITEM_NAMES.KEY_ROYAL]; }
-          else { rarV = 'EPIC'; grantPeaceOrReflect_(gSS, sid, sName, 168, 5, 80, false); awardDropSmart_(inv, 'ITM1', rewV, nowMs); rewV.unshift('👑 Bình An 7N (5 Giáp)'); awardCoupon_(inv, rewV, nowMs); }
+          else { rarV = 'EPIC'; grantPeaceOrReflect_(gSS, sid, sName, 168, 5, 80, false); awardDropSmart_(inv, 'GR_SEAL', rewV, nowMs); rewV.unshift('👑 Bình An 7N (5 Giáp)'); awardCoupon_(inv, rewV, nowMs); }
         } else {
-          if (rv < 50) { addInv_(inv, 'ITM1', 2); addInv_(inv, 'ITM2', 1); addInv_(inv, 'ITM5', 1); rewV = ['2x ' + ITEM_NAMES.ITM1, ITEM_NAMES.ITM2, ITEM_NAMES.ITM5]; awardCoupon_(inv, rewV, nowMs); }
-          else if (rv < 85) { rarV = 'EPIC'; grantPeaceOrReflect_(gSS, sid, sName, 168, 5, 80, true); awardDropSmart_(inv, 'ITM1', rewV, nowMs); rewV.unshift('👑 Phản Đòn 7N (4 lần) + Bình An 7N (5 Giáp)'); }
-          else { rarV = 'LEGEND'; grantPeaceOrReflect_(gSS, sid, sName, 336, 6, 85, true); awardDropSmart_(inv, 'SP_KIM3', rewV, nowMs); awardDropSmart_(inv, 'SP_HOA2', rewV, nowMs); rewV.unshift('👑 CHIẾN GIÁP ĐẾ VƯƠNG 14N (6 Giáp 85% + 4 Phản Đòn)'); }
+          if (rv < 50) { addInv_(inv, 'GR_SEAL', 1); addInv_(inv, 'FC_MAGNET', 1); addInv_(inv, 'ITM2', 1); addInv_(inv, 'ITM5', 1); rewV = [ITEM_NAMES.GR_SEAL, ITEM_NAMES.FC_MAGNET, ITEM_NAMES.ITM2, ITEM_NAMES.ITM5]; awardCoupon_(inv, rewV, nowMs); }
+          else if (rv < 85) { rarV = 'EPIC'; grantPeaceOrReflect_(gSS, sid, sName, 168, 5, 80, true); awardDropSmart_(inv, 'GR_SEAL', rewV, nowMs); rewV.unshift('👑 Phản Đòn 7N (4 lần) + Bình An 7N (5 Giáp)'); }
+          else { rarV = 'LEGEND'; grantPeaceOrReflect_(gSS, sid, sName, 336, 6, 85, true); awardDropSmart_(inv, 'FC_MAGNET', rewV, nowMs); awardDropSmart_(inv, 'SP_HOA2', rewV, nowMs); rewV.unshift('👑 CHIẾN GIÁP ĐẾ VƯƠNG 14N (6 Giáp 85% + 4 Phản Đòn)'); }
         }
         writeInv_(stuSh, f.row, sid, inv);
         PvPS16.appendEvent(gSS, 'CHEST_VIP_OPEN', sid, sid, 'CONG_KHAI', 'DONE', nowMs + 2 * 86400000, { tier: tierV, rewards: rewV });
@@ -337,7 +337,7 @@ var ChestS16 = (function () {
 
   function evalTestL1Combo(gSS, sid, sName, inv, params, score, secStatus, grossG, tnBonus, rules) {
     if (secStatus !== 'OK' || !inv) return { bonusGold: 0, comboMsg: '', invChanged: false };
-    if (params && params.useSuperComboTen && (parseInt(inv.COMBO_TEN, 10) || 0) > 0) {
+    if (false && params && params.useSuperComboTen && (parseInt(inv.COMBO_TEN, 10) || 0) > 0) {
       inv.COMBO_TEN--; if (inv.COMBO_TEN <= 0) delete inv.COMBO_TEN;
       var bonusS = Math.min(4500, Math.round(grossG * 0.25)), gotCh = false;
       if (score >= 9.5) {
@@ -351,7 +351,7 @@ var ChestS16 = (function () {
     if (cnt < 2) return { bonusGold: 0, comboMsg: '', invChanged: false };
     var invChanged = false, bonusG = Math.min(3000, Math.round(grossG * 0.15)), msg = '';
     if (hasSpy) { delete inv._spiedUntil; invChanged = true; }
-    if (hasCS && !params.usedComboSave && (parseInt(inv.SP_HOA2, 10) || 0) > 0) { inv.SP_HOA2--; if (inv.SP_HOA2 <= 0) delete inv.SP_HOA2; invChanged = true; }
+    if (false && hasCS && !params.usedComboSave && (parseInt(inv.SP_HOA2, 10) || 0) > 0) { inv.SP_HOA2--; if (inv.SP_HOA2 <= 0) delete inv.SP_HOA2; invChanged = true; }
     if (cnt >= 3 && score >= 9.5) { addInv_(inv, '_cQuest', 1); invChanged = true; msg = '🔥 BỘ SĂN ĐIỂM 10 (3/3): +' + bonusG + 'V + 1 🟡 Rương Nhiệm Vụ!'; }
     else msg = '🔥 BỘ SĂN ĐIỂM 10 (' + cnt + '/3): Cộng thêm +' + bonusG + 'V!';
     return { bonusGold: bonusG, comboMsg: msg, invChanged: invChanged };

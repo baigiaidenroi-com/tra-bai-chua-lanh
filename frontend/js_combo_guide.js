@@ -9,9 +9,9 @@ var COMBO_SETS_S16 = [
     eff2: 'Xài lẻ 2–3 món: +15% Vàng (trần 3.000V), cứu sai 1 câu.',
     eff3: 'GHÉP 3 THÀNH ẤN THIÊN ĐỈNH: +25% Vàng L1 (trần +4.500V) + cứu sai 2 câu + đạt >= 9.5đ tặng 1 🟡 Rương + 1 🗝️ Chìa!',
     pieces: [
-      { id: 'ITM1', alts: ['ITM1'], n: '🔮 Gương Soi Đề', buyKind: 'basic', costK: 'ITM1_COST', fb: 2400 },
-      { id: 'SP_KIM3', alts: ['SP_KIM3'], n: '🏅 Nhân Điểm 10', buyKind: 'spell', costK: 'SP_KIM3_COST', fb: 2000 },
-      { id: 'SP_HOA2', alts: ['SP_HOA2'], n: '🔥 Giữ Chuỗi L1', buyKind: 'spell', costK: 'SP_HOA2_COST', fb: 2400 }
+      { id: 'GR_SCROLL', alts: ['GR_SCROLL'], n: '📜 [MỘC] Bí Kíp', buyKind: 'basic', costK: 'GR_SCROLL_COST', fb: 1200 },
+      { id: 'GR_SCISSOR', alts: ['GR_SCISSOR'], n: '✂️ [THỦY] Kéo 50/50', buyKind: 'basic', costK: 'GR_SCISSOR_COST', fb: 1600 },
+      { id: 'FC_ECHO', alts: ['FC_ECHO'], n: '🎧 [THỔ] Âm Vang', buyKind: 'basic', costK: 'FC_ECHO_COST', fb: 1800 }
     ]
   },
   {

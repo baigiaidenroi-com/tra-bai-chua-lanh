@@ -177,7 +177,7 @@ var StudyS16 = (function () {
       else grossG = 0;
 
       var tnBonus = 0, inv = getInv_(f.data), invChanged = false;
-      if (params.useTrangNguyen && actType === 'TEST_L1' && (parseInt(inv.SP_KIM3, 10) || 0) > 0) {
+      if (false && params.useTrangNguyen && actType === 'TEST_L1' && (parseInt(inv.SP_KIM3, 10) || 0) > 0) {
         inv.SP_KIM3--; if (inv.SP_KIM3 <= 0) delete inv.SP_KIM3; invChanged = true;
         if (secStatus === 'OK' && score >= (parseFloat(rules.SP_KIM3_MIN_SCORE) || 9.0)) {
           tnBonus = Math.min(parseInt(rules.SP_KIM3_MAX_BONUS, 10) || 2800, Math.max(300, Math.round(grossG * 0.15)));
@@ -270,7 +270,8 @@ var StudyS16 = (function () {
       }
       appendLogRow_(logSh, [CoreHub.nowVN(), txId, sid, sName, actType, subj, unitPart, attempt, score, correct, wrong, total, durSec, maxCombo, secStatus, errItems.join(';;'), false]);
       triggerPvpHook_(gSS, sid, actType, score, secStatus, fixedKeys.length);
-      if (actType === 'TEST_L1' && secStatus === 'OK' && typeof BossTetPvpS16 !== 'undefined') BossTetPvpS16.onStudyMilestone(gSS);
+      if (typeof V4RebootS16 !== 'undefined' && secStatus === 'OK') { V4RebootS16.awardPetExp(inv, actType === 'TEST_L1' ? 45 : 20, Date.now()); invDirty = true; }
+    if (actType === 'TEST_L1' && secStatus === 'OK' && typeof BossTetPvpS16 !== 'undefined') BossTetPvpS16.onStudyMilestone(gSS);
       var chestAwards = (secStatus === 'OK' && typeof ChestS16 !== 'undefined') ? ChestS16.onStudyAwardChests(gSS, stuSh, f.row, sid, actType, subj, unitPart, score, 'OK', fixedKeys.length) : [];
       if (secStatus === 'OK') {
         var qT = (typeof MigrationS16 !== 'undefined' ? MigrationS16.processHk2AmnestyQuest(gSS, stuSh, f.row, sid, inv, rules, actType, score) : { bonus: 0, msgs: [] });

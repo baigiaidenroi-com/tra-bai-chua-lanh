@@ -153,8 +153,7 @@ function renderExamScreen(root) {
   if (ex.useTrangNguyen) spBtns.push('<span class="pill" style="background:#fef08a;color:#9a3412;">CAM KẾT TRẠNG NGUYÊN</span>');
   var elixM = (AppState.profile && AppState.profile.farmState && (parseInt(AppState.profile.farmState.elixirUntil, 10) || 0) > Date.now()) ? Math.ceil((AppState.profile.farmState.elixirUntil - Date.now()) / 60000) : 0;
   if (elixM > 0 && ex.isOfficial) spBtns.push('<span class="pill buff-pill-vltk" style="background:#15803d;color:#fef08a;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('it_itm2', 'buff-ic-sm', 'Linh Đan', '🍵') : '🍵') + ' TỤ KHÍ: ' + elixM + 'P</span>');
-  if ((inv.LOUPE || 0) > (ex.loupeUsed || 0)) spBtns.push('<button class="btn btn-sm btn-green" data-act="useLoupe">🔍 KÍNH LÚP (x' + ((inv.LOUPE || 0) - (ex.loupeUsed || 0)) + ')</button>');
-  if ((inv.SP_THO3 || 0) > ex.timeBoostUsed && ex.timeBoostUsed < 2) spBtns.push('<button class="btn btn-sm btn-yellow" data-act="useTimeBoost">+' + (rl.SP_THO3_ADD_SEC || 45) + 'S (x' + ((inv.SP_THO3 || 0) - ex.timeBoostUsed) + ')</button>');
+  if (!ex.isOfficial && (inv.LOUPE || 0) > (ex.loupeUsed || 0)) spBtns.push('<button class="btn btn-sm btn-green" data-act="useLoupe">🔍 KÍNH LÚP (x' + ((inv.LOUPE || 0) - (ex.loupeUsed || 0)) + ')</button>');
   if (!ex.isOfficial && (ex.eyeLeft > 0 || (inv.SP_THUY2 || 0) > 0)) spBtns.push('<button class="btn btn-sm btn-blue" data-act="useEye">THIÊN NHÃN' + (ex.eyeLeft > 0 ? (' (' + ex.eyeLeft + ')') : '') + '</button>');
   if (ex.isOfficial && ex.mode !== 'revenge' && ex.hasComboSave) spBtns.push('<span class="pill" style="background:#ffedd5;color:#c2410c;">GIỮ COMBO: BẬT</span>');
   var roAttr = ' inputmode="none"';
@@ -198,7 +197,7 @@ function renderExamScreen(root) {
     cur.timeLeft--;
     var tEl = document.getElementById('s16Timer');
     if (tEl) { tEl.textContent = cur.timeLeft + 's'; tEl.classList.toggle('urgent', cur.timeLeft <= 8); }
-    if (cur.timeLeft === 8 && !cur.isSpy && !cur.isReviewOnly) {
+    if (false && cur.timeLeft === 8 && !cur.isSpy && !cur.isReviewOnly) {
       var hb = document.getElementById('s16HotTimeBox');
       if (hb && !hb.innerHTML) {
         var upT = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(getRuleNum('UPSALE_TIME_COST', 4000), true, false).finalPrice : getRuleNum('UPSALE_TIME_COST', 4000);
@@ -240,7 +239,7 @@ function checkExamAnswer(isTimeout) {
     ex.errorEntries.push(cleanKey + '::' + String(q.en || '') + '::' + String(q.meaning || '') + '::' + (q.type || ex.subj) + '::' + typedAll);
     ex.details.push({ vn: q.vn, note: wrongNotes.join(' | ') });
     var upHtml = '';
-    if (!savedCombo && !ex.isSpy && !ex.isReviewOnly && ex.isOfficial && ex.lostCombo >= 6) {
+    if (false && !savedCombo && !ex.isSpy && !ex.isReviewOnly && ex.isOfficial && ex.lostCombo >= 6) {
       var upC = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(getRuleNum('UPSALE_COMBO_COST', 4800), true, false).finalPrice : getRuleNum('UPSALE_COMBO_COST', 4800);
       upHtml += '<div style="margin-top:8px;"><button class="btn btn-sm btn-yellow" data-act="examHotUpsale" data-uid="UPSALE_COMBO">' + (typeof s16ArtImg === 'function' ? s16ArtImg('it_upsale_combo', 'ev-mini-ic', 'Cứu Combo', '🔥') : '🔥 ') + 'ĐỨT COMBO ' + ex.lostCombo + '! CỨU NGAY (' + fmtGold(upC) + 'V)</button></div>';
     }

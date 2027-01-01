@@ -36,10 +36,10 @@ from modules.key_hub_store import (
     update_key_entry,
 )
 from modules.key_hub_ui import KEY_HUB_HTML
-from modules.studio_extra_api import append_session_log, build_studio_env, get_session_log_path, handle_extra_get, handle_extra_post, list_input_files_detail, parse_progress_from_line, save_dropped_input_file
+from modules.studio_extra_api import append_session_log, build_studio_env, get_session_log_path, handle_extra_get, handle_extra_post, init_channel_store, list_input_files_detail, parse_progress_from_line, save_dropped_input_file
 
 _OCR_LOCK = threading.Lock()
-_OCR_STATE: dict[str, Any] = {"running": False, "mode": "", "log": "", "progress": {"pct": 0, "step": "Sẵn sàng", "done": 0, "total": 0}}
+_OCR_STATE: dict[str, Any] = {"running": False, "mode": "", "active_channel": "", "log": "", "progress": {"pct": 0, "step": "Sẵn sàng", "done": 0, "total": 0}, "channels": {}}
 
 
 def _rapidocr_status_label() -> str:
@@ -59,95 +59,30 @@ def _count_input_files() -> int:
 
 
 def _run_drive_auto_bg(drive_url: str, auto_ocr: bool = True, max_files: int = 200, max_pages: int = 80) -> None:
-    env = build_studio_env()
+    try: from modules.studio_extra_api import _spawn_cmd_chain_bg
+    except ImportError: from ocr_studio.modules.studio_extra_api import _spawn_cmd_chain_bg
     py_exe = sys.executable
-    cmds = [
-        [py_exe, str(BASE_DIR / "modules" / "drive_folder_intake.py"), "--url", drive_url, "--max-files", str(max_files), "--max-pages", str(max_pages)],
-    ]
+    cmds = [[py_exe, str(BASE_DIR / "modules" / "drive_folder_intake.py"), "--url", drive_url, "--max-files", str(max_files), "--max-pages", str(max_pages)]]
     if auto_ocr:
-        cmds += [
-            [py_exe, str(BASE_DIR / "main.py"), "--sync-gas", "--open-log-folder"],
-            [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")],
-            [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")],
-        ]
-    logs: list[str] = [f"=== BẮT ĐẦU 1-CLICK DRIVE AUTO INTAKE ({'DRIVE + OCR 5× + TS10' if auto_ocr else 'CHỈ THU DRIVE'}) ==="]
-    try:
-        from config import CHECKPOINT_DIR
-        from modules.graceful_stop import clear_stop_flag
-        clear_stop_flag(CHECKPOINT_DIR)
-    except Exception:
-        pass
-    try:
-        for cmd in cmds:
-            logs.append(f"\n>>> {Path(cmd[1]).name} {' '.join(cmd[2:])[:110]}")
-            with _OCR_LOCK: _OCR_STATE["log"] = "\n".join(logs)[-12000:]
-            proc = subprocess.Popen(cmd, cwd=str(S16_ROOT), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1)
-            assert proc.stdout is not None
-            for raw_ln in proc.stdout:
-                logs.append(raw_ln.rstrip())
-                if len(logs) > 400: logs = logs[-320:]
-                append_session_log(raw_ln.rstrip(), "OUT")
-                with _OCR_LOCK:
-                    _OCR_STATE["log"] = "\n".join(logs)[-14000:]
-                    _OCR_STATE["progress"] = parse_progress_from_line(raw_ln, _OCR_STATE.get("progress") or {})
-            rc = proc.wait()
-            if rc != 0:
-                logs.append(f"[DỪNG] Mã thoát {rc}"); break
-        logs.append("\n=== HOÀN TẤT 1-CLICK DRIVE AUTO INTAKE ===")
-    except Exception as exc:
-        logs.append(f"\n[LỖI] {exc}")
-    finally:
-        with _OCR_LOCK:
-            _OCR_STATE["log"] = "\n".join(logs)[-12000:]
-            _OCR_STATE["running"] = False
+        cmds += [[py_exe, str(BASE_DIR / "main.py"), "--sync-gas", "--open-log-folder"], [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")], [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")]]
+    _spawn_cmd_chain_bg(cmds, "THU FOLDER GOOGLE DRIVE" + (" + OCR 5×" if auto_ocr else ""), "drive_auto", _OCR_LOCK, _OCR_STATE, channel="drive")
 
 
-def _run_ocr_bg(mode: str) -> None:
-    env = build_studio_env()
+def _run_ocr_bg(mode: str, selected_files: list[str] | None = None) -> None:
+    try: from modules.studio_extra_api import _spawn_cmd_chain_bg
+    except ImportError: from ocr_studio.modules.studio_extra_api import _spawn_cmd_chain_bg
     py_exe = sys.executable
+    sel_args = ["--only-files-json", json.dumps(selected_files, ensure_ascii=False)] if selected_files else []
     if mode == "hybrid":
-        cmds = [
-            [py_exe, str(BASE_DIR / "main.py"), "--sync-gas", "--open-log-folder"],
-            [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")],
-            [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")],
-        ]
+        cmds = [[py_exe, str(BASE_DIR / "main.py"), "--sync-gas", "--open-log-folder"] + sel_args, [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")], [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")]]
     elif mode == "offline":
-        cmds = [
-            [py_exe, str(BASE_DIR / "main.py"), "--offline", "--open-log-folder"],
-            [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")],
-            [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")],
-        ]
+        cmds = [[py_exe, str(BASE_DIR / "main.py"), "--offline", "--open-log-folder"] + sel_args, [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")], [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")]]
     elif mode == "benchmark":
         cmds = [[py_exe, str(BASE_DIR / "main.py"), "--benchmark"]]
     else:
         cmds = [[py_exe, str(BASE_DIR / "modules" / "stage7_s16_sync.py"), "--sync-only"]]
-
-    logs: list[str] = [f"=== BẮT ĐẦU TÁC VỤ: {mode.upper()} ==="]
-    try:
-        for cmd in cmds:
-            logs.append(f"\n>>> {Path(cmd[1]).name} {' '.join(cmd[2:])}")
-            with _OCR_LOCK:
-                _OCR_STATE["log"] = "\n".join(logs)
-            proc = subprocess.Popen(cmd, cwd=str(S16_ROOT), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1)
-            assert proc.stdout is not None
-            for raw_ln in proc.stdout:
-                logs.append(raw_ln.rstrip())
-                if len(logs) > 400: logs = logs[-320:]
-                append_session_log(raw_ln.rstrip(), "OUT")
-                with _OCR_LOCK:
-                    _OCR_STATE["log"] = "\n".join(logs)[-14000:]
-                    _OCR_STATE["progress"] = parse_progress_from_line(raw_ln, _OCR_STATE.get("progress") or {})
-            rc = proc.wait()
-            if rc != 0:
-                logs.append(f"[DỪNG] Mã thoát {rc}")
-                break
-        logs.append("\n=== HOÀN TẤT ===")
-    except Exception as exc:
-        logs.append(f"\n[LỖI] {exc}")
-    finally:
-        with _OCR_LOCK:
-            _OCR_STATE["log"] = "\n".join(logs)[-12000:]
-            _OCR_STATE["running"] = False
+    lbl = f"OCR {mode.upper()}" + (f" ({len(selected_files)} file chọn)" if selected_files else " (tất cả)")
+    _spawn_cmd_chain_bg(cmds, lbl, mode, _OCR_LOCK, _OCR_STATE, channel="ocr")
 
 
 def make_handler(vault_path: Path = VAULT_FILE):
@@ -196,13 +131,17 @@ def make_handler(vault_path: Path = VAULT_FILE):
                 return {}
 
         def do_GET(self) -> None:
-            path = self.path.split("?", 1)[0]
+            sp_g = urllib.parse.urlsplit(self.path)
+            path, qd = sp_g.path, urllib.parse.parse_qs(sp_g.query)
             if path in ("/", "/index.html"):
                 self._send_html(KEY_HUB_HTML)
                 return
             if path == "/api/state":
                 with _OCR_LOCK:
+                    init_channel_store(_OCR_STATE)
                     ocr_snap = {
+                        "active_channel": _OCR_STATE.get("active_channel", ""),
+                        "channels": {k: {"log": v["log"], "progress": dict(v["progress"])} for k, v in (_OCR_STATE.get("channels") or {}).items()},
                         "running": _OCR_STATE["running"],
                         "mode": _OCR_STATE["mode"],
                         "log": _OCR_STATE["log"],
@@ -211,10 +150,11 @@ def make_handler(vault_path: Path = VAULT_FILE):
                         "progress": dict(_OCR_STATE.get("progress") or {"pct": 0, "step": "Sẵn sàng"}),
                         "rapidocr_status": _rapidocr_status_label(),
                     }
-                self._send_json({"status": "ok", "app": "S16_STUDIO", "version": "v3.55", "vault": get_public_vault_view(vault_path), "ocr": ocr_snap})
+                self._send_json({"status": "ok", "app": "S16_STUDIO", "version": "v3.57", "vault": get_public_vault_view(vault_path), "ocr": ocr_snap})
                 return
             if path == "/api/logs/download":
-                lp = get_session_log_path()
+                ch_q = (qd.get("channel") or ["all"])[0]
+                lp = get_session_log_path(ch_q)
                 parts_l = [lp.read_text(encoding="utf-8", errors="replace")] if lp.is_file() else []
                 try:
                     try: from modules.flight_logger import read_latest_flight_log
@@ -244,6 +184,9 @@ def make_handler(vault_path: Path = VAULT_FILE):
                 self.end_headers()
                 self.wfile.write(raw)
                 return
+            handled_g, data_g, code_g = handle_extra_get(path, qd)
+            if handled_g:
+                self._send_json(data_g, code=code_g); return
             self._send_json({"status": "error", "message": "Not found"}, code=404)
 
         def do_POST(self) -> None:
@@ -300,7 +243,7 @@ def make_handler(vault_path: Path = VAULT_FILE):
                 tgt.mkdir(parents=True, exist_ok=True)
                 if os.name == "nt":
                     try:
-                        os.startfile(str(tgt))
+                        subprocess.Popen(["explorer.exe", str(tgt)])
                     except Exception:
                         pass
                 self._send_json({"status": "ok", "path": str(tgt)})
@@ -324,7 +267,7 @@ def make_handler(vault_path: Path = VAULT_FILE):
                 with _OCR_LOCK:
                     if _OCR_STATE["running"]:
                         self._send_json({"status": "error", "message": "Một tiến trình OCR/Drive đang chạy, hãy chờ xong hoặc bấm Dừng An Toàn!"}, code=409); return
-                    _OCR_STATE["running"] = True; _OCR_STATE["mode"] = "drive_auto"
+                    _OCR_STATE["running"] = True; _OCR_STATE["mode"] = "drive_auto"; _OCR_STATE["active_channel"] = "drive"
                     _OCR_STATE["log"] = "Đang khởi động trình quét Google Drive đệ quy (Edge)..."
                 threading.Thread(target=_run_drive_auto_bg, args=(d_url, auto_ocr, max_files, max_pages), daemon=True).start()
                 self._send_json({"status": "ok", "message": "🚀 Đã khởi động 1-Click Drive Recursive Intake!"})
@@ -344,14 +287,12 @@ def make_handler(vault_path: Path = VAULT_FILE):
                 self._send_json(data_p, code=code_p); return
             if path == "/api/ocr/run":
                 mode = str(body.get("mode") or "hybrid")
+                sel_f = body.get("selected_files") if isinstance(body.get("selected_files"), list) else None
                 with _OCR_LOCK:
                     if _OCR_STATE["running"]:
-                        self._send_json({"status": "busy", "message": "Đang có tác vụ OCR chạy, vui lòng chờ xong!"})
-                        return
-                    _OCR_STATE["running"] = True
-                    _OCR_STATE["mode"] = mode
-                    _OCR_STATE["log"] = f"Đang khởi động {mode}..."
-                threading.Thread(target=_run_ocr_bg, args=(mode,), daemon=True).start()
+                        self._send_json({"status": "busy", "message": "Đang có tác vụ chạy, vui lòng chờ xong!"}); return
+                    _OCR_STATE["running"] = True; _OCR_STATE["mode"] = mode; _OCR_STATE["active_channel"] = "ocr"
+                threading.Thread(target=_run_ocr_bg, args=(mode, sel_f), daemon=True).start()
                 self._send_json({"status": "ok", "message": f"Đã khởi chạy tác vụ {mode.upper()}!"})
                 return
             self._send_json({"status": "error", "message": "Unknown endpoint"}, code=404)

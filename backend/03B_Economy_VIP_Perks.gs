@@ -29,7 +29,7 @@ var EconomyS16 = (function () {
 
   function getFlashDealsForSlot_(dKey, slotNum) {
     var seed = (parseInt(String(dKey || '20261225').slice(-6), 10) || 1) + (slotNum === 2 ? 17 : 0);
-    var p1 = ['ITM1', 'ITM2', 'SP_KIM3', 'SP_HOA2', 'SP_THO3'];
+    var p1 = ['GR_SCISSOR', 'GR_SCROLL', 'GR_SEAL', 'FC_MAGNET', 'FC_ECHO', 'ITM2'];
     var p2 = ['PEACE_3D', 'SP_KIM1', 'SP_KIM2', 'SP_REFLECT7D', 'SP_THUY3'];
     var p3 = ['KEY_ROYAL', 'SP_DAIXA', 'SP_HOA3', 'PEACE_7D', 'LOUPE'];
     var map = {};
@@ -74,17 +74,17 @@ var EconomyS16 = (function () {
   function getSwapCatalog_(rules) {
     var r = rules || {};
     return {
-      ITM1: { n: 'Gương Soi Đề', c: parseInt(r.ITM1_COST, 10) || 2400 },
-      ITM2: { n: 'Linh Đan Tập Trung 25p', c: parseInt(r.ITM2_COST, 10) || 5000 },
+      ITM2: { n: 'Linh Đan Vệ Sĩ (+150 Linh Khí)', c: parseInt(r.ITM2_COST, 10) || 3500 },
       ITM3: { n: 'Chuông Đỡ Phạt', c: parseInt(r.ITM3_COST, 10) || 1600 },
-      ITM4: { n: 'Bùa Ngưng Đọng', c: parseInt(r.ITM4_COST, 10) || 4000 },
       ITM5: { n: 'Thánh Chỉ Ân Xá', c: parseInt(r.ITM5_COST, 10) || 5000 },
-      LOUPE: { n: 'Kính Lúp Soi Chữ', c: parseInt(r.LOUPE_COST, 10) || 1200 },
+      LOUPE: { n: 'Kính Lúp Soi Chữ (L2+ & Sổ Đen)', c: parseInt(r.LOUPE_COST, 10) || 1200 },
       STREAK: { n: 'Bùa Vá Chuỗi Ngày', c: parseInt(r.STREAK_FIX_COST, 10) || 1500 },
+      GR_SCISSOR: { n: '[THỦY] Kéo Cắt Nhiễu 50/50', c: parseInt(r.GR_SCISSOR_COST, 10) || 1600 },
+      GR_SCROLL: { n: '[MỘC] Bí Kíp Công Thức', c: parseInt(r.GR_SCROLL_COST, 10) || 1200 },
+      GR_SEAL: { n: '[KIM] Kim Ấn Chinh Phục Ngữ Pháp', c: parseInt(r.GR_SEAL_COST, 10) || 2500 },
+      FC_MAGNET: { n: '[HỎA] La Bàn Dò Từ Yếu', c: parseInt(r.FC_MAGNET_COST, 10) || 2000 },
+      FC_ECHO: { n: '[THỔ] Bùa Âm Vang Phản Xạ', c: parseInt(r.FC_ECHO_COST, 10) || 1800 },
       SP_KIM2: { n: 'Bùa Kim - Phản Đòn', c: parseInt(r.SP_KIM2_COST, 10) || 2000 },
-      SP_KIM3: { n: 'Bùa Kim - Nhân Điểm 10', c: parseInt(r.SP_KIM3_COST, 10) || 2000 },
-      SP_HOA2: { n: 'Bùa Hỏa - Giữ Chuỗi L1', c: parseInt(r.SP_HOA2_COST, 10) || 2400 },
-      SP_THO3: { n: 'Bùa Thổ - Thêm 45 Giây', c: parseInt(r.SP_THO3_COST, 10) || 2000 },
       SP_THUY3: { n: 'Bùa Thủy - Hoãn Thuế 72h', c: parseInt(r.SP_THUY3_COST, 10) || 2000 }
     };
   }
@@ -110,9 +110,9 @@ var EconomyS16 = (function () {
       if (act === 'buyVip') {
         var tierId = String(params.tierId || '').toUpperCase();
         var metaV = {
-          VIP1: { tier: 1, days: 30, name: 'VIP 1 — ẤN TÍN ĐỒNG (30N)', cost: parseInt(rules.VIP1_COST, 10) || 11000, gifts: { ITM1: 1 }, giftTxt: '1 🔮 Gương Soi Đề' },
-          VIP2: { tier: 2, days: 30, name: 'VIP 2 — KIM BÀI BẠC (30N)', cost: parseInt(rules.VIP2_COST, 10) || 25000, gifts: { ITM1: 1, PEACE_1D: 1, _keys: 1 }, giftTxt: '1 🔮 Gương + 1 🛡️ Bình An 1N + 1 🗝️ Chìa' },
-          VIP3: { tier: 3, days: 30, name: 'VIP 3 — HOÀNG KIM ĐẾ VƯƠNG (30N)', cost: parseInt(rules.VIP3_COST, 10) || 44000, gifts: { ITM1: 2, PEACE_3D: 1, _keys: 1 }, giftTxt: '2 🔮 Gương + 1 🛡️ Bình An 3N + 1 🗝️ Chìa' }
+          VIP1: { tier: 1, days: 30, name: 'VIP 1 — ẤN TÍN ĐỒNG (30N)', cost: parseInt(rules.VIP1_COST, 10) || 11000, gifts: { GR_SEAL: 1 }, giftTxt: '1 🏆 [KIM] Kim Ấn Ngữ Pháp' },
+          VIP2: { tier: 2, days: 30, name: 'VIP 2 — KIM BÀI BẠC (30N)', cost: parseInt(rules.VIP2_COST, 10) || 25000, gifts: { GR_SEAL: 1, PEACE_1D: 1, _keys: 1 }, giftTxt: '1 🏆 Kim Ấn + 1 🛡️ Bình An 1N + 1 🗝️ Chìa' },
+          VIP3: { tier: 3, days: 30, name: 'VIP 3 — HOÀNG KIM ĐẾ VƯƠNG (30N)', cost: parseInt(rules.VIP3_COST, 10) || 44000, gifts: { FC_MAGNET: 1, ITM2: 1, PEACE_3D: 1, _keys: 1 }, giftTxt: '1 🧲 La Bàn + 1 🍡 Linh Đan Vệ Sĩ + 1 🛡️ Bình An 3N + 1 🗝️ Chìa' }
         }[tierId];
         if (!metaV) return { status: 'error', message: 'Gói VIP không hợp lệ!' };
         var curV = getVipInfo(inv, rules);
@@ -183,12 +183,14 @@ var EconomyS16 = (function () {
       }
 
       // 3. 3 UPSALE NONG 2X NGAY TRONG PHONG THI (4.000V / 4.800V / 3.200V)
+      if (act === 'useV4Charm' && typeof V4RebootS16 !== 'undefined') {
+        return V4RebootS16.useV4Charm(gSS, stuSh, f.row, sid, inv, params.itemId);
+      }
       if (act === 'hotUpsale') {
         var uId = String(params.upsaleId || '').toUpperCase();
+        if (uId === 'UPSALE_TIME' || uId === 'UPSALE_COMBO') return { status: 'error', message: '🔒 Thi L1 nghiêm túc 100% — đã bỏ mua nóng bùa trợ giúp trong phòng thi L1!' };
         var uMap = {
-          UPSALE_TIME: { n: 'Thêm 45 Giây Cấp Tốc (2x)', c: parseInt(rules.UPSALE_TIME_COST, 10) || 4000 },
-          UPSALE_COMBO: { n: 'Giữ Chuỗi L1 Cấp Tốc (2x)', c: parseInt(rules.UPSALE_COMBO_COST, 10) || 4800 },
-          UPSALE_SHIELD: { n: 'Chuông Đỡ Phạt Khẩn Cấp (2x)', c: parseInt(rules.UPSALE_SHIELD_COST, 10) || 3200 }
+          UPSALE_SHIELD: { n: 'Chuông Đỡ Phạt Khẩn Cấp (Sổ Đen)', c: parseInt(rules.UPSALE_SHIELD_COST, 10) || 3200 }
         };
         var uMeta = uMap[uId]; if (!uMeta) return { status: 'error', message: 'Lệnh Upsale không hợp lệ!' };
         var prU = calcShopPrice(uMeta.c, rules, inv, { allowVip: true, allowFlash: false });

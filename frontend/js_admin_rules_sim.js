@@ -165,6 +165,7 @@ async function handleAdminClick(act, el) {
   if (act === 'exitImp') { exitImpersonation(); return true; }
   if (act === 'admGrade') { AppState.grade = el.getAttribute('data-val'); AdminState.radar = null; if (typeof PenaltyState !== 'undefined') { PenaltyState.matrix = null; PenaltyState.unit = 0; } renderCurrentScreen(); loadAdminTabData(true); return true; }
   if (act === 'admPrivacy') { AdminState.privacy = !AdminState.privacy; renderCurrentScreen(); return true; }
+  if (act === 'admResetDevWatch') { var rDv = await ApiClient.post({ mode: 'adminAction', cmd: 'resetStudentDevices', studentId: el.getAttribute('data-sid') || '', targetGrade: el.getAttribute('data-g') || AppState.grade }); AppUI.toast((rDv && rDv.message) || 'Đã duyệt thiết bị!'); await loadAdminTabData(true); return true; }
   if (act === 'admRefresh') { loadAdminTabData(true); AppUI.toast('Đang làm mới số liệu...'); return true; }
   if (act === 'admTab') { AdminState.tab = el.getAttribute('data-val'); renderCurrentScreen(); loadAdminTabData(false); return true; }
   if (act === 'admRadMode') { AdminState.radarMode = AdminState.radarMode === 'DEADLINES' ? 'ALL6' : 'DEADLINES'; AdminState.radar = null; loadAdminTabData(true); return true; }

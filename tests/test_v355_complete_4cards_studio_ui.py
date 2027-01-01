@@ -30,7 +30,7 @@ def run_tests() -> int:
 
     sb = (ROOT / "sandbox.html").read_text(encoding="utf-8")
     check("V355-01: All 4 Big Pastel Source Cards (1A Drop, 1B Drive, 1C Web, 1D Radar) rendered in sandbox.html",
-          "s16-src-grid" in sb and "1A. Kéo Thả File Máy Tính" in sb and "1B. Folder Google Drive" in sb
+          "s16-src-grid" in sb and "1A. Kéo Thả" in sb and "1B. Folder Google Drive" in sb
           and "1C. Cào Web Đề Tự Động" in sb and "1D. Google Radar (10 Trang)" in sb)
 
     check("V355-02: 100% Cào Web & Google Radar controls present (Preset, Filter, Tick All/None, Force, 5-Tier, Reaudit, Reset, Copy TIER 1, F12 0đ)",

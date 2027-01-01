@@ -119,7 +119,8 @@ function openSituationalGuide_(itemId) {
 }
 
 function getShopPayloadForItem_(itemId) {
-  if (itemId === 'ITM1' || itemId === 'ITM2' || itemId === 'ITM3' || itemId === 'ITM5') return { mode: 'studyAction', action: 'buyBasicItem', studentId: AppState.studentId, itemId: itemId };
+  if (itemId === 'ITM2' || itemId === 'ITM3' || itemId === 'ITM5') return { mode: 'studyAction', action: 'buyBasicItem', studentId: AppState.studentId, itemId: itemId };
+  if (/^(GR_SCISSOR|GR_SCROLL|GR_SEAL|FC_MAGNET|FC_ECHO|COMBO_SCHOLAR)$/.test(itemId)) return { mode: 'bossTetAction', action: 'buyBaloItem', studentId: AppState.studentId, itemId: itemId };
   if (itemId === 'LOUPE' || itemId === 'STREAK' || itemId === 'SP_DAIXA') return { mode: 'economyAction', action: 'buyExtraItem', studentId: AppState.studentId, itemId: itemId, storeOnly: true };
   if (itemId.indexOf('PEACE_') === 0 || itemId === 'SP_REFLECT7D' || itemId === 'SP_BREAK' || itemId === 'SP_SPY_CHECK') return { mode: 'bossTetAction', action: 'buyBaloItem', studentId: AppState.studentId, itemId: itemId };
   return { mode: 'pvpAction', action: 'buySpell', studentId: AppState.studentId, spellId: itemId };
@@ -127,7 +128,8 @@ function getShopPayloadForItem_(itemId) {
 
 function buildDirectBaloUsePromise_(uid) {
   if (uid === 'COMBO_PVP') return ApiClient.post({ mode: 'bossTetAction', action: 'useSuperComboPvp', studentId: AppState.studentId });
-  if (uid === 'ITM2' || uid === 'ITM5') return ApiClient.post({ mode: 'studyAction', action: 'useBasicItem', studentId: AppState.studentId, itemId: uid });
+  if (uid === 'ITM2' || uid === 'FC_ECHO' || uid === 'COMBO_SCHOLAR') return ApiClient.post({ mode: 'economyAction', action: 'useV4Charm', studentId: AppState.studentId, itemId: uid });
+  if (uid === 'ITM5') return ApiClient.post({ mode: 'studyAction', action: 'useBasicItem', studentId: AppState.studentId, itemId: uid });
   if (uid === 'SP_DAIXA') return ApiClient.post({ mode: 'economyAction', action: 'useExtraItem', studentId: AppState.studentId, itemId: 'SP_DAIXA' });
   if (uid === 'SP_MOC3') return ApiClient.post({ mode: 'pvpAction', action: 'useSpellFromBalo', studentId: AppState.studentId, spellId: 'SP_MOC3' });
   if (uid === 'SP_THUY3' || uid === 'SP_THO1' || uid === 'SP_THUY1') return ApiClient.post({ mode: 'pvpAction', action: 'castSpell', studentId: AppState.studentId, spellId: uid, fromBalo: true });

@@ -113,7 +113,7 @@ function s16ApiInit_(grade, fRec) {
     semesterStartUnit: parseInt(cfg.SEMESTER_START_UNIT, 10) || 7,
     maxUnit: parseInt(cfg.MAX_UNIT, 10) || 8, targetUnit: parseInt(cfg.REPORT_TARGET_UNIT, 10) || 7,
     vocabVersion: String(cfg.VOCAB_VERSION || 'V16_1'), baoBai: String(cfg.BAO_BAI_TEXT || ''), noteManual: String(cfg.NOTE_MANUAL || ''),
-    deadlines: SchemaManager.readDeadlines(gSS), students: students, rules: rules, adminAuthRequired: true
+    deadlines: SchemaManager.readDeadlines(gSS), students: students, rules: rules, worldBPolicy: (typeof V4RebootS16 !== 'undefined' ? V4RebootS16.getWorldBPolicy() : { mode: 'FULL_OPEN', limitMins: 0, label: 'Mở Full (Tham quan)' }), adminAuthRequired: true
   };
   CoreHub.safeCachePut(cKey, out, 120);
   return out;
@@ -130,6 +130,7 @@ function s16ApiLoginSync_(grade, fRec, params) {
   if (!found) return { status: 'error', message: 'Mã HS [' + sid + '] không tồn tại trong lớp!' };
   if (token) { try { CacheService.getScriptCache().put('S16_SES_' + grade + '_' + sid, token, 21600); } catch (e) {} }
   var isPrevLock = (fRec.status === 'PREVIEW' && !CoreHub.isTestBypassId(sid));
+  var legacyRef = (!isPrevLock && typeof V4RebootS16 !== 'undefined') ? V4RebootS16.refundLegacyL1ForStudent(grade, sid) : { refundedGold: 0, items: [] };
   var attRes = isPrevLock ? { awarded: false, amount: 0 } : Ledger.processServerAttendance(grade, sid);
   var taxRes = isPrevLock ? { taxed: false, amount: 0 } : Ledger.processServerTax(grade, sid);
   var demoTop = false;
@@ -145,7 +146,7 @@ function s16ApiLoginSync_(grade, fRec, params) {
       }, 10000);
     }
   }
-  var fresh = (attRes.awarded || taxRes.taxed || demoTop) ? Ledger.findStudentRow_(stuSh, sid) : found, row = fresh ? fresh.data : [];
+  var fresh = (attRes.awarded || taxRes.taxed || demoTop || (legacyRef && legacyRef.refundedGold > 0)) ? Ledger.findStudentRow_(stuSh, sid) : found, row = fresh ? fresh.data : [];
   var invRow = isPrevLock ? {} : CoreHub.safeJsonParse(CoreHub.safeReadVault(row[S.INV_JSON]), {});
   var prefPet = parseInt(params.petId, 10) || 0;
   if (!isPrevLock && prefPet >= 1 && prefPet <= 24 && (!invRow._pets || !invRow._pets.o) && typeof PetSanctuaryS16 !== 'undefined') {
@@ -164,7 +165,7 @@ function s16ApiLoginSync_(grade, fRec, params) {
       blackbook: isPrevLock ? { errors: [], fixed: [] } : CoreHub.safeNormalizeBlackbook(row[S.BB_JSON]),
       memoryBox: CoreHub.safeNormalizeMemoryBox(row[S.MEM_JSON]), penaltyChecked: String(row[S.PENALTY_CHK] || '')
     } : null,
-    attendance: attRes, tax: taxRes, recentLogs: isPrevLock ? [] : page.logs, totalLogsCount: isPrevLock ? 0 : page.total,
+    attendance: attRes, tax: taxRes, legacyRefund: legacyRef, recentLogs: isPrevLock ? [] : page.logs, totalLogsCount: isPrevLock ? 0 : page.total,
     dashboardCache: isPrevLock ? {} : s16ReadDashboardCache_(grade),
     pvpState: (!skipPvp && typeof PvPS16 !== 'undefined') ? PvPS16.getStudentState(grade, sid) : null
   };

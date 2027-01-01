@@ -28,16 +28,14 @@ function renderErrorDigestBannerHtml() {
     : ('✅ BÁO CÁO LỖI 01:00 SÁNG (' + escapeHtml(lt.dateLabel) + '): ' + (lt.acknowledged ? 'ĐÃ XỬ LÝ' : '0 LỖI HỆ THỐNG TRÊN CẢ 4 KHỐI'));
 
   return '<div class="err-push-bar ' + (hasAlert ? 'urgent' : 'clean') + '">' +
-    '<div style="flex:1;min-width:240px;">' +
-      '<div style="font-size:13.5px;font-weight:900;">' + title + pendTag + '</div>' +
-      '<div style="font-size:12px;font-weight:800;margin-top:3px;">' + breakdown + ' · <span>' + escapeHtml(lt.summaryLine || '') + '</span></div>' +
-      '<div style="font-size:11px;font-weight:700;opacity:0.85;margin-top:2px;">Tổng hợp lúc: ' + escapeHtml(lt.builtAt || '') + ' • Tệp Drive: ' + escapeHtml(lt.fileName || '') + '</div>' +
+    '<div style="flex:1;min-width:220px;font-size:12.5px;line-height:1.35;">' +
+      '<b>' + title + '</b>' + pendTag + ' <span style="opacity:0.85;">(' + breakdown + ')</span>' +
     '</div>' +
-    '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
-      '<button class="btn btn-sm btn-red" data-act="teleDlDigest">📥 TẢI LOG TỔNG HỢP (.TXT)</button>' +
-      '<button class="btn btn-sm btn-blue" data-act="teleViewDigest">👁️ XEM KHỐI / ID</button>' +
-      '<button class="btn btn-sm btn-yellow" data-act="teleRunNow">🔄 TỔNG HỢP NGAY</button>' +
-      (!lt.acknowledged ? '<button class="btn btn-sm btn-green" data-act="teleAck">✅ ĐÃ XỬ LÝ</button>' : '') +
+    '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">' +
+      '<button class="btn btn-sm btn-red" data-act="teleDlDigest">📥 Tải Log</button>' +
+      '<button class="btn btn-sm btn-blue" data-act="teleViewDigest">👁️ Xem ID</button>' +
+      '<button class="btn btn-sm btn-yellow" data-act="teleRunNow">🔄 Gom ngay</button>' +
+      (!lt.acknowledged ? '<button class="btn btn-sm btn-green" data-act="teleAck">✅ Đã xử lý</button>' : '') +
     '</div></div>';
 }
 

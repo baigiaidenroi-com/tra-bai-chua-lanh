@@ -154,7 +154,7 @@ function renderPetSanctuaryModal_() {
     }).join('') + '</div>';
     content = insp + grid;
   }
-  AppUI.openModal('🏛️ THÁNH ĐIỆN 24 LINH VỆ SĨ 3D', topBar + tabs + content, '#7F1D1D', '#FEF08A', '<button class="btn btn-sm btn-yellow" data-act="closeModal">ĐÓNG THÁNH ĐIỆN</button>');
+  AppUI.openModal('🏛️ THÁNH ĐIỆN 24 LINH VỆ SĨ 3D', topBar + (typeof renderV4PetAfkBarHtml_ === 'function' ? renderV4PetAfkBarHtml_(st) : '') + tabs + content, '#7F1D1D', '#FEF08A', '<button class="btn btn-sm btn-yellow" data-act="closeModal">ĐÓNG THÁNH ĐIỆN</button>');
 }
 
 async function openPetSanctuaryModal() {

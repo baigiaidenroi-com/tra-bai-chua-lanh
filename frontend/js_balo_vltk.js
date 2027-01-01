@@ -3,20 +3,22 @@
 // =========================================================================
 
 var ITEM_ICON_MAP_S16 = {
-  COMBO_TEN: { img: 'it_combo_ten', el: 'super', elLbl: '👑 Siêu Ghép 3', useKind: 'SIT', fb: '👑', combo: 'C_TEN' },
+  COMBO_SCHOLAR: { img: 'it_combo_ten', el: 'super', elLbl: '🎓 Siêu Ngũ Hành', useKind: 'NOW', fb: '🎓', combo: 'C_SCHOLAR' },
+  GR_SCISSOR: { img: 'it_itm4', el: 'thuy', elLbl: 'Hành THỦY', useKind: 'SIT', fb: '✂️', combo: 'C_SCHOLAR' },
+  GR_SCROLL: { img: 'it_itm1', el: 'moc', elLbl: 'Hành MỘC', useKind: 'SIT', fb: '📜', combo: 'C_SCHOLAR' },
+  GR_SEAL: { img: 'it_sp_kim3', el: 'kim', elLbl: 'Hành KIM', useKind: 'SIT', fb: '🏆', combo: '' },
+  FC_MAGNET: { img: 'it_sp_hoa2', el: 'hoa', elLbl: 'Hành HỎA', useKind: 'SIT', fb: '🧲', combo: '' },
+  FC_ECHO: { img: 'it_sp_tho3', el: 'tho', elLbl: 'Hành THỔ', useKind: 'NOW', fb: '🎧', combo: 'C_SCHOLAR' },
   COMBO_REV: { img: 'it_combo_rev', el: 'super', elLbl: '⚖️ Siêu Ghép 3', useKind: 'SIT', fb: '⚖️', combo: 'C_REV' },
   COMBO_PVP: { img: 'it_combo_pvp', el: 'super', elLbl: '⚔️ Siêu Ghép 3', useKind: 'NOW', fb: '⚔️', combo: 'C_PVP' },
-  ITM1: { img: 'it_itm1', el: 'study', elLbl: 'Học Tập', useKind: 'SIT', fb: '🔮', combo: 'C_TEN' },
   ITM2: { img: 'it_itm2', el: 'study', elLbl: 'Học Tập', useKind: 'NOW', fb: '🍵', combo: '' },
   ITM3: { img: 'it_itm3', el: 'study', elLbl: 'Học Tập', useKind: 'SIT', fb: '🔔', combo: 'C_REV' },
-  ITM4: { img: 'it_itm4', el: 'thuy', elLbl: 'Học Tập', useKind: 'SIT', fb: '❄️', combo: '' },
   ITM5: { img: 'it_itm5', el: 'royal', elLbl: 'Hoàng Gia', useKind: 'NOW', fb: '📜', combo: '' },
   LOUPE: { img: 'it_loupe', el: 'study', elLbl: 'Học Tập', useKind: 'SIT', fb: '🔍', combo: 'C_REV' },
   STREAK: { img: 'it_streak', el: 'hoa', elLbl: 'Chuyên Cần', useKind: 'SIT', fb: '🩹', combo: '' },
   KEY_ROYAL: { img: 'it_key_royal', el: 'kim', elLbl: 'Hoàng Gia', useKind: 'CHEST', fb: '🗝️', combo: '' },
   SP_KIM1: { img: 'it_sp_kim1', el: 'kim', elLbl: 'Hành KIM', useKind: 'NOW', fb: '🗡️', combo: '' },
   SP_KIM2: { img: 'it_sp_kim2', el: 'kim', elLbl: 'Hành KIM', useKind: 'SIT', fb: '⚡', combo: 'C_PVP' },
-  SP_KIM3: { img: 'it_sp_kim3', el: 'kim', elLbl: 'Hành KIM', useKind: 'SIT', fb: '🏅', combo: 'C_TEN' },
   SP_MOC1: { img: 'it_sp_moc1', el: 'moc', elLbl: 'Hành MỘC', useKind: 'NOW', fb: '🌿', combo: '' },
   SP_MOC2: { img: 'it_sp_moc2', el: 'moc', elLbl: 'Hành MỘC', useKind: 'NOW', fb: '💚', combo: '' },
   SP_MOC3: { img: 'it_sp_moc3', el: 'moc', elLbl: 'Hành MỘC', useKind: 'NOW', fb: '🔓', combo: '' },
@@ -24,11 +26,9 @@ var ITEM_ICON_MAP_S16 = {
   SP_THUY2: { img: 'it_sp_thuy2', el: 'thuy', elLbl: 'Hành THỦY', useKind: 'SIT', fb: '👁️', combo: 'C_REV' },
   SP_THUY3: { img: 'it_sp_thuy3', el: 'thuy', elLbl: 'Hành THỦY', useKind: 'NOW', fb: '❄️', combo: 'C_PVP' },
   SP_HOA1: { img: 'it_sp_hoa1', el: 'hoa', elLbl: 'Hành HỎA', useKind: 'NOW', fb: '⚔️', combo: '' },
-  SP_HOA2: { img: 'it_sp_hoa2', el: 'hoa', elLbl: 'Hành HỎA', useKind: 'SIT', fb: '🔥', combo: 'C_TEN' },
   SP_HOA3: { img: 'it_sp_hoa3', el: 'hoa', elLbl: 'Hành HỎA', useKind: 'NOW', fb: '📢', combo: '' },
   SP_THO1: { img: 'it_sp_tho1', el: 'tho', elLbl: 'Hành THỔ', useKind: 'NOW', fb: '🪨', combo: '' },
   SP_THO2: { img: 'it_sp_tho2', el: 'tho', elLbl: 'Hành THỔ', useKind: 'NOW', fb: '🎭', combo: '' },
-  SP_THO3: { img: 'it_sp_tho3', el: 'tho', elLbl: 'Hành THỔ', useKind: 'SIT', fb: '⏳', combo: '' },
   PEACE_1D: { img: 'it_peace_1d', el: 'tho', elLbl: 'Bình An 1N', useKind: 'NOW', fb: '🛡️', combo: 'C_PVP' },
   PEACE_3D: { img: 'it_peace_3d', el: 'moc', elLbl: 'Bình An 3N', useKind: 'NOW', fb: '🛡️', combo: 'C_PVP' },
   PEACE_7D: { img: 'it_peace_7d', el: 'royal', elLbl: 'Bình An 7N', useKind: 'NOW', fb: '🛡️', combo: 'C_PVP' },
@@ -63,13 +63,13 @@ var BaloVltkState = { tab: 'items', filter: 'ALL', selectedId: '', justBoughtId:
 
 function getBaloCatalog_() {
   return [
-    { id: 'COMBO_TEN', noSell: true, comboTag: '🔥 Siêu Ghép 3 • Thi L1', name: '👑 Ấn Thiên Đỉnh (Siêu Ghép 3)', costKey: 'ITM1_COST', fbCost: 6800, desc: '+25% Vàng Thi L1 (trần +4.500V) + cứu 2 câu giữ Combo + đạt >= 9.5đ tặng 1 🟡 Rương + 1 🗝️ Chìa!' },
+    { id: 'COMBO_SCHOLAR', noSell: true, comboTag: '🎓 Siêu Ngũ Hành • 7 Ngày', name: '🎓 [NGŨ HÀNH] Cẩm Nang Học Bá 7N', costKey: 'COMBO_SCHOLAR_COST', fbCost: 15000, desc: '7 ngày mở full Mẹo Bẫy Flashcard + 1 Bí Kíp [MỘC]/ngày + +25% Hũ Tụ Bảo AFK + +35% Linh Khí!' },
     { id: 'COMBO_REV', noSell: true, comboTag: '⚖️ Siêu Ghép 3 • Sổ Đen', name: '⚖️ Pháp Đỉnh (Siêu Ghép 3)', costKey: 'ITM3_COST', fbCost: 4800, desc: 'Đỡ 5 đòn sai Sổ Đen + 5 lượt soi gợi ý + thưởng sửa đúng +600V/từ & +1 lượt Phục Thù!' },
     { id: 'COMBO_PVP', noSell: true, comboTag: '⚔️ Siêu Ghép 3 • Thủ 3N', name: '⚔️ Thần Giáp 3N (Siêu Ghép 3)', costKey: 'PEACE_3D_COST', fbCost: 10000, desc: '4/5 Giáp Chí Tôn (85%) + 2 Phản Đòn Chí Tôn (+3.740V & tự hồi +1 Giáp) + Miễn Thuế 72h!' }
   ].concat(typeof BASIC_ITEMS_S16 !== 'undefined' ? BASIC_ITEMS_S16 : [])
     .concat(typeof SPELLS_15_S16 !== 'undefined' ? SPELLS_15_S16 : [])
     .concat([
-      { id: 'LOUPE', comboTag: '⚖️ Pháp Đỉnh', name: '🔍 Kính Lúp Soi Chữ', costKey: 'LOUPE_COST', fbCost: 1200, desc: 'Gợi ý 2 chữ cái đầu + loa — dùng cả Thi L1 & Phục Thù Sổ Đen!' },
+      { id: 'LOUPE', comboTag: '⚖️ Pháp Đỉnh', name: '🔍 Kính Lúp Soi Chữ (L2+ & Sổ Đen)', costKey: 'LOUPE_COST', fbCost: 1200, desc: 'Gợi ý 2 chữ cái đầu + loa — chỉ dùng ở Tự Luyện L2+ & Phục Thù Sổ Đen!' },
       { id: 'STREAK', name: '🩹 Bùa Vá Chuỗi Ngày', costKey: 'STREAK_FIX_COST', fbCost: 1500, desc: 'Tự nối chuỗi ngày chuyên cần khi lỡ quên học 1 ngày.' },
       { id: 'SP_DAIXA', name: '📜 Sắc Lệnh Đại Xá', costKey: 'SP_DAIXA_COST', fbCost: 24000, desc: 'Quét sạch 100% từ Sổ Đen sang Sổ Tay Thù Vặt!' },
       { id: 'PEACE_1D', comboTag: '⚔️ Thần Giáp 3N', name: '🛡️ Bùa Thổ - Bình An 1N', costKey: 'PEACE_1D_COST', fbCost: 2500, desc: '2 Giáp chặn 70% PvP (24h).' },
@@ -82,12 +82,12 @@ function getBaloCatalog_() {
 }
 
 function getBaloUseBtnLabel_(id, useKind) {
-  if (id === 'COMBO_TEN') return '👑 CÁCH MANG ẤN THIÊN ĐỈNH VÀO THI L1';
+  if (id === 'COMBO_SCHOLAR') return '🎓 KÍCH HOẠT CẨM NANG HỌC BÁ (7 NGÀY)!';
   if (id === 'COMBO_REV') return '⚖️ CÁCH MANG PHÁP ĐỈNH VÀO SỔ ĐEN';
   if (id === 'COMBO_PVP') return '⚔️ KÍCH HOẠT THẦN GIÁP 3N (72H) NGAY!';
   if (useKind === 'SIT') return '📖 XEM CÁCH DÙNG & NHẢY TỚI NƠI DÙNG';
   var map = {
-    ITM2: '⚡ BẬT LINH ĐAN TẬP TRUNG (25 PHÚT)', ITM5: '⚡ RÚT 3 TỪ SỔ ĐEN', SP_DAIXA: '⚡ QUÉT SẠCH 100% SỔ ĐEN',
+    ITM2: '🍡 CHO VỆ SĨ ĂN LINH ĐAN (+150 LINH KHÍ)', FC_ECHO: '🎧 BẬT BÙA ÂM VANG (30 PHÚT)', ITM5: '⚡ RÚT 3 TỪ SỔ ĐEN', SP_DAIXA: '⚡ QUÉT SẠCH 100% SỔ ĐEN',
     SP_THUY3: '❄️ BẬT HOÃN THUẾ 72H', SP_THO1: '🪨 BẬT ẨN THÂN 72H', SP_THUY1: '🪞 SOI MẶT KẺ ĐÁNH LÉN 72H',
     SP_SPY_CHECK: '🕵️ GỌI MẬT THÁM CHECK LỘ MẶT', PEACE_1D: '🛡️ BẬT BÌNH AN 1N', PEACE_3D: '🛡️ BẬT BÌNH AN 3N',
     PEACE_7D: '🛡️ BẬT BÌNH AN 7N', PEACE_14D: '👑 KHOÁC CHIẾN GIÁP 14N', SP_REFLECT7D: '⚡ BẬT PHẢN ĐÒN 7N (4 LẦN)',

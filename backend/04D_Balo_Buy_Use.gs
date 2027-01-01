@@ -14,7 +14,7 @@ var BaloShopS16 = (function () {
     return {
       SP_KIM1: { n: 'Bùa Kim - Rút Vàng', c: parseInt(r.SP_KIM1_COST, 10) || 2000, onKey: 'SP_KIM1_ON' },
       SP_KIM2: { n: 'Bùa Kim - Phản Đòn (1 lần)', c: parseInt(r.SP_KIM2_COST, 10) || 2000, onKey: 'SP_KIM2_ON', maxDay: 2 },
-      SP_KIM3: { n: 'Bùa Kim - Nhân Điểm 10', c: parseInt(r.SP_KIM3_COST, 10) || 2000, onKey: 'SP_KIM3_ON' },
+      GR_SEAL: { n: '[KIM] Kim Ấn Chinh Phục Ngữ Pháp', c: parseInt(r.GR_SEAL_COST, 10) || 2500, maxDay: 2 },
       SP_MOC1: { n: 'Bùa Mộc - Học Chung 48h', c: parseInt(r.SP_MOC1_COST, 10) || 2000, onKey: 'SP_MOC1_ON' },
       SP_MOC2: { n: 'Bùa Mộc - Cứu Bạn Sổ Đen', c: parseInt(r.SP_MOC2_COST, 10) || 2400, onKey: 'SP_MOC2_ON', allowVip: false },
       SP_MOC3: { n: 'Mộc Linh Khai Ngục (cũ)', c: parseInt(r.SP_MOC3_COST, 10) || 1200, onKey: 'SP_MOC3_ON' },
@@ -22,11 +22,14 @@ var BaloShopS16 = (function () {
       SP_THUY2: { n: 'Thủy Nguyệt Thiên Nhãn (cũ)', c: parseInt(r.SP_THUY2_COST, 10) || 1200, onKey: 'SP_THUY2_ON' },
       SP_THUY3: { n: 'Bùa Thủy - Hoãn Thuế 72h', c: parseInt(r.SP_THUY3_COST, 10) || 2000, onKey: 'SP_THUY3_ON' },
       SP_HOA1: { n: 'Bùa Hỏa - Thách Đấu 1v1', c: parseInt(r.SP_HOA1_COST, 10) || 3000, onKey: 'SP_HOA1_ON', allowVip: false },
-      SP_HOA2: { n: 'Bùa Hỏa - Giữ Chuỗi L1', c: parseInt(r.SP_HOA2_COST, 10) || 2400, onKey: 'SP_HOA2_ON' },
+      FC_MAGNET: { n: '[HỎA] La Bàn Dò Từ Yếu', c: parseInt(r.FC_MAGNET_COST, 10) || 2000, maxDay: 1 },
       SP_HOA3: { n: 'Bùa Hỏa - Loa Toàn Khối 48h', c: parseInt(r.SP_HOA3_COST, 10) || 7000, onKey: 'SP_HOA3_ON' },
       SP_THO1: { n: 'Bùa Thổ - Ẩn Thân 72h', c: parseInt(r.SP_THO1_COST, 10) || 9600, onKey: 'SP_THO1_ON' },
       SP_THO2: { n: 'Bùa Thổ - Hóa Hình 24h', c: parseInt(r.SP_THO2_COST, 10) || 2400, onKey: 'SP_THO2_ON' },
-      SP_THO3: { n: 'Bùa Thổ - Thêm 45 Giây', c: parseInt(r.SP_THO3_COST, 10) || 2000, onKey: 'SP_THO3_ON' },
+      GR_SCISSOR: { n: '[THỦY] Kéo Cắt Nhiễu 50/50', c: parseInt(r.GR_SCISSOR_COST, 10) || 1600, maxDay: 4 },
+      GR_SCROLL: { n: '[MỘC] Bí Kíp Công Thức', c: parseInt(r.GR_SCROLL_COST, 10) || 1200, maxDay: 4 },
+      FC_ECHO: { n: '[THỔ] Bùa Âm Vang Phản Xạ', c: parseInt(r.FC_ECHO_COST, 10) || 1800, maxDay: 3 },
+      COMBO_SCHOLAR: { n: '[NGŨ HÀNH] Cẩm Nang Học Bá 7N', c: parseInt(r.COMBO_SCHOLAR_COST, 10) || 15000, maxDay: 1 },
       PEACE_1D: { n: 'Bùa Thổ - Bình An 1N (2 Giáp)', c: parseInt(r.PEACE_1D_COST, 10) || 2500 },
       PEACE_3D: { n: 'Bùa Thổ - Bình An 3N (3 Giáp)', c: parseInt(r.PEACE_3D_COST, 10) || 6000 },
       PEACE_7D: { n: 'Bùa Thổ - Bình An 7N (5 Giáp)', c: parseInt(r.PEACE_7D_COST, 10) || 12000, minVip: 1 },
@@ -39,6 +42,7 @@ var BaloShopS16 = (function () {
   function buyIntoBalo(gSS, sid, me, rules, rawItemId, grade) {
     var itemId = String(rawItemId || '').trim().toUpperCase();
     if (itemId === 'SP_BREAK') itemId = 'SP_KIM1';
+    if (typeof V4RebootS16 !== 'undefined' && V4RebootS16.isRetiredL1Item(itemId)) return { status: 'error', message: '🔒 Thi L1 nghiêm túc 100% — bùa L1 này đã bị gỡ bỏ!' };
     var meta = getCatalog_(rules)[itemId];
     if (!meta) return { status: 'error', message: 'Vật phẩm không hợp lệ: ' + itemId };
     var pvpOn = (typeof V9PvpS16 !== 'undefined') ? V9PvpS16.isPvpAttackEnabled(gSS, grade || 'SANDBOX') : true;
@@ -88,10 +92,10 @@ var BaloShopS16 = (function () {
 
   function getSuperComboRecipes_() {
     return {
-      C_TEN: {
-        outId: 'COMBO_TEN', outName: '👑 Ấn Thiên Đỉnh (Siêu Ghép 3)',
-        slots: [['ITM1'], ['SP_KIM3'], ['SP_HOA2']],
-        powerNote: '+25% tổng Vàng Thi L1 (trần +4.500V) + cứu 2 câu giữ Combo + đạt >= 9.5đ tặng 1 🟡 Rương Nhiệm Vụ + 1 🗝️ Chìa Khóa!'
+      C_SCHOLAR: {
+        outId: 'COMBO_SCHOLAR', outName: '🎓 [NGŨ HÀNH] Cẩm Nang Học Bá 7N (Siêu Ghép 3)',
+        slots: [['GR_SCROLL'], ['GR_SCISSOR'], ['FC_ECHO']],
+        powerNote: '7 ngày mở full Mẹo & Bẫy Flashcard + 1 Bí Kíp [MỘC]/ngày + +25% tốc độ Hũ Tụ Bảo AFK + +35% Linh Khí Vệ Sĩ (0% đụng L1)!'
       },
       C_REV: {
         outId: 'COMBO_REV', outName: '⚖️ Pháp Đỉnh (Siêu Ghép 3)',

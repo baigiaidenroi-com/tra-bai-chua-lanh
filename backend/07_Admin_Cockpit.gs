@@ -56,10 +56,12 @@ var AdminS16 = (function () {
     });
     var vAl = (typeof SecretVaultS16 !== 'undefined') ? SecretVaultS16.getExpiryAlerts() : [];
     var errDig = (typeof ErrorTelemetryS16 !== 'undefined') ? ErrorTelemetryS16.getLatestDigestMeta() : null;
+    var devAl = (typeof S16Security !== 'undefined' && S16Security.getDeviceWatchAlerts) ? S16Security.getDeviceWatchAlerts() : [];
+    var v4Bd = (typeof V4RebootS16 !== 'undefined') ? V4RebootS16.getAdminBoardState() : null;
     var out = {
       status: 'ok', buildId: S16_META.buildId, clientVersion: S16_META.clientVersion, goldPerVnd: rate,
       grandTotalStudents: grandStudents, grandTotalGold: grandGold, grandTotalVnd: Math.round(grandGold / rate),
-      grandTotalLabel: fmtGoldVnd_(grandGold, rate), grades: rows, vaultAlerts: vAl, errorDigest: errDig
+      grandTotalLabel: fmtGoldVnd_(grandGold, rate), grades: rows, vaultAlerts: vAl, errorDigest: errDig, deviceAlerts: devAl, v4Board: v4Bd
     };
     try { cache.put(cKey, JSON.stringify(out), 120); } catch (eC) {}
     return out;
@@ -313,6 +315,15 @@ var AdminS16 = (function () {
         try { CacheService.getScriptCache().removeAll(['S16_INIT_' + g, 'S16_COCKPIT_V1']); } catch (e) {}
         return { status: 'ok', message: 'Đã lưu cấu hình Khối ' + g + ' (gồm Deadlines, Chế độ Hòa Bình & mốc mở Unit 72h)!' };
       }, 12000);
+    }
+    if (cmd === 'setWorldBPolicy' && typeof V4RebootS16 !== 'undefined') return V4RebootS16.setWorldBPolicy(params.worldBMode || params.modeVal);
+    if (cmd === 'resolvePendingItem' && typeof V4RebootS16 !== 'undefined') return V4RebootS16.resolvePendingItem(params.itemId, params.done !== false);
+    if (cmd === 'refundAllLegacyL1' && typeof V4RebootS16 !== 'undefined') return V4RebootS16.refundAllLegacyL1InGrade(params.targetGrade || g);
+    if (cmd === 'resetStudentDevices') {
+      var rSid = String(params.studentId || '').trim().toUpperCase(), rGr = String(params.targetGrade || g).trim().toUpperCase();
+      if (typeof S16Security !== 'undefined' && S16Security.resetStudentDeviceWatch) S16Security.resetStudentDeviceWatch(rGr, rSid);
+      try { CacheService.getScriptCache().remove('S16_COCKPIT_V1'); } catch (e) {}
+      return { status: 'ok', message: '✅ Đã duyệt & đặt lại lịch sử thiết bị cho ' + rSid + ' (Khối ' + rGr + ')!' };
     }
     if (cmd === 'getPinMessage') {
       var sid = String(params.studentId || '').trim().toUpperCase(), f = Ledger.findStudentRow_(CoreHub.getGradeSS(g).getSheetByName('Students'), sid);

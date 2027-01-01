@@ -87,6 +87,15 @@ async function loadAdminTabData(force) {
   } catch (e) { AppUI.toast('Lỗi nạp dữ liệu Admin: ' + e.message); }
 }
 
+function renderDeviceWatchAlertBar_() {
+  var list = (AdminState.cockpit && Array.isArray(AdminState.cockpit.deviceAlerts)) ? AdminState.cockpit.deviceAlerts : [];
+  if (!list.length) return '';
+  var pills = list.slice(0, 6).map(function (a) {
+    return '<span class="pill" style="background:#fff;border:1px solid #dc2626;color:#991b1b;">' + escapeHtml(a.sid) + ' (L' + escapeHtml(a.grade) + ': ' + a.deviceCount + ' máy / ' + a.switchCount7d + ' lần đổi)' +
+      ' <button class="btn btn-sm btn-green" style="padding:1px 6px;font-size:11px;margin-left:4px;" data-act="admResetDevWatch" data-sid="' + escapeHtml(a.sid) + '" data-g="' + escapeHtml(a.grade) + '">✔ Duyệt</button></span>';
+  }).join(' ');
+  return '<div class="s16-dev-alert-bar"><div><b>🚨 CẢNH BÁO ĐỔI THIẾT BỊ LIÊN TỤC (' + list.length + ' HS):</b> ' + pills + '</div></div>';
+}
 function renderAdminSuiteScreen(root) {
   var gBtns = ['SANDBOX', '6', '7', '8', '9'].map(function (g) {
     var cls = AppState.grade === g ? 'btn-red' : '';
@@ -124,6 +133,8 @@ function renderAdminSuiteScreen(root) {
       '</div></div>' +
     (typeof renderAdminTopKeyLedBarHtml_ === 'function' ? renderAdminTopKeyLedBarHtml_() : '') +
     (typeof renderErrorDigestBannerHtml === 'function' ? renderErrorDigestBannerHtml() : '') +
+    renderDeviceWatchAlertBar_() +
+    (typeof renderV4AdminBoardHtml_ === 'function' ? renderV4AdminBoardHtml_() : '') +
     (typeof renderVaultTopAlertBannerHtml === 'function' ? renderVaultTopAlertBannerHtml() : '') +
     '<div class="tab-bar">' + tabs.map(function (t) {
       return '<button class="btn btn-sm ' + (AdminState.tab === t.k ? 'btn-yellow' : 'btn-dark') + '" data-act="admTab" data-val="' + t.k + '">' + t.n + '</button>';

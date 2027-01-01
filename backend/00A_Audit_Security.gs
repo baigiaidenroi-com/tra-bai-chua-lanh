@@ -79,6 +79,7 @@ var S16Security = (function () {
     throttle('LOGIN|' + grade + '|' + sid, 30, 600);
     getStudent(grade, sid);
     var isTest = CoreHub.isStealthTestId(sid);
+    recordDeviceLogin_(grade, sid, params.deviceId);
     return { sid: sid, testBypass: isTest, idOnly: true, token: issue('student', grade, sid, studentStamp_(grade, sid), 21600, params.deviceId) };
   }
   function requireStudent(grade, params) {
@@ -117,7 +118,52 @@ var S16Security = (function () {
   }
   function revoke(token) { if (token) CacheService.getScriptCache().remove('S16_AUTH_' + digest(token)); }
   function hasCode(kind, grade, sid) { return !!props().getProperty(credentialKey(kind, grade, sid)); }
-  return { equal: equal, randomCode: randomCode, allowedGrades: allowedGrades, assertGrade: assertGrade, throttle: throttle, getStudent: getStudent,
+  function recordDeviceLogin_(grade, sid, deviceId) {
+    var dev = String(deviceId || '').trim().slice(0, 48);
+    if (!dev || !sid || sid === 'T11') return;
+    try {
+      var p = props(), raw = p.getProperty('S16_DEV_WATCH_V1'), db = raw ? JSON.parse(raw) : {};
+      var key = grade + ':' + sid, nowMs = Date.now(), cutMs = nowMs - 7 * 86400000;
+      var rec = db[key] || { grade: grade, sid: sid, devices: [], pendingDevices: [], switches: [] }, lastDev = rec.lastDev || '';
+      rec.devices = rec.devices || []; rec.pendingDevices = rec.pendingDevices || [];
+      if (rec.devices.indexOf(dev) < 0) {
+        if (rec.devices.length < 4) rec.devices.push(dev);
+        else if (rec.pendingDevices.indexOf(dev) < 0) { rec.pendingDevices.push(dev); rec.pendingDevices = rec.pendingDevices.slice(-6); }
+      }
+      if (lastDev && lastDev !== dev) {
+        rec.switches = (rec.switches || []).filter(function (x) { return x && x.ts >= cutMs; });
+        rec.switches.push({ ts: nowMs, from: lastDev.slice(0, 12), to: dev.slice(0, 12), at: CoreHub.formatDateVN(new Date(), true) });
+        rec.switches = rec.switches.slice(-12);
+      }
+      rec.lastDev = dev; rec.lastAt = CoreHub.formatDateVN(new Date(), true); db[key] = rec;
+      var ks = Object.keys(db); if (ks.length > 260) delete db[ks[0]];
+      p.setProperty('S16_DEV_WATCH_V1', JSON.stringify(db));
+    } catch (e) {}
+  }
+  function getDeviceWatchAlerts() {
+    try {
+      var raw = props().getProperty('S16_DEV_WATCH_V1'); if (!raw) return [];
+      var db = JSON.parse(raw), out = [], nowMs = Date.now(), cut7d = nowMs - 7 * 86400000, cut24h = nowMs - 86400000;
+      Object.keys(db).forEach(function (k) {
+        var r = db[k]; if (!r) return;
+        var sw7 = (r.switches || []).filter(function (x) { return x && x.ts >= cut7d; });
+        var sw24 = sw7.filter(function (x) { return x.ts >= cut24h; });
+        var devCnt = (r.devices || []).length, pendCnt = (r.pendingDevices || []).length;
+        if (pendCnt > 0 || sw24.length >= 3 || sw7.length >= 4) {
+          out.push({ key: k, grade: r.grade, sid: r.sid, deviceCount: devCnt + pendCnt, trustedCount: devCnt, pendingCount: pendCnt, switchCount7d: sw7.length, switchCount24h: sw24.length, lastAt: r.lastAt || '', recent: sw7.slice(-3) });
+        }
+      });
+      return out.sort(function (a, b) { return (b.pendingCount - a.pendingCount) || (b.switchCount24h - a.switchCount24h) || (b.switchCount7d - a.switchCount7d); });
+    } catch (e) { return []; }
+  }
+  function resetStudentDeviceWatch(grade, sid) {
+    try {
+      var p = props(), raw = p.getProperty('S16_DEV_WATCH_V1'); if (!raw) return { ok: true };
+      var db = JSON.parse(raw); delete db[grade + ':' + sid]; p.setProperty('S16_DEV_WATCH_V1', JSON.stringify(db));
+      return { ok: true };
+    } catch (e) { return { ok: false }; }
+  }
+  return { equal: equal, randomCode: randomCode, getDeviceWatchAlerts: getDeviceWatchAlerts, resetStudentDeviceWatch: resetStudentDeviceWatch, allowedGrades: allowedGrades, assertGrade: assertGrade, throttle: throttle, getStudent: getStudent,
     isAdmin: isAdmin, adminLogin: adminLogin, verifyVaultPassword: verifyVaultPassword, login: login, session: session, requireStudent: requireStudent, parentPin: parentPin,
     requireParent: requireParent, setCodes: setCodes, revoke: revoke, hasCode: hasCode };
 })();

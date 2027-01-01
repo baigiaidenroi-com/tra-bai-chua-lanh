@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.55 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.57 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.55\""
+            "\"clientVersion\": \"v3.57\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.55'"
+            "clientVersion: 'v3.57'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.55'"
+            "CLIENT_VERSION: 'v3.57'"
           ]
         },
         {
@@ -2711,6 +2711,134 @@
           "contains": [
             "def reset_radar_queries(",
             "--reaudit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-065",
+      "category": "THIN_ADMIN_4ISOLATED_LOGS_SELECTIVE_OCR_DEVICE_WATCH_V356",
+      "title": "Khoa thanh Top & Log Loi THIN gon (css_v3_readability.css + js_telemetry_ui.js), 4 Log doc lap (ocr/drive/web/radar), chon loc tung file chay OCR (--only-files-json + pcStRunOcrSel), giai thich 1D Radar de hieu 100% Tieng Viet & AUTO canh bao doi thiet bi lien tuc (S16_DEV_WATCH_V1 + resetStudentDevices)",
+      "added_in": "v3.56",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/css_v3_readability.css",
+          "contains": [
+            "s16-dev-alert-bar",
+            "s16-ch-log-box"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_studio.js",
+          "contains": [
+            "pcStRunOcrSel",
+            "pcStInSelAll",
+            "pcStDelSelected",
+            "pcst-in-chk"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_studio_panels.js",
+          "contains": [
+            "renderChannelProgressAndLog_",
+            "Serper là gì?"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/studio_extra_api.py",
+          "contains": [
+            "VALID_CHANNELS",
+            "init_channel_store",
+            "update_channel_state"
+          ]
+        },
+        {
+          "file": "ocr_studio/main.py",
+          "contains": [
+            "--only-files-json",
+            "[Hậu kỳ 1/5]"
+          ]
+        },
+        {
+          "file": "backend/00A_Audit_Security.gs",
+          "contains": [
+            "S16_DEV_WATCH_V1",
+            "getDeviceWatchAlerts",
+            "resetStudentDeviceWatch"
+          ]
+        },
+        {
+          "file": "backend/07_Admin_Cockpit.gs",
+          "contains": [
+            "deviceAlerts",
+            "resetStudentDevices"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-066",
+      "category": "V4_REBOOT_GD1_ZERO_L1_5NGUHANH_PET_AFK_ADMIN_BOARD_V357",
+      "title": "Khoa GD1 V4 Reboot (v3.57): Hop dong co dinh docs/V4_REBOOT_SPEC_CONTRACT.md, xoa 7 bua L1 + hoan 100% Vang goc, cau nhac L1 chuan, 5 Bua Ngu Hanh moi + Sieu Bua 15kV (COMBO_SCHOLAR), Linh Khi EXP (-30% Vang len cap) + Hu Tu Bao AFK, Bang Viec Can Chot + Cong tac The Gioi B (Mac dinh Mo Full Tham quan) & Khoa ngam 4 thiet bi",
+      "added_in": "v3.57",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "docs/V4_REBOOT_SPEC_CONTRACT.md",
+          "contains": [
+            "SPEC-01",
+            "SPEC-06",
+            "SPEC-09",
+            "SPEC-18"
+          ]
+        },
+        {
+          "file": "backend/03F_V4_Reboot_Engine.gs",
+          "contains": [
+            "LEGACY_L1_PRICES",
+            "refundLegacyL1CharmsInLock",
+            "computeAfkAndExpState",
+            "claimAfkJar",
+            "setWorldBPolicy",
+            "resolvePendingItem",
+            "COMBO_SCHOLAR"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_reboot_gd1.js",
+          "contains": [
+            "renderV4AdminBoardHtml_",
+            "renderV4PetAfkBarHtml_",
+            "renderV4LoginRoleSwitchHtml_",
+            "v4SetWorldB",
+            "v4ResolvePending",
+            "v4ClaimAfkJar"
+          ]
+        },
+        {
+          "file": "frontend/js_study_prepare.js",
+          "contains": [
+            "1 lượt duy nhất · 0 trợ giúp",
+            "Hãy làm bằng chính sức mình"
+          ]
+        },
+        {
+          "file": "frontend/js_market_pvp.js",
+          "contains": [
+            "GR_SCISSOR",
+            "GR_SCROLL",
+            "GR_SEAL",
+            "FC_MAGNET",
+            "FC_ECHO",
+            "COMBO_SCHOLAR"
+          ]
+        },
+        {
+          "file": "backend/00A_Audit_Security.gs",
+          "contains": [
+            "pendingDevices",
+            "rec.devices.length < 4"
           ]
         }
       ]

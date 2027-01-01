@@ -82,7 +82,7 @@ function renderLoginScreen(root) {
       (typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '') + '<div class="royal-body">' + zaloTip + storageTip +
         '<div class="thanhchi-hero">' + (typeof s16ArtImg === 'function' ? s16ArtImg('banner_thanhchi', 'thanhchi-img', 'Thánh Chỉ Khai Điện', '📜') : '') +
           '<div class="thanhchi-overlay"><div class="thanhchi-kicker">✦ MỜI TIỂU CHỦ LÊN ĐIỆN! ✦</div><div class="thanhchi-brand">BaiGiaiDenRoi.com</div><div class="thanhchi-sub">TẤT CẢ NHỮNG GÌ BẠN CẦN CHO TIẾNG ANH TRUNG HỌC</div></div></div>' +
-        '<div style="text-align:center;font-weight:900;font-size:13.5px;color:var(--ds-ink);margin-bottom:7px;letter-spacing:0.2px;">1. CHỌN KHỐI LỚP CỦA BẠN</div>' +
+        (typeof renderV4LoginRoleSwitchHtml_ === 'function' ? renderV4LoginRoleSwitchHtml_() : '') + '<div style="text-align:center;font-weight:900;font-size:13.5px;color:var(--ds-ink);margin-bottom:7px;letter-spacing:0.2px;">1. CHỌN KHỐI LỚP CỦA BẠN</div>' +
         '<div class="grade-grid-4">' + gBtns + '</div>' + sbBtn +
         '<div style="text-align:center;font-weight:900;font-size:13.5px;color:var(--ds-ink);margin:12px 0 6px 0;">2. CHỌN LINH VỆ SĨ HỘ MỆNH</div>' +
         petBlockHtml +
@@ -111,7 +111,7 @@ function prewarmGradeInit(grade) {
   _preInit[g] = { data: null, ts: 0, pending: p };
 }
 function applyInitPayload_(init, id) {
-  AppState.fleetStatus = init.fleetStatus || 'LIVE';
+  AppState.fleetStatus = init.fleetStatus || 'LIVE'; if (init.worldBPolicy) AppState.worldBPolicy = init.worldBPolicy;
   AppState.semesterStartUnit = init.semesterStartUnit || 7;
   AppState.maxUnit = init.maxUnit || AppState.semesterStartUnit; AppState.targetUnit = init.targetUnit || AppState.maxUnit;
   AppState.vocabVersion = init.vocabVersion || 'V16_1';
@@ -176,7 +176,7 @@ async function performLogin() {
       AppState.profile = sync.profile; AppState.studentName = (sync.profile && sync.profile.name) || id;
       AppState.recentLogs = sync.recentLogs || []; AppState.totalLogs = sync.totalLogsCount || 0;
       AppState.dashboardCache = sync.dashboardCache || {}; if (sync.pvpState) AppState.pvpState = sync.pvpState; AppState.previewDoneCount = parseInt(sync.previewDoneCount, 10) || 0;
-      AppState.loginNotice = { att: sync.attendance, tax: sync.tax };
+      AppState.loginNotice = { att: sync.attendance, tax: sync.tax }; if (sync.legacyRefund && sync.legacyRefund.refundedGold > 0) AppUI.toast(sync.legacyRefund.message, 6000);
       if (typeof S16SwrCache !== 'undefined') S16SwrCache.save(AppState.grade, id);
       var bKey = 'bank_' + AppState.grade + '_' + AppState.vocabVersion, cachedBank = await IDBStore.get(bKey);
       if (cachedBank) { AppState.bank = cachedBank; AppState._bankPromise = null; }
@@ -189,7 +189,7 @@ async function performLogin() {
       } else { AppState._pvpPromise = null; }
       HeartbeatMgr.start(); if (!isPrevIn && typeof LivePulseMgr !== 'undefined') LivePulseMgr.start();
       if (!swr && !isPrevIn && Number(AppState.rules.TU_HUYET_GATE_ON) === 1) { openTuHuyetGate(sync.attendance, sync.tax); return; }
-      AppState.playGoldFx = !swr && !isPrevIn; AppState.screen = 'dashboard'; renderCurrentScreen(); if (!isPrevIn) checkPendingDraftAndGhost();
+      AppState.playGoldFx = !swr && !isPrevIn; AppState.screen = (typeof V4RebootUIState !== 'undefined' && V4RebootUIState.loginRole === 'parent') ? 'parent' : 'dashboard'; renderCurrentScreen(); if (!isPrevIn && AppState.screen === 'dashboard') checkPendingDraftAndGhost();
     };
     var pSync = runSync().finally(function () { AppState._loginSyncPromise = null; AppState._syncingLogin = false; });
     AppState._loginSyncPromise = pSync;

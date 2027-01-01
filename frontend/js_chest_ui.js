@@ -5,23 +5,23 @@
 var CHEST_PROB_FALLBACK_S16 = {
   daily: [
     { pct: 45, tier: 'Thường', rarity: 'COMMON', desc: 'Quà Vàng Chuyên Cần (+200V đến +400V)' },
-    { pct: 40, tier: 'Học Tập', rarity: 'COMMON', desc: 'Kính Lúp / Thêm 45s / Chuông Đỡ Phạt hoặc 🎟️ Phiếu Co-Pay 40–50% (48h)' },
+    { pct: 40, tier: 'Học Tập', rarity: 'COMMON', desc: 'Kính Lúp (L2+/Sổ Đen) / [MỘC] Bí Kíp / Chuông Đỡ Phạt hoặc 🎟️ Phiếu Co-Pay 40–50% (48h)' },
     { pct: 15, tier: 'Hiếm', rarity: 'RARE', desc: 'Mảnh Combo hoặc 🗝️ 1 Chìa Khóa Rương!' }
   ],
   quest: [
     { name: 'Bậc 1 — Cơ Bản', rarity: 'COMMON', v0: 45, v1: 35, v2: 22, v3: 0, desc: '🎟️ Phiếu Co-Pay 40–50% (48h) / Hoãn Thuế 72h / +1.200V / Mảnh Combo' },
-    { name: 'Bậc 2 — Cao Cấp', rarity: 'COMMON', v0: 40, v1: 43, v2: 48, v3: 55, desc: 'Gương Soi Đề / Phản Đòn / Linh Đan 25p / Bình An 1N / Phiếu 45%' },
+    { name: 'Bậc 2 — Cao Cấp', rarity: 'COMMON', v0: 40, v1: 43, v2: 48, v3: 55, desc: 'Bùa Ngũ Hành Học Tập / Phản Đòn / Linh Đan Vệ Sĩ / Bình An 1N / Phiếu 45%' },
     { name: 'Bậc 3 — Hiếm', rarity: 'RARE', v0: 12, v1: 17, v2: 23, v3: 33, desc: 'Bình An 3N / Thánh Chỉ / Mảnh Combo + Phiếu Co-Pay 50% (48h)' },
     { name: 'Bậc 4 — Siêu Hiếm', rarity: 'EPIC', v0: 3, v1: 5, v2: 7, v3: 12, desc: 'Bình An 7N (5 Giáp) / Cặp Học Bá / 👑 Kim Nguyên Bảo +6.000V!' }
   ],
   vip2: [
-    { pct: 55, tier: 'Bộ Đôi Phú Hào', rarity: 'RARE', desc: 'Gương Soi Đề + Linh Đan 25p + 🎟️ Phiếu Co-Pay 45% (48h)' },
+    { pct: 55, tier: 'Bộ Đôi Phú Hào', rarity: 'RARE', desc: '[KIM] Kim Ấn Ngữ Pháp + Linh Đan Vệ Sĩ + 🎟️ Phiếu Co-Pay 45% (48h)' },
     { pct: 30, tier: 'Bộ Đôi Hộ Mệnh', rarity: 'RARE', desc: 'Bình An 3N + Thánh Chỉ + 1 Chìa Khóa' },
-    { pct: 15, tier: '👑 Siêu Phẩm Phú Hào', rarity: 'EPIC', desc: 'Bình An 7N (5 Giáp) + Gương Soi Đề + Phiếu Giảm 50% (48h)!' }
+    { pct: 15, tier: '👑 Siêu Phẩm Phú Hào', rarity: 'EPIC', desc: 'Bình An 7N (5 Giáp) + [HỎA] La Bàn Từ Yếu + Phiếu Giảm 50% (48h)!' }
   ],
   vip3: [
-    { pct: 50, tier: 'Gói 3 Món Đế Vương', rarity: 'RARE', desc: '2 Gương Soi Đề + Linh Đan 25p + Thánh Chỉ + Phiếu 50% (48h)' },
-    { pct: 35, tier: '👑 Siêu Phẩm Hoàng Kim', rarity: 'EPIC', desc: 'Gói Phản Đòn 7N (4 lần) + Bình An 7N (5 Giáp) + Gương Soi Đề!' },
+    { pct: 50, tier: 'Gói 3 Món Đế Vương', rarity: 'RARE', desc: '2 Bùa Ngũ Hành Học Tập + Linh Đan Vệ Sĩ + Thánh Chỉ + Phiếu 50% (48h)' },
+    { pct: 35, tier: '👑 Siêu Phẩm Hoàng Kim', rarity: 'EPIC', desc: 'Gói Phản Đòn 7N (4 lần) + Bình An 7N (5 Giáp) + [KIM] Kim Ấn Ngữ Pháp!' },
     { pct: 15, tier: '👑 ĐỘC QUYỀN CHÍ TÔN', rarity: 'LEGEND', desc: '👑 CHIẾN GIÁP ĐẾ VƯƠNG 14N (6 Giáp 85% + 4 Phản Đòn) + Cặp Săn Điểm 10!' }
   ]
 };
