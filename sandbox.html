@@ -3066,6 +3066,54 @@ body.lite-mode .ticker-flash-inner { animation: none !important; padding-left: 0
   .ph4-heat-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
 }
 
+/* =========================================================================
+   FILE: css_v4_world_b_palace.css | S16 v3.60 (GĐ 4 — ĐÊM HOÀNG CUNG THẾ GIỚI B GÂY WOW)
+   ========================================================================= */
+
+.wb-stage-shell {
+  max-width: 1080px; margin: 0 auto 12px auto; border-radius: 16px;
+  background: #0b122e; color: #fef3c7; border: 2.5px solid #f59e0b;
+  box-shadow: 0 14px 36px rgba(11, 18, 46, 0.45); overflow: hidden;
+}
+.wb-hero-banner {
+  position: relative; min-height: 148px; padding: 14px 18px;
+  background: linear-gradient(135deg, #0b122e 0%, #3b1038 60%, #7f1d1d 100%);
+  background-size: cover; background-position: center;
+  border-bottom: 2px solid rgba(250, 204, 21, 0.55);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.wb-hero-banner::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(11, 18, 46, 0.84) 0%, rgba(11, 18, 46, 0.48) 65%, rgba(127, 29, 29, 0.35) 100%);
+  pointer-events: none;
+}
+.wb-hero-content { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wb-clock-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85); border: 1.5px solid #facc15; color: #fef08a; font-size: 13px; font-weight: 800;
+}
+.wb-4grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px;
+}
+.wb-corner-card {
+  position: relative; min-height: 142px; border-radius: 14px; overflow: hidden;
+  border: 2px solid rgba(250, 204, 21, 0.55); background: #131c3d;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 13px 14px;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.wb-corner-card:hover { transform: translateY(-2px); border-color: #facc15; }
+.wb-corner-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.46; pointer-events: none;
+}
+.wb-corner-inner { position: relative; z-index: 2; }
+.wb-curtain-lock {
+  padding: 28px 18px; text-align: center; background: radial-gradient(circle at top, #1e1b4b, #090d1f);
+  color: #fef3c7; border-radius: 14px; border: 2.5px solid #f59e0b; max-width: 680px; margin: 16px auto;
+}
+body.lite-mode .wb-corner-bg { display: none !important; }
+body.lite-mode .wb-hero-banner { background-image: none !important; }
+@media (max-width: 760px) { .wb-4grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -3111,7 +3159,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.59', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.60', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -3249,7 +3297,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.59',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.60',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -3409,8 +3457,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbySPvsBdKfx1IIiEnaODNtrRqqFg40sfVOfYXZtZ8sRcNoiGfSY2fZ5WgY0zMetJQc1Nw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'v3.59',
-  BUILD_ID: 'BLD-20270102-S16-v3.59'
+  CLIENT_VERSION: 'v3.60',
+  BUILD_ID: 'BLD-20270102-S16-v3.60'
 };
 var PETS_S16 = [
   { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
@@ -4640,7 +4688,7 @@ function renderDashboardScreen(root) { if (AppState.worldMode !== 'worldB' && ty
     : ('<details class="neo-card" style="background:#eff6ff;border-color:#2563eb;padding:11px 13px;"><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;font-size:13.5px;color:#1d4ed8;"><span style="display:inline-flex;align-items:center;gap:6px;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_note_mentor', 'ev-mini-ic', 'Ghi Chú Thái Phó', '📜') : '📜') + 'GHI CHÚ TỪ THÁI PHÓ</span><span class="pill" style="background:#2563eb;color:#fff;">▼ BẤM XEM</span></summary><div style="margin-top:8px;padding-top:8px;border-top:2px dashed #60a5fa;font-size:13px;font-weight:700;white-space:pre-wrap;line-height:1.55;">' + escapeHtml(noteBody) + '</div></details>');
   var testBanner = (!isPrev && typeof renderPreviewHeroHtml === 'function') ? renderPreviewHeroHtml() : '';
 
-  root.innerHTML = buildImpersonateBarHtml() + (typeof renderV4TesterOmnibarHtml_ === 'function' ? renderV4TesterOmnibarHtml_() : '') + '<div style="max-width:1040px;margin:0 auto 6px auto;"><button type="button" class="btn btn-sm btn-blue" data-act="v4GoWorldA">← VỀ BÀN HỌC (THẾ GIỚI A · 0% GAME)</button></div><div class="pc-dash-stage">' + cpL + '<div class="pc-center-col"><div class="royal-frame' + vipFrameCls + '">' +
+  root.innerHTML = buildImpersonateBarHtml() + (typeof renderV4TesterOmnibarHtml_ === 'function' ? renderV4TesterOmnibarHtml_() : '') + (typeof renderWorldBMidnightStageHtml_ === 'function' ? renderWorldBMidnightStageHtml_(p, pv, isPrev) : '') + (typeof isWbTimeExpired_ === 'function' && isWbTimeExpired_() ? '' : ('<div class="pc-dash-stage">' + cpL + '<div class="pc-center-col"><div class="royal-frame' + vipFrameCls + '">' +
       '<div class="ticker-bar"><div class="ticker-inner">' + escapeHtml(tkLine1) + '</div></div>' + vipTickerHtml +
       '<div class="royal-header dash-header">' +
         '<div class="dash-brand-col">' + avHtml + '<div style="min-width:0;flex:1;"><div style="font-size:clamp(14px,3.8vw,16px);font-weight:900;color:var(--ds-ink);line-height:1.2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>TRẢ BÀI CHỮA LÀNH</span><span style="font-size:10.5px;font-weight:900;background:#141210;color:#FACC15;padding:1px 6px;border-radius:6px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div><div style="font-size:12.5px;font-weight:800;color:var(--ds-ink-sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><b style="color:#991B1B;">' + escapeHtml(AppState.studentName + myNick) + '</b> (' + escapeHtml(AppState.studentId) + ') · ' + escapeHtml(petSub) + '</div>' + buffsHtml + '</div></div>' +
@@ -4653,7 +4701,7 @@ function renderDashboardScreen(root) { if (AppState.worldMode !== 'worldB' && ty
       topHudBar +
       (typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '') +
       '<div class="royal-body">' + (AppState._syncingLogin ? '<div class="s16-sync-pill">⚡ Đang đồng bộ số dư &amp; dữ liệu mới nhất...</div>' : '') + (typeof renderStrictDeficitTickerHtml_ === 'function' && !isPrev ? renderStrictDeficitTickerHtml_('student') : '') + (typeof renderDashTs10HeroHtml_ === 'function' ? renderDashTs10HeroHtml_(isPrev) : '') + testBanner + qtHtml + hk2Box + t2Html + bxhIeltsHtml + (typeof renderMatBaoBannerHtml_ === 'function' ? renderMatBaoBannerHtml_(pv, isPrev) : '') + t1Html + t3Html + t4aHtml + t4bHtml + t5Html + '<div class="charter-foot-link"><button class="btn btn-sm" style="background:#f0fdf4;color:#14532d;border-color:#16a34a;" data-act="openCharter">🛡️ Hiến Chương Nhân Văn — 10 Cam Kết Bảo Vệ &amp; Công Bằng Học Sinh</button></div></div>' +
-    '</div></div>' + cpR + '</div>' +
+    '</div></div>' + cpR + '</div>')) +
     '<button id="s16FloatTopBtn" class="float-top-btn" data-act="scrollTop" title="Lên đầu trang">▲</button>';
 
   if (typeof startDashBuffClock_ === 'function') startDashBuffClock_();
@@ -8901,25 +8949,47 @@ async function startTs10Practice_(topicId, lvNum) {
   if (!Ts10State.matrix) Ts10State.matrix = await fetchTs10Json_('matrix_hcm_2027.json');
   var meta = (Ts10State.matrix.topics || []).find(function (t) { return t.id === tid; });
   if (!meta) { AppUI.toast('Không tìm thấy chuyên đề ' + tid); return; }
-  var data = await fetchTs10Json_(meta.file), all = Array.isArray(data.items) ? data.items.map(function (it) { return Object.assign({}, it); }) : [];
-  if (typeof applyTs10LiveOverrides_ === 'function') applyTs10LiveOverrides_(all);
-  var byLv = all.filter(function (x) { return Number(x.level) === lv; });
-  var pool = byLv.length ? byLv : all;
-  if (!pool.length) { AppUI.toast('Chuyên đề này chưa có câu hỏi — hãy nạp file OCR qua 6_NAP_DE_OCR_TS10.bat!'); return; }
-  var seen = {}; ((Ts10State.server && Ts10State.server.seenHashes) || []).forEach(function (h) { seen[h] = true; });
-  pool.sort(function (a, b) { return (seen[a.q_hash] ? 1 : 0) - (seen[b.q_hash] ? 1 : 0); });
-  Ts10State.session = { topic: tid, topicName: meta.name, level: lv, items: pool.slice(0, 15), idx: 0, answers: {}, flags: {}, checked: false, picked: '', userText: '', isRight: false, correctHashes: [], wrongItems: [], startMs: Date.now(), serverRes: null };
+  var batch = [], dripSessionId = '';
+  try {
+    var drp = await ApiClient.get('ts10Action', { cmd: 'startDripSession', studentId: AppState.studentId, topic: tid, level: lv, count: 15 }, 15000);
+    if (drp && drp.status === 'ok' && drp.dripMode && Array.isArray(drp.items) && drp.items.length) {
+      batch = drp.items; dripSessionId = drp.sessionId || '';
+    }
+  } catch (eDrp) {}
+  if (!batch.length) {
+    try {
+      var data = await fetchTs10Json_(meta.file), all = Array.isArray(data.items) ? data.items.map(function (it) { return Object.assign({}, it); }) : [];
+      if (typeof applyTs10LiveOverrides_ === 'function') applyTs10LiveOverrides_(all);
+      var byLv = all.filter(function (x) { return Number(x.level) === lv; }), pool = byLv.length ? byLv : all;
+      var seen = {}; ((Ts10State.server && Ts10State.server.seenHashes) || []).forEach(function (h) { seen[h] = true; });
+      pool.sort(function (a, b) { return (seen[a.q_hash] ? 1 : 0) - (seen[b.q_hash] ? 1 : 0); });
+      batch = pool.slice(0, 15);
+    } catch (eFb) { AppUI.toast('🔒 Kho đề TS10 đã khóa kín trên Drive — thầy hãy đồng bộ OCR để mở cấp phát nhỏ giọt!'); return; }
+  }
+  if (!batch.length) { AppUI.toast('Chuyên đề này chưa có câu hỏi — hãy nạp file OCR qua 6_NAP_DE_OCR_TS10.bat!'); return; }
+  Ts10State.session = { topic: tid, topicName: meta.name, level: lv, dripSessionId: dripSessionId, items: batch, idx: 0, answers: {}, flags: {}, checked: false, picked: '', userText: '', isRight: false, correctHashes: [], wrongItems: [], startMs: Date.now(), serverRes: null };
   if (typeof Ts10DraftMgr !== 'undefined') Ts10DraftMgr.save(Ts10State.session);
   Ts10State.view = 'play'; Ts10State.mobTab = 'q'; Ts10State.showTrans = false;
   renderCurrentScreen();
 }
 
-function gradeTs10Current_(userVal, isMcq) {
+async function gradeTs10Current_(userVal, isMcq) {
   var s = Ts10State.session; if (!s || s.checked) return;
   var q = s.items[s.idx], ok = false;
-  if (isMcq) { s.picked = String(userVal || '').toUpperCase(); ok = s.picked === String(q.answer || '').toUpperCase(); }
-  else {
-    s.userText = String(userVal || '').trim();
+  if (isMcq) s.picked = String(userVal || '').toUpperCase(); else s.userText = String(userVal || '').trim();
+  if (s.dripSessionId && q._dripLocked) {
+    try {
+      var gr = await ApiClient.post({ mode: 'ts10Action', cmd: 'gradeDripQuestion', studentId: AppState.studentId, sessionId: s.dripSessionId, questionKey: String(q.id || q.q_hash || ('Q' + s.idx)), userVal: isMcq ? s.picked : s.userText, isMcq: !!isMcq }, 15000);
+      if (gr && gr.status === 'ok') {
+        ok = !!gr.ok; q.answer = gr.answer; q.accepted_answers = gr.accepted_answers || [];
+        q.explain_vi = gr.explain_vi || ''; q.trap_note = gr.trap_note || '';
+        q.evidence_quote = gr.evidence_quote || ''; q.passage_vi = gr.passage_vi || '';
+        q.paraphrase_table = gr.paraphrase_table || []; q._dripLocked = false;
+      }
+    } catch (eGr) { AppUI.toast('Lỗi chấm câu Server: ' + eGr.message); return; }
+  } else if (isMcq) {
+    ok = s.picked === String(q.answer || '').toUpperCase();
+  } else {
     var acc = Array.isArray(q.accepted_answers) && q.accepted_answers.length ? q.accepted_answers : [q.answer];
     ok = acc.some(function (a) { return matchSmartFE(s.userText, a); });
   }
@@ -12002,7 +12072,7 @@ async function handleAdminTs10StudioClick_(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_ingest.js | S16 v3.59 — BUOC 3 (ZERO-DOM-TEXT DRIVE HOAN THIEN) & BUOC 4 (STAGING)
+// FILE: js_admin_ts10_ingest.js | S16 v3.60 — BUOC 3 (ZERO-DOM-TEXT DRIVE HOAN THIEN) & BUOC 4 (STAGING)
 // =========================================================================
 
 var AdmTs10IngestState = { data: null, loadedGrade: '', selectedJobId: '', syncing: false, lastError: '' };
@@ -12097,7 +12167,7 @@ function renderAdmTs10IngestHtml_() {
             var au = safeDriveUrl_(a.url);
             return au ? ('<a class="s16-file-chip" href="' + escapeHtml(au) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;border-color:#16a34a;color:#14532d;">📄 ' + escapeHtml(a.name) + ' <small>(' + (a.sizeKb || 0) + ' KB)</small></a>') : '';
           }).join('') + '</div></div>')
-      : '<div style="margin-top:8px;color:#64748b;font-size:13.5px;">Các mẻ chạy từ bản v3.59 trở đi sẽ tự động tải toàn bộ file Word (.docx) &amp; Markdown (.md) hoàn thiện lên Google Drive để bấm mở ngay tại đây.</div>';
+      : '<div style="margin-top:8px;color:#64748b;font-size:13.5px;">Các mẻ chạy từ bản v3.60 trở đi sẽ tự động tải toàn bộ file Word (.docx) &amp; Markdown (.md) hoàn thiện lên Google Drive để bấm mở ngay tại đây.</div>';
 
     jobBody = '<div style="background:#f8fafc;border:1.5px solid #93c5fd;border-radius:10px;padding:12px 14px;margin-top:10px;">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
@@ -12171,7 +12241,7 @@ async function handleAdminTs10IngestClick_(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.59 — TOP BAR LED, TIER BEST & CAM NANG
+// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.60 — TOP BAR LED, TIER BEST & CAM NANG
 // MO TA: 1. Dan den chip LED LIVE tren Top Bar Admin (nhap nhay that khi AI chay).
 //        2. Chu thich day du moi ky hieu (Ban 503, HAN=0, Nghi 1p, Het ngay, Ko mo...).
 //        3. Bang tu van "Tier nao xai viec gi la BEST" thong minh, gon mat.
@@ -12479,7 +12549,7 @@ function renderKhModelPickerHtml_(v, dis) {
 
 
 // =========================================================================
-// FILE: js_ai_inspector.js | S16 v3.59 — AI PROVENANCE & DRIVE LIVE MERGER
+// FILE: js_ai_inspector.js | S16 v3.60 — AI PROVENANCE & DRIVE LIVE MERGER
 // MO TA: 1. AN 100% tren moi tai khoan hoc sinh thuong (0 lo ten model AI!).
 //        2. CHI hien tren T1, T2 va Admin T11: hien ro model/tier tao noi dung,
 //           menu chon ALL MODEL xep Tier S+ -> D + GROQ, nut [AI CHAY LAI],
@@ -12721,7 +12791,7 @@ function renderPenaltyInspectorBarHtml_(modelId, selId, actName, extraAttr, visi
 
 
 // =========================================================================
-// FILE: js_ai_diff_studio.js | S16 v3.59 — DIFF SONG SONG & SUPER PROMPT
+// FILE: js_ai_diff_studio.js | S16 v3.60 — DIFF SONG SONG & SUPER PROMPT
 // MO TA: 1. So sanh SONG SONG Ban Cu vs Ban Moi (AI Chay Lai / Super Prompt)
 //           kem Kiem dinh 5 Cong + Chon ghep tung truong (Cherry-Pick).
 //        2. Xuat Super Prompt (Don le & Hang loat) mang ra Chat Neon/Pro
@@ -13130,7 +13200,7 @@ async function handleAiInspectorChange_(target) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.59 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.60 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Chuyen tab 0ms khong lag, soi gom 3 cot/luot nhanh gap 3x,
 //        xep hang Model tu XIN NHAT (S+) -> DOM NHAT (D), co nut soi rieng
 //        cac key vang/loi trong 3 giay & dich loi Google/Groq chuan xac.
@@ -13195,7 +13265,7 @@ async function loadAdminKeyHub_(force) {
         }).catch(function () {});
       }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.59.');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.60.');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub: ' + String((e && e.message) || e);
@@ -16197,6 +16267,111 @@ async function handleV4ParentLogClick(act, el) {
     return true;
   }
   return false;
+}
+
+
+// =========================================================================
+// FILE: js_v4_world_b.js | S16 v3.60 (GĐ 4 — ĐÊM HOÀNG CUNG THẾ GIỚI B 4 GÓC + ĐỒNG HỒ GIẢI LAO)
+// =========================================================================
+
+var V4WorldBClock = { _tmr: null, secToday: 0, dayKey: '' };
+
+function wbTodayKey_() {
+  var d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+}
+
+function wbLoadSecToday_() {
+  var dk = wbTodayKey_(), storeKey = 's16_wb_sec_' + (AppState.studentId || 'HS') + '_' + dk;
+  if (V4WorldBClock.dayKey !== dk) {
+    V4WorldBClock.dayKey = dk;
+    V4WorldBClock.secToday = parseInt(S16Local.getItem(storeKey) || '0', 10) || 0;
+  }
+  return V4WorldBClock.secToday;
+}
+
+function wbSaveSecToday_() {
+  var dk = wbTodayKey_(), storeKey = 's16_wb_sec_' + (AppState.studentId || 'HS') + '_' + dk;
+  try { S16Local.setItem(storeKey, String(V4WorldBClock.secToday || 0)); } catch (e) {}
+}
+
+function fmtWbClock_(sec) {
+  var s = Math.max(0, parseInt(sec, 10) || 0);
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function isWbTimeExpired_() {
+  if (typeof isV4SuperTester_ === 'function' && isV4SuperTester_()) return false;
+  var wp = AppState.worldBPolicy || { mode: 'FULL_OPEN', limitMins: 0 };
+  if (wp.mode === 'EXAM_OFF') return true;
+  if (wp.mode === 'WEEKEND_ONLY') { var dow = new Date().getDay(); if (dow !== 0 && dow !== 6) return true; }
+  var lim = parseInt(wp.limitMins, 10) || 0;
+  return lim > 0 && wbLoadSecToday_() >= lim * 60;
+}
+
+function startWorldBClock_() {
+  if (V4WorldBClock._tmr) clearInterval(V4WorldBClock._tmr);
+  wbLoadSecToday_();
+  V4WorldBClock._tmr = setInterval(function () {
+    if (AppState.screen !== 'dashboard' || AppState.worldMode !== 'worldB' || document.visibilityState !== 'visible') return;
+    V4WorldBClock.secToday++;
+    if (V4WorldBClock.secToday % 5 === 0) wbSaveSecToday_();
+    var el = document.getElementById('s16WbClockPill');
+    var wp = AppState.worldBPolicy || { mode: 'FULL_OPEN', limitMins: 0, label: 'Mở Full (Tham quan)' };
+    var lim = parseInt(wp.limitMins, 10) || 0;
+    if (el) {
+      el.textContent = lim > 0
+        ? ('⏳ Giải lao còn lại: ' + fmtWbClock_(Math.max(0, lim * 60 - V4WorldBClock.secToday)) + ' / ' + lim + ':00')
+        : ('⏱️ Giải lao hôm nay: ' + fmtWbClock_(V4WorldBClock.secToday) + ' · ' + (wp.label || 'Mở Full'));
+    }
+    if (isWbTimeExpired_()) { wbSaveSecToday_(); renderCurrentScreen(); }
+  }, 1000);
+}
+
+function renderWorldBMidnightStageHtml_(p, pv, isPrev) {
+  wbLoadSecToday_();
+  var wp = AppState.worldBPolicy || { mode: 'FULL_OPEN', limitMins: 0, label: 'Mở Full (Tham quan)' };
+  var lim = parseInt(wp.limitMins, 10) || 0;
+  if (isWbTimeExpired_()) {
+    return '<div class="wb-curtain-lock">' +
+      '<div style="font-size:24px;font-weight:900;color:#facc15;margin-bottom:8px;">🌙 CỔNG TRỜI ĐÓNG CỬA — HỒI TRẦN HỌC BÀI!</div>' +
+      '<div style="font-size:14.5px;color:#e2e8f0;margin-bottom:14px;">' + (wp.mode === 'EXAM_OFF' ? 'Thầy Tiến đang bật Chế Độ Mùa Thi để cả lớp tập trung tối đa.' : ('Bạn đã dùng hết thời lượng giải lao quy định (' + (wp.label || '') + ') của hôm nay. Hẹn gặp lại ở Đêm Hoàng Cung ngày mai nhé!')) + '</div>' +
+      '<button type="button" class="btn btn-yellow" data-act="v4GoWorldA">📘 QUAY VỀ BÀN HỌC (THẾ GIỚI A)</button></div>';
+  }
+  startWorldBClock_();
+  var bgGate = AppState.liteMode ? '' : 'background-image:url(assets/bg_wb_gate.webp);';
+  var clockTxt = lim > 0
+    ? ('⏳ Giải lao còn lại: ' + fmtWbClock_(Math.max(0, lim * 60 - V4WorldBClock.secToday)) + ' / ' + lim + ':00')
+    : ('⏱️ Giải lao hôm nay: ' + fmtWbClock_(V4WorldBClock.secToday) + ' · ' + (wp.label || 'Mở Full (Tham quan)'));
+  var inv = (p && p.inventory) || {}, gold = (p && p.gold) || 0;
+  var corners = [
+    { bg: 'assets/bg_wb_sanctuary.webp', title: '🏛️ GÓC 1 — THÁNH ĐIỆN 24 LINH VỆ SĨ', sub: 'Linh Khí Tu Luyện (-30% Độ Kiếp) · 🏺 Hũ Tụ Bảo Thần Tài AFK · 7 Bộ Combo', btn1: '<button type="button" class="btn btn-sm btn-yellow" data-act="openPetSanctuary">🏛️ Vào Thánh Điện</button>', btn2: '<button type="button" class="btn btn-sm btn-green" data-act="v4ClaimAfkJar">🏺 Thu Hũ Tụ Bảo</button>' },
+    { bg: 'assets/bg_wb_market.webp', title: '🏮 GÓC 2 — CHỢ ĐEN NGŨ HÀNH HUYỀN BÍ', sub: '5 Bùa Ngũ Hành Học Tập · 🎓 Cẩm Nang Học Bá 7N (15kV) · Khiên & VIP', btn1: '<button type="button" class="btn btn-sm btn-yellow" data-act="openMarket">🛒 Ghé Chợ Đen</button>', btn2: '<span class="pill" style="background:rgba(15,23,42,0.8);color:#fde047;">💰 ' + fmtGold(gold) + 'V</span>' },
+    { bg: 'assets/bg_wb_balo.webp', title: '🎒 GÓC 3 — TÚI ĐỒ HÀNH TRANG & ĐÀI KHAI RƯƠNG', sub: 'Ngăn 1 Pháp Bảo Ngũ Hành · Ngăn 2 Khai 4 Hạng Rương minh bạch xác suất', btn1: '<button type="button" class="btn btn-sm btn-blue" data-act="openBalo">🎒 Mở Balo Đồ</button>', btn2: '<button type="button" class="btn btn-sm btn-yellow" data-act="openBaloChests">🎁 Mở Đài Rương</button>' },
+    { bg: 'assets/bg_wb_boss.webp', title: '🐉 GÓC 4 — BOSS TỤ BẢO BỒN & LÔI ĐÀI PVP', sub: 'Hợp sức cả lớp hạ Boss nhận Rương · Thách đấu 1v1 từ vựng lành mạnh', btn1: '<button type="button" class="btn btn-sm btn-red" data-act="openVoLamHub">⚔️ Vào Võ Lâm</button>', btn2: '<button type="button" class="btn btn-sm" style="background:#fff;color:#0f172a;" data-act="openBB">⚖️ Hình Bộ Sổ Đen</button>' }
+  ];
+  var cardsHtml = corners.map(function (c) {
+    return '<div class="wb-corner-card">' +
+      (AppState.liteMode ? '' : ('<img class="wb-corner-bg" loading="lazy" decoding="async" src="' + c.bg + '" alt="' + escapeHtml(c.title) + '">')) +
+      '<div class="wb-corner-inner"><div style="font-size:15px;font-weight:900;color:#fef08a;text-shadow:0 2px 6px rgba(0,0,0,0.85);">' + c.title + '</div>' +
+      '<div style="font-size:12.5px;color:#f1f5f9;margin-top:4px;text-shadow:0 1px 4px rgba(0,0,0,0.9);">' + c.sub + '</div></div>' +
+      '<div class="wb-corner-inner" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;">' + c.btn1 + c.btn2 + '</div></div>';
+  }).join('');
+
+  return '<div class="wb-stage-shell">' +
+    '<div class="wb-hero-banner" style="' + bgGate + '">' +
+      '<div class="wb-hero-content">' +
+        '<div><div style="font-size:19px;font-weight:900;color:#facc15;letter-spacing:0.3px;">🏯 ĐÊM HOÀNG CUNG — THẾ GIỚI B</div>' +
+        '<div style="font-size:12.5px;color:#fde68a;">Không gian giải lao tách biệt · Bảo toàn 100% Vàng, 24 Linh Vệ Sĩ &amp; Balo của bạn</div></div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+          '<button type="button" class="btn btn-sm btn-blue" data-act="v4GoWorldA">← Về Bàn Học (Thế Giới A)</button>' +
+          '<button type="button" class="btn btn-sm ' + (AppState.liteMode ? 'btn-green' : '') + '" data-act="toggleLite">' + (AppState.liteMode ? '⚡ Máy Yếu: BẬT' : '⚡ Máy Yếu') + '</button>' +
+        '</div></div>' +
+      '<div class="wb-hero-content">' +
+        '<span id="s16WbClockPill" class="wb-clock-pill">' + escapeHtml(clockTxt) + '</span>' +
+        '<span class="pill" style="background:rgba(250,204,21,0.18);border:1px solid #facc15;color:#fef08a;">✨ Linh Khí: ' + fmtGold(parseInt(inv._petExp, 10) || 0) + ' · 💰 Ví: ' + fmtGold(gold) + 'V</span>' +
+      '</div></div>' +
+    '<div class="wb-4grid">' + cardsHtml + '</div></div>';
 }
 
 

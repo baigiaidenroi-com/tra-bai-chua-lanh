@@ -20,7 +20,8 @@ function buildPublic() {
     if(fs.lstatSync(source).isSymbolicLink())throw Error('Kh\u00f4ng xu\u1ea5t symlink: '+name);
     fs.copyFileSync(source,path.join(out,name));
   }
-  const ts10=Object.keys(manifest).filter(name=>/^data\/ts10\/[A-Za-z0-9_-]+\.json$/.test(name));
+  // SPEC-18 (v3.60): Chi xuat metadata (MANIFEST + matrix) ra Vercel public; KHOA KIN 01..09.json tren Drive Drip Vault!
+  const ts10=Object.keys(manifest).filter(name=>/^data\/ts10\/(MANIFEST_TS10|matrix_hcm_2027)\.json$/.test(name));
   if(ts10.length){
     fs.mkdirSync(path.join(out,'data','ts10'),{recursive:true});
     for(const name of ts10){

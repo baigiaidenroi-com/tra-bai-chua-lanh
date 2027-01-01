@@ -1,0 +1,47 @@
+/* =========================================================================
+   FILE: css_v4_world_b_palace.css | S16 v3.60 (GĐ 4 — ĐÊM HOÀNG CUNG THẾ GIỚI B GÂY WOW)
+   ========================================================================= */
+
+.wb-stage-shell {
+  max-width: 1080px; margin: 0 auto 12px auto; border-radius: 16px;
+  background: #0b122e; color: #fef3c7; border: 2.5px solid #f59e0b;
+  box-shadow: 0 14px 36px rgba(11, 18, 46, 0.45); overflow: hidden;
+}
+.wb-hero-banner {
+  position: relative; min-height: 148px; padding: 14px 18px;
+  background: linear-gradient(135deg, #0b122e 0%, #3b1038 60%, #7f1d1d 100%);
+  background-size: cover; background-position: center;
+  border-bottom: 2px solid rgba(250, 204, 21, 0.55);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.wb-hero-banner::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(11, 18, 46, 0.84) 0%, rgba(11, 18, 46, 0.48) 65%, rgba(127, 29, 29, 0.35) 100%);
+  pointer-events: none;
+}
+.wb-hero-content { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wb-clock-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85); border: 1.5px solid #facc15; color: #fef08a; font-size: 13px; font-weight: 800;
+}
+.wb-4grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px;
+}
+.wb-corner-card {
+  position: relative; min-height: 142px; border-radius: 14px; overflow: hidden;
+  border: 2px solid rgba(250, 204, 21, 0.55); background: #131c3d;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 13px 14px;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.wb-corner-card:hover { transform: translateY(-2px); border-color: #facc15; }
+.wb-corner-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.46; pointer-events: none;
+}
+.wb-corner-inner { position: relative; z-index: 2; }
+.wb-curtain-lock {
+  padding: 28px 18px; text-align: center; background: radial-gradient(circle at top, #1e1b4b, #090d1f);
+  color: #fef3c7; border-radius: 14px; border: 2.5px solid #f59e0b; max-width: 680px; margin: 16px auto;
+}
+body.lite-mode .wb-corner-bg { display: none !important; }
+body.lite-mode .wb-hero-banner { background-image: none !important; }
+@media (max-width: 760px) { .wb-4grid { grid-template-columns: 1fr; } }

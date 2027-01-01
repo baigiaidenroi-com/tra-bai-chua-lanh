@@ -269,6 +269,10 @@ var Ts10S16 = (function () {
     if (act === 'getState') return getState(grade, params);
     if (act === 'submitBatch') return submitBatch(grade, params);
     if (act === 'clearTopicError') return clearTopicError(grade, params);
+    if (act === 'startDripSession' && typeof Ts10DripVaultS16 !== 'undefined') return Ts10DripVaultS16.startDripSession(grade, params);
+    if (act === 'gradeDripQuestion' && typeof Ts10DripVaultS16 !== 'undefined') return Ts10DripVaultS16.gradeDripQuestion(grade, params);
+    if (act === 'pushBankTopicToDrive' && typeof Ts10DripVaultS16 !== 'undefined') return Ts10DripVaultS16.pushBankTopicToDrive(params);
+    if (act === 'getDripVaultStatus' && typeof Ts10DripVaultS16 !== 'undefined') return Ts10DripVaultS16.getDripVaultStatus(params);
     if (act === 'getAdminRadar') {
       if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị!' };
       return getAdminRadar(params.targetGrade || grade);

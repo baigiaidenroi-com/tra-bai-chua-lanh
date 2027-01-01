@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.59 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.60 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.59\""
+            "\"clientVersion\": \"v3.60\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.59'"
+            "clientVersion: 'v3.60'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.59'"
+            "CLIENT_VERSION: 'v3.60'"
           ]
         },
         {
@@ -2951,6 +2951,63 @@
             "S16_CLASS_TEST3P_V1",
             "saveClassTest3p",
             "claimTrapTipReward"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-069",
+      "category": "V4_REBOOT_GD4_WORLD_B_PALACE_5WEBP_TS10_DRIP_VAULT_V360",
+      "title": "Khoa GD4 V4 Reboot (v3.60): 5 anh nen san khau WebP Dem Hoang Cung The Gioi B (bg_wb_gate/sanctuary/market/balo/boss) + Dong ho giai lao linh hoat & Rem dong cua + Khoa kin kho de 01..09.json khoi Vercel public (build_public.cjs) chuyen sang cap phat nho giot & cham dap an 100% Server-Side (10G_TS10_Drip_Vault.gs)",
+      "added_in": "v3.60",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10G_TS10_Drip_Vault.gs",
+          "contains": [
+            "Ts10DripVaultS16",
+            "S16_TS10_PRIVATE_VAULT",
+            "startDripSession",
+            "gradeDripQuestion",
+            "stripAnswersForClient_",
+            "pushBankTopicToDrive"
+          ]
+        },
+        {
+          "file": "frontend/css_v4_world_b_palace.css",
+          "contains": [
+            "wb-stage-shell",
+            "wb-hero-banner",
+            "wb-4grid",
+            "wb-corner-card",
+            "wb-curtain-lock"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_world_b.js",
+          "contains": [
+            "renderWorldBMidnightStageHtml_",
+            "startWorldBClock_",
+            "bg_wb_gate.webp",
+            "bg_wb_sanctuary.webp",
+            "bg_wb_market.webp",
+            "bg_wb_balo.webp",
+            "bg_wb_boss.webp",
+            "CỔNG TRỜI ĐÓNG CỬA"
+          ]
+        },
+        {
+          "file": "frontend/js_ts10_student.js",
+          "contains": [
+            "startDripSession",
+            "gradeDripQuestion",
+            "dripSessionId"
+          ]
+        },
+        {
+          "file": "scripts/build_public.cjs",
+          "contains": [
+            "MANIFEST_TS10|matrix_hcm_2027"
           ]
         }
       ]

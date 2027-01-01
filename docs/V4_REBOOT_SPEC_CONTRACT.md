@@ -38,5 +38,5 @@
 - **SPEC-16:** Lột xác Thế Giới A — Sổ Tay Pastel 3 Phòng (PC & Mobile 360px): Flashcard 2 mặt **3 màu riêng** (`Vocab` vàng/xanh · `Word Form` tím/lam · `Prep` hồng đào/ngọc) + cơ chế đọc **Mẹo Bẫy 5 giây** nhận bùa; Thủy vân định danh & chặn in/copy.
 - **SPEC-17:** Tách bạch **2 Sổ Nhật Ký** (Log Sự Kiện Sảnh riêng vs Sổ Nhật Ký Học Tập & Hành Vi Full cho HS tự tra cứu & PH xem ngày giờ, thời lượng, câu sai, hành vi) + **Cổng Phụ Huynh Web 1 Màn Hình (0% Game)** với **Biểu Đồ Mạng Nhện 6 Trục TO HẾT CỠ** (`480–520px` PC · tràn ngang `380–400px` Mobile + nút phóng to toàn màn hình).
 
-## 5. Giai Đoạn 4 (`v3.60` — ĐÃ LÊN LỊCH)
+## 5. Giai Đoạn 4 (`v3.60` — ĐÃ TRIỂN KHAI & KHÓA `R-069` — HOÀN TẤT 100% V4 REBOOT!)
 - **SPEC-18:** Cánh Cổng Đêm Hoàng Cung Thế Giới B (5 ảnh nền sân khấu WebP tối ưu tải lười cho 4 Góc: Thánh Điện 24 Vệ Sĩ + Hũ Tụ Bảo · Chợ Đen Ngũ Hành · Balo VLTK & Đài Khai Rương · Boss Tụ Bảo Bồn & PvP) + gỡ `data/ts10/*.json` khỏi public Vercel sang cấp phát nhỏ giọt theo phiên qua GAS.

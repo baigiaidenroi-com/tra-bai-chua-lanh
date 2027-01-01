@@ -232,25 +232,47 @@ async function startTs10Practice_(topicId, lvNum) {
   if (!Ts10State.matrix) Ts10State.matrix = await fetchTs10Json_('matrix_hcm_2027.json');
   var meta = (Ts10State.matrix.topics || []).find(function (t) { return t.id === tid; });
   if (!meta) { AppUI.toast('Không tìm thấy chuyên đề ' + tid); return; }
-  var data = await fetchTs10Json_(meta.file), all = Array.isArray(data.items) ? data.items.map(function (it) { return Object.assign({}, it); }) : [];
-  if (typeof applyTs10LiveOverrides_ === 'function') applyTs10LiveOverrides_(all);
-  var byLv = all.filter(function (x) { return Number(x.level) === lv; });
-  var pool = byLv.length ? byLv : all;
-  if (!pool.length) { AppUI.toast('Chuyên đề này chưa có câu hỏi — hãy nạp file OCR qua 6_NAP_DE_OCR_TS10.bat!'); return; }
-  var seen = {}; ((Ts10State.server && Ts10State.server.seenHashes) || []).forEach(function (h) { seen[h] = true; });
-  pool.sort(function (a, b) { return (seen[a.q_hash] ? 1 : 0) - (seen[b.q_hash] ? 1 : 0); });
-  Ts10State.session = { topic: tid, topicName: meta.name, level: lv, items: pool.slice(0, 15), idx: 0, answers: {}, flags: {}, checked: false, picked: '', userText: '', isRight: false, correctHashes: [], wrongItems: [], startMs: Date.now(), serverRes: null };
+  var batch = [], dripSessionId = '';
+  try {
+    var drp = await ApiClient.get('ts10Action', { cmd: 'startDripSession', studentId: AppState.studentId, topic: tid, level: lv, count: 15 }, 15000);
+    if (drp && drp.status === 'ok' && drp.dripMode && Array.isArray(drp.items) && drp.items.length) {
+      batch = drp.items; dripSessionId = drp.sessionId || '';
+    }
+  } catch (eDrp) {}
+  if (!batch.length) {
+    try {
+      var data = await fetchTs10Json_(meta.file), all = Array.isArray(data.items) ? data.items.map(function (it) { return Object.assign({}, it); }) : [];
+      if (typeof applyTs10LiveOverrides_ === 'function') applyTs10LiveOverrides_(all);
+      var byLv = all.filter(function (x) { return Number(x.level) === lv; }), pool = byLv.length ? byLv : all;
+      var seen = {}; ((Ts10State.server && Ts10State.server.seenHashes) || []).forEach(function (h) { seen[h] = true; });
+      pool.sort(function (a, b) { return (seen[a.q_hash] ? 1 : 0) - (seen[b.q_hash] ? 1 : 0); });
+      batch = pool.slice(0, 15);
+    } catch (eFb) { AppUI.toast('🔒 Kho đề TS10 đã khóa kín trên Drive — thầy hãy đồng bộ OCR để mở cấp phát nhỏ giọt!'); return; }
+  }
+  if (!batch.length) { AppUI.toast('Chuyên đề này chưa có câu hỏi — hãy nạp file OCR qua 6_NAP_DE_OCR_TS10.bat!'); return; }
+  Ts10State.session = { topic: tid, topicName: meta.name, level: lv, dripSessionId: dripSessionId, items: batch, idx: 0, answers: {}, flags: {}, checked: false, picked: '', userText: '', isRight: false, correctHashes: [], wrongItems: [], startMs: Date.now(), serverRes: null };
   if (typeof Ts10DraftMgr !== 'undefined') Ts10DraftMgr.save(Ts10State.session);
   Ts10State.view = 'play'; Ts10State.mobTab = 'q'; Ts10State.showTrans = false;
   renderCurrentScreen();
 }
 
-function gradeTs10Current_(userVal, isMcq) {
+async function gradeTs10Current_(userVal, isMcq) {
   var s = Ts10State.session; if (!s || s.checked) return;
   var q = s.items[s.idx], ok = false;
-  if (isMcq) { s.picked = String(userVal || '').toUpperCase(); ok = s.picked === String(q.answer || '').toUpperCase(); }
-  else {
-    s.userText = String(userVal || '').trim();
+  if (isMcq) s.picked = String(userVal || '').toUpperCase(); else s.userText = String(userVal || '').trim();
+  if (s.dripSessionId && q._dripLocked) {
+    try {
+      var gr = await ApiClient.post({ mode: 'ts10Action', cmd: 'gradeDripQuestion', studentId: AppState.studentId, sessionId: s.dripSessionId, questionKey: String(q.id || q.q_hash || ('Q' + s.idx)), userVal: isMcq ? s.picked : s.userText, isMcq: !!isMcq }, 15000);
+      if (gr && gr.status === 'ok') {
+        ok = !!gr.ok; q.answer = gr.answer; q.accepted_answers = gr.accepted_answers || [];
+        q.explain_vi = gr.explain_vi || ''; q.trap_note = gr.trap_note || '';
+        q.evidence_quote = gr.evidence_quote || ''; q.passage_vi = gr.passage_vi || '';
+        q.paraphrase_table = gr.paraphrase_table || []; q._dripLocked = false;
+      }
+    } catch (eGr) { AppUI.toast('Lỗi chấm câu Server: ' + eGr.message); return; }
+  } else if (isMcq) {
+    ok = s.picked === String(q.answer || '').toUpperCase();
+  } else {
     var acc = Array.isArray(q.accepted_answers) && q.accepted_answers.length ? q.accepted_answers : [q.answer];
     ok = acc.some(function (a) { return matchSmartFE(s.userText, a); });
   }
