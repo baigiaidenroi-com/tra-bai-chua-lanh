@@ -277,6 +277,9 @@ var Ts10S16 = (function () {
     if (act === 'pushIngestJob' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.saveJobSnapshot(grade, params);
     if (act === 'syncTs10Manifest' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.syncManifestSnapshot(grade, params);
     if (act === 'syncKeyHubSummary' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.syncKeyHubSummary(grade, params);
+    if (act === 'pushCpDelta' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.pushCpDelta(grade, params);
+    if (act === 'getCpManifest' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.getCpManifest(grade, params);
+    if (act === 'pullCpDelta' && typeof OcrIngestS16 !== 'undefined') return OcrIngestS16.pullCpDelta(grade, params);
     if (act === 'getKeyHubState' && typeof CloudKeyHubStoreS16 !== 'undefined') {
       if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị!' };
       return { status: 'ok', vault: CloudKeyHubStoreS16.buildPublicView() };

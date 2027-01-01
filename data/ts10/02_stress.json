@@ -166,6 +166,81 @@
         "volˈkeɪnoʊ"
       ],
       "q_hash": "3e1ad21244792ad0"
+    },
+    {
+      "id": "OCR_TS02_L1_0004",
+      "topic": "02",
+      "level": 1,
+      "prompt": "A. hurricane B. disaster C. tornado D. volcano",
+      "options": [
+        "hurricane",
+        "disaster",
+        "tornado",
+        "volcano"
+      ],
+      "answer": "A",
+      "explain_vi": "A. hurricane nhấn trọng âm ở âm tiết thứ 1, khác với 3 từ còn lại nhấn âm tiết thứ 2.",
+      "formula": "Xác định vị trí trọng âm chính từng từ: 3 từ nhấn âm tiết thứ 2, chỉ 1 từ nhấn âm tiết thứ 1.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "source_citation": "Sở GD&ĐT An Giang (2022–2023 · Mã 001 · Câu 4)",
+      "ipa": [
+        "/ˈhʌrɪkeɪn/",
+        "/dɪˈzɑːstər/",
+        "/tɔːˈneɪdəʊ/",
+        "/vɒlˈkeɪnəʊ/"
+      ],
+      "q_hash": "7484542973a3845a"
+    },
+    {
+      "id": "OCR_TS02_L2_3194",
+      "topic": "02",
+      "level": 2,
+      "prompt": "Which word has the stress pattern different from the others? A. gallery   B. national   C. chemical   D. museum",
+      "options": [
+        "gallery",
+        "national",
+        "chemical",
+        "museum"
+      ],
+      "answer": "D",
+      "explain_vi": "Các từ gallery, national, chemical có trọng âm ở âm tiết thứ nhất. Từ museum có trọng âm ở âm tiết thứ hai. Do đó, museum là từ có trọng âm khác.",
+      "formula": "Xác định vị trí trọng âm của từng từ và tìm từ khác biệt.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "source_citation": "Sở GD&ĐT Nghệ An (2026–2027 · Mã 0122 · Câu 22)",
+      "ipa": [
+        "/ˈɡæləri/",
+        "/ˈnæʃnəl/",
+        "/ˈkemɪkl/",
+        "/mjuˈziːəm/"
+      ],
+      "q_hash": "2e885b5a40519fea"
+    },
+    {
+      "id": "OCR_TS02_L2_3195",
+      "topic": "02",
+      "level": 2,
+      "prompt": "Which word has the stress pattern different from the others? A. gather   B. complain   C. divide   D. depend",
+      "options": [
+        "gather",
+        "complain",
+        "divide",
+        "depend"
+      ],
+      "answer": "A",
+      "explain_vi": "Các từ complain, divide, depend có trọng âm ở âm tiết thứ hai. Từ gather có trọng âm ở âm tiết thứ nhất. Do đó, gather là từ có trọng âm khác.",
+      "formula": "Xác định vị trí trọng âm của từng từ và tìm từ khác biệt.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "source_citation": "Sở GD&ĐT Nghệ An (2026–2027 · Mã 0122 · Câu 23)",
+      "ipa": [
+        "/ˈɡæðə/",
+        "/kəmˈpleɪn/",
+        "/dɪˈvaɪd/",
+        "/dɪˈpend/"
+      ],
+      "q_hash": "54a85c43e0722d93"
     }
   ]
 }

@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.48 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.50 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.48\""
+            "\"clientVersion\": \"v3.50\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.48'"
+            "clientVersion: 'v3.50'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.48'"
+            "CLIENT_VERSION: 'v3.50'"
           ]
         },
         {
@@ -2271,6 +2271,155 @@
           "contains": [
             "--inspect-checkpoints",
             "print_checkpoint_status_report("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-058",
+      "category": "NHIP1_PARALLEL_KEYLEASE_SKEL_ADAPTIVE_DPI_TIERED_CP_V349",
+      "title": "Khoa Nhip 1: Thread-safe KeyLease + Per-Key Cooldown hoi phuc dong (0 sap cau chi vinh vien) + Blacklist 404/SERVICE_DISABLED + Auto-discover Groq Vision + Adaptive DPI 200/300 + Song song 4-5 luong Tang 3/4/Repair + Skeleton-First + Fix chat cut 203 trang Co Giang + Page Coverage Gate + Full-Book Answer Linker + Tiered Checkpoint PARTIAL_DEGRADED",
+      "added_in": "v3.49",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/key_lease_rotator.py",
+          "contains": [
+            "class KeyRotator",
+            "in_flight_keys",
+            "mark_model_dead",
+            "mark_rpm_with_escalation",
+            "seconds_until_ready",
+            "classify_ocr_tier"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_parallel_engine.py",
+          "contains": [
+            "SKELETON_ENRICH_SYSTEM_PROMPT",
+            "extract_chunk_smart",
+            "extract_sections_parallel",
+            "link_full_book_answer_keys",
+            "check_page_coverage"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_store.py",
+          "contains": [
+            "def flush_vault_usage(",
+            "threading.get_ident()"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_groq.py",
+          "contains": [
+            "def discover_groq_vision_models(",
+            "max_tokens=(4096 if image_bytes else 6144)"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage2_preprocess.py",
+          "contains": [
+            "high_dpi_pages",
+            "IMWRITE_JPEG_QUALITY"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage3_ocr_hybrid.py",
+          "contains": [
+            "_RAPID_CPU_SEM",
+            "upgrade_degraded",
+            "ThreadPoolExecutor"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_quality_guard.py",
+          "contains": [
+            "last_exam_idx",
+            "eff_max_q"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/checkpoint_verifier.py",
+          "contains": [
+            "PARTIAL_DEGRADED",
+            "chunking_signature",
+            "page_coverage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-059",
+      "category": "NHIP2_GRACEFUL_STOP_AND_DRIVE_CP_VAULT_DELTA_SYNC_V350",
+      "title": "Khoa Nhip 2: Phanh Mem 3 duong (phim Q khong dinh Terminate batch job, nut Web UI STOP_AN_TOAN.flag, Ctrl+C 1 lan) + Drive Checkpoint Vault S16_OCR_CHECKPOINTS_VAULT (pushCpDelta/getCpManifest/pullCpDelta Admin-only, Gzip <=180KB Append-Only, Outbox ngoai tuyen & Union Merge 2 chieu TIER_A > TIER_B > TIER_C)",
+      "added_in": "v3.50",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/graceful_stop.py",
+          "contains": [
+            "class GracefulStopController",
+            "STOP_AN_TOAN.flag",
+            "PHIM_Q_AN_TOAN",
+            "CTRL_C_PHANH_MEM",
+            "request_web_stop"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/drive_cp_sync.py",
+          "contains": [
+            "enqueue_deltas_for_file",
+            "flush_outbox_to_drive",
+            "pull_and_merge_from_drive",
+            "merge_ocr_jsonl_union",
+            "class DriveCpSyncManager",
+            "mark_local_dirty_unsynced"
+          ]
+        },
+        {
+          "file": "backend/00C_Audit_Gateway.gs",
+          "contains": [
+            "pushCpDelta|getCpManifest|pullCpDelta",
+            "'getCpManifest','pullCpDelta'"
+          ]
+        },
+        {
+          "file": "backend/10_TS10_Exam_Engine.gs",
+          "contains": [
+            "OcrIngestS16.pushCpDelta",
+            "OcrIngestS16.getCpManifest",
+            "OcrIngestS16.pullCpDelta"
+          ]
+        },
+        {
+          "file": "backend/10B_OCR_Ingest_Sync.gs",
+          "contains": [
+            "S16_OCR_CHECKPOINTS_VAULT",
+            "function pushCpDelta(",
+            "function getCpManifest(",
+            "function pullCpDelta("
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_server.py",
+          "contains": [
+            "if path == \"/api/ocr/stop\":"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_ui.py",
+          "contains": [
+            "requestSoftStop()",
+            "Dừng An Toàn"
+          ]
+        },
+        {
+          "file": "ocr_studio/main.py",
+          "contains": [
+            "GracefulStopController",
+            "DriveCpSyncManager",
+            "--sync-cp-only"
           ]
         }
       ]

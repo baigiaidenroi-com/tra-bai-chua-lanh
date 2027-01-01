@@ -333,32 +333,35 @@ def extract_questions_gemini(
         from ocr_studio.modules.key_hub_store import record_key_usage
     budget = rotator.try_budget(cap=36) if hasattr(rotator, "try_budget") else max(len(rotator.keys), 2)
     for attempt in range(budget):
-        key, model, wait_sec = rotator.acquire()
-        if not key or not model or wait_sec > 25.0:
+        key, model, wait_sec = rotator.acquire(exclusive=True) if hasattr(rotator, "release") else rotator.acquire()
+        if not key or not model:
+            if wait_sec > 0 and wait_sec <= 1.0: time.sleep(wait_sec); continue
             break
-        if wait_sec > 0:
-            time.sleep(min(wait_sec, 8.0))
-        res = call_gemini_rest(api_key=key, model=model, prompt_text=prompt, system_instruction=EXTRACT_SYSTEM_PROMPT, response_mime_type="application/json", temperature=0.05)
+        if wait_sec > 25.0:
+            if hasattr(rotator, "release"): rotator.release(key, model, ok=False)
+            break
+        if wait_sec > 0: time.sleep(min(wait_sec, 8.0))
+        try:
+            res = call_gemini_rest(api_key=key, model=model, prompt_text=prompt, system_instruction=EXTRACT_SYSTEM_PROMPT, response_mime_type="application/json", temperature=0.05, timeout_sec=30.0)
+        finally:
+            if hasattr(rotator, "release"): rotator.release(key, model, ok=False)
         record_key_usage(key, model, res["status"], res["code"], res["gateway"], res["error"])
         if res["ok"]:
+            if hasattr(rotator, "release"): rotator.release(key, model, ok=True)
             items = repair_json_array(res["text"])
             out = [q for raw in items if isinstance(raw, dict) and (q := _build_question({**raw, "ai_model": model}, source_file, page_hint))]
-            if out:
-                return out
+            if out: return out
             continue
-        st, http_c = res["status"], int(res.get("code") or 0)
-        if st == "INVALID" and (http_c == 401 or "api key not valid" in str(res.get("error") or "").lower()):
-            rotator.mark_dead(key)
-        elif st in ("INVALID", "RPD", "LIMIT0"):
-            rotator.mark_rate_limited(key, model, cooldown_sec=43200.0)
+        st, http_c, err_low = res["status"], int(res.get("code") or 0), str(res.get("error") or "").lower()
+        if st == "INVALID" and (http_c == 401 or "api key not valid" in err_low): rotator.mark_dead(key)
+        elif st == "NOT_FOUND" or (http_c == 403 and "service_disabled" in err_low):
+            if hasattr(rotator, "mark_model_dead"): rotator.mark_model_dead(model, threshold=1)
+            else: rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
+        elif st in ("INVALID", "RPD", "LIMIT0"): rotator.mark_rate_limited(key, model, cooldown_sec=43200.0)
         elif st in ("RPM", "QUOTA_429"):
-            rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
-        elif st == "NOT_FOUND":
-            rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
-        elif st == "OVERLOAD":
-            rotator.mark_rate_limited(key, model, cooldown_sec=20.0)
-        else:
-            rotator.mark_rate_limited(key, model, cooldown_sec=15.0)
+            if hasattr(rotator, "mark_rpm_with_escalation"): rotator.mark_rpm_with_escalation(key, model)
+            else: rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
+        else: rotator.mark_rate_limited(key, model, cooldown_sec=20.0)
     return extract_questions_offline_regex(chunk_text, source_file, page_hint)
 
 

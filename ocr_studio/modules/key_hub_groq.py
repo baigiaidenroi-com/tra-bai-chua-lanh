@@ -27,8 +27,20 @@ GROQ_TEXT_MODELS = [
 ]
 GROQ_VISION_MODELS = [
     "meta-llama/llama-4-scout-17b-16e-instruct",
-    "meta-llama/llama-4-maverick-17b-128e-instruct",
 ]
+GROQ_VISION_HINT_RX = re.compile(r"(?:vision|llama-4-scout|llama-4-maverick|pixtral|llava)", re.IGNORECASE)
+
+
+def discover_groq_vision_models(api_key: str, timeout_sec: float = 10.0, models_url: str = GROQ_MODELS_URL) -> list[str]:
+    """Query live Groq /models once to discover active Vision-capable models (0 hardcoded dead 404s!)."""
+    disc = discover_groq_models(api_key, timeout_sec=timeout_sec, models_url=models_url)
+    if not disc.get("ok"):
+        return []
+    raw_all = disc.get("all_models") or disc.get("models") or []
+    found = [m for m in raw_all if GROQ_VISION_HINT_RX.search(m) and not GROQ_NON_CHAT_RX.search(m)]
+    # Prefer scout first if available
+    found.sort(key=lambda x: (0 if "scout" in x.lower() else 1, x))
+    return found
 GROQ_NON_CHAT_RX = re.compile(
     r"(?:whisper|tts|playai|orpheus|guard|safeguard|embed|distil-whisper|audio|speech|moderation)",
     re.IGNORECASE,
@@ -282,24 +294,28 @@ def call_groq_pool(
     budget = rotator.try_budget(cap=32) if hasattr(rotator, "try_budget") else max(len(rotator.keys), 2)
     last_res: dict[str, Any] = {"ok": False, "status": "ERR", "error": "No attempts executed"}
     for _ in range(budget):
-        key, model, wait_sec = rotator.acquire()
-        if not key or not model or wait_sec > 25.0:
+        key, model, wait_sec = rotator.acquire(exclusive=True) if hasattr(rotator, "release") else rotator.acquire()
+        if not key or not model:
+            if wait_sec > 0 and wait_sec <= 1.0:
+                time.sleep(wait_sec); continue
+            break
+        if wait_sec > 25.0:
+            if hasattr(rotator, "release"): rotator.release(key, model, ok=False)
             break
         if wait_sec > 0:
             time.sleep(min(wait_sec, 6.0))
-        res = call_groq_rest(
-            api_key=key,
-            model=model,
-            prompt_text=prompt_text,
-            image_bytes=image_bytes,
-            image_mime=image_mime,
-            system_instruction=system_instruction,
-            temperature=0.05,
-            max_tokens=4096,
-            endpoint_url=endpoint_url,
-        )
+        try:
+            res = call_groq_rest(
+                api_key=key, model=model, prompt_text=prompt_text,
+                image_bytes=image_bytes, image_mime=image_mime, system_instruction=system_instruction,
+                temperature=0.05, max_tokens=(4096 if image_bytes else 6144),
+                timeout_sec=30.0, endpoint_url=endpoint_url,
+            )
+        finally:
+            if hasattr(rotator, "release"): rotator.release(key, model, ok=False)
         record_key_usage(key, "GROQ", res["status"], res["code"], "GROQ", res["error"])
         if res["ok"]:
+            if hasattr(rotator, "release"): rotator.release(key, model, ok=True)
             return res
         last_res = res
         st = res["status"]
@@ -308,16 +324,24 @@ def call_groq_pool(
         elif st == "RPD":
             rotator.mark_rate_limited(key, model, cooldown_sec=43200.0)
         elif st == "RPM":
-            rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
+            if hasattr(rotator, "mark_rpm_with_escalation"): rotator.mark_rpm_with_escalation(key, model)
+            else: rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
         elif st == "NOT_FOUND":
-            rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
-            if not refreshed and image_bytes is None:
+            if hasattr(rotator, "mark_model_dead"): rotator.mark_model_dead(model, threshold=1)
+            else: rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
+            if not refreshed:
                 refreshed = True
-                disc = discover_groq_models(key)
-                if disc.get("ok") and disc.get("models"):
-                    for nm in disc["models"][:4]:
-                        if nm not in rotator.models:
-                            rotator.models.append(nm)
+                if image_bytes is not None:
+                    v_live = discover_groq_vision_models(key)
+                    for nm in v_live[:3]:
+                        if nm not in rotator.models: rotator.models.append(nm)
+                else:
+                    disc = discover_groq_models(key)
+                    if disc.get("ok") and disc.get("models"):
+                        for nm in disc["models"][:4]:
+                            if nm not in rotator.models: rotator.models.append(nm)
         elif st == "OVERLOAD":
             rotator.mark_rate_limited(key, model, cooldown_sec=18.0)
+        else:
+            rotator.mark_rate_limited(key, model, cooldown_sec=15.0)
     return last_res

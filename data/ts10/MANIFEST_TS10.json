@@ -1,34 +1,34 @@
 {
   "version": "TS10_MANIFEST_V1",
-  "updated_at": "2027-01-01 13:13:00",
-  "total_questions": 54,
+  "updated_at": "2027-01-01 21:42:14",
+  "total_questions": 1420,
   "matrix_9x3": {
     "01": {
       "topic": "01",
       "file": "01_phonetics.json",
       "name": "Phát âm (Phonetics)",
-      "lv1": 3,
-      "lv2": 1,
+      "lv1": 8,
+      "lv2": 3,
       "lv3": 1,
-      "total": 5
+      "total": 12
     },
     "02": {
       "topic": "02",
       "file": "02_stress.json",
       "name": "Trọng âm (Word Stress)",
-      "lv1": 3,
-      "lv2": 1,
+      "lv1": 4,
+      "lv2": 3,
       "lv3": 1,
-      "total": 5
+      "total": 8
     },
     "03": {
       "topic": "03",
       "file": "03_mcq_vocab_grammar.json",
       "name": "Từ vựng & Ngữ pháp (MCQ)",
-      "lv1": 7,
-      "lv2": 4,
-      "lv3": 1,
-      "total": 12
+      "lv1": 438,
+      "lv2": 586,
+      "lv3": 12,
+      "total": 1036
     },
     "04": {
       "topic": "04",
@@ -43,28 +43,28 @@
       "topic": "05",
       "file": "05_reading_tf_mcq.json",
       "name": "Đọc hiểu True/False & MCQ",
-      "lv1": 5,
-      "lv2": 1,
-      "lv3": 1,
-      "total": 7
+      "lv1": 24,
+      "lv2": 26,
+      "lv3": 4,
+      "total": 54
     },
     "06": {
       "topic": "06",
       "file": "06_guided_cloze.json",
       "name": "Đọc điền từ (Guided Cloze)",
-      "lv1": 4,
-      "lv2": 1,
+      "lv1": 22,
+      "lv2": 80,
       "lv3": 1,
-      "total": 6
+      "total": 103
     },
     "07": {
       "topic": "07",
       "file": "07_word_formation.json",
       "name": "Từ loại (Word Formation)",
-      "lv1": 1,
-      "lv2": 1,
+      "lv1": 7,
+      "lv2": 20,
       "lv3": 1,
-      "total": 3
+      "total": 28
     },
     "08": {
       "topic": "08",
@@ -79,12 +79,12 @@
       "topic": "09",
       "file": "09_sentence_transform.json",
       "name": "Viết lại câu (Transformation)",
-      "lv1": 4,
-      "lv2": 5,
-      "lv3": 1,
-      "total": 10
+      "lv1": 17,
+      "lv2": 152,
+      "lv3": 4,
+      "total": 173
     }
   },
   "files_ledger": [],
-  "q_hashes_count": 54
+  "q_hashes_count": 1420
 }

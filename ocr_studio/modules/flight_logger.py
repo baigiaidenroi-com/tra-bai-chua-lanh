@@ -71,13 +71,14 @@ class _TeeStream:
 class OcrFlightLogger:
     """Full action + error flight recorder with Win32 CTRL_CLOSE_EVENT auto-open folder support."""
 
-    def __init__(self, run_tag: str = "", log_root: Path | None = None, auto_open_folder: bool = False):
+    def __init__(self, run_tag: str = "", log_root: Path | None = None, auto_open_folder: bool = False, on_abrupt_close=None):
         self.root = log_root or LOG_ROOT
         self.root.mkdir(parents=True, exist_ok=True)
         self.stamp = run_tag or datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
         self.live_path = self.root / f"OCR_LIVE_{self.stamp}.log"
         self.err_path = self.root / f"OCR_ERROR_DIAG_{self.stamp}.txt"
         self.auto_open_folder = bool(auto_open_folder)
+        self._on_abrupt_close = on_abrupt_close
         self.errors: list[dict[str, Any]] = []
         self.console_issues: list[str] = []
         self.events: list[str] = []
@@ -159,6 +160,9 @@ class OcrFlightLogger:
                 # 0=CTRL_C, 1=CTRL_BREAK, 2=CTRL_CLOSE (Red X!), 5=LOGOFF, 6=SHUTDOWN
                 if ctrl_type in (0, 1, 2, 5, 6):
                     reason = {0: "CTRL_C", 1: "CTRL_BREAK", 2: "TAT_NGANG_CUA_SO_CMD_X", 5: "LOGOFF", 6: "SHUTDOWN"}.get(ctrl_type, str(ctrl_type))
+                    if self._on_abrupt_close is not None:
+                        try: self._on_abrupt_close(reason)
+                        except Exception: pass
                     self.finalize_interrupted(reason=reason)
                     self.open_log_folder_once()
                     # Return False so Windows continues normal shutdown AFTER Explorer is spawned!

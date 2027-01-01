@@ -230,6 +230,16 @@ def make_handler(vault_path: Path = VAULT_FILE):
                         pass
                 self._send_json({"status": "ok", "path": str(tgt)})
                 return
+            if path == "/api/ocr/stop":
+                try:
+                    from config import CHECKPOINT_DIR
+                    from modules.graceful_stop import request_web_stop
+                except ImportError:
+                    from ocr_studio.config import CHECKPOINT_DIR
+                    from ocr_studio.modules.graceful_stop import request_web_stop
+                fp_s = request_web_stop(CHECKPOINT_DIR, source="WEB_UI_STOP")
+                self._send_json({"status": "ok", "flag": str(fp_s), "message": "Đã gửi lệnh PHANH MỀM — đang chốt luồng & lưu Google Drive!"})
+                return
             if path == "/api/ocr/run":
                 mode = str(body.get("mode") or "hybrid")
                 with _OCR_LOCK:

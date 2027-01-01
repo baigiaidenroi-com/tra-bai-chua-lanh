@@ -34,17 +34,24 @@ S_SILENT_GH_VOICED = {"sighs", "weighs", "ploughs", "plows", "highs", "boughs", 
 
 
 def clean_exam_markdown_for_extract(markdown: str) -> str:
-    """Strip post-exam spam ads (after --- THE END ---) and inline website watermarks cleanly."""
+    """Strip post-exam spam ads safely WITHOUT EVER truncating multi-exam books (e.g. 241-page compilations!)."""
     if not markdown:
         return ""
     out_lines: list[str] = []
     lines = markdown.splitlines()
+    # Pre-scan last index containing any real exam marker so --- THE END --- mid-book NEVER truncates later exams!
+    exam_cue_rx = re.compile(r"(?:SỞ\s*(?:GD|GIÁO\s*DỤC)|<!--\s*PAGE\s+\d+\s*-->|ĐỀ\s*(?:THI|MINH\s*HỌA|LUYỆN)|Question\s+\d+[\.\):]|Câu\s+\d+[\.\):]|ANSWER\s*KEY|ĐÁP\s*ÁN)", re.IGNORECASE)
+    last_exam_idx = -1
+    for idx_e in range(len(lines) - 1, -1, -1):
+        if exam_cue_rx.search(lines[idx_e]):
+            last_exam_idx = idx_e
+            break
     for i, ln in enumerate(lines):
         if WATERMARK_LINE_RX.match(ln):
             continue
         if THE_END_SPAM_RX.match(ln):
-            rem = "\n".join(lines[i + 1 : min(len(lines), i + 25)])
-            if not re.search(r"(?:SỞ\s*(?:GD|GIÁO\s*DỤC)|Question\s+\d+\.|Câu\s+\d+\.)", rem, re.IGNORECASE):
+            # Only truncate if NO exam content/page/answer-key exists anywhere after this line!
+            if i >= last_exam_idx:
                 break
             continue
         out_lines.append(ln)
@@ -59,8 +66,8 @@ def chunk_has_question_candidates(chunk_text: str) -> bool:
     return bool(Q_CUE_ANY_RX.search(txt))
 
 
-def chunk_markdown_by_questions(markdown: str, max_questions: int = 8, max_chars: int = 2400) -> list[str]:
-    """Split exam Markdown STRICTLY on question boundaries (<=8 questions/chunk) while preserving active passages!"""
+def chunk_markdown_by_questions(markdown: str, max_questions: int = 12, max_chars: int = 3600) -> list[str]:
+    """Adaptive sweet-spot splitter: <=12 short MCQs (3600 chars) or <=7 Reading/Cloze items (2500 chars) with passage."""
     clean_md = clean_exam_markdown_for_extract(markdown)
     if not clean_md:
         return []
@@ -95,7 +102,9 @@ def chunk_markdown_by_questions(markdown: str, max_questions: int = 8, max_chars
             if pending_para and sum(len(x) for x in pending_para) >= 160:
                 active_passage = "\n".join(pending_para)
             pending_para = []
-            if cur_q_cnt >= max_questions or (cur_q_cnt >= 2 and cur_chars >= max_chars):
+            eff_max_q = min(max_questions, 7) if active_passage else max_questions
+            eff_max_c = min(max_chars, 2500) if active_passage else max_chars
+            if cur_q_cnt >= eff_max_q or (cur_q_cnt >= 2 and cur_chars >= eff_max_c):
                 _flush()
                 if active_passage:
                     cur_lines.append(active_passage)

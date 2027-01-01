@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.48 — GD3 OCR INGEST & DRIVE SYNC
+// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.50 — GD3 OCR INGEST & DRIVE SYNC
 // MO TA: 1. Luu MANIFEST.json tung job vao Drive S16_INGEST_JOBS/<JobID>/.
 //        2. Duy tri S16_INGEST_JOBS/INDEX.json (40 job gan nhat, Zero-DOM-Text).
 //        3. Luu S16_INGEST_JOBS/MANIFEST_SYNC.json doi chieu kho TS10.
@@ -262,11 +262,83 @@ var OcrIngestS16 = (function () {
     };
   }
 
+  var ROOT_CP_VAULT_DIR = 'S16_OCR_CHECKPOINTS_VAULT';
+  var MAX_CP_B64_CHARS = 260000;
+  var SAFE_KEY_RX = /^[A-Za-z0-9_.-]{4,80}$/;
+  var SAFE_DELTA_RX = /^delta_(ocr|ext)_[0-9]{4}_[0-9a-f]{8}\.jsonl\.gz\.b64$/;
+
+  function getCpVaultRoot_() {
+    return CoreHub.getOrCreateFolder(CoreHub.getRootFolder(), ROOT_CP_VAULT_DIR);
+  }
+
+  function pushCpDelta(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị để đồng bộ Checkpoint Vault!' };
+    var fk = String(params.fileKey || '').trim(), dn = String(params.deltaName || '').trim();
+    var b64 = String(params.gzipB64 || '').trim(), sha = String(params.sha256 || '').trim().toLowerCase();
+    if (!SAFE_KEY_RX.test(fk) || !SAFE_DELTA_RX.test(dn)) return { status: 'error', message: 'Tên fileKey hoặc deltaName không hợp lệ!' };
+    if (!b64 || b64.length > MAX_CP_B64_CHARS || !/^[A-Za-z0-9+/=\r\n]+$/.test(b64)) return { status: 'error', message: 'Lát Delta vượt trần 180KB Gzip hoặc sai Base64!' };
+    if (!/^[0-9a-f]{16,64}$/.test(sha)) return { status: 'error', message: 'Thiếu checksum SHA-256 hợp lệ!' };
+    var lockGrade = CoreHub.normalizeGrade(grade || 'SANDBOX');
+    return CoreHub.withGradeLock(lockGrade, function () {
+      var vRoot = getCpVaultRoot_(), fDir = CoreHub.getOrCreateFolder(vRoot, fk);
+      var it = fDir.getFilesByName(dn);
+      var already = it.hasNext();
+      if (!already) fDir.createFile(dn, b64);
+      var meta = (params.meta && typeof params.meta === 'object') ? params.meta : {};
+      var mf = readJsonFile_(fDir, 'MANIFEST.json', { version: 'S16_CP_VAULT_V1', fileKey: fk, deltas: [] });
+      if (!Array.isArray(mf.deltas)) mf.deltas = [];
+      if (!mf.deltas.some(function (x) { return x && x.deltaName === dn; })) {
+        mf.deltas.push({
+          deltaName: dn, kind: String(meta.kind || 'ocr').slice(0, 8),
+          sha256: sha, lineCount: clampNum_(meta.lineCount, 0, 50000, 0),
+          b64Bytes: b64.length, uploadedAtVN: CoreHub.formatDateVN(new Date(), true)
+        });
+      }
+      if (meta.fileName) mf.fileName = String(meta.fileName).slice(0, 120);
+      if (meta.fileSha256) mf.fileSha256 = String(meta.fileSha256).slice(0, 64);
+      if (meta.chunkingSig) mf.chunkingSig = String(meta.chunkingSig).slice(0, 48);
+      mf.updatedAtVN = CoreHub.formatDateVN(new Date(), true);
+      mf.totalDeltas = mf.deltas.length;
+      writeJsonFile_(fDir, 'MANIFEST.json', mf);
+      return { status: 'ok', fileKey: fk, deltaName: dn, alreadyExists: already, totalDeltas: mf.totalDeltas, driveUrl: fDir.getUrl ? fDir.getUrl() : '' };
+    });
+  }
+
+  function getCpManifest(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị để đọc Checkpoint Vault!' };
+    var fk = String(params.fileKey || '').trim(), vRoot = getCpVaultRoot_();
+    if (!fk) return { status: 'ok', rootDriveUrl: vRoot.getUrl ? vRoot.getUrl() : '', vaultDir: ROOT_CP_VAULT_DIR };
+    if (!SAFE_KEY_RX.test(fk)) return { status: 'error', message: 'fileKey không hợp lệ!' };
+    var itDir = vRoot.getFoldersByName(fk);
+    if (!itDir.hasNext()) return { status: 'ok', exists: false, fileKey: fk, manifest: { fileKey: fk, deltas: [] } };
+    var fDir = itDir.next();
+    var mf = readJsonFile_(fDir, 'MANIFEST.json', { version: 'S16_CP_VAULT_V1', fileKey: fk, deltas: [] });
+    return { status: 'ok', exists: true, fileKey: fk, manifest: mf, driveUrl: fDir.getUrl ? fDir.getUrl() : '' };
+  }
+
+  function pullCpDelta(grade, params) {
+    if (!S16Security.isAdmin(params.adminToken)) return { status: 'error', authRequired: true, message: 'Cần quyền Quản trị để tải lát Checkpoint!' };
+    var fk = String(params.fileKey || '').trim(), dn = String(params.deltaName || '').trim();
+    if (!SAFE_KEY_RX.test(fk) || !SAFE_DELTA_RX.test(dn)) return { status: 'error', message: 'fileKey hoặc deltaName không hợp lệ!' };
+    var vRoot = getCpVaultRoot_(), itDir = vRoot.getFoldersByName(fk);
+    if (!itDir.hasNext()) return { status: 'error', message: 'Không thấy thư mục Checkpoint trên Drive.' };
+    var fDir = itDir.next(), itF = fDir.getFilesByName(dn);
+    if (!itF.hasNext()) return { status: 'error', message: 'Không thấy lát Delta trên Drive.' };
+    var b64 = itF.next().getBlob().getDataAsString('UTF-8');
+    var mf = readJsonFile_(fDir, 'MANIFEST.json', { deltas: [] });
+    var rec = (mf.deltas || []).find(function (x) { return x && x.deltaName === dn; }) || {};
+    return { status: 'ok', fileKey: fk, deltaName: dn, gzipB64: b64, sha256: rec.sha256 || '' };
+  }
+
   return {
     ROOT_INGEST_DIR: ROOT_INGEST_DIR,
+    ROOT_CP_VAULT_DIR: ROOT_CP_VAULT_DIR,
     saveJobSnapshot: saveJobSnapshot,
     syncManifestSnapshot: syncManifestSnapshot,
     syncKeyHubSummary: syncKeyHubSummary,
-    listJobs: listJobs
+    listJobs: listJobs,
+    pushCpDelta: pushCpDelta,
+    getCpManifest: getCpManifest,
+    pullCpDelta: pullCpDelta
   };
 })();

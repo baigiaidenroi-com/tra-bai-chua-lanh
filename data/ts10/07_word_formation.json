@@ -70,6 +70,470 @@
         "q": "Heavy floods caused massive _____ to coastal villages. (DESTROY)",
         "a": "destruction"
       }
+    },
+    {
+      "id": "OCR_TS07_L2_1493",
+      "topic": "07",
+      "level": 2,
+      "prompt": "It took a lot of ______ for her to speak in front of the whole school.",
+      "options": [
+        "courage",
+        "courageous",
+        "courageously",
+        "courageousness"
+      ],
+      "answer": "A",
+      "explain_vi": "Phía trước có mạo từ 'a lot of', ta cần điền một danh từ không đếm được. 'Courage' (noun: lòng dũng cảm) là đáp án chính xác. Các phương án khác là tính từ (courageous) hay trạng từ (courageously).",
+      "formula": "Sau lượng từ 'a lot of' cần một danh từ.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "A",
+        "courage"
+      ],
+      "q_hash": "1da570e25e4dfa98"
+    },
+    {
+      "id": "OCR_TS07_L2_1494",
+      "topic": "07",
+      "level": 2,
+      "prompt": "Local groups are working to promote wildlife ______ in the area.",
+      "options": [
+        "conserve",
+        "conservation",
+        "conservative",
+        "conservatively"
+      ],
+      "answer": "B",
+      "explain_vi": "Sau danh từ 'wildlife' cần một danh từ khác tạo thành danh từ ghép hoặc làm tân ngữ cho động từ 'promote'. 'Conservation' (noun: sự bảo tồn) là đáp án phù hợp nhất về ngữ nghĩa lẫn cấu trúc.",
+      "formula": "Danh từ ghép 'wildlife conservation' (sự bảo tồn động vật hoang dã).",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "B",
+        "conservation"
+      ],
+      "q_hash": "c4865b6f25d1fbb9"
+    },
+    {
+      "id": "OCR_TS07_L2_1497",
+      "topic": "07",
+      "level": 2,
+      "prompt": "This hotel offers very ______ rooms for budget travellers.",
+      "options": [
+        "affordable",
+        "afford",
+        "affordably",
+        "affordability"
+      ],
+      "answer": "A",
+      "explain_vi": "Chỗ trống cần một tính từ (affordable) đứng trước danh từ 'rooms' để bổ nghĩa.",
+      "formula": "adj + N",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "3b867d9232c10eab"
+    },
+    {
+      "id": "OCR_TS07_L2_1498",
+      "topic": "07",
+      "level": 2,
+      "prompt": "He has always been very ______ about his career.",
+      "options": [
+        "ambition",
+        "ambitious",
+        "ambitiously",
+        "ambitiousness"
+      ],
+      "answer": "B",
+      "explain_vi": "Sau động từ 'has always been' (to be) cần một tính từ (ambitious) để tạo thành cấu trúc chỉ trạng thái.",
+      "formula": "linking verb (be) + adj",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "eee1aa8b43bfcf6f"
+    },
+    {
+      "id": "OCR_TS07_L2_1538",
+      "topic": "07",
+      "level": 2,
+      "prompt": "The tour guide gave us a very <u>______</u> explanation of the temple's history.",
+      "options": [
+        "detail",
+        "detailed",
+        "details",
+        "detailing"
+      ],
+      "answer": "B",
+      "explain_vi": "Cần một tính từ đứng trước danh từ 'explanation'. 'Detailed' là tính từ mang nghĩa 'chi tiết, cẩn thận'.",
+      "formula": "Tính từ đứng trước danh từ 'explanation' để bổ nghĩa.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "11b2c0fed68e8857"
+    },
+    {
+      "id": "OCR_TS07_L2_1539",
+      "topic": "07",
+      "level": 2,
+      "prompt": "Could you give me a <u>______</u> for a good restaurant nearby?",
+      "options": [
+        "recommend",
+        "recommended",
+        "recommendation",
+        "recommendable"
+      ],
+      "answer": "C",
+      "explain_vi": "Sau mạo từ 'a' cần một danh từ. 'Recommendation' (sự giới thiệu, lời khuyên) là danh từ phù hợp.",
+      "formula": "Danh từ đếm được số ít đứng sau mạo từ 'a'.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "2adcb5328a4eaaa5"
+    },
+    {
+      "id": "OCR_TS07_L2_1553",
+      "topic": "07",
+      "level": 2,
+      "prompt": "Recent ______ advances have completely changed the way we communicate.",
+      "options": [
+        "technologist",
+        "technologically",
+        "technology",
+        "technological"
+      ],
+      "answer": "D",
+      "explain_vi": "Chỗ trống cần một tính từ để bổ nghĩa cho danh từ 'advances'. 'Technological' là tính từ nghĩa là 'thuộc về công nghệ'.",
+      "formula": "Trước danh từ là tính từ (Adj + Noun).",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "04449b21dfffb437"
+    },
+    {
+      "id": "OCR_TS07_L2_1554",
+      "topic": "07",
+      "level": 2,
+      "prompt": "There isn't much ______ for teenagers in this small town.",
+      "options": [
+        "entertain",
+        "entertainment",
+        "entertaining",
+        "entertained"
+      ],
+      "answer": "B",
+      "explain_vi": "Sau 'much' cần một danh từ làm tân ngữ. 'Entertainment' (sự giải trí) là danh từ phù hợp trong ngữ cảnh này.",
+      "formula": "Sau từ chỉ lượng (much) và động từ khuyết thiếu phủ định cần một danh từ không đếm được.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "6666929f31699669"
+    },
+    {
+      "id": "OCR_TS07_L2_1557",
+      "topic": "07",
+      "level": 2,
+      "prompt": "Please fill in the ______ form before the deadline.",
+      "options": [
+        "apply",
+        "applicant",
+        "application",
+        "applied"
+      ],
+      "answer": "C",
+      "explain_vi": "Trang 87: 'application form' là một cụm danh từ quen thuộc (đơn đăng ký). Do đó chọn 'application'.",
+      "formula": "Tính từ bổ nghĩa cho danh từ phía sau -> Cần một danh từ ghép/danh từ làm định ngữ.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "28a1f18993b1c574"
+    },
+    {
+      "id": "OCR_TS07_L2_1558",
+      "topic": "07",
+      "level": 2,
+      "prompt": "Customers reported a high level of ______ with the new service.",
+      "options": [
+        "satisfy",
+        "satisfaction",
+        "satisfied",
+        "satisfying"
+      ],
+      "answer": "B",
+      "explain_vi": "Trang 87: Sau cụm từ 'a high level of' cần một danh từ. Đáp án 'satisfaction' (sự hài lòng) là danh từ phù hợp.",
+      "formula": "Sau mạo từ và giới từ 'a high level of' cần điền một danh từ.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "8612d923bfa3d17b"
+    },
+    {
+      "id": "OCR_TS07_L2_1587",
+      "topic": "07",
+      "level": 2,
+      "prompt": "The school nurse reminded us about the __________ of drinking enough water.",
+      "options": [],
+      "answer": "importance",
+      "explain_vi": "Từ “important” (tính từ) thêm hậu tố -ance tạo danh từ “importance” có nghĩa là tầm quan trọng.",
+      "formula": "Adj. + -ance → Noun (important → importance)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "importance"
+      ],
+      "q_hash": "53e412e5e0f96230"
+    },
+    {
+      "id": "OCR_TS07_L2_1588",
+      "topic": "07",
+      "level": 2,
+      "prompt": "He felt very __________ because he could not finish his assignment on time.",
+      "options": [],
+      "answer": "stressed",
+      "explain_vi": "Động từ “stress” thêm -ed tạo tính từ “stressed” diễn tả cảm giác bị áp lực.",
+      "formula": "Noun/Adj. + -ed → Adj. (stress → stressed)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "stressed"
+      ],
+      "q_hash": "f4e0fcb46adf7c6e"
+    },
+    {
+      "id": "OCR_TS07_L2_1589",
+      "topic": "07",
+      "level": 2,
+      "prompt": "The teacher praised the whole class for their excellent __________ today.",
+      "options": [],
+      "answer": "behavior",
+      "explain_vi": "Động từ “behave” thêm hậu tố -ior tạo danh từ “behavior” có nghĩa là hành vi.",
+      "formula": "Verb + -ior → Noun (behave → behavior)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "behavior"
+      ],
+      "q_hash": "1bd9bbda97bb93c3"
+    },
+    {
+      "id": "OCR_TS07_L2_1590",
+      "topic": "07",
+      "level": 2,
+      "prompt": "Failure is just a chance to learn and gain more __________.",
+      "options": [],
+      "answer": "knowledge",
+      "explain_vi": "Động từ “know” thêm -ledge tạo danh từ “knowledge” nghĩa là kiến thức.",
+      "formula": "Verb + -ledge → Noun (know → knowledge)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "knowledge"
+      ],
+      "q_hash": "ab0fd854acd58329"
+    },
+    {
+      "id": "OCR_TS07_L2_1591",
+      "topic": "07",
+      "level": 2,
+      "prompt": "Joining school clubs is a wonderful way to build personal __________.",
+      "options": [],
+      "answer": "confidence",
+      "explain_vi": "Tính từ “confident” thêm -ence tạo danh từ “confidence” nghĩa là sự tự tin.",
+      "formula": "Adj. + -ence → Noun (confident → confidence)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "confidence"
+      ],
+      "q_hash": "ecd5fb166d07456a"
+    },
+    {
+      "id": "OCR_TS07_L2_1592",
+      "topic": "07",
+      "level": 2,
+      "prompt": "The old emperor built a __________ palace near the tranquil riverbank.",
+      "options": [],
+      "answer": "magnificent",
+      "explain_vi": "Danh từ “magnificence” chuyển sang tính từ bằng cách dùng dạng “magnificent”.",
+      "formula": "Noun + -ent → Adj. (magnificence → magnificent)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "magnificent"
+      ],
+      "q_hash": "5c6f6db9ed0c4ef1"
+    },
+    {
+      "id": "OCR_TS07_L2_1593",
+      "topic": "07",
+      "level": 2,
+      "prompt": "The museum features many valuable __________ items from the Nguyen Dynasty.",
+      "options": [],
+      "answer": "historical",
+      "explain_vi": "Danh từ “history” thêm hậu tố -ical tạo tính từ “historical” chỉ những vật có liên quan tới lịch sử.",
+      "formula": "Noun + -ical → Adj. (history → historical)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "historical"
+      ],
+      "q_hash": "d722e5be448898ea"
+    },
+    {
+      "id": "OCR_TS07_L2_1594",
+      "topic": "07",
+      "level": 2,
+      "prompt": "Modern technology helps us restore __________ stone structures easily today.",
+      "options": [],
+      "answer": "damaged",
+      "explain_vi": "Động từ “damage” thêm -ed tạo tính từ “damaged” mô tả các công trình bị hư hỏng.",
+      "formula": "Verb + -ed → Adj. (damage → damaged)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "damaged"
+      ],
+      "q_hash": "e392687d44b325a1"
+    },
+    {
+      "id": "OCR_TS07_L1_1921",
+      "topic": "07",
+      "level": 1,
+      "prompt": "Sự chăm chỉ, kiên trì\nÔn sai cách, lười biếng, chểnh mảng sẽ khiến lực học của bạn mãi dậm chân tại chỗ. Giải pháp cứu cánh thí sinh cần ngay bây giờ chính là bộ sách ôn thi vào 10 bao gồm 2 cuốn: *Giải cứu mất gốc Từ vựng* và *Giải cứu mất gốc Ngữ pháp Tiếng Anh THCS*. Bộ sách sẽ giúp bạn:\n• Tập trung ôn đúng, đủ, trúng phần kiến thức tập trung nhất, tránh ôn lan man, không đúng mục tiêu điểm số\n• Cung cấp bộ câu hỏi chắt lọc nhất với những dạng bài từ mức độ dễ đến khó, có khả năng cao xuất hiện trong đề thi\n• Tăng cường phản xạ đề, thu nạp nhiều phương pháp giải tắt, nhẩm nhanh, đoán ý giúp nhân 3 tốc độ làm đề\n• Bỏ túi nhiều mẹo, tips tránh bẫy hay là kinh nghiệm có 1-0-2 từ các anh, chị thủ khoa, á khoa đi trước\n• Và đặc biệt không thể thiếu những lời khuyên hữu ích để vào phòng thi có tâm lý thoải mái nhất\nĐây cũng là bộ sách đặc biệt có phân chia các cấp độ kiến thức phù hợp, giúp sĩ tử RÚT NGẮN thời gian ôn thi của mình và vẫn hiệu quả cao. Kết quả là khi làm tới những bộ đề chuẩn cấu trúc trong sách, bạn sẽ hài lòng vì điểm số tăng lên đáng kể.\nTrong quá trình biên soạn cuốn sách chắc chắn không tránh khỏi thiếu sót, mong bạn thông cảm và chia sẻ, đóng góp những thắc mắc để cuốn sách được hoàn thiện hơn trong những lần tái bản sau.\n\n*Chúc các bạn thành công!*\n\n<!-- PAGE 6 -->\nTrang này hiện tại là một trang trắng (không chứa nội dung văn bản). Vui lòng cung cấp hình ảnh trang đề thi có chứa nội dung để tôi thực hiện OCR theo yêu cầu của bạn.\n\n<!-- PAGE 7 -->\nLÝ THUYẾT\n\nPHẦN I: CÁC CHUYÊN ĐỀ NGỮ PHÁP\n\nTrang 7\n\n<!-- PAGE 8 -->\nCHUYÊN ĐỀ 1: CẤU TRÚC CÂU VÀ TỪ LOẠI",
+      "options": [],
+      "answer": "D",
+      "explain_vi": "",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "offline_regex",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "b11fa85448e4eb12"
+    },
+    {
+      "id": "OCR_TS07_L1_1925",
+      "topic": "07",
+      "level": 1,
+      "prompt": "Từ loại",
+      "options": [],
+      "answer": "C",
+      "explain_vi": "",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "offline_regex",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "28b287bfd35d19b0"
+    },
+    {
+      "id": "OCR_TS07_L1_1926",
+      "topic": "07",
+      "level": 1,
+      "prompt": "1. Vị trí của các từ loại\n\n| Từ loại | Vị trí | Ví dụ |\n| :--- | :--- | :--- |\n| **Danh từ** | Sau mạo từ, tính từ và các từ chỉ định | a beautiful **girl**, my **book**, this **boy** |\n| | Làm chủ ngữ, thường đứng đầu câu | **Hanoi** is the capital of **Vietnam**. |\n| | Làm tân ngữ, đứng sau động từ | I like **music**. |\n| | Sau các từ chỉ lượng: many, much, some, any, a few, a little,... | some **pencils**, a few **students** |\n| **Động từ** | Đứng ngay sau chủ ngữ | I **like** music. |\n| | Đứng sau trạng từ | I usually **get up** at 7 o'clock. |\n| | Đứng sau động từ tobe trong câu bị động | It was **built** 5 years ago. |\n| **Tính từ** | Đứng giữa mạo từ và danh từ | a **famous** singer |\n| | Sau động từ tobe và động từ nối (Linking Verb) | He is/looks **tired**. |\n| | Trong cấu trúc câu so sánh, cảm thán | What an **interesting** movie! It was such a **fantastic** game! |\n| | Trong cấu trúc too + adj + to V và adj + enough | The weather is too **cold** to go out. He is **old** enough to drink beer. |\n| | Trong cấu trúc so/ such... that | It was so **noisy** that we couldn't focus on the movie. |\n| **Trạng từ** | Đứng trước động từ để bổ nghĩa cho động từ | I **often** listen to music at night. |\n| | Đứng đầu câu hoặc cuối câu để bổ nghĩa cho cả câu | **Unfortunately**, I was late for the meeting. |\n\nTrang 9\n\n<!-- PAGE 10 -->\n| | Đứng giữa trợ động từ và động từ | I have <u>already</u> read that book. |\n|---|---|---|\n| | Đứng giữa động từ tobe và tính từ | She is <u>very</u> nice. |",
+      "options": [],
+      "answer": "C",
+      "explain_vi": "",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "offline_regex",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "d29a6f8e99895d0b"
+    },
+    {
+      "id": "OCR_TS07_L1_1928",
+      "topic": "07",
+      "level": 1,
+      "prompt": "3. Hậu tố\na. Hậu tố của danh từ\n\n| Công thức | Ví dụ |\n| :--- | :--- |\n| Verb + er/or/ant | teacher, manager, worker, actor, director, visitor, assistant, attendant, applicant,... |\n| Verb + ion | action, invention, discussion, construction, suggestion,... |\n| Verb + ment/al | development, appointment, refusal, arrival, approval, entertainment,... |\n| Verb + ing | teaching, building, training,... |\n| Verb + ee | employee, interviewee, trainee,... |\n| Verb + ure | failure, closure, exposure,... |\n| Adj + ness | kindness, sadness, happiness, darkness,... |\n| Adj + (i)ty | safety, loyalty, honesty, cruelty, purity, majority,... |\n| Adj + dom | freedom, wisdom, boredom,... |\n| Adj + th | warmth, truth, width,... |\n| Noun + ist/ian | guitarist, musician, artist, novelist, physician, magician,... |\n| Noun + ism | capitalism, heroism, patriotism,... |\n| Noun + ship | friendship, relationship, championship, leadership,... |\n| Noun + hood | motherhood, childhood, neighborhood,... |\n| -graphy | biography, photography, geography,... |\n| -logy | biology, zoology, psychology, geology,... |\n| -y/ -ry/ -cy | academy, apology, bravery, century, machinery, accuracy, efficiency, bankruptcy,... |\n| -age | marriage, damage, baggage, carriage,... |\n| -ance/ -ence | importance, dependence, appearance, significance, confidence,... |\n\nb. Hậu tố của động từ\n\n| Công thức | Ví dụ |\n| :--- | :--- |\n| Adj + en | sharpen, tighten, shorten, loosen,... |\n| Noun/ Adj + ize/ ise | industrialize, modernize, socialize, memorize, economize, idolize,... |\n| -ate | vaccinate, evacuate, humiliate, congratulate, celebrate,... |\n\nTrang 11\n\n<!-- PAGE 12 -->\n| -fy | satisfy, modify, horrify, justify, verify,... |\n\nc. Hậu tố của tính từ\n\n| Công thức | Ví dụ |\n| :--- | :--- |\n| -ful/ -less | careful, hopeful, helpful, careless, useless, harmless, homeless, peaceful, successful,... |\n| -ly | manly, friendly, cowardly, chilly,... |\n| -like/ -ish | childlike, childish, selfish, boyish, manlike,... |\n| -ous/ -ious | dangerous, mountainous, religious, poisonous, curious, suspicious,... |\n| -y | healthy, rainy, snowy, windy, dirty,... |\n| -ic/ -al/ -ical | alcoholic, artistic, academic, natural, national, cultural, historical, comical,... |\n| -able/ -ible | respectable, knowledgeable, reasonable, resistible, responsible,... |\n| -ive | informative, attentive, responsive, explosive, massive,... |\n| -ed/ -ing | interesting, excited, fascinating, delighted,... |\n| Noun + Adj | homesick, lovesick, seasick, worldwide, nationwide,... |\n| Noun + P2 | home-made, sunburned, hand-made,... |\n| Noun + present participle | heartbreaking, housekeeping, breathtaking,... |\n| Adv + present participle | hard-working, well-being, everlasting,... |\n| Adv + Vp2 | well-known, newly-launched, well-prepared,... |\n| Noun/ Adj + Noun-ed | kind-hearted, left-handed, heart-shaped, lion-hearted,... |\n\nd. Hậu tố của trạng từ\n\n| Công thức | Ví dụ |\n| :--- | :--- |\n| -ly | faithfully, happily, hardly, normally, actively,... |\n| -wise | clockwise, otherwise, likewise,... |\n| -ward | backward, homeward, eastward,... |\n\nTrang 12\n\n<!-- PAGE 13 -->\nLÝ THUYẾT\n\nBÀI TẬP TỰ LUYỆN\n\nTừ loại\nhttps://onluyen.app.link/tu-loai\n\nTrang 13\n\n<!-- PAGE 14 -->\nCHUYÊN ĐỀ 2: CÁC THÌ TRONG TIẾNG ANH",
+      "options": [],
+      "answer": "C",
+      "explain_vi": "",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "offline_regex",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "eca014313093536c"
+    },
+    {
+      "id": "OCR_TS07_L2_2283",
+      "topic": "07",
+      "level": 2,
+      "prompt": "Traveling to different countries allows us to see many <u>different</u> things.",
+      "options": [
+        "differ",
+        "difference",
+        "differently",
+        "different"
+      ],
+      "answer": "D",
+      "explain_vi": "Cần một tính từ để bổ nghĩa cho danh từ 'things'. 'different' là tính từ, 'differ' là động từ, 'difference' là danh từ, 'differently' là trạng từ.",
+      "formula": "Adjective + Noun (different + things).",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "0949e7fe21537d6f"
+    },
+    {
+      "id": "OCR_TS07_L1_3099",
+      "topic": "07",
+      "level": 1,
+      "prompt": "Cấu trúc: make mistakes: mắc lỗi. → afraid of making mistakes",
+      "options": [],
+      "answer": "making",
+      "explain_vi": "The gerund form ‘making’ follows the preposition ‘of’ in the phrase ‘afraid of making mistakes.’",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "source_citation": "Sở GD&ĐT Hà Tĩnh (2026–2027 · Mã 02 · Câu 13)",
+      "accepted_answers": [
+        "making"
+      ],
+      "q_hash": "cbc8b823875de61d"
+    },
+    {
+      "id": "OCR_TS07_L1_3179",
+      "topic": "07",
+      "level": 1,
+      "prompt": "Foreign visitors were deeply impressed by the <u>______</u> of the Vietnamese people.",
+      "options": [
+        "unfriendly",
+        "friendliness",
+        "friend",
+        "friendly"
+      ],
+      "answer": "B",
+      "explain_vi": "Sau mạo từ 'the' và trước giới từ 'of', cần một danh từ. 'Friendliness' (sự thân thiện) là danh từ. 'Unfriendly' và 'friendly' là tính từ, 'friend' là danh từ chỉ người nhưng không phù hợp ngữ cảnh (ấn tượng bởi sự thân thiện, không phải bởi người bạn).",
+      "formula": "Word Class: The + Noun + of",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "source_citation": "Sở GD&ĐT Nghệ An (2026–2027 · Mã 0122 · Câu 7)",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "825f8d527a912fa4"
     }
   ]
 }

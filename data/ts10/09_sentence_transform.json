@@ -180,6 +180,2939 @@
         "All the students in my class were invited by my brother to the wedding party."
       ],
       "q_hash": "c0198d5fe61e37a4"
+    },
+    {
+      "id": "OCR_TS09_L1_0032",
+      "topic": "09",
+      "level": 1,
+      "prompt": "The weather was bad, so we could not go to the stadium.",
+      "options": [],
+      "answer": "Because the weather was bad, we could not go to the stadium.",
+      "explain_vi": "Dùng ‘because’ để nối nguyên nhân, đưa mệnh đề nguyên nhân (The weather was bad) trước, sau là mệnh đề kết quả.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "source_citation": "Sở GD&ĐT An Giang (2022–2023 · Mã 001 · Câu 29)",
+      "accepted_answers": [
+        "Because the weather was bad, we could not go to the stadium."
+      ],
+      "q_hash": "e2eaa618d8341646"
+    },
+    {
+      "id": "OCR_TS09_L1_0033",
+      "topic": "09",
+      "level": 1,
+      "prompt": "He will pass the entrance exam. His parents will give him a new cell phone.",
+      "options": [],
+      "answer": "If he passes the entrance exam, his parents will give him a new cell phone.",
+      "explain_vi": "Dùng ‘if’ để tạo câu điều kiện loại 1: nếu (if) + hiện tại đơn, thì (will) + động từ.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "source_citation": "Sở GD&ĐT An Giang (2022–2023 · Mã 001 · Câu 30)",
+      "accepted_answers": [
+        "If he passes the entrance exam, his parents will give him a new cell phone."
+      ],
+      "q_hash": "313b11aed86fbedc"
+    },
+    {
+      "id": "OCR_TS09_L1_0034",
+      "topic": "09",
+      "level": 1,
+      "prompt": "It is six months since I last saw my younger sister.",
+      "options": [],
+      "answer": "I haven’t seen my younger sister for six months.",
+      "explain_vi": "‘I haven’t + past participle’ diễn tả thời gian đã trôi qua kể từ lần cuối cùng.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "source_citation": "Sở GD&ĐT An Giang (2022–2023 · Mã 001 · Câu 31)",
+      "accepted_answers": [
+        "I haven’t seen my younger sister for six months."
+      ],
+      "q_hash": "074d7390275ad6dd"
+    },
+    {
+      "id": "OCR_TS09_L1_0035",
+      "topic": "09",
+      "level": 1,
+      "prompt": "My brother invited all the students in my class to the wedding party.",
+      "options": [],
+      "answer": "All the students in my class were invited by my brother to the wedding party.",
+      "explain_vi": "Di chuyển cụm ‘All the students in my class’ lên đầu câu và dùng câu bị động.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "source_citation": "Sở GD&ĐT An Giang (2022–2023 · Mã 001 · Câu 32)",
+      "accepted_answers": [
+        "All the students in my class were invited by my brother to the wedding party."
+      ],
+      "q_hash": "1de2f99fe1863086"
+    },
+    {
+      "id": "OCR_TS09_L1_0036",
+      "topic": "09",
+      "level": 1,
+      "prompt": "The teacher is presenting a report to the committee. He is my uncle.",
+      "options": [],
+      "answer": "The teacher, who is my uncle, is presenting a report to the committee.",
+      "explain_vi": "Dùng mệnh đề quan hệ ‘who is my uncle’ để nối hai câu, đặt sau danh từ ‘teacher’.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "source_citation": "Sở GD&ĐT An Giang (2022–2023 · Mã 001 · Câu 33)",
+      "accepted_answers": [
+        "The teacher, who is my uncle, is presenting a report to the committee."
+      ],
+      "q_hash": "b7a4ac36c717f498"
+    },
+    {
+      "id": "OCR_TS09_L1_0037",
+      "topic": "09",
+      "level": 1,
+      "prompt": "It rained very hard. Many people came to the stadium.",
+      "options": [],
+      "answer": "Although it rained very hard, many people came to the stadium.",
+      "explain_vi": "‘Although’ giới thiệu mệnh đề nhượng bộ, đặt trước mệnh đề chính.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "source_citation": "Sở GD&ĐT An Giang (2022–2023 · Mã 001 · Câu 34)",
+      "accepted_answers": [
+        "Although it rained very hard, many people came to the stadium."
+      ],
+      "q_hash": "867a9c1c36567001"
+    },
+    {
+      "id": "OCR_TS09_L2_0336",
+      "topic": "09",
+      "level": 2,
+      "prompt": "It isn't necessary for you to bring a dictionary to the exam.",
+      "options": [],
+      "answer": "You don't have to bring a dictionary to the exam.",
+      "explain_vi": "Câu phủ định “It isn’t necessary …” có thể chuyển thành câu khẳng định với “don’t have to”.",
+      "formula": "It isn’t necessary … → You don’t have to …",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "You don't have to bring a dictionary to the exam."
+      ],
+      "q_hash": "4102b2e3ff4903ef"
+    },
+    {
+      "id": "OCR_TS09_L2_0440",
+      "topic": "09",
+      "level": 2,
+      "prompt": "She plays the piano better than anyone I have known.",
+      "options": [
+        "She was the best piano player I have known.",
+        "She is the best piano player I have known.",
+        "She plays the piano as well as anyone I have known.",
+        "Anyone I have known plays the piano better than her."
+      ],
+      "answer": "B",
+      "explain_vi": "Câu so sánh “better than anyone I have known” tương đương với “the best … I have known”. Vì đang nói hiện tại, dùng “is”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "d0c6c426c7084ff2"
+    },
+    {
+      "id": "OCR_TS09_L2_0449",
+      "topic": "09",
+      "level": 2,
+      "prompt": "She feels more stressed when she works harder.",
+      "options": [
+        "Though she feels more stressed, she works harder.",
+        "She works harder in spite of her stress.",
+        "The more stressed she feels, the harder she works.",
+        "The harder she works, the more stressed she feels."
+      ],
+      "answer": "D",
+      "explain_vi": "Câu D phản ánh đúng mối quan hệ nguyên nhân‑kết quả: làm việc nhiều hơn → cảm thấy căng thẳng hơn.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "1b1b4ae3902b7169"
+    },
+    {
+      "id": "OCR_TS09_L2_0450",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Public transport is more popular in big cities than in small towns.",
+      "options": [
+        "People in small towns use public transport more often than in big cities.",
+        "Public transport is less commonly used in big cities than in small towns.",
+        "People in small towns prefer public transport more than those in big cities.",
+        "In big cities, people use public transport more often than in small towns."
+      ],
+      "answer": "D",
+      "explain_vi": "Câu D diễn đạt đúng so sánh mức độ sử dụng phương tiện công cộng giữa hai loại đô thị.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "ac53c567076b1f63"
+    },
+    {
+      "id": "OCR_TS09_L2_0451",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Students who don't organise their ideas before writing complete their essays more slowly than those who start with a plan.",
+      "options": [
+        "Students who organise their ideas before writing complete their essays more quickly than those who start without a plan.",
+        "Students who start without a plan complete their essays quicker than those who organise their ideas first.",
+        "Students who organise their ideas before writing complete their essays more quicker than those who start without a plan.",
+        "Students who organise their ideas before writing complete their essays more slower than those who start without a plan."
+      ],
+      "answer": "A",
+      "explain_vi": "Câu A là cách diễn đạt đúng, đảo ngược mệnh đề so sánh mà vẫn giữ nghĩa.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "da7a18d10c38663c"
+    },
+    {
+      "id": "OCR_TS09_L2_0452",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Students spend a lot of time on practising English. They become fluent speakers.",
+      "options": [
+        "The less time students spend on practising English, the more fluent they become.",
+        "The most time students spend on practising English, the more fluently they become.",
+        "The more time students spend on practising English, the more fluent they become.",
+        "The much time students spend to practise English, the most fluent they become."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu C dùng cấu trúc \"The more …, the more …\" đúng với nguyên tắc so sánh.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "e98eb4fddce284e2"
+    },
+    {
+      "id": "OCR_TS09_L2_0453",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Ben is the tallest member in his football team.",
+      "options": [
+        "No one in Ben's football team is as tall as him.",
+        "All members in Ben's football team are taller than him.",
+        "Some members in Ben's football team are taller than him.",
+        "Ben is not as tall as some members in Ben's football team."
+      ],
+      "answer": "A",
+      "explain_vi": "Câu A là cách diễn đạt đúng của \"the tallest\" bằng câu phủ định so sánh.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "8cdb463733906d96"
+    },
+    {
+      "id": "OCR_TS09_L2_0454",
+      "topic": "09",
+      "level": 2,
+      "prompt": "A supermarket is more convenient than a shopping centre.",
+      "options": [
+        "A supermarket is not as convenient as a shopping centre.",
+        "A supermarket is as inconvenient as a shopping centre.",
+        "A shopping centre is more convenient than a supermarket.",
+        "A shopping centre is not as convenient as a supermarket."
+      ],
+      "answer": "D",
+      "explain_vi": "Câu D giữ nguyên nghĩa gốc: trung tâm mua sắm không tiện lợi bằng siêu thị.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "5f001f41d3ff82fa"
+    },
+    {
+      "id": "OCR_TS09_L2_0532",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The local government is going to restore the heritage site.",
+      "options": [
+        "The heritage site is being restored by the local government.",
+        "The heritage site will restore by the local government.",
+        "The local government will restore the heritage site.",
+        "The heritage site is going to be restored by the local government."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu gốc dùng *is going to* để diễn tả hành động sắp xảy ra. Câu đúng chuyển thành *will* + động từ nguyên thể: *will restore*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "c9c6290ea2111d64"
+    },
+    {
+      "id": "OCR_TS09_L2_0533",
+      "topic": "09",
+      "level": 2,
+      "prompt": "It is compulsory for visitors to register before entering the natural reserve.",
+      "options": [
+        "Visitors must be registered before entering the natural reserve.",
+        "Visitors must register before entering the natural reserve.",
+        "Visitors are compulsory registered.",
+        "Visitors should register before the natural reserve."
+      ],
+      "answer": "B",
+      "explain_vi": "Câu gốc dùng *is compulsory for* → *must* + động từ nguyên thể. Do đó câu đúng là *Visitors must register*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "c58a34386701a37b"
+    },
+    {
+      "id": "OCR_TS09_L2_0534",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The dentist checked her teeth yesterday.",
+      "options": [
+        "She had her teeth checked by the dentist yesterday.",
+        "She checked her teeth by the dentist yesterday.",
+        "She had the dentist checked her teeth yesterday.",
+        "She got her teeth to check by the dentist yesterday."
+      ],
+      "answer": "A",
+      "explain_vi": "Để chuyển câu thành dạng bị động với *have + V3*, ta dùng *had her teeth checked by the dentist*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "3a6caf32cadcb81a"
+    },
+    {
+      "id": "OCR_TS09_L2_0535",
+      "topic": "09",
+      "level": 2,
+      "prompt": "They decorated the tree with colorful Christmas balls.",
+      "options": [
+        "They had decorated colorful Christmas balls and the tree.",
+        "Colorful Christmas balls had been decorated under the tree.",
+        "The tree had been decorated with colorful Christmas balls.",
+        "The tree was decorated with colorful Christmas balls."
+      ],
+      "answer": "D",
+      "explain_vi": "Câu gốc là khẳng định; dạng bị động phù hợp là *The tree was decorated with colorful Christmas balls*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "1e6443bc187e4960"
+    },
+    {
+      "id": "OCR_TS09_L2_0536",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The parents let their children stay up late on weekends.",
+      "options": [
+        "The children were let to stay up late on weekends.",
+        "The children were allowed to stay up late on weekends.",
+        "The children let their parents allow staying up late.",
+        "The children are made to stay up late on weekends."
+      ],
+      "answer": "B",
+      "explain_vi": "Câu gốc dùng *let* → dạng bị động là *were allowed to*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "fa7847173962c558"
+    },
+    {
+      "id": "OCR_TS09_L2_0537",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Someone has already submitted the project report.",
+      "options": [
+        "The project report was already submitted.",
+        "The project report has already been submitted.",
+        "The project report is already submitted.",
+        "The project report has been submitted by someone yesterday."
+      ],
+      "answer": "B",
+      "explain_vi": "Dạng bị động của *has submitted* là *has been submitted*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "45f75f6ab5a4b558"
+    },
+    {
+      "id": "OCR_TS09_L2_0538",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Organisers will announce the results of the English competition tomorrow.",
+      "options": [
+        "The results of the English competition will be announced tomorrow.",
+        "The English competition's results announced tomorrow.",
+        "The results have been announced by the organisers.",
+        "The English competition will announce results tomorrow."
+      ],
+      "answer": "A",
+      "explain_vi": "Dạng bị động của *will announce* là *will be announced*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "3426f0b9716f6f30"
+    },
+    {
+      "id": "OCR_TS09_L2_0539",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The supervisor made the interns rewrite their reports.",
+      "options": [
+        "The interns were made to rewrite their reports.",
+        "The interns made to rewrite their reports.",
+        "The reports were made to be rewritten by interns.",
+        "The interns were made rewriting their reports."
+      ],
+      "answer": "A",
+      "explain_vi": "Câu gốc dùng *made* → dạng bị động là *were made to*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "710c7a297a242108"
+    },
+    {
+      "id": "OCR_TS09_L2_0550",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Scientists measure air quality in the city every week.",
+      "options": [],
+      "answer": "Air quality in the city is measured every week.",
+      "explain_vi": "Sử dụng passive voice để diễn tả cùng ý nghĩa: *is measured*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "Air quality in the city is measured every week."
+      ],
+      "q_hash": "c6b5c408a936a27b"
+    },
+    {
+      "id": "OCR_TS09_L2_0551",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Local artists painted a beautiful mural on the community centre wall last year.",
+      "options": [],
+      "answer": "A beautiful mural was painted on the community centre wall last year by local artists.",
+      "explain_vi": "Chuyển sang passive: *was painted* và thêm *by local artists*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A beautiful mural was painted on the community centre wall last year by local artists."
+      ],
+      "q_hash": "07b6e63a65b584ef"
+    },
+    {
+      "id": "OCR_TS09_L2_0552",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The school has just introduced a new English club for Grade 9 students.",
+      "options": [],
+      "answer": "A new English club has just been introduced for Grade 9 students.",
+      "explain_vi": "Passive: *has just been introduced* giữ nguyên ý nghĩa.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A new English club has just been introduced for Grade 9 students."
+      ],
+      "q_hash": "b7d139f925a3d04d"
+    },
+    {
+      "id": "OCR_TS09_L2_0553",
+      "topic": "09",
+      "level": 2,
+      "prompt": "They will screen the documentary about natural wonders next Saturday.",
+      "options": [],
+      "answer": "The documentary about natural wonders will be screened next Saturday.",
+      "explain_vi": "Passive: *will be screened* chuyển động hành động.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The documentary about natural wonders will be screened next Saturday."
+      ],
+      "q_hash": "d5dcf79fa7a00b7c"
+    },
+    {
+      "id": "OCR_TS09_L2_0554",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The city council is going to install more recycling bins in the park.",
+      "options": [],
+      "answer": "More recycling bins are going to be installed in the park by the city council.",
+      "explain_vi": "Passive: *are going to be installed* giữ nguyên ý nghĩa.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "More recycling bins are going to be installed in the park by the city council."
+      ],
+      "q_hash": "f30b77119426f7dd"
+    },
+    {
+      "id": "OCR_TS09_L2_0555",
+      "topic": "09",
+      "level": 2,
+      "prompt": "People say that this cave is the deepest in Southeast Asia.",
+      "options": [],
+      "answer": "This cave is said to be the deepest in Southeast Asia.",
+      "explain_vi": "Passive: *is said to be* chuyển câu thành dạng passive.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "This cave is said to be the deepest in Southeast Asia."
+      ],
+      "q_hash": "44aedc29c308782d"
+    },
+    {
+      "id": "OCR_TS09_L2_0564",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The old walls of the heritage building require restoration work. → The old walls of the heritage building ______________________________________________",
+      "options": [],
+      "answer": "require restoration work",
+      "explain_vi": "Câu không thay đổi; yêu cầu điền lại phần còn lại của câu gốc.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "require restoration work"
+      ],
+      "q_hash": "4da2ede277955829"
+    },
+    {
+      "id": "OCR_TS09_L2_0565",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Students must submit all assignments by Friday. → All assignments ________________________________________________________________",
+      "options": [],
+      "answer": "must be submitted by Friday",
+      "explain_vi": "Chuyển câu chủ động sang bị động, giữ nguyên nghĩa và thời gian.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "must be submitted by Friday"
+      ],
+      "q_hash": "110391555a0e669f"
+    },
+    {
+      "id": "OCR_TS09_L2_0566",
+      "topic": "09",
+      "level": 2,
+      "prompt": "You can access the school's electronic library from home. → The school's electronic library __________________________________________________",
+      "options": [],
+      "answer": "can be accessed from home",
+      "explain_vi": "Đổi câu chủ động sang bị động, giữ nguyên modal “can”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "can be accessed from home"
+      ],
+      "q_hash": "1346e9a03f032e2a"
+    },
+    {
+      "id": "OCR_TS09_L2_0567",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Workers are currently demolishing the old factory near the city centre. → The old factory near the city centre _______________________________________________",
+      "options": [],
+      "answer": "is currently being demolished",
+      "explain_vi": "Câu hiện tại tiếp diễn chủ động → hiện tại tiếp diễn bị động.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "is currently being demolished"
+      ],
+      "q_hash": "43dd7063cf581e1f"
+    },
+    {
+      "id": "OCR_TS09_L2_0568",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Lan said, \"I am collecting old books for our local community because many children need them.\" → Lan said ____________________________________________________________________ .",
+      "options": [],
+      "answer": "that she was collecting old books for their local community because many children needed them",
+      "explain_vi": "Chuyển lời nói trực tiếp sang gián tiếp, thay đổi thời gian và đại từ.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "that she was collecting old books for their local community because many children needed them"
+      ],
+      "q_hash": "7aa82c909d8d6615"
+    },
+    {
+      "id": "OCR_TS09_L2_0569",
+      "topic": "09",
+      "level": 2,
+      "prompt": "\"My father walks to work every morning although he owns a car,\" Nam said. → Nam said ___________________________________________________________________.",
+      "options": [],
+      "answer": "that his father walked to work every morning although he owned a car",
+      "explain_vi": "Thay đổi thời gian của động từ hiện tại đơn sang quá khứ đơn trong câu gián tiếp.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "that his father walked to work every morning although he owned a car"
+      ],
+      "q_hash": "669970f512cae007"
+    },
+    {
+      "id": "OCR_TS09_L2_0570",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Mai said, \"We have planted more trees around our school this month.\" → Mai said ____________________________________________________________________ .",
+      "options": [],
+      "answer": "that they had planted more trees around their school that month",
+      "explain_vi": "Thì hiện tại hoàn thành trong lời nói trực tiếp → quá khứ hoàn thành trong lời nói gián tiếp.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "that they had planted more trees around their school that month"
+      ],
+      "q_hash": "da819058a872d086"
+    },
+    {
+      "id": "OCR_TS09_L2_0571",
+      "topic": "09",
+      "level": 2,
+      "prompt": "\"My brother was repairing his bicycle while I was doing my homework,\" Hoa said. → Hoa said ____________________________________________________________________ .",
+      "options": [],
+      "answer": "that her brother had been repairing his bicycle while she was doing her homework",
+      "explain_vi": "Hai câu quá khứ tiếp diễn chuyển sang quá khứ hoàn thành tiếp diễn và giữ nguyên thời gian tương quan.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "that her brother had been repairing his bicycle while she was doing her homework"
+      ],
+      "q_hash": "49eb0191cf7578e1"
+    },
+    {
+      "id": "OCR_TS09_L2_0572",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The guide said, \"We are going to visit the old village after we have lunch.\"",
+      "options": [],
+      "answer": "that they were going to visit the old village after they had lunch",
+      "explain_vi": "Động từ hiện tại \"are going to\" chuyển sang quá khứ \"were going to\"; \"have lunch\" chuyển thành \"had lunch\".",
+      "formula": "reported speech: backshift (present → past, present perfect → past perfect)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "that they were going to visit the old village after they had lunch",
+        "that they would visit the old village after they had lunch"
+      ],
+      "q_hash": "ee10cff43248dda2"
+    },
+    {
+      "id": "OCR_TS09_L2_0573",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Phong said, \"My classmates will join the clean-up campaign next Saturday.\"",
+      "options": [],
+      "answer": "that his classmates would join the clean‑up campaign the following Saturday",
+      "explain_vi": "Trong câu gián tiếp, will chuyển sang would và cụm thời gian \"next Saturday\" chuyển thành \"the following Saturday\".",
+      "formula": "will → would; next Saturday → the following Saturday",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "that his classmates would join the clean‑up campaign the following Saturday",
+        "that his classmates would join the clean‑up campaign next Saturday"
+      ],
+      "q_hash": "85284908b57a6147"
+    },
+    {
+      "id": "OCR_TS09_L2_0574",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The doctor said, \"You should drink more water because the weather is very hot.\"",
+      "options": [],
+      "answer": "the doctor advised them to drink more water because the weather was very hot",
+      "explain_vi": "Trong câu gián tiếp, should chuyển thành advised + to‑infinitive; thời hiện tại \"is\" chuyển sang quá khứ \"was\".",
+      "formula": "should → advised + to‑infinitive; present → past",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "the doctor advised them to drink more water because the weather was very hot",
+        "the doctor advised us to drink more water because the weather was very hot"
+      ],
+      "q_hash": "2457c44ffe7e3d78"
+    },
+    {
+      "id": "OCR_TS09_L2_0575",
+      "topic": "09",
+      "level": 2,
+      "prompt": "My mother said, \"Remember to turn off all the lights before you leave the house.\"",
+      "options": [],
+      "answer": "my mother reminded me to turn off all the lights before I left the house",
+      "explain_vi": "Remember trong câu trực tiếp chuyển thành reminded + object + to‑infinitive; leave → left.",
+      "formula": "remember → reminded + object + to‑infinitive; present → past",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "my mother reminded me to turn off all the lights before I left the house",
+        "my mother reminded us to turn off all the lights before we left the house"
+      ],
+      "q_hash": "fa2e5575d3b9d95b"
+    },
+    {
+      "id": "OCR_TS09_L2_0576",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The teacher said, \"Don’t use your phones while I am explaining the lesson.\"",
+      "options": [],
+      "answer": "the teacher warned students not to use their phones while he was explaining the lesson",
+      "explain_vi": "Câu phủ định trong lời nói trực tiếp chuyển thành warned + not to + V; \"am explaining\" chuyển sang \"was explaining\".",
+      "formula": "don’t + V → warned + not to + V; present progressive → past progressive",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "the teacher warned students not to use their phones while he was explaining the lesson"
+      ],
+      "q_hash": "6d131be7be1fe19c"
+    },
+    {
+      "id": "OCR_TS09_L2_0577",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Linh said, \"My project has already been checked by our science teacher.\"",
+      "options": [],
+      "answer": "Linh said that her project had already been checked by the science teacher",
+      "explain_vi": "Trong câu gián tiếp, thì hiện tại hoàn thành bị động chuyển sang quá khứ hoàn thành bị động.",
+      "formula": "present perfect passive → past perfect passive",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "Linh said that her project had already been checked by the science teacher"
+      ],
+      "q_hash": "63bfbd82104f8cd3"
+    },
+    {
+      "id": "OCR_TS09_L2_0578",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Minh said, \"My sister was invited to an English speaking contest last week.\"",
+      "options": [],
+      "answer": "Minh said that his sister had been invited to an English speaking contest the previous week",
+      "explain_vi": "Thì quá khứ đơn bị động chuyển sang quá khứ hoàn thành bị động; cụm thời gian \"last week\" chuyển thành \"the previous week\".",
+      "formula": "past simple passive → past perfect passive; last week → the previous week",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "Minh said that his sister had been invited to an English speaking contest the previous week"
+      ],
+      "q_hash": "e8a67b5c9b488c5d"
+    },
+    {
+      "id": "OCR_TS09_L2_0579",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The principal said, \"Our new library will be opened next month.\"",
+      "options": [],
+      "answer": "the principal announced that the new library would be opened the following month",
+      "explain_vi": "Trong câu gián tiếp, will (passive) chuyển sang would (passive); \"next month\" thường chuyển thành \"the following month\".",
+      "formula": "will be opened → would be opened; next month → the following month",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "the principal announced that the new library would be opened the following month",
+        "the principal announced that the new library would be opened next month"
+      ],
+      "q_hash": "a872ea63bd49c246"
+    },
+    {
+      "id": "OCR_TS09_L2_0588",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The teacher asked, \"Why are you using your phone during the lesson?\"",
+      "options": [],
+      "answer": "why you were using your phone during the lesson",
+      "explain_vi": "Direct question is converted to indirect by changing the tense to past and removing the question mark.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "why you were using your phone during the lesson"
+      ],
+      "q_hash": "06e4f0ec5f1c361c"
+    },
+    {
+      "id": "OCR_TS09_L2_0589",
+      "topic": "09",
+      "level": 2,
+      "prompt": "My friend asked me, \"Where have you put my English dictionary?\"",
+      "options": [],
+      "answer": "where I had put my English dictionary",
+      "explain_vi": "The question is reported in past tense, using *had put* to reflect the past perfect sense.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "where I had put my English dictionary"
+      ],
+      "q_hash": "e4f8987899953a60"
+    },
+    {
+      "id": "OCR_TS09_L2_0590",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The visitor asked, \"When will the traditional music show begin?\"",
+      "options": [],
+      "answer": "when the traditional music show would begin",
+      "explain_vi": "Future-in-the-past is expressed with *would* in indirect speech.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "when the traditional music show would begin"
+      ],
+      "q_hash": "cf6403bc5928ae2c"
+    },
+    {
+      "id": "OCR_TS09_L2_0591",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The doctor asked me, \"How often do you exercise?\"",
+      "options": [],
+      "answer": "how often I exercised",
+      "explain_vi": "The question is reported in past tense, using *exercised*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "how often I exercised"
+      ],
+      "q_hash": "c9850fcc2bba3d03"
+    },
+    {
+      "id": "OCR_TS09_L2_0592",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The reporter asked the scientist, \"What are you studying about climate change?\"",
+      "options": [],
+      "answer": "what the scientist was studying about climate change",
+      "explain_vi": "The question is reported in past tense, using *was studying*.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "what the scientist was studying about climate change"
+      ],
+      "q_hash": "47917d61f3b318a2"
+    },
+    {
+      "id": "OCR_TS09_L2_0593",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The librarian said to us, \"Please return these books before next Monday.\"",
+      "options": [],
+      "answer": "to return those books before next Monday",
+      "explain_vi": "The imperative is reported as a *to* infinitive clause.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "to return those books before next Monday"
+      ],
+      "q_hash": "7e62820362e8fab5"
+    },
+    {
+      "id": "OCR_TS09_L2_0594",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The teacher said, \"Let’s organise a charity fair for poor children.\"",
+      "options": [],
+      "answer": "organising a charity fair for poor children",
+      "explain_vi": "The suggestion is reported as a gerund phrase.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "organising a charity fair for poor children"
+      ],
+      "q_hash": "7c7d063845e6b682"
+    },
+    {
+      "id": "OCR_TS09_L2_0595",
+      "topic": "09",
+      "level": 2,
+      "prompt": "My cousin said, \"I will help you prepare for the English competition after dinner.\"",
+      "options": [],
+      "answer": "to help me prepare for the English competition after dinner",
+      "explain_vi": "The future intention is reported with a *to* infinitive clause.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "to help me prepare for the English competition after dinner"
+      ],
+      "q_hash": "4f8ed02136c8595a"
+    },
+    {
+      "id": "OCR_TS09_L2_0603",
+      "topic": "09",
+      "level": 2,
+      "prompt": "\"My science project has already been finished,\" Minh said.",
+      "options": [
+        "Minh said his science project was already finishing.",
+        "Minh said his science project had already been finished.",
+        "Minh said his science project already finished.",
+        "Minh said his science project has already been finished."
+      ],
+      "answer": "B",
+      "explain_vi": "Khi chuyển lời nói hiện tại hoàn thành sang câu gián tiếp, dùng quá khứ hoàn thành (had been + V3).",
+      "formula": "said + subject + had + been + past‑participle",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "8b2ba8ae2e998f2a"
+    },
+    {
+      "id": "OCR_TS09_L2_0604",
+      "topic": "09",
+      "level": 2,
+      "prompt": "\"I will send you the photos after I arrive home,\" Mai said to me.",
+      "options": [
+        "Mai warned me she would send the photos.",
+        "Mai promised that she will send me the photos after she arrived home.",
+        "Mai promised to send me the photos after she arrived home.",
+        "Mai suggested sending me the photos after she arrived home."
+      ],
+      "answer": "C",
+      "explain_vi": "Trong câu gián tiếp, “will” chuyển thành “would” hoặc giữ nguyên “promised to + V”. Ở đây đáp án C là đúng.",
+      "formula": "said + subject + promised + to + V‑infinitive + after + past‑simple",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "7f5534ec8e4731ed"
+    },
+    {
+      "id": "OCR_TS09_L2_0605",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The doctor said to me, \"You should exercise more regularly.\"",
+      "options": [
+        "The doctor advised me to exercise more regularly.",
+        "The doctor ordered me to exercise more regularly.",
+        "The doctor suggested me exercising more regularly.",
+        "The doctor reminded me exercise more regularly."
+      ],
+      "answer": "A",
+      "explain_vi": "“should” trong lời nói trực tiếp thường chuyển thành “advised … to …” trong câu gián tiếp.",
+      "formula": "said + subject + advised + object + to + V‑infinitive",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "2ba915e621ca581b"
+    },
+    {
+      "id": "OCR_TS09_L2_0606",
+      "topic": "09",
+      "level": 2,
+      "prompt": "My mother said, \"Remember to lock the door before you leave.\"",
+      "options": [
+        "My mother reminded me lock the door.",
+        "My mother reminded that I locked the door.",
+        "My mother reminded me locking the door before I left.",
+        "My mother reminded me to lock the door before I left."
+      ],
+      "answer": "D",
+      "explain_vi": "“Remember to …” → “reminded … to …” khi chuyển sang câu gián tiếp; thời gian giữ nguyên quá khứ đơn.",
+      "formula": "said + subject + reminded + object + to + V‑infinitive + before + past‑simple",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "3ed725af5196a2d4"
+    },
+    {
+      "id": "OCR_TS09_L2_0607",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The teacher said, \"Don’t talk while your classmates are giving presentations.\"",
+      "options": [
+        "The teacher reminded us don’t talk while our classmates were giving presentations.",
+        "The teacher warned us not to talk while our classmates were giving presentations.",
+        "The teacher advised us not talking while our classmates were giving presentations.",
+        "The teacher suggested us not to talk while our classmates were giving presentations."
+      ],
+      "answer": "B",
+      "explain_vi": "Lệnh cấm trong lời nói trực tiếp → “warned … not to …” trong câu gián tiếp.",
+      "formula": "said + subject + warned + object + not to + V‑infinitive + while + past‑continuous",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "1d54fcf40601577c"
+    },
+    {
+      "id": "OCR_TS09_L2_0608",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The teacher asked me, \"Are you taking part in the English Speaking Contest?\"",
+      "options": [
+        "The teacher asked if was I taking part in the English Speaking Contest.",
+        "The teacher asked me was I taking part in the English Speaking Contest.",
+        "The teacher asked me whether was I taking part in the English Speaking Contest.",
+        "The teacher asked me if I was taking part in the English Speaking Contest."
+      ],
+      "answer": "D",
+      "explain_vi": "Câu hỏi dạng Yes/No trong lời nói trực tiếp chuyển thành “asked … if/whether …” với trật tự chủ‑động‑bổ.",
+      "formula": "asked + object + if/whether + subject + past‑continuous",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "02e4622ff4839541"
+    },
+    {
+      "id": "OCR_TS09_L2_0609",
+      "topic": "09",
+      "level": 2,
+      "prompt": "My father asked me, \"Have you cleaned your room yet?\"",
+      "options": [
+        "My father asked whether I cleaned my room.",
+        "My father asked whether did I clean my room.",
+        "My father asked had I cleaned my room.",
+        "My father asked if I had cleaned my room."
+      ],
+      "answer": "D",
+      "explain_vi": "Câu hỏi hiện tại hoàn thành trong lời nói trực tiếp → “asked … if … had + V3” trong câu gián tiếp.",
+      "formula": "asked + object + if + subject + past‑perfect",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "e52a06d7a084ff33"
+    },
+    {
+      "id": "OCR_TS09_L2_0625",
+      "topic": "09",
+      "level": 2,
+      "prompt": "My cousin said, \"I won’t forget your birthday.\"",
+      "options": [
+        "My cousin suggested forgetting my birthday.",
+        "My cousin warned me about my birthday.",
+        "My cousin promised not to forget my birthday.",
+        "My cousin refused to forget my birthday."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu trực tiếp là lời hứa không quên, chuyển sang gián tiếp dùng “promised not to”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "c4a4269dbafe6bb9"
+    },
+    {
+      "id": "OCR_TS09_L2_0626",
+      "topic": "09",
+      "level": 2,
+      "prompt": "\"My parents will attend the school festival next Saturday,\" Linh said.",
+      "options": [
+        "Linh said that her parents attended the school festival the following Saturday.",
+        "Linh said that her parents would attend the school festival the following Saturday.",
+        "Linh said that her parents will attend the school festival the next Saturday.",
+        "Linh said that her parents would attended the school festival the following Saturday."
+      ],
+      "answer": "B",
+      "explain_vi": "Trong câu gián tiếp, “will” chuyển thành “would” và “next Saturday” thành “the following Saturday”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "b1b300292521b3f7"
+    },
+    {
+      "id": "OCR_TS09_L2_0627",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The volunteer said, \"Thank you for supporting our environmental campaign.\"",
+      "options": [
+        "The volunteer suggested supporting the environmental campaign.",
+        "The volunteer warned us about supporting the environmental campaign.",
+        "The volunteer thanked us for supporting their environmental campaign.",
+        "The volunteer advised us to support the environmental campaign."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu trực tiếp là lời cảm ơn, chuyển sang gián tiếp dùng “thanked us for”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "7206ede026e5cff9"
+    },
+    {
+      "id": "OCR_TS09_L1_1251",
+      "topic": "09",
+      "level": 1,
+      "prompt": "Many children in the neighborhood love visiting the local library. It organizes free reading sessions every weekend.",
+      "options": [],
+      "answer": "Many children in the neighborhood love visiting the local library because it organizes free reading sessions every weekend.",
+      "explain_vi": "Câu thứ hai giải thích nguyên nhân cho câu đầu, nên dùng \"because\" để nối chúng thành một câu.",
+      "formula": "Use \"because\" to join a cause clause after the main clause.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "Many children in the neighborhood love visiting the local library because it organizes free reading sessions every weekend."
+      ],
+      "q_hash": "6a066ceb8c56fe6d"
+    },
+    {
+      "id": "OCR_TS09_L2_1253",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The old community hall was too small for events. The residents decided to build a new one. (since)",
+      "options": [],
+      "answer": "Since the old community hall was too small for events, the residents decided to build a new one.",
+      "explain_vi": "‘Since’ diễn tả nguyên nhân, vì vậy đặt nó ở đầu câu phụ, rồi dùng dấu phẩy để nối với mệnh đề chính.",
+      "formula": "Sử dụng liên từ ‘since’ để nối mệnh đề nguyên nhân với mệnh đề kết quả.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "Since the old community hall was too small for events, the residents decided to build a new one."
+      ],
+      "q_hash": "6ead64e600afba9a"
+    },
+    {
+      "id": "OCR_TS09_L2_1254",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The neighborhood watch group meets only once a month. It has successfully reduced crime in the area. (although)",
+      "options": [],
+      "answer": "Although the neighborhood watch group meets only once a month, it has successfully reduced crime in the area.",
+      "explain_vi": "‘Although’ giới thiệu một thực tế trái ngược, đặt ở đầu mệnh đề phụ, sau đó là dấu phẩy và mệnh đề chính.",
+      "formula": "Dùng ‘although’ để nối mệnh đề nhượng bộ (điều trái ngược) với mệnh đề chính.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "Although the neighborhood watch group meets only once a month, it has successfully reduced crime in the area."
+      ],
+      "q_hash": "cfdeb31d30a52fa5"
+    },
+    {
+      "id": "OCR_TS09_L2_1255",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The rent in the city center is very high. Many young people still want to live there. (though)",
+      "options": [],
+      "answer": "Though the rent in the city center is very high, many young people still want to live there.",
+      "explain_vi": "‘Though’ tương tự ‘although’, dùng để đưa ra một thực tế trái ngược, sau đó là dấu phẩy và mệnh đề chính.",
+      "formula": "Dùng ‘though’ để biểu thị sự nhượng bộ, đặt trước mệnh đề phụ.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "Though the rent in the city center is very high, many young people still want to live there."
+      ],
+      "q_hash": "87acc9f3973ea4a3"
+    },
+    {
+      "id": "OCR_TS09_L2_1256",
+      "topic": "09",
+      "level": 2,
+      "prompt": "There was a serious traffic jam this morning. Lan managed to arrive at school on time. (despite)",
+      "options": [],
+      "answer": "Despite a serious traffic jam this morning, Lan managed to arrive at school on time.",
+      "explain_vi": "‘Despite’ không cần ‘to be’, chỉ cần danh từ hoặc V‑ing, sau đó là dấu phẩy và mệnh đề chính.",
+      "formula": "Dùng ‘despite’ + danh từ/động danh để chỉ sự trái ngược, đặt ở đầu câu phụ.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "Despite a serious traffic jam this morning, Lan managed to arrive at school on time."
+      ],
+      "q_hash": "09d61035604bf2a0"
+    },
+    {
+      "id": "OCR_TS09_L2_1257",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Nam has a busy study schedule. He always finds time to exercise every day. (in spite of)",
+      "options": [],
+      "answer": "In spite of his busy study schedule, Nam always finds time to exercise every day.",
+      "explain_vi": "Cấu trúc giống ‘despite’, đặt ở đầu câu phụ, sau đó là dấu phẩy và mệnh đề chính.",
+      "formula": "‘In spite of’ + danh từ/động danh để diễn tả sự trái ngược.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "In spite of his busy study schedule, Nam always finds time to exercise every day."
+      ],
+      "q_hash": "0ae459766c1c5778"
+    },
+    {
+      "id": "OCR_TS09_L2_1258",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Duy has a habit of eating too much fast food. He often feels tired and unhealthy. (because of)",
+      "options": [],
+      "answer": "Because of Duy's habit of eating too much fast food, he often feels tired and unhealthy.",
+      "explain_vi": "‘Because of’ luôn đi sau danh từ hoặc danh động từ, tạo mệnh đề phụ chỉ nguyên nhân, rồi là dấu phẩy và mệnh đề chính.",
+      "formula": "‘Because of’ + danh từ để chỉ nguyên nhân, đặt ở đầu câu phụ.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "Because of Duy's habit of eating too much fast food, he often feels tired and unhealthy."
+      ],
+      "q_hash": "cf221a9640cf6c02"
+    },
+    {
+      "id": "OCR_TS09_L2_1259",
+      "topic": "09",
+      "level": 2,
+      "prompt": "There was poor record-keeping in the past. Many historical details about the village were lost. (due to)",
+      "options": [],
+      "answer": "Many historical details about the village were lost due to poor record-keeping in the past.",
+      "explain_vi": "‘Due to’ dùng để giải thích nguyên nhân, thường đứng sau danh từ hoặc ở cuối câu, nhưng ở đây đặt sau mệnh đề chính để nhấn mạnh kết quả.",
+      "formula": "‘Due to’ + danh từ để chỉ nguyên nhân, thường đặt sau mệnh đề chính.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "Many historical details about the village were lost due to poor record-keeping in the past."
+      ],
+      "q_hash": "3f739f4cbff10c3a"
+    },
+    {
+      "id": "OCR_TS09_L2_1260",
+      "topic": "09",
+      "level": 2,
+      "prompt": "There was careful preparation before the trip. Our group experienced no problems during the journey. (owing to)",
+      "options": [],
+      "answer": "Owing to careful preparation before the trip, our group experienced no problems during the journey.",
+      "explain_vi": "‘Owing to’ tương đương ‘because of’, dùng để nêu nguyên nhân, thường đứng ở đầu câu phụ, sau đó là dấu phẩy và mệnh đề chính.",
+      "formula": "‘Owing to’ + danh từ để chỉ nguyên nhân, đặt ở đầu câu phụ.",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-120b",
+      "accepted_answers": [
+        "Owing to careful preparation before the trip, our group experienced no problems during the journey."
+      ],
+      "q_hash": "91911cb4396fea66"
+    },
+    {
+      "id": "OCR_TS09_L2_1261",
+      "topic": "09",
+      "level": 2,
+      "prompt": "I will always remember my first volunteer trip. It taught me how to work well with others. (because)",
+      "options": [],
+      "answer": "I will always remember my first volunteer trip because it taught me how to work well with others.",
+      "explain_vi": "Dùng liên từ 'because' (bởi vì) để nối hai mệnh đề chỉ nguyên nhân - kết quả.",
+      "formula": "S + V + because + S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "I will always remember my first volunteer trip because it taught me how to work well with others."
+      ],
+      "q_hash": "2e6713398516cfb7"
+    },
+    {
+      "id": "OCR_TS09_L2_1262",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Life in the countryside has become more modern. Fewer young people want to move to the city. (since)",
+      "options": [],
+      "answer": "Since life in the countryside has become more modern, fewer young people want to move to the city.",
+      "explain_vi": "Dùng liên từ 'since' (vì, từ khi) ở đầu câu để chỉ nguyên nhân.",
+      "formula": "Since + S + V, S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Since life in the countryside has become more modern, fewer young people want to move to the city."
+      ],
+      "q_hash": "95e4a7d5ef83b3c9"
+    },
+    {
+      "id": "OCR_TS09_L2_1263",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Many families now use modern kitchen appliances. They still enjoy cooking traditional dishes on special occasions. (although)",
+      "options": [],
+      "answer": "Although many families now use modern kitchen appliances, they still enjoy cooking traditional dishes on special occasions.",
+      "explain_vi": "Dùng liên từ 'although' (mặc dù) để nối hai mệnh đề đối lập nhau.",
+      "formula": "Although + S + V, S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Although many families now use modern kitchen appliances, they still enjoy cooking traditional dishes on special occasions.",
+        "Many families now use modern kitchen appliances, although they still enjoy cooking traditional dishes on special occasions."
+      ],
+      "q_hash": "f2f3958a8077cbca"
+    },
+    {
+      "id": "OCR_TS09_L2_1264",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The hike to the waterfall was extremely tiring. Everyone agreed it was worth the effort. (though)",
+      "options": [],
+      "answer": "Though the hike to the waterfall was extremely tiring, everyone agreed it was worth the effort.",
+      "explain_vi": "Dùng liên từ 'though' (mặc dù) để thể hiện sự tương phản giữa hai mệnh đề.",
+      "formula": "Though + S + V, S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Though the hike to the waterfall was extremely tiring, everyone agreed it was worth the effort.",
+        "The hike to the waterfall was extremely tiring, though everyone agreed it was worth the effort."
+      ],
+      "q_hash": "b0240c018f37513d"
+    },
+    {
+      "id": "OCR_TS09_L2_1265",
+      "topic": "09",
+      "level": 2,
+      "prompt": "There was a strong wind on the mountain. The climbers reached the summit safely. (despite)",
+      "options": [],
+      "answer": "Despite the strong wind on the mountain, the climbers reached the summit safely.",
+      "explain_vi": "Dùng 'Despite' + cụm danh từ để diễn tả sự nhượng bộ (mặc dù).",
+      "formula": "Despite + N/Noun Phrase, S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Despite the strong wind on the mountain, the climbers reached the summit safely.",
+        "Despite having a strong wind on the mountain, the climbers reached the summit safely."
+      ],
+      "q_hash": "a1c5ffd8e02e0513"
+    },
+    {
+      "id": "OCR_TS09_L2_1266",
+      "topic": "09",
+      "level": 2,
+      "prompt": "There was a long queue at the airport. The tourists remained patient and cheerful. (in spite of)",
+      "options": [],
+      "answer": "In spite of the long queue at the airport, the tourists remained patient and cheerful.",
+      "explain_vi": "Dùng 'In spite of' + cụm danh từ tương đương với 'Despite'.",
+      "formula": "In spite of + N/Noun Phrase, S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "In spite of the long queue at the airport, the tourists remained patient and cheerful."
+      ],
+      "q_hash": "802b64cd54cb4204"
+    },
+    {
+      "id": "OCR_TS09_L2_1267",
+      "topic": "09",
+      "level": 2,
+      "prompt": "There were bad weather conditions. Several flights to the island were delayed. (because of)",
+      "options": [],
+      "answer": "Because of the bad weather conditions, several flights to the island were delayed.",
+      "explain_vi": "Dùng 'Because of' + cụm danh từ để chỉ nguyên nhân.",
+      "formula": "Because of + N/Noun Phrase, S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Because of the bad weather conditions, several flights to the island were delayed."
+      ],
+      "q_hash": "4bbe302f297f3ff1"
+    },
+    {
+      "id": "OCR_TS09_L2_1268",
+      "topic": "09",
+      "level": 2,
+      "prompt": "English is widely used around the world. Many countries now teach it as a compulsory subject. (due to)",
+      "options": [],
+      "answer": "Due to the widespread use of English around the world, many countries now teach it as a compulsory subject.",
+      "explain_vi": "Chuyển mệnh đề nguyên nhân thành cụm danh từ đi sau 'Due to' (do, bởi vì).",
+      "formula": "Due to + N/Noun Phrase, S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Due to the widespread use of English around the world, many countries now teach it as a compulsory subject.",
+        "Due to English being widely used around the world, many countries now teach it as a compulsory subject."
+      ],
+      "q_hash": "0b932b4730febd73"
+    },
+    {
+      "id": "OCR_TS09_L2_1280",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Some historical buildings were lost because of poor preservation efforts in the past. (since)",
+      "options": [],
+      "answer": "Some historical buildings were lost since preservation efforts were poor in the past.",
+      "explain_vi": "Đổi cấu trúc chỉ nguyên nhân từ 'because of + N/Noun phrase' sang mệnh đề chỉ nguyên nhân dùng 'since + S + V'.",
+      "formula": "because of + Noun phrase = since + S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Some historical buildings were lost since preservation efforts were poor in the past.",
+        "Some historical buildings were lost since there were poor preservation efforts in the past."
+      ],
+      "q_hash": "157ddd7e43c3868b"
+    },
+    {
+      "id": "OCR_TS09_L2_1281",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The city's air quality has worsened because of the increasing number of vehicles. (because)",
+      "options": [],
+      "answer": "The city's air quality has worsened because the number of vehicles is increasing.",
+      "explain_vi": "Chuyển cụm danh từ 'the increasing number of vehicles' thành mệnh đề 'because the number of vehicles is increasing'.",
+      "formula": "because of + Noun phrase = because + S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "The city's air quality has worsened because the number of vehicles is increasing.",
+        "The city's air quality has worsened because of the increasing number of vehicles..."
+      ],
+      "q_hash": "c0f5077aeecd9937"
+    },
+    {
+      "id": "OCR_TS09_L2_1282",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The heatwave last summer was so severe that many crops were damaged. (such)",
+      "options": [],
+      "answer": "It was such a severe heatwave last summer that many crops were damaged.",
+      "explain_vi": "Biến đổi cấu trúc 'so... that' với tính từ và danh từ đếm được số ít sang cấu trúc 'such... that'.",
+      "formula": "S + V + so + adj + a/an + N + that... = It + be + such + (a/an) + adj + N + that...",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "It was such a severe heatwave last summer that many crops were damaged."
+      ],
+      "q_hash": "7e5728b0be30bbcc"
+    },
+    {
+      "id": "OCR_TS09_L2_1283",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Although the ancient temple is over five hundred years old, it remains in good condition. (despite)",
+      "options": [],
+      "answer": "Despite being over five hundred years old, the ancient temple remains in good condition.",
+      "explain_vi": "Chuyển mệnh đề nhượng bộ 'Although S + V' thành cụm danh từ hoặc danh động từ đi với 'Despite'.",
+      "formula": "Although + S + V = Despite/In spite of + N/Noun phrase/V-ing",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Despite being over five hundred years old, the ancient temple remains in good condition.",
+        "Despite the ancient temple's being over five hundred years old, it remains in good condition.",
+        "Despite the fact that the ancient temple is over five hundred years old, it remains in good condition."
+      ],
+      "q_hash": "4ac078789647827c"
+    },
+    {
+      "id": "OCR_TS09_L2_1284",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Although my grandmother didn't have much money in the past, she always shared food with her neighbours. (despite)",
+      "options": [],
+      "answer": "Despite not having much money in the past, my grandmother always shared food with her neighbours.",
+      "explain_vi": "Rút gọn mệnh đề chứa phủ định 'didn't have' thành 'not having' sau Despite.",
+      "formula": "Although + S + V (phủ định) = Despite + not + V-ing / Despite + N",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Despite not having much money in the past, my grandmother always shared food with her neighbours.",
+        "Despite the lack of money in the past, my grandmother always shared food with her neighbours."
+      ],
+      "q_hash": "9027f7553bfd3548"
+    },
+    {
+      "id": "OCR_TS09_L2_1285",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Despite the shortage of doctors in rural areas, healthcare services there are gradually improving. (although)",
+      "options": [],
+      "answer": "Although there is a shortage of doctors in rural areas, healthcare services there are gradually improving.",
+      "explain_vi": "Chuyển cụm danh từ chỉ sự nhượng bộ 'Despite the shortage...' thành mệnh đề đầy đủ 'Although there is a shortage...'.",
+      "formula": "Despite + Noun phrase = Although + S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Although there is a shortage of doctors in rural areas, healthcare services there are gradually improving.",
+        "Although there are shortages of doctors in rural areas, healthcare services there are gradually improving."
+      ],
+      "q_hash": "a17028a59adc82ad"
+    },
+    {
+      "id": "OCR_TS09_L2_1286",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The community project was delayed because the volunteers were very busy in exam season. (because of)",
+      "options": [],
+      "answer": "The community project was delayed because of the volunteers being very busy in exam season.",
+      "explain_vi": "Chuyển mệnh đề nguyên nhân 'because the volunteers were very busy' sang cụm danh từ/V-ing dùng 'because of'.",
+      "formula": "because + S + V = because of + Noun phrase / V-ing",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "The community project was delayed because of the volunteers being very busy in exam season.",
+        "The community project was delayed because of the busy volunteers in exam season."
+      ],
+      "q_hash": "2f815b46559fc4c4"
+    },
+    {
+      "id": "OCR_TS09_L2_1287",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Despite being endangered, some rare animal species are still hunted. (although)",
+      "options": [],
+      "answer": "Although some rare animal species are endangered, they are still hunted.",
+      "explain_vi": "Chuyển cụm phân từ 'Despite being endangered' về dạng mệnh đề đầy đủ 'Although some rare animal species are endangered'.",
+      "formula": "Despite + V-ing = Although + S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "gemini-3.5-flash-lite",
+      "accepted_answers": [
+        "Although some rare animal species are endangered, they are still hunted.",
+        "Although some rare animal species are still endangered, they are hunted."
+      ],
+      "q_hash": "f42f786d63098491"
+    },
+    {
+      "id": "OCR_TS09_L2_1338",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The woman is my teacher. She is wearing a blue dress.",
+      "options": [],
+      "answer": "The woman who is my teacher and who is wearing a blue dress.",
+      "explain_vi": "Hai câu được kết hợp bằng mệnh đề quan hệ ‘who is my teacher’ và ‘who is wearing a blue dress’, tạo thành một câu duy nhất.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The woman who is my teacher and who is wearing a blue dress."
+      ],
+      "q_hash": "11766b81ce4c56b1"
+    },
+    {
+      "id": "OCR_TS09_L2_1364",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The novel is set in the 1940s. It was written by a well-known author.",
+      "options": [],
+      "answer": "The novel, written by a well-known author, is set in the 1940s.",
+      "explain_vi": "Kết hợp hai câu bằng mệnh đề quan hệ \"written by a well-known author\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The novel, written by a well-known author, is set in the 1940s."
+      ],
+      "q_hash": "d1b7aea507e6f026"
+    },
+    {
+      "id": "OCR_TS09_L2_1365",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The coach praised the player. The player scored the winning goal.",
+      "options": [],
+      "answer": "The coach praised the player who scored the winning goal.",
+      "explain_vi": "Kết hợp hai câu bằng mệnh đề quan hệ \"who scored the winning goal\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The coach praised the player who scored the winning goal."
+      ],
+      "q_hash": "b521da7f0cc68d37"
+    },
+    {
+      "id": "OCR_TS09_L2_1366",
+      "topic": "09",
+      "level": 2,
+      "prompt": "That is the reason. I couldn't finish my homework for that reason.",
+      "options": [],
+      "answer": "That is the reason I couldn't finish my homework.",
+      "explain_vi": "Kết hợp hai câu bằng mệnh đề quan hệ \"I couldn't finish my homework\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "That is the reason I couldn't finish my homework."
+      ],
+      "q_hash": "b286e79b4fee7ee3"
+    },
+    {
+      "id": "OCR_TS09_L2_1367",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The bakery sells delicious bread. The bakery is at the corner of the street.",
+      "options": [],
+      "answer": "The bakery, which sells delicious bread, is at the corner of the street.",
+      "explain_vi": "Kết hợp hai câu bằng mệnh đề quan hệ \"which sells delicious bread\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The bakery, which sells delicious bread, is at the corner of the street."
+      ],
+      "q_hash": "a41b9a9ac33a5cc4"
+    },
+    {
+      "id": "OCR_TS09_L2_1368",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The typhoon caused severe flooding. It hit the central provinces last week.",
+      "options": [],
+      "answer": "The typhoon, which hit the central provinces last week, caused severe flooding.",
+      "explain_vi": "Kết hợp hai câu bằng mệnh đề quan hệ \"which hit the central provinces last week\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The typhoon, which hit the central provinces last week, caused severe flooding."
+      ],
+      "q_hash": "b76af9fbc8f43cbe"
+    },
+    {
+      "id": "OCR_TS09_L2_1369",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The engineer won an award for his design. He designed this bridge.",
+      "options": [],
+      "answer": "The engineer, who designed this bridge, won an award for his design.",
+      "explain_vi": "Kết hợp hai câu bằng mệnh đề quan hệ \"who designed this bridge\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The engineer, who designed this bridge, won an award for his design."
+      ],
+      "q_hash": "a551ef2289d85de6"
+    },
+    {
+      "id": "OCR_TS09_L2_1372",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The island attracts thousands of visitors. Its beaches are crystal clear.",
+      "options": [],
+      "answer": "The island, whose beaches are crystal clear, attracts thousands of visitors.",
+      "explain_vi": "Kết hợp hai câu bằng mệnh đề quan hệ \"whose beaches are crystal clear\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The island, whose beaches are crystal clear, attracts thousands of visitors."
+      ],
+      "q_hash": "e094512a5a2f0c25"
+    },
+    {
+      "id": "OCR_TS09_L2_1373",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The research paper was rejected. The professor had devoted three years to it.",
+      "options": [],
+      "answer": "The research paper, which the professor had devoted three years to, was rejected.",
+      "explain_vi": "Kết hợp hai câu bằng mệnh đề quan hệ \"which the professor had devoted three years to\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The research paper, which the professor had devoted three years to, was rejected."
+      ],
+      "q_hash": "d85229f7e7ae0508"
+    },
+    {
+      "id": "OCR_TS09_L2_1374",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The city has become polluted. I spent my entire youth there.",
+      "options": [],
+      "answer": "The city, where I spent my entire youth, has become polluted.",
+      "explain_vi": "Kết hợp hai câu bằng mệnh đề quan hệ \"where I spent my entire youth\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The city, where I spent my entire youth, has become polluted."
+      ],
+      "q_hash": "61d7a497dbfb7ac9"
+    },
+    {
+      "id": "OCR_TS09_L1_1771",
+      "topic": "09",
+      "level": 1,
+      "prompt": "The bag is too heavy for my little sister to carry.",
+      "options": [
+        "The bag is light enough for my little sister to carry.",
+        "The bag isn't light enough for my little sister to carry.",
+        "My little sister can carry the bag easily.",
+        "The bag is so heavy that my little sister can carry it."
+      ],
+      "answer": "B",
+      "explain_vi": "The original sentence states the bag is too heavy, so the closest meaning is that it isn’t light enough for the sister to carry.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "8c37bf6203696f88"
+    },
+    {
+      "id": "OCR_TS09_L2_1773",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The lesson was so boring that many students fell asleep.",
+      "options": [
+        "It was such boring lesson that many students fell asleep.",
+        "It was so a boring lesson that many students fell asleep.",
+        "It was such a boring lesson that many students fell asleep.",
+        "The lesson was too boring for many students fell asleep."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu đúng vì dùng cấu trúc \"such a + tính từ + danh từ\" và giữ nguyên ý nghĩa của câu gốc.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "bbcd0817e039b8d6"
+    },
+    {
+      "id": "OCR_TS09_L2_1774",
+      "topic": "09",
+      "level": 2,
+      "prompt": "It took Minh three hours to repair his old bike.",
+      "options": [
+        "Minh spent three hours repairing his old bike.",
+        "Minh spent three hours to repair his old bike.",
+        "Minh took three hours repairing his old bike.",
+        "Repairing his old bike made Minh spend three hours."
+      ],
+      "answer": "A",
+      "explain_vi": "Câu A chuyển thành \"spent\" + động từ-ing, đúng với nghĩa \"took\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "4aa5b1367d13e6fb"
+    },
+    {
+      "id": "OCR_TS09_L2_1775",
+      "topic": "09",
+      "level": 2,
+      "prompt": "I last visited Hoi An five years ago.",
+      "options": [
+        "I have visited Hoi An for five years.",
+        "I haven't visited Hoi An for five years.",
+        "I didn't visit Hoi An five years ago.",
+        "I have been in Hoi An for five years."
+      ],
+      "answer": "D",
+      "explain_vi": "Trong các lựa chọn, D là câu gần nhất với ý nghĩa gốc, mặc dù vẫn có sai lệch về thời gian liên tục. Đây là đáp án được chọn trong đề.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "a993f0370140ca87"
+    },
+    {
+      "id": "OCR_TS09_L2_1776",
+      "topic": "09",
+      "level": 2,
+      "prompt": "This is the first time I have tried Korean food.",
+      "options": [
+        "I have tried Korean food many times before.",
+        "I tried Korean food for the first time last year.",
+        "I have never tried Korean food before.",
+        "I don't like trying Korean food."
+      ],
+      "answer": "B",
+      "explain_vi": "Câu B giữ nguyên ý nghĩa \"đây là lần đầu tiên\" và thời gian \"last year\" phù hợp với ngữ cảnh.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "aed356d2999c63cf"
+    },
+    {
+      "id": "OCR_TS09_L2_1777",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Hoa prefers walking to taking the bus.",
+      "options": [
+        "Hoa would rather walk than take the bus.",
+        "Hoa would rather walking than taking the bus.",
+        "Hoa would prefer take the bus than walk.",
+        "Hoa likes taking the bus more than walking."
+      ],
+      "answer": "A",
+      "explain_vi": "Câu A chuyển thành \"would rather\" + động từ nguyên thể, đúng với cấu trúc gốc.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "9f0f68a5130ea66e"
+    },
+    {
+      "id": "OCR_TS09_L2_1778",
+      "topic": "09",
+      "level": 2,
+      "prompt": "\"Let's plant some trees around the school yard,\" said Nam.",
+      "options": [
+        "Nam suggested to plant some trees around the school yard.",
+        "Nam suggested planting some trees around the school yard.",
+        "Nam suggested us planting trees around the school yard.",
+        "Nam told us plant some trees around the school yard."
+      ],
+      "answer": "B",
+      "explain_vi": "Câu B dùng \"suggested + gerund\" đúng với ý nghĩa \"đề nghị\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "bc360212d2c010fc"
+    },
+    {
+      "id": "OCR_TS09_L2_1779",
+      "topic": "09",
+      "level": 2,
+      "prompt": "You should start revising for the final exam now.",
+      "options": [
+        "It's time you started revising for the final exam.",
+        "It's time you start revising for the final exam.",
+        "It's time for you started revising for the final exam.",
+        "It's time you will start revising for the final exam."
+      ],
+      "answer": "A",
+      "explain_vi": "Câu A chuyển thành \"It's time you started\" (động từ quá khứ) phù hợp với cấu trúc gốc.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "372c0ec308567f39"
+    },
+    {
+      "id": "OCR_TS09_L2_1780",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Learning to play the violin is not easy.",
+      "options": [
+        "It is not easy learn to play the violin.",
+        "It is not easy to learn to play the violin.",
+        "It is easy to learn to play the violin.",
+        "To learn to play the violin is easily."
+      ],
+      "answer": "B",
+      "explain_vi": "Câu B giữ nguyên ý nghĩa \"không dễ\" và sử dụng cấu trúc \"to learn\" đúng.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "3736fd5f801de8f9"
+    },
+    {
+      "id": "OCR_TS09_L2_1831",
+      "topic": "09",
+      "level": 2,
+      "prompt": "My bicycle lock  ________",
+      "options": [],
+      "answer": "was stolen",
+      "explain_vi": "The sentence is transformed into the passive voice: ‘My bicycle lock was stolen.’",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "was stolen"
+      ],
+      "q_hash": "39e441a3bba1fafa"
+    },
+    {
+      "id": "OCR_TS09_L2_1832",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Kien told me  ________",
+      "options": [],
+      "answer": "that he would send me the photos tonight",
+      "explain_vi": "Reported speech changes ‘I will send you the photos tonight’ to ‘he would send me the photos tonight’ and adds ‘that’.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "that he would send me the photos tonight"
+      ],
+      "q_hash": "1fa6c158b3b51123"
+    },
+    {
+      "id": "OCR_TS09_L2_1833",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The librarian asked Tam  ________",
+      "options": [],
+      "answer": "if he had a library card",
+      "explain_vi": "Reported question ‘Do you have a library card?’ becomes ‘if he had a library card’.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "if he had a library card"
+      ],
+      "q_hash": "b701fcd3fed92b58"
+    },
+    {
+      "id": "OCR_TS09_L2_1834",
+      "topic": "09",
+      "level": 2,
+      "prompt": "A tourist asked me  ________",
+      "options": [],
+      "answer": "which bus goes to the night market",
+      "explain_vi": "Reported question ‘Which bus goes to the night market?’ is kept the same after ‘asked me’.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "which bus goes to the night market"
+      ],
+      "q_hash": "4ecb583287f16d55"
+    },
+    {
+      "id": "OCR_TS09_L2_1835",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Unless  ________",
+      "options": [],
+      "answer": "you water the seedlings",
+      "explain_vi": "The conditional ‘If you don’t water the seedlings, they will die’ is transformed to ‘Unless you water the seedlings, they will die.’",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "you water the seedlings"
+      ],
+      "q_hash": "bd4e64ae639ba2be"
+    },
+    {
+      "id": "OCR_TS09_L2_1836",
+      "topic": "09",
+      "level": 2,
+      "prompt": "If my sister  ________",
+      "options": [],
+      "answer": "were too young, she couldn’t join the dance contest",
+      "explain_vi": "The sentence ‘My sister is too young, so she can’t join the dance contest’ is converted to a conditional: ‘If my sister were too young, she couldn’t join the dance contest.’",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "were too young, she couldn’t join the dance contest"
+      ],
+      "q_hash": "291b1eaa19b2013d"
+    },
+    {
+      "id": "OCR_TS09_L2_1837",
+      "topic": "09",
+      "level": 2,
+      "prompt": "I wish  ________",
+      "options": [],
+      "answer": "our school had a swimming pool",
+      "explain_vi": "The sentence ‘I’m sorry that our school doesn’t have a swimming pool’ becomes ‘I wish our school had a swimming pool.’",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "our school had a swimming pool"
+      ],
+      "q_hash": "ee376b197627aac8"
+    },
+    {
+      "id": "OCR_TS09_L2_1838",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The man  ________",
+      "options": [],
+      "answer": "who repaired our roof has a shop next to the post office",
+      "explain_vi": "The two sentences are combined into a relative clause: ‘The man who repaired our roof has a shop next to the post office.’",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "who repaired our roof has a shop next to the post office"
+      ],
+      "q_hash": "c74836f765bbf81c"
+    },
+    {
+      "id": "OCR_TS09_L2_1840",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The novel  _____________________________________________________________________",
+      "options": [],
+      "answer": "was written by a young teacher. It won a national prize.",
+      "explain_vi": "Chuyển câu gốc thành câu mới bằng cách sử dụng cấu trúc \"was written by a young teacher. It won a national prize.\"",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "was written by a young teacher. It won a national prize."
+      ],
+      "q_hash": "ee41ea3e1e5af05d"
+    },
+    {
+      "id": "OCR_TS09_L2_1841",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Although the road was slippery, the bus driver kept a steady speed. _____________________________________________________________________",
+      "options": [],
+      "answer": "In spite of the road being slippery, the bus driver kept a steady speed.",
+      "explain_vi": "Sử dụng cụm \"In spite of\" để diễn tả mối quan hệ ngược lại giữa hai mệnh đề.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "In spite of the road being slippery, the bus driver kept a steady speed."
+      ],
+      "q_hash": "88be980ccaaa0614"
+    },
+    {
+      "id": "OCR_TS09_L2_1842",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Many seabirds died because the oil spill was huge. _____________________________________________________________________",
+      "options": [],
+      "answer": "Because of the huge oil spill, many seabirds died.",
+      "explain_vi": "Sử dụng \"Because of\" để chỉ nguyên nhân.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "Because of the huge oil spill, many seabirds died."
+      ],
+      "q_hash": "162fbdc984fab244"
+    },
+    {
+      "id": "OCR_TS09_L2_1843",
+      "topic": "09",
+      "level": 2,
+      "prompt": "No other student in our club is as patient as Hien. ________________________________________________________________________",
+      "options": [],
+      "answer": "Hien is the most patient student in our club.",
+      "explain_vi": "Chuyển câu thành dạng so sánh cao nhất bằng \"the most ...\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "Hien is the most patient student in our club."
+      ],
+      "q_hash": "4946ebad7ed13f7d"
+    },
+    {
+      "id": "OCR_TS09_L2_1844",
+      "topic": "09",
+      "level": 2,
+      "prompt": "When you practise the drums more, you play them better. ______________________________________________________________________",
+      "options": [],
+      "answer": "The more you practise the drums, you play them better.",
+      "explain_vi": "Sử dụng cấu trúc \"The more ... the ...\" để diễn tả mối quan hệ tương quan.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The more you practise the drums, you play them better."
+      ],
+      "q_hash": "a377e33eba29cba2"
+    },
+    {
+      "id": "OCR_TS09_L2_1845",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The ladder is too short to reach the roof. (enough) →  ______________________________________________________________________________",
+      "options": [],
+      "answer": "The ladder is not enough to reach the roof.",
+      "explain_vi": "Sử dụng \"not enough\" để diễn tả thiếu hụt.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The ladder is not enough to reach the roof."
+      ],
+      "q_hash": "ffddadb8c26bf65b"
+    },
+    {
+      "id": "OCR_TS09_L2_1846",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The concert was so exciting that nobody wanted to leave. (such) →  ______________________________________________________________________________",
+      "options": [],
+      "answer": "The concert was such an exciting event that nobody wanted to leave.",
+      "explain_vi": "Sử dụng \"such ... that\" để nhấn mạnh tính chất.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The concert was such an exciting event that nobody wanted to leave."
+      ],
+      "q_hash": "fa8eae647bbdbb10"
+    },
+    {
+      "id": "OCR_TS09_L2_1847",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The puzzle was so difficult that I couldn't solve it. (too) →  ______________________________________________________________________________",
+      "options": [],
+      "answer": "The puzzle was too difficult for me to solve.",
+      "explain_vi": "Sử dụng \"too ... for\" để diễn tả mức độ vượt quá khả năng.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The puzzle was too difficult for me to solve."
+      ],
+      "q_hash": "a40eb2cd200b5593"
+    },
+    {
+      "id": "OCR_TS09_L2_1857",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Growing orchids is my uncle's favourite hobby. (fond)",
+      "options": [],
+      "answer": "My uncle is fond of growing orchids.",
+      "explain_vi": "The adjective ‘fond’ is used to express affection for an activity. The sentence is re‑phrased to place ‘fond’ before the noun phrase ‘of growing orchids’.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "My uncle is fond of growing orchids."
+      ],
+      "q_hash": "27af732785b0e788"
+    },
+    {
+      "id": "OCR_TS09_L2_1858",
+      "topic": "09",
+      "level": 2,
+      "prompt": "My neighbours don't keep chickens in their garden any more. (used)",
+      "options": [],
+      "answer": "My neighbours no longer keep chickens in their garden.",
+      "explain_vi": "The phrase ‘no longer’ is the standard way to express a past habit that has ceased, matching the meaning of ‘used to’ in the instruction.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "My neighbours no longer keep chickens in their garden."
+      ],
+      "q_hash": "f8c74976932eee80"
+    },
+    {
+      "id": "OCR_TS09_L2_1859",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Hai draws portraits very badly. (good)",
+      "options": [],
+      "answer": "Hai draws portraits very well.",
+      "explain_vi": "The adjective ‘good’ is used to describe a positive quality. The adverb ‘well’ is the correct form to modify the verb ‘draws’.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "Hai draws portraits very well."
+      ],
+      "q_hash": "1a4945ce3a977e75"
+    },
+    {
+      "id": "OCR_TS09_L2_1860",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Students are not allowed to use calculators in this test. (mustn't)",
+      "options": [],
+      "answer": "Students mustn't use calculators in this test.",
+      "explain_vi": "The modal ‘mustn’t’ expresses prohibition, which is the same meaning as ‘are not allowed to’.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "Students mustn't use calculators in this test."
+      ],
+      "q_hash": "28972654d9535959"
+    },
+    {
+      "id": "OCR_TS09_L2_1861",
+      "topic": "09",
+      "level": 2,
+      "prompt": "I'm sure Khanh isn't at home; his motorbike isn't in the yard. (can't)",
+      "options": [],
+      "answer": "I'm sure Khanh can't be at home; his motorbike can't be in the yard.",
+      "explain_vi": "The modal ‘can’t’ expresses impossibility, matching the sense of ‘is not’ in the original sentence.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "I'm sure Khanh can't be at home; his motorbike can't be in the yard."
+      ],
+      "q_hash": "ad962d034bc9d458"
+    },
+    {
+      "id": "OCR_TS09_L2_1862",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Ms Lien speaks slowly. She wants all the new students to understand her. (so that)",
+      "options": [],
+      "answer": "Ms Lien speaks slowly so that all the new students can understand her.",
+      "explain_vi": "The conjunction ‘so that’ introduces a purpose clause, which is the correct way to combine the two sentences.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "Ms Lien speaks slowly so that all the new students can understand her."
+      ],
+      "q_hash": "1d1e0c7199151275"
+    },
+    {
+      "id": "OCR_TS09_L2_1863",
+      "topic": "09",
+      "level": 2,
+      "prompt": "We left early. We wanted to get good seats at the stadium. (order)",
+      "options": [],
+      "answer": "We left early in order to get good seats at the stadium.",
+      "explain_vi": "The phrase ‘in order to’ introduces purpose, linking the two clauses into a single sentence.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "We left early in order to get good seats at the stadium."
+      ],
+      "q_hash": "a54980833ea323e0"
+    },
+    {
+      "id": "OCR_TS09_L2_1864",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The farmers will harvest the rice next week. (harvested)",
+      "options": [],
+      "answer": "The rice will be harvested by the farmers next week.",
+      "explain_vi": "The passive voice ‘will be harvested’ is used to emphasize the rice rather than the farmers, matching the instruction to use ‘harvested’.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "The rice will be harvested by the farmers next week."
+      ],
+      "q_hash": "161d27c9bfb2e546"
+    },
+    {
+      "id": "OCR_TS09_L2_1873",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The match was postponed because of the thick fog. (because)",
+      "options": [],
+      "answer": "Because of the thick fog, the match was postponed.",
+      "explain_vi": "Chuyển câu thành dạng \"Because of the thick fog, the match was postponed.\" để sử dụng từ \"because\" theo yêu cầu.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "Because of the thick fog, the match was postponed."
+      ],
+      "q_hash": "0f23048275217657"
+    },
+    {
+      "id": "OCR_TS09_L2_1874",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Linh's essay is better than all the other essays in the class. (best)",
+      "options": [],
+      "answer": "Linh's essay is the best essay in the class.",
+      "explain_vi": "Sử dụng từ \"best\" để diễn tả so sánh tuyệt đối: \"Linh's essay is the best essay in the class.\"",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "Linh's essay is the best essay in the class."
+      ],
+      "q_hash": "a1ccaf0885c0b590"
+    },
+    {
+      "id": "OCR_TS09_L2_1875",
+      "topic": "09",
+      "level": 2,
+      "prompt": "People say that this temple was built over 800 years ago. (said)",
+      "options": [],
+      "answer": "People said that this temple was built over 800 years ago.",
+      "explain_vi": "Chuyển câu thành câu nói gián tiếp: \"People said that this temple was built over 800 years ago.\"",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "People said that this temple was built over 800 years ago."
+      ],
+      "q_hash": "724505b9eb6bf6de"
+    },
+    {
+      "id": "OCR_TS09_L2_2471",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Anna tried so hard, but she couldn't find solutions to solve the problem.",
+      "options": [
+        "Anna could find solutions to solve the problem although she tried very hard.",
+        "Hard as Anna might try, she could find solutions to solve the problem.",
+        "Anna could find solutions to solve the problem because she tried so hard.",
+        "No matter how hard Anna tried, she couldn't find solutions to solve the problem."
+      ],
+      "answer": "D",
+      "explain_vi": "Câu gốc nói rằng Anna không tìm được giải pháp dù cố gắng. Câu D giữ nguyên ý nghĩa bằng cách dùng ‘No matter how hard Anna tried’ (Dù cố gắng bao nhiêu). Các câu khác thay đổi nghĩa.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "5d74f16a49e25505"
+    },
+    {
+      "id": "OCR_TS09_L2_2472",
+      "topic": "09",
+      "level": 2,
+      "prompt": "I'm sure it was not our dog barking continuously all night since it was sleeping inside with us.",
+      "options": [
+        "It can't have been our dog barking continuously all night since it was sleeping inside with us.",
+        "It must have been our dog barking continuously all night since it was sleeping inside with us.",
+        "It should have been our dog barking continuously all night since it was sleeping inside with us.",
+        "It could have been our dog barking continuously all night since it was sleeping inside with us."
+      ],
+      "answer": "A",
+      "explain_vi": "Câu gốc khẳng định chắc chắn rằng không phải chó của chúng ta. Khi chuyển sang gián tiếp, ‘I’m sure it was not’ trở thành ‘It couldn’t have been’. Do đó đáp án A là đúng.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "8f5488edbdf75325"
+    },
+    {
+      "id": "OCR_TS09_L2_2473",
+      "topic": "09",
+      "level": 2,
+      "prompt": "It was possible for my sister to become a German teacher because her German was fluent, but she decided to become an accountant instead.",
+      "options": [
+        "My sister must have become a German teacher because her German was fluent, but she decided to become an accountant instead.",
+        "My sister has become a German teacher because her German was fluent, but she decided to become an accountant instead.",
+        "My sister could have become a German teacher because her German was fluent, but she decided to become an accountant instead.",
+        "My sister had to become a German teacher because her German was fluent, but she decided to become an accountant instead."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu gốc nói rằng điều đó có thể xảy ra. Khi chuyển sang câu khẳng định, ‘It was possible’ được chuyển thành ‘could have’. Do đó đáp án C là đúng.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "4070d80087a5a635"
+    },
+    {
+      "id": "OCR_TS09_L2_2474",
+      "topic": "09",
+      "level": 2,
+      "prompt": "\"My parents expect me to get good grades,\" she said to me.",
+      "options": [
+        "She said that his parents expected him to get good grades.",
+        "She told me that her parents expected her to get good grades.",
+        "She said that her parents expect her to get good grades.",
+        "She told me her parents are expecting her to get good grades."
+      ],
+      "answer": "B",
+      "explain_vi": "Câu gốc là câu nói thẳng. Khi chuyển sang gián tiếp, ‘she said to me’ → ‘she told me’, và ‘expect’ → ‘expected’. Do đó đáp án B là đúng.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "a557ccbada4f1249"
+    },
+    {
+      "id": "OCR_TS09_L2_2475",
+      "topic": "09",
+      "level": 2,
+      "prompt": "As long as their articles are not libelous or obscene, the school will allow their students to publish them.",
+      "options": [
+        "Provided that their articles are libelous or obscene, the school will allow their students to publish them.",
+        "If their articles are libelous or obscene, the school will allow their students to publish them.",
+        "Providing their articles are not libelous or obscene, the school will allow their students to publish them.",
+        "Unless their articles are not libelous or obscene, the school will allow their students to publish them."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu gốc dùng ‘As long as’ để chỉ điều kiện. Khi chuyển sang dạng khác, ‘Providing’ giữ nguyên ý nghĩa. Do đó đáp án C là đúng.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "d2e8ccc7016e36ba"
+    },
+    {
+      "id": "OCR_TS09_L2_2476",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Scientists have not produced a miraculous drug which can cure AIDS.",
+      "options": [
+        "A miraculous drug has not been produced by scientists which can cure AIDS.",
+        "A miraculous drug has not been produced by scientists who can cure AIDS.",
+        "A miraculous drug which can cure AIDS has not been produced by scientists.",
+        "A miraculous drug who can cure AlDS have not been produced by scientists."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu gốc được chuyển thành câu bị động với mệnh đề quan hệ ‘which can cure AIDS’ đặt trước. Câu đúng là \"A miraculous drug which can cure AIDS has not been produced by scientists.\"",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "114129e88395ea87"
+    },
+    {
+      "id": "OCR_TS09_L2_2477",
+      "topic": "09",
+      "level": 2,
+      "prompt": "\"Why don't we stay at home and watch television?\" he said.",
+      "options": [
+        "He suggested staying at home and watching television.",
+        "He suggested that they should stay at home and watch television.",
+        "His suggestion was that they should stay at home and watch television.",
+        "He wanted to know why they didn't stay at home and watch television."
+      ],
+      "answer": "A",
+      "explain_vi": "Câu được chuyển sang câu gián tiếp: \"He suggested staying at home and watching television.\"",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "539194aefbcf88fd"
+    },
+    {
+      "id": "OCR_TS09_L2_2479",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The film last night was thrilling. It was about a bank robbery.",
+      "options": [
+        "The film last night, which was about a bank robbery, was thrilling.",
+        "It which was about a bank robbery was thrilling last night.",
+        "The bank robbery which was last night was thrilling.",
+        "The film last night was thrilling which was about a bank robbery."
+      ],
+      "answer": "A",
+      "explain_vi": "Hai câu được kết hợp bằng mệnh đề quan hệ ‘which was about a bank robbery’.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "e7993a905a543e5c"
+    },
+    {
+      "id": "OCR_TS09_L2_2480",
+      "topic": "09",
+      "level": 2,
+      "prompt": "A speaker will come to talk about William Shakespeare. I can't remember his name.",
+      "options": [
+        "I can't remember the name of the speaker who will come to talk with William Shakespeare.",
+        "A speaker who will come to talk about William Shakespeare, I can't remember his name.",
+        "The speaker whose name I can't remember will come to talk about William Shakespeare.",
+        "The speaker will come to talk about William Shakespeare whose name I can't remember."
+      ],
+      "answer": "C",
+      "explain_vi": "Hai câu được kết hợp bằng mệnh đề quan hệ ‘whose name I can't remember’.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "6f08cd5b7a4d3520"
+    },
+    {
+      "id": "OCR_TS09_L2_2481",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Ann always keeps up with the latest fashions. She works for a famous fashion house.",
+      "options": [
+        "Ann always keeps up with the latest fashions so as not to work for a famous fashion house.",
+        "Ann works for a famous fashion house, so she always keeps up with the latest fashion.",
+        "Not working for a famous fashion house, Ann always keeps up with the latest fashions.",
+        "Despite working for a famous fashion house, Ann hardly keeps up with the latest fashions."
+      ],
+      "answer": "B",
+      "explain_vi": "Hai câu được kết hợp bằng liên từ ‘so’ để chỉ mối quan hệ nguyên nhân – kết quả.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "e66e83ebc8d875dd"
+    },
+    {
+      "id": "OCR_TS09_L3_2488",
+      "topic": "09",
+      "level": 3,
+      "prompt": "Wicken's car was broken. She couldn't go to the park to pick you up.",
+      "options": [
+        "Supposing Wicken have gone to the park to pick you up, the car hadn't been broken.",
+        "Unless her car hadn't been broken, Wicken could went to the park to pick you up.",
+        "But for her broken car, Wicken could have gone to the park to pick you up.",
+        "Wicken could have gone to the park to pick you up provided that her car wasn't broken."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu gốc diễn tả sự việc quá khứ không xảy ra (xe hỏng nên không đi được). Cấu trúc 'But for' (nếu không có) dùng để thay thế cho mệnh đề điều kiện quá khứ không thực. 'But for her broken car' tương đương với 'If her car hadn't been broken'. Vế kết quả phải dùng 'could have gone'.",
+      "formula": "But for + Noun Phrase, S + could have + V3 (Past Unreal Conditional)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "8b889394d9343a4c"
+    },
+    {
+      "id": "OCR_TS09_L2_2489",
+      "topic": "09",
+      "level": 2,
+      "prompt": "More and more people move to big cities. As a result, the population density increases.",
+      "options": [
+        "The more people move to big cities, the lower the population density is.",
+        "The higher the population density is, the less people move to big cities.",
+        "The more people move to big cities, the higher the population density is.",
+        "The higher the population density is, the more people move to big cities."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu gốc thể hiện mối quan hệ nhân quả: càng nhiều người di cư -> mật độ dân số càng tăng. Cấu trúc 'The more... the more...' (càng... càng...) diễn tả sự tương quan thuận. Đáp án C giữ đúng nghĩa: Càng nhiều người chuyển đến thành phố lớn, mật độ dân số càng cao.",
+      "formula": "The + Comparative + S + V, the + Comparative + S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "837837627acc30d1"
+    },
+    {
+      "id": "OCR_TS09_L3_2490",
+      "topic": "09",
+      "level": 3,
+      "prompt": "She invited her classmates to the birthday party. Most of them couldn't come because of the bad weather.",
+      "options": [
+        "Most of the classmates whom she invited to the birthday party couldn't come because of the bad weather.",
+        "She invited most of the classmates to the birthday party which they couldn't come because of the bad weather.",
+        "Most of the classmates that she invited them to the birthday party couldn't come because of the bad weather.",
+        "The classmates, most of whom couldn't come to the birthday party she invited because of the bad weather."
+      ],
+      "answer": "A",
+      "explain_vi": "Câu gốc gồm hai ý: Cô ấy mời bạn cùng lớp và hầu hết họ không đến được. Đáp án A dùng mệnh đề quan hệ xác định 'whom she invited...' để nối hai ý một cách logic và đúng ngữ pháp. B sai vì 'which' không dùng cho người và cấu trúc lủng củng. C sai vì thừa đại từ 'them' trong mệnh đề quan hệ. D sai cấu trúc câu, thiếu động từ chính cho chủ ngữ 'The classmates'.",
+      "formula": "Relative Clause (Defining/Non-defining) with 'whom' for people",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "3356936ef9f01cf2"
+    },
+    {
+      "id": "OCR_TS09_L2_2491",
+      "topic": "09",
+      "level": 2,
+      "prompt": "There was a significant increase in Samsung's turnover in 2020. It's because of Z Flip series' success.",
+      "options": [
+        "As a result of the Z Flip series's success, Samsung's income dropped dramatically in 2020.",
+        "Samsung's earnings decreased significantly in 2020 because of its popular Z Flip series.",
+        "In 2020, Samsung's profits increased considerably thanks to its successful Z Flip series.",
+        "Samsung's revenue dropped dramatically in 2020 as a result of its successful Z Flip series."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu gốc nói doanh thu (turnover) tăng đáng kể (significant increase) do thành công của dòng Z Flip. Đáp án C diễn đạt đúng nghĩa: lợi nhuận (profits) tăng đáng kể (increased considerably) nhờ (thanks to) dòng Z Flip thành công. Các đáp án A, B, D đều dùng từ 'dropped/decreased' (giảm) nên sai nghĩa.",
+      "formula": "Paraphrasing cause and effect (increase + because of = thanks to)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "79140c5b9234dcf2"
+    },
+    {
+      "id": "OCR_TS09_L2_2492",
+      "topic": "09",
+      "level": 2,
+      "prompt": "We learn English. We want to have better communication with foreign partners.",
+      "options": [
+        "In order to want to have better communication with foreign partners, we learn English.",
+        "We learn English so that we want to have better communication with foreign partners.",
+        "We learn English so we have better communication with foreign partners.",
+        "We learn English so that we can have better communication with foreign partners."
+      ],
+      "answer": "D",
+      "explain_vi": "Câu gốc thể hiện mục đích: Học tiếng Anh để giao tiếp tốt hơn. Cấu trúc 'so that' (để mà) đi với 'can' diễn tả mục đích khả thi. Đáp án D đúng: 'so that we can have better communication...'. A sai vì 'in order to' đi với V-infinitive, không dùng 'want to'. B sai vì 'so that' không đi với 'want to' trong ngữ cảnh mục đích này. C thiếu 'that' và 'can' làm câu văn kém chính xác hơn D.",
+      "formula": "Purpose clause: so that + S + can/could + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "a9cd15812e7db210"
+    },
+    {
+      "id": "OCR_TS09_L2_2493",
+      "topic": "09",
+      "level": 2,
+      "prompt": "I don't have a map, so I can't show you the way.",
+      "options": [
+        "Unless you had a map, I couldn't show you the way.",
+        "I can't show you the way if I have a map.",
+        "I can show you the way if I don't have a map.",
+        "Unless I have a map, I can't show you the way."
+      ],
+      "answer": "D",
+      "explain_vi": "Câu gốc: Tôi không có bản đồ nên tôi không thể chỉ đường. 'Unless' mang nghĩa 'trừ khi' (tương đương 'if... not'). Đáp án D: Trừ khi tôi có bản đồ, tôi không thể chỉ đường cho bạn. Các đáp án khác sai về nghĩa hoặc thì.",
+      "formula": "Unless + S + V (hiện tại) = If ... not",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "5e4024f101100855"
+    },
+    {
+      "id": "OCR_TS09_L2_2494",
+      "topic": "09",
+      "level": 2,
+      "prompt": "They drove fifteen miles off the main road. Also, they had nothing to eat for the day.",
+      "options": [
+        "They drove fifteen miles off the main road until they had something to eat for the day.",
+        "They neither drove fifteen miles off the main road nor had anything to eat for the day.",
+        "Not only did they drive fifteen miles off the main road, but they also had nothing to eat for the day.",
+        "Driving fifteen miles off the main road that day, they eventually had something to eat for the day."
+      ],
+      "answer": "C",
+      "explain_vi": "Câu gốc diễn tả hai sự việc xảy ra cùng lúc, mang tính cộng gộp (Also). Cấu trúc 'Not only... but also...' dùng để nhấn mạnh cả hai vế. Đáp án C giữ nguyên nghĩa: Không chỉ họ lái xe lạc đường mà họ còn không có gì để ăn.",
+      "formula": "Not only + đảo ngữ, but + S + V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "ea2e6c3a51ecdc2c"
+    },
+    {
+      "id": "OCR_TS09_L2_2495",
+      "topic": "09",
+      "level": 2,
+      "prompt": "We spend about one-third of our lives sleeping. We know relatively little about sleep.",
+      "options": [
+        "We know relatively about sleep, as a result, we spend about one-third of our lives sleeping.",
+        "We spend about one-third of our lives sleeping so that we know relatively little about sleep.",
+        "Despite spending about one-third of our lives sleeping, we know relatively little about sleep.",
+        "We shall know more about sleep if we spend more than one-third of our lives sleeping."
+      ],
+      "answer": "C",
+      "explain_vi": "Hai câu gốc có mối quan hệ tương phản: dù dành 1/3 cuộc đời để ngủ nhưng lại biết rất ít về giấc ngủ. 'Despite' (mặc dù) là liên từ phù hợp nhất để thể hiện sự tương phản này. Đáp án C đúng ngữ pháp và ngữ nghĩa.",
+      "formula": "Despite + V-ing, S + V (mâu thuẫn/nghịch lý)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "C"
+      ],
+      "q_hash": "6926c26781c83a03"
+    },
+    {
+      "id": "OCR_TS09_L3_2497",
+      "topic": "09",
+      "level": 3,
+      "prompt": "The COVID-19 pandemic broke out. The government implemented social distancing in some provinces right then.",
+      "options": [
+        "Only if the government implemented social distancing in some provinces did the COVID-19 pandemic break out.",
+        "No sooner had the COVID-19 pandemic broken out than the government implemented social distancing in some provinces.",
+        "Not until the COVID-19 pandemic broke out did the government implement social distancing in some provinces right then.",
+        "Hardly had the government implemented social distancing in some provinces when the COVID-19 pandemic broke out."
+      ],
+      "answer": "B",
+      "explain_vi": "Câu gốc diễn tả hai sự kiện xảy ra liên tiếp: dịch bệnh bùng nổ -> chính phủ thực hiện giãn cách ngay lập tức. Cấu trúc 'No sooner... than...' dùng để diễn tả một sự việc xảy ra ngay sau sự việc khác. Đáp án B đúng cấu trúc và nghĩa. Đáp án D sai thứ tự sự kiện (Hardly... when... nghĩa là vừa mới làm A thì B xảy ra, nhưng ở đây B là hệ quả của A).",
+      "formula": "No sooner + had + S + V3/ed + than + S + V2 (quá khứ đơn)",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "fca78bedb530f478"
+    },
+    {
+      "id": "OCR_TS09_L2_2498",
+      "topic": "09",
+      "level": 2,
+      "prompt": "We should raise our awareness of protecting the Earth. We should do it as soon as possible.",
+      "options": [
+        "It's time for us to raise our awareness of protecting the Earth.",
+        "It's time we should raise our awareness of protecting the Earth.",
+        "It's time that we raise our awareness of protecting the Earth.",
+        "It's time for we to raise our awareness of protecting the Earth."
+      ],
+      "answer": "A",
+      "explain_vi": "Cấu trúc 'It's time' có thể đi với 'for + O + to V' hoặc 'S + V(quá khứ)'. Đáp án A đúng cấu trúc 'It's time for us to raise...'. B sai vì không dùng 'should' sau 'It's time'. C sai vì thiếu dạng quá khứ hoặc 'to'. D sai vì 'for we' không đúng ngữ pháp (phải là 'for us').",
+      "formula": "It's time + S + V(past) / It's time + for + O + to V",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:qwen/qwen3.8-27b",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "d53d65455410409f"
+    },
+    {
+      "id": "OCR_TS09_L1_3004",
+      "topic": "09",
+      "level": 1,
+      "prompt": "The phrase \"one-size-fit-all\" is closest in meaning with.",
+      "options": [
+        "for certain people",
+        "suitable for everyone",
+        "custom-made",
+        "small and uncomfortable"
+      ],
+      "answer": "B",
+      "explain_vi": "",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "offline_regex",
+      "accepted_answers": [
+        "B"
+      ],
+      "q_hash": "84cfb6c8171890d1"
+    },
+    {
+      "id": "OCR_TS09_L2_3047",
+      "topic": "09",
+      "level": 2,
+      "prompt": "“Do you like playing the guitar, son?” asked Mrs. Kim. → Mrs. Kim asked her son",
+      "options": [],
+      "answer": "if he liked playing the guitar.",
+      "explain_vi": "Câu hỏi yêu cầu chuyển câu hỏi thành câu khẳng định. Câu đúng: 'Mrs. Kim asked her son if he liked playing the guitar.'",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "if he liked playing the guitar."
+      ],
+      "q_hash": "2038394ab0e7d6af"
+    },
+    {
+      "id": "OCR_TS09_L2_3048",
+      "topic": "09",
+      "level": 2,
+      "prompt": "Despite her contribution to the project, she received no recognition from her boss. → Although she",
+      "options": [],
+      "answer": "contributed to the project, she received no recognition from her boss.",
+      "explain_vi": "Câu hỏi yêu cầu chuyển câu thành câu khẳng định. Câu đúng: 'Although she contributed to the project, she received no recognition from her boss.'",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "accepted_answers": [
+        "contributed to the project, she received no recognition from her boss."
+      ],
+      "q_hash": "1339419a2192f343"
+    },
+    {
+      "id": "OCR_TS09_L2_3082",
+      "topic": "09",
+      "level": 2,
+      "prompt": "It’s a pity that I don’t have time to take some extra courses.",
+      "options": [],
+      "answer": "I wish I had time to take some extra courses.",
+      "explain_vi": "Câu được chuyển thành dạng mong muốn với ‘I wish’ và động từ ở quá khứ hoàn thành.",
+      "formula": "I wish + past perfect",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "source_citation": "Sở GD&ĐT Hà Tĩnh (2026–2027 · Mã 02 · Câu 36)",
+      "accepted_answers": [
+        "I wish I had time to take some extra courses."
+      ],
+      "q_hash": "31752d154e98485e"
+    },
+    {
+      "id": "OCR_TS09_L1_3127",
+      "topic": "09",
+      "level": 1,
+      "prompt": "Arrange the following sentences to make a meaningful paragraph.",
+      "options": [
+        "a – c – e – d – b",
+        "d – c – a – e – b",
+        "d – a – e – c – b",
+        "d – a – c – e – b"
+      ],
+      "answer": "D",
+      "explain_vi": "Đáp án D vì câu đầu tiên nên là \"The internet has brought many benefits to our modern lives.\" (d), tiếp theo là \"First, it provides a vast amount of information for learning and research.\" (a), \"Second, it offers various forms of entertainment such as movies and music.\" (c), \"Finally, it allows us to connect with friends and family around the world.\" (e), và cuối cùng là \"For these reasons, life without the internet is almost unimaginable today.\" (b).",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "source_citation": "Sở GD&ĐT Nghệ An (2026–2027 · Mã 0122 · Câu 1)",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "7ae4def9fb74bbde"
+    },
+    {
+      "id": "OCR_TS09_L1_3128",
+      "topic": "09",
+      "level": 1,
+      "prompt": "Arrange the following sentences to make a meaningful dialogue.",
+      "options": [
+        "c – d – e – b – a",
+        "c – d – e – a – b",
+        "c – d – a – e – b",
+        "d – c – e – b – a"
+      ],
+      "answer": "A",
+      "explain_vi": "Đáp án A vì thứ tự hợp lý: Mary hỏi Tom, Tom trả lời, Mary gợi ý bệnh, Tom hỏi lời khuyên, Mary khuyên đi khám.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "source_citation": "Sở GD&ĐT Nghệ An (2026–2027 · Mã 0122 · Câu 2)",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "c9a473facb7796ba"
+    },
+    {
+      "id": "OCR_TS09_L1_3129",
+      "topic": "09",
+      "level": 1,
+      "prompt": "Arrange the following sentences to make a meaningful dialogue.",
+      "options": [
+        "b – a – d – c",
+        "b – a – c – d",
+        "b – c – a – d",
+        "a – b – c – d"
+      ],
+      "answer": "A",
+      "explain_vi": "Đáp án A vì khách hàng hỏi, nhân viên chỉ dẫn phòng thử, khách hàng phản hồi vừa vặn, nhân viên xin lỗi vì mẫu lớn nhất.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "source_citation": "Sở GD&ĐT Nghệ An (2026–2027 · Mã 0122 · Câu 3)",
+      "accepted_answers": [
+        "A"
+      ],
+      "q_hash": "39b82af3d4a3f7ce"
+    },
+    {
+      "id": "OCR_TS09_L1_3130",
+      "topic": "09",
+      "level": 1,
+      "prompt": "Arrange the following sentences to make a meaningful dialogue.",
+      "options": [
+        "c – b – a",
+        "b – c – a",
+        "b – a – c",
+        "a – b – c"
+      ],
+      "answer": "D",
+      "explain_vi": "Đáp án D vì Nam bắt đầu, Lan đề nghị, rồi Lan xác nhận thời gian gặp.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "source_citation": "Sở GD&ĐT Nghệ An (2026–2027 · Mã 0122 · Câu 4)",
+      "accepted_answers": [
+        "D"
+      ],
+      "q_hash": "7c9d80cba817f1fe"
+    },
+    {
+      "id": "OCR_TS09_L2_3237",
+      "topic": "09",
+      "level": 2,
+      "prompt": "likes / this traditional conic hat. / My friend / wearing /",
+      "options": [],
+      "answer": "My friend likes wearing this traditional conic hat.",
+      "explain_vi": "The sentence must follow the subject‑verb‑object order. The correct arrangement is: My friend (subject) + likes (verb) + wearing (verb‑gerund) + this traditional conic hat (object).",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "source_citation": "Sở GD&ĐT Ninh Bình (2026–2027 · Câu 31)",
+      "accepted_answers": [
+        "My friend likes wearing this traditional conic hat."
+      ],
+      "q_hash": "e6d5d4722ad34590"
+    },
+    {
+      "id": "OCR_TS09_L2_3238",
+      "topic": "09",
+      "level": 2,
+      "prompt": "better at English / is / than / Nam / his sister.",
+      "options": [],
+      "answer": "Nam is better at English than his sister.",
+      "explain_vi": "The correct word order for a comparative sentence is: subject (Nam) + verb (is) + comparative phrase (better at English) + than + object (his sister).",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_141530.json",
+      "ai_model": "groq:openai/gpt-oss-20b",
+      "source_citation": "Sở GD&ĐT Ninh Bình (2026–2027 · Câu 32)",
+      "accepted_answers": [
+        "Nam is better at English than his sister."
+      ],
+      "q_hash": "db065281879793c1"
     }
   ]
 }

@@ -148,6 +148,7 @@ KEY_HUB_HTML = r"""<!DOCTYPE html>
       <button class="btn btn-dark" id="btnRunOffline" onclick="runOcrTask('offline')">💻 Chạy 100% Offline CPU</button>
       <button class="btn btn-blue" id="btnRunBench" onclick="runOcrTask('benchmark')">🧪 Chạy Benchmark 5 Mẫu Khó</button>
       <button class="btn btn-green" id="btnRunSync" onclick="runOcrTask('sync')">☁️ Đồng Bộ Lên Google Drive / Web Admin</button>
+      <button class="btn btn-red" id="btnSoftStop" onclick="requestSoftStop()">🛑 Dừng An Toàn &amp; Lưu Drive</button>
     </div>
     <div class="banner" style="margin-bottom:10px;">💡 <b>Phân vai tiết kiệm 70–100% token Gemini:</b> Tầng 4 (Ép khuôn JSON + Vá 5 Cổng) ưu tiên chạy <b>GROQ gsk_</b> trước (cực nhanh, ít đụng quota) • Tầng 3 (OCR ảnh scan mờ) dùng <b>Gemini AQ./AIza</b> làm chính → dự phòng <b>Groq Vision</b> → <b>RapidOCR CPU</b>.</div>
     <div id="ocrLog" class="logbox">Sẵn sàng. Hãy thả đề (.docx/.pdf/.jpg) vào benchmark_input/ rồi bấm nút chạy phía trên.</div>
@@ -291,6 +292,7 @@ async function runTestRotation(){
     await loadState();
   }finally{b.disabled=false;}
 }
+async function requestSoftStop(){try{const r=await api('/api/ocr/stop','POST',{});toast(r.message||'🛑 Đã gửi lệnh Phanh Mềm!');}catch(e){toast('Lỗi gửi Phanh Mềm: '+e.message);}}
 async function loadLatestLog(){try{const r=await api('/api/logs/latest');const el=document.getElementById('ocrLog');el.textContent=r.text||'Chưa có log.';toast(r.has_error?'⚠️ Đang hiện FULL báo cáo lỗi OCR mới nhất!':'📋 Đang hiện nhật ký chạy OCR mới nhất.');}catch(e){toast('Lỗi đọc log: '+e.message);}}
 async function runClearCooldown(){
   const r=await api('/api/cooldown/clear','POST',{});

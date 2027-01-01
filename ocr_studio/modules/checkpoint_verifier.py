@@ -15,9 +15,13 @@ import json
 import os
 
 try:
+    from config import CHUNKING_SIGNATURE
+    from modules.key_lease_rotator import TIER_C_RAPIDOCR_CPU, classify_ocr_tier
     from modules.stage4_exambank_extract import ExamQuestion
     from modules.stage4_quality_guard import _extract_expected_qnos, chunk_has_question_candidates
 except ImportError:
+    from ocr_studio.config import CHUNKING_SIGNATURE
+    from ocr_studio.modules.key_lease_rotator import TIER_C_RAPIDOCR_CPU, classify_ocr_tier
     from ocr_studio.modules.stage4_exambank_extract import ExamQuestion
     from ocr_studio.modules.stage4_quality_guard import _extract_expected_qnos, chunk_has_question_candidates
 
@@ -51,12 +55,9 @@ def atomic_write_json(path: Path, obj: dict[str, Any]) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     data = json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
     with tmp.open("w", encoding="utf-8") as f:
-        f.write(data)
-        f.flush()
-        try:
-            os.fsync(f.fileno())
-        except Exception:
-            pass
+        f.write(data); f.flush()
+        try: os.fsync(f.fileno())
+        except Exception: pass
     os.replace(tmp, path)
 
 
@@ -64,12 +65,9 @@ def atomic_write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     with tmp.open("w", encoding="utf-8") as f:
-        f.write(text)
-        f.flush()
-        try:
-            os.fsync(f.fileno())
-        except Exception:
-            pass
+        f.write(text); f.flush()
+        try: os.fsync(f.fileno())
+        except Exception: pass
     os.replace(tmp, path)
 
 
@@ -135,12 +133,10 @@ def load_verified_ocr_pages(
     valid: dict[int, dict[str, Any]] = {}
     bad_lines = 0
     err_pages: set[int] = set()
-    if not ocr_ckpt.is_file():
-        return valid, 0, 0
+    if not ocr_ckpt.is_file(): return valid, 0, 0
     for raw_ln in ocr_ckpt.read_text(encoding="utf-8", errors="replace").splitlines():
         s = raw_ln.strip()
-        if not s:
-            continue
+        if not s: continue
         try:
             rec = json.loads(s)
             pno = int(rec["page"])
@@ -151,12 +147,8 @@ def load_verified_ocr_pages(
         if expected_file_sha and rec_sha and rec_sha != expected_file_sha:
             continue
         if is_valid_ocr_page_record(rec):
-            valid[pno] = {
-                "markdown": str(rec.get("markdown", "")),
-                "engine": str(rec.get("engine", "ckpt")),
-                "quality_score": int(rec.get("quality_score", 100)),
-                "file_sha256": rec_sha or expected_file_sha,
-            }
+            eng_v = str(rec.get("engine", "ckpt"))
+            valid[pno] = {"markdown": str(rec.get("markdown", "")), "engine": eng_v, "ocr_tier": str(rec.get("ocr_tier") or classify_ocr_tier(eng_v)), "quality_score": int(rec.get("quality_score", 100)), "file_sha256": rec_sha or expected_file_sha}
             err_pages.discard(pno)
         else:
             err_pages.add(pno)
@@ -168,12 +160,10 @@ def load_raw_extract_chunks(ext_ckpt: Path, expected_md_sha: str) -> tuple[dict[
     """Read FULL .extract.jsonl safely (tolerates torn EOF lines from abrupt Red-X close)."""
     chunks: dict[int, dict[str, Any]] = {}
     bad_lines = 0
-    if not ext_ckpt.is_file():
-        return chunks, 0
+    if not ext_ckpt.is_file(): return chunks, 0
     for raw_ln in ext_ckpt.read_text(encoding="utf-8", errors="replace").splitlines():
         s = raw_ln.strip()
-        if not s:
-            continue
+        if not s: continue
         try:
             rec = json.loads(s)
             if rec.get("md_sha") == expected_md_sha:
@@ -186,21 +176,17 @@ def load_raw_extract_chunks(ext_ckpt: Path, expected_md_sha: str) -> tuple[dict[
 
 def migrate_legacy_checkpoints(legacy_dir: Path, vault_dir: Path) -> int:
     """One-time salvage of valid checkpoints from old output/checkpoints/ -> persistent checkpoints_vault/."""
-    if not legacy_dir.is_dir():
-        return 0
+    if not legacy_dir.is_dir(): return 0
     vault_dir.mkdir(parents=True, exist_ok=True)
     moved = 0
     for fp in sorted(legacy_dir.iterdir()):
-        if not fp.is_file() or not fp.name.endswith((".jsonl", ".verified.json", ".md")):
-            continue
+        if not fp.is_file() or not fp.name.endswith((".jsonl", ".verified.json", ".md")): continue
         target = vault_dir / fp.name
-        if target.exists():
-            continue
+        if target.exists(): continue
         # Only migrate files containing at least 1 valid JSON line or valid markdown
         try:
             txt = fp.read_text(encoding="utf-8", errors="replace").strip()
-            if not txt:
-                continue
+            if not txt: continue
             if fp.suffix == ".jsonl":
                 has_valid = any(isinstance(json.loads(ln), dict) for ln in txt.splitlines()[:10] if ln.strip())
                 if not has_valid:
@@ -313,23 +299,37 @@ def verify_file_checkpoint_full(
                 if qs_ok and len(parsed_qs) == 0 and not cert.get("verified_zero_questions"):
                     qs_ok = False
 
-                if md_ok and ocr_ok and qs_ok:
+                # Layer 6 (v3.49): Chunking signature, Page Coverage Gate & TIER_C Degraded OCR Detection!
+                sig_ok = (cert.get("chunking_signature") == CHUNKING_SIGNATURE) or (cert.get("route") == "JSON_DIRECT")
+                cov_info = cert.get("page_coverage") or {}
+                cov_ok = cov_info.get("coverage_ok", True) is not False
+                if cov_ok and pages_total >= 12 and parsed_qs:
+                    max_qp = max(int(q.page or 1) for q in parsed_qs)
+                    if max_qp < int(pages_total * 0.72):
+                        cov_ok = False
+                degraded_pages = [int(p) for p in (cert.get("degraded_ocr_pages") or [])]
+                if not degraded_pages and ocr_needed:
+                    valid_o2, _, _ = load_verified_ocr_pages(ocr_ckpt, expected_file_sha=file_sha)
+                    degraded_pages = [int(p) for p in ocr_needed if p in valid_o2 and valid_o2[p].get("ocr_tier") == TIER_C_RAPIDOCR_CPU and valid_o2[p].get("engine") != "rapidocr:blank_page"]
+
+                if md_ok and ocr_ok and qs_ok and sig_ok and cov_ok:
+                    st_out = "PARTIAL_DEGRADED" if degraded_pages else "FULL_VERIFIED"
+                    rsn = (
+                        f"Đạt 100% ({pages_done}/{pages_total} trang · {len(parsed_qs)} câu · SHA khớp) -> SKIP 0s!"
+                        if st_out == "FULL_VERIFIED"
+                        else f"Đã hoàn thiện tạm nhưng còn {len(degraded_pages)} trang TIER_C (RapidOCR) -> tự nâng cấp khi có Vision key!"
+                    )
                     return {
-                        "status": "FULL_VERIFIED",
-                        "file_sha256": file_sha,
-                        "file_size": file_size,
-                        "reason": f"Double-Check FULL đạt 100% ({pages_done}/{pages_total} trang · {len(parsed_qs)} câu · SHA khớp) -> SKIP 0s!",
-                        "full_md": full_md,
-                        "questions": parsed_qs,
-                        "stats": {
-                            "pages_total": pages_total,
-                            "pages_done": pages_done,
-                            "batches_total": int(cert.get("batches_total", 0)),
-                            "batches_done": int(cert.get("batches_done", 0)),
-                        },
-                        "valid_ocr_pages": len(ocr_needed),
-                        "failed_ocr_pages": 0,
+                        "status": st_out, "file_sha256": file_sha, "file_size": file_size, "reason": rsn,
+                        "full_md": full_md, "questions": parsed_qs, "degraded_ocr_pages": degraded_pages,
+                        "stats": {"pages_total": pages_total, "pages_done": pages_done, "batches_total": int(cert.get("batches_total", 0)), "batches_done": int(cert.get("batches_done", 0))},
+                        "valid_ocr_pages": len(ocr_needed), "failed_ocr_pages": 0,
                     }
+                if md_ok and ocr_ok and (not sig_ok or not cov_ok):
+                    base_res["status"] = "PARTIAL_RESUME"
+                    base_res["valid_ocr_pages"] = len(ocr_needed)
+                    base_res["reason"] = "Giữ 100% trang OCR sạch, chạy lại Tầng 4 do nâng cấp luật chia mẻ hoặc độ phủ trang thấp"
+                    return base_res
 
     # Not FULL_VERIFIED -> check if valid partial OCR / Extract checkpoints exist to RESUME!
     valid_ocr, bad_ocr_ln, err_ocr_cnt = load_verified_ocr_pages(ocr_ckpt, expected_file_sha=file_sha)
@@ -359,6 +359,8 @@ def save_verified_file_certificate(
     ocr_pages_needed: list[int],
     failed_ocr_pages: int,
     failed_batches: int,
+    degraded_ocr_pages: list[int] | None = None,
+    page_coverage: dict[str, Any] | None = None,
 ) -> bool:
     """Persist verified completion certificate ONLY when 100% of pages & chunks succeeded with 0 errors!"""
     if failed_ocr_pages > 0 or failed_batches > 0:
@@ -371,7 +373,10 @@ def save_verified_file_certificate(
         md_sha = hashlib.sha256(full_md.encode("utf-8")).hexdigest()
     cert = {
         "schema": CP_SCHEMA_VERSION,
+        "chunking_signature": CHUNKING_SIGNATURE,
         "complete": True,
+        "degraded_ocr_pages": [int(p) for p in (degraded_ocr_pages or [])],
+        "page_coverage": page_coverage or {},
         "verified_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "route": route,
         "file_sha256": file_sha256,
@@ -403,7 +408,7 @@ def print_checkpoint_status_report(input_dir: Path, ckpt_dir: Path, safe_stem_fn
     for idx, it in enumerate(intake["items"], 1):
         fp = it["path"]
         res = verify_file_checkpoint_full(fp, safe_stem_fn(fp), ckpt_dir, force_rebuild=False)
-        ic = {"FULL_VERIFIED": "✅", "PARTIAL_RESUME": "🔄", "FRESH_RUN": "🆕"}.get(res["status"], "ℹ️")
+        ic = {"FULL_VERIFIED": "✅", "PARTIAL_DEGRADED": "🟡", "PARTIAL_RESUME": "🔄", "FRESH_RUN": "🆕"}.get(res["status"], "ℹ️")
         print(f"  {idx}. {ic} [{res['status']:14s}] {fp.name} -> {res['reason']}")
         rows.append({"file": fp.name, "status": res["status"], "reason": res["reason"]})
     return rows

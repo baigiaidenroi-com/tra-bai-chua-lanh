@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Central configuration for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.48)."""
+"""Central configuration for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.50)."""
 from __future__ import annotations
 from pathlib import Path
 import shutil
 
-OCR_STUDIO_VERSION = "v3.48"
+OCR_STUDIO_VERSION = "v3.50"
 BASE_DIR = Path(__file__).resolve().parent
 S16_ROOT = BASE_DIR.parent
 INPUT_DIR = BASE_DIR / "benchmark_input"
@@ -18,6 +18,11 @@ TS10_INBOX_DIR = S16_ROOT / "RAW_OCR_TS10" / "01_CHO_XU_LY"
 
 # Hardware-tuned defaults for Windows i5-8250U / 12GB RAM / MX130 2GB VRAM
 PDF_RENDER_DPI = 220
+ADAPTIVE_DPI_CLEAR = 200
+ADAPTIVE_DPI_PHONETIC = 300
+PARALLEL_API_WORKERS = 5
+PARALLEL_REPAIR_WORKERS = 4
+CHUNKING_SIGNATURE = "V349_ADAPTIVE_SKEL"
 MAX_IMAGE_EDGE_PX = 2200
 SIGN_UPSCALE_MIN_PX = 420
 PAGES_PER_BATCH = 5

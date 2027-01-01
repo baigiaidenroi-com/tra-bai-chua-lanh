@@ -241,6 +241,7 @@ def clean_scan_image(
     min_sign_edge: int = 420,
     trim_margins: bool = True,
     keep_color: bool = False,
+    output_format: str = "png",
 ) -> bytes:
     """Single-decode adaptive enhancer for camera photos & scans -> clean PNG bytes (LAB-RGB when keep_color=True)."""
     if keep_color:
@@ -253,7 +254,10 @@ def clean_scan_image(
         enhanced = _enhance_luma_preserve_color(bgr, quality["profile"])
         processed = _rotate_if_skewed(enhanced, float(quality["skew_deg"]))
         final_img = _trim_dark_margins(processed) if (trim_margins and quality["profile"] != "clean_digital") else processed
-        ok, encoded = cv2.imencode(".png", final_img, [cv2.IMWRITE_PNG_COMPRESSION, 3])
+        if output_format == "jpeg":
+            ok, encoded = cv2.imencode(".jpg", final_img, [cv2.IMWRITE_JPEG_QUALITY, 85])
+        else:
+            ok, encoded = cv2.imencode(".png", final_img, [cv2.IMWRITE_PNG_COMPRESSION, 3])
         return encoded.tobytes() if ok else img_bytes
     gray = _decode_to_gray_white_bg(img_bytes)
     if gray is None:
@@ -316,46 +320,62 @@ def plan_pdf_batches(
 def render_pdf_batch(
     pdf_path: Path,
     page_numbers: list[int],
-    dpi: int = 220,
+    dpi: int = 200,
     enhance: bool = True,
     keep_color: bool = False,
+    high_dpi_pages: set[int] | None = None,
+    high_dpi: int = 300,
 ) -> list[tuple[int, bytes]]:
-    """Render 1-indexed PDF pages into clean PNG bytes with explicit RAM cleanup."""
+    """Adaptive-DPI renderer: 200 DPI JPEG Q85 for clear text pages; 300 DPI lossless PNG for phonetic/blur pages."""
     out: list[tuple[int, bytes]] = []
+    hi_set = high_dpi_pages or set()
     try:
         try:
             import pymupdf as fitz
         except ImportError:
             import fitz
 
-        zoom = dpi / 72.0
-        mat = fitz.Matrix(zoom, zoom)
+        mat_std = fitz.Matrix(dpi / 72.0, dpi / 72.0)
+        mat_hi = fitz.Matrix(high_dpi / 72.0, high_dpi / 72.0)
         with fitz.open(str(pdf_path)) as pdf:
             if pdf.is_encrypted and not pdf.authenticate(""):
                 raise RuntimeError(f"PDF bị khóa mật khẩu mở tệp: {pdf_path.name}")
             for pno in page_numbers:
                 if pno < 1 or pno > len(pdf):
                     continue
-                pix = pdf[pno - 1].get_pixmap(matrix=mat, alpha=False)
+                is_hi = pno in hi_set
+                pix = pdf[pno - 1].get_pixmap(matrix=(mat_hi if is_hi else mat_std), alpha=False)
                 raw = pix.tobytes("png")
                 del pix
-                out.append((pno, clean_scan_image(raw) if enhance else raw))
+                if enhance:
+                    try:
+                        fmt = "png" if (is_hi or not keep_color) else "jpeg"
+                        raw = clean_scan_image(raw, keep_color=keep_color, output_format=fmt)
+                    except Exception:
+                        pass
+                out.append((pno, raw))
     except ImportError:
         import io
         import pypdfium2 as pdfium
 
         doc = pdfium.PdfDocument(str(pdf_path))
-        scale = min(2.0, dpi / 72.0)
         for pno in page_numbers:
             if pno < 1 or pno > len(doc):
                 continue
-            page = doc[pno - 1]
-            pil_img = page.render(scale=scale).to_pil()
+            is_hi = pno in hi_set
+            scale = min(3.0 if is_hi else 2.2, (high_dpi if is_hi else dpi) / 72.0)
+            pil_img = doc[pno - 1].render(scale=scale).to_pil()
             buf = io.BytesIO()
             pil_img.save(buf, format="PNG")
             raw = buf.getvalue()
             del pil_img
-            out.append((pno, clean_scan_image(raw) if enhance else raw))
+            if enhance:
+                try:
+                    fmt = "png" if (is_hi or not keep_color) else "jpeg"
+                    raw = clean_scan_image(raw, keep_color=keep_color, output_format=fmt)
+                except Exception:
+                    pass
+            out.append((pno, raw))
         doc.close()
     gc.collect()
     return out

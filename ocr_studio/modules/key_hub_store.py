@@ -6,7 +6,10 @@ import datetime
 import hashlib
 import json
 import re
+import atexit
+import os
 import threading
+import time
 from pathlib import Path
 from typing import Any
 
@@ -72,11 +75,21 @@ def _default_vault() -> dict[str, Any]:
     }
 
 
+_USAGE_PENDING: dict[tuple[str, str], dict[str, Any]] = {}
+_LAST_USAGE_FLUSH = 0.0
+
+
 def _atomic_write(path: Path, data: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    payload = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    tmp.write_text(payload, encoding="utf-8")
+    for attempt in range(4):
+        try: tmp.replace(path); return
+        except PermissionError:
+            if attempt == 3:
+                tmp.unlink(missing_ok=True); raise
+            time.sleep(0.05 * (attempt + 1))
 
 
 def _read_legacy_keys_txt(keys_txt: Path) -> list[dict[str, str]]:
@@ -267,28 +280,43 @@ def delete_key_entry(key_id: str, vault_path: Path = VAULT_FILE) -> bool:
         return False
 
 
-def record_key_usage(raw_key: str, model: str, status: str, code: int = 200, gateway: str = "", message: str = "", vault_path: Path = VAULT_FILE) -> None:
-    """Update usage count and latest model health cell after a real OCR/extraction call."""
+def flush_vault_usage(vault_path: Path = VAULT_FILE) -> int:
+    """Flush buffered concurrent key-usage updates to disk in 1 atomic write (prevents WinError 5!)."""
+    global _LAST_USAGE_FLUSH
+    with _LOCK:
+        if not _USAGE_PENDING or not vault_path.is_file(): _USAGE_PENDING.clear(); return 0
+        pending = dict(_USAGE_PENDING)
+        _USAGE_PENDING.clear()
+        _LAST_USAGE_FLUSH = time.monotonic()
+        vault = load_vault(vault_path)
+        updated = 0
+        by_key = {str(r.get("key") or ""): r for r in vault.get("keys") or []}
+        for (rk, mdl), info in pending.items():
+            rec = by_key.get(rk)
+            if not rec: continue
+            rec["uses"] = int(rec.get("uses", 0)) + int(info.get("ok_delta", 0))
+            rec.setdefault("probe", {})[mdl] = info["cell"]
+            updated += 1
+        if updated: save_vault(vault, vault_path)
+        return updated
+
+
+atexit.register(flush_vault_usage)
+
+
+def record_key_usage(raw_key: str, model: str, status: str, code: int = 200, gateway: str = "", message: str = "", vault_path: Path = VAULT_FILE, flush_now: bool = False) -> None:
+    """Thread-safe buffered usage recorder (flushes at most every 8s or on exit -> 0 WinError 5!)."""
     with _LOCK:
         if not vault_path.is_file():
             return
-        vault = load_vault(vault_path)
-        changed = False
-        for rec in vault["keys"]:
-            if rec.get("key") == raw_key:
-                if status == "OK":
-                    rec["uses"] = int(rec.get("uses", 0)) + 1
-                rec.setdefault("probe", {})[model] = {
-                    "status": status,
-                    "code": int(code),
-                    "gateway": gateway,
-                    "message": str(message or "")[:120],
-                    "checked_at": now_vn_str(),
-                }
-                changed = True
-                break
-        if changed:
-            save_vault(vault, vault_path)
+        k_pair = (raw_key, model)
+        prev = _USAGE_PENDING.get(k_pair) or {"ok_delta": 0}
+        _USAGE_PENDING[k_pair] = {
+            "ok_delta": int(prev["ok_delta"]) + (1 if status == "OK" else 0),
+            "cell": {"status": status, "code": int(code), "gateway": gateway, "message": str(message or "")[:120], "checked_at": now_vn_str()},
+        }
+        if flush_now or vault_path != VAULT_FILE or (time.monotonic() - _LAST_USAGE_FLUSH >= 8.0):
+            flush_vault_usage(vault_path)
 
 
 def get_public_vault_view(vault_path: Path = VAULT_FILE) -> dict[str, Any]:

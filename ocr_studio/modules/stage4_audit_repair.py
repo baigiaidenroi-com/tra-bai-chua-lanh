@@ -4,6 +4,7 @@
 from __future__ import annotations
 from pathlib import Path
 from typing import Any
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import re
 import time
@@ -179,30 +180,37 @@ def surgical_repair_questions(
         passes_used += 1
         pass_fixed = 0
 
+        batch_jobs: list[tuple[list[dict[str, Any]], dict[str, ExamQuestion]]] = []
         for i in range(0, len(fixable), max(1, batch_size)):
             chunk = fixable[i : i + batch_size]
-            payload = []
-            by_id: dict[str, ExamQuestion] = {}
+            payload, by_id = [], {}
             for rec in chunk:
-                q = rec["question"]
-                by_id[q.id] = q
-                payload.append({
-                    "id": q.id,
-                    "ts10_topic": q.ts10_topic,
-                    "missing_gates": rec["fails"],
-                    "passage": q.passage,
-                    "stem": q.stem,
-                    "options": q.options,
-                    "answer": q.answer,
-                })
+                q = rec["question"]; by_id[q.id] = q
+                payload.append({"id": q.id, "ts10_topic": q.ts10_topic, "missing_gates": rec["fails"], "passage": q.passage, "stem": q.stem, "options": q.options, "answer": q.answer})
+            batch_jobs.append((payload, by_id))
 
-            patches = (repair_fn(payload) or []) if repair_fn is not None else _call_gemini_surgical_repair(payload, rotator, groq_rotator=groq_rotator)
-            for patch in patches:
-                if not isinstance(patch, dict):
-                    continue
-                qid = str(patch.get("id") or "").strip()
-                if qid in by_id and _merge_repaired_fields(by_id[qid], patch):
-                    pass_fixed += 1
+        def _exec_repair_batch(pl: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            return (repair_fn(pl) or []) if repair_fn is not None else _call_gemini_surgical_repair(pl, rotator, groq_rotator=groq_rotator)
+
+        workers_r = 1
+        if repair_fn is None and len(batch_jobs) > 1:
+            gw = groq_rotator.recommended_workers(4) if (groq_rotator and hasattr(groq_rotator, "recommended_workers")) else 0
+            mw = rotator.recommended_workers(4) if (rotator and hasattr(rotator, "recommended_workers")) else 0
+            workers_r = max(1, min(4, max(gw, mw), len(batch_jobs)))
+
+        if workers_r == 1:
+            for pl, by_id in batch_jobs:
+                for patch in _exec_repair_batch(pl):
+                    if isinstance(patch, dict) and str(patch.get("id") or "").strip() in by_id:
+                        if _merge_repaired_fields(by_id[str(patch["id"]).strip()], patch): pass_fixed += 1
+        else:
+            with ThreadPoolExecutor(max_workers=workers_r) as ex:
+                fmap = {ex.submit(_exec_repair_batch, pl): by_id for pl, by_id in batch_jobs}
+                for fut in as_completed(fmap):
+                    by_id = fmap[fut]
+                    for patch in (fut.result() or []):
+                        if isinstance(patch, dict) and str(patch.get("id") or "").strip() in by_id:
+                            if _merge_repaired_fields(by_id[str(patch["id"]).strip()], patch): pass_fixed += 1
 
         repaired_total += pass_fixed
         if pass_fixed == 0:
