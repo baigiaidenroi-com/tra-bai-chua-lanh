@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_ai_diff_studio.js | S16 v3.60 — DIFF SONG SONG & SUPER PROMPT
+// FILE: js_ai_diff_studio.js | S16 v3.61 — DIFF SONG SONG & SUPER PROMPT
 // MO TA: 1. So sanh SONG SONG Ban Cu vs Ban Moi (AI Chay Lai / Super Prompt)
 //           kem Kiem dinh 5 Cong + Chon ghep tung truong (Cherry-Pick).
 //        2. Xuat Super Prompt (Don le & Hang loat) mang ra Chat Neon/Pro

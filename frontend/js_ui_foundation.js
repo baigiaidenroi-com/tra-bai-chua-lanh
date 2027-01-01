@@ -59,7 +59,9 @@ var ModalStackMgr = (function () {
 
   function updateBackBtn() {
     var btn = document.getElementById('s16ModalBackBtn');
-    if (btn) btn.classList.toggle('hidden', _stack.length === 0);
+    if (!btn) return;
+    btn.classList.remove('hidden');
+    btn.textContent = _stack.length > 0 ? '← QUAY LẠI' : '← TRỞ VỀ';
   }
 
   function inferGroup(title) {

@@ -1,9 +1,9 @@
 {
   "project": "TRA_BAI_CHUA_LANH_S16",
-  "clientVersion": "v3.60",
-  "buildId": "BLD-20270102-S16-v3.60",
+  "clientVersion": "v3.61",
+  "buildId": "BLD-20270102-S16-v3.61",
   "auditProtocol": 2,
-  "updatedAtVN": "2027-01-02 03:15:00 +07:00",
+  "updatedAtVN": "2027-01-02 03:45:00 +07:00",
   "status": "SANDBOX_VERIFIED_PENDING_LIVE_ACCEPTANCE",
   "policies": {
     "T11_passwordless": true,
@@ -96,7 +96,8 @@
     "v357_gd1_reboot_zero_l1_charms_5nguhanh_pet_afk_exp_admin_board_4dev": true,
     "v358_gd2_grammar_video_academy_test_ai_x5_x15_2col_review_ticker": true,
     "v359_gd3_world_a_pastel_3color_fc_6axis_spider_2logs_t1_t2_t11_full": true,
-    "v360_gd4_world_b_midnight_palace_5webp_and_ts10_private_drip_vault": true
+    "v360_gd4_world_b_midnight_palace_5webp_and_ts10_private_drip_vault": true,
+    "v361_fullscreen_modals_back_couplets_0ms_3d_fc_pure_4hall_world_b_no_0pct_game": true
   },
   "versionPolicy": {
     "format": "vMAJOR.MINOR (2 chu so phan nho)",

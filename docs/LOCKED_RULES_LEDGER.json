@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.60 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.61 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.60\""
+            "\"clientVersion\": \"v3.61\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.60'"
+            "clientVersion: 'v3.61'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.60'"
+            "CLIENT_VERSION: 'v3.61'"
           ]
         },
         {
@@ -3008,6 +3008,58 @@
           "file": "scripts/build_public.cjs",
           "contains": [
             "MANIFEST_TS10|matrix_hcm_2027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-070",
+      "category": "V4_POLISH_FULLSCREEN_MODAL_3D_FC_0MS_COUPLETS_PURE_WORLD_B_V361",
+      "title": "Khoa tinh chinh v3.61: Full-Screen Modal + nut QUAY LAI luon hien (js_ui_foundation.js), treo 2 Lien Doi Mai-Dao + Quan Tinh + IELTS o The Gioi A, xoa sach chu '0% Game' o giao dien HS/PH, Flashcard mo tuc thi 0ms + lat the 3D 180deg, va The Gioi B 4 Sanh Hoang Cung chuyen canh tuc thi (xoa sach khoi hoc tap khoi The Gioi B)",
+      "added_in": "v3.61",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_ui_foundation.js",
+          "contains": [
+            "← QUAY LẠI",
+            "← TRỞ VỀ"
+          ]
+        },
+        {
+          "file": "frontend/css_v4_world_a_pastel.css",
+          "contains": [
+            "height: 94vh",
+            "preserve-3d",
+            "rotateY(180deg)",
+            "fc3d-inner"
+          ]
+        },
+        {
+          "file": "frontend/js_api_secure.js",
+          "contains": [
+            "_initPromise",
+            "getQuestionsForUnit"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_world_a.js",
+          "contains": [
+            "renderTallCoupletCol_('left')",
+            "renderTallCoupletCol_('right')",
+            "renderQuanTinhCapBaoHtml_",
+            "s16Fc3dInner"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_world_b.js",
+          "contains": [
+            "renderWorldBPalaceScreen_",
+            "wbSwitchHall",
+            "renderWbHallSanctuary_",
+            "renderWbHallMarket_",
+            "renderWbHallBalo_",
+            "renderWbHallBoss_"
           ]
         }
       ]

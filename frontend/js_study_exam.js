@@ -93,6 +93,7 @@ async function finishFlashcard(exitType) {
   var flippedCnt = Object.keys(ex.flipped || {}).length;
   if (!exitType && flippedCnt < ex.qs.length) { AppUI.toast('Bạn mới lật ' + flippedCnt + '/' + ex.qs.length + ' thẻ!'); return; }
   var dur = Math.max(1, Math.round((Date.now() - ex.startMs) / 1000));
+  if (ex._initPromise && !ex.assessmentId) { try { await ex._initPromise; } catch (eI) {} }
   if (!ex.submitPayload) ex.submitPayload = { mode: 'studyAction', action: 'submitFlashcard', studentId: AppState.studentId, txId: 'FC_' + AppState.studentId + '_' + ex.startMs, assessmentId: ex.assessmentId, flippedIds: Object.keys(ex.flipped || {}).map(function (i) { return ex.qs[Number(i)].auditId; }), subject: ex.subj, unitPart: ex.unitPart, totalCount: ex.qs.length, flippedCount: flippedCnt, durationSec: dur, exitType: exitType || '' };
   ex.submitting = true;
   try {

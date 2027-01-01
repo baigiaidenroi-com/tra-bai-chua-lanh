@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_v4_parent_and_logs.js | S16 v3.59 (CỔNG PHỤ HUYNH 0% GAME + MẠNG NHỆN 6 TRỤC TO HẾT CỠ + 2 SỔ LOG)
+// FILE: js_v4_parent_and_logs.js | S16 v3.59 (CỔNG PHỤ HUYNH CHUẨN HỌC THUẬT + MẠNG NHỆN 6 TRỤC TO HẾT CỠ + 2 SỔ LOG)
 // =========================================================================
 
 var V4ParentState = { logFilter: 'ALL', spiderChart: null, zoomChart: null };
@@ -106,7 +106,7 @@ function renderV4ParentPortalScreen_(root) {
   root.innerHTML = buildImpersonateBarHtml() + renderV4TesterOmnibarHtml_() +
     '<div class="ph4-shell">' +
       '<div class="ph4-head">' +
-        '<div><div style="font-size:16.5px;font-weight:800;">📊 HỒ SƠ HỌC TẬP PHỤ HUYNH (0% GAME · CHỈ ĐỌC)</div>' +
+        '<div><div style="font-size:16.5px;font-weight:800;">📊 HỒ SƠ HỌC TẬP HỌC SINH (PHỤ HUYNH · CHỈ ĐỌC)</div>' +
         '<div style="font-size:13px;color:#cbd5e1;">Học sinh: <b style="color:#facc15;">' + escapeHtml(AppState.studentName) + ' (' + escapeHtml(AppState.studentId) + ')</b> · Khối ' + escapeHtml(AppState.grade) + '</div></div>' +
         '<div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm btn-yellow" data-act="v4GoWorldA">📘 Bàn Học</button><button type="button" class="btn btn-sm btn-red" data-act="logout">🚪 Thoát</button></div>' +
       '</div>' +

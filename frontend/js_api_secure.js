@@ -114,6 +114,26 @@ async function s16BeginExam(opts) {
 }
 async function s16StartFlashcard(subj, unitPart) {
   try {
+    var um = String(unitPart || '').match(/Unit\s*(\d+)(?:\s*-\s*P(\d+))?/i);
+    var uNum = um ? parseInt(um[1], 10) : 0, pNum = (um && um[2]) ? parseInt(um[2], 10) : 0;
+    var localQs = (uNum && typeof getQuestionsForUnit === 'function') ? getQuestionsForUnit(subj, uNum, pNum) : [];
+    if (typeof V4WorldAState !== 'undefined') { V4WorldAState.fcFlipped = false; V4WorldAState.trapSec = 0; }
+    if (localQs.length) {
+      var exObj = { mode: 'flashcard', subj: subj, unitPart: unitPart, qs: localQs.slice(), assessmentId: '', expiresAt: 0, idx: 0, flipped: {}, startMs: Date.now(), _initPromise: null };
+      AppState.exam = exObj;
+      AppState.screen = 'flashcard';
+      renderCurrentScreen();
+      exObj._initPromise = s16BeginExam({ mode: 'flashcard', subj: subj, unitPart: unitPart }).then(function (a) {
+        exObj.assessmentId = a.assessmentId || ''; exObj.expiresAt = a.expiresAt || 0;
+        if (Array.isArray(a.questions) && a.questions.length) {
+          var idMap = {};
+          a.questions.forEach(function (sq) { var k = String(sq.vn || '').trim().toLowerCase() + '|' + String(sq.en || '').trim().toLowerCase(); idMap[k] = sq.auditId; });
+          exObj.qs.forEach(function (lq, ii) { var k2 = String(lq.vn || '').trim().toLowerCase() + '|' + String(lq.en || '').trim().toLowerCase(); lq.auditId = idMap[k2] || (a.questions[ii] && a.questions[ii].auditId) || lq.auditId; });
+        }
+        return a;
+      }).catch(function () { return null; });
+      return;
+    }
     var a = await s16BeginExam({ mode: 'flashcard', subj: subj, unitPart: unitPart });
     AppState.exam = { mode: 'flashcard', subj: a.subject, unitPart: a.unitPart, qs: a.questions, assessmentId: a.assessmentId, expiresAt: a.expiresAt, idx: 0, flipped: {}, startMs: Date.now() };
     AppState.screen = 'flashcard'; renderCurrentScreen();

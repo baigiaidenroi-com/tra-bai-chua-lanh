@@ -1,8 +1,30 @@
 /* =========================================================================
-   FILE: css_v4_world_a_pastel.css | S16 v3.59 (GĐ 3: THẾ GIỚI A SỔ TAY PASTEL + 3 MÀU FLASHCARD + MẠNG NHỆN 6 TRỤC TO HẾT CỠ)
+   FILE: css_v4_world_a_pastel.css | S16 v3.61 (FULL-SCREEN MODAL + 3D FLASHCARD FLIP + BÀN HỌC PASTEL + MẠNG NHỆN 6 TRỤC)
    ========================================================================= */
 
-/* Tester Omnibar (chỉ hiện cho T1, T2, T11 để nhảy 1-click mọi khu vực mới/cũ) */
+/* Full-Screen Modal + Always-Visible Back Button (keeps confirm dialogs compact!) */
+#s16ModalOv { padding: 10px !important; }
+#s16ModalOv .modal-box {
+  width: 96vw !important; max-width: 1420px !important;
+  height: 94vh !important; max-height: 94vh !important;
+  display: flex; flex-direction: column;
+}
+#s16ModalOv .modal-head .s16-modal-back {
+  display: inline-flex !important; align-items: center; gap: 4px;
+  padding: 5px 12px !important; font-size: 12.5px !important; font-weight: 800 !important;
+  white-space: nowrap; flex-shrink: 0;
+}
+#s16ModalOv .modal-body { flex: 1; overflow-y: auto; }
+@media (max-width: 780px) {
+  #s16ModalOv { padding: 0 !important; }
+  #s16ModalOv .modal-box {
+    width: 100vw !important; max-width: 100vw !important;
+    height: 100dvh !important; max-height: 100dvh !important;
+    border-radius: 0 !important; border-width: 0 !important;
+  }
+}
+
+/* Tester Omnibar (chỉ hiện cho T1, T2, T11) */
 .s16-tester-omni {
   display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
   background: linear-gradient(90deg, #0f172a, #1e3a8a); color: #f8fafc;
@@ -10,9 +32,9 @@
 }
 .s16-tester-omni .btn-sm { padding: 4px 8px !important; font-size: 12px !important; }
 
-/* Thế Giới A — Sổ Tay Pastel 0% Game */
+/* Bàn Học Thế Giới A — Sổ Tay Pastel + 2 Câu Liễn Đối Đỏ Hoa Mai Đào */
 .wa-shell {
-  max-width: 1040px; margin: 0 auto; background: #fdfbf7;
+  width: 100%; max-width: 1040px; margin: 0 auto; background: #fdfbf7;
   border: 2.5px solid #1e293b; border-radius: 16px;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08); overflow: hidden;
 }
@@ -46,33 +68,41 @@
 .wa-tile-wf { background: #f3e8ff; }
 .wa-tile-prep { background: #ffedd5; }
 
-/* Cánh Cổng Thế Giới B (Đêm Hoàng Cung) tách biệt khỏi Thế Giới A */
+/* Cánh Cổng Đêm Hoàng Cung */
 .wa-portal-b {
-  background: linear-gradient(135deg, #0f172a 0%, #31102f 55%, #7f1d1d 100%);
+  background: linear-gradient(135deg, #0b122e 0%, #3b1038 55%, #7f1d1d 100%);
   color: #fef3c7; border: 2.5px solid #f59e0b; border-radius: 14px;
-  padding: 14px 16px; box-shadow: 0 8px 22px rgba(127, 29, 29, 0.25);
+  padding: 14px 16px; box-shadow: 0 8px 22px rgba(127, 29, 29, 0.28);
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
 }
 
-/* Flashcard Sổ Tay Pastel 3 Màu Khoa Học (Vocab · Word Form · Prep) */
-.fc-pastel-stage { position: relative; max-width: 680px; margin: 0 auto; }
-.fc-pastel-card {
-  position: relative; min-height: 390px; border: 2.5px solid #1e293b; border-radius: 18px;
-  padding: 24px 22px 20px 30px; box-shadow: 6px 6px 0 rgba(30, 41, 59, 0.16);
-  display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
-  transition: background-color 0.22s ease, transform 0.18s ease;
+/* Flashcard Sổ Tay Pastel 3D Flip 180deg (Vocab · Word Form · Prep) */
+.fc-pastel-stage { position: relative; max-width: 680px; margin: 0 auto; perspective: 1300px; }
+.fc3d-inner {
+  position: relative; width: 100%; min-height: 410px;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
 }
-.fc-pastel-card::before {
+.fc3d-inner.is-flipped { transform: rotateY(180deg); }
+.fc3d-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 2.5px solid #1e293b; border-radius: 18px;
+  padding: 22px 22px 18px 32px; box-shadow: 6px 6px 0 rgba(30, 41, 59, 0.16);
+  display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
+}
+.fc3d-face::before {
   content: ""; position: absolute; left: 9px; top: 18px; bottom: 18px; width: 10px;
   background: radial-gradient(circle, #334155 3px, transparent 3.4px) center/10px 22px repeat-y;
   opacity: 0.4; pointer-events: none;
 }
-.fc-p-vocab.is-front { background: #fef9c3; color: #1e293b; }
-.fc-p-vocab.is-back { background: #dcfce7; color: #14532d; }
-.fc-p-wordform.is-front { background: #f3e8ff; color: #3b0764; }
-.fc-p-wordform.is-back { background: #e0f2fe; color: #0c4a6e; }
-.fc-p-prep.is-front { background: #ffedd5; color: #7c2d12; }
-.fc-p-prep.is-back { background: #ccfbf1; color: #134e4a; }
+.fc3d-back { transform: rotateY(180deg); }
+.fc-p-vocab .fc3d-front { background: #fef9c3; color: #1e293b; }
+.fc-p-vocab .fc3d-back { background: #dcfce7; color: #14532d; }
+.fc-p-wordform .fc3d-front { background: #f3e8ff; color: #3b0764; }
+.fc-p-wordform .fc3d-back { background: #e0f2fe; color: #0c4a6e; }
+.fc-p-prep .fc3d-front { background: #ffedd5; color: #7c2d12; }
+.fc-p-prep .fc3d-back { background: #ccfbf1; color: #134e4a; }
 
 /* Thủy Vân Chìm Định Danh Học Sinh & Chống Sao Chép / In Ấn */
 .s16-no-copy { user-select: none; -webkit-user-select: none; }
@@ -90,9 +120,9 @@
   }
 }
 
-/* Cổng Phụ Huynh 0% Game + Biểu Đồ Mạng Nhện 6 Trục TO HẾT CỠ */
+/* Cổng Phụ Huynh Học Thuật + Biểu Đồ Mạng Nhện 6 Trục TO HẾT CỠ */
 .ph4-shell {
-  max-width: 1020px; margin: 0 auto; background: #ffffff;
+  max-width: 1040px; margin: 0 auto; background: #ffffff;
   border: 2px solid #1e3a8a; border-radius: 14px; overflow: hidden;
   box-shadow: 0 8px 24px rgba(30, 58, 138, 0.08);
 }

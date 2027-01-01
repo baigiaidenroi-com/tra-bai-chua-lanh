@@ -229,7 +229,7 @@ function calcBankVocabStats() {
   return { total: b1 + b2 + cl, b1: b1, b2: b2, c: cl };
 }
 // SANH CHINH FULL GIAO DIEN HOANG GIA GOC (BONG LOC + KHO BAC + TOP PHU HAO + TRI THUC + 8 NUT + GHI CHU + DEADLINE + 2 SANH)
-function renderDashboardScreen(root) { if (AppState.worldMode !== 'worldB' && typeof renderWorldADashboardScreen_ === 'function') { renderWorldADashboardScreen_(root); return; }
+function renderDashboardScreen(root) { if (AppState.worldMode !== 'worldB' && typeof renderWorldADashboardScreen_ === 'function') { renderWorldADashboardScreen_(root); return; } if (AppState.worldMode === 'worldB' && typeof renderWorldBPalaceScreen_ === 'function') { renderWorldBPalaceScreen_(root); return; }
   var isPrev = (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode());
   var p = AppState.profile || { gold: 0, blackbook: { errors: [] }, inventory: {}, memoryBox: { vocab: [], prep: [], wordform: [] } };
   var pv = AppState.pvpState || {}, bf = pv.activeBuffs || {}, dc = AppState.dashboardCache || {};

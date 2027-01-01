@@ -10,7 +10,7 @@ function renderV4LoginRoleSwitchHtml_() {
     '<button type="button" class="btn btn-sm ' + (!isPh ? 'btn-blue' : '') + '" style="flex:1;' + (isPh ? 'background:#fff;color:#0f172a;' : '') + '" data-act="v4PickLoginRole" data-role="student">🎓 HỌC SINH (Vào Học · T11)</button>' +
     '<button type="button" class="btn btn-sm ' + (isPh ? 'btn-blue' : '') + '" style="flex:1;' + (!isPh ? 'background:#fff;color:#0f172a;' : '') + '" data-act="v4PickLoginRole" data-role="parent">👨‍👩‍👧 PHỤ HUYNH (Chỉ Đọc)</button>' +
   '</div>' +
-  (isPh ? '<div style="font-size:12px;color:#1e3a8a;background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:6px 10px;margin-bottom:8px;font-weight:700;">Phụ huynh chỉ cần chọn Khối &amp; nhập Mã Học Sinh của con để xem báo cáo (0% Game).</div>' : '');
+  (isPh ? '<div style="font-size:12px;color:#1e3a8a;background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:6px 10px;margin-bottom:8px;font-weight:700;">Phụ huynh chỉ cần chọn Khối &amp; nhập Mã Học Sinh của con để xem hồ sơ học tập của con.</div>' : '');
 }
 
 function renderV4WorldBAwareStripHtml_() {

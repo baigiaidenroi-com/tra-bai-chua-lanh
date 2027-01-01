@@ -634,6 +634,7 @@
   "scripts/deployer_cleanroom.py",
   "scripts/deployer_pack.py",
   "scripts/deployer_remote.py",
+  "scripts/nap_4_anh_hoang_cung.py",
   "scripts/push_review.py",
   "scripts/qa_auditor_s16.py",
   "scripts/rule_lock_guard.py",
@@ -695,6 +696,7 @@
   "tests/test_v358_gd2_grammar_academy_ai_review_ticker.py",
   "tests/test_v359_gd3_world_a_pastel_spider_t1t2t11.py",
   "tests/test_v360_gd4_world_b_palace_and_ts10_drip_vault.py",
+  "tests/test_v361_fullscreen_modal_3d_fc_couplets_pure_world_b.py",
   "tests/uploader_runtime.py",
   "vercel.json",
   "version.json"

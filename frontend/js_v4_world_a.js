@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_v4_world_a.js | S16 v3.59 (THẾ GIỚI A SỔ TAY PASTEL 3 PHÒNG + FLASHCARD 3 MÀU + FULL T1/T2/T11)
+// FILE: js_v4_world_a.js | S16 v3.61 (BÀN HỌC PASTEL + 2 LIỄN ĐỐI MAI ĐÀO + FLASHCARD 3D LẬT MƯỢT)
 // =========================================================================
 
 var V4WorldAState = {
@@ -25,11 +25,11 @@ function renderV4TesterOmnibarHtml_() {
   return '<div class="s16-tester-omni">' +
     '<div style="font-size:12.5px;font-weight:800;">🧪 CHẾ ĐỘ TEST FULL [' + escapeHtml(AppState.studentId || 'T1') + ' · L' + escapeHtml(AppState.grade || 'SANDBOX') + ']</div>' +
     '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">' +
-      '<button type="button" class="btn btn-sm ' + (sc === 'dashboard' && curW === 'worldA' ? 'btn-yellow' : '') + '" data-act="v4GoWorldA">📘 Thế Giới A (Mới)</button>' +
-      '<button type="button" class="btn btn-sm ' + (sc === 'dashboard' && curW === 'worldB' ? 'btn-yellow' : '') + '" data-act="v4GoWorldB">🏯 Thế Giới B (Hoàng Cung)</button>' +
+      '<button type="button" class="btn btn-sm ' + (sc === 'dashboard' && curW === 'worldA' ? 'btn-yellow' : '') + '" data-act="v4GoWorldA">📘 Bàn Học</button>' +
+      '<button type="button" class="btn btn-sm ' + (sc === 'dashboard' && curW === 'worldB' ? 'btn-yellow' : '') + '" data-act="v4GoWorldB">🏯 Hoàng Cung</button>' +
       '<button type="button" class="btn btn-sm btn-blue" data-act="openGrammarAcademy">🎬 Học Viện Video</button>' +
       '<button type="button" class="btn btn-sm btn-green" data-act="goTs10">🎯 TS10</button>' +
-      '<button type="button" class="btn btn-sm ' + (sc === 'parent' ? 'btn-yellow' : '') + '" data-act="v4GoParentView">👨‍👩‍👧 Cổng PH (0% Game)</button>' +
+      '<button type="button" class="btn btn-sm ' + (sc === 'parent' ? 'btn-yellow' : '') + '" data-act="v4GoParentView">👨‍👩‍👧 Cổng Phụ Huynh</button>' +
       '<button type="button" class="btn btn-sm" data-act="v4OpenAcadLog">📋 Sổ Nhật Ký</button>' +
       (AppState.impersonating || AppState.adminToken ? '<button type="button" class="btn btn-sm btn-red" data-act="v4BackAdmin">👑 Về Admin T11</button>' : '') +
     '</div></div>';
@@ -47,19 +47,36 @@ function renderV4QuickTestLoginStrip_() {
 }
 
 function renderWorldADashboardScreen_(root) {
+  var isPrev = (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode());
   var p = AppState.profile || { gold: 0, blackbook: { errors: [], fixed: [] }, inventory: {} };
+  var dc = AppState.dashboardCache || {};
   var bbCnt = (p.blackbook && p.blackbook.errors) ? p.blackbook.errors.length : 0;
   var grDebts = (p.inventory && Array.isArray(p.inventory._grDebts)) ? p.inventory._grDebts.length : 0;
-  var wp = AppState.worldBPolicy || { mode: 'FULL_OPEN', label: 'Mở Full (Tham quan)', studentTip: '✨ Đang mở tham quan Thế Giới B · Sắp tới chỉ mở khi thi L1 trung thực & giới hạn thời gian mỗi ngày.' };
+  var wp = AppState.worldBPolicy || { mode: 'FULL_OPEN', label: 'Mở Full (Tham quan)', studentTip: '✨ Đang mở tham quan Hoàng Cung Giải Trí · Sắp tới chỉ mở khi thi L1 trung thực & giới hạn thời gian mỗi ngày.' };
   var isTester = isV4SuperTester_();
   var wbBlocked = !isTester && wp.mode === 'EXAM_OFF';
   var wbBtnHtml = wbBlocked
-    ? '<span class="pill" style="background:#fee2e2;color:#991b1b;">📵 Đang tắt Thế Giới B mùa thi</span>'
-    : '<button type="button" class="btn btn-yellow" style="font-size:14px;padding:10px 16px;" data-act="v4GoWorldB">✨ BƯỚC VÀO HOÀNG CUNG (THẾ GIỚI B) →</button>';
+    ? '<span class="pill" style="background:#fee2e2;color:#991b1b;">📵 Đang tạm đóng Hoàng Cung mùa thi</span>'
+    : '<button type="button" class="btn btn-yellow" style="font-size:14px;padding:10px 16px;" data-act="v4GoWorldB">✨ BƯỚC VÀO ĐÊM HOÀNG CUNG →</button>';
+
+  var doneMap = (dc.classSummary && dc.classSummary.attendanceDoneMap) || {};
+  var missDl = (AppState.deadlines || []).filter(function (dl) {
+    var up = 'Unit ' + dl.unit + (dl.part !== '0' ? (' - P' + dl.part) : '');
+    var doneLocal = (AppState.recentLogs || []).some(function (lg) { return lg.subj === dl.type && lg.unit === up && (lg.anXa || (lg.secStatus !== 'SURRENDER' && lg.secStatus !== 'ABORT')); });
+    return !doneLocal && !doneMap[AppState.studentId + '|' + dl.type + '|' + up];
+  });
+  var qtHtml = typeof renderQuanTinhCapBaoHtml_ === 'function' ? renderQuanTinhCapBaoHtml_(missDl, isPrev) : '';
+  var vst = typeof calcBankVocabStats === 'function' ? calcBankVocabStats() : { total: 0, b1: 0, b2: 0, c: 0 };
+  var ieltsCard = '<div class="wa-room-card" style="background:#f8fafc;">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+      '<div><b style="font-size:15px;color:#1e3a8a;">📊 TIẾN ĐỘ TRI THỨC IELTS (ĐẾN UNIT ' + (AppState.maxUnit || 7) + ')</b>' +
+      '<div style="font-size:12.5px;color:#475569;margin-top:2px;">Tổng kho đang học: <b style="color:#0f172a;">' + (vst.total || 0) + ' từ</b> · A1–B1: <b>' + vst.b1 + '</b> · B2 (5.5–6.5): <b style="color:#2563eb;">' + vst.b2 + '</b> · C (7.0+): <b style="color:#b45309;">' + vst.c + '</b></div></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-yellow" data-act="openCefr">📖 Từ điển B2–C</button><button type="button" class="btn btn-sm btn-blue" data-act="openPhrasal">🔗 Phrasal Verbs</button></div>' +
+    '</div></div>';
 
   var tickerHtml = typeof renderStrictDeficitTickerHtml_ === 'function' ? renderStrictDeficitTickerHtml_('student') : '';
   var subCards = [
-    { key: 'vocab', cls: 'wa-tile-vocab', ic: '📒', title: '1. Từ Vựng (Vocab)', sub: 'Thẻ Vàng kem → Xanh bạc hà · IPA & phát âm 2 tốc độ' },
+    { key: 'vocab', cls: 'wa-tile-vocab', ic: '📒', title: '1. Từ Vựng (Vocab)', sub: 'Thẻ Vàng kem → Xanh bạc hà · Lật 3D & đọc 2 tốc độ' },
     { key: 'wordform', cls: 'wa-tile-wf', ic: '🧬', title: '2. Từ Loại (Word Form)', sub: 'Thẻ Tím oải hương → Xanh lam · Gia đình từ [v][n][adj]' },
     { key: 'prep', cls: 'wa-tile-prep', ic: '🔗', title: '3. Giới Từ & Cụm ĐT', sub: 'Thẻ Hồng đào → Xanh ngọc · Phân biệt cụm dễ nhầm' }
   ].map(function (c) {
@@ -72,21 +89,25 @@ function renderWorldADashboardScreen_(root) {
       '</div></div>';
   }).join('');
 
+  var cpL = typeof renderTallCoupletCol_ === 'function' ? renderTallCoupletCol_('left') : '';
+  var cpR = typeof renderTallCoupletCol_ === 'function' ? renderTallCoupletCol_('right') : '';
+  var mobCp = typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '';
+
   root.innerHTML = buildImpersonateBarHtml() + renderV4TesterOmnibarHtml_() +
-    '<div class="wa-shell">' +
+    '<div class="pc-dash-stage">' + cpL + '<div class="pc-center-col"><div class="wa-shell">' +
       '<div class="wa-topbar">' +
-        '<div><div style="font-size:17px;font-weight:800;color:#0f172a;">📘 BÀN HỌC THẾ GIỚI A — TRẢ BÀI S16 <span class="pill" style="background:#dbeafe;color:#1e40af;font-size:11px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div>' +
-        '<div style="font-size:13px;color:#475569;">Học sinh: <b style="color:#1e3a8a;">' + escapeHtml(AppState.studentName) + ' (' + escapeHtml(AppState.studentId) + ')</b> · Khối ' + escapeHtml(AppState.grade) + ' · 0% Game</div></div>' +
+        '<div><div style="font-size:17px;font-weight:800;color:#0f172a;">📘 BÀN HỌC THÔNG MINH — TRẢ BÀI S16 <span class="pill" style="background:#dbeafe;color:#1e40af;font-size:11px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div>' +
+        '<div style="font-size:13px;color:#475569;">Học sinh: <b style="color:#1e3a8a;">' + escapeHtml(AppState.studentName) + ' (' + escapeHtml(AppState.studentId) + ')</b> · Khối ' + escapeHtml(AppState.grade) + '</div></div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
           '<button type="button" class="btn btn-sm btn-blue" data-act="v4OpenAcadLog">📋 Sổ Nhật Ký Học Tập</button>' +
           '<button type="button" class="btn btn-sm" data-act="v4GoParentView">👨‍👩‍👧 Cổng Phụ Huynh</button>' +
           '<button type="button" class="btn btn-sm btn-red" data-act="logout">🚪 Thoát</button>' +
-        '</div></div>' +
-      '<div class="wa-body">' + tickerHtml +
+        '</div></div>' + mobCp +
+      '<div class="wa-body">' + tickerHtml + qtHtml +
         '<div class="wa-room-card">' +
           '<div class="wa-room-head">' +
             '<div><div style="font-size:16px;font-weight:800;color:#0f172a;">📌 PHÒNG 1 — TRẢ BÀI TUẦN &amp; SỔ ĐEN PHỤC THÙ</div>' +
-            '<div style="font-size:12.5px;color:#475569;">Flashcard 3 màu khoa học · L1 nghiêm túc 1 lượt (0 bùa) · L2+ tự luyện thoải mái · Sổ Đen tự phục thù</div></div>' +
+            '<div style="font-size:12.5px;color:#475569;">Flashcard 3 màu lật 3D · Thi L1 nghiêm túc 1 lượt (0 trợ giúp) · L2+ tự luyện thoải mái · Sổ Đen tự phục thù</div></div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
               '<button type="button" class="btn btn-sm ' + (bbCnt ? 'btn-red' : 'btn-green') + '" data-act="openBB">⚖️ Sổ Đen Phục Thù (' + bbCnt + ' từ)</button>' +
               '<button type="button" class="btn btn-sm btn-yellow" data-act="openStuPen" data-u="' + (AppState.targetUnit || 7) + '">📸 Nộp Viết Phạt ×15</button>' +
@@ -95,19 +116,19 @@ function renderWorldADashboardScreen_(root) {
         '<div class="grid-2" style="gap:14px;margin-bottom:14px;">' +
           '<div class="wa-room-card" style="margin:0;background:#eff6ff;border-color:#1e3a8a;">' +
             '<div style="font-size:16px;font-weight:800;color:#1e3a8a;">🎬 PHÒNG 2 — HỌC VIỆN NGỮ PHÁP VIDEO</div>' +
-            '<div style="font-size:13px;color:#334155;margin:6px 0 10px 0;">Xem bài giảng YouTube Thầy Tiến (0 Shorts rác) + Thẻ Công Thức + Test Ngữ Pháp (+300V/-100V) &amp; Nộp phạt ×5.' + (grDebts ? (' <b style="color:#dc2626;">(Đang nợ ' + grDebts + ' câu ×5)</b>') : '') + '</div>' +
+            '<div style="font-size:13px;color:#334155;margin:6px 0 10px 0;">Bài giảng YouTube Thầy Tiến + Thẻ Công Thức Chốt + Test Ngữ Pháp (+300V/-100V) &amp; Nộp phạt ×5.' + (grDebts ? (' <b style="color:#dc2626;">(Đang nợ ' + grDebts + ' câu ×5)</b>') : '') + '</div>' +
             '<button type="button" class="btn btn-blue" style="width:100%;" data-act="openGrammarAcademy">▶ VÀO HỌC VIỆN NGỮ PHÁP VIDEO</button></div>' +
           '<div class="wa-room-card" style="margin:0;background:#f0fdf4;border-color:#15803d;">' +
             '<div style="font-size:16px;font-weight:800;color:#14532d;">🎯 PHÒNG 3 — LUYỆN THI TS10 TP.HCM 2027</div>' +
             '<div style="font-size:13px;color:#334155;margin:6px 0 10px 0;">9 chuyên đề trọng tâm chuẩn Sở GD TP.HCM (Phát âm, Trọng âm, Biển báo, Đọc hiểu, Word Form, Viết lại câu).</div>' +
             '<button type="button" class="btn btn-green" style="width:100%;" data-act="goTs10">🚀 VÀO KHO LUYỆN THI TS10</button></div>' +
-        '</div>' +
+        '</div>' + ieltsCard +
         '<div class="wa-portal-b">' +
-          '<div style="flex:1;min-width:220px;"><div style="font-size:16px;font-weight:800;color:#facc15;">🏯 CÁNH CỔNG HOÀNG CUNG — THẾ GIỚI B (' + escapeHtml(wp.label || 'Mở Full') + ')</div>' +
+          '<div style="flex:1;min-width:220px;"><div style="font-size:16px;font-weight:800;color:#facc15;">🏯 CÁNH CỔNG ĐÊM HOÀNG CUNG (' + escapeHtml(wp.label || 'Mở Full') + ')</div>' +
           '<div style="font-size:13px;color:#fde68a;margin-top:3px;">' + escapeHtml(wp.studentTip || '') + '</div>' +
-          '<div style="font-size:12px;color:#cbd5e1;margin-top:3px;">24 Linh Vệ Sĩ · 🏺 Hũ Tụ Bảo AFK · Chợ Đen Ngũ Hành · Balo VLTK · Rương · Boss &amp; PvP</div></div>' +
+          '<div style="font-size:12px;color:#cbd5e1;margin-top:3px;">Thánh Điện 24 Linh Vệ Sĩ · 🏺 Hũ Tụ Bảo AFK · Chợ Đen Ngũ Hành · Túi Đồ &amp; Đài Rương · Boss &amp; PvP</div></div>' +
           '<div>' + wbBtnHtml + '</div></div>' +
-      '</div></div>';
+      '</div></div></div>' + cpR + '</div>';
 }
 
 function stopV4TrapTimer_() { if (V4WorldAState._trapTmr) { clearInterval(V4WorldAState._trapTmr); V4WorldAState._trapTmr = null; } }
@@ -143,15 +164,15 @@ function renderV4PastelFlashcardScreen_(root) {
   var trapKey = subj + '|' + ex.idx + '|' + cleanEn.slice(0, 20), readCnt = Object.keys(V4WorldAState.trapReadMap || {}).length;
   var trapDone = !!V4WorldAState.trapReadMap[trapKey];
   var trapTxt = (q.trap || q.note || tpInfo.meaning || 'Chú ý phân biệt ngữ cảnh, hậu tố từ loại & giới từ đi kèm trong đề thi TS10.');
-  var trapBox = trapDone
+  var trapBox = '<div id="s16V4TrapBox">' + (trapDone
     ? '<div style="margin-top:10px;padding:8px 10px;background:#fff;border:1.5px solid #d97706;border-radius:10px;font-size:13px;color:#92400e;"><b>✓ ĐÃ NẠP MẸO &amp; BẪY (' + Math.min(15, readCnt) + '/15 thẻ tuần):</b> ' + escapeHtml(trapTxt) + (readCnt >= 15 && !V4WorldAState.trapClaimedWk ? ' <button type="button" class="btn btn-sm btn-green" data-act="v4ClaimTrapRew">🎁 Nhận Bùa Mẹo Bẫy 24h!</button>' : '') + '</div>'
     : (V4WorldAState.trapSec > 0
-      ? '<div style="margin-top:10px;padding:8px 10px;background:#fffbeb;border:1.5px dashed #d97706;border-radius:10px;font-size:13px;color:#92400e;font-weight:800;">⏳ Đang tập trung đọc Mẹo &amp; Bẫy... còn ' + V4WorldAState.trapSec + ' giây (không rời màn hình)</div>'
-      : '<div style="margin-top:10px;"><button type="button" class="btn btn-sm btn-yellow" data-act="v4StartTrapRead" data-tk="' + escapeHtml(trapKey) + '">💡 Xem Mẹo &amp; Bẫy (5 giây · ' + Math.min(15, readCnt) + '/15 thẻ nhận Bùa)</button></div>');
+      ? '<div style="margin-top:10px;padding:8px 10px;background:#fffbeb;border:1.5px dashed #d97706;border-radius:10px;font-size:13px;color:#92400e;font-weight:800;">⏳ Đang tập trung đọc Mẹo &amp; Bẫy... còn ' + V4WorldAState.trapSec + ' giây</div>'
+      : '<div style="margin-top:10px;"><button type="button" class="btn btn-sm btn-yellow" data-act="v4StartTrapRead" data-tk="' + escapeHtml(trapKey) + '">💡 Xem Mẹo &amp; Bẫy (5 giây · ' + Math.min(15, readCnt) + '/15 thẻ nhận Bùa)</button></div>')) + '</div>';
 
-  var faceHtml = !V4WorldAState.fcFlipped
-    ? '<div style="text-align:center;margin:auto 0;"><div style="font-size:clamp(30px,6.8vw,48px);font-weight:800;line-height:1.25;">' + escapeHtml(frontTitle) + '</div><div style="margin-top:20px;font-size:13.5px;opacity:0.75;">👆 Chạm vào thẻ để lật xem nghĩa &amp; mẹo nhớ</div></div>'
-    : '<div style="text-align:center;margin:auto 0;">' + backHtml + trapBox + '</div>';
+  var footBtns = '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;position:relative;z-index:3;">' +
+    '<button type="button" class="btn btn-sm" style="background:#fff;" data-act="v4SpeakSpeed" data-rate="0.8">🐢 Đọc chậm 0.8×</button>' +
+    '<button type="button" class="btn btn-sm btn-blue" data-act="v4SpeakSpeed" data-rate="1.0">🔊 Đọc chuẩn 1.0×</button></div>';
 
   root.innerHTML = buildImpersonateBarHtml() + renderV4TesterOmnibarHtml_() +
     '<div class="wa-shell s16-no-copy">' +
@@ -161,17 +182,19 @@ function renderV4PastelFlashcardScreen_(root) {
         '<b style="font-size:13.5px;color:#0f172a;">' + escapeHtml(ex.unitPart) + '</b></div>' +
       '<div class="wa-body">' +
         (typeof renderFcNavStripHtml_ === 'function' ? renderFcNavStripHtml_(ex) : '') +
-        '<div class="fc-pastel-stage">' +
-          '<div class="fc-pastel-card ' + themeCls + (V4WorldAState.fcFlipped ? ' is-back' : ' is-front') + '" data-act="v4FlipPastelFc">' +
-            renderV4WatermarkOverlayHtml_() +
-            '<div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3;">' +
-              '<span class="pill" style="background:rgba(255,255,255,0.85);color:#0f172a;">' + (V4WorldAState.fcFlipped ? 'MẶT SAU · ĐÁP ÁN &amp; MẸO' : 'MẶT TRƯỚC · THỬ THÁCH') + '</span>' +
-              '<button type="button" class="btn btn-sm" style="background:#fff;" data-act="heartFc">' + (saved ? '❤️ Đã lưu' : '🤍 Lưu ôn') + '</button></div>' +
-            '<div style="position:relative;z-index:3;padding:12px 0;">' + faceHtml + '</div>' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;position:relative;z-index:3;">' +
-              '<button type="button" class="btn btn-sm" style="background:#fff;" data-act="v4SpeakSpeed" data-rate="0.8">🐢 Đọc chậm 0.8×</button>' +
-              '<button type="button" class="btn btn-sm btn-blue" data-act="v4SpeakSpeed" data-rate="1.0">🔊 Đọc chuẩn 1.0×</button>' +
-            '</div></div></div>' +
+        '<div class="fc-pastel-stage ' + themeCls + '">' +
+          '<div id="s16Fc3dInner" class="fc3d-inner' + (V4WorldAState.fcFlipped ? ' is-flipped' : '') + '" data-act="v4FlipPastelFc">' +
+            '<div class="fc3d-face fc3d-front">' + renderV4WatermarkOverlayHtml_() +
+              '<div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3;"><span class="pill" style="background:rgba(255,255,255,0.88);color:#0f172a;">MẶT TRƯỚC · THỬ THÁCH</span><button type="button" class="btn btn-sm" style="background:#fff;" data-act="heartFc">' + (saved ? '❤️ Đã lưu' : '🤍 Lưu ôn') + '</button></div>' +
+              '<div style="text-align:center;margin:auto 0;position:relative;z-index:3;padding:12px 0;"><div style="font-size:clamp(30px,6.8vw,48px);font-weight:800;line-height:1.25;">' + escapeHtml(frontTitle) + '</div><div style="margin-top:20px;font-size:13.5px;opacity:0.75;">👆 Chạm vào thẻ để lật 3D xem nghĩa &amp; mẹo nhớ</div></div>' +
+              footBtns +
+            '</div>' +
+            '<div class="fc3d-face fc3d-back">' + renderV4WatermarkOverlayHtml_() +
+              '<div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3;"><span class="pill" style="background:rgba(255,255,255,0.88);color:#0f172a;">MẶT SAU · ĐÁP ÁN &amp; MẸO</span><button type="button" class="btn btn-sm" style="background:#fff;" data-act="heartFc">' + (saved ? '❤️ Đã lưu' : '🤍 Lưu ôn') + '</button></div>' +
+              '<div style="text-align:center;margin:auto 0;position:relative;z-index:3;padding:10px 0;">' + backHtml + trapBox + '</div>' +
+              footBtns +
+            '</div>' +
+          '</div></div>' +
         '<div class="grid-2" style="max-width:680px;margin:14px auto 0 auto;gap:10px;">' +
           '<button type="button" class="btn" style="background:#fff;" data-act="v4FcNav" data-dir="-1">← Thẻ trước</button>' +
           '<button type="button" class="btn ' + (ex.idx === ex.qs.length - 1 ? 'btn-green' : 'btn-blue') + '" data-act="v4FcNav" data-dir="1">' + (ex.idx === ex.qs.length - 1 ? 'Hoàn thành ✓' : 'Thẻ tiếp →') + '</button>' +
@@ -226,7 +249,10 @@ async function handleV4WorldAClick(act, el) {
     var ex = AppState.exam; if (!ex) return true;
     V4WorldAState.fcFlipped = !V4WorldAState.fcFlipped; V4WorldAState.fcFlipAt = Date.now();
     ex.flipped = ex.flipped || {}; ex.flipped[ex.idx] = true;
-    renderCurrentScreen(); return true;
+    var cardEl = document.getElementById('s16Fc3dInner');
+    if (cardEl) cardEl.classList.toggle('is-flipped', V4WorldAState.fcFlipped);
+    else renderCurrentScreen();
+    return true;
   }
   if (act === 'v4FcNav') {
     var ex2 = AppState.exam; if (!ex2) return true;
