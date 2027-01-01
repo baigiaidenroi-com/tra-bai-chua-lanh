@@ -239,8 +239,38 @@ var V4RebootS16 = (function () {
     return { status: 'ok', v4Board: readBoardRaw_(), message: done === false ? 'Đã mở lại mục nhắc!' : '✅ Đã chốt xong & tự ẩn khỏi Bảng Việc Chờ!' };
   }
 
+
+  var PROP_TEST3P = 'S16_CLASS_TEST3P_V1';
+  function getClassTest3pMap(grade) {
+    try {
+      var raw = PropertiesService.getScriptProperties().getProperty(PROP_TEST3P);
+      var db = raw ? CoreHub.safeJsonParse(raw, {}) : {};
+      return db[CoreHub.normalizeGrade(grade)] || {};
+    } catch (e) { return {}; }
+  }
+  function saveClassTest3p(grade, rawSid, rawScore, note) {
+    var g = CoreHub.normalizeGrade(grade), sid = String(rawSid || '').trim().toUpperCase();
+    var sc = Math.max(0, Math.min(10, Math.round((parseFloat(rawScore) || 0) * 10) / 10));
+    if (!sid || sid === 'T11') return { status: 'error', message: 'Hãy nhập Mã Học Sinh hợp lệ!' };
+    var p = PropertiesService.getScriptProperties(), raw = p.getProperty(PROP_TEST3P), db = raw ? CoreHub.safeJsonParse(raw, {}) : {};
+    db[g] = db[g] || {};
+    db[g][sid] = { score: sc, note: String(note || '').trim().slice(0, 120), at: CoreHub.formatDateVN(new Date(), true) };
+    p.setProperty(PROP_TEST3P, JSON.stringify(db));
+    try { CacheService.getScriptCache().remove('S16_COCKPIT_V1'); } catch (e) {}
+    return { status: 'ok', grade: g, studentId: sid, entry: db[g][sid], classTest3pMap: db[g], message: '✅ Đã lưu điểm Kiểm tra 3 phút tại lớp của ' + sid + ': ' + sc + '/10đ!' };
+  }
+  function claimTrapTipReward(gSS, stuSh, rowNum, sid, inv) {
+    var nowMs = Date.now(), wk = Utilities.formatDate(CoreHub.nowVN(), S16_META.tz, "yyyy'W'ww");
+    if (inv._trapRewWk === wk) return { status: 'ok', alreadyClaimed: true, inventory: inv, message: 'Tuần này bạn đã nhận thưởng 15 Mẹo Bẫy rồi!' };
+    inv._trapRewWk = wk;
+    inv._fcNoteUntil = Math.max(parseInt(inv._fcNoteUntil, 10) || 0, nowMs) + 86400000;
+    var expAdd = awardPetExp(inv, 25, nowMs);
+    CoreHub.safeWriteVault(stuSh, rowNum, COL_MAP.STUDENTS.INV_JSON + 1, JSON.stringify(inv), sid + '_INV');
+    return { status: 'ok', inventory: inv, expGained: expAdd, message: '🎉 Hoàn thành 15 thẻ Mẹo & Bẫy (5s/thẻ)! Tặng ngay [THỦY] Bùa Mẹo Bẫy (24h) + ' + expAdd + ' ✨ Linh Khí!' };
+  }
+
   return {
-    LEGACY_L1_PRICES: LEGACY_L1_PRICES, getV4NewCharmsCatalog: getV4NewCharmsCatalog, isRetiredL1Item: isRetiredL1Item,
+    LEGACY_L1_PRICES: LEGACY_L1_PRICES, getClassTest3pMap: getClassTest3pMap, saveClassTest3p: saveClassTest3p, claimTrapTipReward: claimTrapTipReward, getV4NewCharmsCatalog: getV4NewCharmsCatalog, isRetiredL1Item: isRetiredL1Item,
     refundLegacyL1CharmsInLock: refundLegacyL1CharmsInLock, refundLegacyL1ForStudent: refundLegacyL1ForStudent, refundAllLegacyL1InGrade: refundAllLegacyL1InGrade,
     awardPetExp: awardPetExp, computeAfkAndExpState: computeAfkAndExpState, claimAfkJar: claimAfkJar, claimLv5OverflowChest: claimLv5OverflowChest,
     useV4Charm: useV4Charm, getAdminBoardState: readBoardRaw_, getWorldBPolicy: function () { return readBoardRaw_().worldBPolicy; },

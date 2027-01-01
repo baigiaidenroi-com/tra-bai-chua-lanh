@@ -63,3 +63,4 @@ Production cần chốt S16_ALLOW_PRODUCTION sau nghiệm thu. Mọi giới hạ
 | `S16_DEV_WATCH_V1` | ScriptProperties | Theo dõi lịch sử đổi thiết bị 7 ngày gần nhất theo học sinh (`grade:sid`) để tự động bật cảnh báo đỏ trên Admin T11 khi `>= 3` máy hoặc `>= 3` lần đổi (`v3.56`). |
 | `S16_V4_ADMIN_BOARD_V1` | ScriptProperties | Lưu cấu hình Công Tắc Thế Giới B (`FULL_OPEN`/`LIMIT_30M`/`LIMIT_20M`/`LIMIT_15M`/`WEEKEND_ONLY`/`EXAM_OFF`) và trạng thái tick ẩn của Bảng Việc Cần Chốt trên Admin T11 (`v3.57`). |
 | `S16_V4_GRAMMAR_VIDEO_V1` | ScriptProperties | Danh mục 12–18 chuyên đề Học Viện Ngữ Pháp Video YouTube theo Khối/Unit + Công thức chốt & Bẫy TS10 (`v3.58`). |
+| `S16_CLASS_TEST3P_V1` | ScriptProperties | Lưu điểm Kiểm tra 3 phút tại lớp theo từng học sinh để đối chứng với điểm L1 ở nhà trên Cổng Phụ Huynh (`v3.59`). |

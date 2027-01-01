@@ -29,7 +29,7 @@ function extractFcTrap_(q) {
   var trapHtml = traps.length ? ('<div class="fc-trap-box"><div class="fc-trap-head">⚡ BẪY HAY NHẦM — CẨN THẬN KẺO MẤT ĐIỂM!</div><div class="fc-trap-body">' + traps.map(function (t) { return escapeHtml(t).replace(/\n/g, '<br>'); }).join('<br>') + '</div></div>') : '';
   return { meaning: mClean, examples: exClean, trapHtml: trapHtml };
 }
-function renderFlashcardScreen(root) {
+function renderFlashcardScreen(root) { if (typeof renderV4PastelFlashcardScreen_ === 'function' && renderV4PastelFlashcardScreen_(root)) return;
   var ex = AppState.exam; if (!ex || !ex.qs.length) { goScreen('dashboard'); return; }
   var q = ex.qs[ex.idx], mem = (AppState.profile && AppState.profile.memoryBox && AppState.profile.memoryBox[ex.subj]) || [];
   var saved = mem.some(function (x) { return x.vn === q.vn; }), tpInfo = extractFcTrap_(q);
@@ -162,7 +162,7 @@ function renderExamScreen(root) {
     var ans = (sp.length > 1 ? sp[1] : sp[0]).replace(/[\*~]/g, '').trim();
     return '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"><b style="min-width:58px;font-size:12px;color:var(--blue);">' + escapeHtml(lb) + '</b><input class="inp exam-inp" data-ans="' + escapeHtml(ans) + '" data-pos="' + escapeHtml(lb) + '"' + roAttr + ' placeholder="Gõ đáp án..."></div>';
   }).join('') : '<input class="inp exam-inp" data-ans="' + escapeHtml(String(q.en || '').replace(/[\*~]/g, '').trim()) + '"' + roAttr + ' placeholder="Gõ đáp án Tiếng Anh...">';
-  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_('<span class="pill" style="background:#111;color:#facc15;">' + escapeHtml(ex.unitPart) + '</span>') +
+  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame s16-no-copy" style="position:relative;">' + (typeof renderV4WatermarkOverlayHtml_ === 'function' ? renderV4WatermarkOverlayHtml_() : '') + buildStudyFrameHead_('<span class="pill" style="background:#111;color:#facc15;">' + escapeHtml(ex.unitPart) + '</span>') +
     '<div class="royal-body" style="background:var(--ds-canvas);"><div class="s16-read-cap">' + modeBanner +
       '<div id="s16CheatBanner">' + (ex.lastWarnMsg ? '<div class="neo-card" style="background:#dc2626;color:#fef08a;border-color:#111;font-size:12px;font-weight:900;text-align:center;margin-bottom:8px;">' + escapeHtml(ex.lastWarnMsg) + '</div>' : '') + '</div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:2.5px solid #111;padding-bottom:8px;margin-bottom:10px;">' +

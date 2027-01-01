@@ -166,7 +166,7 @@ function s16ApiLoginSync_(grade, fRec, params) {
       blackbook: isPrevLock ? { errors: [], fixed: [] } : CoreHub.safeNormalizeBlackbook(row[S.BB_JSON]),
       memoryBox: CoreHub.safeNormalizeMemoryBox(row[S.MEM_JSON]), penaltyChecked: String(row[S.PENALTY_CHK] || '')
     } : null,
-    attendance: attRes, tax: taxRes, legacyRefund: legacyRef, deficitSummary: (!isPrevLock && fresh && typeof GrammarAcademyS16 !== 'undefined') ? GrammarAcademyS16.computeDeficitSummary(gSS, grade, sid, row, invRow) : null, recentLogs: isPrevLock ? [] : page.logs, totalLogsCount: isPrevLock ? 0 : page.total,
+    attendance: attRes, tax: taxRes, legacyRefund: legacyRef, classTest3p: (typeof V4RebootS16 !== 'undefined' ? (V4RebootS16.getClassTest3pMap(grade)[sid] || null) : null), deficitSummary: (!isPrevLock && fresh && typeof GrammarAcademyS16 !== 'undefined') ? GrammarAcademyS16.computeDeficitSummary(gSS, grade, sid, row, invRow) : null, recentLogs: isPrevLock ? [] : page.logs, totalLogsCount: isPrevLock ? 0 : page.total,
     dashboardCache: isPrevLock ? {} : s16ReadDashboardCache_(grade),
     pvpState: (!skipPvp && typeof PvPS16 !== 'undefined') ? PvPS16.getStudentState(grade, sid) : null
   };

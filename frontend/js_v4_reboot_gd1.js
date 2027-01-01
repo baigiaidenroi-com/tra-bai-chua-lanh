@@ -39,11 +39,13 @@ function renderV4AdminBoardHtml_() {
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
       '<div style="font-size:13.5px;font-weight:700;color:#1e3a8a;">🎛️ CÔNG TẮC THẾ GIỚI B: <span class="pill" style="background:#fef08a;color:#9a3412;">' + escapeHtml((bd.worldBPolicy && bd.worldBPolicy.label) || 'Mở Full') + '</span></div>' +
       '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">' + mBtns +
+        '<button type="button" class="btn btn-sm btn-green" style="padding:4px 8px;font-size:12px;" data-act="v4AdminOpenNewUi">👁️ Mở Giao Diện Mới Full (T1)</button>' +
         '<button type="button" class="btn btn-sm btn-blue" style="padding:4px 8px;font-size:12px;" data-act="v4RefundL1Grade" title="Thu hồi bùa L1 cũ & hoàn 100% Vàng cho cả Khối">♻️ Hoàn Vàng Bùa L1 Cũ</button>' +
       '</div></div>' +
     (pends.length
       ? '<details open style="margin-top:7px;"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:#991b1b;">📌 BẢNG VIỆC CẦN CHỐT (' + pends.length + ' mục chưa khóa · Xong tự ẩn)</summary>' + pRows + '</details>'
       : '<div style="margin-top:6px;font-size:12.5px;color:#15803d;font-weight:700;">✅ Bảng Việc Cần Chốt đã xử lý sạch 100%!</div>') +
+  '<div style="margin-top:7px;padding-top:6px;border-top:1px dashed #cbd5e1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span style="font-size:12.5px;font-weight:700;color:#1e3a8a;">⚖️ Nhập nhanh Điểm Test 3p tại lớp:</span><input id="v4T3Sid" class="inp" style="width:95px;padding:3px 7px;font-size:12px;" placeholder="Mã HS (T1)"><input id="v4T3Score" type="number" step="0.5" min="0" max="10" class="inp" style="width:80px;padding:3px 7px;font-size:12px;" placeholder="Điểm"><button type="button" class="btn btn-sm btn-blue" style="padding:3px 9px;font-size:12px;" data-act="v4SaveTest3p">💾 Lưu điểm 3p</button></div>' +
   '</div>';
 }
 

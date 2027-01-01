@@ -2948,6 +2948,124 @@ body.lite-mode .ticker-flash-inner { animation: none !important; padding-left: 0
 .s16-rev-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; align-items: start; }
 @media (max-width: 820px) { .s16-gr-grid, .s16-rev-grid { grid-template-columns: 1fr; } }
 
+/* =========================================================================
+   FILE: css_v4_world_a_pastel.css | S16 v3.59 (GĐ 3: THẾ GIỚI A SỔ TAY PASTEL + 3 MÀU FLASHCARD + MẠNG NHỆN 6 TRỤC TO HẾT CỠ)
+   ========================================================================= */
+
+/* Tester Omnibar (chỉ hiện cho T1, T2, T11 để nhảy 1-click mọi khu vực mới/cũ) */
+.s16-tester-omni {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  background: linear-gradient(90deg, #0f172a, #1e3a8a); color: #f8fafc;
+  padding: 6px 10px; border-radius: 10px; border: 2px solid #facc15; margin-bottom: 8px;
+}
+.s16-tester-omni .btn-sm { padding: 4px 8px !important; font-size: 12px !important; }
+
+/* Thế Giới A — Sổ Tay Pastel 0% Game */
+.wa-shell {
+  max-width: 1040px; margin: 0 auto; background: #fdfbf7;
+  border: 2.5px solid #1e293b; border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08); overflow: hidden;
+}
+.wa-topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: #ffffff; border-bottom: 2px solid #e2e8f0; padding: 10px 16px;
+}
+.wa-body {
+  padding: 14px 16px 20px 16px;
+  background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(148, 163, 184, 0.14) 31px, rgba(148, 163, 184, 0.14) 32px);
+}
+.wa-room-card {
+  background: #ffffff; border: 2px solid #1e293b; border-radius: 14px;
+  padding: 14px; margin-bottom: 14px; box-shadow: 4px 4px 0 #cbd5e1;
+}
+.wa-room-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1.5px dashed #cbd5e1;
+}
+.wa-sub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.wa-note-tile {
+  position: relative; border: 2px solid #1e293b; border-radius: 12px; padding: 12px 12px 12px 16px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+}
+.wa-note-tile::before {
+  content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 6px;
+  background: radial-gradient(circle, #475569 2.2px, transparent 2.5px) center/6px 14px repeat-y;
+  opacity: 0.45;
+}
+.wa-tile-vocab { background: #fef9c3; }
+.wa-tile-wf { background: #f3e8ff; }
+.wa-tile-prep { background: #ffedd5; }
+
+/* Cánh Cổng Thế Giới B (Đêm Hoàng Cung) tách biệt khỏi Thế Giới A */
+.wa-portal-b {
+  background: linear-gradient(135deg, #0f172a 0%, #31102f 55%, #7f1d1d 100%);
+  color: #fef3c7; border: 2.5px solid #f59e0b; border-radius: 14px;
+  padding: 14px 16px; box-shadow: 0 8px 22px rgba(127, 29, 29, 0.25);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+
+/* Flashcard Sổ Tay Pastel 3 Màu Khoa Học (Vocab · Word Form · Prep) */
+.fc-pastel-stage { position: relative; max-width: 680px; margin: 0 auto; }
+.fc-pastel-card {
+  position: relative; min-height: 390px; border: 2.5px solid #1e293b; border-radius: 18px;
+  padding: 24px 22px 20px 30px; box-shadow: 6px 6px 0 rgba(30, 41, 59, 0.16);
+  display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.18s ease;
+}
+.fc-pastel-card::before {
+  content: ""; position: absolute; left: 9px; top: 18px; bottom: 18px; width: 10px;
+  background: radial-gradient(circle, #334155 3px, transparent 3.4px) center/10px 22px repeat-y;
+  opacity: 0.4; pointer-events: none;
+}
+.fc-p-vocab.is-front { background: #fef9c3; color: #1e293b; }
+.fc-p-vocab.is-back { background: #dcfce7; color: #14532d; }
+.fc-p-wordform.is-front { background: #f3e8ff; color: #3b0764; }
+.fc-p-wordform.is-back { background: #e0f2fe; color: #0c4a6e; }
+.fc-p-prep.is-front { background: #ffedd5; color: #7c2d12; }
+.fc-p-prep.is-back { background: #ccfbf1; color: #134e4a; }
+
+/* Thủy Vân Chìm Định Danh Học Sinh & Chống Sao Chép / In Ấn */
+.s16-no-copy { user-select: none; -webkit-user-select: none; }
+.s16-wm-layer {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2;
+  display: flex; align-items: center; justify-content: center; opacity: 0.085;
+  font-size: 16px; font-weight: 800; color: #0f172a; transform: rotate(-22deg);
+  white-space: nowrap; letter-spacing: 1px;
+}
+@media print {
+  body * { display: none !important; }
+  body::after {
+    content: "Bản quyền hệ thống Trả Bài S16 (Ths. Nguyễn Tiến) — Không hỗ trợ in ấn hoặc sao chép đề thi.";
+    display: block !important; font-size: 20px; font-weight: 700; padding: 48px; text-align: center; color: #0f172a;
+  }
+}
+
+/* Cổng Phụ Huynh 0% Game + Biểu Đồ Mạng Nhện 6 Trục TO HẾT CỠ */
+.ph4-shell {
+  max-width: 1020px; margin: 0 auto; background: #ffffff;
+  border: 2px solid #1e3a8a; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 8px 24px rgba(30, 58, 138, 0.08);
+}
+.ph4-head {
+  background: #0f172a; color: #ffffff; padding: 12px 16px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.ph4-spider-hero {
+  background: #ffffff; border: 2px solid #cbd5e1; border-radius: 14px;
+  padding: 12px 14px; margin-bottom: 14px;
+}
+.ph4-spider-box { position: relative; width: 100%; max-width: 820px; height: 500px; margin: 0 auto; }
+.ph4-heat-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 5px; }
+.ph4-heat-cell {
+  aspect-ratio: 1; border-radius: 6px; border: 1px solid rgba(15, 23, 42, 0.15);
+  display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700;
+}
+@media (max-width: 780px) {
+  .wa-sub-grid { grid-template-columns: 1fr; }
+  .ph4-spider-box { height: 390px; }
+  .ph4-heat-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+}
+
 </style>
 </head>
 <body>
@@ -2993,7 +3111,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.58', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.59', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -3131,7 +3249,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.58',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.59',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -3291,8 +3409,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbySPvsBdKfx1IIiEnaODNtrRqqFg40sfVOfYXZtZ8sRcNoiGfSY2fZ5WgY0zMetJQc1Nw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'v3.58',
-  BUILD_ID: 'BLD-20270102-S16-v3.58'
+  CLIENT_VERSION: 'v3.59',
+  BUILD_ID: 'BLD-20270102-S16-v3.59'
 };
 var PETS_S16 = [
   { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
@@ -4276,7 +4394,7 @@ function renderLoginScreen(root) {
         petBlockHtml +
         '<div style="border-top:1px dashed var(--ds-border-strong);padding-top:10px;text-align:center;font-weight:900;font-size:13.5px;color:#991B1B;margin-bottom:7px;">3. NHẬP MÃ HỌC SINH VÀO SẢNH</div>' +
         '<div class="login-submit-row login-one-row"><input id="s16LoginId" class="inp" placeholder="Mã HS (VD: 91)" value="' + escapeHtml(AppState.studentId) + '" autocomplete="off">' +
-        '<button id="s16BtnLogin" class="btn btn-red" data-act="doLogin">TIẾP CHỈ LÊN ĐIỆN!</button></div>' +
+        '<button id="s16BtnLogin" class="btn btn-red" data-act="doLogin">VÀO HỆ THỐNG →</button></div>' + (typeof renderV4QuickTestLoginStrip_ === 'function' ? renderV4QuickTestLoginStrip_() : '') +
       '</div></div>';
   var lgWarm = AppState.grade || S16Local.getItem('s16_last_grade') || (/[?&]sb=1/i.test(window.location.search) ? 'SANDBOX' : '');
   if (lgWarm) prewarmGradeInit(lgWarm);
@@ -4364,7 +4482,7 @@ async function performLogin() {
       AppState.profile = sync.profile; AppState.studentName = (sync.profile && sync.profile.name) || id;
       AppState.recentLogs = sync.recentLogs || []; AppState.totalLogs = sync.totalLogsCount || 0;
       AppState.dashboardCache = sync.dashboardCache || {}; if (sync.pvpState) AppState.pvpState = sync.pvpState; AppState.previewDoneCount = parseInt(sync.previewDoneCount, 10) || 0;
-      AppState.loginNotice = { att: sync.attendance, tax: sync.tax }; if (sync.deficitSummary) AppState.deficitSummary = sync.deficitSummary; if (sync.legacyRefund && sync.legacyRefund.refundedGold > 0) AppUI.toast(sync.legacyRefund.message, 6000);
+      AppState.loginNotice = { att: sync.attendance, tax: sync.tax }; if (sync.deficitSummary) AppState.deficitSummary = sync.deficitSummary; AppState.classTest3p = sync.classTest3p || null; if (!AppState.worldMode) AppState.worldMode = 'worldA'; if (sync.legacyRefund && sync.legacyRefund.refundedGold > 0) AppUI.toast(sync.legacyRefund.message, 6000);
       if (typeof S16SwrCache !== 'undefined') S16SwrCache.save(AppState.grade, id);
       var bKey = 'bank_' + AppState.grade + '_' + AppState.vocabVersion, cachedBank = await IDBStore.get(bKey);
       if (cachedBank) { AppState.bank = cachedBank; AppState._bankPromise = null; }
@@ -4417,7 +4535,7 @@ function calcBankVocabStats() {
   return { total: b1 + b2 + cl, b1: b1, b2: b2, c: cl };
 }
 // SANH CHINH FULL GIAO DIEN HOANG GIA GOC (BONG LOC + KHO BAC + TOP PHU HAO + TRI THUC + 8 NUT + GHI CHU + DEADLINE + 2 SANH)
-function renderDashboardScreen(root) {
+function renderDashboardScreen(root) { if (AppState.worldMode !== 'worldB' && typeof renderWorldADashboardScreen_ === 'function') { renderWorldADashboardScreen_(root); return; }
   var isPrev = (typeof isStudentPreviewMode === 'function' && isStudentPreviewMode());
   var p = AppState.profile || { gold: 0, blackbook: { errors: [] }, inventory: {}, memoryBox: { vocab: [], prep: [], wordform: [] } };
   var pv = AppState.pvpState || {}, bf = pv.activeBuffs || {}, dc = AppState.dashboardCache || {};
@@ -4522,7 +4640,7 @@ function renderDashboardScreen(root) {
     : ('<details class="neo-card" style="background:#eff6ff;border-color:#2563eb;padding:11px 13px;"><summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;font-size:13.5px;color:#1d4ed8;"><span style="display:inline-flex;align-items:center;gap:6px;">' + (typeof s16ArtImg === 'function' ? s16ArtImg('ic_note_mentor', 'ev-mini-ic', 'Ghi Chú Thái Phó', '📜') : '📜') + 'GHI CHÚ TỪ THÁI PHÓ</span><span class="pill" style="background:#2563eb;color:#fff;">▼ BẤM XEM</span></summary><div style="margin-top:8px;padding-top:8px;border-top:2px dashed #60a5fa;font-size:13px;font-weight:700;white-space:pre-wrap;line-height:1.55;">' + escapeHtml(noteBody) + '</div></details>');
   var testBanner = (!isPrev && typeof renderPreviewHeroHtml === 'function') ? renderPreviewHeroHtml() : '';
 
-  root.innerHTML = buildImpersonateBarHtml() + '<div class="pc-dash-stage">' + cpL + '<div class="pc-center-col"><div class="royal-frame' + vipFrameCls + '">' +
+  root.innerHTML = buildImpersonateBarHtml() + (typeof renderV4TesterOmnibarHtml_ === 'function' ? renderV4TesterOmnibarHtml_() : '') + '<div style="max-width:1040px;margin:0 auto 6px auto;"><button type="button" class="btn btn-sm btn-blue" data-act="v4GoWorldA">← VỀ BÀN HỌC (THẾ GIỚI A · 0% GAME)</button></div><div class="pc-dash-stage">' + cpL + '<div class="pc-center-col"><div class="royal-frame' + vipFrameCls + '">' +
       '<div class="ticker-bar"><div class="ticker-inner">' + escapeHtml(tkLine1) + '</div></div>' + vipTickerHtml +
       '<div class="royal-header dash-header">' +
         '<div class="dash-brand-col">' + avHtml + '<div style="min-width:0;flex:1;"><div style="font-size:clamp(14px,3.8vw,16px);font-weight:900;color:var(--ds-ink);line-height:1.2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>TRẢ BÀI CHỮA LÀNH</span><span style="font-size:10.5px;font-weight:900;background:#141210;color:#FACC15;padding:1px 6px;border-radius:6px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div><div style="font-size:12.5px;font-weight:800;color:var(--ds-ink-sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><b style="color:#991B1B;">' + escapeHtml(AppState.studentName + myNick) + '</b> (' + escapeHtml(AppState.studentId) + ') · ' + escapeHtml(petSub) + '</div>' + buffsHtml + '</div></div>' +
@@ -4638,7 +4756,7 @@ function extractFcTrap_(q) {
   var trapHtml = traps.length ? ('<div class="fc-trap-box"><div class="fc-trap-head">⚡ BẪY HAY NHẦM — CẨN THẬN KẺO MẤT ĐIỂM!</div><div class="fc-trap-body">' + traps.map(function (t) { return escapeHtml(t).replace(/\n/g, '<br>'); }).join('<br>') + '</div></div>') : '';
   return { meaning: mClean, examples: exClean, trapHtml: trapHtml };
 }
-function renderFlashcardScreen(root) {
+function renderFlashcardScreen(root) { if (typeof renderV4PastelFlashcardScreen_ === 'function' && renderV4PastelFlashcardScreen_(root)) return;
   var ex = AppState.exam; if (!ex || !ex.qs.length) { goScreen('dashboard'); return; }
   var q = ex.qs[ex.idx], mem = (AppState.profile && AppState.profile.memoryBox && AppState.profile.memoryBox[ex.subj]) || [];
   var saved = mem.some(function (x) { return x.vn === q.vn; }), tpInfo = extractFcTrap_(q);
@@ -4771,7 +4889,7 @@ function renderExamScreen(root) {
     var ans = (sp.length > 1 ? sp[1] : sp[0]).replace(/[\*~]/g, '').trim();
     return '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"><b style="min-width:58px;font-size:12px;color:var(--blue);">' + escapeHtml(lb) + '</b><input class="inp exam-inp" data-ans="' + escapeHtml(ans) + '" data-pos="' + escapeHtml(lb) + '"' + roAttr + ' placeholder="Gõ đáp án..."></div>';
   }).join('') : '<input class="inp exam-inp" data-ans="' + escapeHtml(String(q.en || '').replace(/[\*~]/g, '').trim()) + '"' + roAttr + ' placeholder="Gõ đáp án Tiếng Anh...">';
-  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame">' + buildStudyFrameHead_('<span class="pill" style="background:#111;color:#facc15;">' + escapeHtml(ex.unitPart) + '</span>') +
+  root.innerHTML = buildImpersonateBarHtml() + '<div class="royal-frame s16-no-copy" style="position:relative;">' + (typeof renderV4WatermarkOverlayHtml_ === 'function' ? renderV4WatermarkOverlayHtml_() : '') + buildStudyFrameHead_('<span class="pill" style="background:#111;color:#facc15;">' + escapeHtml(ex.unitPart) + '</span>') +
     '<div class="royal-body" style="background:var(--ds-canvas);"><div class="s16-read-cap">' + modeBanner +
       '<div id="s16CheatBanner">' + (ex.lastWarnMsg ? '<div class="neo-card" style="background:#dc2626;color:#fef08a;border-color:#111;font-size:12px;font-weight:900;text-align:center;margin-bottom:8px;">' + escapeHtml(ex.lastWarnMsg) + '</div>' : '') + '</div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:2.5px solid #111;padding-bottom:8px;margin-bottom:10px;">' +
@@ -10422,7 +10540,7 @@ function destroyParentCharts_() {
   _parentPieChart = null;
 }
 
-function renderParentScreen(root) {
+function renderParentScreen(root) { if (typeof renderV4ParentPortalScreen_ === 'function' && renderV4ParentPortalScreen_(root)) return;
   destroyParentCharts_();
   var p = AppState.profile || { gold: 0, blackbook: { errors: [], fixed: [] }, startUnit: 1, penaltyChecked: '' };
   var logs = AppState.recentLogs || [], semStart = AppState.semesterStartUnit || 7, tgtU = Math.max(AppState.targetUnit || semStart, semStart);
@@ -11884,7 +12002,7 @@ async function handleAdminTs10StudioClick_(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_ingest.js | S16 v3.58 — BUOC 3 (ZERO-DOM-TEXT DRIVE HOAN THIEN) & BUOC 4 (STAGING)
+// FILE: js_admin_ts10_ingest.js | S16 v3.59 — BUOC 3 (ZERO-DOM-TEXT DRIVE HOAN THIEN) & BUOC 4 (STAGING)
 // =========================================================================
 
 var AdmTs10IngestState = { data: null, loadedGrade: '', selectedJobId: '', syncing: false, lastError: '' };
@@ -11979,7 +12097,7 @@ function renderAdmTs10IngestHtml_() {
             var au = safeDriveUrl_(a.url);
             return au ? ('<a class="s16-file-chip" href="' + escapeHtml(au) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;border-color:#16a34a;color:#14532d;">📄 ' + escapeHtml(a.name) + ' <small>(' + (a.sizeKb || 0) + ' KB)</small></a>') : '';
           }).join('') + '</div></div>')
-      : '<div style="margin-top:8px;color:#64748b;font-size:13.5px;">Các mẻ chạy từ bản v3.58 trở đi sẽ tự động tải toàn bộ file Word (.docx) &amp; Markdown (.md) hoàn thiện lên Google Drive để bấm mở ngay tại đây.</div>';
+      : '<div style="margin-top:8px;color:#64748b;font-size:13.5px;">Các mẻ chạy từ bản v3.59 trở đi sẽ tự động tải toàn bộ file Word (.docx) &amp; Markdown (.md) hoàn thiện lên Google Drive để bấm mở ngay tại đây.</div>';
 
     jobBody = '<div style="background:#f8fafc;border:1.5px solid #93c5fd;border-radius:10px;padding:12px 14px;margin-top:10px;">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
@@ -12053,7 +12171,7 @@ async function handleAdminTs10IngestClick_(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.58 — TOP BAR LED, TIER BEST & CAM NANG
+// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.59 — TOP BAR LED, TIER BEST & CAM NANG
 // MO TA: 1. Dan den chip LED LIVE tren Top Bar Admin (nhap nhay that khi AI chay).
 //        2. Chu thich day du moi ky hieu (Ban 503, HAN=0, Nghi 1p, Het ngay, Ko mo...).
 //        3. Bang tu van "Tier nao xai viec gi la BEST" thong minh, gon mat.
@@ -12361,7 +12479,7 @@ function renderKhModelPickerHtml_(v, dis) {
 
 
 // =========================================================================
-// FILE: js_ai_inspector.js | S16 v3.58 — AI PROVENANCE & DRIVE LIVE MERGER
+// FILE: js_ai_inspector.js | S16 v3.59 — AI PROVENANCE & DRIVE LIVE MERGER
 // MO TA: 1. AN 100% tren moi tai khoan hoc sinh thuong (0 lo ten model AI!).
 //        2. CHI hien tren T1, T2 va Admin T11: hien ro model/tier tao noi dung,
 //           menu chon ALL MODEL xep Tier S+ -> D + GROQ, nut [AI CHAY LAI],
@@ -12603,7 +12721,7 @@ function renderPenaltyInspectorBarHtml_(modelId, selId, actName, extraAttr, visi
 
 
 // =========================================================================
-// FILE: js_ai_diff_studio.js | S16 v3.58 — DIFF SONG SONG & SUPER PROMPT
+// FILE: js_ai_diff_studio.js | S16 v3.59 — DIFF SONG SONG & SUPER PROMPT
 // MO TA: 1. So sanh SONG SONG Ban Cu vs Ban Moi (AI Chay Lai / Super Prompt)
 //           kem Kiem dinh 5 Cong + Chon ghep tung truong (Cherry-Pick).
 //        2. Xuat Super Prompt (Don le & Hang loat) mang ra Chat Neon/Pro
@@ -13012,7 +13130,7 @@ async function handleAiInspectorChange_(target) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.58 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.59 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Chuyen tab 0ms khong lag, soi gom 3 cot/luot nhanh gap 3x,
 //        xep hang Model tu XIN NHAT (S+) -> DOM NHAT (D), co nut soi rieng
 //        cac key vang/loi trong 3 giay & dich loi Google/Groq chuan xac.
@@ -13077,7 +13195,7 @@ async function loadAdminKeyHub_(force) {
         }).catch(function () {});
       }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.58.');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.59.');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub: ' + String((e && e.message) || e);
@@ -15140,11 +15258,13 @@ function renderV4AdminBoardHtml_() {
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
       '<div style="font-size:13.5px;font-weight:700;color:#1e3a8a;">🎛️ CÔNG TẮC THẾ GIỚI B: <span class="pill" style="background:#fef08a;color:#9a3412;">' + escapeHtml((bd.worldBPolicy && bd.worldBPolicy.label) || 'Mở Full') + '</span></div>' +
       '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">' + mBtns +
+        '<button type="button" class="btn btn-sm btn-green" style="padding:4px 8px;font-size:12px;" data-act="v4AdminOpenNewUi">👁️ Mở Giao Diện Mới Full (T1)</button>' +
         '<button type="button" class="btn btn-sm btn-blue" style="padding:4px 8px;font-size:12px;" data-act="v4RefundL1Grade" title="Thu hồi bùa L1 cũ & hoàn 100% Vàng cho cả Khối">♻️ Hoàn Vàng Bùa L1 Cũ</button>' +
       '</div></div>' +
     (pends.length
       ? '<details open style="margin-top:7px;"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:#991b1b;">📌 BẢNG VIỆC CẦN CHỐT (' + pends.length + ' mục chưa khóa · Xong tự ẩn)</summary>' + pRows + '</details>'
       : '<div style="margin-top:6px;font-size:12.5px;color:#15803d;font-weight:700;">✅ Bảng Việc Cần Chốt đã xử lý sạch 100%!</div>') +
+  '<div style="margin-top:7px;padding-top:6px;border-top:1px dashed #cbd5e1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span style="font-size:12.5px;font-weight:700;color:#1e3a8a;">⚖️ Nhập nhanh Điểm Test 3p tại lớp:</span><input id="v4T3Sid" class="inp" style="width:95px;padding:3px 7px;font-size:12px;" placeholder="Mã HS (T1)"><input id="v4T3Score" type="number" step="0.5" min="0" max="10" class="inp" style="width:80px;padding:3px 7px;font-size:12px;" placeholder="Điểm"><button type="button" class="btn btn-sm btn-blue" style="padding:3px 9px;font-size:12px;" data-act="v4SaveTest3p">💾 Lưu điểm 3p</button></div>' +
   '</div>';
 }
 
@@ -15655,6 +15775,432 @@ async function handleV4TickerReviewClick(act, el) {
 
 
 // =========================================================================
+// FILE: js_v4_world_a.js | S16 v3.59 (THẾ GIỚI A SỔ TAY PASTEL 3 PHÒNG + FLASHCARD 3 MÀU + FULL T1/T2/T11)
+// =========================================================================
+
+var V4WorldAState = {
+  fcFlipped: false, fcFlipAt: 0, trapSec: 0, trapOpen: false, _trapTmr: null,
+  trapReadMap: {}, trapClaimedWk: false
+};
+
+function isV4SuperTester_() {
+  var id = String((AppState && AppState.studentId) || '').trim().toUpperCase();
+  return id === 'T1' || id === 'T2' || id === 'T11' || !!(AppState && AppState.impersonating);
+}
+
+function renderV4WatermarkOverlayHtml_() {
+  var d = new Date(), ds = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+  var txt = (AppState.studentId || 'HS') + ' · ' + (AppState.studentName || 'S16') + ' · ' + ds + ' · Thầy Tiến S16';
+  return '<div class="s16-wm-layer" aria-hidden="true">' + escapeHtml(txt + '   ✦   ' + txt) + '</div>';
+}
+
+function renderV4TesterOmnibarHtml_() {
+  if (!isV4SuperTester_()) return '';
+  var curW = AppState.worldMode === 'worldB' ? 'worldB' : 'worldA';
+  var sc = AppState.screen || 'dashboard';
+  return '<div class="s16-tester-omni">' +
+    '<div style="font-size:12.5px;font-weight:800;">🧪 CHẾ ĐỘ TEST FULL [' + escapeHtml(AppState.studentId || 'T1') + ' · L' + escapeHtml(AppState.grade || 'SANDBOX') + ']</div>' +
+    '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">' +
+      '<button type="button" class="btn btn-sm ' + (sc === 'dashboard' && curW === 'worldA' ? 'btn-yellow' : '') + '" data-act="v4GoWorldA">📘 Thế Giới A (Mới)</button>' +
+      '<button type="button" class="btn btn-sm ' + (sc === 'dashboard' && curW === 'worldB' ? 'btn-yellow' : '') + '" data-act="v4GoWorldB">🏯 Thế Giới B (Hoàng Cung)</button>' +
+      '<button type="button" class="btn btn-sm btn-blue" data-act="openGrammarAcademy">🎬 Học Viện Video</button>' +
+      '<button type="button" class="btn btn-sm btn-green" data-act="goTs10">🎯 TS10</button>' +
+      '<button type="button" class="btn btn-sm ' + (sc === 'parent' ? 'btn-yellow' : '') + '" data-act="v4GoParentView">👨‍👩‍👧 Cổng PH (0% Game)</button>' +
+      '<button type="button" class="btn btn-sm" data-act="v4OpenAcadLog">📋 Sổ Nhật Ký</button>' +
+      (AppState.impersonating || AppState.adminToken ? '<button type="button" class="btn btn-sm btn-red" data-act="v4BackAdmin">👑 Về Admin T11</button>' : '') +
+    '</div></div>';
+}
+
+function renderV4QuickTestLoginStrip_() {
+  var show = S16_CONFIG.ENV_MODE === 'SANDBOX' || /[?&](sb|admin)=1/i.test(window.location.search) || AppState.showSbBtn;
+  if (!show) return '';
+  return '<div style="margin-top:9px;padding:8px 10px;background:#f0fdf4;border:1.5px dashed #16a34a;border-radius:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;">' +
+    '<span style="font-size:12px;font-weight:800;color:#14532d;">⚡ Vào nhanh bản thử nghiệm Full:</span>' +
+    '<button type="button" class="btn btn-sm btn-green" data-act="v4QuickLogin" data-id="T1">🧪 T1 (GD Mới Full)</button>' +
+    '<button type="button" class="btn btn-sm btn-blue" data-act="v4QuickLogin" data-id="T2">🧪 T2 (GD Mới Full)</button>' +
+    '<button type="button" class="btn btn-sm btn-yellow" data-act="v4QuickLogin" data-id="T11">👑 T11 (Admin)</button>' +
+  '</div>';
+}
+
+function renderWorldADashboardScreen_(root) {
+  var p = AppState.profile || { gold: 0, blackbook: { errors: [], fixed: [] }, inventory: {} };
+  var bbCnt = (p.blackbook && p.blackbook.errors) ? p.blackbook.errors.length : 0;
+  var grDebts = (p.inventory && Array.isArray(p.inventory._grDebts)) ? p.inventory._grDebts.length : 0;
+  var wp = AppState.worldBPolicy || { mode: 'FULL_OPEN', label: 'Mở Full (Tham quan)', studentTip: '✨ Đang mở tham quan Thế Giới B · Sắp tới chỉ mở khi thi L1 trung thực & giới hạn thời gian mỗi ngày.' };
+  var isTester = isV4SuperTester_();
+  var wbBlocked = !isTester && wp.mode === 'EXAM_OFF';
+  var wbBtnHtml = wbBlocked
+    ? '<span class="pill" style="background:#fee2e2;color:#991b1b;">📵 Đang tắt Thế Giới B mùa thi</span>'
+    : '<button type="button" class="btn btn-yellow" style="font-size:14px;padding:10px 16px;" data-act="v4GoWorldB">✨ BƯỚC VÀO HOÀNG CUNG (THẾ GIỚI B) →</button>';
+
+  var tickerHtml = typeof renderStrictDeficitTickerHtml_ === 'function' ? renderStrictDeficitTickerHtml_('student') : '';
+  var subCards = [
+    { key: 'vocab', cls: 'wa-tile-vocab', ic: '📒', title: '1. Từ Vựng (Vocab)', sub: 'Thẻ Vàng kem → Xanh bạc hà · IPA & phát âm 2 tốc độ' },
+    { key: 'wordform', cls: 'wa-tile-wf', ic: '🧬', title: '2. Từ Loại (Word Form)', sub: 'Thẻ Tím oải hương → Xanh lam · Gia đình từ [v][n][adj]' },
+    { key: 'prep', cls: 'wa-tile-prep', ic: '🔗', title: '3. Giới Từ & Cụm ĐT', sub: 'Thẻ Hồng đào → Xanh ngọc · Phân biệt cụm dễ nhầm' }
+  ].map(function (c) {
+    return '<div class="wa-note-tile ' + c.cls + '">' +
+      '<div><div style="font-size:15.5px;font-weight:800;color:#0f172a;">' + c.ic + ' ' + c.title + '</div>' +
+      '<div style="font-size:12.5px;color:#334155;margin-top:3px;">' + c.sub + '</div></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">' +
+        '<button type="button" class="btn btn-sm btn-blue" style="flex:1;" data-act="v4OpenRoom1" data-subj="' + c.key + '" data-mode="learn">📚 Flashcard</button>' +
+        '<button type="button" class="btn btn-sm btn-green" style="flex:1;" data-act="v4OpenRoom1" data-subj="' + c.key + '" data-mode="test">✍️ Thi L1 / L2+</button>' +
+      '</div></div>';
+  }).join('');
+
+  root.innerHTML = buildImpersonateBarHtml() + renderV4TesterOmnibarHtml_() +
+    '<div class="wa-shell">' +
+      '<div class="wa-topbar">' +
+        '<div><div style="font-size:17px;font-weight:800;color:#0f172a;">📘 BÀN HỌC THẾ GIỚI A — TRẢ BÀI S16 <span class="pill" style="background:#dbeafe;color:#1e40af;font-size:11px;">' + escapeHtml(S16_CONFIG.CLIENT_VERSION) + '</span></div>' +
+        '<div style="font-size:13px;color:#475569;">Học sinh: <b style="color:#1e3a8a;">' + escapeHtml(AppState.studentName) + ' (' + escapeHtml(AppState.studentId) + ')</b> · Khối ' + escapeHtml(AppState.grade) + ' · 0% Game</div></div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+          '<button type="button" class="btn btn-sm btn-blue" data-act="v4OpenAcadLog">📋 Sổ Nhật Ký Học Tập</button>' +
+          '<button type="button" class="btn btn-sm" data-act="v4GoParentView">👨‍👩‍👧 Cổng Phụ Huynh</button>' +
+          '<button type="button" class="btn btn-sm btn-red" data-act="logout">🚪 Thoát</button>' +
+        '</div></div>' +
+      '<div class="wa-body">' + tickerHtml +
+        '<div class="wa-room-card">' +
+          '<div class="wa-room-head">' +
+            '<div><div style="font-size:16px;font-weight:800;color:#0f172a;">📌 PHÒNG 1 — TRẢ BÀI TUẦN &amp; SỔ ĐEN PHỤC THÙ</div>' +
+            '<div style="font-size:12.5px;color:#475569;">Flashcard 3 màu khoa học · L1 nghiêm túc 1 lượt (0 bùa) · L2+ tự luyện thoải mái · Sổ Đen tự phục thù</div></div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm ' + (bbCnt ? 'btn-red' : 'btn-green') + '" data-act="openBB">⚖️ Sổ Đen Phục Thù (' + bbCnt + ' từ)</button>' +
+              '<button type="button" class="btn btn-sm btn-yellow" data-act="openStuPen" data-u="' + (AppState.targetUnit || 7) + '">📸 Nộp Viết Phạt ×15</button>' +
+            '</div></div>' +
+          '<div class="wa-sub-grid">' + subCards + '</div></div>' +
+        '<div class="grid-2" style="gap:14px;margin-bottom:14px;">' +
+          '<div class="wa-room-card" style="margin:0;background:#eff6ff;border-color:#1e3a8a;">' +
+            '<div style="font-size:16px;font-weight:800;color:#1e3a8a;">🎬 PHÒNG 2 — HỌC VIỆN NGỮ PHÁP VIDEO</div>' +
+            '<div style="font-size:13px;color:#334155;margin:6px 0 10px 0;">Xem bài giảng YouTube Thầy Tiến (0 Shorts rác) + Thẻ Công Thức + Test Ngữ Pháp (+300V/-100V) &amp; Nộp phạt ×5.' + (grDebts ? (' <b style="color:#dc2626;">(Đang nợ ' + grDebts + ' câu ×5)</b>') : '') + '</div>' +
+            '<button type="button" class="btn btn-blue" style="width:100%;" data-act="openGrammarAcademy">▶ VÀO HỌC VIỆN NGỮ PHÁP VIDEO</button></div>' +
+          '<div class="wa-room-card" style="margin:0;background:#f0fdf4;border-color:#15803d;">' +
+            '<div style="font-size:16px;font-weight:800;color:#14532d;">🎯 PHÒNG 3 — LUYỆN THI TS10 TP.HCM 2027</div>' +
+            '<div style="font-size:13px;color:#334155;margin:6px 0 10px 0;">9 chuyên đề trọng tâm chuẩn Sở GD TP.HCM (Phát âm, Trọng âm, Biển báo, Đọc hiểu, Word Form, Viết lại câu).</div>' +
+            '<button type="button" class="btn btn-green" style="width:100%;" data-act="goTs10">🚀 VÀO KHO LUYỆN THI TS10</button></div>' +
+        '</div>' +
+        '<div class="wa-portal-b">' +
+          '<div style="flex:1;min-width:220px;"><div style="font-size:16px;font-weight:800;color:#facc15;">🏯 CÁNH CỔNG HOÀNG CUNG — THẾ GIỚI B (' + escapeHtml(wp.label || 'Mở Full') + ')</div>' +
+          '<div style="font-size:13px;color:#fde68a;margin-top:3px;">' + escapeHtml(wp.studentTip || '') + '</div>' +
+          '<div style="font-size:12px;color:#cbd5e1;margin-top:3px;">24 Linh Vệ Sĩ · 🏺 Hũ Tụ Bảo AFK · Chợ Đen Ngũ Hành · Balo VLTK · Rương · Boss &amp; PvP</div></div>' +
+          '<div>' + wbBtnHtml + '</div></div>' +
+      '</div></div>';
+}
+
+function stopV4TrapTimer_() { if (V4WorldAState._trapTmr) { clearInterval(V4WorldAState._trapTmr); V4WorldAState._trapTmr = null; } }
+
+function renderV4PastelFlashcardScreen_(root) {
+  var ex = AppState.exam; if (!ex || !ex.qs.length) { goScreen('dashboard'); return true; }
+  var q = ex.qs[ex.idx], subj = ex.subj || 'vocab';
+  var mem = (AppState.profile && AppState.profile.memoryBox && AppState.profile.memoryBox[subj]) || [];
+  var saved = mem.some(function (x) { return x.vn === q.vn; }), tpInfo = typeof extractFcTrap_ === 'function' ? extractFcTrap_(q) : { meaning: q.meaning || '', examples: q.examples || '', trapHtml: '' };
+  var cleanVn = String(q.vn || '').replace(/[\*~]/g, '').trim(), cleanEn = String(q.en || '').replace(/[\*~]/g, '').trim();
+  var themeCls = subj === 'wordform' ? 'fc-p-wordform' : (subj === 'prep' ? 'fc-p-prep' : 'fc-p-vocab');
+  var badgeMap = { vocab: '📒 TỪ VỰNG (Vàng → Bạc hà)', wordform: '🧬 TỪ LOẠI WORD FORM (Tím → Xanh lam)', prep: '🔗 GIỚI TỪ & CỤM ĐT (Hồng đào → Xanh ngọc)' };
+  var frontTitle = cleanEn, backHtml = '', speakTarget = cleanEn;
+  if (subj === 'wordform' || cleanEn.indexOf('|') > -1) {
+    var segs = cleanEn.split('|');
+    frontTitle = (/^[A-Za-z\s'-]+$/.test(cleanVn) ? cleanVn : segs[0].split(':').pop()).replace(/\([^)]*\)/g, '').trim().toUpperCase();
+    speakTarget = segs.map(function (s) { return s.split(':').pop().replace(/\([^)]*\)/g, '').trim(); }).join(', ');
+    backHtml = segs.map(function (s) {
+      var sp = s.split(':'), pos = sp.length > 1 ? sp[0].trim().toUpperCase() : 'WORD', wd = (sp.length > 1 ? sp[1] : sp[0]).trim();
+      return '<div style="margin:6px 0;font-size:19px;font-weight:800;"><span class="pill" style="background:#1e3a8a;color:#fff;margin-right:6px;">[' + escapeHtml(pos) + ']</span>' + escapeHtml(wd) + '</div>';
+    }).join('') + (tpInfo.meaning ? ('<div style="margin-top:8px;font-size:15px;font-weight:700;color:#0f172a;">Nghĩa: ' + escapeHtml(tpInfo.meaning) + '</div>') : '');
+  } else if (subj === 'prep') {
+    var hasGap = /(\.{3}|_{2,})/.test(cleanVn);
+    frontTitle = hasGap ? cleanVn.replace(/(\.{3}|_{2,})/g, '___') : (cleanVn + ' ___');
+    speakTarget = hasGap ? cleanVn.replace(/(\.{3}|_{2,})/g, cleanEn) : (cleanVn + ' ' + cleanEn);
+    backHtml = '<div style="font-size:26px;font-weight:800;">' + escapeHtml(speakTarget) + '</div>' + (tpInfo.meaning ? ('<div style="margin-top:8px;font-size:17px;font-weight:700;">' + escapeHtml(tpInfo.meaning) + '</div>') : '');
+  } else {
+    backHtml = '<div style="font-size:28px;font-weight:800;">' + escapeHtml(cleanVn) + '</div>' + (tpInfo.meaning ? ('<div style="margin-top:8px;font-size:16px;font-weight:700;">' + escapeHtml(tpInfo.meaning) + '</div>') : '');
+  }
+  if (tpInfo.examples) backHtml += '<div style="margin-top:8px;font-size:14px;font-style:italic;opacity:0.9;">"' + escapeHtml(tpInfo.examples) + '"</div>';
+  AppState.fcSpeakText = speakTarget;
+
+  var trapKey = subj + '|' + ex.idx + '|' + cleanEn.slice(0, 20), readCnt = Object.keys(V4WorldAState.trapReadMap || {}).length;
+  var trapDone = !!V4WorldAState.trapReadMap[trapKey];
+  var trapTxt = (q.trap || q.note || tpInfo.meaning || 'Chú ý phân biệt ngữ cảnh, hậu tố từ loại & giới từ đi kèm trong đề thi TS10.');
+  var trapBox = trapDone
+    ? '<div style="margin-top:10px;padding:8px 10px;background:#fff;border:1.5px solid #d97706;border-radius:10px;font-size:13px;color:#92400e;"><b>✓ ĐÃ NẠP MẸO &amp; BẪY (' + Math.min(15, readCnt) + '/15 thẻ tuần):</b> ' + escapeHtml(trapTxt) + (readCnt >= 15 && !V4WorldAState.trapClaimedWk ? ' <button type="button" class="btn btn-sm btn-green" data-act="v4ClaimTrapRew">🎁 Nhận Bùa Mẹo Bẫy 24h!</button>' : '') + '</div>'
+    : (V4WorldAState.trapSec > 0
+      ? '<div style="margin-top:10px;padding:8px 10px;background:#fffbeb;border:1.5px dashed #d97706;border-radius:10px;font-size:13px;color:#92400e;font-weight:800;">⏳ Đang tập trung đọc Mẹo &amp; Bẫy... còn ' + V4WorldAState.trapSec + ' giây (không rời màn hình)</div>'
+      : '<div style="margin-top:10px;"><button type="button" class="btn btn-sm btn-yellow" data-act="v4StartTrapRead" data-tk="' + escapeHtml(trapKey) + '">💡 Xem Mẹo &amp; Bẫy (5 giây · ' + Math.min(15, readCnt) + '/15 thẻ nhận Bùa)</button></div>');
+
+  var faceHtml = !V4WorldAState.fcFlipped
+    ? '<div style="text-align:center;margin:auto 0;"><div style="font-size:clamp(30px,6.8vw,48px);font-weight:800;line-height:1.25;">' + escapeHtml(frontTitle) + '</div><div style="margin-top:20px;font-size:13.5px;opacity:0.75;">👆 Chạm vào thẻ để lật xem nghĩa &amp; mẹo nhớ</div></div>'
+    : '<div style="text-align:center;margin:auto 0;">' + backHtml + trapBox + '</div>';
+
+  root.innerHTML = buildImpersonateBarHtml() + renderV4TesterOmnibarHtml_() +
+    '<div class="wa-shell s16-no-copy">' +
+      '<div class="wa-topbar">' +
+        '<button type="button" class="btn btn-sm" data-act="exitFc">← Về Bàn Học</button>' +
+        '<span class="pill" style="background:#1e3a8a;color:#fff;">' + escapeHtml(badgeMap[subj] || 'Flashcard') + ' · Thẻ ' + (ex.idx + 1) + '/' + ex.qs.length + '</span>' +
+        '<b style="font-size:13.5px;color:#0f172a;">' + escapeHtml(ex.unitPart) + '</b></div>' +
+      '<div class="wa-body">' +
+        (typeof renderFcNavStripHtml_ === 'function' ? renderFcNavStripHtml_(ex) : '') +
+        '<div class="fc-pastel-stage">' +
+          '<div class="fc-pastel-card ' + themeCls + (V4WorldAState.fcFlipped ? ' is-back' : ' is-front') + '" data-act="v4FlipPastelFc">' +
+            renderV4WatermarkOverlayHtml_() +
+            '<div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3;">' +
+              '<span class="pill" style="background:rgba(255,255,255,0.85);color:#0f172a;">' + (V4WorldAState.fcFlipped ? 'MẶT SAU · ĐÁP ÁN &amp; MẸO' : 'MẶT TRƯỚC · THỬ THÁCH') + '</span>' +
+              '<button type="button" class="btn btn-sm" style="background:#fff;" data-act="heartFc">' + (saved ? '❤️ Đã lưu' : '🤍 Lưu ôn') + '</button></div>' +
+            '<div style="position:relative;z-index:3;padding:12px 0;">' + faceHtml + '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;position:relative;z-index:3;">' +
+              '<button type="button" class="btn btn-sm" style="background:#fff;" data-act="v4SpeakSpeed" data-rate="0.8">🐢 Đọc chậm 0.8×</button>' +
+              '<button type="button" class="btn btn-sm btn-blue" data-act="v4SpeakSpeed" data-rate="1.0">🔊 Đọc chuẩn 1.0×</button>' +
+            '</div></div></div>' +
+        '<div class="grid-2" style="max-width:680px;margin:14px auto 0 auto;gap:10px;">' +
+          '<button type="button" class="btn" style="background:#fff;" data-act="v4FcNav" data-dir="-1">← Thẻ trước</button>' +
+          '<button type="button" class="btn ' + (ex.idx === ex.qs.length - 1 ? 'btn-green' : 'btn-blue') + '" data-act="v4FcNav" data-dir="1">' + (ex.idx === ex.qs.length - 1 ? 'Hoàn thành ✓' : 'Thẻ tiếp →') + '</button>' +
+        '</div></div></div>';
+  return true;
+}
+
+async function handleV4WorldAClick(act, el) {
+  if (act === 'v4GoWorldA') { AppState.worldMode = 'worldA'; goScreen('dashboard'); return true; }
+  if (act === 'v4GoWorldB') { AppState.worldMode = 'worldB'; goScreen('dashboard'); return true; }
+  if (act === 'v4GoParentView') { goScreen('parent'); return true; }
+  if (act === 'goTs10') { if (typeof Ts10State !== 'undefined') Ts10State.view = 'hub'; goScreen('ts10'); if (typeof loadTs10HubData_ === 'function') loadTs10HubData_(false); return true; }
+  if (act === 'v4OpenAcadLog') { if (typeof openV4AcademicLogModal_ === 'function') openV4AcademicLogModal_(); return true; }
+  if (act === 'v4BackAdmin') {
+    AppState.impersonating = false; AppState.impReadOnly = false; AppState.studentId = 'T11'; AppState.studentName = 'Thầy Tiến (Admin)';
+    if (typeof enterAdminSuite === 'function') await enterAdminSuite(); else goScreen('admin');
+    return true;
+  }
+  if (act === 'v4QuickLogin') {
+    var qid = el.getAttribute('data-id') || 'T1';
+    if (!AppState.grade) AppState.grade = 'SANDBOX';
+    V4RebootUIState.loginRole = 'student'; AppState.worldMode = 'worldA';
+    var inp = document.getElementById('s16LoginId'); if (inp) inp.value = qid;
+    if (typeof performLogin === 'function') await performLogin();
+    return true;
+  }
+  if (act === 'v4AdminOpenNewUi') {
+    if (!AppState.grade) AppState.grade = 'SANDBOX';
+    AppState.impersonating = true; AppState.impReadOnly = false; AppState.worldMode = 'worldA';
+    var tid = 'T1';
+    AppUI.toast('🚀 Đang mở Giao Diện Mới Full (chế độ Test T1 không bị khóa)...');
+    try {
+      var sy = await ApiClient.get('loginSync', { studentId: tid, deviceId: AppState.deviceId, token: AppState.sessionToken, adminToken: AppState.adminToken || '', fast: '1' }, 25000);
+      if (sy && sy.status === 'ok') {
+        AppState.studentId = tid; AppState.profile = sy.profile || { id: tid, name: 'Test T1', gold: 500000, inventory: {}, blackbook: { errors: [], fixed: [] } };
+        AppState.studentName = (AppState.profile && AppState.profile.name) || 'Test T1';
+        AppState.recentLogs = sy.recentLogs || []; AppState.totalLogs = sy.totalLogsCount || 0;
+        if (sy.deficitSummary) AppState.deficitSummary = sy.deficitSummary;
+        if (sy.classTest3p) AppState.classTest3p = sy.classTest3p;
+        goScreen('dashboard');
+      } else AppUI.toast((sy && sy.message) || 'Hãy chuyển sang Khối SANDBOX (hoặc Khối có HS T1) rồi bấm lại!');
+    } catch (e) { AppUI.toast('Lỗi mở T1: ' + e.message); }
+    return true;
+  }
+  if (act === 'v4OpenRoom1') {
+    AppState.arenaSubj = el.getAttribute('data-subj') || 'vocab';
+    AppState.arenaMode = el.getAttribute('data-mode') || 'learn';
+    AppState.arenaStep = 'units';
+    goScreen('arena'); return true;
+  }
+  if (act === 'v4FlipPastelFc') {
+    var ex = AppState.exam; if (!ex) return true;
+    V4WorldAState.fcFlipped = !V4WorldAState.fcFlipped; V4WorldAState.fcFlipAt = Date.now();
+    ex.flipped = ex.flipped || {}; ex.flipped[ex.idx] = true;
+    renderCurrentScreen(); return true;
+  }
+  if (act === 'v4FcNav') {
+    var ex2 = AppState.exam; if (!ex2) return true;
+    var dir = parseInt(el.getAttribute('data-dir'), 10) || 1;
+    if (dir > 0 && V4WorldAState.fcFlipped && (Date.now() - V4WorldAState.fcFlipAt) < 1800) {
+      AppUI.toast('⏳ Hãy đọc kỹ mặt sau ít nhất 2 giây để ghi nhớ nhé!'); return true;
+    }
+    stopV4TrapTimer_(); V4WorldAState.fcFlipped = false; V4WorldAState.trapSec = 0;
+    if (dir < 0) { if (ex2.idx > 0) ex2.idx--; renderCurrentScreen(); }
+    else if (ex2.idx < ex2.qs.length - 1) { ex2.idx++; renderCurrentScreen(); }
+    else if (typeof finishFlashcard === 'function') finishFlashcard(false);
+    return true;
+  }
+  if (act === 'v4SpeakSpeed') {
+    var rate = parseFloat(el.getAttribute('data-rate')) || 1.0, txt = AppState.fcSpeakText || '';
+    if (txt && window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = 'en-US'; u.rate = rate; window.speechSynthesis.speak(u); } catch (e) {}
+    }
+    return true;
+  }
+  if (act === 'v4StartTrapRead') {
+    var tk = el.getAttribute('data-tk') || '';
+    stopV4TrapTimer_(); V4WorldAState.trapSec = 5; renderCurrentScreen();
+    V4WorldAState._trapTmr = setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      V4WorldAState.trapSec--;
+      if (V4WorldAState.trapSec <= 0) { stopV4TrapTimer_(); V4WorldAState.trapReadMap[tk] = true; AppUI.toast('✓ Đã nạp 1 thẻ Mẹo & Bẫy!'); }
+      if (AppState.screen === 'flashcard') renderCurrentScreen();
+    }, 1000);
+    return true;
+  }
+  if (act === 'v4ClaimTrapRew') {
+    try {
+      var rTr = await ApiClient.post({ mode: 'economyAction', action: 'claimTrapTipReward', studentId: AppState.studentId });
+      if (rTr && rTr.status === 'ok') { syncGoldAndInvFromRes(rTr); V4WorldAState.trapClaimedWk = true; AppUI.toast(rTr.message, 5000); renderCurrentScreen(); }
+    } catch (e) { AppUI.toast('Lỗi nhận thưởng Mẹo Bẫy: ' + e.message); }
+    return true;
+  }
+  return false;
+}
+
+
+// =========================================================================
+// FILE: js_v4_parent_and_logs.js | S16 v3.59 (CỔNG PHỤ HUYNH 0% GAME + MẠNG NHỆN 6 TRỤC TO HẾT CỠ + 2 SỔ LOG)
+// =========================================================================
+
+var V4ParentState = { logFilter: 'ALL', spiderChart: null, zoomChart: null };
+
+function destroyV4ParentCharts_() {
+  if (V4ParentState.spiderChart) { try { V4ParentState.spiderChart.destroy(); } catch (e) {} V4ParentState.spiderChart = null; }
+  if (V4ParentState.zoomChart) { try { V4ParentState.zoomChart.destroy(); } catch (e) {} V4ParentState.zoomChart = null; }
+}
+
+function buildAcademicLogRowsHtml_(logs, filt) {
+  var arr = (logs || []).map(function (lg, idx) { return { lg: lg, idx: idx }; }).filter(function (x) {
+    if (filt === 'ALL') return true;
+    if (filt === 'L1') return x.lg.act === 'TEST_L1';
+    if (filt === 'L2') return x.lg.act === 'TEST_FARM' || x.lg.act === 'REVIEW_TEST';
+    if (filt === 'BB') return x.lg.act === 'REVENGE';
+    if (filt === 'GR') return String(x.lg.subj || '').toLowerCase() === 'grammar';
+    return true;
+  });
+  return arr.map(function (x) {
+    var lg = x.lg, dur = Math.floor((lg.sec || 0) / 60) + 'p ' + ((lg.sec || 0) % 60) + 's';
+    var beh = lg.anXa ? '✅ Đã xác nhận' : (lg.secStatus === 'OK' ? '✅ Trung thực' : ('⚠️ ' + escapeHtml(lg.secLabel || lg.secStatus || 'Cảnh báo')));
+    return '<tr><td style="text-align:left;"><b>' + escapeHtml(lg.unit || '') + '</b> <span class="pill" style="background:#e0f2fe;color:#0369a1;font-size:10.5px;">' + escapeHtml(lg.act || '') + '</span><br><small style="color:#475569;">' + escapeHtml(String(lg.subj || '').toUpperCase()) + ' · Lần ' + (lg.att || 1) + '</small></td>' +
+      '<td style="font-size:12px;">' + escapeHtml(lg.time || '') + '<br><small style="color:#64748b;">Thời lượng: ' + dur + '</small></td>' +
+      '<td style="font-weight:800;font-size:15px;color:' + (lg.score >= 8 ? '#15803d' : '#dc2626') + ';">' + lg.score + '/10<br><small style="font-size:11px;color:#334155;">Đúng ' + lg.c + ' · Sai ' + lg.w + '</small></td>' +
+      '<td style="font-size:12px;">' + beh + '</td>' +
+      '<td><button type="button" class="btn btn-sm btn-blue" data-act="viewParentLog" data-idx="' + x.idx + '">👁️ Xem câu sai</button></td></tr>';
+  }).join('') || '<tr><td colspan="5" style="padding:14px;color:#64748b;">Chưa có phiên học nào trong bộ lọc này.</td></tr>';
+}
+
+function openV4AcademicLogModal_() {
+  var logs = AppState.recentLogs || [], f = V4ParentState.logFilter || 'ALL';
+  var tabs = [['ALL', 'Tất cả (' + logs.length + ')'], ['L1', 'Thi L1'], ['L2', 'Ôn L2+'], ['BB', 'Sổ Đen'], ['GR', 'Ngữ Pháp']].map(function (t) {
+    return '<button type="button" class="btn btn-sm ' + (f === t[0] ? 'btn-blue' : '') + '" data-act="v4LogFilt" data-val="' + t[0] + '">' + t[1] + '</button>';
+  }).join(' ');
+  var body = '<div style="margin-bottom:8px;display:flex;gap:5px;flex-wrap:wrap;">' + tabs + '</div>' +
+    '<div style="font-size:12.5px;color:#475569;margin-bottom:8px;">Sổ Nhật Ký Học Tập &amp; Hành Vi (tách biệt hoàn toàn với Log Sự Kiện Sảnh Thế Giới B).</div>' +
+    '<div class="tbl-wrap" style="max-height:56vh;overflow:auto;"><table class="s16-tbl"><thead><tr><th style="text-align:left;">Bài &amp; Chế độ</th><th>Ngày giờ &amp; T.Gian</th><th>Điểm / Đúng–Sai</th><th>Hành vi phiên</th><th>Chi tiết</th></tr></thead><tbody>' + buildAcademicLogRowsHtml_(logs, f) + '</tbody></table></div>';
+  AppUI.openModal('📋 SỔ NHẬT KÝ HỌC TẬP & HÀNH VI — ' + (AppState.studentName || AppState.studentId), body, '#0f172a', '#fff', '<button type="button" class="btn btn-sm" data-act="closeModal">ĐÓNG</button>');
+}
+
+function computeV4SpiderData_() {
+  var logs = AppState.recentLogs || [], p = AppState.profile || {}, inv = p.inventory || {}, bb = p.blackbook || { errors: [], fixed: [] };
+  var m = { vocab: [], wordform: [], prep: [] };
+  logs.forEach(function (lg) { if (lg.act === 'TEST_L1' && m[lg.subj]) m[lg.subj].push(Number(lg.score) || 0); });
+  var avg = function (a) { return a.length ? +(a.reduce(function (x, y) { return x + y; }, 0) / a.length).toFixed(1) : 0; };
+  var grMap = inv._grMastery || {}, grVals = Object.keys(grMap).map(function (k) { return (Number(grMap[k]) || 0) / 10; });
+  var grAvg = grVals.length ? avg(grVals) : 0;
+  var fixSc = (bb.errors.length + bb.fixed.length) ? +((bb.fixed.length / (bb.errors.length + bb.fixed.length)) * 10).toFixed(1) : 10;
+  var attSc = Math.min(10, +(logs.length * 0.7).toFixed(1));
+  return {
+    labels: [['Từ vựng', '(Vocab)'], ['Từ loại', '(Word Form)'], ['Giới từ', '(Prep)'], ['Ngữ Pháp', '(Grammar)'], ['Chuyên cần', '& Đúng hạn'], ['Sửa sai &', 'Viết phạt']],
+    student: [avg(m.vocab), avg(m.wordform), avg(m.prep), grAvg, attSc, fixSc],
+    classTop: [9.0, 8.8, 8.8, 9.0, 9.2, 9.5],
+    homeAvg: avg([].concat(m.vocab, m.wordform, m.prep))
+  };
+}
+
+function drawV4SpiderCanvas_(canvasId, isZoom) {
+  var cv = document.getElementById(canvasId); if (!cv) return;
+  if (typeof Chart !== 'function') { if (typeof ensureChartJsLoaded_ === 'function') ensureChartJsLoaded_(function () { drawV4SpiderCanvas_(canvasId, isZoom); }); return; }
+  var sd = computeV4SpiderData_(), mob = window.innerWidth < 680;
+  var chart = new Chart(cv.getContext('2d'), {
+    type: 'radar',
+    data: {
+      labels: sd.labels,
+      datasets: [
+        { label: 'Điểm của Con', data: sd.student, backgroundColor: 'rgba(220, 38, 38, 0.24)', borderColor: '#dc2626', borderWidth: 3, pointBackgroundColor: '#dc2626', pointRadius: 5 },
+        { label: 'Chuẩn / Top Lớp', data: sd.classTop, backgroundColor: 'rgba(37, 99, 235, 0.10)', borderColor: '#2563eb', borderWidth: 2, borderDash: [6, 4], pointRadius: 3 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+      plugins: { legend: { position: 'top', labels: { font: { size: mob && !isZoom ? 12 : 14, weight: 'bold' } } } },
+      scales: { r: { min: 0, max: 10, ticks: { stepSize: 2, backdropColor: 'transparent', font: { size: 11 } }, pointLabels: { font: { size: isZoom ? 14 : (mob ? 11.5 : 14), weight: 'bold' }, color: '#0f172a' } } }
+    }
+  });
+  if (isZoom) V4ParentState.zoomChart = chart; else V4ParentState.spiderChart = chart;
+}
+
+function renderV4ParentPortalScreen_(root) {
+  destroyV4ParentCharts_();
+  var logs = AppState.recentLogs || [], sd = computeV4SpiderData_(), cls3 = AppState.classTest3p || null;
+  var dayMap = {};
+  logs.forEach(function (lg) {
+    var k = String(lg.time || '').slice(0, 5);
+    if (!k) return;
+    var bad = !lg.anXa && (lg.secStatus === 'TAB_WARN' || lg.secStatus === 'SPAM' || lg.secStatus === 'KICKED_2DEV');
+    dayMap[k] = bad ? 'warn' : (dayMap[k] === 'warn' ? 'warn' : 'ok');
+  });
+  var heatCells = [];
+  for (var i = 29; i >= 0; i--) {
+    var dt = new Date(Date.now() - i * 86400000), dk = String(dt.getDate()).padStart(2, '0') + '/' + String(dt.getMonth() + 1).padStart(2, '0');
+    var st = dayMap[dk] || 'none';
+    var bg = st === 'ok' ? '#22c55e;color:#fff;' : (st === 'warn' ? '#f59e0b;color:#111;' : '#f1f5f9;color:#94a3b8;');
+    heatCells.push('<div class="ph4-heat-cell" style="background:' + bg + '" title="' + dk + ': ' + (st === 'ok' ? 'Học sạch' : (st === 'warn' ? 'Có cảnh báo hành vi' : 'Chưa học')) + '">' + dt.getDate() + '</div>');
+  }
+  var cmpHtml = cls3
+    ? '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">' +
+        '<div>Ở nhà (L1): <b style="font-size:20px;color:#1e3a8a;">' + sd.homeAvg + '/10</b></div>' +
+        '<div>Kiểm tra 3p tại lớp: <b style="font-size:20px;color:#15803d;">' + cls3.score + '/10</b> <small style="color:#64748b;">(' + escapeHtml(cls3.at || '') + ')</small></div>' +
+        '<span class="pill" style="background:' + (Math.abs(sd.homeAvg - cls3.score) <= 1.5 ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#991b1b;') + '">Chênh lệch Δ = ' + (sd.homeAvg - cls3.score >= 0 ? '+' : '') + (sd.homeAvg - cls3.score).toFixed(1) + 'đ</span></div>'
+    : '<div style="font-size:13px;color:#475569;">Ở nhà (L1 trung bình): <b>' + sd.homeAvg + '/10</b> · Chưa nhập điểm kiểm tra 3 phút tại lớp kỳ này.</div>';
+
+  root.innerHTML = buildImpersonateBarHtml() + renderV4TesterOmnibarHtml_() +
+    '<div class="ph4-shell">' +
+      '<div class="ph4-head">' +
+        '<div><div style="font-size:16.5px;font-weight:800;">📊 HỒ SƠ HỌC TẬP PHỤ HUYNH (0% GAME · CHỈ ĐỌC)</div>' +
+        '<div style="font-size:13px;color:#cbd5e1;">Học sinh: <b style="color:#facc15;">' + escapeHtml(AppState.studentName) + ' (' + escapeHtml(AppState.studentId) + ')</b> · Khối ' + escapeHtml(AppState.grade) + '</div></div>' +
+        '<div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm btn-yellow" data-act="v4GoWorldA">📘 Bàn Học</button><button type="button" class="btn btn-sm btn-red" data-act="logout">🚪 Thoát</button></div>' +
+      '</div>' +
+      '<div style="padding:14px;">' +
+        (typeof renderStrictDeficitTickerHtml_ === 'function' ? renderStrictDeficitTickerHtml_('parent') : '') +
+        '<div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:7px 10px;margin-bottom:12px;font-size:12.5px;color:#1e3a8a;font-weight:700;">🎯 L1 thi 1 lượt · 0 bùa/trợ giúp &nbsp;·&nbsp; ✍️ Tự giác viết phạt AI chấm &nbsp;·&nbsp; 🎬 Video Ngữ pháp Thầy Tiến &nbsp;·&nbsp; 🏯 Thế Giới B tách riêng</div>' +
+        '<div class="ph4-spider-hero">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+            '<b style="font-size:15.5px;color:#0f172a;">🕸️ BIỂU ĐỒ MẠNG NHỆN NĂNG LỰC 6 TRỤC (CON vs CHUẨN LỚP)</b>' +
+            '<button type="button" class="btn btn-sm btn-blue" data-act="v4ZoomSpider">🔍 Phóng To Toàn Màn Hình</button></div>' +
+          '<div class="ph4-spider-box"><canvas id="s16V4SpiderChart"></canvas></div>' +
+        '</div>' +
+        '<div class="grid-2" style="gap:12px;margin-bottom:14px;">' +
+          '<div class="neo-card" style="margin:0;"><b style="font-size:14px;color:#0f172a;display:block;margin-bottom:6px;">📅 BẢN ĐỒ NHIỆT CHUYÊN CẦN 30 NGÀY</b>' +
+            '<div class="ph4-heat-grid">' + heatCells.join('') + '</div>' +
+            '<div style="font-size:11.5px;color:#475569;margin-top:6px;">🟢 Học sạch · 🟡 Có cảnh báo hành vi · ⬜ Chưa học</div></div>' +
+          '<div class="neo-card" style="margin:0;"><b style="font-size:14px;color:#0f172a;display:block;margin-bottom:6px;">⚖️ ĐỐI CHỨNG THỰC LỰC (Ở NHÀ vs TẠI LỚP)</b>' + cmpHtml + '</div>' +
+        '</div>' +
+        '<div class="neo-card" style="margin:0;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+          '<b style="font-size:14.5px;color:#0f172a;">📋 NHẬT KÝ HỌC TẬP &amp; HÀNH VI (' + logs.length + ' PHIÊN GẦN NHẤT)</b>' +
+          '<button type="button" class="btn btn-sm btn-blue" data-act="v4OpenAcadLog">🔍 Lọc theo chế độ (L1 / L2+ / Sổ Đen)</button></div>' +
+          '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th style="text-align:left;">Bài &amp; Chế độ</th><th>Ngày giờ &amp; T.Gian</th><th>Điểm</th><th>Hành vi</th><th>Chi tiết</th></tr></thead><tbody>' + buildAcademicLogRowsHtml_(logs.slice(0, 20), 'ALL') + '</tbody></table></div></div>' +
+      '</div></div>';
+  setTimeout(function () { drawV4SpiderCanvas_('s16V4SpiderChart', false); }, 50);
+  return true;
+}
+
+async function handleV4ParentLogClick(act, el) {
+  if (act === 'v4LogFilt') { V4ParentState.logFilter = el.getAttribute('data-val') || 'ALL'; openV4AcademicLogModal_(); return true; }
+  if (act === 'v4ZoomSpider') {
+    AppUI.openModal('🕸️ BIỂU ĐỒ MẠNG NHỆN 6 TRỤC — TOÀN MÀN HÌNH', '<div style="position:relative;width:100%;height:72vh;min-height:380px;"><canvas id="s16V4SpiderZoom"></canvas></div>', '#0f172a', '#fff', '<button type="button" class="btn btn-sm" data-act="closeModal">ĐÓNG</button>');
+    setTimeout(function () { drawV4SpiderCanvas_('s16V4SpiderZoom', true); }, 60);
+    return true;
+  }
+  if (act === 'v4SaveTest3p') {
+    var sid = String((document.getElementById('v4T3Sid') || {}).value || '').trim().toUpperCase();
+    var sc = String((document.getElementById('v4T3Score') || {}).value || '').trim();
+    if (!sid || !sc) { AppUI.toast('Nhập Mã HS và Điểm 3p (0..10)!'); return true; }
+    var r3 = await ApiClient.post({ mode: 'adminAction', cmd: 'saveClassTest3p', targetGrade: AppState.grade, studentId: sid, score: parseFloat(sc) });
+    AppUI.toast((r3 && r3.message) || 'Đã lưu!');
+    return true;
+  }
+  return false;
+}
+
+
+// =========================================================================
 // FILE: js_router_events.js | DU AN: TRA BAI CHUA LANH S16 (BLD-20261214-S16-V8.3)
 // MO TA: Bo dinh tuyen su kien tap trung (100% Event Delegation bang data-act,
 //        0 inline onclick chong XSS & loi nhay don) + Khoi dong ung dung.
@@ -15683,7 +16229,7 @@ document.addEventListener('click', async function (ev) {
   if (typeof handleVaultClick === 'function' && (await handleVaultClick(act, el))) return;
   if (typeof handleBetaBugClick === 'function' && (await handleBetaBugClick(act, el))) return;
   if (typeof handleMigrationClick === 'function' && (await handleMigrationClick(act, el))) return;
-  if (typeof handleV4RebootClick === 'function' && (await handleV4RebootClick(act, el))) return; if (typeof handleGrammarAcademyClick === 'function' && (await handleGrammarAcademyClick(act, el))) return; if (typeof handleV4TickerReviewClick === 'function' && (await handleV4TickerReviewClick(act, el))) return; if (typeof handleAdminClick === 'function' && (await handleAdminClick(act, el))) return;
+  if (typeof handleV4RebootClick === 'function' && (await handleV4RebootClick(act, el))) return; if (typeof handleGrammarAcademyClick === 'function' && (await handleGrammarAcademyClick(act, el))) return; if (typeof handleV4TickerReviewClick === 'function' && (await handleV4TickerReviewClick(act, el))) return; if (typeof handleV4WorldAClick === 'function' && (await handleV4WorldAClick(act, el))) return; if (typeof handleV4ParentLogClick === 'function' && (await handleV4ParentLogClick(act, el))) return; if (typeof handleAdminClick === 'function' && (await handleAdminClick(act, el))) return;
   var WRITE_ACTS = { buyBasic: 1, useBasic: 1, useBaloSpell: 1, castSpell: 1, sendShout: 1, execTargetSpell: 1, rescueFriend: 1, accDuel: 1, decDuel: 1, launchRain: 1, claimRain: 1, postSos: 1, buyLotto: 1, startAmnesty: 1, claimAmnesty: 1, sendMail: 1, delMem: 1, startRevenge: 1 };
   if (AppState.impersonating && AppState.impReadOnly && WRITE_ACTS[act]) { AppUI.toast('Đang khóa CHỈ ĐỌC để bảo vệ HS thật! Bấm nút [CHỈ ĐỌC] trên thanh vàng nếu muốn mở Test.'); return; }
 

@@ -17,7 +17,7 @@ function destroyParentCharts_() {
   _parentPieChart = null;
 }
 
-function renderParentScreen(root) {
+function renderParentScreen(root) { if (typeof renderV4ParentPortalScreen_ === 'function' && renderV4ParentPortalScreen_(root)) return;
   destroyParentCharts_();
   var p = AppState.profile || { gold: 0, blackbook: { errors: [], fixed: [] }, startUnit: 1, penaltyChecked: '' };
   var logs = AppState.recentLogs || [], semStart = AppState.semesterStartUnit || 7, tgtU = Math.max(AppState.targetUnit || semStart, semStart);

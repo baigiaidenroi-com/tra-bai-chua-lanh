@@ -186,6 +186,9 @@ var EconomyS16 = (function () {
       if (act === 'useV4Charm' && typeof V4RebootS16 !== 'undefined') {
         return V4RebootS16.useV4Charm(gSS, stuSh, f.row, sid, inv, params.itemId);
       }
+      if (act === 'claimTrapTipReward' && typeof V4RebootS16 !== 'undefined') {
+        return V4RebootS16.claimTrapTipReward(gSS, stuSh, f.row, sid, inv);
+      }
       if (act === 'hotUpsale') {
         var uId = String(params.upsaleId || '').toUpperCase();
         if (uId === 'UPSALE_TIME' || uId === 'UPSALE_COMBO') return { status: 'error', message: '🔒 Thi L1 nghiêm túc 100% — đã bỏ mua nóng bùa trợ giúp trong phòng thi L1!' };

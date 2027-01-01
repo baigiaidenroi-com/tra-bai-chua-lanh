@@ -34,7 +34,7 @@
 - **SPEC-14:** Hộp Thư Duyệt Tay 2 Giây (2 Cột) trên Admin T11: nhìn 1 màn hình thấy FULL lỗi sai HS + Thần chú bắt buộc + Kết quả AI + Ảnh Zoom/Xoay 90° + 3 nút Duyệt Full / Duyệt Phần Đạt / Từ Chối.
 - **SPEC-15:** Thanh **Ticker chạy chữ & nhấp nháy** đồng bộ: bên PH nghiêm túc cứng rắn (liệt kê đầy đủ bài test chưa nộp kèm Hạn chót, từ chưa thuộc, nợ viết phạt ×15/×5); bên HS có nút nhảy thẳng tới bài thiếu.
 
-## 4. Giai Đoạn 3 (`v3.59` — ĐÃ LÊN LỊCH)
+## 4. Giai Đoạn 3 (`v3.59` — ĐÃ TRIỂN KHAI & KHÓA `R-068`)
 - **SPEC-16:** Lột xác Thế Giới A — Sổ Tay Pastel 3 Phòng (PC & Mobile 360px): Flashcard 2 mặt **3 màu riêng** (`Vocab` vàng/xanh · `Word Form` tím/lam · `Prep` hồng đào/ngọc) + cơ chế đọc **Mẹo Bẫy 5 giây** nhận bùa; Thủy vân định danh & chặn in/copy.
 - **SPEC-17:** Tách bạch **2 Sổ Nhật Ký** (Log Sự Kiện Sảnh riêng vs Sổ Nhật Ký Học Tập & Hành Vi Full cho HS tự tra cứu & PH xem ngày giờ, thời lượng, câu sai, hành vi) + **Cổng Phụ Huynh Web 1 Màn Hình (0% Game)** với **Biểu Đồ Mạng Nhện 6 Trục TO HẾT CỠ** (`480–520px` PC · tràn ngang `380–400px` Mobile + nút phóng to toàn màn hình).
 

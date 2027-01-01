@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.58 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.59 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.58\""
+            "\"clientVersion\": \"v3.59\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.58'"
+            "clientVersion: 'v3.59'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.58'"
+            "CLIENT_VERSION: 'v3.59'"
           ]
         },
         {
@@ -2899,6 +2899,58 @@
             "s16DefPulse",
             "s16-yt-top-shield",
             "s16-rev-grid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-068",
+      "category": "V4_REBOOT_GD3_WORLD_A_PASTEL_3COLOR_FC_6AXIS_SPIDER_T1T2T11_V359",
+      "title": "Khoa GD3 V4 Reboot (v3.59): The Gioi A So Tay Pastel 3 Phong (0% Game), Flashcard 2 mat 3 mau (Vocab/WordForm/Prep) + Meo Bay 5 giay nhan bua + Thuy van & chong in/copy, 2 So Nhat Ky tach bach, Cong Phu Huynh 0% Game + Bieu Do Mang Nhen 6 Truc TO HET CO (500px PC / 390px Mob + Phong to) + Ban do nhiet 30 ngay + Diem Test 3p tai lop & FULL quyen test 1-click cho T1/T2/T11",
+      "added_in": "v3.59",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/css_v4_world_a_pastel.css",
+          "contains": [
+            "wa-shell",
+            "fc-p-vocab",
+            "fc-p-wordform",
+            "fc-p-prep",
+            "s16-wm-layer",
+            "@media print",
+            "ph4-spider-box"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_world_a.js",
+          "contains": [
+            "renderWorldADashboardScreen_",
+            "renderV4PastelFlashcardScreen_",
+            "renderV4TesterOmnibarHtml_",
+            "v4QuickLogin",
+            "v4AdminOpenNewUi",
+            "v4StartTrapRead",
+            "v4ClaimTrapRew"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_parent_and_logs.js",
+          "contains": [
+            "renderV4ParentPortalScreen_",
+            "openV4AcademicLogModal_",
+            "computeV4SpiderData_",
+            "s16V4SpiderChart",
+            "v4ZoomSpider",
+            "v4SaveTest3p"
+          ]
+        },
+        {
+          "file": "backend/03F_V4_Reboot_Engine.gs",
+          "contains": [
+            "S16_CLASS_TEST3P_V1",
+            "saveClassTest3p",
+            "claimTrapTipReward"
           ]
         }
       ]

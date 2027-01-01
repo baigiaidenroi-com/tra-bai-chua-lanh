@@ -61,7 +61,7 @@ var AdminS16 = (function () {
     var out = {
       status: 'ok', buildId: S16_META.buildId, clientVersion: S16_META.clientVersion, goldPerVnd: rate,
       grandTotalStudents: grandStudents, grandTotalGold: grandGold, grandTotalVnd: Math.round(grandGold / rate),
-      grandTotalLabel: fmtGoldVnd_(grandGold, rate), grades: rows, vaultAlerts: vAl, errorDigest: errDig, deviceAlerts: devAl, v4Board: v4Bd
+      grandTotalLabel: fmtGoldVnd_(grandGold, rate), grades: rows, vaultAlerts: vAl, errorDigest: errDig, deviceAlerts: devAl, v4Board: v4Bd, classTest3pMap: (typeof V4RebootS16 !== 'undefined' ? V4RebootS16.getClassTest3pMap(g) : {})
     };
     try { cache.put(cKey, JSON.stringify(out), 120); } catch (eC) {}
     return out;
@@ -319,6 +319,7 @@ var AdminS16 = (function () {
     if (cmd === 'setWorldBPolicy' && typeof V4RebootS16 !== 'undefined') return V4RebootS16.setWorldBPolicy(params.worldBMode || params.modeVal);
     if (cmd === 'resolvePendingItem' && typeof V4RebootS16 !== 'undefined') return V4RebootS16.resolvePendingItem(params.itemId, params.done !== false);
     if (cmd === 'refundAllLegacyL1' && typeof V4RebootS16 !== 'undefined') return V4RebootS16.refundAllLegacyL1InGrade(params.targetGrade || g);
+    if (cmd === 'saveClassTest3p' && typeof V4RebootS16 !== 'undefined') return V4RebootS16.saveClassTest3p(params.targetGrade || g, params.studentId, params.score, params.note || '');
     if (cmd === 'resetStudentDevices') {
       var rSid = String(params.studentId || '').trim().toUpperCase(), rGr = String(params.targetGrade || g).trim().toUpperCase();
       if (typeof S16Security !== 'undefined' && S16Security.resetStudentDeviceWatch) S16Security.resetStudentDeviceWatch(rGr, rSid);
