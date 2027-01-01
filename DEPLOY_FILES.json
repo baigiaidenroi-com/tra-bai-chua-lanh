@@ -518,6 +518,7 @@
   "frontend/js_admin_ts10_ingest.js",
   "frontend/js_admin_ts10_keyhub.js",
   "frontend/js_admin_ts10_keyhub_guide.js",
+  "frontend/js_admin_ts10_studio.js",
   "frontend/js_admin_vault.js",
   "frontend/js_ai_diff_studio.js",
   "frontend/js_ai_inspector.js",
@@ -557,6 +558,7 @@
   "frontend/js_ui_pha_b.js",
   "frontend/js_v9_charter_live.js",
   "index.html",
+  "ocr_studio/BAT_DONG_CO_NGAM_WINDOWS.bat",
   "ocr_studio/CAI_DAT_1_CLICK.bat",
   "ocr_studio/CHAY_1_CLICK.bat",
   "ocr_studio/HUONG_DAN_CHAY.txt",
@@ -666,6 +668,7 @@
   "tests/test_v350_graceful_stop_and_drive_cp_sync.py",
   "tests/test_v351_fast_boot_and_drive_recursive_intake.py",
   "tests/test_v352_web_crawler_and_google_radar.py",
+  "tests/test_v353_chrome_admin_cockpit_and_silent_agent.py",
   "tests/uploader_runtime.py",
   "vercel.json",
   "version.json"

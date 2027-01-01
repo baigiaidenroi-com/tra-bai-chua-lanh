@@ -261,3 +261,9 @@
   - 100% Python stdlib (`sqlite3` + `urllib.request`, 0 phụ thuộc `requests`): lưu kho tại `ocr_studio/radar_vault/radar.db` (được bảo vệ khi up ver, che 100% Serper Key).
   - Quét tối đa 10 trang/từ khóa TP.HCM 2027 + Nhập link tay 0đ + Kiểm định song song 8 luồng (5 Tầng: `TIER_1` Drive Mở / File tải thẳng, `TIER_2` Web có file ẩn, `TIER_3` Paywall, `TIER_4` Demo/Zalo/FB, `TIER_5` Lỗi).
   - Nút 1 chạm **`🌐 Thu Drive → S16`** đẩy thẳng link Drive sang Tab 4 Quét Đệ Quy & nút **`📥 Tải Vào Input`** tải file `.pdf`/`.docx` thẳng vào `benchmark_input/radar_direct/` (`R-061`).
+
+## v3.53 — Buồng Lái Điều Khiển PC 100% Trong Chrome Admin Tab `7.4` (0 Lag), Động Cơ Chạy Ngầm Windows & Vá Dứt Điểm `switchTab` 6 Tab (`BLD-20270101-S16-v3.53`)
+- **Vá dứt điểm lỗi bấm 3 tab mới bị trắng trên `127.0.0.1:8765` (`key_hub_ui.py`):** Cập nhật `switchTab()` lặp đủ cả 6 tab (`matrix`, `manage`, `run`, `drive`, `web`, `radar`) kèm null-guard an toàn.
+- **Đưa toàn bộ Điều Khiển Drive Tổng + Cào Web (YHW/TVNT) + Google Radar + OCR 5× + Đẩy Staging vào thẳng Chrome → Admin `T11` → Tab `7.4` (`js_admin_ts10_studio.js`, `js_admin_ts10_ingest.js`, `js_admin_ts10.js`, `studio_extra_api.py`):**
+  - Kiến trúc **0% ảnh hưởng Học sinh** và **0 Lag trên Chrome**: toàn bộ OCR/OpenCV/SQLite/Playwright chạy trong tiến trình Python cục bộ, Chrome chỉ hiển thị bảng điều khiển gọn và cập nhật trực tiếp `#s16PcStudioLog.textContent` (không vẽ lại toàn trang, tự dừng poll khi rời Tab `7.4`).
+  - Nhận diện định danh `"app": "S16_STUDIO"` chống nhầm cổng `8765` với ExamRadar cũ; thêm nút **`☁️ Đẩy Đề Lên Staging`** (`POST /api/ocr/deploy_staging`) và file **`ocr_studio/BAT_DONG_CO_NGAM_WINDOWS.bat`** (bấm 1 lần duy nhất để tự chạy ngầm cùng Windows, 0 cửa sổ đen, từ sau chỉ cần mở Chrome bấm nút) (`R-062`).

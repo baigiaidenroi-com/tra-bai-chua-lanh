@@ -1,1 +1,1 @@
-"""S16 Hybrid 5-Stage OCR -> ExamBank pipeline modules (v3.52)."""
+"""S16 Hybrid 5-Stage OCR -> ExamBank pipeline modules (v3.53)."""

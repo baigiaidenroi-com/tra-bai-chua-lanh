@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_ingest.js | S16 v3.52 — ADMIN TAB 7.4: XUONG OCR & DRIVE
+// FILE: js_admin_ts10_ingest.js | S16 v3.53 — ADMIN TAB 7.4: XUONG OCR & DRIVE
 // MO TA: Giam sat tien do nap de Zero-DOM-Text (Stepper 4 Tram + Progress 2 Tang
 //        + Nut [Mo Drive] da khoa URL + Doi chieu Manifest Drive/Local vs Vercel).
 // =========================================================================
@@ -18,6 +18,7 @@ function safeDriveUrl_(rawUrl) {
 }
 
 async function loadAdminTs10Ingest_(force) {
+  if (typeof pingPcStudio_ === 'function') pingPcStudio_(false);
   var curG = String(AppState.grade || 'SANDBOX');
   if (!force && AdmTs10IngestState.data && AdmTs10IngestState.loadedGrade === curG) { if (AppState.screen === 'admin' && AdminState.tab === 'ts10') renderCurrentScreen(); return AdmTs10IngestState.data; }
   try {
@@ -152,7 +153,8 @@ function renderAdmTs10IngestHtml_() {
   var histCard = '<div class="neo-card"><div style="font-weight:900;font-size:13px;margin-bottom:6px;">🗂️ LỊCH SỬ MẺ OCR TRÊN GOOGLE DRIVE (' + jobs.length + ' JOB)</div>' +
     '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>JobID &amp; Nguồn</th><th>Trạng Thái</th><th>Mẻ / Trang</th><th>Kết Quả &amp; 5 Cổng</th><th>Cập Nhật</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
 
-  return errBanner + topCard + monitorCard + histCard;
+  var pcStudioCard = (typeof renderPcStudioCockpitHtml_ === 'function') ? renderPcStudioCockpitHtml_() : '';
+  return errBanner + pcStudioCard + topCard + monitorCard + histCard;
 }
 
 async function handleAdminTs10IngestClick_(act, el) {

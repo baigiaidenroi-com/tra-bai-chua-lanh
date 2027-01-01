@@ -202,7 +202,7 @@ def make_handler(vault_path: Path = VAULT_FILE):
                         "input_count": _count_input_files(),
                         "rapidocr_status": _rapidocr_status_label(),
                     }
-                self._send_json({"status": "ok", "vault": get_public_vault_view(vault_path), "ocr": ocr_snap})
+                self._send_json({"status": "ok", "app": "S16_STUDIO", "version": "v3.53", "vault": get_public_vault_view(vault_path), "ocr": ocr_snap})
                 return
             if path == "/api/logs/latest":
                 try:
@@ -326,8 +326,26 @@ def make_handler(vault_path: Path = VAULT_FILE):
     return KeyHubHandler
 
 
+def _check_existing_studio(host: str, port: int) -> str:
+    try:
+        import urllib.request
+        with urllib.request.urlopen(f"http://{host}:{port}/api/state", timeout=1.2) as r:
+            obj = json.loads(r.read().decode("utf-8", errors="replace"))
+            return "S16_STUDIO" if obj.get("app") == "S16_STUDIO" else "OTHER"
+    except Exception:
+        return ""
+
+
 def serve_key_hub(host: str = "127.0.0.1", port: int = 8765, open_browser: bool = True, vault_path: Path = VAULT_FILE) -> None:
-    server = http.server.ThreadingHTTPServer((host, port), make_handler(vault_path))
+    try:
+        server = http.server.ThreadingHTTPServer((host, port), make_handler(vault_path))
+    except OSError as exc:
+        if _check_existing_studio(host, port) == "S16_STUDIO":
+            print(f"[OK] Động cơ S16 Studio ĐANG CHẠY SẴN tại http://{host}:{port}/ (không cần mở trùng).")
+            if open_browser: webbrowser.open(f"http://{host}:{port}/")
+            return
+        print(f"[LỖI CỔNG {port}] Cổng đang bị ứng dụng khác (vd ExamRadar cũ) chiếm dụng: {exc}")
+        return
     actual_port = server.server_address[1]
     url = f"http://{host}:{actual_port}/"
     print("=" * 64)

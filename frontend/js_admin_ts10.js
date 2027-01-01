@@ -194,6 +194,7 @@ async function handleAdminTs10Click(act, el) {
     else if (AdmTs10State.subTab === 'keyhub' && typeof loadAdminKeyHub_ === 'function') loadAdminKeyHub_(false);
     return true;
   }
+  if (typeof handleAdminTs10StudioClick_ === 'function' && (await handleAdminTs10StudioClick_(act, el))) return true;
   if (typeof handleAdminTs10IngestClick_ === 'function' && (await handleAdminTs10IngestClick_(act, el))) return true;
   if (typeof handleAdminKeyHubClick_ === 'function' && (await handleAdminKeyHubClick_(act, el))) return true;
   if (typeof handleAiInspectorClick_ === 'function' && (await handleAiInspectorClick_(act, el))) return true;

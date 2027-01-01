@@ -65,6 +65,19 @@ def handle_extra_get(path: str, query_dict: dict[str, list[str]]) -> tuple[bool,
         tier = (query_dict.get("tier") or ["ALL"])[0]
         q_s = (query_dict.get("q") or [""])[0]
         return True, {"status": "ok", "config": get_public_radar_config(), **list_radar_links(tier_filter=tier, search=q_s, limit=180)}, 200
+    if path == "/api/ocr/deploy_staging":
+        drop_d = S16_ROOT / "_00_DROP_ZIP_HERE"
+        if drop_d.is_dir() and any(drop_d.glob("*.zip")):
+            return True, {"status": "error", "message": "Thư mục _00_DROP_ZIP_HERE đang có file .zip code — hãy dọn trống trước khi đẩy kho đề TS10!"}, 409
+        with ocr_lock:
+            if ocr_state["running"]:
+                return True, {"status": "error", "message": "Một tiến trình OCR/Cào đang chạy, hãy chờ xong!"}, 409
+            ocr_state["running"] = True; ocr_state["mode"] = "deploy_staging"
+            ocr_state["log"] = "Đang đồng bộ kho TS10 mới (data/ts10 + HTML) lên GitHub Staging & Vercel..."
+        cmds = [[py_exe, str(S16_ROOT / "scripts" / "auto_deployer.py"), "deploy"]]
+        threading.Thread(target=_spawn_cmd_chain_bg, args=(cmds, "ĐẨY KHO ĐỀ TS10 LÊN STAGING", "deploy_staging", ocr_lock, ocr_state), daemon=True).start()
+        return True, {"status": "ok", "message": "☁️ Đang đẩy kho đề TS10 lên GitHub Staging & Vercel (~40s)!"}, 200
+
     return False, {}, 404
 
 

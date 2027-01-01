@@ -201,9 +201,11 @@ async function api(path, method='GET', body=null){
 }
 function switchTab(t){
   CUR_TAB=t;
-  ['matrix','manage','run'].forEach(k=>{
-    document.getElementById('view'+k[0].toUpperCase()+k.slice(1)).style.display=(k===t?'block':'none');
-    document.getElementById('tab'+k[0].toUpperCase()+k.slice(1)).classList.toggle('active',k===t);
+  ['matrix','manage','run','drive','web','radar'].forEach(k=>{
+    const v=document.getElementById('view'+k[0].toUpperCase()+k.slice(1));
+    const b=document.getElementById('tab'+k[0].toUpperCase()+k.slice(1));
+    if(v) v.style.display=(k===t?'block':'none');
+    if(b) b.classList.toggle('active',k===t);
   });
 }
 function cellBadge(c){

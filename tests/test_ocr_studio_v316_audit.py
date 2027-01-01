@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Deep-Dive Round-5 Comprehensive Audit Regression Suite (S16 v3.52)."""
+"""Deep-Dive Round-5 Comprehensive Audit Regression Suite (S16 v3.53)."""
 import json
 import sys
 if hasattr(sys.stdout, 'reconfigure'):
@@ -39,7 +39,7 @@ def run_tests() -> int:
         passed += 1
         print(f"  [PASS] {name}")
 
-    print("=== S16 v3.52 DEEP-DIVE ROUND-5 AUDIT REGRESSION SUITE ===")
+    print("=== S16 v3.53 DEEP-DIVE ROUND-5 AUDIT REGRESSION SUITE ===")
 
     # 1. Lowercase a./b./c./d., parenthesized (A)..(D), Question 1 -, and "grade A." inside stem!
     q_lc = extract_questions_offline_regex("Question 2. Choose:\na. go   b. went   c. gone   d. going\nAnswer: B", "t.docx")
@@ -117,9 +117,9 @@ def run_tests() -> int:
           '".venv\\Scripts\\python.exe" -m pip install -r requirements.txt' in cai)
 
     ho = (ROOT / "docs/HANDOVER.md").read_text(encoding="utf-8")
-    check("R5-HANDOVER: docs/HANDOVER.md telemetry synced to v3.52", "v3.52" in ho and "BLD-20270101-S16-v3.52" in ho)
+    check("R5-HANDOVER: docs/HANDOVER.md telemetry synced to v3.53", "v3.53" in ho and "BLD-20270101-S16-v3.53" in ho)
 
-    print(f"\nALL {passed}/{passed} S16 v3.52 DEEP-DIVE ROUND-5 AUDIT TESTS PASSED!")
+    print(f"\nALL {passed}/{passed} S16 v3.53 DEEP-DIVE ROUND-5 AUDIT TESTS PASSED!")
     return 0
 
 

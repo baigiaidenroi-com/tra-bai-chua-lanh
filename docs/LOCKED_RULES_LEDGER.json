@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.52 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.53 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.52\""
+            "\"clientVersion\": \"v3.53\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.52'"
+            "clientVersion: 'v3.53'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.52'"
+            "CLIENT_VERSION: 'v3.53'"
           ]
         },
         {
@@ -2540,6 +2540,51 @@
             "EXTRA_TAB_BUTTONS_HTML",
             "EXTRA_TAB_VIEWS_HTML",
             "EXTRA_TAB_JS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-062",
+      "category": "CHROME_ADMIN_PC_STUDIO_COCKPIT_SILENT_AGENT_V353",
+      "title": "Khoa sua dut diem switchTab 6 tab (matrix/manage/run/drive/web/radar), nhung Tram Dieu Khien PC 100% trong Chrome Admin Tab 7.4 (js_admin_ts10_studio.js, 0 lag DOM patch, 0 anh huong HS), 1-Click Day Staging tu Chrome (/api/ocr/deploy_staging) & Dong co PC chay ngam cung Windows (BAT_DONG_CO_NGAM_WINDOWS.bat)",
+      "added_in": "v3.53",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/key_hub_ui.py",
+          "contains": [
+            "['matrix','manage','run','drive','web','radar'].forEach(k=>{"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_server.py",
+          "contains": [
+            "\"app\": \"S16_STUDIO\"",
+            "_check_existing_studio"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/studio_extra_api.py",
+          "contains": [
+            "/api/ocr/deploy_staging"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_studio.js",
+          "contains": [
+            "renderPcStudioCockpitHtml_",
+            "handleAdminTs10StudioClick_",
+            "patchPcStudioDomLive_",
+            "pcStDriveGo",
+            "pcStDeployStaging"
+          ]
+        },
+        {
+          "file": "ocr_studio/BAT_DONG_CO_NGAM_WINDOWS.bat",
+          "contains": [
+            "S16_Studio_Silent_Agent.vbs",
+            "--no-browser"
           ]
         }
       ]
