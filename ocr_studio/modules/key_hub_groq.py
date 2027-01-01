@@ -133,12 +133,26 @@ def call_groq_rest(
         messages.append({"role": "system", "content": system_instruction})
 
     if image_bytes:
-        b64 = base64.b64encode(image_bytes).decode("ascii")
+        send_bytes, send_mime = image_bytes, image_mime
+        if len(image_bytes) > 650_000:
+            try:
+                import io
+                from PIL import Image
+                with Image.open(io.BytesIO(image_bytes)) as im_g:
+                    im_g = im_g.convert("RGB")
+                    if max(im_g.size) > 1600:
+                        im_g.thumbnail((1600, 1600))
+                    buf_g = io.BytesIO()
+                    im_g.save(buf_g, format="JPEG", quality=82, optimize=True)
+                    send_bytes, send_mime = buf_g.getvalue(), "image/jpeg"
+            except Exception:
+                pass
+        b64 = base64.b64encode(send_bytes).decode("ascii")
         messages.append({
             "role": "user",
             "content": [
                 {"type": "text", "text": prompt_text},
-                {"type": "image_url", "image_url": {"url": f"data:{image_mime};base64,{b64}"}},
+                {"type": "image_url", "image_url": {"url": f"data:{send_mime};base64,{b64}"}},
             ],
         })
     else:

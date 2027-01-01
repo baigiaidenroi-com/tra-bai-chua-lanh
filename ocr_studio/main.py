@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Entry point for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.44)."""
+"""Entry point for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.46)."""
 from __future__ import annotations
 import argparse
 import datetime
@@ -24,6 +24,7 @@ from config import (
 )
 from modules.stage1_gatekeeper import triage_input_file
 from modules.stage1_smart_intake import discover_and_classify_inputs, load_direct_json_questions
+from modules.checkpoint_verifier import compute_extract_md_sha, is_valid_extract_chunk_record, is_valid_ocr_page_record, load_raw_extract_chunks, migrate_legacy_checkpoints, save_verified_file_certificate, verify_file_checkpoint_full
 from modules.flight_logger import OcrFlightLogger
 from modules.stage4_academic_crosscheck import post_process_exam_bank
 from modules.stage4_quality_guard import chunk_has_question_candidates, chunk_markdown_by_questions, clean_exam_markdown_for_extract, recover_dropped_questions
@@ -71,7 +72,7 @@ def inspect_workspace(input_dir: Path = INPUT_DIR) -> list[Path]:
     pools = load_all_key_pools(); files = _list_input_files(input_dir)
     import importlib.util as _iu
     rapid_lbl = "Sẵn sàng (rapidocr_onnxruntime)" if _iu.find_spec("rapidocr_onnxruntime") else ("Sẵn sàng (rapidocr v2/v3)" if _iu.find_spec("rapidocr") else "Chưa có")
-    print(f"[S16 OCR STUDIO v3.44] Gemini: {len(pools['gemini_keys'])} | Groq: {len(pools['groq_keys'])} | RapidOCR Offline: {rapid_lbl} | Tệp trong {input_dir.name}/: {len(files)}")
+    print(f"[S16 OCR STUDIO v3.46] Gemini: {len(pools['gemini_keys'])} | Groq: {len(pools['groq_keys'])} | RapidOCR Offline: {rapid_lbl} | Tệp trong {input_dir.name}/: {len(files)}")
     for fp in files:
         info = triage_input_file(fp, min_chars=MIN_TEXT_CHARS_PER_PAGE)
         pages = info["pages"]
@@ -89,57 +90,64 @@ def inspect_workspace(input_dir: Path = INPUT_DIR) -> list[Path]:
 def _process_single_file(
     fp: Path, rotator: KeyRotator, offline_only: bool = False, no_extract_ai: bool = False,
     batch_size: int = PAGES_PER_BATCH, groq_text_rotator: KeyRotator | None = None,
-    groq_vision_rotator: KeyRotator | None = None, route: str = "",
+    groq_vision_rotator: KeyRotator | None = None, route: str = "", force_rebuild: bool = False,
 ) -> tuple[str, list[ExamQuestion], dict]:
+    stem = _safe_stem(fp)
+    cp_chk = verify_file_checkpoint_full(fp, stem, CHECKPOINT_DIR, force_rebuild=force_rebuild)
+    file_sha, file_size = cp_chk["file_sha256"], cp_chk["file_size"]
+    cp_icon = {"FULL_VERIFIED": "✅", "PARTIAL_RESUME": "🔄", "FRESH_RUN": "🆕"}.get(cp_chk["status"], "ℹ️")
+    print(f"  [CP DOUBLE-CHECK] {cp_icon} {cp_chk['status']} — {cp_chk['reason']}", flush=True)
+    if cp_chk["status"] == "FULL_VERIFIED":
+        st_v = dict(cp_chk["stats"]); st_v["cp_status"] = "FULL_VERIFIED"
+        return cp_chk["full_md"], cp_chk["questions"], st_v
+
     if route == "JSON_DIRECT" or fp.suffix.lower() == ".json":
         d_qs = load_direct_json_questions(fp, _build_question)
-        print(f"  [Tầng 1 JSON] {fp.name}: nạp trực tiếp {len(d_qs)} câu (0 token AI)")
-        return "", d_qs, {"pages_total": 1, "pages_done": 1, "batches_total": 0, "batches_done": 0}
+        print(f"  [Tầng 1 JSON] {fp.name}: nạp trực tiếp {len(d_qs)} câu (0 token AI)", flush=True)
+        st_j = {"pages_total": 1, "pages_done": 1, "batches_total": 0, "batches_done": 0, "cp_status": cp_chk["status"]}
+        save_verified_file_certificate(CHECKPOINT_DIR, stem, "JSON_DIRECT", file_sha, file_size, "", d_qs, st_j, [], 0, 0)
+        return "", d_qs, st_j
     if route == "TEXT_MARKDOWN" or fp.suffix.lower() in (".txt", ".md"):
         raw_t = fp.read_text(encoding="utf-8-sig", errors="replace")
         pages, ftype = [{"page": 1, "needs_ocr": False, "raw_text": raw_t, "underline_hits": raw_t.count("<u>")}], "text"
     else:
         info = triage_input_file(fp, min_chars=MIN_TEXT_CHARS_PER_PAGE)
         pages, ftype = info["pages"], info["file_type"]
-    stem = _safe_stem(fp)
     ocr_ckpt = CHECKPOINT_DIR / f"{stem}.ocr.jsonl"
-    md_parts: list[tuple[int, str]] = []
-    stats = {"pages_total": len(pages), "pages_done": 0, "batches_total": 0, "batches_done": 0}
+    md_parts, ocr_pages_needed = [], []
+    failed_ocr_pages = failed_batches = 0
+    stats = {"pages_total": len(pages), "pages_done": 0, "batches_total": 0, "batches_done": 0, "cp_status": cp_chk["status"]}
 
     if ftype in ("docx", "text"):
-        raw_md = pages[0]["raw_text"]
-        md_parts.append((1, raw_md))
-        stats["pages_done"] = 1
-        print(f"  [Tầng 1 DOCX] {fp.name}: {len(raw_md)} ký tự | giữ {pages[0]['underline_hits']} thẻ <u>")
+        raw_md = pages[0]["raw_text"]; md_parts.append((1, raw_md)); stats["pages_done"] = 1
+        print(f"  [Tầng 1 DOCX] {fp.name}: {len(raw_md)} ký tự | giữ {pages[0]['underline_hits']} thẻ <u>", flush=True)
     elif ftype == "image":
-        raw_b = fp.read_bytes()
-        q_info = analyze_image_quality(raw_b)
+        raw_b = fp.read_bytes(); q_info = analyze_image_quality(raw_b)
         cleaned = clean_scan_image(raw_b, keep_color=not offline_only)
-        stats["batches_total"] = 1
-        res = ocr_pages_hybrid([(1, cleaned)], ocr_ckpt, rotator=rotator, offline_only=offline_only, reocr_threshold=QUALITY_REOCR_THRESHOLD, groq_vision_rotator=groq_vision_rotator)
-        rec = res.get(1, {})
-        md_parts.append((1, rec.get("markdown", "")))
-        stats["batches_done"] = 1
-        stats["pages_done"] = 1
-        print(f"  [Tầng 2-3 IMG] {fp.name}: profile={q_info['profile']} | engine={rec.get('engine', '?')} | docqual={rec.get('quality_score', 0)}")
+        stats["batches_total"] = 1; ocr_pages_needed = [1]
+        res = ocr_pages_hybrid([(1, cleaned)], ocr_ckpt, rotator=rotator, offline_only=offline_only, reocr_threshold=QUALITY_REOCR_THRESHOLD, groq_vision_rotator=groq_vision_rotator, file_sha256=file_sha)
+        rec = res.get(1, {}); md_parts.append((1, rec.get("markdown", "")))
+        if not is_valid_ocr_page_record(rec): failed_ocr_pages += 1
+        stats["batches_done"] = 1; stats["pages_done"] = 1
+        print(f"  [Tầng 2-3 IMG] {fp.name}: profile={q_info['profile']} | engine={rec.get('engine', '?')} | docqual={rec.get('quality_score', 0)}", flush=True)
     elif ftype == "pdf":
         digital_map = {p["page"]: p["raw_text"] for p in pages if not p["needs_ocr"]}
         two_col_set = {p["page"] for p in pages if p.get("two_column")}
+        ocr_pages_needed = [int(p["page"]) for p in pages if p["needs_ocr"]]
         batches = plan_pdf_batches(pages, batch_size=batch_size, max_batch_size=MAX_PAGES_PER_BATCH)
-        stats["batches_total"] = len(batches)
-        ocr_map: dict[int, dict] = {}
-        print(
-            f"  [Tầng 1-3 PDF] {fp.name}: {len(pages)} trang | {len(digital_map)} text sạch "
-            f"(2-cột={len(two_col_set)}) | {len(batches)} mẻ OCR ({batch_size}-{MAX_PAGES_PER_BATCH} trang/mẻ)"
-        )
+        stats["batches_total"] = len(batches); ocr_map: dict[int, dict] = {}
+        print(f"  [Tầng 1-3 PDF] {fp.name}: {len(pages)} trang | {len(digital_map)} text sạch (2-cột={len(two_col_set)}) | {len(batches)} mẻ OCR ({batch_size}-{MAX_PAGES_PER_BATCH} trang/mẻ)", flush=True)
         for b_idx, batch_pages in enumerate(batches, 1):
             print(f"    -> Mẻ {b_idx}/{len(batches)}: trang {batch_pages[0]}..{batch_pages[-1]} (checkpoint JSONL)", flush=True)
             try:
                 rendered = render_pdf_batch(fp, batch_pages, dpi=PDF_RENDER_DPI, enhance=True, keep_color=not offline_only)
-                ocr_map.update(ocr_pages_hybrid(rendered, ocr_ckpt, rotator=rotator, offline_only=offline_only, two_col_pages=two_col_set, reocr_threshold=QUALITY_REOCR_THRESHOLD, groq_vision_rotator=groq_vision_rotator))
+                ocr_map.update(ocr_pages_hybrid(rendered, ocr_ckpt, rotator=rotator, offline_only=offline_only, two_col_pages=two_col_set, reocr_threshold=QUALITY_REOCR_THRESHOLD, groq_vision_rotator=groq_vision_rotator, file_sha256=file_sha))
                 stats["batches_done"] += 1
             except Exception as b_exc:
+                failed_batches += 1
                 print(f"    [CẢNH BÁO MẺ {b_idx}] Bỏ qua mẻ lỗi để giữ nguyên trang text sạch: {str(b_exc)[:120]}", flush=True)
+        for pno_n in ocr_pages_needed:
+            if not is_valid_ocr_page_record(ocr_map.get(pno_n)): failed_ocr_pages += 1
         for p in pages:
             pno = int(p["page"])
             txt = digital_map.get(pno) if pno in digital_map else ocr_map.get(pno, {}).get("markdown", "")
@@ -147,42 +155,29 @@ def _process_single_file(
         stats["pages_done"] = len(pages)
 
     full_md = "\n\n".join(f"<!-- PAGE {pno} -->\n{txt}" for pno, txt in md_parts if txt.strip())
-    md_out = OUTPUT_DIR / "markdown" / f"{stem}.md"
-    md_out.parent.mkdir(parents=True, exist_ok=True)
-    md_out.write_text(full_md, encoding="utf-8")
+    md_out = OUTPUT_DIR / "markdown" / f"{stem}.md"; md_out.parent.mkdir(parents=True, exist_ok=True); md_out.write_text(full_md, encoding="utf-8")
 
     clean_md = clean_exam_markdown_for_extract(full_md)
-    md_sha = hashlib.sha256(f"V340_QGUARD::{clean_md}".encode("utf-8")).hexdigest()[:16]
+    md_sha = compute_extract_md_sha(clean_md, file_sha, salt="V340_QGUARD::")
     ext_ckpt = CHECKPOINT_DIR / f"{stem}.extract.jsonl"
-    done_chunks: dict[int, list[dict]] = {}
-    if ext_ckpt.exists():
-        for ln in ext_ckpt.read_text(encoding="utf-8", errors="replace").splitlines():
-            if ln.strip():
-                try:
-                    rec = json.loads(ln)
-                    if rec.get("md_sha") == md_sha: done_chunks[int(rec["chunk"])] = rec.get("questions", [])
-                except Exception: pass
+    raw_chunks, _ = load_raw_extract_chunks(ext_ckpt, md_sha)
 
     exam_secs = split_markdown_by_exam_sections(clean_md) or [{"meta": None, "start_page": 1, "markdown": clean_md}]
     sec_chunk_pairs = [(s, chunk_markdown_by_questions(s["markdown"], max_questions=8, max_chars=2400) or chunk_markdown_with_overlap(s["markdown"], max_chars=2400, overlap_lines=8)) for s in exam_secs]
     tot_chunks = max(1, sum(len(sc) for _, sc in sec_chunk_pairs))
-    file_qs, c_idx, last_page, t_ext0 = [], 0, 1, time.perf_counter()
+    file_qs, c_idx, last_page, resumed_chunks, t_ext0 = [], 0, 1, 0, time.perf_counter()
     for sec, sec_chunks in sec_chunk_pairs:
         sec_md, sec_meta, sec_qs = sec["markdown"], sec.get("meta"), []
         for ch_txt in sec_chunks:
-            c_idx += 1
-            p_hint = _chunk_page_hint(ch_txt, last_page); last_page = p_hint
-            if not chunk_has_question_candidates(ch_txt):
-                continue
+            c_idx += 1; p_hint = _chunk_page_hint(ch_txt, last_page); last_page = p_hint
+            if not chunk_has_question_candidates(ch_txt): continue
+            if c_idx in raw_chunks:
+                ok_c, cached_qs, _ = is_valid_extract_chunk_record(ch_txt, raw_chunks[c_idx], md_sha)
+                if ok_c:
+                    sec_qs.extend(cached_qs); resumed_chunks += 1; continue
             if tot_chunks >= 4 and (c_idx == 1 or c_idx % 3 == 0 or c_idx == tot_chunks):
-                el = max(0.1, time.perf_counter() - t_ext0)
-                eta = int((el / c_idx) * max(0, tot_chunks - c_idx))
+                el = max(0.1, time.perf_counter() - t_ext0); eta = int((el / c_idx) * max(0, tot_chunks - c_idx))
                 print(f"    [Tầng 4 {fp.name[:26]}] Mẻ {c_idx}/{tot_chunks} ({int(c_idx * 100 / tot_chunks)}% · trang ~{p_hint} · ETA ~{eta}s)", flush=True)
-            if c_idx in done_chunks:
-                for qd in done_chunks[c_idx]:
-                    try: sec_qs.append(ExamQuestion(**qd))
-                    except Exception: pass
-                continue
             has_ai = rotator.has_live_keys() or (groq_text_rotator is not None and groq_text_rotator.has_live_keys())
             if offline_only or no_extract_ai or not has_ai:
                 qs = extract_questions_offline_regex(ch_txt, source_file=fp.name, page_hint=p_hint)
@@ -197,23 +192,30 @@ def _process_single_file(
             sec_qs.extend(qs)
             ext_ckpt.parent.mkdir(parents=True, exist_ok=True)
             with ext_ckpt.open("a", encoding="utf-8") as f:
-                f.write(json.dumps({"md_sha": md_sha, "chunk": c_idx, "questions": [q.model_dump() for q in qs]}, ensure_ascii=False) + "\n")
+                f.write(json.dumps({"md_sha": md_sha, "chunk": c_idx, "verified_empty": len(qs) == 0, "questions": [q.model_dump() for q in qs]}, ensure_ascii=False) + "\n"); f.flush()
         apply_trailing_answer_key(sec_md, sec_qs)
         file_qs.extend(sec_qs)
+    if resumed_chunks: print(f"  [CP RESUME] Đã nạp lại {resumed_chunks}/{tot_chunks} mẻ Tầng 4 đạt chuẩn (0 tốn API).", flush=True)
+    cert_saved = save_verified_file_certificate(CHECKPOINT_DIR, stem, route or ftype.upper(), file_sha, file_size, full_md, file_qs, stats, ocr_pages_needed, failed_ocr_pages, failed_batches)
+    stats["cp_verified_saved"] = cert_saved; stats["failed_ocr_pages"] = failed_ocr_pages
+    if not cert_saved: print(f"  [CP CHƯA CHỐT FULL] Còn {failed_ocr_pages} trang OCR lỗi / {failed_batches} mẻ lỗi -> giữ nguyên các trang sạch để lượt sau tự RESUME!", flush=True)
     return full_md, file_qs, stats
 
-
-def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, no_extract_ai: bool = False, export_docx: bool = True, sync_ts10: bool = True, sync_gas: bool = False, use_live_gas: bool = False, batch_size: int = PAGES_PER_BATCH) -> dict:
+def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, no_extract_ai: bool = False, export_docx: bool = True, sync_ts10: bool = True, sync_gas: bool = False, use_live_gas: bool = False, batch_size: int = PAGES_PER_BATCH, auto_open_log_folder: bool = False, force_rebuild: bool = False) -> dict:
     ensure_keys_file(); OUTPUT_DIR.mkdir(parents=True, exist_ok=True); CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
-    flog = OcrFlightLogger()
+    migrated_cp = migrate_legacy_checkpoints(OUTPUT_DIR / 'checkpoints', CHECKPOINT_DIR)
+    if migrated_cp: print(f'[CP VAULT] Đã cứu {migrated_cp} tệp checkpoint cũ sang ocr_studio/checkpoints_vault/!', flush=True)
+    flog = OcrFlightLogger(auto_open_folder=auto_open_log_folder)
+    flog.install_runtime_hooks()
     import tempfile
     tmp_zip_obj = tempfile.TemporaryDirectory(prefix="s16_intake_")
     intake = discover_and_classify_inputs(input_dir, temp_root=Path(tmp_zip_obj.name))
     intake_items, skipped_files = intake["items"], intake["skipped"]
     files = [x["path"] for x in intake_items]
     if not intake_items:
-        tmp_zip_obj.cleanup()
-        print(f"[THÔNG BÁO] Chưa có tệp đề nào trong {input_dir}. Hãy thả .docx/.pdf/.jpg/.png/.txt/.json/.zip vào rồi chạy lại.")
+        tmp_zip_obj.cleanup(); flog.uninstall_runtime_hooks()
+        print(f"[THÔNG BÁO] Chưa có tệp đề nào trong {input_dir}. Hãy thả đề vào rồi chạy lại.")
+        if auto_open_log_folder: flog.open_log_folder_once()
         return {"files": 0, "unique_questions": 0, "skipped_files": skipped_files}
 
     pools = {"gemini_keys": [], "gemini_models": GEMINI_MODELS, "groq_keys": [], "groq_text_models": [], "groq_vision_models": []} if offline_only else load_all_key_pools()
@@ -222,9 +224,9 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
     groq_vis_rot = KeyRotator(keys=pools["groq_keys"], models=pools["groq_vision_models"])
     g_cnt, q_cnt = len(pools["gemini_keys"]), len(pools["groq_keys"])
     mode_lbl = "OFFLINE CPU (RapidOCR ONNX)" if (offline_only or (g_cnt == 0 and q_cnt == 0)) else f"HYBRID (Gemini {g_cnt} + Groq {q_cnt} + RapidOCR)"
-    print(f"=== S16 OCR -> NGÂN HÀNG ĐỀ (v3.44) | Chế độ: {mode_lbl} ===")
+    print(f"=== S16 OCR -> NGÂN HÀNG ĐỀ (v3.46) | Chế độ: {mode_lbl} ===")
 
-    all_qs, file_records, failed_files = [], [], []
+    all_qs, file_records, failed_files, cp_audit = [], [], [], []
     tot_pages = tot_pages_done = tot_batches = tot_batches_done = 0
     try:
         tot_files = max(1, len(intake_items))
@@ -232,7 +234,8 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
             fp, rt_in = it_in["path"], it_in["route"]
             print(f"\n[Tệp {f_idx}/{tot_files} | {int((f_idx - 1) * 100 / tot_files)}%] ({rt_in}) {fp.name}", flush=True)
             try:
-                f_md, f_qs, f_st = _process_single_file(fp, rotator=rotator, offline_only=offline_only, no_extract_ai=no_extract_ai, batch_size=batch_size, groq_text_rotator=groq_txt_rot, groq_vision_rotator=groq_vis_rot, route=rt_in)
+                f_md, f_qs, f_st = _process_single_file(fp, rotator=rotator, offline_only=offline_only, no_extract_ai=no_extract_ai, batch_size=batch_size, groq_text_rotator=groq_txt_rot, groq_vision_rotator=groq_vis_rot, route=rt_in, force_rebuild=force_rebuild)
+                cp_audit.append({'file': fp.name, 'status': f_st.get('cp_status', '?'), 'verified_saved': bool(f_st.get('cp_verified_saved', f_st.get('cp_status') == 'FULL_VERIFIED')), 'failed_ocr_pages': int(f_st.get('failed_ocr_pages', 0))})
                 file_records.append({"file": fp.name, "sections": analyze_markdown_sections(f_md), "questions": f_qs})
                 all_qs.extend(f_qs)
                 tot_pages += f_st["pages_total"]; tot_pages_done += f_st["pages_done"]
@@ -254,7 +257,7 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
     prompt_pack_path = export_web_ai_repair_prompts(audit["failed_records"], OUTPUT_DIR, batch_tag=tag)
 
     report = build_topic_report(unique_qs, duplicates_removed=dups)
-    report["failed_files"] = failed_files; report["skipped_files"] = skipped_files; report["intake_counts"] = intake["counts"]; report["citation_stats"] = cite_stats
+    report["failed_files"] = failed_files; report["skipped_files"] = skipped_files; report["intake_counts"] = intake["counts"]; report["citation_stats"] = cite_stats; report["checkpoint_audit"] = cp_audit
     report.update({"pages_total": tot_pages, "batches_total": tot_batches, "passages_inherited": inherited_pas, "surgical_repair_passes": repair_res["passes_used"], "surgical_repaired_count": repair_res["repaired_count"]})
     report["audit_5gates"] = {"passed": audit["passed_count"], "failed": audit["failed_count"], "pass_rate_pct": audit["pass_rate_pct"], "gate_fail_counts": audit["gate_fail_counts"]}
 
@@ -262,7 +265,7 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
     report_path = OUTPUT_DIR / "exam_bank_report.json"
     err_diag_path = flog.finalize_report(report)
     report.update({"phonetics_auto_verified": ed_fixed, "lexicon_stress_fixed": pp["lexicon_stress_fixed"], "lexicon_vowel_fixed": pp["lexicon_vowel_fixed"], "crosscheck_stats": pp["crosscheck"], "stems_polished": polished_cnt, "flight_log_file": str(flog.live_path), "error_diag_file": err_diag_path})
-    master_payload = {"version": "S16_OCR_EXAMBANK_v3.44", "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "mode": mode_lbl, "report": report, "questions": [q.model_dump() for q in unique_qs]}
+    master_payload = {"version": "S16_OCR_EXAMBANK_v3.46", "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "mode": mode_lbl, "report": report, "questions": [q.model_dump() for q in unique_qs]}
     master_path.write_text(json.dumps(master_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -303,25 +306,18 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
     job_path = save_local_job_manifest(job_mf)
     gas_sync_res = sync_all_to_s16_drive(job_manifest=job_mf, use_live=use_live_gas) if sync_gas else None
 
-    print(
-        f"\n=== HOÀN TẤT S16 OCR STUDIO v3.44 ===\n"
-        f"  Tệp / Trang / Mẻ: {len(files)} tệp · {tot_pages_done}/{tot_pages} trang · {tot_batches_done}/{tot_batches} mẻ OCR\n"
-        f"  Câu hỏi sạch    : {report['total_unique']} (lọc trùng {dups}, có <u>: {report['with_underline']}, kế thừa passage: {inherited_pas})\n"
-        f"  Kiểm toán 5C    : Đạt {audit['passed_count']}/{audit['total']} ({audit['pass_rate_pct']}%) | Vá phẫu thuật: {repair_res['repaired_count']} câu\n"
-        f"  Master JSON     : {master_path}\n"
-        f"  Xuất DOCX       : {docx_path or '(bỏ qua)'}\n"
-        f"  Đường Ray 2     : {prompt_pack_path or '(0 câu cần vá thêm)'}\n"
-        f"  Cầu nối TS10    : {ts10_info.get('ready_count', 0)} câu sẵn sàng nạp App | {ts10_info.get('review_count', 0)} câu cần bổ sung"
-    )
+    print(f"\n=== HOÀN TẤT S16 OCR STUDIO v3.46 ===\n  Tệp/Trang/Mẻ: {len(files)} tệp · {tot_pages_done}/{tot_pages} tr · {tot_batches_done}/{tot_batches} mẻ | Câu sạch: {report['total_unique']} (5C: {audit['pass_rate_pct']}%)\n  Word: {docx_path or '-'} | TS10 sẵn sàng: {ts10_info.get('ready_count', 0)} | Vault CP: {CHECKPOINT_DIR}", flush=True)
     if gas_sync_res:
         print(f"  Đồng bộ Drive   : {gas_sync_res.get('status')} ({gas_sync_res.get('message') or 'Đã đẩy Job & Manifest lên S16_INGEST_JOBS/'})")
+    flog.uninstall_runtime_hooks()
+    if auto_open_log_folder: flog.open_log_folder_once()
     return {"files": len(files), "report": report, "docx": docx_path, "ts10": ts10_info, "prompt_pack": prompt_pack_path, "job_manifest": str(job_path), "gas_sync": gas_sync_res}
 
 
 def interactive_menu() -> int:
     ensure_keys_file()
     print("============================================================")
-    print("  S16 HYBRID 5-STAGE OCR STUDIO (v3.44 - HARDENED RELEASE)")
+    print("  S16 HYBRID 5-STAGE OCR STUDIO (v3.46 - HARDENED RELEASE)")
     print("============================================================")
     print("  [1] Chạy toàn trình Hybrid (Gemini xoay Key + docqual Re-OCR + Vá <=2 lượt)")
     print("  [2] Chạy 100% Offline CPU (RapidOCR ONNX, 0 GPU, tự xuất Prompt Đường Ray 2)")
@@ -332,10 +328,8 @@ def interactive_menu() -> int:
     print("  [7] Đồng bộ trạng thái Xưởng OCR & Manifest TS10 lên Google Drive / Web Admin")
     print("  [0] Thoát")
     choice = input("\nChọn chức năng (mặc định 1): ").strip() or "1"
-    if choice == "1":
-        run_full_pipeline(offline_only=False)
-    elif choice == "2":
-        run_full_pipeline(offline_only=True)
+    if choice == "1": run_full_pipeline(offline_only=False, auto_open_log_folder=True)
+    elif choice == "2": run_full_pipeline(offline_only=True, auto_open_log_folder=True)
     elif choice == "3":
         inspect_workspace()
     elif choice == "4":
@@ -366,7 +360,7 @@ def interactive_menu() -> int:
 
 
 def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.44)")
+    ap = argparse.ArgumentParser(description="S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.46)")
     ap.add_argument("--web", action="store_true", help="Mở Web Quản Lý AI Key Hub Pro (Gmail + AQ./AIza + Soi LIVE)")
     ap.add_argument("--menu", action="store_true", help="Mở menu tương tác")
     ap.add_argument("--inspect-only", action="store_true", help="Chỉ soi đầu vào bằng Tầng 1 Gatekeeper")
@@ -378,6 +372,8 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--sync-gas", action="store_true", help="Đẩy báo cáo mẻ OCR & Manifest TS10 lên Google Drive / Web Admin")
     ap.add_argument("--sync-only", action="store_true", help="Chỉ đồng bộ latest_ingest_job.json & MANIFEST_TS10.json lên GAS Drive")
     ap.add_argument("--live", action="store_true", help="Dùng live_api_url thay vì sandbox_api_url khi đồng bộ GAS")
+    ap.add_argument("--open-log-folder", action="store_true", help="Tự bật thư mục _LOGS_HE_THONG sau khi chạy hoặc khi tắt ngang")
+    ap.add_argument("--force-rebuild", action="store_true", help="Bỏ qua Checkpoint để chạy lại 100% từ đầu")
     ap.add_argument("--input", type=str, default="", help="Thư mục chứa đề thi đầu vào")
     ap.add_argument("--batch-size", type=int, default=PAGES_PER_BATCH, help="Số trang/mẻ PDF (5-6)")
     return ap.parse_args()

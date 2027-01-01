@@ -278,8 +278,21 @@ def purge_stale_version_artifacts(root: Path) -> list[str]:
             except Exception:
                 pass
 
-    # 1. Wipe stale OCR outputs & checkpoints from old versions (recreate clean empty output/)
+    # 1. Salvage valid legacy checkpoints from output/checkpoints/ -> protected checkpoints_vault/, then wipe stale output/
     ocr_out = root / "ocr_studio" / "output"
+    leg_cp = ocr_out / "checkpoints"
+    vault_cp = root / "ocr_studio" / "checkpoints_vault"
+    if leg_cp.is_dir():
+        for cf in list(leg_cp.iterdir()):
+            if cf.is_file() and cf.name.endswith((".jsonl", ".verified.json")):
+                try:
+                    raw_t = cf.read_text(encoding="utf-8", errors="replace").strip()
+                    if raw_t and any(isinstance(json.loads(ln), dict) for ln in raw_t.splitlines()[:5] if ln.strip()):
+                        vault_cp.mkdir(parents=True, exist_ok=True)
+                        if not (vault_cp / cf.name).exists():
+                            (vault_cp / cf.name).write_bytes(cf.read_bytes())
+                except Exception:
+                    pass
     _clear_dir_contents(ocr_out)
     ocr_out.mkdir(parents=True, exist_ok=True)
 

@@ -208,15 +208,7 @@ def ocr_image_gemini(
             break
         if wait_sec > 0:
             time.sleep(min(wait_sec, 8.0))
-        res = call_gemini_rest(
-            api_key=key,
-            model=model,
-            prompt_text=user_prompt,
-            image_bytes=img_bytes,
-            image_mime="image/png",
-            system_instruction=OCR_SYSTEM_PROMPT,
-            temperature=0.05,
-        )
+        res = call_gemini_rest(api_key=key, model=model, prompt_text=user_prompt, image_bytes=img_bytes, image_mime="image/png", system_instruction=OCR_SYSTEM_PROMPT, temperature=0.05)
         record_key_usage(key, model, res["status"], res["code"], res["gateway"], res["error"])
         if res["ok"]:
             txt = normalize_ipa_and_unicode(res["text"])
@@ -247,19 +239,21 @@ def _sort_rapidocr_reading_order(result: list[Any]) -> str:
     items: list[tuple[float, float, float, str]] = []
     max_x = 1.0
     for row in result:
-        if len(row) < 2:
-            continue
+        if len(row) < 2: continue
         box, txt = row[0], str(row[1]).strip()
-        if not txt or not box:
+        if not txt or box is None: continue
+        try:
+            box_seq = box.tolist() if hasattr(box, "tolist") else list(box)
+        except Exception:
             continue
-        pts = [[float(p[0]), float(p[1])] for p in box if hasattr(p, "__len__") and len(p) >= 2]
+        if not box_seq: continue
+        pts = [[float(p[0]), float(p[1])] for p in box_seq if hasattr(p, "__len__") and len(p) >= 2]
         if not pts: continue
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         x0, x1, y0 = min(xs), max(xs), min(ys)
         max_x = max(max_x, x1)
         items.append((x0, x1, y0, txt))
-    if not items:
-        return ""
+    if not items: return ""
 
     mid = max_x * 0.50
     left = [it for it in items if it[1] < mid * 1.06]
@@ -291,7 +285,7 @@ def ocr_offline_cpu_onnx(img_bytes: bytes) -> str:
     out = _RAPID_OCR_SINGLETON(img_bytes)
     if isinstance(out, tuple):
         result = out[0]
-        if not result:
+        if result is None or len(result) == 0:
             return ""
         return normalize_ipa_and_unicode(_sort_rapidocr_reading_order(result))
     boxes = getattr(out, "boxes", None)
@@ -299,39 +293,37 @@ def ocr_offline_cpu_onnx(img_bytes: bytes) -> str:
     if boxes is not None and txts is not None:
         rows = [[b, t, 1.0] for b, t in zip(boxes, txts) if str(t or "").strip()]
         return normalize_ipa_and_unicode(_sort_rapidocr_reading_order(rows)) if rows else ""
-    if txts:
+    if txts is not None and len(txts) > 0:
         return normalize_ipa_and_unicode("\n".join(str(t) for t in txts if str(t or "").strip()))
     return ""
 
 
-def load_checkpoint(ckpt_path: Path) -> dict[int, dict[str, Any]]:
-    """Load page -> {markdown, engine, quality_score} checkpoint map from JSONL."""
+def load_checkpoint(ckpt_path: Path, expected_file_sha: str = "") -> dict[int, dict[str, Any]]:
+    """Load page -> {markdown, engine, quality_score} checkpoint map from JSONL (file_sha256 verified)."""
     done: dict[int, dict[str, Any]] = {}
     if not ckpt_path.exists():
         return done
     for line in ckpt_path.read_text(encoding="utf-8", errors="replace").splitlines():
         s = line.strip()
-        if not s:
-            continue
+        if not s: continue
         try:
             rec = json.loads(s)
+            r_sha = str(rec.get("file_sha256") or "")
+            if expected_file_sha and r_sha and r_sha != expected_file_sha:
+                continue
             pno = int(rec["page"])
-            done[pno] = {
-                "markdown": str(rec.get("markdown", "")),
-                "engine": str(rec.get("engine", "ckpt")),
-                "quality_score": int(rec.get("quality_score", 100)),
-            }
+            done[pno] = {"markdown": str(rec.get("markdown", "")), "engine": str(rec.get("engine", "ckpt")), "quality_score": int(rec.get("quality_score", 100))}
         except Exception:
             continue
     return done
 
 
-def append_checkpoint(ckpt_path: Path, page: int, markdown: str, engine: str, quality_score: int = 100) -> None:
+def append_checkpoint(ckpt_path: Path, page: int, markdown: str, engine: str, quality_score: int = 100, file_sha256: str = "") -> None:
     ckpt_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"page": int(page), "engine": engine, "quality_score": int(quality_score), "markdown": markdown}
+    if file_sha256: payload["file_sha256"] = file_sha256
     with ckpt_path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(payload, ensure_ascii=False) + "\n")
-        f.flush()
+        f.write(json.dumps(payload, ensure_ascii=False) + "\n"); f.flush()
 
 
 def ocr_pages_hybrid(
@@ -345,9 +337,10 @@ def ocr_pages_hybrid(
     reocr_threshold: int = 75,
     groq_vision_rotator: KeyRotator | None = None,
     groq_vision_fn=None,
+    file_sha256: str = "",
 ) -> dict[int, dict[str, Any]]:
     """Process rendered PNG pages with checkpoint resume, docqual Re-OCR & offline fallback."""
-    done = load_checkpoint(ckpt_path)
+    done = load_checkpoint(ckpt_path, expected_file_sha=file_sha256)
     two_col_set = two_col_pages or set()
     cpu_ocr = offline_fn or ocr_offline_cpu_onnx
     cloud_ocr = cloud_fn or ocr_image_gemini
@@ -356,11 +349,19 @@ def ocr_pages_hybrid(
         if pno in done:
             prev_eng = str(done[pno].get("engine", ""))
             prev_md = str(done[pno].get("markdown", ""))
-            if prev_eng not in ("error", "empty") and "[OCR_ERROR]" not in prev_md and ((not is_ocr_text_suspect(prev_md)) or ("+reocr" in prev_eng) or (offline_only and prev_eng.startswith("rapidocr"))):
+            if prev_eng and (not prev_eng.lower().startswith("error")) and prev_eng != "empty" and "[OCR_ERROR]" not in prev_md and (prev_eng == "rapidocr:blank_page" or len(prev_md.strip()) >= 12) and ((not is_ocr_text_suspect(prev_md)) or ("+reocr" in prev_eng) or (offline_only and prev_eng.startswith("rapidocr"))):
                 continue
         text = ""
         engine = ""
         use_cloud = (not offline_only) and (rotator is not None) and rotator.has_live_keys()
+        if use_cloud and not getattr(rotator, "_exhausted_notice_done", False):
+            _k0, _m0, _w0 = rotator.acquire()
+            if not _k0 or _w0 > 20.0:
+                rotator._exhausted_notice_done = True
+                print("    [WARN] Toàn bộ dàn key Gemini đã chạm hạn mức/cooldown -> tự chuyển thẳng sang Groq Vision & RapidOCR CPU!", flush=True)
+                use_cloud = False
+        elif use_cloud and getattr(rotator, "_exhausted_notice_done", False):
+            use_cloud = False
         if use_cloud:
             try:
                 text, engine = cloud_ocr(png_bytes, rotator=rotator, page_no=pno, two_column=(pno in two_col_set))
@@ -368,9 +369,7 @@ def ocr_pages_hybrid(
                 if qual["score"] < reocr_threshold and rotator.has_live_keys():
                     hint = "Khắc phục lỗi: " + ", ".join(qual["reasons"]) + ". Bắt buộc đủ thẻ <u>...</u> và không cắt cụt."
                     try:
-                        text2, eng2 = cloud_ocr(
-                            png_bytes, rotator=rotator, page_no=pno, two_column=(pno in two_col_set), extra_hint=hint
-                        )
+                        text2, eng2 = cloud_ocr(png_bytes, rotator=rotator, page_no=pno, two_column=(pno in two_col_set), extra_hint=hint)
                         qual2 = score_ocr_page_quality(text2)
                         if qual2["score"] > qual["score"]:
                             text, engine, qual = text2, eng2 + "+reocr", qual2
@@ -388,27 +387,24 @@ def ocr_pages_hybrid(
                     except ImportError:
                         from ocr_studio.modules.key_hub_groq import call_groq_pool
                     col_h = " Đọc trọn cột trái trước rồi sang cột phải." if (pno in two_col_set) else ""
-                    g_res = call_groq_pool(
-                        groq_vision_rotator,
-                        prompt_text=f"OCR trang {pno} sang Markdown chuẩn, giữ <u>...</u> cho mọi chữ gạch chân.{col_h}",
-                        system_instruction=OCR_SYSTEM_PROMPT,
-                        image_bytes=png_bytes,
-                        image_mime="image/png",
-                    )
+                    g_res = call_groq_pool(groq_vision_rotator, prompt_text=f"OCR trang {pno} sang Markdown chuẩn, giữ <u>...</u> cho mọi chữ gạch chân.{col_h}", system_instruction=OCR_SYSTEM_PROMPT, image_bytes=png_bytes, image_mime="image/png")
                     if g_res.get("ok"):
                         text = normalize_ipa_and_unicode(g_res["text"])
                         engine = f"groq_vision:{g_res.get('model', 'llama4')}"
+                    else:
+                        if not getattr(groq_vision_rotator, "_err_logged", False):
+                            groq_vision_rotator._err_logged = True
+                            print(f"    [WARN] Trang {pno}: Groq Vision trả lỗi [{g_res.get('badge','ERR')}]: {str(g_res.get('error',''))[:110]} -> chuyển RapidOCR CPU.", flush=True)
             except Exception as exc:
-                print(f"    [WARN] Trang {pno}: Groq Vision dự phòng lỗi ({str(exc)[:80]}) -> chuyển RapidOCR CPU.")
+                print(f"    [WARN] Trang {pno}: Groq Vision dự phòng lỗi ({str(exc)[:80]}) -> chuyển RapidOCR CPU.", flush=True)
         if not text:
             try:
                 text = normalize_ipa_and_unicode(cpu_ocr(png_bytes))
-                engine = "rapidocr:cpu_onnx"
+                engine = "rapidocr:cpu_onnx" if text.strip() else "rapidocr:blank_page"
             except Exception as exc:
-                text = ""
-                engine = f"error:{type(exc).__name__}"
-                print(f"    [ERR] Trang {pno}: RapidOCR CPU không khả dụng ({exc})")
+                text, engine = "", f"error:{type(exc).__name__}"
+                print(f"    [ERR] Trang {pno}: RapidOCR CPU không khả dụng ({exc})", flush=True)
         q_score = score_ocr_page_quality(text)["score"]
         done[pno] = {"markdown": text, "engine": engine, "quality_score": q_score}
-        append_checkpoint(ckpt_path, pno, text, engine, quality_score=q_score)
+        append_checkpoint(ckpt_path, pno, text, engine, quality_score=q_score, file_sha256=file_sha256)
     return done

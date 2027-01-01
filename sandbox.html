@@ -2915,7 +2915,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.44', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.46', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -3053,7 +3053,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.44',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.46',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -3213,8 +3213,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbySPvsBdKfx1IIiEnaODNtrRqqFg40sfVOfYXZtZ8sRcNoiGfSY2fZ5WgY0zMetJQc1Nw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'v3.44',
-  BUILD_ID: 'BLD-20270101-S16-v3.44'
+  CLIENT_VERSION: 'v3.46',
+  BUILD_ID: 'BLD-20270101-S16-v3.46'
 };
 var PETS_S16 = [
   { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
@@ -11272,7 +11272,7 @@ async function handleAdminTs10Click(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_ingest.js | S16 v3.44 — ADMIN TAB 7.4: XUONG OCR & DRIVE
+// FILE: js_admin_ts10_ingest.js | S16 v3.46 — ADMIN TAB 7.4: XUONG OCR & DRIVE
 // MO TA: Giam sat tien do nap de Zero-DOM-Text (Stepper 4 Tram + Progress 2 Tang
 //        + Nut [Mo Drive] da khoa URL + Doi chieu Manifest Drive/Local vs Vercel).
 // =========================================================================
@@ -11472,7 +11472,7 @@ async function handleAdminTs10IngestClick_(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.44 — TOP BAR LED, TIER BEST & CAM NANG
+// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.46 — TOP BAR LED, TIER BEST & CAM NANG
 // MO TA: 1. Dan den chip LED LIVE tren Top Bar Admin (nhap nhay that khi AI chay).
 //        2. Chu thich day du moi ky hieu (Ban 503, HAN=0, Nghi 1p, Het ngay, Ko mo...).
 //        3. Bang tu van "Tier nao xai viec gi la BEST" thong minh, gon mat.
@@ -11780,7 +11780,7 @@ function renderKhModelPickerHtml_(v, dis) {
 
 
 // =========================================================================
-// FILE: js_ai_inspector.js | S16 v3.44 — AI PROVENANCE & DRIVE LIVE MERGER
+// FILE: js_ai_inspector.js | S16 v3.46 — AI PROVENANCE & DRIVE LIVE MERGER
 // MO TA: 1. AN 100% tren moi tai khoan hoc sinh thuong (0 lo ten model AI!).
 //        2. CHI hien tren T1, T2 va Admin T11: hien ro model/tier tao noi dung,
 //           menu chon ALL MODEL xep Tier S+ -> D + GROQ, nut [AI CHAY LAI],
@@ -12022,7 +12022,7 @@ function renderPenaltyInspectorBarHtml_(modelId, selId, actName, extraAttr, visi
 
 
 // =========================================================================
-// FILE: js_ai_diff_studio.js | S16 v3.44 — DIFF SONG SONG & SUPER PROMPT
+// FILE: js_ai_diff_studio.js | S16 v3.46 — DIFF SONG SONG & SUPER PROMPT
 // MO TA: 1. So sanh SONG SONG Ban Cu vs Ban Moi (AI Chay Lai / Super Prompt)
 //           kem Kiem dinh 5 Cong + Chon ghep tung truong (Cherry-Pick).
 //        2. Xuat Super Prompt (Don le & Hang loat) mang ra Chat Neon/Pro
@@ -12431,7 +12431,7 @@ async function handleAiInspectorChange_(target) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.44 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.46 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Chuyen tab 0ms khong lag, soi gom 3 cot/luot nhanh gap 3x,
 //        xep hang Model tu XIN NHAT (S+) -> DOM NHAT (D), co nut soi rieng
 //        cac key vang/loi trong 3 giay & dich loi Google/Groq chuan xac.
@@ -12496,7 +12496,7 @@ async function loadAdminKeyHub_(force) {
         }).catch(function () {});
       }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.44.');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.46.');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub: ' + String((e && e.message) || e);

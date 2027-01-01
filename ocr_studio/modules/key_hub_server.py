@@ -61,13 +61,13 @@ def _run_ocr_bg(mode: str) -> None:
     py_exe = sys.executable
     if mode == "hybrid":
         cmds = [
-            [py_exe, str(BASE_DIR / "main.py"), "--sync-gas"],
+            [py_exe, str(BASE_DIR / "main.py"), "--sync-gas", "--open-log-folder"],
             [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")],
             [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")],
         ]
     elif mode == "offline":
         cmds = [
-            [py_exe, str(BASE_DIR / "main.py"), "--offline"],
+            [py_exe, str(BASE_DIR / "main.py"), "--offline", "--open-log-folder"],
             [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")],
             [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")],
         ]
