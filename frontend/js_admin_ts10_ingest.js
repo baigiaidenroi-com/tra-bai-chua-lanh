@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_ingest.js | S16 v3.50 — ADMIN TAB 7.4: XUONG OCR & DRIVE
+// FILE: js_admin_ts10_ingest.js | S16 v3.52 — ADMIN TAB 7.4: XUONG OCR & DRIVE
 // MO TA: Giam sat tien do nap de Zero-DOM-Text (Stepper 4 Tram + Progress 2 Tang
 //        + Nut [Mo Drive] da khoa URL + Doi chieu Manifest Drive/Local vs Vercel).
 // =========================================================================

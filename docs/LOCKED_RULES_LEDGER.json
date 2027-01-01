@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.50 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.52 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.50\""
+            "\"clientVersion\": \"v3.52\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.50'"
+            "clientVersion: 'v3.52'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.50'"
+            "CLIENT_VERSION: 'v3.52'"
           ]
         },
         {
@@ -2420,6 +2420,126 @@
             "GracefulStopController",
             "DriveCpSyncManager",
             "--sync-cp-only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-060",
+      "category": "FAST_BOOT_AND_1CLICK_RECURSIVE_DRIVE_INTAKE_V351",
+      "title": "Khoa Fast-Boot khong chan DOMContentLoaded (go chart.js khoi <head>, lazy-load trong js_parent_portal.js, non-blocking Google Fonts) + Dong co Quet De Quy Folder Tong Google Drive 6 tin hieu + Chup View-Only + Auto-OCR 1-Click trong S16 Local Studio",
+      "added_in": "v3.51",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "scripts/build_s16_html.py",
+          "contains": [
+            "media=\"print\""
+          ]
+        },
+        {
+          "file": "frontend/js_parent_portal.js",
+          "contains": [
+            "function ensureChartJsLoaded_(",
+            "chart.umd.min.js"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/drive_pdf_builder.py",
+          "contains": [
+            "classify_drive_row_entry",
+            "try_auth_direct_download",
+            "build_pdf_from_jpegs",
+            "detect_magic_ext"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/drive_folder_intake.py",
+          "contains": [
+            "_discover_folder_entries_virtual",
+            "_capture_view_only_to_pdf",
+            "capture_drive_root_to_input",
+            "DRIVE_LOGIN_OK.flag"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_server.py",
+          "contains": [
+            "/api/drive/auto_intake",
+            "/api/drive/login_done"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_ui.py",
+          "contains": [
+            "startDriveAutoIntake()",
+            "confirmDriveEdgeLogin()",
+            "1-Click Drive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-061",
+      "category": "ALL_IN_ONE_WEB_CRAWLER_AND_GOOGLE_RADAR_V352",
+      "title": "Khoa tich hop tron bo ExamRadar vao S16 Studio (0 phu thuoc requests, 100% stdlib+Edge): Tab 5 Cao Web De (YourHomework + TVNT tu go _pdfjs + loc chi Tieng Anh + giu <u>) & Tab 6 Google Radar (Serper 10 trang + Auditor 5 tang + 1-Click day sang Drive/OCR S16)",
+      "added_in": "v3.52",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/web_exam_crawler.py",
+          "contains": [
+            "unwrap_pdfjs_viewer_url",
+            "is_english_exam",
+            "discover_yhw_links",
+            "discover_tvnt_links",
+            "crawl_web_urls_to_input",
+            "html_to_clean_exam_markdown"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/google_radar_engine.py",
+          "contains": [
+            "init_radar_db",
+            "audit_one_radar_link",
+            "run_radar_harvest_serper",
+            "run_radar_audit_all",
+            "download_direct_file_to_input",
+            "get_public_radar_config"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/studio_extra_api.py",
+          "contains": [
+            "/api/web/discover",
+            "/api/web/crawl",
+            "/api/radar/state",
+            "/api/radar/run",
+            "/api/radar/download_direct"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/studio_extra_tabs.py",
+          "contains": [
+            "discoverWebExams()",
+            "crawlSelectedWebExams()",
+            "runRadar('full')",
+            "sendRadarToDrive("
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_server.py",
+          "contains": [
+            "handle_extra_get",
+            "handle_extra_post"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_ui.py",
+          "contains": [
+            "EXTRA_TAB_BUTTONS_HTML",
+            "EXTRA_TAB_VIEWS_HTML",
+            "EXTRA_TAB_JS"
           ]
         }
       ]

@@ -177,9 +177,21 @@ function renderParentScreen(root) {
   setTimeout(function () { drawParentCharts_(vst); }, 60);
 }
 
+var _s16ChartJsLoading = false;
+function ensureChartJsLoaded_(cb) {
+  if (typeof Chart === 'function') { cb(); return; }
+  if (_s16ChartJsLoading) return;
+  _s16ChartJsLoading = true;
+  var sc = document.createElement('script');
+  sc.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
+  sc.async = true;
+  sc.onload = function () { _s16ChartJsLoading = false; cb(); };
+  sc.onerror = function () { _s16ChartJsLoading = false; };
+  document.head.appendChild(sc);
+}
 function drawParentCharts_(vst) {
   destroyParentCharts_();
-  if (typeof Chart !== 'function') return;
+  if (typeof Chart !== 'function') { ensureChartJsLoaded_(function () { if (AppState.screen === 'parent') drawParentCharts_(vst); }); return; }
   var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
   var cvPie = document.getElementById('s16PieChart');
   if (cvPie && vst && vst.total > 0) {

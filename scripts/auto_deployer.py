@@ -48,7 +48,7 @@ BACKUP_SKIP_DIRS = {
     ".git", "node_modules", ".pov_chrome_profile", ".pov_chrome_profile_t2",
     ".pov_engine", "_BAO_CAO_ROBOT_POV", "BACKUPS", "ARCHIVE_ZIPS",
     "_00_DROP_ZIP_HERE", "DROP_ZIP_HERE", "_LOGS_HE_THONG", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
-    ".s16_clasp_stage", "dist", ".venv", "benchmark_samples_auto", "checkpoints_vault",
+    ".s16_clasp_stage", "dist", ".venv", "benchmark_samples_auto", "checkpoints_vault", ".edge_profiles", "radar_vault",
     "assets", "GS_CAN_EDIT"
 }
 PROTECTED_LOCAL_FILES = {

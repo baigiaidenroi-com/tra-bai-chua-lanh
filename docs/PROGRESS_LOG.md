@@ -246,3 +246,18 @@
 - **Kho Checkpoint Bền Vững Trên Google Drive (`drive_cp_sync.py`, `00C_Audit_Gateway.gs`, `10_TS10_Exam_Engine.gs`, `10B_OCR_Ingest_Sync.gs`):**
   - Mở 3 lệnh Admin-only (`pushCpDelta`, `getCpManifest`, `pullCpDelta`) lưu vào `S16_OCR_CHECKPOINTS_VAULT/<fileKey>/` dạng **Append-Only nén Gzip `<= 180 KB`/lát** (`delta_<kind>_<seq>_<sha8>.jsonl.gz.b64` + `MANIFEST.json`).
   - Tự động đẩy theo nhịp (mỗi 25 trang OCR / 30 mẻ Extract / 3 phút / xong 1 tệp / lúc Phanh Mềm), có hàng đợi ngoại tuyến `checkpoints_vault/_sync_outbox/` chống rớt Wi-Fi, và **Union Merge 2 chiều** không phá hủy ưu tiên **`TIER_A > TIER_B > TIER_C`** trước khi Resume (`R-059`).
+
+## v3.51 (GĐ 1 Tích Hợp ExamRadar → S16) — Vá Xoay Màn Hình Kem Trắng Web App & 1-Click Quét Đệ Quy Folder Tổng Google Drive (`BLD-20270101-S16-v3.51`)
+- **Chấm dứt lỗi xoay màn hình kem trắng 5–6 phút khi mở Web S16 (`scripts/build_s16_html.py`, `frontend/js_parent_portal.js`):** Gỡ thẻ `<script src="...chart.umd.min.js" defer>` chặn `DOMContentLoaded` khỏi `<head>`, chuyển sang **tải lười (`ensureChartJsLoaded_`)** chỉ khi mở biểu đồ Cổng Phụ Huynh; chuyển Google Fonts sang tải không chặn (`media="print" onload="this.media='all'"`). Bảo toàn 100% SHA-256 CSS gốc.
+- **Tích hợp Động cơ Quét Đệ Quy Folder Tổng Google Drive 1-Chạm vào S16 Local Studio (`drive_pdf_builder.py`, `drive_folder_intake.py`, `key_hub_server.py`, `key_hub_ui.py`):**
+  - Sửa triệt để cả 5 lỗi của `ExamRadar_Pro/app/drive_capture.py`: (1) bộ nhận diện thư mục 6 tín hiệu + tự sửa nếu `/file/d/...` chuyển hướng sang `/folders/...`; (2) cuộn container ảo thật `[role="main"]` lấy trọn 70–200+ tệp trong mỗi thư mục con; (3) duyệt BFS đệ quy nhiều tầng (`max_depth=6`, `max_files=200–300`); (4) Tier 1 tải thẳng bằng cookie Edge đã đăng nhập; (5) Tier 2 chụp trang View-only khử trùng MD5 + Checkpoint theo từng `file_id` + cổng dừng đăng nhập Edge 1 chạm (`DRIVE_LOGIN_OK.flag`) + tự động nối thẳng vào OCR 5× song song & Nạp Kho TS10.
+  - Bảo vệ thư mục `.edge_profiles/` & `radar_vault/` trong `auto_deployer.py` / `deployer_pack.py` khi cập nhật phiên bản mới (`R-060`).
+
+## v3.52 (HOÀN TẤT TRỌN BỘ GĐ 1 + GĐ 2 + GĐ 3 — ALL-IN-ONE S16 STUDIO) — Cào Web Đề (YourHomework + Thư Viện Nhà Trường) & Google Radar 10 Trang (`BLD-20270101-S16-v3.52`)
+- **Tích hợp GĐ 2 — 🚀 Cào Đề Tự Động Từ Website → Đổ Thẳng Kho S16 (`web_exam_crawler.py`, Tab 5 Studio):**
+  - Hỗ trợ cả **YourHomework.net** (quét Series/Test, chặn quảng cáo, bóc DOM giữ nguyên thẻ `<u>` & đáp án đúng, tự bấm nộp bài lấy bảng đáp án chuẩn) và **Thư Viện Nhà Trường / Web tài liệu** (lọc chỉ Tiếng Anh, tự gỡ link `_pdfjs/web/viewer.html?file=...` tải thẳng file `.pdf`/`.docx` gốc bằng cookie Edge, cổng chờ đăng nhập/CAPTCHA 1 chạm).
+  - Lưu trực tiếp vào `ocr_studio/benchmark_input/web_yhw/` & `web_tvnt/` kèm Checkpoint URL (`web_crawl_cp.json`) và tùy chọn chạy thẳng luồng **OCR 5× + Từ điển + 5 Cổng + TS10** (0 trùng DB, 0 lệch 12 vs 9 chuyên đề).
+- **Tích hợp GĐ 3 — 🔍 Google Radar 10 Trang & Kiểm Định 5 Tầng (`google_radar_engine.py`, `studio_extra_api.py`, `studio_extra_tabs.py`, Tab 6 Studio):**
+  - 100% Python stdlib (`sqlite3` + `urllib.request`, 0 phụ thuộc `requests`): lưu kho tại `ocr_studio/radar_vault/radar.db` (được bảo vệ khi up ver, che 100% Serper Key).
+  - Quét tối đa 10 trang/từ khóa TP.HCM 2027 + Nhập link tay 0đ + Kiểm định song song 8 luồng (5 Tầng: `TIER_1` Drive Mở / File tải thẳng, `TIER_2` Web có file ẩn, `TIER_3` Paywall, `TIER_4` Demo/Zalo/FB, `TIER_5` Lỗi).
+  - Nút 1 chạm **`🌐 Thu Drive → S16`** đẩy thẳng link Drive sang Tab 4 Quét Đệ Quy & nút **`📥 Tải Vào Input`** tải file `.pdf`/`.docx` thẳng vào `benchmark_input/radar_direct/` (`R-061`).

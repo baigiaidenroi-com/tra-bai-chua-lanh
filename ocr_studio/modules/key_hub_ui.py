@@ -3,6 +3,11 @@
 """Local Web UI (HTML/CSS/JS) for S16 AI Key Hub Pro — AQ. · AIza · GROQ Key Manager by Gmail."""
 from __future__ import annotations
 
+try:
+    from modules.studio_extra_tabs import EXTRA_TAB_BUTTONS_HTML, EXTRA_TAB_JS, EXTRA_TAB_VIEWS_HTML
+except ImportError:
+    from ocr_studio.modules.studio_extra_tabs import EXTRA_TAB_BUTTONS_HTML, EXTRA_TAB_JS, EXTRA_TAB_VIEWS_HTML
+
 KEY_HUB_HTML = r"""<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -81,6 +86,8 @@ KEY_HUB_HTML = r"""<!DOCTYPE html>
     <button class="tab active" id="tabMatrix" onclick="switchTab('matrix')">📊 Ma Trận LIVE (Key × Model)</button>
     <button class="tab" id="tabManage" onclick="switchTab('manage')">⚙️ Quản Lý &amp; Thêm Key (<span id="tabCnt">0</span>)</button>
     <button class="tab" id="tabRun" onclick="switchTab('run')">🚀 Chạy Xưởng OCR 1-Click</button>
+    <button class="tab" id="tabDrive" onclick="switchTab('drive')">🌐 1-Click Drive Tổng → S16</button>
+__EXTRA_TAB_BUTTONS__
   </div>
 
   <div id="viewMatrix" class="card">
@@ -153,6 +160,28 @@ KEY_HUB_HTML = r"""<!DOCTYPE html>
     <div class="banner" style="margin-bottom:10px;">💡 <b>Phân vai tiết kiệm 70–100% token Gemini:</b> Tầng 4 (Ép khuôn JSON + Vá 5 Cổng) ưu tiên chạy <b>GROQ gsk_</b> trước (cực nhanh, ít đụng quota) • Tầng 3 (OCR ảnh scan mờ) dùng <b>Gemini AQ./AIza</b> làm chính → dự phòng <b>Groq Vision</b> → <b>RapidOCR CPU</b>.</div>
     <div id="ocrLog" class="logbox">Sẵn sàng. Hãy thả đề (.docx/.pdf/.jpg) vào benchmark_input/ rồi bấm nút chạy phía trên.</div>
   </div>
+  <div id="viewDrive" class="card" style="display:none;">
+    <div style="font-weight:900;font-size:14px;margin-bottom:6px;">🌐 BƯỚC 1: DÁN 1 LINK FOLDER TỔNG GOOGLE DRIVE → TỰ ĐỘNG XỬ LÝ TỪ A → Z</div>
+    <div class="banner" style="margin-bottom:10px;">
+      <b>Tự động 4 chặng (v3.51):</b> (1) Quét đệ quy <b>mọi thư mục con/cháu</b> (kể cả folder 70–200 file) • (2) Ưu tiên tải gốc bằng phiên Edge đã đăng nhập • (3) File <b>khóa nút tải (View-only)</b> tự cuộn chụp trang gốc sắc nét đóng thành PDF • (4) Tự nạp vào <code>benchmark_input/</code> và chạy luôn <b>OCR 5× + Xuất Word + Nạp Kho TS10</b>!
+    </div>
+    <label style="font-size:12px;font-weight:800;">Dán Link Folder Tổng Google Drive (hoặc 1 File lẻ):</label>
+    <input id="inDriveUrl" class="inp mono" placeholder="https://drive.google.com/drive/folders/..." style="margin:4px 0 10px;">
+    <div class="row" style="margin-bottom:10px;">
+      <label style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px;cursor:pointer;">
+        <input id="chkDriveAutoOcr" type="checkbox" checked> Tự động chạy OCR 5× + Nạp TS10 ngay sau khi thu xong Drive
+      </label>
+      <label style="font-size:12px;font-weight:800;">Tối đa tệp: <input id="inDriveMaxFiles" type="number" value="200" min="1" max="300" style="width:68px;padding:4px 6px;border:1.5px solid #cbd5e1;border-radius:6px;"></label>
+    </div>
+    <div class="row" style="margin-bottom:10px;">
+      <button class="btn btn-pur" id="btnDriveStart" onclick="startDriveAutoIntake()">🚀 BẮT ĐẦU TỰ ĐỘNG A → Z</button>
+      <button class="btn btn-org" onclick="confirmDriveEdgeLogin()">✔ Đã Đăng Nhập Google Trên Edge → Chạy Tiếp</button>
+      <button class="btn btn-red" onclick="requestSoftStop()">🛑 Dừng An Toàn &amp; Lưu Checkpoint</button>
+      <button class="btn" onclick="openFolder('input')">📂 Mở benchmark_input</button>
+    </div>
+    <div id="driveLog" class="logbox">Sẵn sàng. Dán 1 link Folder Tổng Google Drive vào ô trên rồi bấm "🚀 BẮT ĐẦU TỰ ĐỘNG A → Z".</div>
+  </div>
+__EXTRA_TAB_VIEWS__
 </div>
 <div id="toast" class="toast"></div>
 
@@ -292,6 +321,8 @@ async function runTestRotation(){
     await loadState();
   }finally{b.disabled=false;}
 }
+async function startDriveAutoIntake(){const u=document.getElementById('inDriveUrl').value.trim();if(!u){toast('Hãy dán link Folder Tổng Google Drive!');return;}const ao=document.getElementById('chkDriveAutoOcr').checked;const mf=parseInt(document.getElementById('inDriveMaxFiles').value||'200',10)||200;try{const r=await api('/api/drive/auto_intake','POST',{drive_url:u,auto_ocr:ao,max_files:mf,max_pages:80});toast(r.message||'🚀 Đã bắt đầu!');await loadState();clearInterval(POLL_TMR);POLL_TMR=setInterval(async()=>{await loadState();if(!STATE||!STATE.ocr||!STATE.ocr.running)clearInterval(POLL_TMR);},1800);}catch(e){toast('Lỗi: '+e.message);}}
+async function confirmDriveEdgeLogin(){try{const r=await api('/api/drive/login_done','POST',{});toast(r.message||'✅ Đã xác nhận!');}catch(e){toast('Lỗi: '+e.message);}}
 async function requestSoftStop(){try{const r=await api('/api/ocr/stop','POST',{});toast(r.message||'🛑 Đã gửi lệnh Phanh Mềm!');}catch(e){toast('Lỗi gửi Phanh Mềm: '+e.message);}}
 async function loadLatestLog(){try{const r=await api('/api/logs/latest');const el=document.getElementById('ocrLog');el.textContent=r.text||'Chưa có log.';toast(r.has_error?'⚠️ Đang hiện FULL báo cáo lỗi OCR mới nhất!':'📋 Đang hiện nhật ký chạy OCR mới nhất.');}catch(e){toast('Lỗi đọc log: '+e.message);}}
 async function runClearCooldown(){
@@ -306,8 +337,9 @@ async function runOcrTask(mode){
   clearInterval(POLL_TMR);
   POLL_TMR=setInterval(async()=>{await loadState();if(!STATE||!STATE.ocr||!STATE.ocr.running) clearInterval(POLL_TMR);},1800);
 }
+__EXTRA_TAB_JS__
 loadState();
 </script>
 </body>
 </html>
-"""
+""".replace("__EXTRA_TAB_BUTTONS__", EXTRA_TAB_BUTTONS_HTML).replace("__EXTRA_TAB_VIEWS__", EXTRA_TAB_VIEWS_HTML).replace("__EXTRA_TAB_JS__", EXTRA_TAB_JS)

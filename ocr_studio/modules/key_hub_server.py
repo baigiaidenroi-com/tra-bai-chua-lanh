@@ -35,6 +35,7 @@ from modules.key_hub_store import (
     update_key_entry,
 )
 from modules.key_hub_ui import KEY_HUB_HTML
+from modules.studio_extra_api import handle_extra_get, handle_extra_post
 
 _OCR_LOCK = threading.Lock()
 _OCR_STATE: dict[str, Any] = {"running": False, "mode": "", "log": ""}
@@ -54,6 +55,47 @@ def _count_input_files() -> int:
         1 for p in INPUT_DIR.rglob("*")
         if p.is_file() and not p.name.startswith(("~", ".", "_")) and p.suffix.lower() in SUPPORTED_DOC_EXTS
     )
+
+
+def _run_drive_auto_bg(drive_url: str, auto_ocr: bool = True, max_files: int = 200, max_pages: int = 80) -> None:
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    py_exe = sys.executable
+    cmds = [
+        [py_exe, str(BASE_DIR / "modules" / "drive_folder_intake.py"), "--url", drive_url, "--max-files", str(max_files), "--max-pages", str(max_pages)],
+    ]
+    if auto_ocr:
+        cmds += [
+            [py_exe, str(BASE_DIR / "main.py"), "--sync-gas", "--open-log-folder"],
+            [py_exe, str(S16_ROOT / "scripts" / "ts10_ocr_pipeline.py")],
+            [py_exe, str(S16_ROOT / "scripts" / "build_s16_html.py")],
+        ]
+    logs: list[str] = [f"=== BẮT ĐẦU 1-CLICK DRIVE AUTO INTAKE ({'DRIVE + OCR 5× + TS10' if auto_ocr else 'CHỈ THU DRIVE'}) ==="]
+    try:
+        from config import CHECKPOINT_DIR
+        from modules.graceful_stop import clear_stop_flag
+        clear_stop_flag(CHECKPOINT_DIR)
+    except Exception:
+        pass
+    try:
+        for cmd in cmds:
+            logs.append(f"\n>>> {Path(cmd[1]).name} {' '.join(cmd[2:])[:110]}")
+            with _OCR_LOCK: _OCR_STATE["log"] = "\n".join(logs)[-12000:]
+            proc = subprocess.Popen(cmd, cwd=str(S16_ROOT), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1)
+            assert proc.stdout is not None
+            for raw_ln in proc.stdout:
+                logs.append(raw_ln.rstrip())
+                if len(logs) > 400: logs = logs[-320:]
+                with _OCR_LOCK: _OCR_STATE["log"] = "\n".join(logs)[-12000:]
+            rc = proc.wait()
+            if rc != 0:
+                logs.append(f"[DỪNG] Mã thoát {rc}"); break
+        logs.append("\n=== HOÀN TẤT 1-CLICK DRIVE AUTO INTAKE ===")
+    except Exception as exc:
+        logs.append(f"\n[LỖI] {exc}")
+    finally:
+        with _OCR_LOCK:
+            _OCR_STATE["log"] = "\n".join(logs)[-12000:]
+            _OCR_STATE["running"] = False
 
 
 def _run_ocr_bg(mode: str) -> None:
@@ -230,6 +272,30 @@ def make_handler(vault_path: Path = VAULT_FILE):
                         pass
                 self._send_json({"status": "ok", "path": str(tgt)})
                 return
+            if path == "/api/drive/login_done":
+                try:
+                    from config import CHECKPOINT_DIR
+                except ImportError:
+                    from ocr_studio.config import CHECKPOINT_DIR
+                CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+                (CHECKPOINT_DIR / "DRIVE_LOGIN_OK.flag").write_text("OK", encoding="utf-8")
+                self._send_json({"status": "ok", "message": "✅ Đã báo cho Edge tiếp tục quét thư mục Drive!"})
+                return
+            if path == "/api/drive/auto_intake":
+                d_url = str(body.get("drive_url") or "").strip()
+                if not d_url or ("drive.google.com" not in d_url and "docs.google.com" not in d_url):
+                    self._send_json({"status": "error", "message": "Hãy dán đường link Google Drive (Folder Tổng hoặc File)!"}, code=400); return
+                auto_ocr = bool(body.get("auto_ocr", True))
+                max_files = max(1, min(300, int(body.get("max_files") or 200)))
+                max_pages = max(1, min(200, int(body.get("max_pages") or 80)))
+                with _OCR_LOCK:
+                    if _OCR_STATE["running"]:
+                        self._send_json({"status": "error", "message": "Một tiến trình OCR/Drive đang chạy, hãy chờ xong hoặc bấm Dừng An Toàn!"}, code=409); return
+                    _OCR_STATE["running"] = True; _OCR_STATE["mode"] = "drive_auto"
+                    _OCR_STATE["log"] = "Đang khởi động trình quét Google Drive đệ quy (Edge)..."
+                threading.Thread(target=_run_drive_auto_bg, args=(d_url, auto_ocr, max_files, max_pages), daemon=True).start()
+                self._send_json({"status": "ok", "message": "🚀 Đã khởi động 1-Click Drive Recursive Intake!"})
+                return
             if path == "/api/ocr/stop":
                 try:
                     from config import CHECKPOINT_DIR
@@ -240,6 +306,9 @@ def make_handler(vault_path: Path = VAULT_FILE):
                 fp_s = request_web_stop(CHECKPOINT_DIR, source="WEB_UI_STOP")
                 self._send_json({"status": "ok", "flag": str(fp_s), "message": "Đã gửi lệnh PHANH MỀM — đang chốt luồng & lưu Google Drive!"})
                 return
+            handled_p, data_p, code_p = handle_extra_post(path, body, _OCR_LOCK, _OCR_STATE)
+            if handled_p:
+                self._send_json(data_p, code=code_p); return
             if path == "/api/ocr/run":
                 mode = str(body.get("mode") or "hybrid")
                 with _OCR_LOCK:

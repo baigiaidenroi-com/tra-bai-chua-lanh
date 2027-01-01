@@ -4,7 +4,7 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 echo ============================================================
-echo   CAI DAT 1-CLICK TU DONG: S16 HYBRID 5-STAGE OCR (v3.50)
+echo   CAI DAT 1-CLICK TU DONG: S16 HYBRID 5-STAGE OCR (v3.52)
 echo   Toi uu cho Windows i5-8250U / 12GB RAM / MX130 2GB VRAM
 echo ============================================================
 if not exist "keys.txt" if exist "keys.example.txt" (
@@ -59,6 +59,8 @@ goto :STEP_VERIFY
 echo [LUU Y] Chua bat duoc RapidOCR Offline (che do chinh Hybrid Gemini Flash + DOCX/PDF van chay 100%%!).
 
 :STEP_VERIFY
+echo [3B/4] Kiem tra playwright (cho tinh nang 1-Click Drive Folder Tong dung Edge co san)...
+".venv\Scripts\python.exe" -c "import playwright" >nul 2>&1 || ".venv\Scripts\python.exe" -m pip install --quiet playwright
 echo [4/4] Kiem tra nhanh cum module Tang 1-5...
 ".venv\Scripts\python.exe" main.py --inspect-only
 if errorlevel 1 goto :ERR_STOP
