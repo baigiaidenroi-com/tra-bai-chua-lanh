@@ -4,7 +4,7 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 echo ============================================================
-echo   S16 AI KEY HUB PRO ^& OCR STUDIO (v3.46) - 1-CLICK WEB UI
+echo   S16 AI KEY HUB PRO ^& OCR STUDIO (v3.47) - 1-CLICK WEB UI
 echo ============================================================
 if not exist ".venv\Scripts\python.exe" (
     call CAI_DAT_1_CLICK.bat --no-pause

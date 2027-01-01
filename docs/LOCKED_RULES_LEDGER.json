@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.46 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.47 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.46\""
+            "\"clientVersion\": \"v3.47\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.46'"
+            "clientVersion: 'v3.47'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.46'"
+            "CLIENT_VERSION: 'v3.47'"
           ]
         },
         {
@@ -2239,6 +2239,38 @@
           "file": "scripts/deployer_cleanroom.py",
           "contains": [
             "checkpoints_vault"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-057",
+      "category": "BAT6_ROUTING_SAFETY_AND_INSPECT_CP_V347",
+      "title": "Khoa dieu huong sach 100% cho 6_NAP_DE_OCR_TS10.bat (0 trung nhan, 0 rmdir trong vung menu, bat buoc hoi Y/N mac dinh N khi xoa Checkpoint [8]) + Che do [7] soi nhanh trang thai Checkpoint (--inspect-checkpoints)",
+      "added_in": "v3.47",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "6_NAP_DE_OCR_TS10.bat",
+          "contains": [
+            "if \"%S16_OCR_OPT%\"==\"1\" goto :OPT_HYBRID",
+            "if \"%S16_OCR_OPT%\"==\"7\" goto :OPT_INSPECT_CP",
+            "if \"%S16_OCR_OPT%\"==\"8\" goto :OPT_CLEAR_CP",
+            "if /i not \"%S16_CP_CONFIRM%\"==\"Y\"",
+            "--inspect-checkpoints"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/checkpoint_verifier.py",
+          "contains": [
+            "def print_checkpoint_status_report("
+          ]
+        },
+        {
+          "file": "ocr_studio/main.py",
+          "contains": [
+            "--inspect-checkpoints",
+            "print_checkpoint_status_report("
           ]
         }
       ]

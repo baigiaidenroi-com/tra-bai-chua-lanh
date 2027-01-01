@@ -389,3 +389,21 @@ def save_verified_file_certificate(
     }
     atomic_write_json(cert_path, cert)
     return True
+
+
+def print_checkpoint_status_report(input_dir: Path, ckpt_dir: Path, safe_stem_fn, discover_fn) -> list[dict[str, Any]]:
+    """Read-only 1-second Double-Check report showing which files are FULL_VERIFIED, PARTIAL_RESUME, or FRESH_RUN."""
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    intake = discover_fn(input_dir, temp_root=None)
+    rows: list[dict[str, Any]] = []
+    print(f"=== SOI NHANH KHO CHECKPOINT ({ckpt_dir}) ===")
+    if not intake["items"]:
+        print(f"  (Chưa có tệp đề nào trong {input_dir})")
+        return rows
+    for idx, it in enumerate(intake["items"], 1):
+        fp = it["path"]
+        res = verify_file_checkpoint_full(fp, safe_stem_fn(fp), ckpt_dir, force_rebuild=False)
+        ic = {"FULL_VERIFIED": "✅", "PARTIAL_RESUME": "🔄", "FRESH_RUN": "🆕"}.get(res["status"], "ℹ️")
+        print(f"  {idx}. {ic} [{res['status']:14s}] {fp.name} -> {res['reason']}")
+        rows.append({"file": fp.name, "status": res["status"], "reason": res["reason"]})
+    return rows

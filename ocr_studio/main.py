@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Entry point for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.46)."""
+"""Entry point for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.47)."""
 from __future__ import annotations
 import argparse
 import datetime
@@ -24,7 +24,7 @@ from config import (
 )
 from modules.stage1_gatekeeper import triage_input_file
 from modules.stage1_smart_intake import discover_and_classify_inputs, load_direct_json_questions
-from modules.checkpoint_verifier import compute_extract_md_sha, is_valid_extract_chunk_record, is_valid_ocr_page_record, load_raw_extract_chunks, migrate_legacy_checkpoints, save_verified_file_certificate, verify_file_checkpoint_full
+from modules.checkpoint_verifier import compute_extract_md_sha, print_checkpoint_status_report, is_valid_extract_chunk_record, is_valid_ocr_page_record, load_raw_extract_chunks, migrate_legacy_checkpoints, save_verified_file_certificate, verify_file_checkpoint_full
 from modules.flight_logger import OcrFlightLogger
 from modules.stage4_academic_crosscheck import post_process_exam_bank
 from modules.stage4_quality_guard import chunk_has_question_candidates, chunk_markdown_by_questions, clean_exam_markdown_for_extract, recover_dropped_questions
@@ -72,7 +72,7 @@ def inspect_workspace(input_dir: Path = INPUT_DIR) -> list[Path]:
     pools = load_all_key_pools(); files = _list_input_files(input_dir)
     import importlib.util as _iu
     rapid_lbl = "Sẵn sàng (rapidocr_onnxruntime)" if _iu.find_spec("rapidocr_onnxruntime") else ("Sẵn sàng (rapidocr v2/v3)" if _iu.find_spec("rapidocr") else "Chưa có")
-    print(f"[S16 OCR STUDIO v3.46] Gemini: {len(pools['gemini_keys'])} | Groq: {len(pools['groq_keys'])} | RapidOCR Offline: {rapid_lbl} | Tệp trong {input_dir.name}/: {len(files)}")
+    print(f"[S16 OCR STUDIO v3.47] Gemini: {len(pools['gemini_keys'])} | Groq: {len(pools['groq_keys'])} | RapidOCR Offline: {rapid_lbl} | Tệp trong {input_dir.name}/: {len(files)}")
     for fp in files:
         info = triage_input_file(fp, min_chars=MIN_TEXT_CHARS_PER_PAGE)
         pages = info["pages"]
@@ -224,7 +224,7 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
     groq_vis_rot = KeyRotator(keys=pools["groq_keys"], models=pools["groq_vision_models"])
     g_cnt, q_cnt = len(pools["gemini_keys"]), len(pools["groq_keys"])
     mode_lbl = "OFFLINE CPU (RapidOCR ONNX)" if (offline_only or (g_cnt == 0 and q_cnt == 0)) else f"HYBRID (Gemini {g_cnt} + Groq {q_cnt} + RapidOCR)"
-    print(f"=== S16 OCR -> NGÂN HÀNG ĐỀ (v3.46) | Chế độ: {mode_lbl} ===")
+    print(f"=== S16 OCR -> NGÂN HÀNG ĐỀ (v3.47) | Chế độ: {mode_lbl} ===")
 
     all_qs, file_records, failed_files, cp_audit = [], [], [], []
     tot_pages = tot_pages_done = tot_batches = tot_batches_done = 0
@@ -265,7 +265,7 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
     report_path = OUTPUT_DIR / "exam_bank_report.json"
     err_diag_path = flog.finalize_report(report)
     report.update({"phonetics_auto_verified": ed_fixed, "lexicon_stress_fixed": pp["lexicon_stress_fixed"], "lexicon_vowel_fixed": pp["lexicon_vowel_fixed"], "crosscheck_stats": pp["crosscheck"], "stems_polished": polished_cnt, "flight_log_file": str(flog.live_path), "error_diag_file": err_diag_path})
-    master_payload = {"version": "S16_OCR_EXAMBANK_v3.46", "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "mode": mode_lbl, "report": report, "questions": [q.model_dump() for q in unique_qs]}
+    master_payload = {"version": "S16_OCR_EXAMBANK_v3.47", "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "mode": mode_lbl, "report": report, "questions": [q.model_dump() for q in unique_qs]}
     master_path.write_text(json.dumps(master_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -306,7 +306,7 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
     job_path = save_local_job_manifest(job_mf)
     gas_sync_res = sync_all_to_s16_drive(job_manifest=job_mf, use_live=use_live_gas) if sync_gas else None
 
-    print(f"\n=== HOÀN TẤT S16 OCR STUDIO v3.46 ===\n  Tệp/Trang/Mẻ: {len(files)} tệp · {tot_pages_done}/{tot_pages} tr · {tot_batches_done}/{tot_batches} mẻ | Câu sạch: {report['total_unique']} (5C: {audit['pass_rate_pct']}%)\n  Word: {docx_path or '-'} | TS10 sẵn sàng: {ts10_info.get('ready_count', 0)} | Vault CP: {CHECKPOINT_DIR}", flush=True)
+    print(f"\n=== HOÀN TẤT S16 OCR STUDIO v3.47 ===\n  Tệp/Trang/Mẻ: {len(files)} tệp · {tot_pages_done}/{tot_pages} tr · {tot_batches_done}/{tot_batches} mẻ | Câu sạch: {report['total_unique']} (5C: {audit['pass_rate_pct']}%)\n  Word: {docx_path or '-'} | TS10 sẵn sàng: {ts10_info.get('ready_count', 0)} | Vault CP: {CHECKPOINT_DIR}", flush=True)
     if gas_sync_res:
         print(f"  Đồng bộ Drive   : {gas_sync_res.get('status')} ({gas_sync_res.get('message') or 'Đã đẩy Job & Manifest lên S16_INGEST_JOBS/'})")
     flog.uninstall_runtime_hooks()
@@ -317,7 +317,7 @@ def run_full_pipeline(input_dir: Path = INPUT_DIR, offline_only: bool = False, n
 def interactive_menu() -> int:
     ensure_keys_file()
     print("============================================================")
-    print("  S16 HYBRID 5-STAGE OCR STUDIO (v3.46 - HARDENED RELEASE)")
+    print("  S16 HYBRID 5-STAGE OCR STUDIO (v3.47 - HARDENED RELEASE)")
     print("============================================================")
     print("  [1] Chạy toàn trình Hybrid (Gemini xoay Key + docqual Re-OCR + Vá <=2 lượt)")
     print("  [2] Chạy 100% Offline CPU (RapidOCR ONNX, 0 GPU, tự xuất Prompt Đường Ray 2)")
@@ -360,7 +360,7 @@ def interactive_menu() -> int:
 
 
 def parse_args() -> argparse.Namespace:
-    ap = argparse.ArgumentParser(description="S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.46)")
+    ap = argparse.ArgumentParser(description="S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.47)")
     ap.add_argument("--web", action="store_true", help="Mở Web Quản Lý AI Key Hub Pro (Gmail + AQ./AIza + Soi LIVE)")
     ap.add_argument("--menu", action="store_true", help="Mở menu tương tác")
     ap.add_argument("--inspect-only", action="store_true", help="Chỉ soi đầu vào bằng Tầng 1 Gatekeeper")
@@ -374,6 +374,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--live", action="store_true", help="Dùng live_api_url thay vì sandbox_api_url khi đồng bộ GAS")
     ap.add_argument("--open-log-folder", action="store_true", help="Tự bật thư mục _LOGS_HE_THONG sau khi chạy hoặc khi tắt ngang")
     ap.add_argument("--force-rebuild", action="store_true", help="Bỏ qua Checkpoint để chạy lại 100% từ đầu")
+    ap.add_argument("--inspect-checkpoints", action="store_true", help="Chỉ soi trạng thái Checkpoint từng tệp (không chạy OCR)")
     ap.add_argument("--input", type=str, default="", help="Thư mục chứa đề thi đầu vào")
     ap.add_argument("--batch-size", type=int, default=PAGES_PER_BATCH, help="Số trang/mẻ PDF (5-6)")
     return ap.parse_args()
@@ -395,17 +396,16 @@ if __name__ == "__main__":
         rep = run_benchmark_suite(BENCHMARK_SAMPLES_DIR, OUTPUT_DIR)
         print(json.dumps(rep, ensure_ascii=False, indent=2))
         sys.exit(0)
-    if args.inspect_only:
-        inspect_workspace(in_dir)
+    if args.inspect_checkpoints:
+        migrate_legacy_checkpoints(OUTPUT_DIR / "checkpoints", CHECKPOINT_DIR)
+        print_checkpoint_status_report(in_dir, CHECKPOINT_DIR, _safe_stem, discover_and_classify_inputs)
         sys.exit(0)
+    if args.inspect_only:
+        inspect_workspace(in_dir); sys.exit(0)
     run_full_pipeline(
-        input_dir=in_dir,
-        offline_only=args.offline,
-        no_extract_ai=args.no_extract_ai,
-        export_docx=not args.no_docx,
-        sync_ts10=not args.no_ts10,
-        sync_gas=args.sync_gas,
-        use_live_gas=args.live,
-        batch_size=max(1, min(MAX_PAGES_PER_BATCH, args.batch_size)),
+        input_dir=in_dir, offline_only=args.offline, no_extract_ai=args.no_extract_ai,
+        export_docx=not args.no_docx, sync_ts10=not args.no_ts10, sync_gas=args.sync_gas,
+        use_live_gas=args.live, batch_size=max(1, min(MAX_PAGES_PER_BATCH, args.batch_size)),
+        auto_open_log_folder=bool(args.open_log_folder), force_rebuild=bool(args.force_rebuild),
     )
     sys.exit(0)

@@ -651,6 +651,7 @@
   "tests/test_v344_py314_bat_and_clean_slate.py",
   "tests/test_v345_rapidocr_ndarray_groq_vision_and_autolog_folder.py",
   "tests/test_v346_deep_checkpoint_resume.py",
+  "tests/test_v347_bat_routing_guard.py",
   "tests/uploader_runtime.py",
   "vercel.json",
   "version.json"
