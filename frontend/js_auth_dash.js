@@ -176,7 +176,7 @@ async function performLogin() {
       AppState.profile = sync.profile; AppState.studentName = (sync.profile && sync.profile.name) || id;
       AppState.recentLogs = sync.recentLogs || []; AppState.totalLogs = sync.totalLogsCount || 0;
       AppState.dashboardCache = sync.dashboardCache || {}; if (sync.pvpState) AppState.pvpState = sync.pvpState; AppState.previewDoneCount = parseInt(sync.previewDoneCount, 10) || 0;
-      AppState.loginNotice = { att: sync.attendance, tax: sync.tax }; if (sync.legacyRefund && sync.legacyRefund.refundedGold > 0) AppUI.toast(sync.legacyRefund.message, 6000);
+      AppState.loginNotice = { att: sync.attendance, tax: sync.tax }; if (sync.deficitSummary) AppState.deficitSummary = sync.deficitSummary; if (sync.legacyRefund && sync.legacyRefund.refundedGold > 0) AppUI.toast(sync.legacyRefund.message, 6000);
       if (typeof S16SwrCache !== 'undefined') S16SwrCache.save(AppState.grade, id);
       var bKey = 'bank_' + AppState.grade + '_' + AppState.vocabVersion, cachedBank = await IDBStore.get(bKey);
       if (cachedBank) { AppState.bank = cachedBank; AppState._bankPromise = null; }
@@ -346,7 +346,7 @@ function renderDashboardScreen(root) {
         '</div></div>' +
       topHudBar +
       (typeof renderTetCoupletMobHtml === 'function' ? renderTetCoupletMobHtml() : '') +
-      '<div class="royal-body">' + (AppState._syncingLogin ? '<div class="s16-sync-pill">⚡ Đang đồng bộ số dư &amp; dữ liệu mới nhất...</div>' : '') + (typeof renderDashTs10HeroHtml_ === 'function' ? renderDashTs10HeroHtml_(isPrev) : '') + testBanner + qtHtml + hk2Box + t2Html + bxhIeltsHtml + (typeof renderMatBaoBannerHtml_ === 'function' ? renderMatBaoBannerHtml_(pv, isPrev) : '') + t1Html + t3Html + t4aHtml + t4bHtml + t5Html + '<div class="charter-foot-link"><button class="btn btn-sm" style="background:#f0fdf4;color:#14532d;border-color:#16a34a;" data-act="openCharter">🛡️ Hiến Chương Nhân Văn — 10 Cam Kết Bảo Vệ &amp; Công Bằng Học Sinh</button></div></div>' +
+      '<div class="royal-body">' + (AppState._syncingLogin ? '<div class="s16-sync-pill">⚡ Đang đồng bộ số dư &amp; dữ liệu mới nhất...</div>' : '') + (typeof renderStrictDeficitTickerHtml_ === 'function' && !isPrev ? renderStrictDeficitTickerHtml_('student') : '') + (typeof renderDashTs10HeroHtml_ === 'function' ? renderDashTs10HeroHtml_(isPrev) : '') + testBanner + qtHtml + hk2Box + t2Html + bxhIeltsHtml + (typeof renderMatBaoBannerHtml_ === 'function' ? renderMatBaoBannerHtml_(pv, isPrev) : '') + t1Html + t3Html + t4aHtml + t4bHtml + t5Html + '<div class="charter-foot-link"><button class="btn btn-sm" style="background:#f0fdf4;color:#14532d;border-color:#16a34a;" data-act="openCharter">🛡️ Hiến Chương Nhân Văn — 10 Cam Kết Bảo Vệ &amp; Công Bằng Học Sinh</button></div></div>' +
     '</div></div>' + cpR + '</div>' +
     '<button id="s16FloatTopBtn" class="float-top-btn" data-act="scrollTop" title="Lên đầu trang">▲</button>';
 

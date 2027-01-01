@@ -179,8 +179,9 @@ function renderAdmTabTs10_() {
     '<button class="btn btn-sm ' + (st === 'editor' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="editor">✏️ 2. SOI &amp; SỬA CÂU HỎI</button>' +
     '<button class="btn btn-sm ' + (st === 'radar' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="radar">📡 3. RA-ĐA LỚP 9</button>' +
     '<button class="btn btn-sm ' + (st === 'ingest' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="ingest">🏭 4. XƯỞNG OCR &amp; DRIVE</button>' +
-    '<button class="btn btn-sm ' + (st === 'keyhub' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="keyhub">🔑 5. AI KEY HUB</button></div>';
-  var body = st === 'editor' ? renderAdmTs10EditorHtml_() : (st === 'radar' ? renderAdmTs10RadarHtml_() : (st === 'ingest' && typeof renderAdmTs10IngestHtml_ === 'function' ? renderAdmTs10IngestHtml_() : (st === 'keyhub' && typeof renderAdmTs10KeyHubHtml_ === 'function' ? renderAdmTs10KeyHubHtml_() : renderAdmTs10MatrixHtml_())));
+    '<button class="btn btn-sm ' + (st === 'keyhub' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="keyhub">🔑 5. AI KEY HUB</button>' +
+    '<button class="btn btn-sm ' + (st === 'grammar' ? 'btn-yellow' : 'btn-dark') + '" data-act="admTs10Sub" data-val="grammar">🎬 6. VIDEO NGỮ PHÁP</button></div>';
+  var body = st === 'editor' ? renderAdmTs10EditorHtml_() : (st === 'radar' ? renderAdmTs10RadarHtml_() : (st === 'ingest' && typeof renderAdmTs10IngestHtml_ === 'function' ? renderAdmTs10IngestHtml_() : (st === 'keyhub' && typeof renderAdmTs10KeyHubHtml_ === 'function' ? renderAdmTs10KeyHubHtml_() : (st === 'grammar' && typeof renderAdminGrammarManagerHtml_ === 'function' ? renderAdminGrammarManagerHtml_() : renderAdmTs10MatrixHtml_()))));
   return bar + body;
 }
 
@@ -192,6 +193,7 @@ async function handleAdminTs10Click(act, el) {
     if (AdmTs10State.subTab === 'editor' && !AdmTs10State.topicData) loadAdminTs10TopicFile_(AdmTs10State.selTopic);
     else if (AdmTs10State.subTab === 'ingest' && typeof loadAdminTs10Ingest_ === 'function') loadAdminTs10Ingest_(false);
     else if (AdmTs10State.subTab === 'keyhub' && typeof loadAdminKeyHub_ === 'function') loadAdminKeyHub_(false);
+    else if (AdmTs10State.subTab === 'grammar' && typeof loadAdminGrammarLessons_ === 'function') loadAdminGrammarLessons_();
     return true;
   }
   if (typeof handleAdminTs10StudioClick_ === 'function' && (await handleAdminTs10StudioClick_(act, el))) return true;

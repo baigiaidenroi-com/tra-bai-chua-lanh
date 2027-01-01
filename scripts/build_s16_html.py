@@ -63,6 +63,8 @@ JS_ORDER = [
     'js_admin_vault.js',
     'js_telemetry_ui.js',
     'js_v4_reboot_gd1.js',
+    'js_grammar_academy.js',
+    'js_v4_ticker_and_review.js',
     'js_router_events.js'
 ]
 

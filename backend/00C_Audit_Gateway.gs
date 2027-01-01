@@ -2,7 +2,7 @@
 var S16Gateway = (function () {
   var publicReads = ['ping', 'init', 'getRules', 'getGlobalContent'];
   var adminModes = ['adminAction', 'simAction', 'deployAction', 'penaltyAction', 'vaultAction', 'runPhase1SmokeTest'];
-  var journalModes = ['studyAction', 'pvpAction', 'communityAction', 'chestAction', 'economyAction', 'bossTetAction', 'saveMemoryBox', 'studentPenaltyAction', 'ts10Action', 'petAction'];
+  var journalModes = ['studyAction', 'pvpAction', 'communityAction', 'chestAction', 'economyAction', 'bossTetAction', 'saveMemoryBox', 'studentPenaltyAction', 'ts10Action', 'petAction', 'grammarAction'];
   function validate(value, depth) {
     if (depth > 12) throw new Error('D\u1eef li\u1ec7u l\u1ed3ng qu\u00e1 s\u00e2u.');
     if (typeof value === 'number' && !isFinite(value)) throw new Error('S\u1ed1 kh\u00f4ng h\u1ee3p l\u1ec7.');
@@ -54,7 +54,7 @@ var S16Gateway = (function () {
       }
       var khCloudCmd = (mode === 'ts10Action' && /^(getKeyHubState|khImportKeys|khUpdateKey|khDisableKeys|khDeleteKey|khSaveTaskPolicy|khSaveTaskModel|khToggleModel|khRerunPenaltySubmission|khCommitPenaltyRerun|khProbeColumn|khProbeBatch|khInspectKey|khSyncModels|khTestRotation|khClearCooldown)$/.test(String(p.cmd || p.action)));
       var khInspCmd = (mode === 'ts10Action' && /^(khGetAllModelsPublic|khGetLiveOverrides|khRerunTs10Question|khSaveTs10Override|khRollbackTs10Override|khFlagTs10Question)$/.test(String(p.cmd || p.action)));
-      var ts10AdminCmd = khCloudCmd || (mode === 'ts10Action' && /^(getAdminRadar|getIngestStatus|pushIngestJob|syncTs10Manifest|syncKeyHubSummary|pushCpDelta|getCpManifest|pullCpDelta|pushOcrArtifact)$/.test(String(p.cmd || p.action)));
+      var ts10AdminCmd = khCloudCmd || (mode === 'grammarAction' && /^(saveGrammarLesson|deleteGrammarLesson|adminReviewGrammarPenalty)$/.test(String(p.cmd || p.action))) || (mode === 'ts10Action' && /^(getAdminRadar|getIngestStatus|pushIngestJob|syncTs10Manifest|syncKeyHubSummary|pushCpDelta|getCpManifest|pullCpDelta|pushOcrArtifact)$/.test(String(p.cmd || p.action)));
       if (adminModes.indexOf(mode) >= 0 || ts10AdminCmd || ((mode === 'betaAction' || mode === 'telemetryAction') && !/^(submitBugReport|ingestBatch)$/.test(String(p.cmd || p.action)))) {
         if (!admin) return { status: 'error', authRequired: true, message: 'C\u1ea7n \u0111\u0103ng nh\u1eadp qu\u1ea3n tr\u1ecb.' };
       } else if (publicReads.indexOf(mode) < 0 && mode !== 'loginSync' && mode !== 'loginFast') S16Security.requireStudent(grade, p);
@@ -91,7 +91,7 @@ var S16Gateway = (function () {
         communityAction: ['getRainQuestion'],
         betaAction: ['listBugReports','listCheckpoints','getBetaCoverage'],
         telemetryAction: ['getLatestDigest','getDigestText'],
-        studentPenaltyAction: ['getTasks'], bossTetAction: ['getTreasuryLogs','getTreasury'], ts10Action: ['getState','getAdminRadar','getIngestStatus','getKeyHubState','khGetAllModelsPublic','khGetLiveOverrides','getCpManifest','pullCpDelta'], petAction: ['getState','getShowcase']
+        studentPenaltyAction: ['getTasks'], bossTetAction: ['getTreasuryLogs','getTreasury'], ts10Action: ['getState','getAdminRadar','getIngestStatus','getKeyHubState','khGetAllModelsPublic','khGetLiveOverrides','getCpManifest','pullCpDelta'], petAction: ['getState','getShowcase'], grammarAction: ['getAcademyState','getGrammarTest','getDeficitSummary']
       };
       var reading = ['getLogsPage','getBank','getPvpState','heartbeat','livePulse'].indexOf(mode) >= 0 || !!(readCommands[mode] && readCommands[mode].indexOf(cmd) >= 0);
       var exclusive = /^(restoreCheckpoint|hk2CleanSlate|migrateGradeAutoAZ|mirrorRealToSandbox|organizeWorkspace|organizeSingleGrade|seedTestPair|seedDemoPenalty|clearDemoPenalty|beautifyVocabBank|importOldL1Errors)$/.test(cmd);

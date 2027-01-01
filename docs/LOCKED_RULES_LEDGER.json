@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.57 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.58 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.57\""
+            "\"clientVersion\": \"v3.58\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.57'"
+            "clientVersion: 'v3.58'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.57'"
+            "CLIENT_VERSION: 'v3.58'"
           ]
         },
         {
@@ -2839,6 +2839,66 @@
           "contains": [
             "pendingDevices",
             "rec.devices.length < 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-067",
+      "category": "V4_REBOOT_GD2_GRAMMAR_ACADEMY_AI_REVIEW_TICKER_V358",
+      "title": "Khoa GD2 V4 Reboot (v3.58): Hoc Vien Ngu Phap Video YouTube theo Khoi/Unit (10F + youtube-nocookie Lazy Facade + Quan tri 0-code Tab 7.6), Test Ngu Phap +300V/-100V (max 3 bua/10 cau), AI Vision viet phat gop x5 & x15 (+250V/+350V + Ma phien # + loc anh mo), Duyet tay 2 cot 2s (Zoom/Xoay/Full/Phan dat/Tu choi) & Ticker nhap nhay cung ran ca PH lan HS",
+      "added_in": "v3.58",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "backend/10F_Grammar_Academy_And_AI_Penalty.gs",
+          "contains": [
+            "GrammarAcademyS16",
+            "saveGrammarLesson",
+            "submitGrammarTest",
+            "submitGrammarPenaltyImages",
+            "adminReviewGrammarPenalty",
+            "computeDeficitSummary",
+            "S16_V4_GRAMMAR_VIDEO_V1"
+          ]
+        },
+        {
+          "file": "backend/09B_Student_Penalty_Submit.gs",
+          "contains": [
+            "vocabRewardGold",
+            "VPEN_AI_",
+            "requiredDetails"
+          ]
+        },
+        {
+          "file": "frontend/js_grammar_academy.js",
+          "contains": [
+            "openGrammarAcademyModal",
+            "youtube-nocookie.com/embed/",
+            "checkImageBlurAndCompressFE_",
+            "grUseScissor",
+            "grUseScroll",
+            "grSubmitPen"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_ticker_and_review.js",
+          "contains": [
+            "renderStrictDeficitTickerHtml_",
+            "openV4FastReviewModal_",
+            "renderAdminGrammarManagerHtml_",
+            "v4RotPhoto",
+            "v4RevGrPen",
+            "v4SaveGrLes"
+          ]
+        },
+        {
+          "file": "frontend/css_v3_readability.css",
+          "contains": [
+            "s16-def-ticker",
+            "s16DefPulse",
+            "s16-yt-top-shield",
+            "s16-rev-grid"
           ]
         }
       ]

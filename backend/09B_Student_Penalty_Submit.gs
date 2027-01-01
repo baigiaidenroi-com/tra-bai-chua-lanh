@@ -164,14 +164,29 @@ var StudentPenaltyS16 = (function () {
     rep.zaloReply = 'Kết quả AI chỉ để tham khảo. Thầy cần xem ảnh và xác nhận trước khi gửi kết luận cho phụ huynh.';
     var isHand = rep.isHandwritten !== false, dupSuspect = !!dupOther, finalPass = rep.overallPass === true, tier = rep.verdictTier || 'FAIL_CONTENT';
 
-    var autoTicked = false, newPenChecked = tasks.penaltyChecked;
-    // AI is advisory. A teacher must explicitly approve before a completion tick.
+    var autoTicked = false, newPenChecked = tasks.penaltyChecked, vocabRewardGold = 0;
+    if (finalPass && isHand && !dupSuspect && !dryCompare) {
+      CoreHub.withGradeLock(g, function () {
+        var fA = Ledger.findStudentRow_(gSS.getSheetByName('Students'), sid);
+        if (!fA) return;
+        var pArrA = String(fA.data[COL_MAP.STUDENTS.PENALTY_CHK] || '').split(',').map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean);
+        if (pArrA.indexOf('U' + unit) === -1) {
+          pArrA.push('U' + unit); newPenChecked = pArrA.join(',');
+          gSS.getSheetByName('Students').getRange(fA.row, COL_MAP.STUDENTS.PENALTY_CHK + 1).setValue(newPenChecked);
+          vocabRewardGold = Math.min(15, uObj.errors.length) * 350;
+          if (vocabRewardGold > 0) Ledger.commitInternal_(gSS, { txId: 'VPEN_AI_' + sid + '_U' + unit + '_' + Date.now(), studentId: sid, category: 'BONUS', description: 'AI duyệt viết phạt Từ Vựng ×15 Unit ' + unit + ' (' + uObj.errors.length + ' từ)', deltaGold: vocabRewardGold });
+          var invA = CoreHub.safeJsonParse(CoreHub.safeReadVault(fA.data[COL_MAP.STUDENTS.INV_JSON]), {});
+          if (typeof V4RebootS16 !== 'undefined') { V4RebootS16.awardPetExp(invA, uObj.errors.length * 20, Date.now()); CoreHub.safeWriteVault(gSS.getSheetByName('Students'), fA.row, COL_MAP.STUDENTS.INV_JSON + 1, JSON.stringify(invA), sid + '_INV'); }
+          autoTicked = true;
+        }
+      }, 10000);
+    }
 
     // 4. Ghi log bai nop cho Admin & gui thong bao hop tinh hop ly vao Hom Thu HS
     var failItems = (rep.items || []).filter(function (it) { return it.status !== 'PASS' && it.status !== 'PASS_NOTE'; });
     var mailBody = '';
     if (finalPass) {
-      mailBody = 'AI đánh giá bài Unit ' + unit + ' có thể đạt. Đã chuyển thầy kiểm tra; chưa tự động tick hoàn thành.';
+      mailBody = autoTicked ? ('🎉 AI ĐÃ DUYỆT VIẾT PHẠT UNIT ' + unit + ' (' + uObj.errors.length + ' từ ×' + reqCount + ') — Tự xóa nợ & thưởng +' + vocabRewardGold.toLocaleString('vi-VN') + 'V!') : ('AI đánh giá bài Unit ' + unit + ' đạt chuẩn. Đã chuyển thầy hậu kiểm!');
     } else if (dupSuspect) {
       mailBody = 'Ảnh có dấu hiệu trùng bài khác. Thầy sẽ kiểm tra; đây chưa phải kết luận vi phạm.';
     } else if (!isHand) {
@@ -196,7 +211,7 @@ var StudentPenaltyS16 = (function () {
         passed: finalPass, autoTicked: autoTicked, isHandwritten: isHand,
         duplicateSuspect: dupSuspect, duplicateOf: dupOther, imgHash: imgHash,
         confidence: rep.confidence || 'MEDIUM', legibilityScore: rep.legibilityScore || 7, isScribbled: !!rep.isScribbled, verdictTier: tier, summary: rep.summary || '',
-        items: rep.items || [], zaloReply: rep.zaloReply || '', photos: savedPhotos, adminNote: ''
+        kind: 'VOCAB_X15', sessionCode: String(params.sessionCode || ''), requiredDetails: uObj.errors.slice(0, 20), items: rep.items || [], zaloReply: rep.zaloReply || '', photos: savedPhotos, adminNote: ''
       });
       PvPS16.appendEvent(gSS, 'MAIL_INBOX', 'T11', sid, 'CONG_KHAI', 'UNREAD', nowMs + 30 * 86400000, {
         msg: 'KẾT QUẢ CHẤM VIẾT PHẠT UNIT ' + unit, reply: mailBody
@@ -207,7 +222,7 @@ var StudentPenaltyS16 = (function () {
       status: 'ok', eventId: evId, unit: unit, passed: finalPass, autoTicked: autoTicked,
       isHandwritten: isHand, duplicateSuspect: dupSuspect, duplicateOf: '',
       penaltyChecked: newPenChecked, photos: savedPhotos, model: isInspStu ? aiRes.model : '',
-      verdictTier: tier, legibilityScore: rep.legibilityScore || 7, report: rep, mailSent: mailBody
+      verdictTier: tier, legibilityScore: rep.legibilityScore || 7, goldDelta: vocabRewardGold, report: rep, mailSent: mailBody
     };
   }
 
@@ -227,7 +242,7 @@ var StudentPenaltyS16 = (function () {
           unit: uN, state: e.state, model: pl.model || '', passed: !!pl.passed, autoTicked: !!pl.autoTicked,
           isHandwritten: pl.isHandwritten !== false, duplicateSuspect: !!pl.duplicateSuspect, duplicateOf: pl.duplicateOf || '',
           confidence: pl.confidence || 'MEDIUM', legibilityScore: pl.legibilityScore || 7, isScribbled: !!pl.isScribbled, verdictTier: pl.verdictTier || '', summary: pl.summary || '', reqCount: pl.reqCount || 5,
-          items: pl.items || [], zaloReply: pl.zaloReply || '', photos: pl.photos || [], adminNote: pl.adminNote || ''
+          kind: pl.kind || 'VOCAB_X15', sessionCode: pl.sessionCode || '', sessionCodeRead: pl.sessionCodeRead || '', requiredDetails: pl.requiredDetails || [], items: pl.items || [], zaloReply: pl.zaloReply || '', photos: pl.photos || [], adminNote: pl.adminNote || ''
         });
       }
     }

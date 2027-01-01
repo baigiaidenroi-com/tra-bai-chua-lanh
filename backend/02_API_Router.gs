@@ -75,6 +75,7 @@ function s16RouteGet_(mode, params) {
     if (mode === 'bossTetAction' && typeof BossTetPvpS16 !== 'undefined') { if (CoreHub.isPreviewLocked(grade, params.studentId)) return { status: 'error', previewLocked: true, message: '📚 App đang ở Chế Độ Khởi Động (Chỉ học Flashcard & tham quan).' }; return BossTetPvpS16.handleAction(grade, params); }
     if (mode === 'ts10Action' && typeof Ts10S16 !== 'undefined') return Ts10S16.handleAction(grade, params);
     if (mode === 'petAction' && typeof PetSanctuaryS16 !== 'undefined') return PetSanctuaryS16.handleAction(grade, params);
+    if (mode === 'grammarAction' && typeof GrammarAcademyS16 !== 'undefined') return GrammarAcademyS16.handleAction(grade, params);
     if (mode === 'studentPenaltyAction' && typeof StudentPenaltyS16 !== 'undefined') { if (CoreHub.isPreviewLocked(grade, params.studentId)) return { status: 'error', previewLocked: true, message: '📚 App đang ở Chế Độ Khởi Động (Chỉ học Flashcard & tham quan).' }; return StudentPenaltyS16.handleStudentAction(grade, params); }
     if (mode === 'telemetryAction' && typeof ErrorTelemetryS16 !== 'undefined') { if (String(params.cmd || params.action) !== 'ingestBatch') { var denyT = s16DenyIfNotAdmin_(params); if (denyT) return denyT; } return ErrorTelemetryS16.handleAction(grade, params); }
     if (mode === 'betaAction' && typeof BetaOpsS16 !== 'undefined') { if (String(params.cmd || params.action) !== 'submitBugReport') { var denyB = s16DenyIfNotAdmin_(params); if (denyB) return denyB; } return BetaOpsS16.handleAction(grade, params); }
@@ -165,7 +166,7 @@ function s16ApiLoginSync_(grade, fRec, params) {
       blackbook: isPrevLock ? { errors: [], fixed: [] } : CoreHub.safeNormalizeBlackbook(row[S.BB_JSON]),
       memoryBox: CoreHub.safeNormalizeMemoryBox(row[S.MEM_JSON]), penaltyChecked: String(row[S.PENALTY_CHK] || '')
     } : null,
-    attendance: attRes, tax: taxRes, legacyRefund: legacyRef, recentLogs: isPrevLock ? [] : page.logs, totalLogsCount: isPrevLock ? 0 : page.total,
+    attendance: attRes, tax: taxRes, legacyRefund: legacyRef, deficitSummary: (!isPrevLock && fresh && typeof GrammarAcademyS16 !== 'undefined') ? GrammarAcademyS16.computeDeficitSummary(gSS, grade, sid, row, invRow) : null, recentLogs: isPrevLock ? [] : page.logs, totalLogsCount: isPrevLock ? 0 : page.total,
     dashboardCache: isPrevLock ? {} : s16ReadDashboardCache_(grade),
     pvpState: (!skipPvp && typeof PvPS16 !== 'undefined') ? PvPS16.getStudentState(grade, sid) : null
   };
@@ -287,6 +288,7 @@ function s16RoutePost_(params) {
     if (action === 'bossTetAction' && typeof BossTetPvpS16 !== 'undefined') return BossTetPvpS16.handleAction(grade, params);
     if (action === 'ts10Action' && typeof Ts10S16 !== 'undefined') return Ts10S16.handleAction(grade, params);
     if (action === 'petAction' && typeof PetSanctuaryS16 !== 'undefined') return PetSanctuaryS16.handleAction(grade, params);
+    if (action === 'grammarAction' && typeof GrammarAcademyS16 !== 'undefined') return GrammarAcademyS16.handleAction(grade, params);
     if (action === 'studentPenaltyAction' && typeof StudentPenaltyS16 !== 'undefined') return StudentPenaltyS16.handleStudentAction(grade, params);
     if (action === 'telemetryAction' && typeof ErrorTelemetryS16 !== 'undefined') { if (String(params.cmd || params.action) !== 'ingestBatch') { var denyT2 = s16DenyIfNotAdmin_(params); if (denyT2) return denyT2; } return ErrorTelemetryS16.handleAction(grade, params); }
     if (action === 'betaAction' && typeof BetaOpsS16 !== 'undefined') { if (String(params.cmd || params.action) !== 'submitBugReport') { var denyB2 = s16DenyIfNotAdmin_(params); if (denyB2) return denyB2; } return BetaOpsS16.handleAction(grade, params); }

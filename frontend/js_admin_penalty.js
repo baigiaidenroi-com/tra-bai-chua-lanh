@@ -170,7 +170,7 @@ function renderAdminPenaltyInboxCard_() {
     '<div class="tbl-wrap" style="max-height:260px;overflow-y:auto;"><table class="s16-tbl"><thead><tr><th>Thời Gian</th><th>Học Sinh</th><th>Unit</th><th>Kết Quả AI</th><th>Số Ảnh</th><th>Hậu Kiểm</th><th>Thao Tác</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
 }
 
-function openSubmissionReviewModal_(evId) {
+function openSubmissionReviewModal_(evId) { if (typeof openV4FastReviewModal_ === 'function' && openV4FastReviewModal_(evId)) return;
   var list = (PenaltyState.inbox && PenaltyState.inbox.submissions) || [];
   var s = list.find(function (x) { return x.eventId === evId; }); if (!s) return;
   var photosHtml = (s.photos && s.photos.length) ? s.photos.map(function (ph, i) {

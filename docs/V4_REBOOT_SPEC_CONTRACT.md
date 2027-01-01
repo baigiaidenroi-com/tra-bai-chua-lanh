@@ -27,7 +27,7 @@
   - Công tắc Thế Giới B mặc định `Mở Full (Tham quan)` và đổi trực tiếp trên Admin (`30p` / `20p` / `15p` / `Cuối tuần` / `Tắt mùa thi`).
   - Khóa ngầm tối đa **4 thiết bị/HS** (2 ĐT + 1 PC/Laptop + 1 dự phòng) + AUTO cảnh báo đỏ trên T11 khi đổi máy bất thường hoặc máy thứ 5+.
 
-## 3. Giai Đoạn 2 (`v3.58` — ĐÃ LÊN LỊCH)
+## 3. Giai Đoạn 2 (`v3.58` — ĐÃ TRIỂN KHAI & KHÓA `R-067`)
 - **SPEC-11:** Phòng 2 — Học Viện Ngữ Pháp Video YouTube (`youtube-nocookie`, 1 iframe Lazy Facade chặn Shorts & gợi ý rác, thẻ công thức chốt song song, quản trị dán link 0-code theo Khối/Unit).
 - **SPEC-12:** Test Ngữ Pháp riêng từng Khối & Unit (`+300V` đúng / `-100V` sai, tổng bùa <= 3/10 câu, nối trực tiếp `[THỦY]`/`[MỘC]`/`[KIM]`).
 - **SPEC-13:** AI Vision Viết Phạt Tự Giác (Ngữ pháp ×5 Thần chú bằng **1 nút nộp gộp cuối bài** & Từ vựng ×15 theo Unit): mã phiên viết tay `#K49`, lọc ảnh mờ trên máy HS, đọc mẫu đối chứng dòng 1/giữa/cuối, chấm cuốn chiếu & tự duyệt + cộng Vàng tức thì.
