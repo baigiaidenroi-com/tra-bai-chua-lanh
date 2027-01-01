@@ -226,3 +226,7 @@
 - **Vá dứt điểm lỗi chết người trong `6_NAP_DE_OCR_TS10.bat`:** Viết sạch lại toàn bộ khối điều hướng `0..8` không trùng nhãn (`:OPT_SYNC` trước đó bị thay đè ở dòng 27 làm gõ phím `1` rơi thẳng vào lệnh `rmdir` xóa `checkpoints_vault`).
 - **Khóa an toàn chống xóa nhầm + Soi nhanh Checkpoint:** Đẩy lệnh xóa Checkpoint sang mục **`[8]`** và bắt buộc hỏi xác nhận **`Y/N` (mặc định `N` hủy an toàn)**; thêm mục **`[7]` (`--inspect-checkpoints`)** cho phép soi trạng thái từng tệp (`✅ FULL_VERIFIED` / `🔄 PARTIAL_RESUME` / `🆕 FRESH_RUN`) chỉ trong 1 giây không đụng vào dữ liệu.
 - **Thêm chốt kiểm định luồng `.BAT` vĩnh viễn (`tests/test_v347_bat_routing_guard.py`, `R-057`):** Tự quét 100% tệp `.bat` đảm bảo `0` nhãn trùng, `0` `goto` gãy, `0` lệnh `rmdir` trong khối menu.
+
+## v3.48 — Hotfix Dứt Điểm Lỗi Python 3.14 `argparse` (`100%` → `100%%`) & Chốt Kiểm Định Toàn Kho (`BLD-20270101-S16-v3.48`)
+- **Vá đúng 1 ký tự trong `ocr_studio/main.py` dòng 376:** Đổi `help="... 100% từ đầu"` thành `help="... 100%% từ đầu"` để vượt 100% qua cơ chế kiểm tra chuỗi `help=` nghiêm ngặt của `argparse` trên Python 3.14 (`ValueError: badly formed help string`).
+- **Thêm chốt kiểm định vĩnh viễn `V344-01B` (`tests/test_v344_py314_bat_and_clean_slate.py`):** Quét toàn bộ `add_argument(help=...)` trong tất cả tệp `.py` của kho bằng phép định dạng `%` chuẩn `argparse` và kiểm chạy trực tiếp `ocr_studio/main.py --help`.

@@ -49,6 +49,28 @@ def run_tests() -> int:
                             bad_py_rx.append(f"{pyf.relative_to(ROOT).as_posix()}:L{getattr(node,'lineno',0)}:{m.group(0)}")
     check("V344-01: 100% Python files pass Python 3.14 strict regex global-flag audit (0 PatternError!)", not bad_py_rx, str(bad_py_rx))
 
+
+    # 1B. STRICT Python 3.14 argparse help-string audit across ALL .py files (prevents ValueError: badly formed help string!)
+    bad_arg_help = []
+    for base in (ROOT / "ocr_studio", ROOT / "scripts", ROOT / "tests"):
+        if not base.is_dir():
+            continue
+        for pyf in sorted(base.rglob("*.py")):
+            if ".venv" in pyf.parts or "__pycache__" in pyf.parts:
+                continue
+            tree = ast.parse(pyf.read_text(encoding="utf-8", errors="replace"), filename=str(pyf))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call):
+                    fn = node.func.attr if isinstance(node.func, ast.Attribute) else (node.func.id if isinstance(node.func, ast.Name) else "")
+                    if fn == "add_argument":
+                        for kw in node.keywords:
+                            if kw.arg == "help" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
+                                try:
+                                    _ = kw.value.value % {"prog": "p", "default": "d", "dest": "x", "type": "str", "choices": "a"}
+                                except Exception as e:
+                                    bad_arg_help.append(f"{pyf.relative_to(ROOT).as_posix()}:L{kw.value.lineno}: {e}")
+    check("V344-01B: 100% Python argparse add_argument(help=...) pass Python 3.14 strict % formatting", not bad_arg_help, str(bad_arg_help))
+
     # 2. STRICT Windows .BAT unescaped `&` inside echo lines across ALL .bat files!
     bad_bats = []
     for bf in list(ROOT.glob("*.bat")) + list((ROOT / "ocr_studio").glob("*.bat")):
