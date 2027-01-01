@@ -169,6 +169,8 @@ def call_gemini_rest(
         gen_cfg["responseMimeType"] = response_mime_type
     if max_output_tokens is not None:
         gen_cfg["maxOutputTokens"] = int(max_output_tokens)
+    if is_probe and not model.lower().startswith("gemma") and re.search(r"gemini-(?:2\.5|3|4|helium|argon|hydrogen)", model, re.I):
+        gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
 
     payload: dict[str, Any] = {
         "contents": [{"role": "user", "parts": parts}],
@@ -208,7 +210,13 @@ def call_gemini_rest(
             "gateway": gw, "model": model, "ms": ms, "text": "", "error": err_msg,
         }
         # 429 RPM/RPD or 503 overload on primary gateway means key+model exists on this gateway -> stop trying other gateways
-        if st in ("RPM", "RPD", "OVERLOAD"):
+        if code == 400 and "thinking" in err_msg.lower() and "thinkingConfig" in gen_cfg:
+            gen_cfg.pop("thinkingConfig", None)
+            c2, b2 = _invoke_single_gateway(gw, model, api_key, payload, timeout_sec=timeout_sec)
+            if c2 == 200:
+                t2 = _extract_rest_text(json.loads(b2), allow_thought_fallback=is_probe)
+                if t2: return {"ok": True, "status": "OK", "badge": "200", "code": 200, "gateway": gw, "model": model, "ms": int((time.perf_counter() - t0) * 1000), "text": t2, "error": ""}
+        if st in ("RPM", "RPD", "LIMIT0", "QUOTA_429", "OVERLOAD"):
             return last_res
 
     return last_res

@@ -66,6 +66,7 @@ def to_ts10_item(q) -> tuple[dict[str, Any], list[str]]:
         "formula": q.formula,
         "source_file": q.source_file,
         "ai_model": getattr(q, "ai_model", "") or "ocr_local",
+        "source_citation": str(getattr(q, "source_citation", "") or "").strip(),
     }
     if tid in ("01", "02"):
         item["ipa"] = q.ipa
@@ -74,8 +75,15 @@ def to_ts10_item(q) -> tuple[dict[str, Any], list[str]]:
         item["evidence_quote"] = q.evidence_quote
     if tid in ("07", "09"):
         item["accepted_answers"] = q.accepted_answers or ([q.answer] if q.answer else [])
+    also_list = [str(x).strip() for x in (getattr(q, "also_in", None) or []) if str(x).strip()]
+    if also_list:
+        item["also_in"] = also_list[:3]
+    if not item["source_citation"]:
+        item.pop("source_citation", None)
 
     missing: list[str] = []
+    if getattr(q, "is_occluded", False):
+        missing.append("occluded_or_cut")
     if len(prompt) < 6:
         missing.append("prompt")
     if not item["answer"]:
@@ -108,7 +116,11 @@ def export_ts10_bridge(
     """Split TS10-ready items into RAW_OCR_TS10/01_CHO_XU_LY and incomplete items to review JSON."""
     ready: list[dict[str, Any]] = []
     needs_review: list[dict[str, Any]] = []
+    skipped_listening = 0
     for q in questions:
+        if getattr(q, "requires_audio", False):
+            skipped_listening += 1
+            continue
         item, missing = to_ts10_item(q)
         if not missing:
             ready.append(item)
@@ -130,6 +142,7 @@ def export_ts10_bridge(
     return {
         "ready_count": len(ready),
         "review_count": len(needs_review),
+        "skipped_listening_count": skipped_listening,
         "ready_file": str(ready_path) if ready_path else "",
         "review_file": str(review_path) if review_path else "",
     }

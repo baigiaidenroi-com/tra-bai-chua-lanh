@@ -118,6 +118,54 @@
       ],
       "exceptions": "Khi 'learned' hoặc 'aged' dùng làm ĐỘNG TỪ (không phải tính từ đứng trước danh từ) thì trở lại quy tắc thường => learn+ED /lɜːnd/, ag+ED /eɪdʒd/.",
       "bre_ame": "Không có sự khác biệt."
+    },
+    {
+      "id": "OCR_TS01_L1_0001",
+      "topic": "01",
+      "level": 1,
+      "prompt": "Choose the word (A, B, C, D) whose underlined part is pronounced differently from the others. (0.5 point) Question 1. A. dress<u>ed</u> B. hik<u>ed</u> C. advanc<u>ed</u> D. rest<u>ed</u>",
+      "options": [
+        "dressed",
+        "hiked",
+        "advanced",
+        "rested"
+      ],
+      "answer": "A",
+      "explain_vi": "Âm /d/ trong “dressed” khác với /t/ trong các từ còn lại.",
+      "formula": "The past‑tense suffix **‑ed** is pronounced /t/ after voiceless consonants (e.g., *hiked, rested*), /d/ after voiced consonants (e.g., *advanced*), and /ɪd/ after s, z, sh, ch, or j (e.g., *dressed*).",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "ipa": [
+        "/d/",
+        "/t/",
+        "/t/",
+        "/t/"
+      ],
+      "q_hash": "70d32526339f8c7f"
+    },
+    {
+      "id": "OCR_TS01_L1_0002",
+      "topic": "01",
+      "level": 1,
+      "prompt": "Choose the word (A, B, C, D) whose underlined part is pronounced differently from the others. (0.5 point) Question 2. A. tr<u>i</u>p B. r<u>i</u>ver C. l<u>i</u>fe D. c<u>i</u>ty",
+      "options": [
+        "trip",
+        "river",
+        "life",
+        "city"
+      ],
+      "answer": "C",
+      "explain_vi": "Âm /aɪ/ trong “life” khác với /ɪ/ trong các từ còn lại.",
+      "formula": "Chữ “i” được phát âm /ɪ/ trong âm ngắn (trong từ một âm tiết hoặc trước một phụ âm đơn), còn /aɪ/ khi “i” nằm trong âm dài được viết “i‑e” hoặc “i” trước một phụ âm câm (ví dụ: *life*).",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "ipa": [
+        "/ɪ/",
+        "/ɪ/",
+        "/aɪ/",
+        "/ɪ/"
+      ],
+      "q_hash": "5583da60fb4733b4"
     }
   ]
 }

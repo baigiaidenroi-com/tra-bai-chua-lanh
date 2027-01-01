@@ -260,17 +260,19 @@ def _call_gemini_surgical_repair(payload: list[dict[str, Any]], rotator, groq_ro
         record_key_usage(key, model, res["status"], res["code"], res["gateway"], res["error"])
         if res["ok"]:
             return repair_json_array(res["text"])
-        st = res["status"]
-        if st == "INVALID":
+        st, http_c = res["status"], int(res.get("code") or 0)
+        if st == "INVALID" and (http_c == 401 or "api key not valid" in str(res.get("error") or "").lower()):
             rotator.mark_dead(key)
-        elif st == "RPD":
+        elif st in ("INVALID", "RPD", "LIMIT0"):
             rotator.mark_rate_limited(key, model, cooldown_sec=43200.0)
-        elif st == "RPM":
+        elif st in ("RPM", "QUOTA_429"):
             rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
         elif st == "NOT_FOUND":
             rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
         elif st == "OVERLOAD":
             rotator.mark_rate_limited(key, model, cooldown_sec=20.0)
+        else:
+            rotator.mark_rate_limited(key, model, cooldown_sec=15.0)
     return []
 
 

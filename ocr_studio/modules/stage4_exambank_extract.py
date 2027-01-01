@@ -26,10 +26,10 @@ EXTRACT_SYSTEM_PROMPT = (
     "stem (str, giữ nguyên thẻ <u>...</u>), options (object {A,B,C,D}), "
     "ipa (list 4 chuỗi IPA nếu là Phonetics/Stress), answer (str), accepted_answers (list str nếu tự luận), "
     "formula (str công thức giải ngắn gọn), explanation (str giải thích tiếng Việt gọn rõ). "
-    "CHỈ trả về JSON hợp lệ, không thêm lời bình luận."
+    "KHÔNG chép dòng tiêu đề phần (Choose the word.../Combine...) hay Question N. vào stem; luôn điền đủ cả answer cho câu tự luận. CHỈ trả về JSON hợp lệ."
 )
 
-Q_SPLIT_RX = re.compile(r"(?m)^(?=(?:#{1,4}\s*)?(?:\*\*)?(?:(?:Question|C[aâ]u)\s*\d+\s*[:\.\)\-–]|\d{1,3}\s*[\.\)]))")
+Q_SPLIT_RX = re.compile(r"(?m)^(?=(?:#{1,4}\s*)?(?:\*\*)?(?:(?:Question|C[aâ]u)\s*\d+\s*[:\.\)\/\-–]|\d{1,3}\s*[\.\)\/]))")
 OPT_RX = re.compile(
     r"(?:^|\s)(?:\*\*)?(?:\(([A-Da-d])\)|([A-Da-d])[\.\)])(?:\*\*)?\s*(.+?)"
     r"(?=(?:\s+(?:\*\*)?(?:\([A-Da-d]\)|[A-Da-d][\.\)])(?:\*\*)?\s)|$)",
@@ -62,6 +62,12 @@ class ExamQuestion(BaseModel):
     explanation: str = ""
     has_underline: bool = False
     q_hash: str = ""
+    source_citation: str = ""
+    source_confidence: str = ""
+    also_in: list[str] = Field(default_factory=list)
+    ai_model: str = ""
+    requires_audio: bool = False
+    is_occluded: bool = False
 
 
 def _norm_ws(s: str) -> str:
@@ -85,7 +91,7 @@ def infer_topic_heuristic(stem: str, options: dict[str, str], passage: str = "")
         return "Error_Identification"
     if any(k in low for k in ("stress", "trọng âm")):
         return "Phonetics_Stress"
-    if any(k in low for k in ("rewrite", "viết lại câu", "closest in meaning", "same meaning")):
+    if any(k in low for k in ("rewrite", "viết lại câu", "closest in meaning", "same meaning", "best made from the given cues")):
         return "Sentence_Transformation"
     if any(k in low for k in ("word form", "correct form of the word", "từ loại")):
         return "Word_Formation"
@@ -94,7 +100,7 @@ def infer_topic_heuristic(stem: str, options: dict[str, str], passage: str = "")
     if any(k in low for k in ("dictionary", "entry", "từ điển")):
         return "Dictionary_Entry"
     if passage:
-        return "Reading_Cloze" if "____" in passage or "(1)" in passage else "Reading_Comprehension"
+        return "Reading_Cloze" if ("____" in passage or re.search(r"\(\d+\)", passage)) else "Reading_Comprehension"
     if "<u>" in low:
         if len(options) == 4 and all(len(v.split()) <= 2 for v in options.values()):
             return "Phonetics_Pronunciation"
@@ -204,7 +210,7 @@ def _build_question(raw: dict[str, Any], source_file: str, page_hint: int) -> Ex
         stem=stem,
         options=opts,
         ipa=ipa_list,
-        answer=str(raw.get("answer") or "").strip(),
+        answer=str(raw.get("answer") or "").strip() or (acc_list[0] if acc_list else ""),
         accepted_answers=acc_list,
         formula=str(raw.get("formula") or "").strip(),
         explanation=str(raw.get("explanation") or raw.get("explain_vi") or "").strip(),
@@ -245,7 +251,7 @@ def extract_questions_offline_regex(text: str, source_file: str, page_hint: int 
     questions: list[ExamQuestion] = []
     pending_passage = ""
     for blk in blocks:
-        m_no = re.match(r"^(?:#{1,4}\s*)?(?:\*\*)?(?:Question|C[aâ]u)?\s*(\d{1,3})\s*[:\.\)\-–](?:\*\*)?\s*(.*)$", blk, re.IGNORECASE | re.DOTALL)
+        m_no = re.match(r"^(?:#{1,4}\s*)?(?:\*\*)?(?:Question|C[aâ]u)?\s*(\d{1,3})\s*[:\.\)\/\-–](?:\*\*)?\s*(.*)$", blk, re.IGNORECASE | re.DOTALL)
         if not m_no:
             clean_p = re.sub(r"<!--\s*PAGE\s+\d+\s*-->", "", blk).strip()
             if len(clean_p) >= 120 and ("." in clean_p or "____" in clean_p):
@@ -328,18 +334,11 @@ def extract_questions_gemini(
     budget = rotator.try_budget(cap=36) if hasattr(rotator, "try_budget") else max(len(rotator.keys), 2)
     for attempt in range(budget):
         key, model, wait_sec = rotator.acquire()
-        if not key or not model or wait_sec > 15.0:
+        if not key or not model or wait_sec > 25.0:
             break
         if wait_sec > 0:
             time.sleep(min(wait_sec, 8.0))
-        res = call_gemini_rest(
-            api_key=key,
-            model=model,
-            prompt_text=prompt,
-            system_instruction=EXTRACT_SYSTEM_PROMPT,
-            response_mime_type="application/json",
-            temperature=0.05,
-        )
+        res = call_gemini_rest(api_key=key, model=model, prompt_text=prompt, system_instruction=EXTRACT_SYSTEM_PROMPT, response_mime_type="application/json", temperature=0.05)
         record_key_usage(key, model, res["status"], res["code"], res["gateway"], res["error"])
         if res["ok"]:
             items = repair_json_array(res["text"])
@@ -347,17 +346,19 @@ def extract_questions_gemini(
             if out:
                 return out
             continue
-        st = res["status"]
-        if st == "INVALID":
+        st, http_c = res["status"], int(res.get("code") or 0)
+        if st == "INVALID" and (http_c == 401 or "api key not valid" in str(res.get("error") or "").lower()):
             rotator.mark_dead(key)
-        elif st == "RPD":
+        elif st in ("INVALID", "RPD", "LIMIT0"):
             rotator.mark_rate_limited(key, model, cooldown_sec=43200.0)
-        elif st == "RPM":
+        elif st in ("RPM", "QUOTA_429"):
             rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
         elif st == "NOT_FOUND":
             rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
         elif st == "OVERLOAD":
             rotator.mark_rate_limited(key, model, cooldown_sec=20.0)
+        else:
+            rotator.mark_rate_limited(key, model, cooldown_sec=15.0)
     return extract_questions_offline_regex(chunk_text, source_file, page_hint)
 
 
@@ -383,8 +384,13 @@ def deduplicate_questions(questions: list[ExamQuestion]) -> tuple[list[ExamQuest
         if fp in by_fp:
             dups += 1
             prev_idx = by_fp[fp]
-            if _richness_score(q) > _richness_score(unique[prev_idx]):
-                unique[prev_idx] = q
+            prev = unique[prev_idx]
+            winner, loser = (q, prev) if (_richness_score(q) + (4 if q.source_citation else 0)) > (_richness_score(prev) + (4 if prev.source_citation else 0)) else (prev, q)
+            if not winner.source_citation and loser.source_citation:
+                winner.source_citation, winner.source_confidence = loser.source_citation, loser.source_confidence
+            elif winner.source_citation and loser.source_citation and loser.source_citation != winner.source_citation and loser.source_citation not in winner.also_in:
+                winner.also_in.append(loser.source_citation)
+            unique[prev_idx] = winner
             continue
         by_fp[fp] = len(unique)
         unique.append(q)

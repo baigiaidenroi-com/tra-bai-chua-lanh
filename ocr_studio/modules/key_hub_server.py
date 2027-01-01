@@ -51,8 +51,8 @@ def _rapidocr_status_label() -> str:
 def _count_input_files() -> int:
     INPUT_DIR.mkdir(parents=True, exist_ok=True)
     return sum(
-        1 for p in INPUT_DIR.iterdir()
-        if p.is_file() and not p.name.startswith("_") and p.suffix.lower() in SUPPORTED_DOC_EXTS
+        1 for p in INPUT_DIR.rglob("*")
+        if p.is_file() and not p.name.startswith(("~", ".", "_")) and p.suffix.lower() in SUPPORTED_DOC_EXTS
     )
 
 
@@ -82,13 +82,15 @@ def _run_ocr_bg(mode: str) -> None:
             logs.append(f"\n>>> {Path(cmd[1]).name} {' '.join(cmd[2:])}")
             with _OCR_LOCK:
                 _OCR_STATE["log"] = "\n".join(logs)
-            r = subprocess.run(cmd, cwd=str(S16_ROOT), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
-            if r.stdout:
-                logs.append(r.stdout.strip()[-3500:])
-            if r.stderr and r.returncode != 0:
-                logs.append("[STDERR] " + r.stderr.strip()[-1200:])
-            if r.returncode != 0:
-                logs.append(f"[DỪNG] Mã thoát {r.returncode}")
+            proc = subprocess.Popen(cmd, cwd=str(S16_ROOT), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1)
+            assert proc.stdout is not None
+            for raw_ln in proc.stdout:
+                logs.append(raw_ln.rstrip())
+                if len(logs) > 400: logs = logs[-320:]
+                with _OCR_LOCK: _OCR_STATE["log"] = "\n".join(logs)[-12000:]
+            rc = proc.wait()
+            if rc != 0:
+                logs.append(f"[DỪNG] Mã thoát {rc}")
                 break
         logs.append("\n=== HOÀN TẤT ===")
     except Exception as exc:
@@ -159,6 +161,13 @@ def make_handler(vault_path: Path = VAULT_FILE):
                         "rapidocr_status": _rapidocr_status_label(),
                     }
                 self._send_json({"status": "ok", "vault": get_public_vault_view(vault_path), "ocr": ocr_snap})
+                return
+            if path == "/api/logs/latest":
+                try:
+                    from modules.flight_logger import read_latest_flight_log
+                except ImportError:
+                    from ocr_studio.modules.flight_logger import read_latest_flight_log
+                self._send_json({"status": "ok", **read_latest_flight_log()})
                 return
             if path == "/api/keys/export":
                 v = load_vault(vault_path)

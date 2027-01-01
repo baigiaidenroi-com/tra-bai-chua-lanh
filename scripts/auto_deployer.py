@@ -47,7 +47,7 @@ KNOWN_ROOT_DIRS = cleanroom.KNOWN_ROOT_DIRS
 BACKUP_SKIP_DIRS = {
     ".git", "node_modules", ".pov_chrome_profile", ".pov_chrome_profile_t2",
     ".pov_engine", "_BAO_CAO_ROBOT_POV", "BACKUPS", "ARCHIVE_ZIPS",
-    "_00_DROP_ZIP_HERE", "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
+    "_00_DROP_ZIP_HERE", "DROP_ZIP_HERE", "_LOGS_HE_THONG", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
     ".s16_clasp_stage", "dist", ".venv", "benchmark_samples_auto",
     "assets", "GS_CAN_EDIT"
 }
@@ -70,11 +70,13 @@ def log_line(msg):
     line = f"[{ts}] {msg}"
     with LOG_LOCK:
         print(line, flush=True)
-        try:
-            with open(LOG_FILE, "a", encoding="utf-8") as f:
-                f.write(line + "\n")
-        except Exception:
-            pass
+        for tgt in (LOG_FILE, ROOT / "_LOGS_HE_THONG" / "LATEST_DEPLOY_LOG.txt"):
+            try:
+                Path(tgt).parent.mkdir(parents=True, exist_ok=True)
+                with open(tgt, "a", encoding="utf-8") as f:
+                    f.write(line + "\n")
+            except Exception:
+                pass
 
 
 def ensure_dirs():
@@ -181,7 +183,7 @@ def run_build_and_qa():
     for cmd in checks:
         r = subprocess.run(cmd, cwd=str(ROOT), env=UTF8_ENV, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.returncode != 0:
-            log_line(f"[LOI QA] That bai tai {Path(cmd[-1]).name}: {(r.stderr or r.stdout).strip()[-520:]}")
+            raw_err = (r.stderr or r.stdout).strip(); msg_err = raw_err if len(raw_err) <= 680 else (raw_err[:420] + " ... " + raw_err[-220:]); log_line(f"[LOI QA] That bai tai {Path(cmd[-1]).name}: {msg_err}")
             return False
     log_line("[5/7 QA] PASS 100% — Du dieu kien day CA GitHub & Apps Script!")
     return True
@@ -200,7 +202,10 @@ def cmd_deploy(dry_run=False, overwrite_config=False, force_gas=False):
     print("=" * 72)
     print("  2. CAP NHAT 1-CLICK S16 V3.2 - CLEAN-ROOM SIEU TOC (GIT + GAS SONG SONG)")
     print("=" * 72)
-    zips = sorted(list(DROP_DIR.glob("*.zip")) + (list(LEGACY_DROP_DIR.glob("*.zip")) if LEGACY_DROP_DIR.is_dir() else []), key=lambda x: x.stat().st_mtime)
+    raw_zips = sorted(list(DROP_DIR.glob("*.zip")) + (list(LEGACY_DROP_DIR.glob("*.zip")) if LEGACY_DROP_DIR.is_dir() else []), key=lambda x: x.stat().st_mtime)
+    zips, superseded = cleanroom.pick_latest_release_zips(raw_zips, ARCHIVE_DIR) if hasattr(cleanroom, "pick_latest_release_zips") else (raw_zips, [])
+    if superseded:
+        log_line(f"[DON ZIP CU] Da tu dong cat {len(superseded)} ban ZIP cu vao ARCHIVE_ZIPS/: {', '.join(superseded)}")
     ts_str = ts_now()
     mode_lbl = ", ".join(z.name for z in zips) if zips else "FULL-SYNC-CODE-HIEN-TAI"
     log_line(f"=== BAT DAU 1-CLICK UPDATE ALL ({mode_lbl}) ===")
@@ -217,13 +222,15 @@ def cmd_deploy(dry_run=False, overwrite_config=False, force_gas=False):
             all_rels |= st["rels"]
             if cleanroom.is_full_release_zip(st["rels"]):
                 is_full = True
+        importlib.reload(cleanroom)
         pruned = cleanroom.prune_orphan_code_files(ROOT, all_rels, PROTECTED_LOCAL_FILES) if is_full else []
+        purged = cleanroom.purge_stale_version_artifacts(ROOT) if (is_full and hasattr(cleanroom, "purge_stale_version_artifacts")) else []
         synced = sync_backend_to_gs_can_edit()
         if tot_m > 0:
             subprocess.run([sys.executable, str(ROOT / "scripts" / "ts10_ocr_pipeline.py"), "--rebuild-manifest"], cwd=str(ROOT), env=UTF8_ENV, capture_output=True)
         log_line(
             f"[2-3/7 UNZIP] Ghi moi/sua: Web={tot_w}, GAS={tot_g} | Bo qua giong het={tot_u} | "
-            f"Don tep cu thua={len(pruned)} | Bao ve config={tot_p}, gop TS10={tot_m} (sync {synced} GS)."
+            f"Don tep cu thua={len(pruned)} | Don tan du ver cu={len(purged)} | Bao ve config={tot_p}, gop TS10={tot_m} (sync {synced} GS)."
         )
     else:
         force_gas = True

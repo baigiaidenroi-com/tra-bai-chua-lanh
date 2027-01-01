@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Stage 7 (GĐ3): Pure-Stdlib Closed-Loop Zero-DOM-Text Sync -> GAS Drive & Web Admin (v3.38)."""
+"""Stage 7 (GĐ3): Pure-Stdlib Closed-Loop Zero-DOM-Text Sync -> GAS Drive & Web Admin (v3.44)."""
 from __future__ import annotations
 import argparse
 import datetime
@@ -50,9 +50,17 @@ def build_zero_dom_job_manifest(
     ts10_ready: int = 0,
     ts10_review: int = 0,
     audit_5gates: dict[str, Any] | None = None,
+    citation_stats: dict[str, Any] | None = None,
+    quality_stats: dict[str, Any] | None = None,
+    split_docx: dict[str, Any] | None = None,
+    failed_count: int = 0,
+    error_summary: str = "",
 ) -> dict[str, Any]:
     """Build lightweight Zero-DOM-Text job manifest (strictly telemetry, ZERO raw OCR text)."""
     aud = audit_5gates or {}
+    cst = citation_stats or {}
+    qst = quality_stats or {}
+    spx = split_docx or {}
     return {
         "jobId": str(job_id)[:64],
         "sourceName": str(source_name)[:120],
@@ -76,6 +84,24 @@ def build_zero_dom_job_manifest(
             "failed": int(aud.get("failed", 0)),
             "passRatePct": int(round(float(aud.get("pass_rate_pct", aud.get("passRatePct", 0))))),
         },
+        "citationStats": {
+            "officialCited": max(0, int(cst.get("official_cited", cst.get("officialCited", 0)))),
+            "unofficialBlank": max(0, int(cst.get("unofficial_blank", cst.get("unofficialBlank", 0)))),
+            "listeningFlagged": max(0, int(cst.get("listening_flagged", cst.get("listeningFlagged", 0)))),
+            "occludedFlagged": max(0, int(cst.get("occluded_flagged", cst.get("occludedFlagged", 0)))),
+        },
+        "qualityStats": {
+            "edFixed": max(0, int(qst.get("ed_s_fixed", qst.get("edFixed", 0)))),
+            "stressFixed": max(0, int(qst.get("lexicon_stress_fixed", qst.get("stressFixed", 0)))),
+            "vowelFixed": max(0, int(qst.get("lexicon_vowel_fixed", qst.get("vowelFixed", 0)))),
+            "crosscheckFixed": max(0, int(qst.get("crosscheck_fixed", qst.get("crosscheckFixed", 0)))),
+        },
+        "splitDocx": {
+            "byTopic": max(0, int(spx.get("by_topic_count", spx.get("byTopic", 0)))),
+            "bySource": max(0, int(spx.get("by_source_count", spx.get("bySource", 0)))),
+        },
+        "failedCount": max(0, int(failed_count)),
+        "errorSummary": str(error_summary or "")[:360],
         "updatedAtLocal": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
 
@@ -167,7 +193,7 @@ def push_ts10_manifest_to_gas(
     manifest_path: Path = MANIFEST_TS10_PATH,
     grade: str = "SANDBOX",
     admin_token: str = "",
-    source: str = "LOCAL_OCR_STUDIO_v3.38",
+    source: str = "LOCAL_OCR_STUDIO_v3.44",
     timeout_sec: int = 25,
 ) -> dict[str, Any]:
     if not manifest_path.is_file():
@@ -236,7 +262,7 @@ def sync_all_to_s16_drive(
 
 
 def _cli() -> int:
-    ap = argparse.ArgumentParser(description="S16 Pure-Stdlib Drive & Manifest Sync CLI (v3.38)")
+    ap = argparse.ArgumentParser(description="S16 Pure-Stdlib Drive & Manifest Sync CLI (v3.44)")
     ap.add_argument("--sync-only", action="store_true", help="Đồng bộ latest_ingest_job.json & MANIFEST_TS10.json lên GAS Drive")
     ap.add_argument("--live", action="store_true", help="Dùng live_api_url thay vì sandbox_api_url")
     ap.add_argument("--url", type=str, default="", help="Ghi đè URL GAS /exec")

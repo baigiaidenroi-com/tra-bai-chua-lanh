@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Stage 6: 5 Hardest Exam Benchmark Generator & Hardware-Safe Quality Profiler (v3.38)."""
+"""Stage 6: 5 Hardest Exam Benchmark Generator & Hardware-Safe Quality Profiler (v3.44)."""
 from __future__ import annotations
 from pathlib import Path
 from typing import Any
@@ -95,7 +95,10 @@ def _make_blurry_table_png_bytes() -> bytes:
 
 
 def _create_pdfs_with_fitz(sample2: Path, sample3: Path, sample5: Path, table_png: bytes) -> None:
-    import fitz
+    try:
+        import pymupdf as fitz
+    except ImportError:
+        import fitz
 
     d2 = fitz.open()
     for pno in range(1, 5):

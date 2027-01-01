@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.38 — GD3 OCR INGEST & DRIVE SYNC
+// FILE: 10B_OCR_Ingest_Sync.gs | S16 v3.44 — GD3 OCR INGEST & DRIVE SYNC
 // MO TA: 1. Luu MANIFEST.json tung job vao Drive S16_INGEST_JOBS/<JobID>/.
 //        2. Duy tri S16_INGEST_JOBS/INDEX.json (40 job gan nhat, Zero-DOM-Text).
 //        3. Luu S16_INGEST_JOBS/MANIFEST_SYNC.json doi chieu kho TS10.
@@ -52,6 +52,9 @@ var OcrIngestS16 = (function () {
   function sanitizeJobRecord_(rawJob, jobId, driveUrl) {
     var j = (rawJob && typeof rawJob === 'object') ? rawJob : {};
     var aud = (j.audit5Gates && typeof j.audit5Gates === 'object') ? j.audit5Gates : {};
+    var cst = (j.citationStats && typeof j.citationStats === 'object') ? j.citationStats : {};
+    var qst = (j.qualityStats && typeof j.qualityStats === 'object') ? j.qualityStats : {};
+    var spx = (j.splitDocx && typeof j.splitDocx === 'object') ? j.splitDocx : {};
     var statusRaw = String(j.status || 'DONE').toUpperCase();
     var okStatuses = { QUEUED: 1, RUNNING: 1, DONE: 1, PARTIAL: 1, ERROR: 1 };
     return {
@@ -77,6 +80,24 @@ var OcrIngestS16 = (function () {
         failed: clampNum_(aud.failed, 0, 50000, 0),
         passRatePct: clampNum_(aud.passRatePct, 0, 100, 0)
       },
+      citationStats: {
+        officialCited: clampNum_(cst.officialCited, 0, 50000, 0),
+        unofficialBlank: clampNum_(cst.unofficialBlank, 0, 50000, 0),
+        listeningFlagged: clampNum_(cst.listeningFlagged, 0, 50000, 0),
+        occludedFlagged: clampNum_(cst.occludedFlagged, 0, 50000, 0)
+      },
+      qualityStats: {
+        edFixed: clampNum_(qst.edFixed, 0, 50000, 0),
+        stressFixed: clampNum_(qst.stressFixed, 0, 50000, 0),
+        vowelFixed: clampNum_(qst.vowelFixed, 0, 50000, 0),
+        crosscheckFixed: clampNum_(qst.crosscheckFixed, 0, 50000, 0)
+      },
+      splitDocx: {
+        byTopic: clampNum_(spx.byTopic, 0, 100, 0),
+        bySource: clampNum_(spx.bySource, 0, 500, 0)
+      },
+      failedCount: clampNum_(j.failedCount, 0, 500, 0),
+      errorSummary: CoreHub.scrubSecrets(String(j.errorSummary || '')).slice(0, 360),
       driveUrl: String(driveUrl || ''),
       updatedAtVN: CoreHub.formatDateVN(new Date(), true)
     };

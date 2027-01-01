@@ -118,6 +118,54 @@
       ],
       "exceptions": "Bộ 5 ngoại lệ đuôi -ic KHÔNG nhấn trước -ic => PO+li+tic /ˈpɒlətɪk/ [khôn ngoan], CA+tho+lic /ˈkæθlɪk/, A+ra+bic /ˈærəbɪk/, LU+na+tic /ˈluːnətɪk/ [điên rồ], a+RITH+me+tic /əˈrɪθmətɪk/ [số học].",
       "bre_ame": "Không có sự khác biệt."
+    },
+    {
+      "id": "OCR_TS02_L1_0003",
+      "topic": "02",
+      "level": 1,
+      "prompt": "Choose the word (A, B, C, D) whose main stress is placed differently from that of the others. (0.5 point) Question 3. A. garbage B. standard C. suggest D. lunar",
+      "options": [
+        "garbage",
+        "standard",
+        "suggest",
+        "lunar"
+      ],
+      "answer": "C",
+      "explain_vi": "Trong “suggest” nhấn âm rơi vào âm tiết thứ hai, các từ còn lại nhấn âm vào âm tiết đầu.",
+      "formula": "Trong các danh từ hai âm tiết, trọng âm thường rơi vào âm tiết đầu (gar·bage, stan·dard, lu·nar). Động từ hai âm tiết thường nhấn mạnh âm tiết thứ hai (sug·GEST).",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "ipa": [
+        "ˈɡɑːrbɪdʒ",
+        "ˈstændərd",
+        "səˈɡɛst",
+        "ˈluːnər"
+      ],
+      "q_hash": "2e74484af65d7b2a"
+    },
+    {
+      "id": "OCR_TS02_L1_0004",
+      "topic": "02",
+      "level": 1,
+      "prompt": "Choose the word (A, B, C, D) whose main stress is placed differently from that of the others. (0.5 point) Question 4. A. hurricane B. disaster C. tornado D. volcano",
+      "options": [
+        "hurricane",
+        "disaster",
+        "tornado",
+        "volcano"
+      ],
+      "answer": "D",
+      "explain_vi": "“Volcano” nhấn âm vào âm tiết thứ hai, các từ còn lại nhấn âm vào âm tiết đầu.",
+      "formula": "Các danh từ hai âm tiết thường có trọng âm ở âm tiết đầu (hurr·i·cane, dis·as·ter, tor·nado). Từ “volcano” là ngoại lệ, trọng âm rơi vào âm tiết thứ hai (vol·CA·no).",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "ipa": [
+        "ˈhʌrɪkeɪn",
+        "ˈdɪzæstər",
+        "təˈrɪnoʊ",
+        "volˈkeɪnoʊ"
+      ],
+      "q_hash": "3e1ad21244792ad0"
     }
   ]
 }

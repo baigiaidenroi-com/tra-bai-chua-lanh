@@ -8,7 +8,7 @@
 
 var AdmTs10State = {
   manifest: null, matrix: null, radar: null, subTab: 'matrix',
-  selTopic: '01', selLevel: 0, topicData: null, editIdx: -1, dirty: false
+  selTopic: '01', selLevel: 0, selSource: 'ALL', topicData: null, editIdx: -1, dirty: false
 };
 
 async function loadAdminTs10Data_(force) {
@@ -94,8 +94,31 @@ function renderAdmTs10EditorHtml_() {
     return '<button class="btn btn-sm ' + (AdmTs10State.selLevel === lv ? 'btn-yellow' : '') + '" data-act="admTs10FiltLv" data-lv="' + lv + '">' + (lv ? ('Lv' + lv) : 'Tất cả') + '</button>';
   }).join('');
 
+  var isNeedReview_ = function (q) {
+    if (!q) return false;
+    if (q._flagged || /\[OCCLUDED\]/i.test(String(q.prompt || ''))) return true;
+    if ((q.topic === '01' || q.topic === '02') && (!Array.isArray(q.ipa) || q.ipa.length !== 4)) return true;
+    if ((q.topic === '05' || q.topic === '06' || q.topic === '08') && (!q.evidence_quote || String(q.passage || '').toLowerCase().replace(/\s+/g, ' ').indexOf(String(q.evidence_quote).trim().toLowerCase().replace(/\s+/g, ' ')) === -1)) return true;
+    return false;
+  };
+  var srcMode = AdmTs10State.selSource || 'ALL';
+  var srcBtns = [
+    ['ALL', 'Tất cả nguồn'],
+    ['OFFICIAL', '🏛️ Đề Sở GD'],
+    ['PRACTICE', '📝 Bài tập thường'],
+    ['REVIEW', '⚠️ Cần duyệt / [OCCLUDED]']
+  ].map(function (b) {
+    return '<button class="btn btn-sm ' + (srcMode === b[0] ? 'btn-blue' : '') + '" data-act="admTs10FiltSrc" data-val="' + b[0] + '">' + b[1] + '</button>';
+  }).join('');
   var shown = [];
-  items.forEach(function (it, idx) { if (!AdmTs10State.selLevel || Number(it.level) === AdmTs10State.selLevel) shown.push({ it: it, idx: idx }); });
+  items.forEach(function (it, idx) {
+    if (AdmTs10State.selLevel && Number(it.level) !== AdmTs10State.selLevel) return;
+    var hasCite = !!(it.source_citation && String(it.source_citation).trim());
+    if (srcMode === 'OFFICIAL' && !hasCite) return;
+    if (srcMode === 'PRACTICE' && hasCite) return;
+    if (srcMode === 'REVIEW' && !isNeedReview_(it)) return;
+    shown.push({ it: it, idx: idx });
+  });
 
   var editForm = '';
   if (AdmTs10State.editIdx >= 0 && items[AdmTs10State.editIdx]) {
@@ -105,7 +128,8 @@ function renderAdmTs10EditorHtml_() {
       '<label style="font-size:11px;font-weight:900;">Prompt câu hỏi:</label><textarea id="admTs10EdPrompt" class="inp" style="height:62px;font-size:12px;margin-bottom:6px;">' + escapeHtml(eq.prompt || '') + '</textarea>' +
       '<div class="grid-2" style="margin-bottom:6px;"><div><label style="font-size:11px;font-weight:900;">Đáp án chuẩn (answer):</label><input id="admTs10EdAns" class="inp" style="padding:6px;font-size:12px;" value="' + escapeHtml(eq.answer || '') + '"></div><div><label style="font-size:11px;font-weight:900;">Evidence Quote (Reading/Cloze):</label><input id="admTs10EdQuote" class="inp" style="padding:6px;font-size:12px;" value="' + escapeHtml(eq.evidence_quote || '') + '"></div></div>' +
       '<label style="font-size:11px;font-weight:900;">Công thức / Giải thích:</label><input id="admTs10EdExp" class="inp" style="padding:6px;font-size:12px;margin-bottom:6px;" value="' + escapeHtml(eq.explain_vi || eq.formula || '') + '">' +
-      '<label style="font-size:11px;font-weight:900;">Bẫy Sở GD (trap_note):</label><input id="admTs10EdTrap" class="inp" style="padding:6px;font-size:12px;margin-bottom:8px;" value="' + escapeHtml(eq.trap_note || '') + '">' +
+      '<label style="font-size:11px;font-weight:900;">Bẫy Sở GD (trap_note):</label><input id="admTs10EdTrap" class="inp" style="padding:6px;font-size:12px;margin-bottom:6px;" value="' + escapeHtml(eq.trap_note || '') + '">' +
+      '<label style="font-size:11px;font-weight:900;">🏛️ Nguồn Đề Chính Thức (để TRỐNG nếu là bài tập thường):</label><input id="admTs10EdCite" class="inp" style="padding:6px;font-size:12px;margin-bottom:8px;" placeholder="VD: Sở GD&ĐT Hà Nội (2026–2027 · Mã 001 · Câu 1)" value="' + escapeHtml(eq.source_citation || '') + '">' +
       (typeof renderTs10InspectorBarHtml_ === 'function' ? renderTs10InspectorBarHtml_(eq, 'admin', AdmTs10State.editIdx) : '') +
       '<div style="display:flex;gap:6px;margin-top:6px;"><button class="btn btn-sm btn-green" data-act="admTs10SaveQ">💾 LƯU LÊN DRIVE LIVE (HS NHẬN NGAY)</button><button class="btn btn-sm" data-act="admTs10CancelEd">HỦY</button></div></div>';
   }
@@ -114,16 +138,18 @@ function renderAdmTs10EditorHtml_() {
     var q = x.it, okAudit = true, auditLbl = '✅ Chuẩn';
     if ((q.topic === '01' || q.topic === '02') && (!Array.isArray(q.ipa) || q.ipa.length !== 4)) { okAudit = false; auditLbl = '⚠️ Thiếu 4 IPA'; }
     if ((q.topic === '05' || q.topic === '06' || q.topic === '08') && (!q.evidence_quote || String(q.passage || '').toLowerCase().replace(/\s+/g, ' ').indexOf(String(q.evidence_quote).trim().toLowerCase().replace(/\s+/g, ' ')) === -1)) { okAudit = false; auditLbl = '⚠️ Lệch evidence_quote'; }
+    if (/\[OCCLUDED\]/i.test(String(q.prompt || ''))) { okAudit = false; auditLbl = '⚠️ [OCCLUDED] Bị che chữ'; }
     return '<div class="neo-card" style="padding:9px;margin-bottom:7px;background:#fff;">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
         '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;"><span class="pill" style="background:#111;color:#facc15;">' + escapeHtml(q.id || ('#' + (x.idx + 1))) + ' · Lv' + q.level + '</span> <span class="pill" style="background:' + (okAudit ? '#dcfce7;color:#14532d;' : '#fee2e2;color:#b91c1c;') + '">' + auditLbl + '</span> ' + (q._fromDrive ? '<span class="pill" style="background:#dcfce7;color:#14532d;font-size:9.5px;">☁️ Drive Live</span> ' : '') + (q._flagged ? '<span class="pill" style="background:#fee2e2;color:#b91c1c;font-size:9.5px;">🚩 Gắn cờ</span> ' : '') + (typeof khFormatModelBadgeHtml_ === 'function' ? khFormatModelBadgeHtml_(q.ai_model || q.source_engine || '', 'Bộ đề gốc') : '') + '</div>' +
         '<button class="btn btn-sm btn-yellow" data-act="admTs10EditQ" data-idx="' + x.idx + '">✏️ SỬA</button></div>' +
       '<div style="font-size:12.5px;font-weight:800;color:#0f172a;">' + escapeHtml(q.prompt || '') + '</div>' +
       '<div style="font-size:12px;font-weight:800;color:#15803d;margin-top:3px;">Đáp án: ' + escapeHtml(q.answer || '') + (Array.isArray(q.ipa) ? (' · IPA: ' + escapeHtml(q.ipa.join(' | '))) : '') + '</div>' +
-      (q.evidence_quote ? '<div style="font-size:11.5px;color:#b45309;font-weight:700;margin-top:2px;">🔍 Quote: "' + escapeHtml(q.evidence_quote) + '"</div>' : '') + '</div>';
+      (q.source_citation ? '<div style="font-size:11px;color:#92400e;font-weight:900;margin-top:2px;">🏛️ Đề chính thức: ' + escapeHtml(q.source_citation) + '</div>' : '') + (q.evidence_quote ? '<div style="font-size:11.5px;color:#b45309;font-weight:700;margin-top:2px;">🔍 Quote: "' + escapeHtml(q.evidence_quote) + '"</div>' : '') + '</div>';
   }).join('') || '<div class="neo-card" style="text-align:center;">Chưa có câu hỏi ở bộ lọc này.</div>';
 
   return '<div class="neo-card"><div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px;">' + tBtns + '</div>' +
+    '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px;">' + srcBtns + '</div>' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><div style="display:flex;gap:5px;">' + lvBtns + '</div>' +
     '<div style="display:flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm" style="background:#7c3aed;color:#fff;" data-act="aiOpenSuperPromptBatch">⚡ SUPER PROMPT HÀNG LOẠT</button>' +
     '<button class="btn btn-sm ' + (AdmTs10State.dirty ? 'btn-red' : 'btn-green') + '" data-act="admTs10DownloadJson">💾 TẢI FILE JSON ' + (AdmTs10State.dirty ? '(CÓ SỬA!)' : '') + '</button></div></div></div>' + editForm + listHtml;
@@ -178,6 +204,7 @@ async function handleAdminTs10Click(act, el) {
     return true;
   }
   if (act === 'admTs10FiltLv') { AdmTs10State.selLevel = parseInt(el.getAttribute('data-lv'), 10) || 0; renderCurrentScreen(); return true; }
+  if (act === 'admTs10FiltSrc') { AdmTs10State.selSource = String(el.getAttribute('data-val') || 'ALL'); renderCurrentScreen(); return true; }
   if (act === 'admTs10EditQ') { AdmTs10State.editIdx = parseInt(el.getAttribute('data-idx'), 10); renderCurrentScreen(); return true; }
   if (act === 'admTs10CancelEd') { AdmTs10State.editIdx = -1; renderCurrentScreen(); return true; }
   if (act === 'admTs10SaveQ') {
@@ -189,10 +216,11 @@ async function handleAdminTs10Click(act, el) {
     if (qEv || q.evidence_quote !== undefined) q.evidence_quote = qEv;
     q.explain_vi = String((document.getElementById('admTs10EdExp') || {}).value || '');
     q.trap_note = String((document.getElementById('admTs10EdTrap') || {}).value || '');
+    q.source_citation = String((document.getElementById('admTs10EdCite') || {}).value || '').trim();
     AdmTs10State.dirty = true; AdmTs10State.editIdx = -1;
     q.ai_model = q.ai_model || 'GV sửa tay';
     try {
-      var rSq = await ApiClient.post({ mode: 'ts10Action', cmd: 'khSaveTs10Override', studentId: AppState.studentId || 'T11', entry: { id: q.id || '', q_hash: q.q_hash || '', topic: q.topic || '', prompt: q.prompt, answer: q.answer, explain_vi: q.explain_vi, trap_note: q.trap_note, evidence_quote: q.evidence_quote || '', ai_model: q.ai_model } }, 20000);
+      var rSq = await ApiClient.post({ mode: 'ts10Action', cmd: 'khSaveTs10Override', studentId: AppState.studentId || 'T11', entry: { id: q.id || '', q_hash: q.q_hash || '', topic: q.topic || '', prompt: q.prompt, answer: q.answer, explain_vi: q.explain_vi, trap_note: q.trap_note, evidence_quote: q.evidence_quote || '', source_citation: q.source_citation || '', ai_model: q.ai_model } }, 20000);
       if (rSq && rSq.status === 'ok') { if (rSq.liveOverrides && typeof setTs10LiveOverrides_ === 'function') setTs10LiveOverrides_(rSq.liveOverrides); q._fromDrive = true; AppUI.toast('✅ Đã lưu thẳng lên Drive Live! Học sinh mở bài sẽ nhận ngay.'); }
       else { AppUI.toast('✅ Đã lưu tạm (Drive chưa nối) — bấm [💾 TẢI FILE JSON] để xuất.'); }
     } catch (eSq) { AppUI.toast('✅ Đã lưu tạm — bấm [💾 TẢI FILE JSON] để xuất.'); }

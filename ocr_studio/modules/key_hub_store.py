@@ -22,8 +22,8 @@ DEFAULT_MODELS: list[dict[str, str]] = [
     {"id": "gemini-3.5-flash-lite", "label": "3.5-Lite", "tier": "500/ngày"},
     {"id": "gemini-3.1-flash-lite-preview", "label": "3.1-Lite", "tier": "500/ngày"},
     {"id": "gemini-3-flash-preview", "label": "3-Flash", "tier": "20/ngày"},
-    {"id": "gemini-2.5-flash-lite", "label": "2.5-Lite", "tier": "20/ngày"},
-    {"id": "gemma-4-31b-it", "label": "gemma-4-31b", "tier": "14.4K/ngày"},
+    {"id": "gemini-3.8-flash", "label": "3.8-Flash", "tier": "20/ngày"},
+    {"id": "gemini-4-hydrogen", "label": "4-Hydrogen", "tier": "20/ngày"},
 ]
 RETIRED_MODEL_REPLACEMENTS = {
     "gemini-2.0-flash": {"id": "gemini-3.5-flash-lite", "label": "3.5-Lite", "tier": "Tầng A"},
@@ -355,18 +355,22 @@ def get_public_vault_view(vault_path: Path = VAULT_FILE) -> dict[str, Any]:
 def get_active_pools(vault_path: Path = VAULT_FILE, legacy_keys_txt: Path = KEYS_FILE) -> dict[str, list[str]]:
     """Return separated active Gemini (AQ./AIza) and Groq (gsk_) key pools + model lists."""
     vault = load_vault(vault_path, legacy_keys_txt=legacy_keys_txt)
-    gemini_keys: list[str] = []
-    groq_keys: list[str] = []
+    def _health_rank(rec: dict[str, Any]) -> int:
+        pr = rec.get("probe") or {}
+        if not pr: return 2
+        sts = [str((v or {}).get("status") or "") for v in pr.values()]
+        if "OK" in sts: return 0
+        if all(s in ("INVALID", "LIMIT0") for s in sts): return 9
+        return 4
+    gem_recs, groq_recs = [], []
     for r in vault.get("keys", []):
-        if not r.get("enabled", True):
-            continue
-        k = str(r.get("key") or "").strip()
-        if not k:
-            continue
-        if (r.get("kind") or detect_key_kind(k)) == "GROQ":
-            groq_keys.append(k)
-        else:
-            gemini_keys.append(k)
+        if not r.get("enabled", True) or not str(r.get("key") or "").strip(): continue
+        (groq_recs if (r.get("kind") or detect_key_kind(str(r["key"]))) == "GROQ" else gem_recs).append(r)
+    def _rank_keys(recs: list[dict[str, Any]]) -> list[str]:
+        recs.sort(key=_health_rank)
+        good = [r for r in recs if _health_rank(r) < 8]
+        return [str(r["key"]).strip() for r in (good or recs)]
+    gemini_keys, groq_keys = _rank_keys(gem_recs), _rank_keys(groq_recs)
     models = [str(m["id"]).strip() for m in vault.get("models", []) if str(m.get("id") or "").strip()]
     groq_live_models = [str(x).strip() for x in (vault.get("groq_live_models") or []) if str(x).strip()]
     return {

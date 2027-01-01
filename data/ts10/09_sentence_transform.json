@@ -68,6 +68,118 @@
         "Bước 2: Đảo ngược thể phủ định 'don't know' sang khẳng định và lùi 1 thì => 'knew'.",
         "Bước 3: Ghép trọn vế còn lại 'how to fix this laptop' (không lặp lại 'It is a pity')."
       ]
+    },
+    {
+      "id": "OCR_TS09_L2_0021",
+      "topic": "09",
+      "level": 2,
+      "prompt": "The weather was bad, so we could not go to the stadium. → Because",
+      "options": [],
+      "answer": "Because the weather was bad, we could not go to the stadium.",
+      "explain_vi": "Dùng “Because” để nối nguyên nhân‑kết quả, giữ thứ tự câu gốc.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "accepted_answers": [
+        "Because the weather was bad, we could not go to the stadium."
+      ],
+      "q_hash": "8c0d06d1dc2846c0"
+    },
+    {
+      "id": "OCR_TS09_L2_0022",
+      "topic": "09",
+      "level": 2,
+      "prompt": "He will pass the entrance exam. His parents will give him a new cell phone. → If",
+      "options": [],
+      "answer": "If he passes the entrance exam, his parents will give him a new cell phone.",
+      "explain_vi": "Câu điều kiện loại 1: If + present simple, will + verb.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "accepted_answers": [
+        "If he passes the entrance exam, his parents will give him a new cell phone."
+      ],
+      "q_hash": "6c5850b37ffdc9e8"
+    },
+    {
+      "id": "OCR_TS09_L2_0023",
+      "topic": "09",
+      "level": 2,
+      "prompt": "It is six months since I last saw my younger sister. → I haven’t",
+      "options": [],
+      "answer": "I haven’t seen my younger sister for six months.",
+      "explain_vi": "Cấu trúc “have not … for …” diễn tả thời gian kéo dài.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "accepted_answers": [
+        "I haven’t seen my younger sister for six months."
+      ],
+      "q_hash": "7edf092d85d6ca18"
+    },
+    {
+      "id": "OCR_TS09_L2_0024",
+      "topic": "09",
+      "level": 2,
+      "prompt": "My brother invited all the students in my class to the wedding party. → All the students in my class",
+      "options": [],
+      "answer": "All the students in my class were invited by my brother to the wedding party.",
+      "explain_vi": "Chuyển sang câu bị động, giữ cụm “All the students in my class”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "accepted_answers": [
+        "All the students in my class were invited by my brother to the wedding party."
+      ],
+      "q_hash": "b7b2dbd4519dc5c6"
+    },
+    {
+      "id": "OCR_TS09_L1_0025",
+      "topic": "09",
+      "level": 1,
+      "prompt": "The teacher is presenting a report to the committee. He is my uncle. (Who) →",
+      "options": [],
+      "answer": "The teacher, who is my uncle, is presenting a report to the committee.",
+      "explain_vi": "Dùng mệnh đề quan hệ \"who is my uncle\" chèn vào sau danh từ \"the teacher\" để kết hợp hai câu.",
+      "formula": "S, who + clause, V",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "accepted_answers": [
+        "The teacher, who is my uncle, is presenting a report to the committee."
+      ],
+      "q_hash": "efbdc65555920286"
+    },
+    {
+      "id": "OCR_TS09_L1_0026",
+      "topic": "09",
+      "level": 1,
+      "prompt": "It rained very hard. Many people came to the stadium. (Although) →",
+      "options": [],
+      "answer": "Although it rained very hard, many people came to the stadium.",
+      "explain_vi": "Dùng liên từ \"although\" để đưa câu \"It rained very hard\" làm mệnh đề phụ, sau đó đặt câu còn lại làm mệnh đề chính.",
+      "formula": "Although + clause, main clause",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "accepted_answers": [
+        "Although it rained very hard, many people came to the stadium."
+      ],
+      "q_hash": "9166cf23a75844d3"
+    },
+    {
+      "id": "OCR_TS09_L1_0027",
+      "topic": "09",
+      "level": 1,
+      "prompt": "My brother invited all the students in my class to the wedding party. → All the students in my class Combine the two sentences with the given word in brackets. (1.0 points)",
+      "options": [],
+      "answer": "All the students in my class were invited by my brother to the wedding party.",
+      "explain_vi": "Dùng cấu trúc bị động để đưa cụm danh từ \"All the students in my class\" lên đầu câu, sau đó nối với phần còn lại bằng cách dùng \"were invited by\".",
+      "formula": "S + that‑clause / passive + to‑infinitive",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "accepted_answers": [
+        "All the students in my class were invited by my brother to the wedding party."
+      ],
+      "q_hash": "c0198d5fe61e37a4"
     }
   ]
 }

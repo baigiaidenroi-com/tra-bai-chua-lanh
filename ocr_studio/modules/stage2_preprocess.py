@@ -23,34 +23,34 @@ def _ensure_safe_dimensions(img: np.ndarray, max_edge: int = 2200, min_sign_edge
 
 
 def _estimate_skew_angle(gray: np.ndarray) -> float:
-    """Estimate document tilt angle in degrees using Hough line segments."""
-    edges = cv2.Canny(gray, 50, 150, apertureSize=3)
-    h, w = gray.shape[:2]
-    min_len = max(40, w // 12)
-    lines = cv2.HoughLinesP(edges, 1, np.pi / 180.0, threshold=70, minLineLength=min_len, maxLineGap=15)
-    angles: list[float] = []
-    if lines is not None:
-        for seg in lines[:250]:
-            x1, y1, x2, y2 = seg[0]
-            dx, dy = float(x2 - x1), float(y2 - y1)
-            if abs(dx) < 10:
-                continue
-            ang = float(np.degrees(np.arctan2(dy, dx)))
-            if -15.0 <= ang <= 15.0:
-                angles.append(ang)
-    if len(angles) >= 3:
-        return float(np.median(angles))
+    """Estimate document tilt angle safely across ALL OpenCV/NumPy versions (0 numpy.int32 unpack crash!)."""
+    try:
+        edges = cv2.Canny(gray, 50, 150, apertureSize=3)
+        h, w = gray.shape[:2]
+        min_len = max(40, w // 12)
+        lines = cv2.HoughLinesP(edges, 1, np.pi / 180.0, threshold=70, minLineLength=min_len, maxLineGap=15)
+        angles: list[float] = []
+        if lines is not None:
+            flat_lines = np.asarray(lines, dtype=np.float32).reshape(-1, 4)
+            for row in flat_lines[:250]:
+                dx, dy = float(row[2] - row[0]), float(row[3] - row[1])
+                if abs(dx) < 10.0:
+                    continue
+                ang = float(np.degrees(np.arctan2(dy, dx)))
+                if -15.0 <= ang <= 15.0:
+                    angles.append(ang)
+        if len(angles) >= 3:
+            return float(np.median(angles))
 
-    coords = np.column_stack(np.where(gray < 170))
-    if len(coords) > 250:
-        try:
+        coords = np.column_stack(np.where(gray < 170))
+        if len(coords) > 250:
             pts = coords[:, ::-1].astype(np.float32)
             ang = float(cv2.minAreaRect(pts)[-1])
             ang = -(90.0 + ang) if ang < -45.0 else -ang
             if -15.0 <= ang <= 15.0:
                 return ang
-        except Exception:
-            return 0.0
+    except Exception:
+        return 0.0
     return 0.0
 
 
@@ -95,6 +95,52 @@ def _to_uint8(arr: np.ndarray) -> np.ndarray:
         hi = 255.0 if float(arr.max() if arr.size else 1.0) <= 1.0 else 1.0
         return np.clip(arr * hi, 0, 255).astype(np.uint8)
     return np.clip(arr, 0, 255).astype(np.uint8)
+
+
+def _decode_to_bgr_white_bg(img_bytes: bytes) -> np.ndarray | None:
+    """Decode JPEG/PNG/WebP/16-bit/RGBA/EXIF into upright 8-bit BGR preserving ink colors on white bg."""
+    try:
+        import io
+        from PIL import Image, ImageOps
+        with Image.open(io.BytesIO(img_bytes)) as pil_im:
+            pil_im = ImageOps.exif_transpose(pil_im)
+            if pil_im.mode in ("RGBA", "LA") or (pil_im.mode == "P" and "transparency" in pil_im.info):
+                rgba = pil_im.convert("RGBA")
+                bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+                rgb = Image.alpha_composite(bg, rgba).convert("RGB")
+            else:
+                rgb = pil_im.convert("RGB")
+            return cv2.cvtColor(np.array(rgb, dtype=np.uint8), cv2.COLOR_RGB2BGR)
+    except Exception:
+        pass
+    arr = np.frombuffer(img_bytes, dtype=np.uint8)
+    raw = cv2.imdecode(arr, cv2.IMREAD_UNCHANGED)
+    if raw is None:
+        return None
+    raw = _to_uint8(raw)
+    if raw.ndim == 2:
+        return cv2.cvtColor(raw, cv2.COLOR_GRAY2BGR)
+    if raw.shape[2] == 4:
+        alpha = raw[:, :, 3:4].astype(np.float32) / 255.0
+        bgr = raw[:, :, :3].astype(np.float32) * alpha + 255.0 * (1.0 - alpha)
+        return np.clip(bgr, 0, 255).astype(np.uint8)
+    return raw[:, :, :3]
+
+
+def _enhance_luma_preserve_color(bgr: np.ndarray, profile: str) -> np.ndarray:
+    """Remove phone shadows & sharpen text strictly on CIE-LAB L channel while keeping ink colors vivid."""
+    if profile == "clean_digital":
+        return bgr
+    lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)
+    l_ch, a_ch, b_ch = cv2.split(lab)
+    strength = "soft" if profile == "soft_photocopy" else "heavy"
+    norm = _remove_phone_shadows(l_ch, strength=strength)
+    clahe = cv2.createCLAHE(clipLimit=(1.5 if strength == "soft" else 2.0), tileGridSize=(8, 8))
+    enh = clahe.apply(norm)
+    blur = cv2.GaussianBlur(enh, (0, 0), sigmaX=(0.9 if strength == "soft" else 1.0))
+    w_s = 1.28 if strength == "soft" else 1.38
+    l_sharp = cv2.addWeighted(enh, w_s, blur, 1.0 - w_s, 0)
+    return cv2.cvtColor(cv2.merge((l_sharp, a_ch, b_ch)), cv2.COLOR_LAB2BGR)
 
 
 def _decode_to_gray_white_bg(img_bytes: bytes) -> np.ndarray | None:
@@ -165,7 +211,7 @@ def _rotate_if_skewed(gray: np.ndarray, angle: float) -> np.ndarray:
             gray, mat, (w, h),
             flags=cv2.INTER_CUBIC,
             borderMode=cv2.BORDER_CONSTANT,
-            borderValue=255,
+            borderValue=(255, 255, 255) if gray.ndim == 3 else 255,
         )
     return gray
 
@@ -175,7 +221,8 @@ def _trim_dark_margins(gray: np.ndarray, pad: int = 16) -> np.ndarray:
     h, w = gray.shape[:2]
     if h < 120 or w < 120:
         return gray
-    _, thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    g2d = cv2.cvtColor(gray, cv2.COLOR_BGR2GRAY) if gray.ndim == 3 else gray
+    _, thresh = cv2.threshold(g2d, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
     opened = cv2.morphologyEx(thresh, cv2.MORPH_OPEN, kernel)
     ys, xs = np.where(opened > 0)
@@ -193,8 +240,21 @@ def clean_scan_image(
     max_edge: int = 2200,
     min_sign_edge: int = 420,
     trim_margins: bool = True,
+    keep_color: bool = False,
 ) -> bytes:
-    """Single-decode adaptive enhancer for camera photos & scans -> clean PNG bytes."""
+    """Single-decode adaptive enhancer for camera photos & scans -> clean PNG bytes (LAB-RGB when keep_color=True)."""
+    if keep_color:
+        bgr = _decode_to_bgr_white_bg(img_bytes)
+        if bgr is None:
+            return img_bytes
+        bgr = _ensure_safe_dimensions(bgr, max_edge=max_edge, min_sign_edge=min_sign_edge)
+        gray_q = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+        quality = _analyze_gray_quality(gray_q)
+        enhanced = _enhance_luma_preserve_color(bgr, quality["profile"])
+        processed = _rotate_if_skewed(enhanced, float(quality["skew_deg"]))
+        final_img = _trim_dark_margins(processed) if (trim_margins and quality["profile"] != "clean_digital") else processed
+        ok, encoded = cv2.imencode(".png", final_img, [cv2.IMWRITE_PNG_COMPRESSION, 3])
+        return encoded.tobytes() if ok else img_bytes
     gray = _decode_to_gray_white_bg(img_bytes)
     if gray is None:
         return img_bytes
@@ -258,11 +318,15 @@ def render_pdf_batch(
     page_numbers: list[int],
     dpi: int = 220,
     enhance: bool = True,
+    keep_color: bool = False,
 ) -> list[tuple[int, bytes]]:
     """Render 1-indexed PDF pages into clean PNG bytes with explicit RAM cleanup."""
     out: list[tuple[int, bytes]] = []
     try:
-        import fitz  # PyMuPDF
+        try:
+            import pymupdf as fitz
+        except ImportError:
+            import fitz
 
         zoom = dpi / 72.0
         mat = fitz.Matrix(zoom, zoom)

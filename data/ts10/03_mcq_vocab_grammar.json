@@ -88,6 +88,168 @@
         "N(người) + WHOM + S + V",
         "N(người/vật) + WHOSE + N + V"
       ]
+    },
+    {
+      "id": "OCR_TS03_L2_0005",
+      "topic": "03",
+      "level": 2,
+      "prompt": "Choose the word/ phrase (A, B, C, D) that best fits the space in each sentence. (2.5 points) Question 5. Lan and Hoa are pen pals. They ______ to each other twice a month.",
+      "options": [
+        "have written",
+        "wrote",
+        "are writing",
+        "write"
+      ],
+      "answer": "D",
+      "explain_vi": "Hành động lặp lại hàng tháng dùng thì hiện tại đơn → write.",
+      "formula": "Simple present for habitual actions.",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "q_hash": "dccb9662a03f4644"
+    },
+    {
+      "id": "OCR_TS03_L2_0006",
+      "topic": "03",
+      "level": 2,
+      "prompt": "Question 6. My father asked us ______ too much time playing computer games.",
+      "options": [
+        "spending",
+        "spend",
+        "not to spend",
+        "to not spend"
+      ],
+      "answer": "C",
+      "explain_vi": "Cấu trúc đúng là “asked us not to spend”.",
+      "formula": "Verb + ask + object + to + base form (or not to + base).",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "q_hash": "977441fbf5a2ba53"
+    },
+    {
+      "id": "OCR_TS03_L2_0007",
+      "topic": "03",
+      "level": 2,
+      "prompt": "Question 7. Your father doesn’t work in that bank, ______ he?",
+      "options": [
+        "is",
+        "isn’t",
+        "does",
+        "doesn’t"
+      ],
+      "answer": "C",
+      "explain_vi": "Câu phủ định “doesn’t work” → thẻ hỏi “does he?”.",
+      "formula": "Negative statement + positive tag → auxiliary verb of the statement.",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "q_hash": "5f61d802ecb41da2"
+    },
+    {
+      "id": "OCR_TS03_L1_0008",
+      "topic": "03",
+      "level": 1,
+      "prompt": "Shop assistant: \"Do you need anything else?\"\nCustomer: “______”",
+      "options": [
+        "With pleasure",
+        "You’re welcome",
+        "Good job!",
+        "That’s all. Thanks"
+      ],
+      "answer": "D",
+      "explain_vi": "Khách hàng trả lời rằng đã mua đủ, nên dùng câu \"That's all. Thanks\".",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "q_hash": "fb937bd53e91e0cd"
+    },
+    {
+      "id": "OCR_TS03_L1_0009",
+      "topic": "03",
+      "level": 1,
+      "prompt": "Minh: \"What about going camping in Ho Tram beach?\"\nTuan: “______”",
+      "options": [
+        "Not yet",
+        "No, thanks",
+        "Yes, please",
+        "That’s a good idea."
+      ],
+      "answer": "D",
+      "explain_vi": "Câu trả lời đồng ý và khen ý tưởng, nên dùng \"That's a good idea.\"",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "q_hash": "df82a20f50beb8a9"
+    },
+    {
+      "id": "OCR_TS03_L1_0017",
+      "topic": "03",
+      "level": 1,
+      "prompt": "<u>Would</u> you like <u>going</u> <u>shopping</u> with my sister and <u>me</u> tonight?",
+      "options": [
+        "Would",
+        "going",
+        "shopping",
+        "me"
+      ],
+      "answer": "B",
+      "explain_vi": "Sau “Would you like” phải dùng động từ nguyên mẫu có “to”: “Would you like **to go** shopping…”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "q_hash": "2bb158cd4b5c62e0"
+    },
+    {
+      "id": "OCR_TS03_L1_0018",
+      "topic": "03",
+      "level": 1,
+      "prompt": "<u>Whenever</u> my son has some troubles <u>solving</u> the problems, I am willing <u>to give</u> <u>them</u> a hand.",
+      "options": [
+        "Whenever",
+        "solving",
+        "to give",
+        "them"
+      ],
+      "answer": "B",
+      "explain_vi": "Sau “has some troubles” cần “**in solving**” hoặc “**with solving**”, không dùng “solving” một mình.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "q_hash": "848784293875b061"
+    },
+    {
+      "id": "OCR_TS03_L1_0019",
+      "topic": "03",
+      "level": 1,
+      "prompt": "Gertrude Stein, a <u>well- known</u> American <u>novelist</u>, <u>was born</u> in 1874 and <u>has died</u> in 1946.",
+      "options": [
+        "well- known",
+        "novelist",
+        "was born",
+        "has died"
+      ],
+      "answer": "D",
+      "explain_vi": "Với thời điểm đã qua, dùng “died” (simple past) chứ không phải “has died”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "q_hash": "daff1a6b14d43e5b"
+    },
+    {
+      "id": "OCR_TS03_L1_0020",
+      "topic": "03",
+      "level": 1,
+      "prompt": "The children <u>laughed</u> <u>happy</u> while they <u>were playing</u> with <u>their</u> toys.",
+      "options": [
+        "laughed",
+        "happy",
+        "were playing",
+        "their"
+      ],
+      "answer": "B",
+      "explain_vi": "Sau “laughed” cần trạng từ “happily”, không phải tính từ “happy”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "q_hash": "f188e88734db1827"
     }
   ]
 }

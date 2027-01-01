@@ -20,10 +20,10 @@ GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
 
 GROQ_TEXT_MODELS = [
     "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
-    "qwen/qwen3-32b",
     "openai/gpt-oss-120b",
+    "qwen/qwen3-32b",
     "meta-llama/llama-4-scout-17b-16e-instruct",
+    "llama-3.1-8b-instant",
 ]
 GROQ_VISION_MODELS = [
     "meta-llama/llama-4-scout-17b-16e-instruct",
@@ -269,7 +269,7 @@ def call_groq_pool(
     last_res: dict[str, Any] = {"ok": False, "status": "ERR", "error": "No attempts executed"}
     for _ in range(budget):
         key, model, wait_sec = rotator.acquire()
-        if not key or not model or wait_sec > 15.0:
+        if not key or not model or wait_sec > 25.0:
             break
         if wait_sec > 0:
             time.sleep(min(wait_sec, 6.0))
@@ -281,6 +281,7 @@ def call_groq_pool(
             image_mime=image_mime,
             system_instruction=system_instruction,
             temperature=0.05,
+            max_tokens=4096,
             endpoint_url=endpoint_url,
         )
         record_key_usage(key, "GROQ", res["status"], res["code"], "GROQ", res["error"])

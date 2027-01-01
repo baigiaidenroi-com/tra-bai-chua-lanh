@@ -216,3 +216,122 @@ def sync_backend_to_gs_can_edit(root: Path) -> int:
             except Exception:
                 pass
     return synced
+
+
+_VER_ZIP_RX = re.compile(r"v(\d+)\.(\d+)(?:\.(\d+))?", re.IGNORECASE)
+
+
+def _zip_version_key(zp: Path) -> tuple[int, int, int, float]:
+    m = _VER_ZIP_RX.search(zp.name)
+    ver = (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)) if m else (0, 0, 0)
+    try:
+        mt = float(zp.stat().st_mtime)
+    except Exception:
+        mt = 0.0
+    return (ver[0], ver[1], ver[2], mt)
+
+
+def pick_latest_release_zips(zips: list[Path], archive_dir: Path) -> tuple[list[Path], list[str]]:
+    """When multiple S16_FULL_CODE_v*.zip sit in _00_DROP_ZIP_HERE, keep ONLY the newest version & archive older ones."""
+    if len(zips) <= 1:
+        return list(zips), []
+    full_zips = [z for z in zips if "S16_FULL_CODE" in z.name.upper()]
+    other_zips = [z for z in zips if z not in full_zips]
+    if len(full_zips) <= 1:
+        return list(zips), []
+    full_zips.sort(key=_zip_version_key)
+    newest = full_zips[-1]
+    older = full_zips[:-1]
+    archived: list[str] = []
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    for oz in older:
+        try:
+            dest = archive_dir / f"superseded_{oz.name}"
+            if dest.exists():
+                dest.unlink()
+            shutil.move(str(oz), str(dest))
+            archived.append(oz.name)
+        except Exception:
+            pass
+    return [newest] + other_zips, archived
+
+
+def purge_stale_version_artifacts(root: Path) -> list[str]:
+    """Wipe stale outputs, old OCR checkpoints, old error logs & temp caches from previous versions.
+    STRICTLY PROTECTS: keys_vault.json, keys.txt, benchmark_input/, assets/, .venv/, .pov_engine/, config, BACKUPS/, data/ts10/."""
+    purged: list[str] = []
+
+    def _clear_dir_contents(d: Path, keep_names: set[str] | None = None, keep_prefix: str = "") -> None:
+        if not d.is_dir():
+            return
+        keep_n = keep_names or set()
+        for child in list(d.iterdir()):
+            if child.name in keep_n or (keep_prefix and child.name.startswith(keep_prefix)):
+                continue
+            try:
+                if child.is_dir():
+                    shutil.rmtree(child, ignore_errors=True)
+                    purged.append(child.relative_to(root).as_posix() + "/")
+                else:
+                    child.unlink()
+                    purged.append(child.relative_to(root).as_posix())
+            except Exception:
+                pass
+
+    # 1. Wipe stale OCR outputs & checkpoints from old versions (recreate clean empty output/)
+    ocr_out = root / "ocr_studio" / "output"
+    _clear_dir_contents(ocr_out)
+    ocr_out.mkdir(parents=True, exist_ok=True)
+
+    # 2. Wipe synthetic benchmark cache
+    bench_auto = root / "ocr_studio" / "benchmark_samples_auto"
+    if bench_auto.is_dir():
+        shutil.rmtree(bench_auto, ignore_errors=True)
+        purged.append("ocr_studio/benchmark_samples_auto/")
+
+    # 3. Clean stale OCR bridge artifacts (keep _* guides & user's manually dropped non-auto files in 01_CHO_XU_LY)
+    raw_in = root / "RAW_OCR_TS10" / "01_CHO_XU_LY"
+    if raw_in.is_dir():
+        for f in list(raw_in.glob("ocr_ready_*.json")):
+            try:
+                f.unlink(); purged.append(f.relative_to(root).as_posix())
+            except Exception:
+                pass
+    _clear_dir_contents(root / "RAW_OCR_TS10" / "02_DA_NHAP_APP", keep_prefix="_")
+    _clear_dir_contents(root / "RAW_OCR_TS10" / "03_LOI_CAN_XEM", keep_prefix="_")
+
+    # 4. Clean stale OCR logs/error pointers from previous versions (preserve LATEST_DEPLOY_LOG.txt)
+    _clear_dir_contents(root / "_LOGS_HE_THONG", keep_names={"LATEST_DEPLOY_LOG.txt"})
+
+    # 5. Clean stale POV pass cache & prune old test report folders (keep newest 1)
+    pov_cache = root / ".s16_pov_pass_cache.json"
+    if pov_cache.is_file():
+        try:
+            pov_cache.unlink(); purged.append(".s16_pov_pass_cache.json")
+        except Exception:
+            pass
+    pov_root = root / "_BAO_CAO_ROBOT_POV"
+    if pov_root.is_dir():
+        run_dirs = sorted(
+            [p for p in pov_root.iterdir() if p.is_dir() and (p.name.startswith("AUTO_SILENT_") or p.name.startswith("POV_"))],
+            key=lambda x: x.stat().st_mtime,
+            reverse=True,
+        )
+        for old_d in run_dirs[1:]:
+            shutil.rmtree(old_d, ignore_errors=True)
+            purged.append(old_d.relative_to(root).as_posix() + "/")
+
+    # 6. Remove stray S16_FULL_CODE_v*.zip in project root & legacy empty DROP_ZIP_HERE
+    for stray_z in list(root.glob("S16_FULL_CODE_v*.zip")):
+        try:
+            stray_z.unlink(); purged.append(stray_z.name)
+        except Exception:
+            pass
+    leg_drop = root / "DROP_ZIP_HERE"
+    if leg_drop.is_dir() and not any(leg_drop.iterdir()):
+        try:
+            leg_drop.rmdir(); purged.append("DROP_ZIP_HERE/")
+        except Exception:
+            pass
+
+    return purged

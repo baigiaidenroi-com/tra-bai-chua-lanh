@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Central configuration for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.38)."""
+"""Central configuration for S16 Hybrid 5-Stage OCR -> ExamBank Studio (v3.44)."""
 from __future__ import annotations
 from pathlib import Path
 import shutil
 
-OCR_STUDIO_VERSION = "v3.38"
+OCR_STUDIO_VERSION = "v3.44"
 BASE_DIR = Path(__file__).resolve().parent
 S16_ROOT = BASE_DIR.parent
 INPUT_DIR = BASE_DIR / "benchmark_input"
@@ -41,8 +41,8 @@ GEMINI_MODELS = [
     "gemini-2.0-flash",
 ]
 
-SUPPORTED_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
-SUPPORTED_DOC_EXTS = {".docx", ".pdf"} | SUPPORTED_IMAGE_EXTS
+SUPPORTED_IMAGE_EXTS = {".jpg", ".jpeg", ".jfif", ".png", ".webp", ".bmp", ".tif", ".tiff"}
+SUPPORTED_DOC_EXTS = {".docx", ".pdf", ".txt", ".md", ".json", ".zip"} | SUPPORTED_IMAGE_EXTS
 
 EXAM_TOPICS = [
     "Phonetics_Pronunciation",

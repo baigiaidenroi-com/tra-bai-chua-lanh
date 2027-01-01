@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10E_Cloud_AI_Dispatcher.gs | S16 v3.38 — CLOUD AI RERUN & DRIVE LIVE
+// FILE: 10E_Cloud_AI_Dispatcher.gs | S16 v3.44 — CLOUD AI RERUN & DRIVE LIVE
 // MO TA: 1. Luu tru ban nang cap cau hoi TS10 LIVE tren Google Drive
 //           (04_DRIVE_JSON_VAULT/TS10_LIVE_OVERRIDES.json) + CacheService RAM:
 //           -> Hoc sinh LUON nhan ban moi nhat tu Drive (0 lo ten model AI!).
@@ -70,6 +70,7 @@ var CloudAiDispatcherS16 = (function () {
       ['prompt', 'answer', 'explain_vi', 'formula', 'trap_note', 'evidence_quote'].forEach(function (f) {
         if (r[f] !== undefined && r[f] !== null && String(r[f]).trim() !== '') clean[f] = String(r[f]);
       });
+      if (r.source_citation !== undefined && r.source_citation !== null) clean.source_citation = String(r.source_citation).trim();
       if (Array.isArray(r.ipa) && r.ipa.length === 4) clean.ipa = r.ipa;
       if (Array.isArray(r.accepted_answers) && r.accepted_answers.length) clean.accepted_answers = r.accepted_answers;
       if (r.id) clean.id = String(r.id);
@@ -122,7 +123,7 @@ var CloudAiDispatcherS16 = (function () {
           flagged: false,
           history: hist.slice(0, 3)
         });
-        ['prompt', 'answer', 'explain_vi', 'formula', 'trap_note', 'evidence_quote'].forEach(function (f) {
+        ['prompt', 'answer', 'explain_vi', 'formula', 'trap_note', 'evidence_quote', 'source_citation'].forEach(function (f) {
           if (en[f] !== undefined && en[f] !== null) rec[f] = String(en[f]).trim().slice(0, 2500);
         });
         if (Array.isArray(en.ipa) && en.ipa.length === 4) rec.ipa = en.ipa.map(function (x) { return String(x || '').trim().slice(0, 64); });

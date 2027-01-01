@@ -58,6 +58,66 @@
       "explain_vi": "Cấu trúc bắt buộc: avoid + V-ing (tránh làm việc gì) => repeating.",
       "trap_note": "Nhớ bộ động từ luôn đi với V-ing: avoid, suggest, mind, deny, practice, keep.",
       "q_hash": "e3b8f09dee5e3060"
+    },
+    {
+      "id": "OCR_TS06_L1_0010",
+      "topic": "06",
+      "level": 1,
+      "prompt": "A supermarket is different (17) _______ other types of stores in several ways.",
+      "options": [
+        "from",
+        "at",
+        "of",
+        "on"
+      ],
+      "answer": "A",
+      "explain_vi": "Cụm “different from” là cách diễn đạt chuẩn, nên chọn “from”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "passage": "Today, supermarkets are found in every large city in the world. The first supermarket was opened only fifty years ago. It was opened in New York by a man named Michael Cullen. A supermarket is different (17) _______ other types of stores in several ways. In supermarkets, goods are placed on open shelves. The (18) _______ choose what they want and take them to the checkout counter. This means that fewer shop assistants are needed than in others stores. The way products are displayed is another difference between supermarkets and many other types of stores. For example, in supermarkets, there is usually a display of small inexpensive items just in front of the checkout counter such as candies, chocolates, magazines and cheap foods. Most people (19) _______ go to supermarket buy goods from a shopping list. They know (20) _______ what they need to buy. They do the shopping according to a plan.",
+      "evidence_quote": "A supermarket is different (17) _______ other types of stores in several ways.",
+      "q_hash": "c28ad85995a0705b"
+    },
+    {
+      "id": "OCR_TS06_L1_0011",
+      "topic": "06",
+      "level": 1,
+      "prompt": "The (18) _______ choose what they want and take them to the checkout counter.",
+      "options": [
+        "customers",
+        "managers",
+        "assistants",
+        "sellers"
+      ],
+      "answer": "A",
+      "explain_vi": "Người mua hàng (customers) là người tự chọn và mang hàng tới quầy thanh toán.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "passage": "Today, supermarkets are found in every large city in the world. The first supermarket was opened only fifty years ago. It was opened in New York by a man named Michael Cullen. A supermarket is different (17) _______ other types of stores in several ways. In supermarkets, goods are placed on open shelves. The (18) _______ choose what they want and take them to the checkout counter. This means that fewer shop assistants are needed than in others stores. The way products are displayed is another difference between supermarkets and many other types of stores. For example, in supermarkets, there is usually a display of small inexpensive items just in front of the checkout counter such as candies, chocolates, magazines and cheap foods. Most people (19) _______ go to supermarket buy goods from a shopping list. They know (20) _______ what they need to buy. They do the shopping according to a plan.",
+      "evidence_quote": "The (18) _______ choose what they want and take them to the checkout counter.",
+      "q_hash": "5e6942e726f9580a"
+    },
+    {
+      "id": "OCR_TS06_L1_0012",
+      "topic": "06",
+      "level": 1,
+      "prompt": "Most people (19) _______ go to supermarket buy goods from a shopping list.",
+      "options": [
+        "whom",
+        "who",
+        "which",
+        "whose"
+      ],
+      "answer": "B",
+      "explain_vi": "Chủ ngữ “people” đi với đại từ quan hệ “who”.",
+      "formula": "",
+      "source_file": "ocr_ready_20270101_103346.json",
+      "ai_model": "ocr_local",
+      "passage": "Today, supermarkets are found in every large city in the world. The first supermarket was opened only fifty years ago. It was opened in New York by a man named Michael Cullen. A supermarket is different (17) _______ other types of stores in several ways. In supermarkets, goods are placed on open shelves. The (18) _______ choose what they want and take them to the checkout counter. This means that fewer shop assistants are needed than in others stores. The way products are displayed is another difference between supermarkets and many other types of stores. For example, in supermarkets, there is usually a display of small inexpensive items just in front of the checkout counter such as candies, chocolates, magazines and cheap foods. Most people (19) _______ go to supermarket buy goods from a shopping list. They know (20) _______ what they need to buy. They do the shopping according to a plan.",
+      "evidence_quote": "Most people (19) _______ go to supermarket buy goods from a shopping list.",
+      "q_hash": "d230510fbb6cc99b"
     }
   ]
 }

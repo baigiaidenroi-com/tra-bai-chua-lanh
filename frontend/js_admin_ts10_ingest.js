@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_ingest.js | S16 v3.38 — ADMIN TAB 7.4: XUONG OCR & DRIVE
+// FILE: js_admin_ts10_ingest.js | S16 v3.44 — ADMIN TAB 7.4: XUONG OCR & DRIVE
 // MO TA: Giam sat tien do nap de Zero-DOM-Text (Stepper 4 Tram + Progress 2 Tang
 //        + Nut [Mo Drive] da khoa URL + Doi chieu Manifest Drive/Local vs Vercel).
 // =========================================================================
@@ -123,7 +123,14 @@ function renderAdmTs10IngestHtml_() {
         '<span class="pill" style="background:#dcfce7;color:#14532d;">✅ Kiểm toán 5 Cổng: ' + (aud.passed || 0) + '/' + ((aud.passed || 0) + (aud.failed || 0)) + ' (' + (aud.passRatePct || 0) + '%)</span>' +
         '<span class="pill" style="background:#dbeafe;color:#1e3a8a;">🎯 Sẵn sàng nạp TS10: ' + (activeJob.ts10Ready || 0) + '</span>' +
         '<span class="pill" style="background:#fef3c7;color:#92400e;">📝 Đường Ray 2 cần bổ sung: ' + (activeJob.ts10Review || 0) + '</span>' +
-      '</div></div>';
+        (activeJob.citationStats ? ('<span class="pill" style="background:#fef3c7;color:#92400e;border:1px solid #d97706;">🏛️ Đề Sở GD: ' + (activeJob.citationStats.officialCited || 0) + ' · Bài tập thường: ' + (activeJob.citationStats.unofficialBlank || 0) + '</span>') : '') +
+        (activeJob.citationStats && (activeJob.citationStats.listeningFlagged || 0) > 0 ? ('<span class="pill" style="background:#f1f5f9;color:#475569;">🔇 Đã lọc Nghe: ' + activeJob.citationStats.listeningFlagged + '</span>') : '') +
+        (activeJob.qualityStats ? ('<span class="pill" style="background:#ede9fe;color:#5b21b6;">🧪 Tự chuẩn hóa AI/Từ điển: ' + ((activeJob.qualityStats.edFixed || 0) + (activeJob.qualityStats.stressFixed || 0) + (activeJob.qualityStats.vowelFixed || 0) + (activeJob.qualityStats.crosscheckFixed || 0)) + ' câu</span>') : '') +
+        (activeJob.splitDocx && ((activeJob.splitDocx.byTopic || 0) + (activeJob.splitDocx.bySource || 0) > 0) ? ('<span class="pill" style="background:#e0f2fe;color:#0369a1;">📂 Tách Word: ' + (activeJob.splitDocx.byTopic || 0) + ' CĐ · ' + (activeJob.splitDocx.bySource || 0) + ' nguồn</span>') : '') +
+      '</div>' +
+      ((activeJob.failedCount || 0) > 0 || activeJob.errorSummary
+        ? ('<div style="margin-top:8px;padding:7px 9px;background:#fef2f2;border:1.5px solid #dc2626;border-radius:8px;font-size:11.5px;font-weight:800;color:#991b1b;">⚠️ Hộp Đen PC (_LOGS_HE_THONG): ' + (activeJob.failedCount || 0) + ' tệp lỗi — ' + escapeHtml(activeJob.errorSummary || 'Xem chi tiết trong _LOGS_HE_THONG/LATEST_OCR_ERROR.txt trên máy tính.') + '</div>') : '') +
+      '</div>';
   } else {
     monitorCard = '<div class="neo-card" style="background:#fefce8;border-color:#d97706;">' +
       '<b>Chưa có lịch sử mẻ chạy từ máy tính gửi lên Drive.</b>' +

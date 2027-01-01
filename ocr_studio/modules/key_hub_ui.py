@@ -72,7 +72,7 @@ KEY_HUB_HTML = r"""<!DOCTYPE html>
     <div class="row">
       <button class="btn btn-pur" id="btnProbe" onclick="runProbe()">⚡ Soi Thật LIVE (<span id="hdrCnt">0</span> Key)</button>
       <button class="btn btn-blue" id="btnSyncModel" onclick="runSyncModels()">🔄 Đồng Bộ Model</button>
-      <button class="btn btn-green" id="btnTestRot" onclick="runTestRotation()">🧪 Test Xoay Vòng AI</button>
+      <button class="btn btn-green" id="btnTestRot" title="Thử gọi 1 lệnh thật — dừng ngay ở key đầu tiên sống để tiết kiệm quota. Muốn soi hết 17 key bấm ⚡ Soi Thật LIVE." onclick="runTestRotation()">🧪 Thử 1 Lệnh (Dừng Ở Key #1 Sống)</button>
       <button class="btn btn-org" id="btnClearCd" onclick="runClearCooldown()">🧹 Xả Cooldown</button>
     </div>
   </div>
@@ -139,6 +139,7 @@ KEY_HUB_HTML = r"""<!DOCTYPE html>
       <div class="row">
         <button class="btn" onclick="openFolder('input')">📂 Mở benchmark_input</button>
         <button class="btn" onclick="openFolder('output')">📂 Mở output</button>
+        <button class="btn btn-org" onclick="loadLatestLog()">📋 Xem Full Log Lỗi</button>
         <button class="btn" onclick="loadState()">🔄 Làm mới</button>
       </div>
     </div>
@@ -290,6 +291,7 @@ async function runTestRotation(){
     await loadState();
   }finally{b.disabled=false;}
 }
+async function loadLatestLog(){try{const r=await api('/api/logs/latest');const el=document.getElementById('ocrLog');el.textContent=r.text||'Chưa có log.';toast(r.has_error?'⚠️ Đang hiện FULL báo cáo lỗi OCR mới nhất!':'📋 Đang hiện nhật ký chạy OCR mới nhất.');}catch(e){toast('Lỗi đọc log: '+e.message);}}
 async function runClearCooldown(){
   const r=await api('/api/cooldown/clear','POST',{});
   toast('🧹 Đã xả cooldown cho '+r.cleared+' ô RPM/RPD!');await loadState();

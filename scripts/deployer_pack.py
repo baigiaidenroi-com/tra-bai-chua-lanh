@@ -33,7 +33,7 @@ LOG_FILE = ROOT / "DEPLOY_LOG.txt"
 PACK_EXCLUDE_DIRS = {
     ".git", "node_modules", ".pov_chrome_profile", ".pov_chrome_profile_t2",
     ".pov_engine", "_BAO_CAO_ROBOT_POV", "BACKUPS", "ARCHIVE_ZIPS",
-    "_00_DROP_ZIP_HERE", "DROP_ZIP_HERE", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
+    "_00_DROP_ZIP_HERE", "DROP_ZIP_HERE", "_LOGS_HE_THONG", "GUI_AI_CHAT_MOI", "__pycache__", ".vercel",
     ".s16_clasp_stage", "GS_CAN_EDIT", "dist", ".venv", "benchmark_samples_auto"
 }
 PACK_EXCLUDE_FILES = {
@@ -111,7 +111,7 @@ def copy_clipboard_windows(text, prompt_file):
 
 
 def read_version_info():
-    ver, bld = "v3.38", "BLD-S16"
+    ver, bld = "v3.44", "BLD-S16"
     vp = ROOT / "version.json"
     if vp.exists():
         try:

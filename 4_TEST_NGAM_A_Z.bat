@@ -6,7 +6,7 @@ title S16 V9.0 - AUTO TEST NGAM FULL A-Z - TU DONG MO FILE FULL LOI KHI XONG
 color 0A
 cd /d "%~dp0"
 echo ================================================================================
-echo   S16 V9.0 - CHE DO 2: AUTO TEST NGAM FULL A-Z - DONG HO TIEN DO & TU MO FILE LOI
+echo   S16 V9.0 - CHE DO 2: AUTO TEST NGAM FULL A-Z - DONG HO TIEN DO ^& TU MO FILE LOI
 echo   - Tang 0 (~25-45s): QA 10 Cong + Gate 10 + ALL Py Suites + OCR + ALL Node
 echo   - Tang 1 (~2-3 ph): Snapshot 6 Tab -> Full API -> Double-Check 6 Tab GSheet
 echo   - Tang 2 (~2-3 ph): Full 10 Nhom UI Headless G1..G10 -> Tu dong Hoan nguyen

@@ -4,7 +4,7 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 echo =============================================================
-echo   S16 v3.38 - XUONG OCR HYBRID 5 TANG ^& AI KEY HUB PRO
+echo   S16 v3.44 - XUONG OCR HYBRID 5 TANG ^& AI KEY HUB PRO
 echo =============================================================
 if not exist "RAW_OCR_TS10\01_CHO_XU_LY" mkdir "RAW_OCR_TS10\01_CHO_XU_LY"
 if not exist "RAW_OCR_TS10\02_DA_NHAP_APP" mkdir "RAW_OCR_TS10\02_DA_NHAP_APP"
@@ -87,13 +87,23 @@ if "%S16_OCR_OPT%"=="1" (
     python "ocr_studio\modules\stage7_s16_sync.py" --sync-only
 )
 echo.
-echo HOAN TAT 100 PERCENT! Kiem tra ocr_studio\output\, RAW_OCR_TS10\02_DA_NHAP_APP\ va Admin Tab 7.4.
+set "OCR_ERR_FILE="
+if exist "_LOGS_HE_THONG\LATEST_OCR_ERROR.txt" set /p OCR_ERR_FILE=<"_LOGS_HE_THONG\LATEST_OCR_ERROR.txt"
+if not "%OCR_ERR_FILE%"=="" if exist "%OCR_ERR_FILE%" (
+    echo.
+    echo [CANH BAO] Co tep bi loi trong me OCR - Dang TU DONG MO NOTEPAD CHUA FULL LOG LOI!
+    start "" notepad "%OCR_ERR_FILE%"
+)
+echo HOAN TAT! Log day du da tu dong luu tai _LOGS_HE_THONG\ (va ocr_studio\output\).
 echo Bam 2_CAP_NHAT_1_CLICK.bat de day kho TS10 moi len GitHub/Vercel.
 pause
 exit /b 0
 
 :ERR_STOP
 echo.
-echo CO LOI XAY RA! Vui long xem dong bao loi phia tren.
+echo CO LOI XAY RA! Dang kiem tra ^& tu dong mo file FULL LOG LOI trong _LOGS_HE_THONG\...
+set "OCR_ERR_FILE="
+if exist "_LOGS_HE_THONG\LATEST_OCR_ERROR.txt" set /p OCR_ERR_FILE=<"_LOGS_HE_THONG\LATEST_OCR_ERROR.txt"
+if not "%OCR_ERR_FILE%"=="" if exist "%OCR_ERR_FILE%" start "" notepad "%OCR_ERR_FILE%"
 pause
 exit /b 1

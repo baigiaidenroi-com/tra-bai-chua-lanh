@@ -150,7 +150,8 @@ function renderTs10PlayHtml_() {
     (Ts10State.showTrans && q.passage_vi ? ('<div class="neo-card" style="background:#f0fdf4;border-color:#16a34a;margin-top:8px;margin-bottom:0;font-size:12.5px;font-weight:700;color:#14532d;line-height:1.55;"><b>🇻🇳 DỊCH THAM KHẢO:</b><br>' + escapeHtml(q.passage_vi) + '</div>') : '') +
   '</div>') : '';
 
-  var signBox = q.sign_text ? ('<div class="ts10-sign-box">⚠️ ' + escapeHtml(q.sign_text) + '</div>') : '';
+  var citeBadge = (q.source_citation && String(q.source_citation).trim()) ? ('<div style="margin-bottom:6px;"><span class="pill" style="background:#fef3c7;color:#92400e;border:1.5px solid #d97706;font-size:11px;font-weight:900;">🏛️ Đề chính thức: ' + escapeHtml(String(q.source_citation).trim()) + (Array.isArray(q.also_in) && q.also_in.length ? (' · Cũng ra: ' + escapeHtml(q.also_in.join(', '))) : '') + '</span></div>') : '';
+  var signBox = citeBadge + (q.sign_text ? ('<div class="ts10-sign-box">⚠️ ' + escapeHtml(q.sign_text) + '</div>') : '');
   var promptHtml = '<div class="ts10-prompt-txt">' + escapeHtml(q.prompt).replace(/&lt;u&gt;/g, '<u style="color:#B91C1C;text-decoration-thickness:2.5px;">').replace(/&lt;\/u&gt;/g, '</u>').replace(/\n/g, '<br>') + '</div>';
 
   var ansArea = '';

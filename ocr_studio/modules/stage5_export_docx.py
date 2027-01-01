@@ -124,6 +124,10 @@ def export_exambank_to_docx(
             _apply_compact_style(p_q, space_before=2, space_after=1)
             r_no = p_q.add_run(f"Question {global_idx}. ")
             r_no.bold = True
+            cite = (q.source_citation if hasattr(q, "source_citation") else str(q.get("source_citation", ""))).strip()
+            if cite:
+                r_ct = p_q.add_run(f"[{_sanitize_xml_text(cite)}] ")
+                r_ct.italic = True
             _add_formatted_runs(p_q, stem)
 
             if isinstance(opts, dict) and opts:
@@ -176,3 +180,87 @@ def export_exambank_to_docx(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_path))
     return out_path
+
+
+_VI_SRC = "àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ"
+_VI_DST = "aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyyd"
+_TS10_SLUGS = {
+    "01": "01_Phat_Am", "02": "02_Trong_Am", "03": "03_Tu_Vung_Ngu_Phap",
+    "04": "04_Bien_Bao_Thong_Bao", "05": "05_Doc_Hieu", "06": "06_Doc_Dien_Tu",
+    "07": "07_Tu_Loai_WordForm", "08": "08_Tra_Tu_Dien", "09": "09_Viet_Lai_Cau",
+}
+
+
+def _safe_win_slug(raw: str, max_len: int = 56) -> str:
+    s = str(raw or "").strip()
+    out_chars = []
+    for ch in s:
+        low = ch.lower()
+        idx = _VI_SRC.find(low)
+        if idx >= 0:
+            rep = _VI_DST[idx]
+            out_chars.append(rep.upper() if ch.isupper() else rep)
+        else:
+            out_chars.append(ch)
+    s2 = re.sub(r"[^A-Za-z0-9]+", "_", "".join(out_chars)).strip("_")
+    return (s2[:max_len].strip("_")) or "De_On_Thi"
+
+
+def _source_group_label(q) -> str:
+    cite = (q.source_citation if hasattr(q, "source_citation") else str(q.get("source_citation", ""))).strip()
+    if cite:
+        # Strip per-question '· Câu 12' so all questions of the same official exam group into 1 file!
+        base = re.sub(r"\s*[·\-]\s*Câu\s*[0-9A-Za-z]+", "", cite, flags=re.IGNORECASE).strip(" ()")
+        return base
+    sf = (q.source_file if hasattr(q, "source_file") else str(q.get("source_file", ""))).strip()
+    return Path(sf).stem if sf else "Tong_Hop"
+
+
+def export_split_docx_bundles(
+    questions: Iterable,
+    output_dir: Path,
+    include_answer_key: bool = True,
+) -> dict[str, object]:
+    """Export print-ready compact .docx files split cleanly by TS10 Topic & by Exam Source (ideal for 100+ page books)."""
+    q_list = list(questions)
+    if not q_list:
+        return {"by_topic_count": 0, "by_source_count": 0, "topic_dir": "", "source_dir": ""}
+
+    topic_dir = output_dir / "theo_chuyen_de"
+    source_dir = output_dir / "theo_nguon_de"
+    topic_dir.mkdir(parents=True, exist_ok=True)
+    source_dir.mkdir(parents=True, exist_ok=True)
+
+    by_tid: dict[str, list] = {}
+    by_src: dict[str, list] = {}
+    for q in q_list:
+        tid = str(q.ts10_topic if hasattr(q, "ts10_topic") else q.get("ts10_topic", "03")).zfill(2)
+        by_tid.setdefault(tid, []).append(q)
+        by_src.setdefault(_source_group_label(q), []).append(q)
+
+    t_files: list[str] = []
+    for tid, items in sorted(by_tid.items()):
+        slug = _TS10_SLUGS.get(tid, f"CD_{tid}")
+        fp = topic_dir / f"{slug}.docx"
+        export_exambank_to_docx(items, fp, title=f"CHUYÊN ĐỀ TS10 {slug.replace('_', ' ').upper()} ({len(items)} CÂU)", include_answer_key=include_answer_key)
+        t_files.append(fp.name)
+
+    s_files: list[str] = []
+    seen_slugs: dict[str, int] = {}
+    for lbl, items in sorted(by_src.items()):
+        slug = _safe_win_slug(lbl)
+        cnt = seen_slugs.get(slug, 0) + 1
+        seen_slugs[slug] = cnt
+        fname = f"{slug}.docx" if cnt == 1 else f"{slug}_{cnt}.docx"
+        fp = source_dir / fname
+        export_exambank_to_docx(items, fp, title=f"ĐỀ ÔN THI: {lbl} ({len(items)} CÂU)", include_answer_key=include_answer_key)
+        s_files.append(fname)
+
+    return {
+        "by_topic_count": len(t_files),
+        "by_source_count": len(s_files),
+        "topic_dir": str(topic_dir),
+        "source_dir": str(source_dir),
+        "topic_files": t_files,
+        "source_files": s_files,
+    }

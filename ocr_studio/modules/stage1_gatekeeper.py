@@ -326,7 +326,10 @@ def _classify_pdf_fallback_pypdf(filepath: Path, min_chars: int = 80) -> list[di
 def classify_pdf_pages(filepath: Path, min_chars: int = 80) -> list[dict[str, Any]]:
     """Inspect every PDF page: clean digital text (XY-Cut 2-col aware) vs Vision OCR needed."""
     try:
-        import fitz  # PyMuPDF
+        try:
+            import pymupdf as fitz
+        except ImportError:
+            import fitz
     except ImportError:
         return _classify_pdf_fallback_pypdf(filepath, min_chars=min_chars)
 
@@ -339,13 +342,14 @@ def classify_pdf_pages(filepath: Path, min_chars: int = 80) -> list[dict[str, An
             char_count = len(raw_plain)
             broken_hits = len(BROKEN_FONT_RX.findall(raw_plain))
             broken_ratio = (broken_hits / max(1, char_count)) if char_count else 0.0
-            images = page.get_images(full=False)
-            img_ratio = _image_coverage_ratio(page)
-            blocks = [(b[0], b[1], b[2], b[3], b[4]) for b in page.get_text("blocks") if len(b) >= 5]
-            _, two_col = sort_two_column_blocks(blocks, float(page.rect.width or 1.0))
-            has_phonetic_cue = bool(PHONETIC_HINT_RX.search(raw_plain))
-
-            recovered_text, u_hits = _recover_pdf_underlines(page, two_column=two_col)
+            try:
+                images, img_ratio = page.get_images(full=False), _image_coverage_ratio(page)
+                blocks = [(b[0], b[1], b[2], b[3], b[4]) for b in page.get_text("blocks") if len(b) >= 5]
+                _, two_col = sort_two_column_blocks(blocks, float(page.rect.width or 1.0))
+                has_phonetic_cue = bool(PHONETIC_HINT_RX.search(raw_plain))
+                recovered_text, u_hits = _recover_pdf_underlines(page, two_column=two_col)
+            except Exception:
+                images, img_ratio, two_col, has_phonetic_cue, recovered_text, u_hits = [], 0.0, False, False, "", 0
             reasons: list[str] = []
             if char_count < min_chars:
                 reasons.append("low_text")

@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.38 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.44 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.38\""
+            "\"clientVersion\": \"v3.44\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.38'"
+            "clientVersion: 'v3.44'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.38'"
+            "CLIENT_VERSION: 'v3.44'"
           ]
         },
         {
@@ -1866,6 +1866,283 @@
           "file": "frontend/js_ai_diff_studio.js",
           "contains": [
             "await loadAdminTs10TopicFile_(AdmTs10State.selTopic)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-050",
+      "category": "SMART_INTAKE_LAB_COLOR_OFFICIAL_CITATION_V339",
+      "title": "Khoa Nhap Nguon Thong Minh da dinh dang (PDF/DOCX/PNG/JPEG/TXT/MD/JSON/ZIP), Khu bong CIE-LAB giu mau cho Gemini Vision, Loc viet tay/Listening/Occluded va Trich dan CHI cho De Chinh Thuc So GD (0 ghi gi cho bai tap thuong)",
+      "added_in": "v3.39",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage1_smart_intake.py",
+          "contains": [
+            "discover_and_classify_inputs",
+            "unpack_zip_safely",
+            "load_direct_json_questions"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_source_citation.py",
+          "contains": [
+            "parse_official_exam_header",
+            "UNOFFICIAL_DISQUALIFIER_RX",
+            "SECTION_RESET_RX",
+            "link_batch_citations_and_apply"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage2_preprocess.py",
+          "contains": [
+            "_enhance_luma_preserve_color",
+            "keep_color: bool = False"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage3_ocr_hybrid.py",
+          "contains": [
+            "[OCCLUDED]",
+            "BỎ QUA 100% chữ viết tay"
+          ]
+        },
+        {
+          "file": "frontend/js_ts10_student.js",
+          "contains": [
+            "q.source_citation",
+            "🏛️ Đề chính thức:"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10.js",
+          "contains": [
+            "admTs10EdCite",
+            "source_citation: q.source_citation || ''"
+          ]
+        },
+        {
+          "file": "backend/10E_Cloud_AI_Dispatcher.gs",
+          "contains": [
+            "source_citation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-051",
+      "category": "GD1_ZERO_CRASH_ROTATOR_FLIGHTLOG_ZERODROP_V340",
+      "title": "Khoa GD1 (11 ban va Red-Team): Diet numpy.int32 unpack, Co lap loi tung trang/me PDF, KeyRotator LIMIT0/QUOTA_429 + 403 chi cooldown model, Tach Exam Section chong xung dot (1,'1') tren DOCX 110 trang, Hop Den _LOGS_HE_THONG + Streaming Popen + Auto-Open Notepad, Zero-Drop + Kiem dinh -ed/-s/-es + Salt Checkpoint V340",
+      "added_in": "v3.40",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage2_preprocess.py",
+          "contains": [
+            "np.asarray(lines, dtype=np.float32).reshape(-1, 4)",
+            "import pymupdf as fitz"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage3_ocr_hybrid.py",
+          "contains": [
+            "st in (\"INVALID\", \"RPD\", \"LIMIT0\")",
+            "st in (\"RPM\", \"QUOTA_429\")",
+            "[OCR_ERROR]"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_source_citation.py",
+          "contains": [
+            "def split_markdown_by_exam_sections("
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/flight_logger.py",
+          "contains": [
+            "class OcrFlightLogger",
+            "_LOGS_HE_THONG",
+            "LATEST_OCR_ERROR.txt",
+            "read_latest_flight_log"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_quality_guard.py",
+          "contains": [
+            "chunk_has_question_candidates",
+            "chunk_markdown_by_questions",
+            "recover_dropped_questions",
+            "classify_s_es_sound",
+            "verify_and_fix_phonetics_deterministic"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_probe.py",
+          "contains": [
+            "\"thinkingBudget\": 0"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/key_hub_server.py",
+          "contains": [
+            "subprocess.Popen(",
+            "/api/logs/latest"
+          ]
+        },
+        {
+          "file": "ocr_studio/main.py",
+          "contains": [
+            "V340_QGUARD::",
+            "split_markdown_by_exam_sections",
+            "LỖI TỆP - BỎ QUA AN TOÀN"
+          ]
+        },
+        {
+          "file": "6_NAP_DE_OCR_TS10.bat",
+          "contains": [
+            "LATEST_OCR_ERROR.txt",
+            "start \"\" notepad \"%OCR_ERR_FILE%\""
+          ]
+        },
+        {
+          "file": "scripts/auto_deployer.py",
+          "contains": [
+            "LATEST_DEPLOY_LOG.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-052",
+      "category": "GD2_LEXICON_CROSSCHECK_SPLIT_DOCX_ETA_V341",
+      "title": "Khoa GD2: Tu dien Trong am & Phat am chuan TS10 (hurricane vs disaster/tornado/volcano, silent-h, ch, th, i), Kiem cheo AI 2 buoc cho Error/Reading/Stress/Rewrite (loc bo model 8B), Xuat tach DOCX theo_chuyen_de & theo_nguon_de + Hien % va ETA sach 100+ trang",
+      "added_in": "v3.41",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage4_phonetics_lexicon.py",
+          "contains": [
+            "STRESS_LEXICON",
+            "lookup_word_stress",
+            "classify_underlined_sound",
+            "verify_stress_and_phonetics_lexicon"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage4_academic_crosscheck.py",
+          "contains": [
+            "EXAMINER_CROSSCHECK_PROMPT",
+            "crosscheck_hard_questions",
+            "post_process_exam_bank",
+            "\"8b\" not in m.lower()"
+          ]
+        },
+        {
+          "file": "ocr_studio/modules/stage5_export_docx.py",
+          "contains": [
+            "export_split_docx_bundles",
+            "theo_chuyen_de",
+            "theo_nguon_de"
+          ]
+        },
+        {
+          "file": "ocr_studio/main.py",
+          "contains": [
+            "post_process_exam_bank(",
+            "export_split_docx_bundles(",
+            "ETA ~"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-053",
+      "category": "GD3_CLOSED_LOOP_DRIVE_WEB_ADMIN_E2E_V342",
+      "title": "Khoa GD3 Khep Kin PC -> Drive -> Web Admin: Dong bo citationStats/qualityStats/splitDocx/errorSummary len Tab 7.4 (10B + stage7), Bo loc Nguon De So GD & [OCCLUDED] tren Tab 7.2 (admTs10FiltSrc) & Kiem thu E2E da dinh dang trong G10/Auto-Test",
+      "added_in": "v3.42",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage7_s16_sync.py",
+          "contains": [
+            "citationStats",
+            "qualityStats",
+            "splitDocx",
+            "errorSummary"
+          ]
+        },
+        {
+          "file": "backend/10B_OCR_Ingest_Sync.gs",
+          "contains": [
+            "citationStats:",
+            "qualityStats:",
+            "splitDocx:",
+            "errorSummary:"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10_ingest.js",
+          "contains": [
+            "activeJob.citationStats",
+            "activeJob.qualityStats",
+            "Hộp Đen PC (_LOGS_HE_THONG)"
+          ]
+        },
+        {
+          "file": "frontend/js_admin_ts10.js",
+          "contains": [
+            "admTs10FiltSrc",
+            "⚠️ Cần duyệt / [OCCLUDED]",
+            "[OCCLUDED] Bị che chữ"
+          ]
+        },
+        {
+          "file": "pov_scenarios_full.cjs",
+          "contains": [
+            "[data-act=\"admTs10FiltSrc\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-054",
+      "category": "PY314_REGEX_BAT_ESCAPE_AND_CLEAN_SLATE_UPGRADE_V344",
+      "title": "Khoa tuong thich Python 3.14 (0 inline global flag (?m) giua regex), escape ^& toan bo echo .bat, va Tu Dong Quet Sach 100% tan du ver cu (output, checkpoints, logs, ZIP cu) khi update ver moi trong khi bao ve tuyet doi keys_vault/benchmark_input/assets/.venv/config/BACKUPS",
+      "added_in": "v3.44",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "ocr_studio/modules/stage4_quality_guard.py",
+          "contains": [
+            "re.IGNORECASE | re.MULTILINE"
+          ]
+        },
+        {
+          "file": "6_NAP_DE_OCR_TS10.bat",
+          "contains": [
+            "Dang kiem tra ^& tu dong mo"
+          ]
+        },
+        {
+          "file": "4_TEST_NGAM_A_Z.bat",
+          "contains": [
+            "DONG HO TIEN DO ^& TU MO FILE LOI"
+          ]
+        },
+        {
+          "file": "scripts/deployer_cleanroom.py",
+          "contains": [
+            "def pick_latest_release_zips(",
+            "def purge_stale_version_artifacts("
+          ]
+        },
+        {
+          "file": "scripts/auto_deployer.py",
+          "contains": [
+            "pick_latest_release_zips",
+            "purge_stale_version_artifacts",
+            "importlib.reload(cleanroom)"
           ]
         }
       ]

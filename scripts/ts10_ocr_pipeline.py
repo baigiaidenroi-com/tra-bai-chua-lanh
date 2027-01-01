@@ -188,6 +188,11 @@ def normalize_item(it, tid: str, seq_num: int, src_name: str):
         out["accepted_answers"] = [str(out["answer"]).strip()]
     out["q_hash"] = make_qhash(tid, out.get("prompt", ""), out.get("answer", ""), out.get("options"))
     out["source_file"] = src_name
+    sc = str(it.get("source_citation") or "").strip()
+    if sc: out["source_citation"] = sc
+    else: out.pop("source_citation", None)
+    also = [str(x).strip() for x in (it.get("also_in") or []) if str(x).strip()]
+    if also: out["also_in"] = also[:3]
     return out
 
 

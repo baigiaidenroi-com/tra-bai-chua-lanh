@@ -9,12 +9,12 @@ import re
 import time
 
 OCR_SYSTEM_PROMPT = (
-    "Bạn là chuyên gia OCR đề thi Tiếng Anh và sách ôn thi học thuật. "
-    "Chuyển toàn bộ nội dung ảnh sang Markdown sạch, giữ đúng thứ tự đọc 2 cột (đọc hết cột trái rồi sang cột phải), "
-    "giữ nguyên bảng biểu dưới dạng Markdown table. "
-    "QUY TẮC SỐNG CÒN: Mọi ký tự hoặc cụm từ có gạch chân (underline) trong câu Phát âm (Phonetics) "
-    "hoặc Tìm lỗi sai (Error Identification) BẮT BUỘC bọc bằng thẻ <u>...</u> (ví dụ: work<u>ed</u>, <u>ch</u>ildren). "
-    "Không bỏ sót câu hỏi nào, không tự bịa nội dung, không thêm lời bình luận."
+    "Bạn là chuyên gia OCR đề thi Tiếng Anh học thuật. Chuyển CHỈ CHỮ IN MÀU ĐEN của đề gốc sang Markdown sạch, "
+    "giữ đúng thứ tự 2 cột và giữ NGUYÊN VĂN khung tiêu đề đầu đề (Sở GD&ĐT, Đề chính thức, Năm học, Mã đề) và chân trang (Trang X/Y - Mã đề). "
+    "QUY TẮC SỐNG CÒN: (1) Bọc mọi ký tự/cụm gạch chân bằng thẻ <u>...</u> (vd: work<u>ed</u>, <u>h</u>onesty). "
+    "(2) BỎ QUA 100% chữ viết tay bút bi xanh/bút chì, mũi tên chú thích, chữ chú thích/gạch đè màu đỏ, watermark chéo mờ, khung chấm điểm, thanh công cụ web/Windows Photos. "
+    "(3) KHÔNG coi dấu khoanh tròn tay (A)/(B)/(C)/(D) là đáp án. "
+    "(4) BỎ QUA phần trang kế bên bị cắt dở ở mép ảnh; nếu câu bị mực/mép ảnh che mất chữ thì ghi [OCCLUDED], TUYỆT ĐỐI không tự bịa chữ."
 )
 
 PHONETIC_CUE_RX = re.compile(
@@ -225,19 +225,19 @@ def ocr_image_gemini(
             last_err = "Empty response from Gemini Vision OCR."
             continue
         last_err = f"{res['gateway']}/{model} [{res['badge']}]: {res['error'][:120]}"
-        st = res["status"]
-        if st == "INVALID":
+        st, http_c = res["status"], int(res.get("code") or 0)
+        if st == "INVALID" and (http_c == 401 or "api key not valid" in str(res.get("error") or "").lower()):
             rotator.mark_dead(key)
-        elif st == "RPD":
+        elif st in ("INVALID", "RPD", "LIMIT0"):
             rotator.mark_rate_limited(key, model, cooldown_sec=43200.0)
-        elif st == "RPM":
+        elif st in ("RPM", "QUOTA_429"):
             rotator.mark_rate_limited(key, model, cooldown_sec=65.0)
         elif st == "NOT_FOUND":
             rotator.mark_rate_limited(key, model, cooldown_sec=3600.0)
         elif st == "OVERLOAD":
             rotator.mark_rate_limited(key, model, cooldown_sec=20.0)
         else:
-            time.sleep(min(3.0, 0.7 * (attempt + 1)))
+            rotator.mark_rate_limited(key, model, cooldown_sec=15.0)
 
     raise RuntimeError(f"Gemini Vision OCR failed on page {page_no}: {last_err}")
 
@@ -252,8 +252,9 @@ def _sort_rapidocr_reading_order(result: list[Any]) -> str:
         box, txt = row[0], str(row[1]).strip()
         if not txt or not box:
             continue
-        xs = [pt[0] for pt in box]
-        ys = [pt[1] for pt in box]
+        pts = [[float(p[0]), float(p[1])] for p in box if hasattr(p, "__len__") and len(p) >= 2]
+        if not pts: continue
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         x0, x1, y0 = min(xs), max(xs), min(ys)
         max_x = max(max_x, x1)
         items.append((x0, x1, y0, txt))
@@ -355,7 +356,7 @@ def ocr_pages_hybrid(
         if pno in done:
             prev_eng = str(done[pno].get("engine", ""))
             prev_md = str(done[pno].get("markdown", ""))
-            if (not is_ocr_text_suspect(prev_md)) or ("+reocr" in prev_eng) or (offline_only and prev_eng.startswith("rapidocr")):
+            if prev_eng not in ("error", "empty") and "[OCR_ERROR]" not in prev_md and ((not is_ocr_text_suspect(prev_md)) or ("+reocr" in prev_eng) or (offline_only and prev_eng.startswith("rapidocr"))):
                 continue
         text = ""
         engine = ""

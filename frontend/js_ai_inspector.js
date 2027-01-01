@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_ai_inspector.js | S16 v3.38 — AI PROVENANCE & DRIVE LIVE MERGER
+// FILE: js_ai_inspector.js | S16 v3.44 — AI PROVENANCE & DRIVE LIVE MERGER
 // MO TA: 1. AN 100% tren moi tai khoan hoc sinh thuong (0 lo ten model AI!).
 //        2. CHI hien tren T1, T2 va Admin T11: hien ro model/tier tao noi dung,
 //           menu chon ALL MODEL xep Tier S+ -> D + GROQ, nut [AI CHAY LAI],
@@ -90,7 +90,7 @@ function snapshotTs10Origin_(q) {
   if (!q || typeof q !== 'object' || q._orig) return;
   q._orig = {
     prompt: q.prompt, answer: q.answer, explain_vi: q.explain_vi, formula: q.formula,
-    trap_note: q.trap_note, evidence_quote: q.evidence_quote,
+    trap_note: q.trap_note, evidence_quote: q.evidence_quote, source_citation: q.source_citation || '',
     ipa: Array.isArray(q.ipa) ? q.ipa.slice() : q.ipa,
     accepted_answers: Array.isArray(q.accepted_answers) ? q.accepted_answers.slice() : q.accepted_answers,
     ai_model: q.ai_model || ''
@@ -101,7 +101,7 @@ function restoreTs10Origin_(q) {
   if (!q || !q._orig) return;
   var o = q._orig;
   q.prompt = o.prompt; q.answer = o.answer; q.explain_vi = o.explain_vi; q.formula = o.formula;
-  q.trap_note = o.trap_note; q.evidence_quote = o.evidence_quote;
+  q.trap_note = o.trap_note; q.evidence_quote = o.evidence_quote; q.source_citation = o.source_citation || '';
   if (o.ipa !== undefined) q.ipa = Array.isArray(o.ipa) ? o.ipa.slice() : o.ipa;
   if (o.accepted_answers !== undefined) q.accepted_answers = Array.isArray(o.accepted_answers) ? o.accepted_answers.slice() : o.accepted_answers;
   q.ai_model = o.ai_model || '';
@@ -124,6 +124,7 @@ function applyTs10LiveOverrides_(items) {
     });
     if (Array.isArray(r.ipa) && r.ipa.length === 4) { q.ipa = r.ipa.slice(); hasContent = true; }
     if (Array.isArray(r.accepted_answers) && r.accepted_answers.length) { q.accepted_answers = r.accepted_answers.slice(); hasContent = true; }
+    if (r.source_citation !== undefined) { q.source_citation = String(r.source_citation || '').trim(); hasContent = true; }
     q._fromDrive = hasContent;
     if (insp) {
       if (r.ai_model) q.ai_model = r.ai_model;
