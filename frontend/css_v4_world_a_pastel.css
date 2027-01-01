@@ -145,3 +145,12 @@
   .ph4-spider-box { height: 390px; }
   .ph4-heat-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
 }
+
+/* Sticky 5-Lv Pet Evolution Inspector inside Sanctuary Modal (Zero scroll jump!) */
+.pet-insp-sticky {
+  position: sticky; top: -12px; z-index: 20; background: #fffdf7;
+  padding-top: 4px; padding-bottom: 6px; margin-bottom: 8px;
+  border-bottom: 2px solid #e5d4b3;
+}
+
+.pet-orb-frame img, .login-evo-orb img, .pet-stg-orb img { filter: none !important; }

@@ -16,7 +16,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.61', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.62', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -154,7 +154,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.61',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.62',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -183,7 +183,7 @@ var S16FlightLog = (function () {
     var item = { t: nowTs_(), k: isErr ? 'ERROR' : 'BEHAVIOR', c: cUp, s: scr, m: mSc, d: dSc };
     entries.push(item);
     if (entries.length > MAX_MEM) entries.shift();
-    if (isErr || entries.length % 5 === 0) persist_();
+    if (isErr || entries.length % 25 === 0) persist_();
     if (ERR_CATS[cUp]) { enqueueError_(cUp, mSc, dSc); syncTesterLogButton(); }
   }
 
@@ -198,7 +198,7 @@ var S16FlightLog = (function () {
       var diff = (document.documentElement.scrollWidth || 0) - (window.innerWidth || 0);
       if (diff > 8 && st.screen !== 'admin') {
         var culprit = '';
-        var nodes = document.querySelectorAll('#s16MainView *, #s16ModalOv.show *');
+        var nodes = document.querySelectorAll('#s16MainView > div, #s16ModalOv.show .modal-box');
         for (var i = 0; i < nodes.length && i < 240; i++) {
           var r = nodes[i].getBoundingClientRect ? nodes[i].getBoundingClientRect() : null;
           if (r && r.right > window.innerWidth + 8 && nodes[i].offsetWidth > 0) {

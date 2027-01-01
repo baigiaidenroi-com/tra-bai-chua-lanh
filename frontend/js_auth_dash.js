@@ -11,7 +11,8 @@ function renderCurrentScreen() {
     if (typeof closeVK === 'function') closeVK();
     AppUI.destroyActiveChart();
     document.body.classList.toggle('admin-wide', AppState.screen === 'admin');
-  document.body.classList.toggle('dash-wide', AppState.screen === 'dashboard' && !AppState.liteMode);
+  document.body.classList.toggle('wb-fullscreen', AppState.screen === 'dashboard' && AppState.worldMode === 'worldB');
+    document.body.classList.toggle('dash-wide', AppState.screen === 'dashboard' && AppState.worldMode !== 'worldB' && !AppState.liteMode);
     document.body.classList.toggle('login-mode', AppState.screen === 'login');
     document.body.classList.toggle('ts10-fullscreen', AppState.screen === 'ts10' && typeof Ts10State !== 'undefined' && (Ts10State.view === 'play' || Ts10State.view === 'result'));
     if (AppState.screen === 'login') renderLoginScreen(root);
@@ -24,7 +25,7 @@ function renderCurrentScreen() {
     else if (AppState.screen === 'ts10' && typeof renderTs10Screen === 'function') renderTs10Screen(root);
     else if (AppState.screen === 'admin' && typeof renderAdminSuiteScreen === 'function') renderAdminSuiteScreen(root);
     else renderDashboardScreen(root);
-    if (typeof S16FlightLog !== 'undefined') { S16FlightLog.syncTesterLogButton(); setTimeout(S16FlightLog.auditCurrentUiLayout, 180); }
+    if (typeof S16FlightLog !== 'undefined') { S16FlightLog.syncTesterLogButton(); if (AppState._lastAuditedScr !== AppState.screen) { AppState._lastAuditedScr = AppState.screen; setTimeout(S16FlightLog.auditCurrentUiLayout, 500); } }
   } catch (err) {
     if (typeof S16FlightLog !== 'undefined') { S16FlightLog.record('RENDER_ERR', 'Lỗi hiển thị màn hình ' + AppState.screen, err && (err.stack || err.message)); S16FlightLog.syncTesterLogButton(); }
     root.innerHTML = '<div class="neo-card" style="background:#FFF5F5;border-color:#DC2626;color:#991B1B;"><b>LỖI HIỂN THỊ MÀN HÌNH (' + escapeHtml(AppState.screen) + '):</b> ' + escapeHtml(err && err.message) + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-sm btn-blue" data-act="safeResetDash">🏠 VỀ SẢNH CHÍNH AN TOÀN</button><button class="btn btn-sm btn-yellow" data-act="reloadApp">🔄 TẢI LẠI TRANG</button></div></div>';

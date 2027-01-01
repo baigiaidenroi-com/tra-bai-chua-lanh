@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.61 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.62 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Chuyen tab 0ms khong lag, soi gom 3 cot/luot nhanh gap 3x,
 //        xep hang Model tu XIN NHAT (S+) -> DOM NHAT (D), co nut soi rieng
 //        cac key vang/loi trong 3 giay & dich loi Google/Groq chuan xac.
@@ -64,7 +64,7 @@ async function loadAdminKeyHub_(force) {
         }).catch(function () {});
       }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.61.');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.62.');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub: ' + String((e && e.message) || e);

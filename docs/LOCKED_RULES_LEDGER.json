@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.61 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.62 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.61\""
+            "\"clientVersion\": \"v3.62\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.61'"
+            "clientVersion: 'v3.62'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.61'"
+            "CLIENT_VERSION: 'v3.62'"
           ]
         },
         {
@@ -3060,6 +3060,51 @@
             "renderWbHallMarket_",
             "renderWbHallBalo_",
             "renderWbHallBoss_"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-071",
+      "category": "V4_WOW_FULLSCREEN_PALACE_DRAGON_POT_STICKY_5LV_POPUP_MARKET_30SLOT_ZERO_LAG_V362",
+      "title": "Khoa v3.62: Dem Hoang Cung full-screen 100vw (body.wb-fullscreen), Tu Bao Bon Rong Vang + hieu ung phong to hao quang chiu chiu + hieu ung anh dong GPU 60fps tren ca 4 sanh, thanh tien hoa 5 lv sticky 0ms (js_pet_sanctuary.js), Cho Den bam item bung popup full-screen chi tiet, Ngan 2 30-slot grid mo rong ruong & toi uu Zero-Lag toan he thong",
+      "added_in": "v3.62",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/css_v4_world_b_palace.css",
+          "contains": [
+            "body.wb-fullscreen",
+            "wbBgDrift",
+            "wbGlowBreath",
+            "wbHaloSpin",
+            "wbPotPulse",
+            "wb-tbb-dragon-img",
+            "wb-vault-30"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_world_b.js",
+          "contains": [
+            "boss_dragon_pot.webp",
+            "openWbMarketDetailModal_",
+            "wbMktOpenItem",
+            "wbPatchHallInPlace_",
+            "expandChestBag",
+            "openBossBuy"
+          ]
+        },
+        {
+          "file": "frontend/js_pet_sanctuary.js",
+          "contains": [
+            "s16PetInspWrap",
+            "pet-insp-sticky"
+          ]
+        },
+        {
+          "file": "frontend/js_auth_dash.js",
+          "contains": [
+            "wb-fullscreen"
           ]
         }
       ]

@@ -152,7 +152,7 @@ function renderPetSanctuaryModal_() {
         '<div class="pet-orb-frame' + (lv >= 5 ? ' is-max' : '') + '">' + s16ArtImg(petAvaCode_(p.id, lv || 1), 'pet-sanc-ic', p.name, p.icon) + '</div>' +
         '<span class="pet-sanc-nm">' + escapeHtml(p.name) + '</span></button>';
     }).join('') + '</div>';
-    content = insp + grid;
+    content = '<div id="s16PetInspWrap" class="pet-insp-sticky">' + insp + '</div>' + grid;
   }
   AppUI.openModal('🏛️ THÁNH ĐIỆN 24 LINH VỆ SĨ 3D', topBar + (typeof renderV4PetAfkBarHtml_ === 'function' ? renderV4PetAfkBarHtml_(st) : '') + tabs + content, '#7F1D1D', '#FEF08A', '<button class="btn btn-sm btn-yellow" data-act="closeModal">ĐÓNG THÁNH ĐIỆN</button>');
 }
@@ -198,12 +198,19 @@ async function handlePetSanctuaryClick(act, el) {
   if (act === 'openPetShowcase') { await openPetShowcaseModal_(el.getAttribute('data-sid')); return true; }
   if (act === 'petTab') { PetSanctuaryState.tab = el.getAttribute('data-tab') || 'roster'; renderPetSanctuaryModal_(); return true; }
   if (act === 'petSelect') {
-    var id = parseInt(el.getAttribute('data-id'), 10) || 1, st = getPetStateFE_();
+    var id = parseInt(el.getAttribute('data-id'), 10) || 1, st = getPetStateFE_(), gNow = (AppState.profile && AppState.profile.gold) || 0;
     PetSanctuaryState.tab = 'roster'; PetSanctuaryState.selId = id;
     PetSanctuaryState.previewLv = parseInt((st.owned || {})[String(id)], 10) || 1;
+    var wrap = document.getElementById('s16PetInspWrap');
+    if (wrap) { wrap.innerHTML = buildPetInspectorHtml_(st, gNow); document.querySelectorAll('.pet-sanc-cell').forEach(function (c) { c.classList.toggle('sel', parseInt(c.getAttribute('data-id'), 10) === id); }); return true; }
     renderPetSanctuaryModal_(); return true;
   }
-  if (act === 'petPrevLv') { PetSanctuaryState.previewLv = parseInt(el.getAttribute('data-lv'), 10) || 1; renderPetSanctuaryModal_(); return true; }
+  if (act === 'petPrevLv') {
+    PetSanctuaryState.previewLv = parseInt(el.getAttribute('data-lv'), 10) || 1;
+    var wrap2 = document.getElementById('s16PetInspWrap');
+    if (wrap2) { wrap2.innerHTML = buildPetInspectorHtml_(getPetStateFE_(), (AppState.profile && AppState.profile.gold) || 0); return true; }
+    renderPetSanctuaryModal_(); return true;
+  }
   if (act === 'petEquip' || act === 'petBuy' || act === 'petUpgrade' || act === 'petClaimCombo' || act === 'petClaimMs') {
     if (AppState.impersonating && AppState.impReadOnly) { AppUI.toast('Đang khóa CHỈ ĐỌC!'); return true; }
     if (PetSanctuaryState.busy) return true;

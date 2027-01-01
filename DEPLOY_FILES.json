@@ -22,6 +22,7 @@
   "assets/bg_wb_gate.webp",
   "assets/bg_wb_market.webp",
   "assets/bg_wb_sanctuary.webp",
+  "assets/boss_dragon_pot.webp",
   "assets/buff_hard_protect.webp",
   "assets/bxh_1_hocba.webp",
   "assets/bxh_2_bonao.webp",
@@ -697,6 +698,7 @@
   "tests/test_v359_gd3_world_a_pastel_spider_t1t2t11.py",
   "tests/test_v360_gd4_world_b_palace_and_ts10_drip_vault.py",
   "tests/test_v361_fullscreen_modal_3d_fc_couplets_pure_world_b.py",
+  "tests/test_v362_wow_palace_sticky_5lv_zero_lag.py",
   "tests/uploader_runtime.py",
   "vercel.json",
   "version.json"
