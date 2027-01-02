@@ -108,7 +108,7 @@ function renderV4ParentPortalScreen_(root) {
       '<div class="ph4-head">' +
         '<div><div style="font-size:16.5px;font-weight:800;">📊 HỒ SƠ HỌC TẬP HỌC SINH (PHỤ HUYNH · CHỈ ĐỌC)</div>' +
         '<div style="font-size:13px;color:#cbd5e1;">Học sinh: <b style="color:#facc15;">' + escapeHtml(AppState.studentName) + ' (' + escapeHtml(AppState.studentId) + ')</b> · Khối ' + escapeHtml(AppState.grade) + '</div></div>' +
-        '<div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm btn-yellow" data-act="v4GoWorldA">📘 Bàn Học</button><button type="button" class="btn btn-sm btn-red" data-act="logout">🚪 Thoát</button></div>' +
+        '<div style="display:flex;gap:6px;"><button type="button" class="btn v4-btn-ico btn-yellow" data-act="v4GoWorldA">📘 Học</button><button type="button" class="btn v4-btn-ico btn-red" data-act="logout">🚪</button></div>' +
       '</div>' +
       '<div style="padding:14px;">' +
         (typeof renderStrictDeficitTickerHtml_ === 'function' ? renderStrictDeficitTickerHtml_('parent') : '') +
@@ -116,7 +116,7 @@ function renderV4ParentPortalScreen_(root) {
         '<div class="ph4-spider-hero">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
             '<b style="font-size:15.5px;color:#0f172a;">🕸️ BIỂU ĐỒ MẠNG NHỆN NĂNG LỰC 6 TRỤC (CON vs CHUẨN LỚP)</b>' +
-            '<button type="button" class="btn btn-sm btn-blue" data-act="v4ZoomSpider">🔍 Phóng To Toàn Màn Hình</button></div>' +
+            '<button type="button" class="btn v4-btn-ico btn-blue" data-act="v4ZoomSpider">🔍 Phóng To</button></div>' +
           '<div class="ph4-spider-box"><canvas id="s16V4SpiderChart"></canvas></div>' +
         '</div>' +
         '<div class="grid-2" style="gap:12px;margin-bottom:14px;">' +
@@ -128,7 +128,13 @@ function renderV4ParentPortalScreen_(root) {
         '<div class="neo-card" style="margin:0;"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
           '<b style="font-size:14.5px;color:#0f172a;">📋 NHẬT KÝ HỌC TẬP &amp; HÀNH VI (' + logs.length + ' PHIÊN GẦN NHẤT)</b>' +
           '<button type="button" class="btn btn-sm btn-blue" data-act="v4OpenAcadLog">🔍 Lọc theo chế độ (L1 / L2+ / Sổ Đen)</button></div>' +
-          '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th style="text-align:left;">Bài &amp; Chế độ</th><th>Ngày giờ &amp; T.Gian</th><th>Điểm</th><th>Hành vi</th><th>Chi tiết</th></tr></thead><tbody>' + buildAcademicLogRowsHtml_(logs.slice(0, 20), 'ALL') + '</tbody></table></div></div>' +
+          '<div class="tbl-wrap ph4-log-pc"><table class="s16-tbl"><thead><tr><th style="text-align:left;">Bài &amp; Chế độ</th><th>Ngày giờ &amp; T.Gian</th><th>Điểm</th><th>Hành vi</th><th>Chi tiết</th></tr></thead><tbody>' + buildAcademicLogRowsHtml_(logs.slice(0, 20), 'ALL') + '</tbody></table></div>' +
+          '<div class="ph4-log-mob">' + (logs.slice(0, 15).map(function (lg, idx) {
+            var dur = Math.floor((lg.sec || 0) / 60) + 'p' + ((lg.sec || 0) % 60) + 's';
+            return '<div class="ph4-log-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><b>' + escapeHtml(lg.unit || '') + ' · ' + escapeHtml(String(lg.subj || '').toUpperCase()) + '</b><b style="color:' + (lg.score >= 8 ? '#15803d' : '#dc2626') + ';font-size:15px;">' + lg.score + '/10</b></div>' +
+              '<div style="font-size:11.5px;color:#475569;margin:3px 0 6px 0;">' + escapeHtml(lg.time || '') + ' · ' + dur + ' · Đúng ' + lg.c + '/Sai ' + lg.w + '</div>' +
+              '<button type="button" class="btn v4-btn-ico btn-blue" data-act="viewParentLog" data-idx="' + idx + '">👁️ Xem câu sai</button></div>';
+          }).join('') || '<div style="font-size:12.5px;color:#64748b;text-align:center;padding:12px;">Chưa có phiên học nào.</div>') + '</div></div>' +
       '</div></div>';
   setTimeout(function () { drawV4SpiderCanvas_('s16V4SpiderChart', false); }, 50);
   return true;

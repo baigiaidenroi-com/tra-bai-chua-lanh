@@ -1,5 +1,5 @@
 /* =========================================================================
- * FILE: css_v3_readability.css | S16 v3.62 — 125% READABILITY & CALM HIERARCHY
+ * FILE: css_v3_readability.css | S16 v3.63 — 125% READABILITY & CALM HIERARCHY
  * Additive layer (ZERO mutations to the 7 SHA-256 locked base stylesheets):
  * 1) Comfortable 125% visual scale at 100% browser zoom on desktop.
  * 2) Clean typographic hierarchy: normal weight (400/500) for body/tables/hints;
@@ -48,7 +48,7 @@
 .s16-sub-panel { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 14px; }
 .s16-util-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
 
-/* THIN Admin Top Bars & Compact Error Strip (v3.62 — keeps 100% buttons, saves 45% header height!) */
+/* THIN Admin Top Bars & Compact Error Strip (v3.63 — keeps 100% buttons, saves 45% header height!) */
 .top-bar { padding: 6px 10px !important; margin-bottom: 6px !important; min-height: 0 !important; gap: 6px !important; }
 .top-bar h2 { font-size: 15px !important; line-height: 1.2 !important; }
 .err-push-bar { padding: 5px 10px !important; margin-bottom: 6px !important; gap: 8px !important; align-items: center !important; }
@@ -59,7 +59,7 @@
 .s16-ch-log-box { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
 .s16-v4-board { background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
 
-/* GĐ 2 (v3.62): Strict Flashing Deficit Ticker + Grammar Academy + 2-Col Fast Review */
+/* GĐ 2 (v3.63): Strict Flashing Deficit Ticker + Grammar Academy + 2-Col Fast Review */
 @keyframes s16DefPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.90; } }
 @keyframes s16DefMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 .s16-def-ticker { background: #fef2f2; border: 2px solid #dc2626; border-radius: 10px; padding: 7px 10px; margin-bottom: 10px; animation: s16DefPulse 2s infinite; }
@@ -76,3 +76,10 @@
 .s16-yt-top-shield { position: absolute; top: 0; left: 0; right: 0; height: 52px; z-index: 10; background: transparent; }
 .s16-rev-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; align-items: start; }
 @media (max-width: 820px) { .s16-gr-grid, .s16-rev-grid { grid-template-columns: 1fr; } }
+.s16-gr-list { display: flex; flex-direction: column; gap: 5px; }
+@media (max-width: 820px) {
+  .s16-gr-side { max-height: none; padding: 6px; overflow: visible; }
+  .s16-gr-list { flex-direction: row; overflow-x: auto; gap: 5px; scrollbar-width: none; padding-bottom: 2px; }
+  .s16-gr-list::-webkit-scrollbar { display: none; }
+  .s16-gr-list > button { width: auto !important; flex: 0 0 auto; max-width: 210px; height: 30px !important; min-height: 30px !important; padding: 0 9px !important; font-size: 11.5px !important; }
+}

@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.62 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.63 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.62\""
+            "\"clientVersion\": \"v3.63\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.62'"
+            "clientVersion: 'v3.63'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.62'"
+            "CLIENT_VERSION: 'v3.63'"
           ]
         },
         {
@@ -3105,6 +3105,53 @@
           "file": "frontend/js_auth_dash.js",
           "contains": [
             "wb-fullscreen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-072",
+      "category": "V4_UX_THIN_MOBILE_HIDPI_2K_3D_DRAGON_ORBIT_V363",
+      "title": "Khoa v3.63 (UX/UI + Art Director + Perf): He thong nut mong 3 tang (v4-btn-cta/thin/ico + v4-hscroll), bo 10 anh 2K HiDPI (PC 16:9 + Mobile 9:16 _mob tu doi theo @media khong bi zoom mo), Rong Vang RGBA (tbb_dragon_fly.webp) bay quy dao 3D that (dragonOrbit3D) quanh Tu Bao Bon RGBA (tbb_pot_hero.webp), Sanh 3 Mobile gat 2 ngan (wbBaloTab) & Hoc Vien Video Mobile chip cuon ngang",
+      "added_in": "v3.63",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/css_v4_world_a_pastel.css",
+          "contains": [
+            "v4-btn-cta",
+            "v4-btn-thin",
+            "v4-btn-ico",
+            "v4-hscroll",
+            "ph4-log-mob"
+          ]
+        },
+        {
+          "file": "frontend/css_v4_world_b_palace.css",
+          "contains": [
+            "dragonOrbit3D",
+            "wbDragonSway",
+            "wbHpShimmer",
+            "bg_wb_sanctuary_mob.webp",
+            "bg_wb_market_mob.webp",
+            "bg_wb_balo_mob.webp",
+            "bg_wb_boss_mob.webp",
+            "wb-balo-mob-switch"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_world_b.js",
+          "contains": [
+            "tbb_pot_hero.webp",
+            "tbb_dragon_fly.webp",
+            "wb-tbb-dragon-wrap",
+            "wbBaloTab"
+          ]
+        },
+        {
+          "file": "frontend/js_grammar_academy.js",
+          "contains": [
+            "s16-gr-list"
           ]
         }
       ]

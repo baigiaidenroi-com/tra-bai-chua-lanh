@@ -29,8 +29,8 @@ def main() -> int:
     # T3: Compiled sandbox.html (SANDBOX) & index.html (LIVE) parity + synced V16.14.3-STRICT version
     sb = open(os.path.join(BASE, "sandbox.html"), encoding="utf-8").read()
     lv = open(os.path.join(BASE, "index.html"), encoding="utf-8").read()
-    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v3.62'" in sb, "T3 sandbox.html invalid ENV/Version"
-    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v3.62'" in lv, "T3 index.html invalid ENV/Version"
+    assert "ENV_MODE: 'SANDBOX'" in sb and "CLIENT_VERSION: 'v3.63'" in sb, "T3 sandbox.html invalid ENV/Version"
+    assert "ENV_MODE: 'LIVE'" in lv and "CLIENT_VERSION: 'v3.63'" in lv, "T3 index.html invalid ENV/Version"
     assert "ENV_MODE: 'SANDBOX'" not in lv, "T3 index.html leaked SANDBOX mode!"
 
     # T4: Simulate promoteSandboxToLive_ JS regex on real sandbox.html -> MUST convert to LIVE!

@@ -166,7 +166,7 @@ function renderGrammarAcademyModal_() {
 
   var resBanner = GrAcadState.lastRes ? ('<div class="neo-card" style="background:#eff6ff;border-color:#2563eb;font-size:13.5px;font-weight:800;color:#1e3a8a;">' + escapeHtml(GrAcadState.lastRes.message || '') + '</div>') : '';
   var body = '<div class="s16-gr-grid">' +
-    '<div class="s16-gr-side"><div style="font-size:12.5px;font-weight:900;color:#1e3a8a;margin-bottom:6px;">📚 CHUYÊN ĐỀ NGỮ PHÁP (' + list.length + ')</div>' + sideHtml + '</div>' +
+    '<div class="s16-gr-side"><div style="font-size:12px;font-weight:900;color:#1e3a8a;margin-bottom:5px;">📚 CHUYÊN ĐỀ NGỮ PHÁP (' + list.length + ')</div><div class="s16-gr-list">' + sideHtml + '</div></div>' +
     '<div class="s16-gr-main"><div class="grid-2" style="gap:10px;margin-bottom:10px;"><div>' + ytHtml + '</div><div>' + formulaCard + '</div></div>' +
       resBanner + renderGrammarTestAreaHtml_(cur) + renderGrammarPenaltySubmitCardHtml_() + '</div></div>';
   AppUI.openModal('🎬 PHÒNG 2 — HỌC VIỆN NGỮ PHÁP VIDEO & TEST', body, '#1e3a8a', '#fef08a', '<button type="button" class="btn btn-sm btn-yellow" data-act="grClose">ĐÓNG HỌC VIỆN</button>');

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Stage 7 (GĐ3): Pure-Stdlib Closed-Loop Zero-DOM-Text Sync -> GAS Drive & Web Admin (v3.62)."""
+"""Stage 7 (GĐ3): Pure-Stdlib Closed-Loop Zero-DOM-Text Sync -> GAS Drive & Web Admin (v3.63)."""
 from __future__ import annotations
 import argparse
 import base64
@@ -198,7 +198,7 @@ def push_ts10_manifest_to_gas(
     manifest_path: Path = MANIFEST_TS10_PATH,
     grade: str = "SANDBOX",
     admin_token: str = "",
-    source: str = "LOCAL_OCR_STUDIO_v3.62",
+    source: str = "LOCAL_OCR_STUDIO_v3.63",
     timeout_sec: int = 25,
 ) -> dict[str, Any]:
     if not manifest_path.is_file():
@@ -303,7 +303,7 @@ def sync_all_to_s16_drive(
 
 
 def _cli() -> int:
-    ap = argparse.ArgumentParser(description="S16 Pure-Stdlib Drive & Manifest Sync CLI (v3.62)")
+    ap = argparse.ArgumentParser(description="S16 Pure-Stdlib Drive & Manifest Sync CLI (v3.63)")
     ap.add_argument("--sync-only", action="store_true", help="Đồng bộ latest_ingest_job.json & MANIFEST_TS10.json lên GAS Drive")
     ap.add_argument("--live", action="store_true", help="Dùng live_api_url thay vì sandbox_api_url")
     ap.add_argument("--url", type=str, default="", help="Ghi đè URL GAS /exec")

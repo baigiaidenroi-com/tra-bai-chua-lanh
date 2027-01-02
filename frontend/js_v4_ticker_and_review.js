@@ -36,12 +36,11 @@ function renderStrictDeficitTickerHtml_(mode) {
     ? ('🚨 CẢNH BÁO THIẾU SÓT [' + nameUp + ']: ' + segs.join(' • ') + ' — ĐỀ NGHỊ PHỤ HUYNH NHẮC CON HOÀN THÀNH NGAY ĐÚNG HẠN!')
     : ('🚨 NHẮC VIỆC KHẨN: ' + segs.join(' • ') + ' — Hoàn thành ngay để đánh thức Hũ Tụ Bảo AFK & nhận thưởng Vàng!');
 
+  var stuBtns = (df.grammarPenaltyCount > 0 ? '<button type="button" class="btn v4-btn-ico btn-red" data-act="openGrammarAcademy">✍️ Phạt NP ×5 (' + df.grammarPenaltyCount + ')</button>' : '') +
+    (df.vocabPenaltyWords > 0 ? '<button type="button" class="btn v4-btn-ico btn-yellow" data-act="openStuPen" data-u="' + ((df.vocabPenaltyUnits && df.vocabPenaltyUnits[0] && df.vocabPenaltyUnits[0].unit) || AppState.targetUnit || 7) + '">📸 Phạt TV ×15 (' + df.vocabPenaltyWords + ')</button>' : '') +
+    (df.blackbookCount > 0 ? '<button type="button" class="btn v4-btn-ico btn-dark" data-act="openBB">⚖️ Sổ Đen (' + df.blackbookCount + ')</button>' : '');
   var btns = mode === 'student'
-    ? '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">' +
-        (df.grammarPenaltyCount > 0 ? '<button type="button" class="btn btn-sm btn-red" data-act="openGrammarAcademy">✍️ Nộp ảnh Ngữ Pháp ×5 (' + df.grammarPenaltyCount + ')</button>' : '') +
-        (df.vocabPenaltyWords > 0 ? '<button type="button" class="btn btn-sm btn-yellow" data-act="openStuPen" data-u="' + ((df.vocabPenaltyUnits && df.vocabPenaltyUnits[0] && df.vocabPenaltyUnits[0].unit) || AppState.targetUnit || 7) + '">📸 Nộp ảnh Từ Vựng ×15 (' + df.vocabPenaltyWords + ')</button>' : '') +
-        (df.blackbookCount > 0 ? '<button type="button" class="btn btn-sm btn-dark" data-act="openBB">⚖️ Trả bài Sổ Đen (' + df.blackbookCount + ')</button>' : '') +
-        '<button type="button" class="btn btn-sm btn-blue" data-act="openGrammarAcademy">🎬 Học Viện Ngữ Pháp Video</button></div>'
+    ? (stuBtns ? '<div class="v4-hscroll" style="margin-top:5px;">' + stuBtns + '</div>' : '')
     : '<details style="margin-top:5px;"><summary style="cursor:pointer;font-size:12px;font-weight:800;color:#7f1d1d;">▼ Bấm xem bảng kê chi tiết từng mục con đang thiếu</summary>' +
         '<div style="background:#fff;border:1px solid #fca5a5;border-radius:7px;padding:7px 9px;margin-top:5px;font-size:12.5px;color:#0f172a;">' + segs.map(function (x) { return '<div>• <b>' + escapeHtml(x) + '</b></div>'; }).join('') + '</div></details>';
 
