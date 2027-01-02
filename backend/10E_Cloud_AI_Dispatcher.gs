@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: 10E_Cloud_AI_Dispatcher.gs | S16 v3.64 — CLOUD AI RERUN & DRIVE LIVE
+// FILE: 10E_Cloud_AI_Dispatcher.gs | S16 v3.65 — CLOUD AI RERUN & DRIVE LIVE
 // MO TA: 1. Luu tru ban nang cap cau hoi TS10 LIVE tren Google Drive
 //           (04_DRIVE_JSON_VAULT/TS10_LIVE_OVERRIDES.json) + CacheService RAM:
 //           -> Hoc sinh LUON nhan ban moi nhat tu Drive (0 lo ten model AI!).

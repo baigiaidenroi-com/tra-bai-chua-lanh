@@ -68,6 +68,7 @@ JS_ORDER = [
     'js_v4_world_a.js',
     'js_v4_parent_and_logs.js',
     'js_v4_dragon_orbit.js',
+    'js_v4_sanctuary_stage.js',
     'js_v4_world_b.js',
     'js_router_events.js'
 ]

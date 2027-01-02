@@ -1,12 +1,12 @@
 /* =========================================================================
-   FILE: css_v4_world_b_palace.css | S16 v3.64 (OPEN-STAGE 2K HOÀNG CUNG KHÔNG BỊ CHE + RỒNG BAY 3D 2-CANVAS + POPUP GIỮA TRANG)
+   FILE: css_v4_world_b_palace.css | S16 v3.65 (RỒNG 2K PHUN LỬA + THÁNH ĐIỆN TIÊN HIỆP 3D + CHỢ ĐEN FULL MÓN + KHO BÁU 2K)
    ========================================================================= */
 
 body.wb-fullscreen { background: #070b1d !important; margin: 0 !important; padding: 0 !important; overflow-x: hidden; }
 body.wb-fullscreen .app-shell { max-width: 100vw !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
 body.wb-fullscreen .s16-tester-omni { border-radius: 0 !important; margin-bottom: 0 !important; border-left: 0 !important; border-right: 0 !important; border-top: 0 !important; }
 
-/* CENTERED POPUP IN WORLD B (Leaves glowing palace visible around edges!) */
+/* CENTERED POPUP IN WORLD B */
 body.wb-fullscreen #s16ModalOv { padding: 18px !important; background: rgba(6, 9, 22, 0.72) !important; }
 body.wb-fullscreen #s16ModalOv .modal-box {
   width: min(92vw, 940px) !important; max-width: 940px !important;
@@ -15,68 +15,40 @@ body.wb-fullscreen #s16ModalOv .modal-box {
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78) !important;
 }
 
-.wb-palace-full {
-  width: 100%; max-width: 100%; min-height: 100dvh; display: flex; flex-direction: column;
-  background: #070b1d; color: #fef3c7; position: relative; overflow-x: hidden;
-}
+.wb-palace-full { width: 100%; max-width: 100%; min-height: 100dvh; display: flex; flex-direction: column; background: #070b1d; color: #fef3c7; position: relative; overflow-x: hidden; }
 .wb-nav-top {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  background: rgba(9, 14, 34, 0.86);
-  border-bottom: 1.5px solid rgba(250, 204, 21, 0.55); padding: 6px 14px; min-height: 46px;
-  position: sticky; top: 0; z-index: 30;
+  background: rgba(9, 14, 34, 0.88); border-bottom: 1.5px solid rgba(250, 204, 21, 0.55);
+  padding: 6px 14px; min-height: 46px; position: sticky; top: 0; z-index: 30;
 }
 .wb-nav-tabs { display: flex; gap: 6px; align-items: center; }
 .wb-tab-btn {
   height: 32px; padding: 0 13px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer;
-  border: 1px solid rgba(250, 204, 21, 0.42); background: rgba(15, 23, 52, 0.88); color: #e2e8f0;
-  white-space: nowrap; transition: transform 0.14s ease, border-color 0.14s ease;
+  border: 1px solid rgba(250, 204, 21, 0.42); background: rgba(15, 23, 52, 0.88); color: #e2e8f0; white-space: nowrap;
+  transition: transform 0.14s ease, border-color 0.14s ease;
 }
 .wb-tab-btn:hover { border-color: #facc15; color: #fef08a; transform: translateY(-1px); }
 .wb-tab-btn.active { background: linear-gradient(135deg, #b45309, #eab308); color: #111827; border-color: #fef08a; }
 .wb-hud-right { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-.wb-gold-pill {
-  display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px;
-  background: rgba(250, 204, 21, 0.2); border: 1px solid #facc15; color: #fef08a; font-size: 12px; font-weight: 800; white-space: nowrap;
-}
-.wb-clock-pill {
-  display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px;
-  background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(250, 204, 21, 0.72); color: #fde68a; font-size: 12px; font-weight: 800; white-space: nowrap;
-}
+.wb-gold-pill { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: rgba(250, 204, 21, 0.2); border: 1px solid #facc15; color: #fef08a; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.wb-clock-pill { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(250, 204, 21, 0.72); color: #fde68a; font-size: 12px; font-weight: 800; white-space: nowrap; }
 
-/* OPEN-STAGE 2K PALACE CANVAS — 85%+ UNOBSTRUCTED BEAUTY! */
+/* OPEN-STAGE 2K PALACE CANVAS */
 .wb-stage-scene {
   position: relative; flex: 1; min-height: calc(100dvh - 82px);
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: 12px 18px 18px 18px; overflow: hidden; background-color: #090e24;
+  padding: 10px 16px 14px 16px; overflow: hidden; background-color: #090e24;
 }
-.wb-bg-anim {
-  position: absolute; inset: -3%; background-size: cover; background-position: center; background-repeat: no-repeat;
-  will-change: transform; animation: wbBgDrift 24s ease-in-out infinite alternate; pointer-events: none; z-index: 0;
-}
+.wb-bg-anim { position: absolute; inset: -3%; background-size: cover; background-position: center; background-repeat: no-repeat; will-change: transform; animation: wbBgDrift 24s ease-in-out infinite alternate; pointer-events: none; z-index: 0; }
 .wb-bg-sanctuary { background-image: url(assets/bg_wb_sanctuary.webp); }
 .wb-bg-market    { background-image: url(assets/bg_wb_market.webp); }
 .wb-bg-balo      { background-image: url(assets/bg_wb_balo.webp); }
 .wb-bg-boss      { background-image: url(assets/bg_wb_boss.webp); }
-
-/* ULTRA-LIGHT EDGE VEIL ONLY (Never covers the 2K palace painting in the middle!) */
-.wb-bg-veil {
-  position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: linear-gradient(180deg, rgba(7, 11, 29, 0.50) 0%, rgba(7, 11, 29, 0.06) 24%, rgba(7, 11, 29, 0.08) 68%, rgba(7, 11, 29, 0.82) 100%);
-}
-.wb-ambient-rays {
-  position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0.36;
-  background: radial-gradient(circle at 16% 26%, rgba(251, 146, 60, 0.28) 0%, transparent 34%),
-              radial-gradient(circle at 84% 24%, rgba(250, 204, 21, 0.26) 0%, transparent 34%);
-  will-change: opacity, transform; animation: wbGlowBreath 5.2s ease-in-out infinite alternate;
-}
+.wb-bg-veil { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(180deg, rgba(7, 11, 29, 0.45) 0%, rgba(7, 11, 29, 0.04) 22%, rgba(7, 11, 29, 0.06) 66%, rgba(7, 11, 29, 0.84) 100%); }
+.wb-ambient-rays { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0.34; background: radial-gradient(circle at 16% 26%, rgba(251, 146, 60, 0.28) 0%, transparent 34%), radial-gradient(circle at 84% 24%, rgba(250, 204, 21, 0.26) 0%, transparent 34%); will-change: opacity, transform; animation: wbGlowBreath 5.2s ease-in-out infinite alternate; }
 .wb-sparks-layer {
   position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden;
-  background-image:
-    radial-gradient(2.5px 2.5px at 14% 76%, rgba(254, 240, 138, 0.88), transparent),
-    radial-gradient(2px 2px at 32% 40%, rgba(253, 224, 71, 0.78), transparent),
-    radial-gradient(3px 3px at 54% 66%, rgba(251, 191, 36, 0.84), transparent),
-    radial-gradient(2px 2px at 76% 32%, rgba(254, 249, 195, 0.84), transparent),
-    radial-gradient(2.5px 2.5px at 88% 72%, rgba(251, 146, 60, 0.86), transparent);
+  background-image: radial-gradient(2.5px 2.5px at 14% 76%, rgba(254, 240, 138, 0.88), transparent), radial-gradient(2px 2px at 32% 40%, rgba(253, 224, 71, 0.78), transparent), radial-gradient(3px 3px at 54% 66%, rgba(251, 191, 36, 0.84), transparent), radial-gradient(2px 2px at 76% 32%, rgba(254, 249, 195, 0.84), transparent), radial-gradient(2.5px 2.5px at 88% 72%, rgba(251, 146, 60, 0.86), transparent);
   will-change: transform, opacity; animation: wbSparkFloat 7.5s linear infinite;
 }
 @keyframes wbBgDrift { 0% { transform: scale(1.0) translate3d(0, 0, 0); } 100% { transform: scale(1.04) translate3d(-1%, -0.7%, 0); } }
@@ -88,119 +60,139 @@ body.wb-fullscreen #s16ModalOv .modal-box {
 @keyframes dragonOrbit3D { 0% { transform: translate3d(-28%, -14%, 0) scale(0.8); } 50% { transform: translate3d(28%, 10%, 0) scale(1.05); } 100% { transform: translate3d(-28%, -14%, 0) scale(0.8); } }
 @keyframes wbDragonSway { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
 
-.wb-scene-inner {
-  position: relative; z-index: 4; width: 100%; max-width: 1220px; margin: 0 auto;
-  flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px;
+/* XIANXIA 3D HEAVENLY DESCENT ANIMATIONS (GPU transform + opacity ONLY!) */
+@keyframes wbXianxiaDescend {
+  0%   { transform: translate3d(0, -240px, 0) scale(0.42); opacity: 0; }
+  58%  { transform: translate3d(0, 12px, 0) scale(1.09, 0.91); opacity: 1; }
+  76%  { transform: translate3d(0, -10px, 0) scale(0.96, 1.05); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) scale(1, 1); opacity: 1; }
+}
+@keyframes wbBeamFlash {
+  0%   { opacity: 0; transform: scaleX(0.3); }
+  25%  { opacity: 0.95; transform: scaleX(1.25); }
+  100% { opacity: 0; transform: scaleX(2.0); }
+}
+@keyframes wbShockwave {
+  0%   { opacity: 0; transform: scale(0.25, 0.1); }
+  45%  { opacity: 0.95; transform: scale(0.85, 0.32); }
+  100% { opacity: 0; transform: scale(1.75, 0.62); }
+}
+@keyframes wbGuardianFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(0, -11px, 0) rotate(1.2deg); }
 }
 
-/* Slim Floating Top HUD Ribbon (Never blocks palace pillars!) */
-.wb-float-hud {
-  width: min(100%, 620px); background: rgba(9, 14, 34, 0.78);
-  border: 1.5px solid rgba(250, 204, 21, 0.6); border-radius: 14px;
-  padding: 8px 14px; text-align: center;
-}
+.wb-scene-inner { position: relative; z-index: 4; width: 100%; max-width: 1240px; margin: 0 auto; flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 8px; }
+.wb-float-hud { width: min(100%, 640px); background: rgba(9, 14, 34, 0.78); border: 1.5px solid rgba(250, 204, 21, 0.6); border-radius: 13px; padding: 8px 14px; text-align: center; }
 .wb-boss-hp-wrap { position: relative; height: 16px; background: rgba(15, 23, 42, 0.94); border: 1.5px solid #f59e0b; border-radius: 999px; overflow: hidden; margin: 5px 0 4px 0; }
 .wb-boss-hp-fill { position: relative; height: 100%; background: linear-gradient(90deg, #991b1b, #ef4444, #f97316); overflow: hidden; }
-.wb-boss-hp-fill::after {
-  content: ""; position: absolute; inset: 0; width: 42%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-  will-change: transform; animation: wbHpShimmer 2.5s linear infinite;
-}
+.wb-boss-hp-fill::after { content: ""; position: absolute; inset: 0; width: 42%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent); will-change: transform; animation: wbHpShimmer 2.5s linear infinite; }
 
-/* OPEN CENTERPIECE STAGE — 2-LAYER CANVAS ARTICULATED 3D DRAGON COILING AROUND TỤ BẢO BỒN! */
-.wb-drg-arena {
-  position: relative; width: min(96vw, 560px); height: 340px;
-  display: flex; align-items: center; justify-content: center;
-  margin: auto; cursor: pointer;
-}
+/* SẢNH 4 — BOSS TỤ BẢO BỒN + RỒNG 2K PHUN LỬA 2-CANVAS */
+.wb-drg-arena { position: relative; width: min(96vw, 620px); height: 350px; display: flex; align-items: center; justify-content: center; margin: auto; cursor: pointer; }
 .wb-drg-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .wb-drg-back { z-index: 2; }
-.wb-tbb-mouth-glow {
-  position: absolute; z-index: 2; width: 220px; height: 220px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(254, 240, 138, 0.58) 0%, rgba(250, 204, 21, 0.16) 54%, transparent 74%);
-  will-change: opacity, transform; animation: wbGlowBreath 2.6s ease-in-out infinite alternate; pointer-events: none;
-}
-.wb-tbb-pot-img {
-  position: relative; z-index: 3; width: 218px; height: 218px; object-fit: contain; pointer-events: none;
-  will-change: transform; animation: wbPotPulse 3.2s ease-in-out infinite;
-}
+.wb-tbb-mouth-glow { position: absolute; z-index: 2; width: 225px; height: 225px; border-radius: 50%; background: radial-gradient(circle, rgba(254, 240, 138, 0.58) 0%, rgba(250, 204, 21, 0.16) 54%, transparent 74%); will-change: opacity, transform; animation: wbGlowBreath 2.6s ease-in-out infinite alternate; pointer-events: none; }
+.wb-tbb-pot-img { position: relative; z-index: 3; width: 215px; height: 215px; object-fit: contain; pointer-events: none; will-change: transform; animation: wbPotPulse 3.2s ease-in-out infinite; }
 .wb-drg-front { z-index: 4; }
 .wb-tbb-dragon-img { display: block; }
 
-/* OPEN CENTERPIECE — SẢNH 1 LINH VỆ SĨ ĐỨNG TRỰC TIẾP TRÊN TRẬN PHÁP HOÀNG CUNG */
-.wb-open-guardian {
-  position: relative; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; margin: auto; text-align: center;
+/* SẢNH 1 — THÁNH ĐIỆN TIÊN HIỆP 3D (NHÂN VẬT KHÔNG NỀN TO RÕ + 5 LV TRÊN ĐẦU + ROSTER 24 CON ĐÁY) */
+.wb-evo-float-bar {
+  width: min(100%, 700px); background: rgba(10, 15, 36, 0.90);
+  border: 1.5px solid #facc15; border-radius: 14px; padding: 8px 10px; z-index: 12;
 }
-.wb-guardian-stage { position: relative; width: 240px; height: 240px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.wb-halo-ring {
-  position: absolute; inset: 2px; border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(250, 204, 21, 0.08), rgba(250, 204, 21, 0.72), rgba(249, 115, 22, 0.2), rgba(250, 204, 21, 0.75), rgba(250, 204, 21, 0.08));
-  will-change: transform; animation: wbHaloSpin 13s linear infinite; pointer-events: none;
+.wb-evo-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.wb-evo-pill {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px;
+  border-radius: 10px; border: 1.5px solid rgba(250, 204, 21, 0.35);
+  background: rgba(18, 28, 58, 0.9); color: #e2e8f0; font-size: 11px; font-weight: 800; cursor: pointer;
 }
-.wb-halo-core { position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(circle, rgba(254, 240, 138, 0.34) 0%, transparent 72%); pointer-events: none; }
-.wb-guardian-img { position: relative; z-index: 2; width: 204px; height: 204px; object-fit: contain; will-change: transform; animation: wbPotPulse 3.6s ease-in-out infinite; }
-.wb-exp-bar { width: 100%; height: 9px; background: rgba(15, 23, 42, 0.92); border: 1px solid #f59e0b; border-radius: 999px; overflow: hidden; margin: 4px 0 0 0; }
-.wb-exp-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #facc15, #fef08a); }
+.wb-evo-pill.active { border-color: #facc15; background: rgba(180, 83, 9, 0.72); color: #fef08a; }
+.wb-evo-pill.is-max.active { border-color: #ef4444; background: linear-gradient(135deg, #991b1b, #d97706); }
+.wb-evo-ic { width: 38px; height: 38px; object-fit: contain; border-radius: 50%; }
 
-/* BIG CLEAR ROYAL FLOATING ACTION BUTTONS (Tap -> Opens Centered Popup!) */
-.wb-action-dock {
-  width: min(100%, 860px); display: flex; flex-direction: column; gap: 8px; align-items: center;
+.wb-xianxia-stage {
+  position: relative; width: min(92vw, 420px); height: 315px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  margin: auto; cursor: pointer;
 }
-.wb-cta-row {
-  width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+.wb-heaven-beam {
+  position: absolute; top: -180px; bottom: 26px; width: 140px; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgba(254, 240, 138, 0) 0%, rgba(254, 240, 138, 0.72) 45%, rgba(250, 204, 21, 0.92) 95%, transparent 100%);
+  will-change: transform, opacity; animation: wbBeamFlash 0.85s ease-out forwards;
 }
-.wb-pop-row {
-  width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+.wb-shockwave {
+  position: absolute; bottom: 18px; width: 250px; height: 90px; border-radius: 50%; pointer-events: none; z-index: 1;
+  border: 4px solid rgba(254, 240, 138, 0.92); box-shadow: inset 0 0 24px rgba(250, 204, 21, 0.65);
+  will-change: transform, opacity; animation: wbShockwave 0.95s ease-out 0.35s forwards; opacity: 0;
 }
-.wb-big-btn {
-  height: 46px !important; min-height: 46px !important; padding: 0 16px !important;
-  font-size: 14.5px !important; font-weight: 900 !important; border-radius: 12px !important;
-  border: 2px solid #fef08a !important; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
-  white-space: nowrap !important;
+.wb-xianxia-landing { position: relative; z-index: 3; will-change: transform, opacity; animation: wbXianxiaDescend 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.wb-xianxia-float { will-change: transform; animation: wbGuardianFloat 3.0s ease-in-out 0.8s infinite; }
+.wb-xianxia-char { width: 270px; height: 270px; object-fit: contain; display: block; background: transparent !important; border: none !important; }
+.wb-char-nameplate {
+  position: relative; z-index: 4; margin-top: -6px; padding: 3px 14px; border-radius: 999px;
+  background: rgba(9, 14, 34, 0.86); border: 1.5px solid #facc15; color: #fef08a; font-size: 13px; font-weight: 900;
 }
-.wb-pop-btn {
-  height: 40px !important; min-height: 40px !important; padding: 0 12px !important;
-  font-size: 13px !important; font-weight: 800 !important; border-radius: 11px !important;
-  background: rgba(12, 19, 44, 0.88) !important; color: #fef08a !important;
-  border: 1.5px solid rgba(250, 204, 21, 0.65) !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
-  white-space: nowrap !important;
+.wb-sanc-bottom { width: min(100%, 960px); }
+.wb-sanc-roster { padding: 5px 4px; background: rgba(9, 14, 34, 0.74); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 12px; }
+.wb-ros-chip {
+  position: relative; width: 72px; padding: 5px 4px; border-radius: 10px;
+  background: rgba(16, 26, 54, 0.88); border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #f8fafc; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
 }
-.wb-pop-btn:hover { background: rgba(120, 53, 15, 0.86) !important; border-color: #facc15 !important; }
+.wb-ros-chip.sel { border-color: #facc15; background: rgba(180, 83, 9, 0.65); }
+.wb-ros-chip.locked { opacity: 0.72; }
+.wb-ros-img { width: 42px; height: 42px; object-fit: contain; }
+.wb-ros-nm { font-size: 10px; font-weight: 800; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.wb-ros-lv { font-size: 9.5px; color: #facc15; font-weight: 800; }
+.wb-ros-star { position: absolute; top: 2px; right: 3px; font-size: 10px; }
 
-/* Open-Stage Floating Shelf for Market & 4 Chests (Never hides the palace roof!) */
-.wb-float-shelf {
-  width: min(100%, 960px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+/* SẢNH 2 — CHỢ ĐEN KHUNG CHỌN ĐẦY ĐỦ 100% BÙA & ITEM (CHỪA THOÁNG NỬA TRÊN THẤY PHỐ ĐÈN LỒNG 2K) */
+.wb-mkt-frame {
+  width: min(100%, 1060px); background: rgba(9, 14, 34, 0.86);
+  border: 1.5px solid rgba(250, 204, 21, 0.65); border-radius: 15px; padding: 10px 12px;
 }
-.wb-shelf-card {
-  background: rgba(10, 16, 38, 0.84); border: 1.5px solid rgba(250, 204, 21, 0.55); border-radius: 13px;
-  padding: 10px 8px; text-align: center; cursor: pointer; color: #fef3c7;
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
+.wb-mkt-scroll {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+  max-height: 39vh; overflow-y: auto; padding-right: 3px; margin-top: 8px;
+}
+.wb-mkt-tile {
+  background: rgba(18, 28, 56, 0.92); border: 1px solid rgba(250, 204, 21, 0.42); border-radius: 11px;
+  padding: 8px 6px; text-align: center; cursor: pointer; color: #fef3c7;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px;
   transition: transform 0.14s ease, border-color 0.14s ease;
 }
-.wb-shelf-card:hover { transform: translateY(-3px); border-color: #facc15; }
-.wb-shelf-card img { width: 58px; height: 58px; object-fit: contain; }
+.wb-mkt-tile:hover { transform: translateY(-2px); border-color: #facc15; }
+.wb-mkt-tile.is-gold { border-color: #facc15; background: rgba(92, 42, 14, 0.78); }
+.wb-mkt-tile img { width: 46px; height: 46px; object-fit: contain; }
 
-/* 30-Slot Expandable Vault Grid inside Centered Popup */
+/* BIG CLEAR ROYAL BUTTONS + CHEST SHELF + 30-SLOT POPUP */
+.wb-action-dock { width: min(100%, 880px); display: flex; flex-direction: column; gap: 7px; align-items: center; }
+.wb-cta-row { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wb-pop-row { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wb-big-btn { height: 44px !important; min-height: 44px !important; padding: 0 14px !important; font-size: 14px !important; font-weight: 900 !important; border-radius: 12px !important; border: 2px solid #fef08a !important; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important; white-space: nowrap !important; }
+.wb-pop-btn { height: 38px !important; min-height: 38px !important; padding: 0 10px !important; font-size: 12.5px !important; font-weight: 800 !important; border-radius: 10px !important; background: rgba(12, 19, 44, 0.88) !important; color: #fef08a !important; border: 1.5px solid rgba(250, 204, 21, 0.65) !important; white-space: nowrap !important; }
+.wb-pop-btn:hover { background: rgba(120, 53, 15, 0.88) !important; border-color: #facc15 !important; }
+.wb-float-shelf { width: min(100%, 920px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wb-shelf-card { background: rgba(10, 16, 38, 0.84); border: 1.5px solid rgba(250, 204, 21, 0.55); border-radius: 13px; padding: 9px 8px; text-align: center; cursor: pointer; color: #fef3c7; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform 0.14s ease, border-color 0.14s ease; }
+.wb-shelf-card:hover { transform: translateY(-3px); border-color: #facc15; }
+.wb-shelf-card img { width: 56px; height: 56px; object-fit: contain; }
 .wb-vault-30 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 8px 0 10px 0; }
-.wb-vslot {
-  aspect-ratio: 1; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #f8fafc;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-size: 10.5px; font-weight: 800; color: #64748b; cursor: pointer; padding: 3px;
-}
+.wb-vslot { aspect-ratio: 1; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 800; color: #64748b; cursor: pointer; padding: 3px; }
 .wb-vslot.filled { border-color: #d97706; background: #fef3c7; color: #92400e; }
 .wb-vslot.filled img { width: 72%; height: 72%; object-fit: contain; }
 .wb-vslot.locked { border-style: dashed; border-color: #d97706; color: #b45309; background: #fffbeb; }
 .wb-vslot.locked-vip { border-style: dashed; border-color: #7c3aed; color: #6d28d9; background: #f5f3ff; }
-
 .wb-curtain-lock { padding: 28px 18px; text-align: center; background: radial-gradient(circle at top, #1e1b4b, #090d1f); color: #fef3c7; border-radius: 16px; border: 2px solid #f59e0b; max-width: 680px; margin: 16px auto; }
 .wb-mob-dock, .wb-balo-mob-switch { display: none; }
 
-/* Lite Mode — 0% Animation */
+/* Lite Mode */
 body.lite-mode .wb-bg-anim, body.lite-mode .wb-ambient-rays, body.lite-mode .wb-sparks-layer,
-body.lite-mode .wb-halo-ring, body.lite-mode .wb-tbb-mouth-glow, body.lite-mode .wb-tbb-pot-img,
-body.lite-mode .wb-guardian-img, body.lite-mode .wb-boss-hp-fill::after { animation: none !important; }
-body.lite-mode .wb-ambient-rays, body.lite-mode .wb-sparks-layer { display: none !important; }
+body.lite-mode .wb-heaven-beam, body.lite-mode .wb-shockwave, body.lite-mode .wb-xianxia-landing,
+body.lite-mode .wb-xianxia-float, body.lite-mode .wb-tbb-mouth-glow, body.lite-mode .wb-tbb-pot-img,
+body.lite-mode .wb-boss-hp-fill::after { animation: none !important; }
+body.lite-mode .wb-ambient-rays, body.lite-mode .wb-sparks-layer, body.lite-mode .wb-heaven-beam, body.lite-mode .wb-shockwave { display: none !important; }
 
 /* R-069 stage utility aliases */
 .wb-stage-shell { width: 100%; margin: 0 auto; }
@@ -208,6 +200,7 @@ body.lite-mode .wb-ambient-rays, body.lite-mode .wb-sparks-layer { display: none
 .wb-4grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .wb-corner-card { position: relative; border-radius: 14px; overflow: hidden; }
 
+@media (max-width: 960px) { .wb-mkt-scroll { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .wb-bg-sanctuary { background-image: url(assets/bg_wb_sanctuary_mob.webp); }
   .wb-bg-market    { background-image: url(assets/bg_wb_market_mob.webp); }
@@ -216,31 +209,20 @@ body.lite-mode .wb-ambient-rays, body.lite-mode .wb-sparks-layer { display: none
 }
 @media (max-width: 820px) {
   body.wb-fullscreen #s16ModalOv { padding: 10px !important; }
-  body.wb-fullscreen #s16ModalOv .modal-box {
-    width: 94vw !important; max-width: 94vw !important;
-    height: auto !important; max-height: 84dvh !important;
-    border-radius: 16px !important; border: 2px solid #facc15 !important;
-  }
+  body.wb-fullscreen #s16ModalOv .modal-box { width: 94vw !important; max-width: 94vw !important; height: auto !important; max-height: 84dvh !important; border-radius: 16px !important; border: 2px solid #facc15 !important; }
   .wb-nav-top { padding: 5px 8px; min-height: 42px; gap: 5px; }
   .wb-nav-tabs { display: none; }
   .wb-stage-scene { padding: 8px 8px 66px 8px; min-height: calc(100dvh - 42px); }
-  .wb-drg-arena { height: 275px; }
-  .wb-tbb-pot-img { width: 168px; height: 168px; }
-  .wb-guardian-stage { width: 192px; height: 192px; }
-  .wb-guardian-img { width: 162px; height: 162px; }
+  .wb-drg-arena { height: 280px; }
+  .wb-tbb-pot-img { width: 164px; height: 164px; }
+  .wb-xianxia-stage { height: 245px; }
+  .wb-xianxia-char { width: 215px; height: 215px; }
+  .wb-mkt-scroll { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 42vh; }
   .wb-pop-row, .wb-float-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .wb-big-btn { height: 42px !important; min-height: 42px !important; font-size: 13px !important; padding: 0 10px !important; }
-  .wb-pop-btn { height: 38px !important; min-height: 38px !important; font-size: 12px !important; padding: 0 8px !important; }
+  .wb-big-btn { height: 40px !important; min-height: 40px !important; font-size: 12.5px !important; padding: 0 8px !important; }
+  .wb-pop-btn { height: 36px !important; min-height: 36px !important; font-size: 11.5px !important; padding: 0 7px !important; }
   .wb-vault-30 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
-  .wb-mob-dock {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
-    background: rgba(8, 12, 30, 0.96); border-top: 1.5px solid #f59e0b;
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom)) 6px;
-  }
-  .wb-mob-dock button {
-    height: 40px; border: 1px solid rgba(250, 204, 21, 0.32); border-radius: 9px; padding: 0 4px;
-    background: rgba(15, 23, 48, 0.92); color: #e2e8f0; font-size: 11.5px; font-weight: 800; white-space: nowrap;
-  }
+  .wb-mob-dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: rgba(8, 12, 30, 0.96); border-top: 1.5px solid #f59e0b; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)) 6px; }
+  .wb-mob-dock button { height: 40px; border: 1px solid rgba(250, 204, 21, 0.32); border-radius: 9px; padding: 0 4px; background: rgba(15, 23, 48, 0.92); color: #e2e8f0; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
   .wb-mob-dock button.active { background: linear-gradient(135deg, #ca8a04, #facc15); color: #111827; border-color: #fef08a; }
 }

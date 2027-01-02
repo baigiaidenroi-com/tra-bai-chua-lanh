@@ -1,5 +1,5 @@
 // =========================================================================
-// FILE: js_v4_world_b.js | S16 v3.64 (OPEN-STAGE 2K HOÀNG CUNG KHÔNG CHE NỀN + RỒNG BAY 3D VÒNG QUANH TỤ BẢO BỒN + POPUP GIỮA TRANG)
+// FILE: js_v4_world_b.js | S16 v3.65 (RỒNG 2K PHUN LỬA + THÁNH ĐIỆN TIÊN HIỆP 3D + CHỢ ĐEN ĐỦ 100% BÙA + KHO BÁU 2K)
 // =========================================================================
 
 var V4WorldBClock = { _tmr: null, secToday: 0, dayKey: '', hall: 'boss', mktFilter: 'ALL', baloSelId: '', baloMobTab: 'chests' };
@@ -47,7 +47,7 @@ function wbSyncDragonEngine_() {
   }
 }
 
-/* ==================== SẢNH 4 (TRUNG TÂM WOW): TỤ BẢO BỒN + RỒNG VÀNG BAY VÒNG QUANH 3D ==================== */
+/* ==================== SẢNH 4: BOSS TỤ BẢO BỒN + RỒNG 2K PHUN LỬA ==================== */
 function renderWbHallBoss_(p, pv) {
   var dc = AppState.dashboardCache || {}, tr = (pv && pv.treasury) || {};
   var wb = tr.worldBoss || (pv && pv.worldBoss) || { hp: 20000, maxHp: 20000, cycle: 1, topContributors: [] };
@@ -82,46 +82,46 @@ function renderWbHallBoss_(p, pv) {
       '</div></div>';
 }
 
-/* ==================== SẢNH 1: ĐẠI SẢNH THÁNH ĐIỆN 24 LINH VỆ SĨ (MỞ THOÁNG 100% NỀN 2K) ==================== */
+/* ==================== SẢNH 1: THÁNH ĐIỆN TIÊN HIỆP 3D ==================== */
 function renderWbHallSanctuary_(p, pv) {
-  var inv = (p && p.inventory) || {}, ps = (pv && pv.petState) || (typeof getPetStateFE_ === 'function' ? getPetStateFE_() : { activeId: 1, activeLv: 1, owned: { '1': 1 }, ownedCount: 1, points: 0 });
-  var curId = parseInt(ps.activeId, 10) || 1, curLv = Math.max(1, Math.min(5, parseInt((ps.owned || {})[String(curId)] || ps.activeLv || 1, 10)));
-  var meta = (typeof PETS_S16 !== 'undefined' && PETS_S16[curId - 1]) || { id: 1, name: 'Tôn Ngộ Không', icon: '🐒' };
-  var petImg = typeof s16ArtImg === 'function' ? s16ArtImg('v3_pet_' + String(curId).padStart(2, '0') + '_lv' + curLv, 'wb-guardian-img', meta.name, meta.icon) : ('<span style="font-size:64px;">' + meta.icon + '</span>');
-  var afk = ps.afkState || { exp: parseInt(inv._petExp, 10) || 0, expCap: 200, expPct: 0, effRate: 20, upgradeDiscPct: 0 };
-  var stars = '★'.repeat(curLv) + '☆'.repeat(5 - curLv);
-
-  return '<div class="wb-float-hud">' +
-      '<div style="font-size:15px;font-weight:900;color:#fef08a;">⚡ ' + escapeHtml(meta.name.toUpperCase()) + ' · LV.' + curLv + ' <span style="color:#facc15;letter-spacing:2px;">' + stars + '</span></div>' +
-      '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#fde68a;margin-top:3px;"><span>✨ Linh Khí Tu Luyện: <b>' + fmtGold(afk.exp) + '/' + fmtGold(afk.expCap) + '</b>' + (afk.upgradeDiscPct ? (' (-' + afk.upgradeDiscPct + '% Vàng Độ Kiếp)') : '') + '</span><span>🐉 Sở hữu: <b>' + (ps.ownedCount || 1) + '/24</b></span></div>' +
-      '<div class="wb-exp-bar"><div class="wb-exp-fill" style="width:' + Math.min(100, afk.expPct || 15) + '%;"></div></div>' +
-    '</div>' +
-    '<div class="wb-open-guardian">' +
-      '<div class="wb-guardian-stage" data-act="openPetSanctuary" title="Bấm mở Thánh Điện 24 Linh Vệ Sĩ"><div class="wb-halo-ring"></div><div class="wb-halo-core"></div>' + petImg + '</div>' +
-    '</div>' +
-    '<div class="wb-action-dock">' +
-      '<div class="wb-cta-row">' +
-        '<button type="button" class="btn wb-big-btn btn-yellow" data-act="v4ClaimAfkJar">🏺 THU HŨ TỤ BẢO AFK (' + fmtGold(afk.effRate || 20) + 'V/h)</button>' +
-        '<button type="button" class="btn wb-big-btn btn-green" data-act="openPetSanctuary">🐉 MỞ BỘ 24 VỆ SĨ &amp; ĐỘ KIẾP</button>' +
-      '</div>' +
-      '<div class="wb-pop-row">' +
-        '<button type="button" class="btn wb-pop-btn" data-act="wbOpenPetCombosPop">🏆 7 BỘ COMBO (+35%)</button>' +
-        '<button type="button" class="btn wb-pop-btn" data-act="openPetZoom" data-id="' + curId + '" data-lv="' + curLv + '">🔍 PHÓNG TO 3D</button>' +
-        ((parseInt(inv.ITM2, 10) || 0) > 0 ? '<button type="button" class="btn wb-pop-btn" data-act="useBaloAnyItem" data-id="ITM2">🍡 ĂN LINH ĐAN (x' + inv.ITM2 + ')</button>' : '<button type="button" class="btn wb-pop-btn" data-act="wbSwitchHall" data-hall="market">🍡 MUA LINH ĐAN</button>') +
-        '<button type="button" class="btn wb-pop-btn" data-act="openLB">👑 TỦ KÍNH LỚP</button>' +
-      '</div></div>';
+  if (typeof renderWbHallSanctuaryStage_ === 'function') return renderWbHallSanctuaryStage_(p, pv);
+  return '<div class="wb-float-hud">Đang mở Thánh Điện...</div>';
 }
 
-/* ==================== SẢNH 2: CHỢ ĐEN HUYỀN BÍ (LỘ TRỌN PHỐ ĐÈN LỒNG 2K + BẤM ITEM BUNG POPUP GIỮA TRANG) ==================== */
+/* ==================== SẢNH 2: CHỢ ĐEN — FULL 100% TOÀN BỘ BÙA & VẬT PHẨM ==================== */
 function getAllWbMarketItems_() {
-  return (typeof BASIC_ITEMS_S16 !== 'undefined' ? BASIC_ITEMS_S16 : []).concat(typeof SPELLS_15_S16 !== 'undefined' ? SPELLS_15_S16 : []);
+  var pv = AppState.pvpState || {}, pvpOn = AppState.pvpAttackOn !== false && pv.pvpAttackOn !== false;
+  var extras = [
+    { id: 'LOUPE', grp: 'STUDY', name: '🔍 Kính Lúp Soi Chữ (L2+ & Sổ Đen)', costKey: 'LOUPE_COST', fb: 1200, desc: 'Mở gợi ý 2 chữ cái đầu + loa đọc chuẩn (chỉ dùng ở Tự Luyện L2+ & Sổ Đen).' },
+    { id: 'STREAK', grp: 'STUDY', name: '🩹 Bùa Vá Chuỗi Ngày', costKey: 'STREAK_FIX_COST', fb: 1500, desc: 'Tự nối chuỗi ngày chuyên cần khi lỡ nghỉ học đúng 1 ngày.' },
+    { id: 'SP_DAIXA', grp: 'STUDY', name: '📜 Sắc Lệnh Đại Xá (VIP 1+)', costKey: 'SP_DAIXA_COST', fb: 24000, desc: 'Quét sạch 100% Sổ Đen trong 1 giây sang Sổ Tay Thù Vặt!' },
+    { id: 'PEACE_1D', grp: 'PVP', pvpOnly: true, name: '🛡️ Bùa Thổ - Bình An 1N', costKey: 'PEACE_1D_COST', fb: 2500, desc: '2 Lớp Giáp chặn 70% PvP suốt 24 giờ.' },
+    { id: 'PEACE_3D', grp: 'PVP', pvpOnly: true, name: '🛡️ Bùa Thổ - Bình An 3N', costKey: 'PEACE_3D_COST', fb: 6000, desc: '3 Lớp Giáp chặn 75% PvP suốt 72 giờ (mảnh ghép Thần Giáp 3N).' },
+    { id: 'PEACE_7D', grp: 'PVP', pvpOnly: true, name: '🛡️ Bùa Thổ - Bình An 7N (VIP 1+)', costKey: 'PEACE_7D_COST', fb: 12000, desc: '5 Lớp Giáp kiên cố chặn 80% PvP trọn 7 ngày!' },
+    { id: 'SP_REFLECT7D', grp: 'PVP', pvpOnly: true, name: '⚡ Gói Phản Đòn 7N (VIP 2+)', costKey: 'SP_REFLECT7D_COST', fb: 16000, desc: '4 lần Phản Đòn bí mật suốt 7 ngày (+3.400V/lần, Hũ +600V)!' },
+    { id: 'SP_SPY_CHECK', grp: 'PVP', pvpOnly: true, name: '🕵️ Bùa Thủy - Mật Thám', costKey: 'SP_SPY_CHECK_COST', fb: 1600, desc: 'Kiểm tra trạng thái lộ mặt các phi vụ 72h + tùy chọn Xóa Dấu 24h.' }
+  ];
+  var base = (typeof BASIC_ITEMS_S16 !== 'undefined' ? BASIC_ITEMS_S16 : []).map(function (x) {
+    return Object.assign({}, x, { grp: /^(COMBO_SCHOLAR|GR_|FC_)/.test(x.id) ? 'NGU_HANH' : 'STUDY' });
+  });
+  var spells = (typeof SPELLS_15_S16 !== 'undefined' ? SPELLS_15_S16 : []).map(function (x) {
+    var isSoc = /^(SP_MOC1|SP_MOC2|SP_HOA1|SP_HOA3|SP_THO2|SP_THUY3)$/.test(x.id);
+    return Object.assign({}, x, { grp: x.id === 'SP_THUY3' ? 'STUDY' : (isSoc ? 'SOC' : 'PVP'), pvpOnly: !isSoc });
+  });
+  var seen = {}, out = [];
+  base.concat(extras).concat(spells).forEach(function (it) {
+    if (!it || !it.id || seen[it.id]) return;
+    if (!pvpOn && it.pvpOnly) return;
+    seen[it.id] = true; out.push(it);
+  });
+  return out;
 }
 
 function openWbMarketDetailModal_(itemId) {
   var it = getAllWbMarketItems_().find(function (x) { return x.id === itemId; });
   if (!it) return;
   var inv = (AppState.profile && AppState.profile.inventory) || {}, gold = (AppState.profile && AppState.profile.gold) || 0;
-  var prBase = getRuleNum(it.costKey, 2000);
+  var prBase = getRuleNum(it.costKey, it.fb || 2000);
   var prInfo = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(prBase, true, true, it.id) : { finalPrice: prBase, discPct: 0 };
   var pr = prInfo.finalPrice || prBase, afterGold = gold - pr, qty = parseInt(inv[it.id], 10) || 0;
   var rar = (typeof getItemRarityMeta === 'function') ? getItemRarityMeta(it.id) : { label: 'Hiếm', badgeCls: 'rar-badge rare', cls: 'rar-rare' };
@@ -140,42 +140,43 @@ function openWbMarketDetailModal_(itemId) {
       '<div style="font-size:13px;font-weight:800;color:#78350f;">Ví: <b>' + fmtGold(gold) + 'V</b> · Sau mua: <b style="color:' + (afterGold >= 0 ? '#15803d' : '#dc2626') + ';">' + fmtGold(afterGold) + 'V</b></div>' +
       '<button type="button" class="btn v4-btn-cta ' + (gold < pr ? 'btn-disabled' : 'btn-yellow') + '" data-act="buyShopToBalo" data-id="' + escapeHtml(it.id) + '" data-ck="' + escapeHtml(it.costKey || '') + '" data-fb="' + prBase + '">🛒 Chốt Đơn (' + fmtGold(pr) + 'V)</button>' +
     '</div>';
-  AppUI.openModal('🏮 CHI TIẾT BẢO BỐI — ' + it.name, body, '#1e1b4b', '#fef08a', '<button type="button" class="btn v4-btn-thin btn-blue" data-act="openMarket">🏪 Toàn Bộ Chợ Đen</button>');
+  AppUI.openModal('🏮 CHI TIẾT BẢO BỐI — ' + it.name, body, '#1e1b4b', '#fef08a', '<button type="button" class="btn v4-btn-thin btn-blue" data-act="openMarketTab" data-tab="vip">👑 Xem VIP &amp; Đặc Quyền</button>');
 }
 
 function renderWbHallMarket_(p) {
-  var flt = V4WorldBClock.mktFilter || 'ALL', allItems = getAllWbMarketItems_();
-  var featured = allItems.filter(function (it) {
-    if (flt === 'STUDY') return /^(COMBO_SCHOLAR|GR_|FC_|ITM2)/.test(it.id);
-    if (flt === 'PVP') return /^SP_/.test(it.id);
-    return /^(COMBO_SCHOLAR|GR_SEAL|GR_SCISSOR|FC_MAGNET|ITM2|SP_KIM1|SP_KIM2|SP_THUY3)$/.test(it.id);
-  }).slice(0, 4);
-  var cards = featured.map(function (it) {
-    var pr = getRuleNum(it.costKey, 2000), ic = typeof s16ItemIconHtml === 'function' ? s16ItemIconHtml(it.id, '') : '✨';
-    return '<button type="button" class="wb-shelf-card" data-act="wbMktOpenItem" data-id="' + escapeHtml(it.id) + '">' + ic +
-      '<div style="font-size:12.5px;font-weight:800;color:#fef08a;line-height:1.25;">' + escapeHtml(it.name) + '</div>' +
-      '<span class="pill" style="background:#facc15;color:#111;font-size:11px;">💰 ' + fmtGold(pr) + 'V</span></button>';
+  var inv = (p && p.inventory) || {}, flt = V4WorldBClock.mktFilter || 'ALL', allItems = getAllWbMarketItems_();
+  var shown = allItems.filter(function (it) { return flt === 'ALL' ? true : it.grp === flt; });
+  var tabs = [
+    ['ALL', '✨ Tất Cả (' + allItems.length + ')'],
+    ['NGU_HANH', '☯️ 5 Bùa Ngũ Hành & Học Bá'],
+    ['STUDY', '⚖️ Học & Sổ Đen'],
+    ['PVP', '🛡️ Khiên & PvP'],
+    ['SOC', '🌿 Đồng Đội & 1v1']
+  ].map(function (t) {
+    return '<button type="button" class="btn v4-btn-thin ' + (flt === t[0] ? 'btn-yellow' : '') + '" style="' + (flt === t[0] ? '' : 'background:rgba(15,23,48,0.92);color:#e2e8f0;') + '" data-act="wbMktFilt" data-val="' + t[0] + '">' + t[1] + '</button>';
   }).join('');
-  return '<div class="wb-float-hud">' +
-      '<b style="font-size:15px;color:#fef08a;">🏮 CHỢ ĐEN HUYỀN BÍ — SĂN 5 BÙA NGŨ HÀNH &amp; BẢO BỐI</b>' +
-      '<div style="font-size:12px;color:#fde68a;margin-top:2px;">Bấm vào bất kỳ bảo bối hoặc nút danh mục bên dưới để mở popup chi tiết giữa trang!</div>' +
+  var tiles = shown.map(function (it) {
+    var pr = getRuleNum(it.costKey, it.fb || 2000), qty = parseInt(inv[it.id], 10) || 0;
+    var ic = typeof s16ItemIconHtml === 'function' ? s16ItemIconHtml(it.id, '') : '✨';
+    return '<button type="button" class="wb-mkt-tile' + (/^(COMBO_SCHOLAR|GR_SEAL|SP_DAIXA|PEACE_7D|SP_REFLECT7D)$/.test(it.id) ? ' is-gold' : '') + '" data-act="wbMktOpenItem" data-id="' + escapeHtml(it.id) + '">' + ic +
+      '<div style="font-size:11.5px;font-weight:800;color:#fef08a;line-height:1.25;">' + escapeHtml(it.name) + '</div>' +
+      '<div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;border-top:1px dashed rgba(250,204,21,0.3);padding-top:4px;"><b style="color:#facc15;">' + fmtGold(pr) + 'V</b>' + (qty ? ('<span style="color:#4ade80;">x' + qty + '</span>') : '<span style="color:#93c5fd;">Mua →</span>') + '</div></button>';
+  }).join('');
+
+  return '<div class="wb-float-hud" style="padding:6px 12px;">' +
+      '<b style="font-size:14.5px;color:#fef08a;">🏮 PHỐ CHỢ ĐEN HUYỀN BÍ — ĐẦY ĐỦ ' + allItems.length + ' BÙA &amp; BẢO BỐI</b>' +
     '</div>' +
-    '<div style="flex:1;"></div>' +
-    '<div class="wb-float-shelf">' + cards + '</div>' +
-    '<div class="wb-action-dock">' +
-      '<div class="wb-cta-row">' +
-        '<button type="button" class="btn wb-big-btn btn-yellow" data-act="openMarket">🏪 MỞ TOÀN BỘ CHỢ ĐEN (' + allItems.length + ' MÓN)</button>' +
-        '<button type="button" class="btn wb-big-btn btn-purple" data-act="openMarketTab" data-tab="vip">👑 ĐẶC QUYỀN VIP &amp; ĐẤU GIÁ</button>' +
+    '<div style="flex:1;min-height:90px;"></div>' +
+    '<div class="wb-mkt-frame">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+        '<div class="v4-hscroll">' + tabs + '</div>' +
+        '<div class="v4-hscroll"><button type="button" class="btn v4-btn-ico btn-purple" data-act="openMarketTab" data-tab="vip">👑 VIP</button><button type="button" class="btn v4-btn-ico btn-green" data-act="openGiftModal">🎁 Tặng</button></div>' +
       '</div>' +
-      '<div class="wb-pop-row">' +
-        '<button type="button" class="btn wb-pop-btn" data-act="wbMktFilt" data-val="ALL">✨ NỔI BẬT</button>' +
-        '<button type="button" class="btn wb-pop-btn" data-act="wbMktFilt" data-val="STUDY">📜 5 BÙA NGŨ HÀNH</button>' +
-        '<button type="button" class="btn wb-pop-btn" data-act="wbMktFilt" data-val="PVP">🛡️ BÙA PVP</button>' +
-        '<button type="button" class="btn wb-pop-btn" data-act="openGiftModal">🎁 TẶNG QUÀ BẠN</button>' +
-      '</div></div>';
+      '<div class="wb-mkt-scroll">' + tiles + '</div>' +
+    '</div>';
 }
 
-/* ==================== SẢNH 3: MẬT THẤT KHO BÁU & ĐÀI KHAI RƯƠNG (LỘ TRỌN VÒM RỒNG 2K + POPUP 30 Ô) ==================== */
+/* ==================== SẢNH 3: KHO BÁU HOÀNG GIA — ĐÀI RƯƠNG & 30 Ô MỞ RỘNG ==================== */
 function openWbVault30Modal_() {
   var p = AppState.profile || { gold: 0, inventory: {} }, pv = AppState.pvpState || {}, gold = p.gold || 0;
   var cSt = typeof getChestStateFE_ === 'function' ? getChestStateFE_(pv) : { daily: 0, quest: 0, vip2Bag: 0, vip3Bag: 0, tycoon: 0, keys: 0 };
@@ -206,7 +207,7 @@ function openWbVault30Modal_() {
       '<span class="pill" style="background:#f5f3ff;color:#5b21b6;">🗝️ Chìa khóa: x' + (cSt.keys || 0) + '</span></div>' +
     '<div class="wb-vault-30">' + slots30.join('') + '</div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:10px;">' + expCta +
-      '<button type="button" class="btn v4-btn-thin btn-purple" data-act="openBaloChests">🎁 Mở Đài Khai Rương Chi Tiết</button></div>';
+      '<button type="button" class="btn v4-btn-thin btn-purple" data-act="openBaloChests">🎁 Đài Khai Rương Chi Tiết</button></div>';
   AppUI.openModal('🎁 KHO 30 Ô RƯƠNG BÁU & MỞ RỘNG', body, '#7c2d12', '#fef08a', '<button type="button" class="btn v4-btn-thin btn-green" data-act="openFreeChestGuide">🎁 9 Cách Nhận Rương Free</button>');
 }
 
@@ -227,11 +228,10 @@ function renderWbHallBalo_(p, pv) {
       '<span class="pill" style="background:rgba(250,204,21,0.22);color:#fef08a;">Đang có: x' + ch.cnt + '</span></button>';
   }).join('');
 
-  return '<div class="wb-float-hud">' +
-      '<b style="font-size:15px;color:#fef08a;">🎒 MẬT THẤT KHO BÁU — HÀNH TRANG &amp; 30 Ô RƯƠNG</b>' +
-      '<div style="font-size:12px;color:#fde68a;margin-top:2px;">Hành trang: <b>' + ownedCnt + ' loại bùa</b> · Rương chờ mở: <b>' + totalChests + '</b> · Chìa khóa: <b>x' + (cSt.keys || 0) + '</b></div>' +
+  return '<div class="wb-float-hud" style="padding:6px 12px;">' +
+      '<b style="font-size:14.5px;color:#fef08a;">👑 KHO BÁU HOÀNG GIA — ' + totalChests + ' RƯƠNG BÁU &amp; ' + ownedCnt + ' LOẠI BÙA</b>' +
     '</div>' +
-    '<div style="flex:1;"></div>' +
+    '<div style="flex:1;min-height:110px;"></div>' +
     '<div class="wb-float-shelf">' + chests + '</div>' +
     '<div class="wb-action-dock">' +
       '<div class="wb-cta-row">' +
@@ -241,7 +241,7 @@ function renderWbHallBalo_(p, pv) {
       '<div class="wb-pop-row">' +
         '<button type="button" class="btn wb-pop-btn" data-act="openBaloChests">🗝️ ĐÀI KHAI RƯƠNG</button>' +
         '<button type="button" class="btn wb-pop-btn" data-act="expandChestBag">🔓 MỞ RỘNG KHO</button>' +
-        '<button type="button" class="btn wb-pop-btn" data-act="buyRoyalKey">🔑 MUA CHÌA KHÓA</button>' +
+        '<button type="button" class="btn wb-pop-btn" data-act="buyRoyalKey">🔑 CHÌA KHÓA (x' + (cSt.keys || 0) + ')</button>' +
         '<button type="button" class="btn wb-pop-btn" data-act="openFreeChestGuide">🎁 RƯƠNG MIỄN PHÍ</button>' +
       '</div></div>';
 }
@@ -253,8 +253,7 @@ function openWbBossTopPopup_() {
   var rows = topSrc.map(function (s, i) {
     return '<tr><td><b>#' + (i + 1) + '</b></td><td style="text-align:left;font-weight:800;">' + escapeHtml(s.name) + '</td><td style="color:#b45309;font-weight:900;">' + escapeHtml(s.val) + '</td></tr>';
   }).join('') || '<tr><td colspan="3">Chưa có dữ liệu bảng xếp hạng.</td></tr>';
-  var body = '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Hạng</th><th style="text-align:left;">Học Sinh</th><th>Thành Tích</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-  AppUI.openModal('🏆 TOP CÔNG THẦN PHÁ ẤN & PHÚ HÀO HOÀNG CUNG', body, '#7c2d12', '#fef08a', '<button type="button" class="btn v4-btn-thin btn-yellow" data-act="openLB">👑 Xem Đủ 4 BXH</button>');
+  AppUI.openModal('🏆 TOP CÔNG THẦN PHÁ ẤN & PHÚ HÀO', '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Hạng</th><th style="text-align:left;">Học Sinh</th><th>Thành Tích</th></tr></thead><tbody>' + rows + '</tbody></table></div>', '#7c2d12', '#fef08a', '<button type="button" class="btn v4-btn-thin btn-yellow" data-act="openLB">👑 Xem Đủ 4 BXH</button>');
 }
 
 function wbBuildActiveHallHtml_(p, pv) {
@@ -283,7 +282,7 @@ function renderWorldBMidnightStageHtml_(p, pv, isPrev) {
   startWorldBClock_();
   var hall = V4WorldBClock.hall || 'boss', gold = (p && p.gold) || 0;
   var clockTxt = lim > 0 ? ('⏳ ' + fmtWbClock_(Math.max(0, lim * 60 - V4WorldBClock.secToday))) : ('⏱️ ' + fmtWbClock_(V4WorldBClock.secToday));
-  var tabs = [['boss', '🐉 Tụ Bảo Bồn', '🐉 Boss'], ['sanctuary', '🏛️ Thánh Điện', '🏛️ Vệ Sĩ'], ['market', '🏮 Chợ Đen', '🏮 Chợ Đen'], ['balo', '🎒 Kho Rương', '🎒 Túi Đồ']];
+  var tabs = [['boss', '🐉 Tụ Bảo Bồn', '🐉 Boss'], ['sanctuary', '🏛️ Thánh Điện', '🏛️ Vệ Sĩ'], ['market', '🏮 Chợ Đen', '🏮 Chợ Đen'], ['balo', '👑 Kho Báu', '👑 Kho Báu']];
 
   return '<div class="wb-palace-full">' +
     '<div class="wb-nav-top">' +
@@ -308,8 +307,13 @@ function renderWorldBPalaceScreen_(root) {
   wbSyncDragonEngine_();
 }
 
-function handleV4WorldBClick(act, el) {
-  if (act === 'wbSwitchHall') { V4WorldBClock.hall = el.getAttribute('data-hall') || 'boss'; wbPatchHallInPlace_(); return true; }
+async function handleV4WorldBClick(act, el) {
+  if (typeof handleV4SanctuaryStageClick === 'function' && (await handleV4SanctuaryStageClick(act, el))) return true;
+  if (act === 'wbSwitchHall') {
+    V4WorldBClock.hall = el.getAttribute('data-hall') || 'boss';
+    if (V4WorldBClock.hall === 'sanctuary' && typeof V4SancStageState !== 'undefined') V4SancStageState.descentKey++;
+    wbPatchHallInPlace_(); return true;
+  }
   if (act === 'wbMktFilt') { V4WorldBClock.mktFilter = el.getAttribute('data-val') || 'ALL'; wbPatchHallInPlace_(); return true; }
   if (act === 'wbMktOpenItem') { openWbMarketDetailModal_(el.getAttribute('data-id') || ''); return true; }
   if (act === 'wbBaloTab') { V4WorldBClock.baloMobTab = el.getAttribute('data-tab') || 'chests'; wbPatchHallInPlace_(); return true; }

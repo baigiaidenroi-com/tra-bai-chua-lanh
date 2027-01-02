@@ -3152,14 +3152,14 @@ body.lite-mode .ticker-flash-inner { animation: none !important; padding-left: 0
 }
 
 /* =========================================================================
-   FILE: css_v4_world_b_palace.css | S16 v3.64 (OPEN-STAGE 2K HOÀNG CUNG KHÔNG BỊ CHE + RỒNG BAY 3D 2-CANVAS + POPUP GIỮA TRANG)
+   FILE: css_v4_world_b_palace.css | S16 v3.65 (RỒNG 2K PHUN LỬA + THÁNH ĐIỆN TIÊN HIỆP 3D + CHỢ ĐEN FULL MÓN + KHO BÁU 2K)
    ========================================================================= */
 
 body.wb-fullscreen { background: #070b1d !important; margin: 0 !important; padding: 0 !important; overflow-x: hidden; }
 body.wb-fullscreen .app-shell { max-width: 100vw !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
 body.wb-fullscreen .s16-tester-omni { border-radius: 0 !important; margin-bottom: 0 !important; border-left: 0 !important; border-right: 0 !important; border-top: 0 !important; }
 
-/* CENTERED POPUP IN WORLD B (Leaves glowing palace visible around edges!) */
+/* CENTERED POPUP IN WORLD B */
 body.wb-fullscreen #s16ModalOv { padding: 18px !important; background: rgba(6, 9, 22, 0.72) !important; }
 body.wb-fullscreen #s16ModalOv .modal-box {
   width: min(92vw, 940px) !important; max-width: 940px !important;
@@ -3168,68 +3168,40 @@ body.wb-fullscreen #s16ModalOv .modal-box {
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78) !important;
 }
 
-.wb-palace-full {
-  width: 100%; max-width: 100%; min-height: 100dvh; display: flex; flex-direction: column;
-  background: #070b1d; color: #fef3c7; position: relative; overflow-x: hidden;
-}
+.wb-palace-full { width: 100%; max-width: 100%; min-height: 100dvh; display: flex; flex-direction: column; background: #070b1d; color: #fef3c7; position: relative; overflow-x: hidden; }
 .wb-nav-top {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  background: rgba(9, 14, 34, 0.86);
-  border-bottom: 1.5px solid rgba(250, 204, 21, 0.55); padding: 6px 14px; min-height: 46px;
-  position: sticky; top: 0; z-index: 30;
+  background: rgba(9, 14, 34, 0.88); border-bottom: 1.5px solid rgba(250, 204, 21, 0.55);
+  padding: 6px 14px; min-height: 46px; position: sticky; top: 0; z-index: 30;
 }
 .wb-nav-tabs { display: flex; gap: 6px; align-items: center; }
 .wb-tab-btn {
   height: 32px; padding: 0 13px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer;
-  border: 1px solid rgba(250, 204, 21, 0.42); background: rgba(15, 23, 52, 0.88); color: #e2e8f0;
-  white-space: nowrap; transition: transform 0.14s ease, border-color 0.14s ease;
+  border: 1px solid rgba(250, 204, 21, 0.42); background: rgba(15, 23, 52, 0.88); color: #e2e8f0; white-space: nowrap;
+  transition: transform 0.14s ease, border-color 0.14s ease;
 }
 .wb-tab-btn:hover { border-color: #facc15; color: #fef08a; transform: translateY(-1px); }
 .wb-tab-btn.active { background: linear-gradient(135deg, #b45309, #eab308); color: #111827; border-color: #fef08a; }
 .wb-hud-right { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-.wb-gold-pill {
-  display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px;
-  background: rgba(250, 204, 21, 0.2); border: 1px solid #facc15; color: #fef08a; font-size: 12px; font-weight: 800; white-space: nowrap;
-}
-.wb-clock-pill {
-  display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px;
-  background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(250, 204, 21, 0.72); color: #fde68a; font-size: 12px; font-weight: 800; white-space: nowrap;
-}
+.wb-gold-pill { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: rgba(250, 204, 21, 0.2); border: 1px solid #facc15; color: #fef08a; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.wb-clock-pill { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(250, 204, 21, 0.72); color: #fde68a; font-size: 12px; font-weight: 800; white-space: nowrap; }
 
-/* OPEN-STAGE 2K PALACE CANVAS — 85%+ UNOBSTRUCTED BEAUTY! */
+/* OPEN-STAGE 2K PALACE CANVAS */
 .wb-stage-scene {
   position: relative; flex: 1; min-height: calc(100dvh - 82px);
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: 12px 18px 18px 18px; overflow: hidden; background-color: #090e24;
+  padding: 10px 16px 14px 16px; overflow: hidden; background-color: #090e24;
 }
-.wb-bg-anim {
-  position: absolute; inset: -3%; background-size: cover; background-position: center; background-repeat: no-repeat;
-  will-change: transform; animation: wbBgDrift 24s ease-in-out infinite alternate; pointer-events: none; z-index: 0;
-}
+.wb-bg-anim { position: absolute; inset: -3%; background-size: cover; background-position: center; background-repeat: no-repeat; will-change: transform; animation: wbBgDrift 24s ease-in-out infinite alternate; pointer-events: none; z-index: 0; }
 .wb-bg-sanctuary { background-image: url(assets/bg_wb_sanctuary.webp); }
 .wb-bg-market    { background-image: url(assets/bg_wb_market.webp); }
 .wb-bg-balo      { background-image: url(assets/bg_wb_balo.webp); }
 .wb-bg-boss      { background-image: url(assets/bg_wb_boss.webp); }
-
-/* ULTRA-LIGHT EDGE VEIL ONLY (Never covers the 2K palace painting in the middle!) */
-.wb-bg-veil {
-  position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: linear-gradient(180deg, rgba(7, 11, 29, 0.50) 0%, rgba(7, 11, 29, 0.06) 24%, rgba(7, 11, 29, 0.08) 68%, rgba(7, 11, 29, 0.82) 100%);
-}
-.wb-ambient-rays {
-  position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0.36;
-  background: radial-gradient(circle at 16% 26%, rgba(251, 146, 60, 0.28) 0%, transparent 34%),
-              radial-gradient(circle at 84% 24%, rgba(250, 204, 21, 0.26) 0%, transparent 34%);
-  will-change: opacity, transform; animation: wbGlowBreath 5.2s ease-in-out infinite alternate;
-}
+.wb-bg-veil { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(180deg, rgba(7, 11, 29, 0.45) 0%, rgba(7, 11, 29, 0.04) 22%, rgba(7, 11, 29, 0.06) 66%, rgba(7, 11, 29, 0.84) 100%); }
+.wb-ambient-rays { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0.34; background: radial-gradient(circle at 16% 26%, rgba(251, 146, 60, 0.28) 0%, transparent 34%), radial-gradient(circle at 84% 24%, rgba(250, 204, 21, 0.26) 0%, transparent 34%); will-change: opacity, transform; animation: wbGlowBreath 5.2s ease-in-out infinite alternate; }
 .wb-sparks-layer {
   position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden;
-  background-image:
-    radial-gradient(2.5px 2.5px at 14% 76%, rgba(254, 240, 138, 0.88), transparent),
-    radial-gradient(2px 2px at 32% 40%, rgba(253, 224, 71, 0.78), transparent),
-    radial-gradient(3px 3px at 54% 66%, rgba(251, 191, 36, 0.84), transparent),
-    radial-gradient(2px 2px at 76% 32%, rgba(254, 249, 195, 0.84), transparent),
-    radial-gradient(2.5px 2.5px at 88% 72%, rgba(251, 146, 60, 0.86), transparent);
+  background-image: radial-gradient(2.5px 2.5px at 14% 76%, rgba(254, 240, 138, 0.88), transparent), radial-gradient(2px 2px at 32% 40%, rgba(253, 224, 71, 0.78), transparent), radial-gradient(3px 3px at 54% 66%, rgba(251, 191, 36, 0.84), transparent), radial-gradient(2px 2px at 76% 32%, rgba(254, 249, 195, 0.84), transparent), radial-gradient(2.5px 2.5px at 88% 72%, rgba(251, 146, 60, 0.86), transparent);
   will-change: transform, opacity; animation: wbSparkFloat 7.5s linear infinite;
 }
 @keyframes wbBgDrift { 0% { transform: scale(1.0) translate3d(0, 0, 0); } 100% { transform: scale(1.04) translate3d(-1%, -0.7%, 0); } }
@@ -3241,119 +3213,139 @@ body.wb-fullscreen #s16ModalOv .modal-box {
 @keyframes dragonOrbit3D { 0% { transform: translate3d(-28%, -14%, 0) scale(0.8); } 50% { transform: translate3d(28%, 10%, 0) scale(1.05); } 100% { transform: translate3d(-28%, -14%, 0) scale(0.8); } }
 @keyframes wbDragonSway { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
 
-.wb-scene-inner {
-  position: relative; z-index: 4; width: 100%; max-width: 1220px; margin: 0 auto;
-  flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px;
+/* XIANXIA 3D HEAVENLY DESCENT ANIMATIONS (GPU transform + opacity ONLY!) */
+@keyframes wbXianxiaDescend {
+  0%   { transform: translate3d(0, -240px, 0) scale(0.42); opacity: 0; }
+  58%  { transform: translate3d(0, 12px, 0) scale(1.09, 0.91); opacity: 1; }
+  76%  { transform: translate3d(0, -10px, 0) scale(0.96, 1.05); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) scale(1, 1); opacity: 1; }
+}
+@keyframes wbBeamFlash {
+  0%   { opacity: 0; transform: scaleX(0.3); }
+  25%  { opacity: 0.95; transform: scaleX(1.25); }
+  100% { opacity: 0; transform: scaleX(2.0); }
+}
+@keyframes wbShockwave {
+  0%   { opacity: 0; transform: scale(0.25, 0.1); }
+  45%  { opacity: 0.95; transform: scale(0.85, 0.32); }
+  100% { opacity: 0; transform: scale(1.75, 0.62); }
+}
+@keyframes wbGuardianFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(0, -11px, 0) rotate(1.2deg); }
 }
 
-/* Slim Floating Top HUD Ribbon (Never blocks palace pillars!) */
-.wb-float-hud {
-  width: min(100%, 620px); background: rgba(9, 14, 34, 0.78);
-  border: 1.5px solid rgba(250, 204, 21, 0.6); border-radius: 14px;
-  padding: 8px 14px; text-align: center;
-}
+.wb-scene-inner { position: relative; z-index: 4; width: 100%; max-width: 1240px; margin: 0 auto; flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 8px; }
+.wb-float-hud { width: min(100%, 640px); background: rgba(9, 14, 34, 0.78); border: 1.5px solid rgba(250, 204, 21, 0.6); border-radius: 13px; padding: 8px 14px; text-align: center; }
 .wb-boss-hp-wrap { position: relative; height: 16px; background: rgba(15, 23, 42, 0.94); border: 1.5px solid #f59e0b; border-radius: 999px; overflow: hidden; margin: 5px 0 4px 0; }
 .wb-boss-hp-fill { position: relative; height: 100%; background: linear-gradient(90deg, #991b1b, #ef4444, #f97316); overflow: hidden; }
-.wb-boss-hp-fill::after {
-  content: ""; position: absolute; inset: 0; width: 42%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-  will-change: transform; animation: wbHpShimmer 2.5s linear infinite;
-}
+.wb-boss-hp-fill::after { content: ""; position: absolute; inset: 0; width: 42%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent); will-change: transform; animation: wbHpShimmer 2.5s linear infinite; }
 
-/* OPEN CENTERPIECE STAGE — 2-LAYER CANVAS ARTICULATED 3D DRAGON COILING AROUND TỤ BẢO BỒN! */
-.wb-drg-arena {
-  position: relative; width: min(96vw, 560px); height: 340px;
-  display: flex; align-items: center; justify-content: center;
-  margin: auto; cursor: pointer;
-}
+/* SẢNH 4 — BOSS TỤ BẢO BỒN + RỒNG 2K PHUN LỬA 2-CANVAS */
+.wb-drg-arena { position: relative; width: min(96vw, 620px); height: 350px; display: flex; align-items: center; justify-content: center; margin: auto; cursor: pointer; }
 .wb-drg-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .wb-drg-back { z-index: 2; }
-.wb-tbb-mouth-glow {
-  position: absolute; z-index: 2; width: 220px; height: 220px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(254, 240, 138, 0.58) 0%, rgba(250, 204, 21, 0.16) 54%, transparent 74%);
-  will-change: opacity, transform; animation: wbGlowBreath 2.6s ease-in-out infinite alternate; pointer-events: none;
-}
-.wb-tbb-pot-img {
-  position: relative; z-index: 3; width: 218px; height: 218px; object-fit: contain; pointer-events: none;
-  will-change: transform; animation: wbPotPulse 3.2s ease-in-out infinite;
-}
+.wb-tbb-mouth-glow { position: absolute; z-index: 2; width: 225px; height: 225px; border-radius: 50%; background: radial-gradient(circle, rgba(254, 240, 138, 0.58) 0%, rgba(250, 204, 21, 0.16) 54%, transparent 74%); will-change: opacity, transform; animation: wbGlowBreath 2.6s ease-in-out infinite alternate; pointer-events: none; }
+.wb-tbb-pot-img { position: relative; z-index: 3; width: 215px; height: 215px; object-fit: contain; pointer-events: none; will-change: transform; animation: wbPotPulse 3.2s ease-in-out infinite; }
 .wb-drg-front { z-index: 4; }
 .wb-tbb-dragon-img { display: block; }
 
-/* OPEN CENTERPIECE — SẢNH 1 LINH VỆ SĨ ĐỨNG TRỰC TIẾP TRÊN TRẬN PHÁP HOÀNG CUNG */
-.wb-open-guardian {
-  position: relative; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; margin: auto; text-align: center;
+/* SẢNH 1 — THÁNH ĐIỆN TIÊN HIỆP 3D (NHÂN VẬT KHÔNG NỀN TO RÕ + 5 LV TRÊN ĐẦU + ROSTER 24 CON ĐÁY) */
+.wb-evo-float-bar {
+  width: min(100%, 700px); background: rgba(10, 15, 36, 0.90);
+  border: 1.5px solid #facc15; border-radius: 14px; padding: 8px 10px; z-index: 12;
 }
-.wb-guardian-stage { position: relative; width: 240px; height: 240px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.wb-halo-ring {
-  position: absolute; inset: 2px; border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(250, 204, 21, 0.08), rgba(250, 204, 21, 0.72), rgba(249, 115, 22, 0.2), rgba(250, 204, 21, 0.75), rgba(250, 204, 21, 0.08));
-  will-change: transform; animation: wbHaloSpin 13s linear infinite; pointer-events: none;
+.wb-evo-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.wb-evo-pill {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px;
+  border-radius: 10px; border: 1.5px solid rgba(250, 204, 21, 0.35);
+  background: rgba(18, 28, 58, 0.9); color: #e2e8f0; font-size: 11px; font-weight: 800; cursor: pointer;
 }
-.wb-halo-core { position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(circle, rgba(254, 240, 138, 0.34) 0%, transparent 72%); pointer-events: none; }
-.wb-guardian-img { position: relative; z-index: 2; width: 204px; height: 204px; object-fit: contain; will-change: transform; animation: wbPotPulse 3.6s ease-in-out infinite; }
-.wb-exp-bar { width: 100%; height: 9px; background: rgba(15, 23, 42, 0.92); border: 1px solid #f59e0b; border-radius: 999px; overflow: hidden; margin: 4px 0 0 0; }
-.wb-exp-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #facc15, #fef08a); }
+.wb-evo-pill.active { border-color: #facc15; background: rgba(180, 83, 9, 0.72); color: #fef08a; }
+.wb-evo-pill.is-max.active { border-color: #ef4444; background: linear-gradient(135deg, #991b1b, #d97706); }
+.wb-evo-ic { width: 38px; height: 38px; object-fit: contain; border-radius: 50%; }
 
-/* BIG CLEAR ROYAL FLOATING ACTION BUTTONS (Tap -> Opens Centered Popup!) */
-.wb-action-dock {
-  width: min(100%, 860px); display: flex; flex-direction: column; gap: 8px; align-items: center;
+.wb-xianxia-stage {
+  position: relative; width: min(92vw, 420px); height: 315px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  margin: auto; cursor: pointer;
 }
-.wb-cta-row {
-  width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+.wb-heaven-beam {
+  position: absolute; top: -180px; bottom: 26px; width: 140px; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgba(254, 240, 138, 0) 0%, rgba(254, 240, 138, 0.72) 45%, rgba(250, 204, 21, 0.92) 95%, transparent 100%);
+  will-change: transform, opacity; animation: wbBeamFlash 0.85s ease-out forwards;
 }
-.wb-pop-row {
-  width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+.wb-shockwave {
+  position: absolute; bottom: 18px; width: 250px; height: 90px; border-radius: 50%; pointer-events: none; z-index: 1;
+  border: 4px solid rgba(254, 240, 138, 0.92); box-shadow: inset 0 0 24px rgba(250, 204, 21, 0.65);
+  will-change: transform, opacity; animation: wbShockwave 0.95s ease-out 0.35s forwards; opacity: 0;
 }
-.wb-big-btn {
-  height: 46px !important; min-height: 46px !important; padding: 0 16px !important;
-  font-size: 14.5px !important; font-weight: 900 !important; border-radius: 12px !important;
-  border: 2px solid #fef08a !important; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
-  white-space: nowrap !important;
+.wb-xianxia-landing { position: relative; z-index: 3; will-change: transform, opacity; animation: wbXianxiaDescend 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.wb-xianxia-float { will-change: transform; animation: wbGuardianFloat 3.0s ease-in-out 0.8s infinite; }
+.wb-xianxia-char { width: 270px; height: 270px; object-fit: contain; display: block; background: transparent !important; border: none !important; }
+.wb-char-nameplate {
+  position: relative; z-index: 4; margin-top: -6px; padding: 3px 14px; border-radius: 999px;
+  background: rgba(9, 14, 34, 0.86); border: 1.5px solid #facc15; color: #fef08a; font-size: 13px; font-weight: 900;
 }
-.wb-pop-btn {
-  height: 40px !important; min-height: 40px !important; padding: 0 12px !important;
-  font-size: 13px !important; font-weight: 800 !important; border-radius: 11px !important;
-  background: rgba(12, 19, 44, 0.88) !important; color: #fef08a !important;
-  border: 1.5px solid rgba(250, 204, 21, 0.65) !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
-  white-space: nowrap !important;
+.wb-sanc-bottom { width: min(100%, 960px); }
+.wb-sanc-roster { padding: 5px 4px; background: rgba(9, 14, 34, 0.74); border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 12px; }
+.wb-ros-chip {
+  position: relative; width: 72px; padding: 5px 4px; border-radius: 10px;
+  background: rgba(16, 26, 54, 0.88); border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #f8fafc; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
 }
-.wb-pop-btn:hover { background: rgba(120, 53, 15, 0.86) !important; border-color: #facc15 !important; }
+.wb-ros-chip.sel { border-color: #facc15; background: rgba(180, 83, 9, 0.65); }
+.wb-ros-chip.locked { opacity: 0.72; }
+.wb-ros-img { width: 42px; height: 42px; object-fit: contain; }
+.wb-ros-nm { font-size: 10px; font-weight: 800; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.wb-ros-lv { font-size: 9.5px; color: #facc15; font-weight: 800; }
+.wb-ros-star { position: absolute; top: 2px; right: 3px; font-size: 10px; }
 
-/* Open-Stage Floating Shelf for Market & 4 Chests (Never hides the palace roof!) */
-.wb-float-shelf {
-  width: min(100%, 960px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+/* SẢNH 2 — CHỢ ĐEN KHUNG CHỌN ĐẦY ĐỦ 100% BÙA & ITEM (CHỪA THOÁNG NỬA TRÊN THẤY PHỐ ĐÈN LỒNG 2K) */
+.wb-mkt-frame {
+  width: min(100%, 1060px); background: rgba(9, 14, 34, 0.86);
+  border: 1.5px solid rgba(250, 204, 21, 0.65); border-radius: 15px; padding: 10px 12px;
 }
-.wb-shelf-card {
-  background: rgba(10, 16, 38, 0.84); border: 1.5px solid rgba(250, 204, 21, 0.55); border-radius: 13px;
-  padding: 10px 8px; text-align: center; cursor: pointer; color: #fef3c7;
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
+.wb-mkt-scroll {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+  max-height: 39vh; overflow-y: auto; padding-right: 3px; margin-top: 8px;
+}
+.wb-mkt-tile {
+  background: rgba(18, 28, 56, 0.92); border: 1px solid rgba(250, 204, 21, 0.42); border-radius: 11px;
+  padding: 8px 6px; text-align: center; cursor: pointer; color: #fef3c7;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px;
   transition: transform 0.14s ease, border-color 0.14s ease;
 }
-.wb-shelf-card:hover { transform: translateY(-3px); border-color: #facc15; }
-.wb-shelf-card img { width: 58px; height: 58px; object-fit: contain; }
+.wb-mkt-tile:hover { transform: translateY(-2px); border-color: #facc15; }
+.wb-mkt-tile.is-gold { border-color: #facc15; background: rgba(92, 42, 14, 0.78); }
+.wb-mkt-tile img { width: 46px; height: 46px; object-fit: contain; }
 
-/* 30-Slot Expandable Vault Grid inside Centered Popup */
+/* BIG CLEAR ROYAL BUTTONS + CHEST SHELF + 30-SLOT POPUP */
+.wb-action-dock { width: min(100%, 880px); display: flex; flex-direction: column; gap: 7px; align-items: center; }
+.wb-cta-row { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wb-pop-row { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wb-big-btn { height: 44px !important; min-height: 44px !important; padding: 0 14px !important; font-size: 14px !important; font-weight: 900 !important; border-radius: 12px !important; border: 2px solid #fef08a !important; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important; white-space: nowrap !important; }
+.wb-pop-btn { height: 38px !important; min-height: 38px !important; padding: 0 10px !important; font-size: 12.5px !important; font-weight: 800 !important; border-radius: 10px !important; background: rgba(12, 19, 44, 0.88) !important; color: #fef08a !important; border: 1.5px solid rgba(250, 204, 21, 0.65) !important; white-space: nowrap !important; }
+.wb-pop-btn:hover { background: rgba(120, 53, 15, 0.88) !important; border-color: #facc15 !important; }
+.wb-float-shelf { width: min(100%, 920px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wb-shelf-card { background: rgba(10, 16, 38, 0.84); border: 1.5px solid rgba(250, 204, 21, 0.55); border-radius: 13px; padding: 9px 8px; text-align: center; cursor: pointer; color: #fef3c7; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform 0.14s ease, border-color 0.14s ease; }
+.wb-shelf-card:hover { transform: translateY(-3px); border-color: #facc15; }
+.wb-shelf-card img { width: 56px; height: 56px; object-fit: contain; }
 .wb-vault-30 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 8px 0 10px 0; }
-.wb-vslot {
-  aspect-ratio: 1; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #f8fafc;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-size: 10.5px; font-weight: 800; color: #64748b; cursor: pointer; padding: 3px;
-}
+.wb-vslot { aspect-ratio: 1; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 800; color: #64748b; cursor: pointer; padding: 3px; }
 .wb-vslot.filled { border-color: #d97706; background: #fef3c7; color: #92400e; }
 .wb-vslot.filled img { width: 72%; height: 72%; object-fit: contain; }
 .wb-vslot.locked { border-style: dashed; border-color: #d97706; color: #b45309; background: #fffbeb; }
 .wb-vslot.locked-vip { border-style: dashed; border-color: #7c3aed; color: #6d28d9; background: #f5f3ff; }
-
 .wb-curtain-lock { padding: 28px 18px; text-align: center; background: radial-gradient(circle at top, #1e1b4b, #090d1f); color: #fef3c7; border-radius: 16px; border: 2px solid #f59e0b; max-width: 680px; margin: 16px auto; }
 .wb-mob-dock, .wb-balo-mob-switch { display: none; }
 
-/* Lite Mode — 0% Animation */
+/* Lite Mode */
 body.lite-mode .wb-bg-anim, body.lite-mode .wb-ambient-rays, body.lite-mode .wb-sparks-layer,
-body.lite-mode .wb-halo-ring, body.lite-mode .wb-tbb-mouth-glow, body.lite-mode .wb-tbb-pot-img,
-body.lite-mode .wb-guardian-img, body.lite-mode .wb-boss-hp-fill::after { animation: none !important; }
-body.lite-mode .wb-ambient-rays, body.lite-mode .wb-sparks-layer { display: none !important; }
+body.lite-mode .wb-heaven-beam, body.lite-mode .wb-shockwave, body.lite-mode .wb-xianxia-landing,
+body.lite-mode .wb-xianxia-float, body.lite-mode .wb-tbb-mouth-glow, body.lite-mode .wb-tbb-pot-img,
+body.lite-mode .wb-boss-hp-fill::after { animation: none !important; }
+body.lite-mode .wb-ambient-rays, body.lite-mode .wb-sparks-layer, body.lite-mode .wb-heaven-beam, body.lite-mode .wb-shockwave { display: none !important; }
 
 /* R-069 stage utility aliases */
 .wb-stage-shell { width: 100%; margin: 0 auto; }
@@ -3361,6 +3353,7 @@ body.lite-mode .wb-ambient-rays, body.lite-mode .wb-sparks-layer { display: none
 .wb-4grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .wb-corner-card { position: relative; border-radius: 14px; overflow: hidden; }
 
+@media (max-width: 960px) { .wb-mkt-scroll { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .wb-bg-sanctuary { background-image: url(assets/bg_wb_sanctuary_mob.webp); }
   .wb-bg-market    { background-image: url(assets/bg_wb_market_mob.webp); }
@@ -3369,32 +3362,21 @@ body.lite-mode .wb-ambient-rays, body.lite-mode .wb-sparks-layer { display: none
 }
 @media (max-width: 820px) {
   body.wb-fullscreen #s16ModalOv { padding: 10px !important; }
-  body.wb-fullscreen #s16ModalOv .modal-box {
-    width: 94vw !important; max-width: 94vw !important;
-    height: auto !important; max-height: 84dvh !important;
-    border-radius: 16px !important; border: 2px solid #facc15 !important;
-  }
+  body.wb-fullscreen #s16ModalOv .modal-box { width: 94vw !important; max-width: 94vw !important; height: auto !important; max-height: 84dvh !important; border-radius: 16px !important; border: 2px solid #facc15 !important; }
   .wb-nav-top { padding: 5px 8px; min-height: 42px; gap: 5px; }
   .wb-nav-tabs { display: none; }
   .wb-stage-scene { padding: 8px 8px 66px 8px; min-height: calc(100dvh - 42px); }
-  .wb-drg-arena { height: 275px; }
-  .wb-tbb-pot-img { width: 168px; height: 168px; }
-  .wb-guardian-stage { width: 192px; height: 192px; }
-  .wb-guardian-img { width: 162px; height: 162px; }
+  .wb-drg-arena { height: 280px; }
+  .wb-tbb-pot-img { width: 164px; height: 164px; }
+  .wb-xianxia-stage { height: 245px; }
+  .wb-xianxia-char { width: 215px; height: 215px; }
+  .wb-mkt-scroll { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 42vh; }
   .wb-pop-row, .wb-float-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .wb-big-btn { height: 42px !important; min-height: 42px !important; font-size: 13px !important; padding: 0 10px !important; }
-  .wb-pop-btn { height: 38px !important; min-height: 38px !important; font-size: 12px !important; padding: 0 8px !important; }
+  .wb-big-btn { height: 40px !important; min-height: 40px !important; font-size: 12.5px !important; padding: 0 8px !important; }
+  .wb-pop-btn { height: 36px !important; min-height: 36px !important; font-size: 11.5px !important; padding: 0 7px !important; }
   .wb-vault-30 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
-  .wb-mob-dock {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
-    background: rgba(8, 12, 30, 0.96); border-top: 1.5px solid #f59e0b;
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom)) 6px;
-  }
-  .wb-mob-dock button {
-    height: 40px; border: 1px solid rgba(250, 204, 21, 0.32); border-radius: 9px; padding: 0 4px;
-    background: rgba(15, 23, 48, 0.92); color: #e2e8f0; font-size: 11.5px; font-weight: 800; white-space: nowrap;
-  }
+  .wb-mob-dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: rgba(8, 12, 30, 0.96); border-top: 1.5px solid #f59e0b; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)) 6px; }
+  .wb-mob-dock button { height: 40px; border: 1px solid rgba(250, 204, 21, 0.32); border-radius: 9px; padding: 0 4px; background: rgba(15, 23, 48, 0.92); color: #e2e8f0; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
   .wb-mob-dock button.active { background: linear-gradient(135deg, #ca8a04, #facc15); color: #111827; border-color: #fef08a; }
 }
 
@@ -3443,7 +3425,7 @@ var S16FlightLog = (function () {
   var ERR_CATS = { JS_ERR: 1, PROMISE_ERR: 1, RES_ERR: 1, RENDER_ERR: 1, CONSOLE_ERR: 1, API_ERR: 1, NET_ERR: 1, UI_OVERFLOW_ERR: 1 };
 
   try {
-    var curV = 'v3.64', oldV = S16Session.getItem('s16_flight_ver');
+    var curV = 'v3.65', oldV = S16Session.getItem('s16_flight_ver');
     if (oldV !== curV) { S16Session.removeItem(STORE_KEY); S16Session.setItem('s16_flight_ver', curV); }
     var prev = JSON.parse(S16Session.getItem(STORE_KEY) || '[]');
     if (Array.isArray(prev) && prev.length) entries = prev.slice(-MAX_PERSIST);
@@ -3581,7 +3563,7 @@ var S16FlightLog = (function () {
       mode: 'telemetryAction', cmd: 'ingestBatch', batchId: batchId,
       grade: st.grade || S16Local.getItem('s16_last_grade') || 'SANDBOX',
       studentId: st.studentId || 'T11', studentToken: st.studentToken || '', adminToken: st.adminToken || '',
-      clientVersion: cfg.CLIENT_VERSION || 'v3.64',
+      clientVersion: cfg.CLIENT_VERSION || 'v3.65',
       device: getDeviceTag_(),
       errors: snap
     };
@@ -3741,8 +3723,8 @@ var S16FlightLog = (function () {
 var S16_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbySPvsBdKfx1IIiEnaODNtrRqqFg40sfVOfYXZtZ8sRcNoiGfSY2fZ5WgY0zMetJQc1Nw/exec',
   ENV_MODE: 'SANDBOX',
-  CLIENT_VERSION: 'v3.64',
-  BUILD_ID: 'BLD-20270102-S16-v3.64'
+  CLIENT_VERSION: 'v3.65',
+  BUILD_ID: 'BLD-20270102-S16-v3.65'
 };
 var PETS_S16 = [
   { id: 1,  icon: '🐒', img: 'v3_pet_01_lv1', name: 'Tôn Ngộ Không' },        { id: 2,  icon: '🪷', img: 'v3_pet_02_lv1', name: 'Đường Tam Tạng' },
@@ -12387,7 +12369,7 @@ async function handleAdminTs10StudioClick_(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_ingest.js | S16 v3.64 — BUOC 3 (ZERO-DOM-TEXT DRIVE HOAN THIEN) & BUOC 4 (STAGING)
+// FILE: js_admin_ts10_ingest.js | S16 v3.65 — BUOC 3 (ZERO-DOM-TEXT DRIVE HOAN THIEN) & BUOC 4 (STAGING)
 // =========================================================================
 
 var AdmTs10IngestState = { data: null, loadedGrade: '', selectedJobId: '', syncing: false, lastError: '' };
@@ -12482,7 +12464,7 @@ function renderAdmTs10IngestHtml_() {
             var au = safeDriveUrl_(a.url);
             return au ? ('<a class="s16-file-chip" href="' + escapeHtml(au) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;border-color:#16a34a;color:#14532d;">📄 ' + escapeHtml(a.name) + ' <small>(' + (a.sizeKb || 0) + ' KB)</small></a>') : '';
           }).join('') + '</div></div>')
-      : '<div style="margin-top:8px;color:#64748b;font-size:13.5px;">Các mẻ chạy từ bản v3.64 trở đi sẽ tự động tải toàn bộ file Word (.docx) &amp; Markdown (.md) hoàn thiện lên Google Drive để bấm mở ngay tại đây.</div>';
+      : '<div style="margin-top:8px;color:#64748b;font-size:13.5px;">Các mẻ chạy từ bản v3.65 trở đi sẽ tự động tải toàn bộ file Word (.docx) &amp; Markdown (.md) hoàn thiện lên Google Drive để bấm mở ngay tại đây.</div>';
 
     jobBody = '<div style="background:#f8fafc;border:1.5px solid #93c5fd;border-radius:10px;padding:12px 14px;margin-top:10px;">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
@@ -12556,7 +12538,7 @@ async function handleAdminTs10IngestClick_(act, el) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.64 — TOP BAR LED, TIER BEST & CAM NANG
+// FILE: js_admin_ts10_keyhub_guide.js | S16 v3.65 — TOP BAR LED, TIER BEST & CAM NANG
 // MO TA: 1. Dan den chip LED LIVE tren Top Bar Admin (nhap nhay that khi AI chay).
 //        2. Chu thich day du moi ky hieu (Ban 503, HAN=0, Nghi 1p, Het ngay, Ko mo...).
 //        3. Bang tu van "Tier nao xai viec gi la BEST" thong minh, gon mat.
@@ -12864,7 +12846,7 @@ function renderKhModelPickerHtml_(v, dis) {
 
 
 // =========================================================================
-// FILE: js_ai_inspector.js | S16 v3.64 — AI PROVENANCE & DRIVE LIVE MERGER
+// FILE: js_ai_inspector.js | S16 v3.65 — AI PROVENANCE & DRIVE LIVE MERGER
 // MO TA: 1. AN 100% tren moi tai khoan hoc sinh thuong (0 lo ten model AI!).
 //        2. CHI hien tren T1, T2 va Admin T11: hien ro model/tier tao noi dung,
 //           menu chon ALL MODEL xep Tier S+ -> D + GROQ, nut [AI CHAY LAI],
@@ -13106,7 +13088,7 @@ function renderPenaltyInspectorBarHtml_(modelId, selId, actName, extraAttr, visi
 
 
 // =========================================================================
-// FILE: js_ai_diff_studio.js | S16 v3.64 — DIFF SONG SONG & SUPER PROMPT
+// FILE: js_ai_diff_studio.js | S16 v3.65 — DIFF SONG SONG & SUPER PROMPT
 // MO TA: 1. So sanh SONG SONG Ban Cu vs Ban Moi (AI Chay Lai / Super Prompt)
 //           kem Kiem dinh 5 Cong + Chon ghep tung truong (Cherry-Pick).
 //        2. Xuat Super Prompt (Don le & Hang loat) mang ra Chat Neon/Pro
@@ -13515,7 +13497,7 @@ async function handleAiInspectorChange_(target) {
 
 
 // =========================================================================
-// FILE: js_admin_ts10_keyhub.js | S16 v3.64 — CLOUD AI KEY HUB PRO (TAB 7.5)
+// FILE: js_admin_ts10_keyhub.js | S16 v3.65 — CLOUD AI KEY HUB PRO (TAB 7.5)
 // MO TA: Chuyen tab 0ms khong lag, soi gom 3 cot/luot nhanh gap 3x,
 //        xep hang Model tu XIN NHAT (S+) -> DOM NHAT (D), co nut soi rieng
 //        cac key vang/loi trong 3 giay & dich loi Google/Groq chuan xac.
@@ -13580,7 +13562,7 @@ async function loadAdminKeyHub_(force) {
         }).catch(function () {});
       }
     } else {
-      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.64.');
+      AdmKeyHubState.lastErr = String((res && res.message) || 'Chưa đồng bộ GAS v3.65.');
     }
   } catch (e) {
     AdmKeyHubState.lastErr = 'Lỗi tải Cloud Key Hub: ' + String((e && e.message) || e);
@@ -16615,67 +16597,61 @@ async function handleV4ParentLogClick(act, el) {
 
 
 // =========================================================================
-// FILE: js_v4_dragon_orbit.js | S16 v3.64
-// MO TA: Dong co Rong Vang 3D (48 dot song uon luon) bay VONG QUANH Tu Bao Bon
-//        tach 2 lop Canvas (Back z<0 sau hu | Front z>=0 truoc hu) chuan 60fps GPU,
-//        tu tam dung khi an tab/mo modal/bat May Yeu (0 lag, 0 backdrop-filter).
+// FILE: js_v4_dragon_orbit.js | S16 v3.65
+// MO TA: Than Long Vang 2K (texture RGBA dau/than vay/duoi lua that) bay VONG QUANH
+//        uon luon 3D (z<0 sau hu | z>=0 truoc hu) quanh Tu Bao Bon + PHUN LUA RUC RO!
 // =========================================================================
 
 var V4DragonOrbit3D = (function () {
-  var _raf = 0, _t = 0, _lastTs = 0, _sparks = [], _running = false;
-  var SEGS = 46, FOV = 520;
+  var _raf = 0, _t = 0, _lastTs = 0, _sparks = [], _flames = [], _running = false;
+  var SEGS = 34, FOV = 540;
+  var _imgs = { head: null, body: null, tail: null, ready: false };
+
+  function loadSprites_() {
+    if (_imgs.head) return;
+    var mk = function (src) { var im = new Image(); im.decoding = 'async'; im.src = src; return im; };
+    _imgs.head = mk('assets/dragon_head.webp');
+    _imgs.body = mk('assets/dragon_body.webp');
+    _imgs.tail = mk('assets/dragon_tail.webp');
+  }
 
   function initSparks_() {
     _sparks = [];
-    for (var i = 0; i < 24; i++) {
-      _sparks.push({
-        a: Math.random() * Math.PI * 2,
-        r: 22 + Math.random() * 92,
-        y: (Math.random() - 0.5) * 110,
-        vy: 14 + Math.random() * 26,
-        sz: 1.4 + Math.random() * 2.4,
-        life: Math.random()
-      });
+    for (var i = 0; i < 20; i++) {
+      _sparks.push({ a: Math.random() * Math.PI * 2, r: 24 + Math.random() * 96, y: (Math.random() - 0.5) * 110, vy: 15 + Math.random() * 24, sz: 1.4 + Math.random() * 2.2, life: Math.random() });
     }
   }
 
   function resizePair_(cBack, cFront, wrap) {
-    var w = Math.max(280, Math.min(620, Math.round(wrap.clientWidth || 460)));
-    var h = Math.max(240, Math.min(410, Math.round(wrap.clientHeight || 320)));
+    var w = Math.max(300, Math.min(680, Math.round(wrap.clientWidth || 520)));
+    var h = Math.max(250, Math.min(430, Math.round(wrap.clientHeight || 340)));
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
     if (cBack.width !== pw || cBack.height !== ph) {
-      cBack.width = pw; cBack.height = ph;
-      cFront.width = pw; cFront.height = ph;
+      cBack.width = pw; cBack.height = ph; cFront.width = pw; cFront.height = ph;
     }
     return { w: w, h: h, dpr: dpr };
   }
 
   function bodyRadius_(idx, maxR) {
-    if (idx === 0) return maxR * 0.92;
-    if (idx < 5) return maxR * (0.82 + idx * 0.045);
-    var u = (idx - 5) / (SEGS - 6);
-    return Math.max(2.6, maxR * (1.0 - Math.pow(u, 1.35) * 0.84));
+    if (idx <= 2) return maxR * (0.94 + idx * 0.03);
+    var u = (idx - 2) / Math.max(1, SEGS - 3);
+    return Math.max(5.5, maxR * (1.0 - Math.pow(u, 1.25) * 0.68));
   }
 
   function buildSpine_(t, w, h) {
     var cx = w * 0.5, cy = h * 0.50;
-    var rx = Math.min(w * 0.37, 195), rz = Math.min(w * 0.30, 145);
-    var maxR = Math.max(10.5, Math.min(16.5, w * 0.032));
+    var rx = Math.min(w * 0.38, 215), rz = Math.min(w * 0.31, 155);
+    var maxR = Math.max(16, Math.min(24, w * 0.042));
     var pts = [];
     for (var i = 0; i < SEGS; i++) {
-      var th = t * 1.18 - i * 0.118;
-      var x3 = rx * Math.cos(th);
-      var z3 = rz * Math.sin(th);
-      // True helical undulation: rises behind the treasure pot, sweeps low & close across the front
-      var wave = Math.sin(th * 2.0 + t * 0.85) * (h * 0.105);
-      var coil = Math.sin(th - 0.35) * (h * 0.115);
-      var y3 = -h * 0.05 + wave + coil;
-      var persp = FOV / Math.max(140, FOV - z3);
-      pts.push({
-        i: i, x: cx + x3 * persp, y: cy + y3 * persp, z: z3,
-        s: persp, r: bodyRadius_(i, maxR) * persp, th: th
-      });
+      var th = t * 1.12 - i * 0.145;
+      var x3 = rx * Math.cos(th), z3 = rz * Math.sin(th);
+      var wave = Math.sin(th * 2.0 + t * 0.9) * (h * 0.095);
+      var coil = Math.sin(th - 0.3) * (h * 0.11);
+      var y3 = -h * 0.06 + wave + coil;
+      var persp = FOV / Math.max(145, FOV - z3);
+      pts.push({ i: i, x: cx + x3 * persp, y: cy + y3 * persp, z: z3, s: persp, r: bodyRadius_(i, maxR) * persp, th: th });
     }
     for (var k = 0; k < SEGS; k++) {
       var prev = pts[Math.max(0, k - 1)], next = pts[Math.min(SEGS - 1, k + 1)];
@@ -16684,157 +16660,116 @@ var V4DragonOrbit3D = (function () {
     return pts;
   }
 
-  function drawTailPlume_(ctx, p, dim) {
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.ang + Math.PI);
-    var g = ctx.createLinearGradient(0, 0, 34 * p.s, 0);
-    g.addColorStop(0, dim ? 'rgba(217,119,6,0.9)' : 'rgba(254,240,138,0.98)');
-    g.addColorStop(0.55, dim ? 'rgba(234,88,12,0.75)' : 'rgba(250,204,21,0.92)');
-    g.addColorStop(1, 'rgba(239,68,68,0)');
-    ctx.fillStyle = g;
-    for (var k = -1; k <= 1; k++) {
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(15 * p.s, k * 10 * p.s, 36 * p.s, k * 5 * p.s);
-      ctx.quadraticCurveTo(14 * p.s, k * 3 * p.s, 0, 0);
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function drawClaw_(ctx, p, side, dim) {
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.ang + side * 1.15);
-    ctx.strokeStyle = dim ? '#b45309' : '#facc15';
-    ctx.lineWidth = Math.max(2, 3.2 * p.s);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(10 * p.s, 6 * p.s);
-    ctx.lineTo(18 * p.s, 2 * p.s);
-    ctx.stroke();
-    ctx.strokeStyle = '#fef9c3';
-    ctx.lineWidth = Math.max(1.2, 1.8 * p.s);
-    for (var c = -1; c <= 1; c++) {
-      ctx.beginPath();
-      ctx.moveTo(17 * p.s, 2 * p.s);
-      ctx.lineTo((23 + (c === 0 ? 2 : 0)) * p.s, (2 + c * 4.5) * p.s);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
   function drawSegment_(ctx, p, dim) {
-    var r = p.r;
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.ang);
-
-    // Subtle fiery golden aura behind body
-    ctx.fillStyle = dim ? 'rgba(217,119,6,0.16)' : 'rgba(250,204,21,0.28)';
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 1.42, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Metallic golden scale cylinder gradient
-    var grad = ctx.createRadialGradient(-r * 0.25, -r * 0.35, r * 0.12, 0, 0, r * 1.05);
-    if (dim) {
-      grad.addColorStop(0, '#fde68a');
-      grad.addColorStop(0.45, '#d97706');
-      grad.addColorStop(0.85, '#92400e');
-      grad.addColorStop(1, '#451a03');
-    } else {
-      grad.addColorStop(0, '#fefce8');
-      grad.addColorStop(0.32, '#facc15');
-      grad.addColorStop(0.72, '#d97706');
-      grad.addColorStop(1, '#78350f');
-    }
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, r * 1.18, r * 0.96, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Overlapping diamond scale rim
-    ctx.strokeStyle = dim ? 'rgba(254,240,138,0.42)' : 'rgba(254,249,195,0.78)';
-    ctx.lineWidth = Math.max(0.8, 1.2 * p.s);
-    ctx.beginPath();
-    ctx.arc(r * 0.18, 0, r * 0.72, -1.1, 1.1);
-    ctx.stroke();
-
-    // Crimson-gold dorsal fin spine every 2nd segment
-    if (p.i > 1 && p.i < SEGS - 2 && p.i % 2 === 0) {
-      ctx.fillStyle = dim ? '#b91c1c' : '#f97316';
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.4, -r * 0.85);
-      ctx.lineTo(-r * 1.15, -r * 1.55);
-      ctx.lineTo(r * 0.35, -r * 0.88);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function drawDragonHead_(ctx, p, t, dim) {
-    var sc = p.s * 1.06;
+    var im = _imgs.body;
     var goingLeft = Math.cos(p.ang) < 0;
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.ang);
     if (goingLeft) ctx.scale(1, -1);
+    if (dim) ctx.globalAlpha = 0.78;
+    if (im && im.complete && im.naturalWidth > 20) {
+      var slices = 12, sliceIdx = (p.i % slices), sw = Math.max(16, Math.floor(im.naturalWidth / slices));
+      var sx = sliceIdx * sw, sh = im.naturalHeight;
+      var dw = p.r * 2.15, dh = p.r * 2.95;
+      ctx.drawImage(im, sx, 0, sw, sh, -dw * 0.5, -dh * 0.56, dw, dh);
+    } else {
+      ctx.fillStyle = dim ? '#b45309' : '#facc15';
+      ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.2, p.r * 0.9, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
 
-    // Golden mane flame halo
-    var hg = ctx.createRadialGradient(0, 0, 4 * sc, 0, 0, 32 * sc);
-    hg.addColorStop(0, 'rgba(254,240,138,0.75)');
-    hg.addColorStop(0.6, 'rgba(249,115,22,0.35)');
-    hg.addColorStop(1, 'rgba(249,115,22,0)');
+  function drawTailPlume_(ctx, p, dim) {
+    var im = _imgs.tail;
+    var goingLeft = Math.cos(p.ang) < 0;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.ang);
+    if (goingLeft) ctx.scale(1, -1);
+    if (dim) ctx.globalAlpha = 0.80;
+    if (im && im.complete && im.naturalWidth > 20) {
+      var tw = 112 * p.s, th = tw * (im.naturalHeight / Math.max(1, im.naturalWidth));
+      ctx.drawImage(im, -tw * 0.86, -th * 0.52, tw, th);
+    }
+    ctx.restore();
+  }
+
+  function drawDragonHead_(ctx, p, t, dim) {
+    var im = _imgs.head;
+    var goingLeft = Math.cos(p.ang) < 0;
+    var hw = 116 * p.s;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.ang);
+    if (goingLeft) ctx.scale(1, -1);
+    if (dim) ctx.globalAlpha = 0.84;
+
+    // Fiery golden mane aura behind roaring head
+    var hg = ctx.createRadialGradient(0, 0, 8 * p.s, 0, 0, hw * 0.62);
+    hg.addColorStop(0, 'rgba(254, 240, 138, 0.58)');
+    hg.addColorStop(0.55, 'rgba(249, 115, 22, 0.24)');
+    hg.addColorStop(1, 'rgba(239, 68, 68, 0)');
     ctx.fillStyle = hg;
-    ctx.beginPath(); ctx.arc(-4 * sc, 0, 32 * sc, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(4 * p.s, 0, hw * 0.62, 0, Math.PI * 2); ctx.fill();
 
-    // Twin regal golden antlers/horns
-    ctx.strokeStyle = dim ? '#d97706' : '#fef08a';
-    ctx.lineWidth = Math.max(1.8, 2.8 * sc);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(-4 * sc, -9 * sc);
-    ctx.quadraticCurveTo(-18 * sc, -24 * sc, -30 * sc, -19 * sc);
-    ctx.moveTo(-16 * sc, -18 * sc); ctx.lineTo(-22 * sc, -27 * sc);
-    ctx.stroke();
+    if (im && im.complete && im.naturalWidth > 20) {
+      var hh = hw * (im.naturalHeight / Math.max(1, im.naturalWidth));
+      ctx.drawImage(im, -hw * 0.44, -hh * 0.52, hw, hh);
+    }
+    ctx.restore();
+  }
 
-    // Sculpted dragon snout & jaw
-    var headG = ctx.createLinearGradient(-12 * sc, -12 * sc, 24 * sc, 10 * sc);
-    headG.addColorStop(0, dim ? '#b45309' : '#f59e0b');
-    headG.addColorStop(0.5, dim ? '#f59e0b' : '#facc15');
-    headG.addColorStop(1, '#fef9c3');
-    ctx.fillStyle = headG;
-    ctx.beginPath();
-    ctx.moveTo(-14 * sc, -11 * sc);
-    ctx.quadraticCurveTo(6 * sc, -14 * sc, 23 * sc, -5 * sc);
-    ctx.lineTo(26 * sc, 1 * sc);
-    ctx.lineTo(12 * sc, 4 * sc);
-    ctx.lineTo(21 * sc, 9 * sc);
-    ctx.quadraticCurveTo(2 * sc, 14 * sc, -14 * sc, 10 * sc);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#78350f'; ctx.lineWidth = 1.2 * sc; ctx.stroke();
+  function spawnFireBreath_(headPt, dt) {
+    // Rhythmic blazing dragon fire bursts when head sweeps across front or every ~2.6s!
+    var burstPhase = (_t % 2.8);
+    var breathing = (headPt.z > -10 && burstPhase < 1.35);
+    if (breathing && _flames.length < 34) {
+      var goingLeft = Math.cos(headPt.ang) < 0;
+      var mouthDist = 42 * headPt.s;
+      var mx = headPt.x + Math.cos(headPt.ang) * mouthDist + (goingLeft ? 0 : 0);
+      var my = headPt.y + Math.sin(headPt.ang) * mouthDist + (goingLeft ? -4 : 4) * headPt.s;
+      for (var n = 0; n < 2; n++) {
+        var spread = (Math.random() - 0.5) * 0.42;
+        var spd = (150 + Math.random() * 145) * headPt.s;
+        var dir = headPt.ang + spread;
+        _flames.push({
+          x: mx, y: my, vx: Math.cos(dir) * spd, vy: Math.sin(dir) * spd - 12,
+          r: (5 + Math.random() * 9) * headPt.s, life: 0, maxLife: 0.36 + Math.random() * 0.28,
+          isFront: headPt.z >= 0
+        });
+      }
+    }
+    for (var i = _flames.length - 1; i >= 0; i--) {
+      var f = _flames[i];
+      f.life += dt;
+      if (f.life >= f.maxLife) { _flames.splice(i, 1); continue; }
+      f.x += f.vx * dt; f.y += f.vy * dt;
+      f.vx *= 0.96; f.vy -= 22 * dt;
+      f.r += 16 * dt;
+    }
+  }
 
-    // Fierce glowing golden eye
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.ellipse(4 * sc, -5 * sc, 3.6 * sc, 2.2 * sc, -0.2, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#dc2626';
-    ctx.beginPath(); ctx.arc(4.8 * sc, -5 * sc, 1.4 * sc, 0, Math.PI * 2); ctx.fill();
-
-    // Flowing animated sinusoidal whiskers
-    var wWave = Math.sin(t * 7.5) * 6 * sc;
-    ctx.strokeStyle = '#fef08a'; ctx.lineWidth = Math.max(1.2, 1.8 * sc);
-    ctx.beginPath();
-    ctx.moveTo(19 * sc, -1 * sc);
-    ctx.bezierCurveTo(26 * sc, -12 * sc + wWave, 6 * sc, -22 * sc - wWave, -16 * sc, -14 * sc + wWave);
-    ctx.moveTo(18 * sc, 3 * sc);
-    ctx.bezierCurveTo(24 * sc, 14 * sc - wWave, 4 * sc, 22 * sc + wWave, -14 * sc, 16 * sc - wWave);
-    ctx.stroke();
-
+  function drawFlames_(ctx, forFront) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < _flames.length; i++) {
+      var f = _flames[i];
+      if (f.isFront !== forFront) continue;
+      var u = f.life / f.maxLife, al = Math.max(0, 1 - u);
+      var g = ctx.createRadialGradient(f.x, f.y, f.r * 0.1, f.x, f.y, f.r);
+      if (u < 0.32) {
+        g.addColorStop(0, 'rgba(255,255,235,' + (al * 0.95).toFixed(2) + ')');
+        g.addColorStop(0.45, 'rgba(250,204,21,' + (al * 0.85).toFixed(2) + ')');
+        g.addColorStop(1, 'rgba(249,115,22,0)');
+      } else {
+        g.addColorStop(0, 'rgba(251,146,60,' + (al * 0.82).toFixed(2) + ')');
+        g.addColorStop(0.55, 'rgba(220,38,38,' + (al * 0.55).toFixed(2) + ')');
+        g.addColorStop(1, 'rgba(153,27,27,0)');
+      }
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
   }
 
@@ -16842,6 +16777,7 @@ var V4DragonOrbit3D = (function () {
     var wrap = document.getElementById('s16DrgArena');
     var cB = document.getElementById('s16DrgBack'), cF = document.getElementById('s16DrgFront');
     if (!wrap || !cB || !cF) { stop(); return; }
+    loadSprites_();
     var dim = resizePair_(cB, cF, wrap);
     var ctxB = cB.getContext('2d'), ctxF = cF.getContext('2d');
     if (!ctxB || !ctxF) { stop(); return; }
@@ -16851,21 +16787,20 @@ var V4DragonOrbit3D = (function () {
     ctxB.clearRect(0, 0, dim.w, dim.h);
     ctxF.clearRect(0, 0, dim.w, dim.h);
 
-    // Subtle glowing orbital rune ellipse under the Treasure Pot on Back layer
+    // Golden rotating orbital rune beneath the Treasure Pot
     ctxB.save();
-    ctxB.translate(dim.w * 0.5, dim.h * 0.68);
+    ctxB.translate(dim.w * 0.5, dim.h * 0.72);
     ctxB.scale(1, 0.34);
     ctxB.rotate(_t * 0.35);
-    ctxB.strokeStyle = 'rgba(250, 204, 21, 0.42)';
+    ctxB.strokeStyle = 'rgba(250, 204, 21, 0.48)';
     ctxB.lineWidth = 2.2;
     ctxB.setLineDash([12, 8]);
-    ctxB.beginPath(); ctxB.arc(0, 0, Math.min(dim.w * 0.32, 145), 0, Math.PI * 2); ctxB.stroke();
-    ctxB.setLineDash([]);
-    ctxB.strokeStyle = 'rgba(254, 240, 138, 0.28)';
-    ctxB.beginPath(); ctxB.arc(0, 0, Math.min(dim.w * 0.24, 108), 0, Math.PI * 2); ctxB.stroke();
+    ctxB.beginPath(); ctxB.arc(0, 0, Math.min(dim.w * 0.32, 155), 0, Math.PI * 2); ctxB.stroke();
     ctxB.restore();
 
     var spine = buildSpine_(_t, dim.w, dim.h);
+    spawnFireBreath_(spine[0], dt);
+
     var backSegs = [], frontSegs = [];
     for (var i = 0; i < spine.length; i++) {
       if (spine[i].z < 0) backSegs.push(spine[i]); else frontSegs.push(spine[i]);
@@ -16877,28 +16812,23 @@ var V4DragonOrbit3D = (function () {
       for (var j = 0; j < list.length; j++) {
         var seg = list[j];
         if (seg.i === SEGS - 1) drawTailPlume_(ctx, seg, isBack);
-        if (seg.i === 11 || seg.i === 27) { drawClaw_(ctx, seg, 1, isBack); drawClaw_(ctx, seg, -1, isBack); }
-        if (seg.i === 0) drawDragonHead_(ctx, seg, _t, isBack);
+        else if (seg.i === 0) drawDragonHead_(ctx, seg, _t, isBack);
         else drawSegment_(ctx, seg, isBack);
       }
     };
     drawList(ctxB, backSegs, true);
+    drawFlames_(ctxB, false);
     drawList(ctxF, frontSegs, false);
+    drawFlames_(ctxF, true);
 
-    // Rising golden embers around Treasure Pot mouth (Front layer)
     if (!_sparks.length) initSparks_();
     var cx = dim.w * 0.5, cy = dim.h * 0.48;
     for (var s = 0; s < _sparks.length; s++) {
       var sp = _sparks[s];
-      sp.y -= sp.vy * dt;
-      sp.a += 0.7 * dt;
-      sp.life += dt * 0.42;
-      if (sp.life > 1 || sp.y < -dim.h * 0.46) { sp.life = 0; sp.y = 40 + Math.random() * 45; sp.r = 18 + Math.random() * 88; }
-      var al = Math.sin(sp.life * Math.PI) * 0.92;
-      ctxF.fillStyle = 'rgba(254, 240, 138, ' + al.toFixed(2) + ')';
-      ctxF.beginPath();
-      ctxF.arc(cx + Math.cos(sp.a) * sp.r, cy + sp.y, sp.sz, 0, Math.PI * 2);
-      ctxF.fill();
+      sp.y -= sp.vy * dt; sp.a += 0.65 * dt; sp.life += dt * 0.42;
+      if (sp.life > 1 || sp.y < -dim.h * 0.45) { sp.life = 0; sp.y = 42 + Math.random() * 44; sp.r = 22 + Math.random() * 92; }
+      ctxF.fillStyle = 'rgba(254, 240, 138, ' + (Math.sin(sp.life * Math.PI) * 0.92).toFixed(2) + ')';
+      ctxF.beginPath(); ctxF.arc(cx + Math.cos(sp.a) * sp.r, cy + sp.y, sp.sz, 0, Math.PI * 2); ctxF.fill();
     }
   }
 
@@ -16908,8 +16838,7 @@ var V4DragonOrbit3D = (function () {
     _lastTs = ts;
     var modalOpen = !!(document.getElementById('s16ModalOv') && document.getElementById('s16ModalOv').classList.contains('show'));
     if (!document.hidden && !modalOpen && AppState.screen === 'dashboard' && AppState.worldMode === 'worldB') {
-      _t += dt;
-      renderFrame_(dt);
+      _t += dt; renderFrame_(dt);
     }
     _raf = window.requestAnimationFrame(loop_);
   }
@@ -16917,7 +16846,9 @@ var V4DragonOrbit3D = (function () {
   function start() {
     stop();
     if (!document.getElementById('s16DrgArena')) return;
-    if (AppState && AppState.liteMode) { _t = 1.1; renderFrame_(0.016); return; }
+    loadSprites_();
+    _flames = [];
+    if (AppState && AppState.liteMode) { _t = 0.85; renderFrame_(0.016); return; }
     _running = true; _lastTs = 0;
     _raf = window.requestAnimationFrame(loop_);
   }
@@ -16932,7 +16863,151 @@ var V4DragonOrbit3D = (function () {
 
 
 // =========================================================================
-// FILE: js_v4_world_b.js | S16 v3.64 (OPEN-STAGE 2K HOÀNG CUNG KHÔNG CHE NỀN + RỒNG BAY 3D VÒNG QUANH TỤ BẢO BỒN + POPUP GIỮA TRANG)
+// FILE: js_v4_sanctuary_stage.js | S16 v3.65
+// MO TA: Thanh Dien Tien Hiep 3D — Nhan vat khong nen dap tu tren troi xuong
+//        (Quang tru + Song xung kich), bam linh vat doi ngay giua sanh,
+//        bam vao nhan vat hien thanh 5 Lv tien hoa ngay phia tren (0 POPUP!).
+// =========================================================================
+
+var V4SancStageState = { selId: 0, previewLv: 0, showEvoBar: false, descentKey: 1, busy: false };
+
+function renderWbHallSanctuaryStage_(p, pv) {
+  var inv = (p && p.inventory) || {}, gold = (p && p.gold) || 0;
+  var ps = (pv && pv.petState) || (typeof getPetStateFE_ === 'function' ? getPetStateFE_() : { activeId: 1, activeLv: 1, owned: { '1': 1 }, ownedCount: 1, points: 0, gate: { canBuy: true, price: 2000 } });
+  var selId = V4SancStageState.selId || parseInt(ps.activeId, 10) || 1;
+  V4SancStageState.selId = selId;
+  var ownedLv = parseInt((ps.owned || {})[String(selId)], 10) || 0;
+  var showLv = V4SancStageState.previewLv || ownedLv || 1;
+  if (showLv < 1 || showLv > 5) showLv = 1;
+  var isEquipped = ownedLv > 0 && parseInt(ps.activeId, 10) === selId;
+  var meta = (typeof PETS_S16 !== 'undefined' && PETS_S16[selId - 1]) || { id: selId, name: 'Tôn Ngộ Không', icon: '🐒' };
+  var lvNames = ['', 'Lv1 Sơ Sinh', 'Lv2 Học Việc', 'Lv3 Chiến Tướng', 'Lv4 Đại Tông Sư', 'Lv5 Chí Tôn'];
+  var upCosts = (typeof PET_UP_COSTS_FE_ !== 'undefined') ? PET_UP_COSTS_FE_ : { 2: 3000, 3: 9000, 4: 22000, 5: 46000 };
+  var afk = ps.afkState || { exp: parseInt(inv._petExp, 10) || 0, expCap: 200, expPct: 0, effRate: 20, upgradeDiscPct: 0 };
+
+  // Full-body RGBA character WITHOUT any circle/box background!
+  var charCode = 'v3_pet_' + String(selId).padStart(2, '0') + '_lv' + showLv;
+  var charImg = typeof s16ArtImg === 'function'
+    ? s16ArtImg(charCode, 'wb-xianxia-char' + (showLv >= 5 ? ' is-lv5' : ''), meta.name + ' Lv' + showLv, meta.icon)
+    : ('<span style="font-size:96px;">' + meta.icon + '</span>');
+
+  // Inline 5-Level Evolution Bar floating RIGHT ABOVE character's head (revealed on tap!)
+  var evoBarHtml = '';
+  if (V4SancStageState.showEvoBar) {
+    var lvBtns = [1, 2, 3, 4, 5].map(function (lv) {
+      var reached = ownedLv >= lv, act = showLv === lv;
+      var avIc = typeof s16ArtImg === 'function' ? s16ArtImg('v3_ava_' + String(selId).padStart(2, '0') + '_lv' + lv, 'wb-evo-ic', 'Lv' + lv, meta.icon) : meta.icon;
+      return '<button type="button" class="wb-evo-pill' + (act ? ' active' : '') + (reached ? ' reached' : '') + (lv === 5 ? ' is-max' : '') + '" data-act="wbSancPickLv" data-lv="' + lv + '">' +
+        avIc + '<span>Lv' + lv + (reached ? '✓' : '') + '</span></button>';
+    }).join('');
+    var actionLine = '';
+    if (ownedLv === 0) {
+      var g = ps.gate || { canBuy: true, price: 2000, reason: '' };
+      actionLine = g.canBuy
+        ? '<button type="button" class="btn v4-btn-thin ' + (gold < g.price ? 'btn-disabled' : 'btn-green') + '" data-act="wbSancPetAct" data-cmd="buyPet" data-id="' + selId + '">🐉 Rước Về (' + fmtGold(g.price) + 'V)</button>'
+        : '<span class="pill" style="background:#7f1d1d;color:#fef08a;">🔒 ' + escapeHtml(g.reason || 'Nuôi hộ vệ cũ lên Lv2 trước!') + '</span>';
+    } else {
+      var nextLv = ownedLv + 1, rawC = upCosts[nextLv] || 46000;
+      var effC = Math.max(0, Math.round(rawC * (100 - (afk.upgradeDiscPct || 0)) / 100));
+      actionLine = (ownedLv < 5
+          ? '<button type="button" class="btn v4-btn-thin ' + (gold < effC ? 'btn-disabled' : 'btn-red') + '" data-act="wbSancPetAct" data-cmd="upgradePet" data-id="' + selId + '">⚡ Độ Kiếp Lv' + nextLv + ' (' + fmtGold(effC) + 'V)</button>'
+          : '<span class="pill" style="background:#16a34a;color:#fff;">👑 CHÍ TÔN LV5 MAX</span>') +
+        (isEquipped
+          ? ' <span class="pill" style="background:#1e3a8a;color:#fef08a;">⭐ Đang Đại Diện</span>'
+          : ' <button type="button" class="btn v4-btn-thin btn-blue" data-act="wbSancPetAct" data-cmd="equipPet" data-id="' + selId + '">⭐ Đặt Đại Diện</button>');
+    }
+    evoBarHtml = '<div class="wb-evo-float-bar">' +
+      '<div class="wb-evo-strip">' + lvBtns + '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:6px;">' + actionLine +
+        '<button type="button" class="btn v4-btn-ico" style="background:rgba(255,255,255,0.14);color:#fef08a;" data-act="wbSancToggleEvo">✕ Thu gọn</button></div>' +
+    '</div>';
+  } else {
+    evoBarHtml = '<div class="wb-float-hud" style="padding:6px 12px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:900;">' +
+        '<span style="color:#fef08a;">⚡ ' + escapeHtml(meta.name.toUpperCase()) + ' · ' + escapeHtml(lvNames[showLv]) + '</span>' +
+        '<span style="color:#fde68a;font-size:11.5px;">✨ Linh Khí: <b>' + fmtGold(afk.exp) + '/' + fmtGold(afk.expCap) + '</b> · 🐉 ' + (ps.ownedCount || 1) + '/24</span></div>' +
+      '<div style="font-size:11px;color:#93c5fd;margin-top:2px;">👆 Bấm trực tiếp vào nhân vật giữa Thánh Điện để hiện <b>5 Cấp Tiến Hóa</b> &amp; Độ Kiếp!</div>' +
+    '</div>';
+  }
+
+  // 24-Guardian horizontal scrollable roster at bottom of Sanctuary (NO POPUP!)
+  var rosterHtml = (typeof PETS_S16 !== 'undefined' ? PETS_S16 : []).map(function (pt) {
+    var lv = parseInt((ps.owned || {})[String(pt.id)], 10) || 0, isSel = pt.id === selId, isEq = lv > 0 && parseInt(ps.activeId, 10) === pt.id;
+    var av = typeof s16ArtImg === 'function' ? s16ArtImg('v3_ava_' + String(pt.id).padStart(2, '0') + '_lv' + (lv || 1), 'wb-ros-img', pt.name, pt.icon) : pt.icon;
+    return '<button type="button" class="wb-ros-chip' + (isSel ? ' sel' : '') + (lv > 0 ? ' owned' : ' locked') + '" data-act="wbSancPickPet" data-id="' + pt.id + '">' +
+      (isEq ? '<span class="wb-ros-star">⭐</span>' : '') + av +
+      '<span class="wb-ros-nm">' + escapeHtml(pt.name) + '</span>' +
+      '<span class="wb-ros-lv">' + (lv ? ('Lv' + lv) : '🔒') + '</span></button>';
+  }).join('');
+
+  return evoBarHtml +
+    '<div class="wb-xianxia-stage" data-act="wbSancToggleEvo" data-key="' + V4SancStageState.descentKey + '" title="Chạm vào nhân vật để mở 5 cấp tiến hóa">' +
+      '<div class="wb-heaven-beam"></div>' +
+      '<div class="wb-shockwave"></div>' +
+      '<div class="wb-xianxia-petals"></div>' +
+      '<div class="wb-xianxia-landing"><div class="wb-xianxia-float">' + charImg + '</div></div>' +
+      '<div class="wb-char-nameplate">' + escapeHtml(meta.name) + ' · ' + escapeHtml(lvNames[showLv]) + '</div>' +
+    '</div>' +
+    '<div class="wb-sanc-bottom">' +
+      '<div class="wb-sanc-roster v4-hscroll">' + rosterHtml + '</div>' +
+      '<div class="wb-pop-row" style="margin-top:7px;">' +
+        '<button type="button" class="btn wb-pop-btn" data-act="v4ClaimAfkJar">🏺 THU HŨ AFK (' + fmtGold(afk.effRate || 20) + 'V/h)</button>' +
+        '<button type="button" class="btn wb-pop-btn" data-act="wbSancToggleEvo">⚡ 5 LV TIẾN HÓA</button>' +
+        '<button type="button" class="btn wb-pop-btn" data-act="wbOpenPetCombosPop">🏆 7 BỘ COMBO</button>' +
+        ((parseInt(inv.ITM2, 10) || 0) > 0 ? '<button type="button" class="btn wb-pop-btn" data-act="useBaloAnyItem" data-id="ITM2">🍡 ĂN LINH ĐAN (x' + inv.ITM2 + ')</button>' : '<button type="button" class="btn wb-pop-btn" data-act="wbSwitchHall" data-hall="market">🍡 MUA LINH ĐAN</button>') +
+      '</div></div>';
+}
+
+async function handleV4SanctuaryStageClick(act, el) {
+  if (act === 'wbSancPickPet') {
+    var pid = parseInt(el.getAttribute('data-id'), 10) || 1;
+    var ps = (AppState.pvpState && AppState.pvpState.petState) || (typeof getPetStateFE_ === 'function' ? getPetStateFE_() : { owned: {} });
+    V4SancStageState.selId = pid;
+    V4SancStageState.previewLv = parseInt((ps.owned || {})[String(pid)], 10) || 1;
+    V4SancStageState.descentKey++;
+    if (typeof wbPatchHallInPlace_ === 'function') wbPatchHallInPlace_();
+    return true;
+  }
+  if (act === 'wbSancToggleEvo') {
+    V4SancStageState.showEvoBar = !V4SancStageState.showEvoBar;
+    if (typeof wbPatchHallInPlace_ === 'function') wbPatchHallInPlace_();
+    return true;
+  }
+  if (act === 'wbSancPickLv') {
+    V4SancStageState.previewLv = Math.max(1, Math.min(5, parseInt(el.getAttribute('data-lv'), 10) || 1));
+    V4SancStageState.showEvoBar = true;
+    V4SancStageState.descentKey++;
+    if (typeof wbPatchHallInPlace_ === 'function') wbPatchHallInPlace_();
+    return true;
+  }
+  if (act === 'wbSancPetAct') {
+    if (AppState.impersonating && AppState.impReadOnly) { AppUI.toast('Đang khóa CHỈ ĐỌC!'); return true; }
+    if (V4SancStageState.busy) return true;
+    var cmd = el.getAttribute('data-cmd') || '', pidA = parseInt(el.getAttribute('data-id'), 10) || 1;
+    V4SancStageState.busy = true;
+    try {
+      var res = await ApiClient.post({ mode: 'petAction', action: cmd, studentId: AppState.studentId, petId: pidA }, 25000);
+      if (res && res.status === 'ok') {
+        syncGoldAndInvFromRes(res);
+        AppState.pvpState = AppState.pvpState || {};
+        if (res.petState) {
+          AppState.pvpState.petState = res.petState;
+          V4SancStageState.previewLv = parseInt((res.petState.owned || {})[String(pidA)], 10) || V4SancStageState.previewLv;
+        }
+        V4SancStageState.descentKey++;
+        if (cmd === 'upgradePet' && typeof spawnGoldCoinRain === 'function') spawnGoldCoinRain(14);
+        AppUI.toast(res.message || 'Thành công!');
+        if (typeof wbPatchHallInPlace_ === 'function') wbPatchHallInPlace_();
+      } else AppUI.toast((res && res.message) || 'Chưa thực hiện được!');
+    } finally { V4SancStageState.busy = false; }
+    return true;
+  }
+  return false;
+}
+
+
+// =========================================================================
+// FILE: js_v4_world_b.js | S16 v3.65 (RỒNG 2K PHUN LỬA + THÁNH ĐIỆN TIÊN HIỆP 3D + CHỢ ĐEN ĐỦ 100% BÙA + KHO BÁU 2K)
 // =========================================================================
 
 var V4WorldBClock = { _tmr: null, secToday: 0, dayKey: '', hall: 'boss', mktFilter: 'ALL', baloSelId: '', baloMobTab: 'chests' };
@@ -16980,7 +17055,7 @@ function wbSyncDragonEngine_() {
   }
 }
 
-/* ==================== SẢNH 4 (TRUNG TÂM WOW): TỤ BẢO BỒN + RỒNG VÀNG BAY VÒNG QUANH 3D ==================== */
+/* ==================== SẢNH 4: BOSS TỤ BẢO BỒN + RỒNG 2K PHUN LỬA ==================== */
 function renderWbHallBoss_(p, pv) {
   var dc = AppState.dashboardCache || {}, tr = (pv && pv.treasury) || {};
   var wb = tr.worldBoss || (pv && pv.worldBoss) || { hp: 20000, maxHp: 20000, cycle: 1, topContributors: [] };
@@ -17015,46 +17090,46 @@ function renderWbHallBoss_(p, pv) {
       '</div></div>';
 }
 
-/* ==================== SẢNH 1: ĐẠI SẢNH THÁNH ĐIỆN 24 LINH VỆ SĨ (MỞ THOÁNG 100% NỀN 2K) ==================== */
+/* ==================== SẢNH 1: THÁNH ĐIỆN TIÊN HIỆP 3D ==================== */
 function renderWbHallSanctuary_(p, pv) {
-  var inv = (p && p.inventory) || {}, ps = (pv && pv.petState) || (typeof getPetStateFE_ === 'function' ? getPetStateFE_() : { activeId: 1, activeLv: 1, owned: { '1': 1 }, ownedCount: 1, points: 0 });
-  var curId = parseInt(ps.activeId, 10) || 1, curLv = Math.max(1, Math.min(5, parseInt((ps.owned || {})[String(curId)] || ps.activeLv || 1, 10)));
-  var meta = (typeof PETS_S16 !== 'undefined' && PETS_S16[curId - 1]) || { id: 1, name: 'Tôn Ngộ Không', icon: '🐒' };
-  var petImg = typeof s16ArtImg === 'function' ? s16ArtImg('v3_pet_' + String(curId).padStart(2, '0') + '_lv' + curLv, 'wb-guardian-img', meta.name, meta.icon) : ('<span style="font-size:64px;">' + meta.icon + '</span>');
-  var afk = ps.afkState || { exp: parseInt(inv._petExp, 10) || 0, expCap: 200, expPct: 0, effRate: 20, upgradeDiscPct: 0 };
-  var stars = '★'.repeat(curLv) + '☆'.repeat(5 - curLv);
-
-  return '<div class="wb-float-hud">' +
-      '<div style="font-size:15px;font-weight:900;color:#fef08a;">⚡ ' + escapeHtml(meta.name.toUpperCase()) + ' · LV.' + curLv + ' <span style="color:#facc15;letter-spacing:2px;">' + stars + '</span></div>' +
-      '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#fde68a;margin-top:3px;"><span>✨ Linh Khí Tu Luyện: <b>' + fmtGold(afk.exp) + '/' + fmtGold(afk.expCap) + '</b>' + (afk.upgradeDiscPct ? (' (-' + afk.upgradeDiscPct + '% Vàng Độ Kiếp)') : '') + '</span><span>🐉 Sở hữu: <b>' + (ps.ownedCount || 1) + '/24</b></span></div>' +
-      '<div class="wb-exp-bar"><div class="wb-exp-fill" style="width:' + Math.min(100, afk.expPct || 15) + '%;"></div></div>' +
-    '</div>' +
-    '<div class="wb-open-guardian">' +
-      '<div class="wb-guardian-stage" data-act="openPetSanctuary" title="Bấm mở Thánh Điện 24 Linh Vệ Sĩ"><div class="wb-halo-ring"></div><div class="wb-halo-core"></div>' + petImg + '</div>' +
-    '</div>' +
-    '<div class="wb-action-dock">' +
-      '<div class="wb-cta-row">' +
-        '<button type="button" class="btn wb-big-btn btn-yellow" data-act="v4ClaimAfkJar">🏺 THU HŨ TỤ BẢO AFK (' + fmtGold(afk.effRate || 20) + 'V/h)</button>' +
-        '<button type="button" class="btn wb-big-btn btn-green" data-act="openPetSanctuary">🐉 MỞ BỘ 24 VỆ SĨ &amp; ĐỘ KIẾP</button>' +
-      '</div>' +
-      '<div class="wb-pop-row">' +
-        '<button type="button" class="btn wb-pop-btn" data-act="wbOpenPetCombosPop">🏆 7 BỘ COMBO (+35%)</button>' +
-        '<button type="button" class="btn wb-pop-btn" data-act="openPetZoom" data-id="' + curId + '" data-lv="' + curLv + '">🔍 PHÓNG TO 3D</button>' +
-        ((parseInt(inv.ITM2, 10) || 0) > 0 ? '<button type="button" class="btn wb-pop-btn" data-act="useBaloAnyItem" data-id="ITM2">🍡 ĂN LINH ĐAN (x' + inv.ITM2 + ')</button>' : '<button type="button" class="btn wb-pop-btn" data-act="wbSwitchHall" data-hall="market">🍡 MUA LINH ĐAN</button>') +
-        '<button type="button" class="btn wb-pop-btn" data-act="openLB">👑 TỦ KÍNH LỚP</button>' +
-      '</div></div>';
+  if (typeof renderWbHallSanctuaryStage_ === 'function') return renderWbHallSanctuaryStage_(p, pv);
+  return '<div class="wb-float-hud">Đang mở Thánh Điện...</div>';
 }
 
-/* ==================== SẢNH 2: CHỢ ĐEN HUYỀN BÍ (LỘ TRỌN PHỐ ĐÈN LỒNG 2K + BẤM ITEM BUNG POPUP GIỮA TRANG) ==================== */
+/* ==================== SẢNH 2: CHỢ ĐEN — FULL 100% TOÀN BỘ BÙA & VẬT PHẨM ==================== */
 function getAllWbMarketItems_() {
-  return (typeof BASIC_ITEMS_S16 !== 'undefined' ? BASIC_ITEMS_S16 : []).concat(typeof SPELLS_15_S16 !== 'undefined' ? SPELLS_15_S16 : []);
+  var pv = AppState.pvpState || {}, pvpOn = AppState.pvpAttackOn !== false && pv.pvpAttackOn !== false;
+  var extras = [
+    { id: 'LOUPE', grp: 'STUDY', name: '🔍 Kính Lúp Soi Chữ (L2+ & Sổ Đen)', costKey: 'LOUPE_COST', fb: 1200, desc: 'Mở gợi ý 2 chữ cái đầu + loa đọc chuẩn (chỉ dùng ở Tự Luyện L2+ & Sổ Đen).' },
+    { id: 'STREAK', grp: 'STUDY', name: '🩹 Bùa Vá Chuỗi Ngày', costKey: 'STREAK_FIX_COST', fb: 1500, desc: 'Tự nối chuỗi ngày chuyên cần khi lỡ nghỉ học đúng 1 ngày.' },
+    { id: 'SP_DAIXA', grp: 'STUDY', name: '📜 Sắc Lệnh Đại Xá (VIP 1+)', costKey: 'SP_DAIXA_COST', fb: 24000, desc: 'Quét sạch 100% Sổ Đen trong 1 giây sang Sổ Tay Thù Vặt!' },
+    { id: 'PEACE_1D', grp: 'PVP', pvpOnly: true, name: '🛡️ Bùa Thổ - Bình An 1N', costKey: 'PEACE_1D_COST', fb: 2500, desc: '2 Lớp Giáp chặn 70% PvP suốt 24 giờ.' },
+    { id: 'PEACE_3D', grp: 'PVP', pvpOnly: true, name: '🛡️ Bùa Thổ - Bình An 3N', costKey: 'PEACE_3D_COST', fb: 6000, desc: '3 Lớp Giáp chặn 75% PvP suốt 72 giờ (mảnh ghép Thần Giáp 3N).' },
+    { id: 'PEACE_7D', grp: 'PVP', pvpOnly: true, name: '🛡️ Bùa Thổ - Bình An 7N (VIP 1+)', costKey: 'PEACE_7D_COST', fb: 12000, desc: '5 Lớp Giáp kiên cố chặn 80% PvP trọn 7 ngày!' },
+    { id: 'SP_REFLECT7D', grp: 'PVP', pvpOnly: true, name: '⚡ Gói Phản Đòn 7N (VIP 2+)', costKey: 'SP_REFLECT7D_COST', fb: 16000, desc: '4 lần Phản Đòn bí mật suốt 7 ngày (+3.400V/lần, Hũ +600V)!' },
+    { id: 'SP_SPY_CHECK', grp: 'PVP', pvpOnly: true, name: '🕵️ Bùa Thủy - Mật Thám', costKey: 'SP_SPY_CHECK_COST', fb: 1600, desc: 'Kiểm tra trạng thái lộ mặt các phi vụ 72h + tùy chọn Xóa Dấu 24h.' }
+  ];
+  var base = (typeof BASIC_ITEMS_S16 !== 'undefined' ? BASIC_ITEMS_S16 : []).map(function (x) {
+    return Object.assign({}, x, { grp: /^(COMBO_SCHOLAR|GR_|FC_)/.test(x.id) ? 'NGU_HANH' : 'STUDY' });
+  });
+  var spells = (typeof SPELLS_15_S16 !== 'undefined' ? SPELLS_15_S16 : []).map(function (x) {
+    var isSoc = /^(SP_MOC1|SP_MOC2|SP_HOA1|SP_HOA3|SP_THO2|SP_THUY3)$/.test(x.id);
+    return Object.assign({}, x, { grp: x.id === 'SP_THUY3' ? 'STUDY' : (isSoc ? 'SOC' : 'PVP'), pvpOnly: !isSoc });
+  });
+  var seen = {}, out = [];
+  base.concat(extras).concat(spells).forEach(function (it) {
+    if (!it || !it.id || seen[it.id]) return;
+    if (!pvpOn && it.pvpOnly) return;
+    seen[it.id] = true; out.push(it);
+  });
+  return out;
 }
 
 function openWbMarketDetailModal_(itemId) {
   var it = getAllWbMarketItems_().find(function (x) { return x.id === itemId; });
   if (!it) return;
   var inv = (AppState.profile && AppState.profile.inventory) || {}, gold = (AppState.profile && AppState.profile.gold) || 0;
-  var prBase = getRuleNum(it.costKey, 2000);
+  var prBase = getRuleNum(it.costKey, it.fb || 2000);
   var prInfo = (typeof getEffectivePriceFE === 'function') ? getEffectivePriceFE(prBase, true, true, it.id) : { finalPrice: prBase, discPct: 0 };
   var pr = prInfo.finalPrice || prBase, afterGold = gold - pr, qty = parseInt(inv[it.id], 10) || 0;
   var rar = (typeof getItemRarityMeta === 'function') ? getItemRarityMeta(it.id) : { label: 'Hiếm', badgeCls: 'rar-badge rare', cls: 'rar-rare' };
@@ -17073,42 +17148,43 @@ function openWbMarketDetailModal_(itemId) {
       '<div style="font-size:13px;font-weight:800;color:#78350f;">Ví: <b>' + fmtGold(gold) + 'V</b> · Sau mua: <b style="color:' + (afterGold >= 0 ? '#15803d' : '#dc2626') + ';">' + fmtGold(afterGold) + 'V</b></div>' +
       '<button type="button" class="btn v4-btn-cta ' + (gold < pr ? 'btn-disabled' : 'btn-yellow') + '" data-act="buyShopToBalo" data-id="' + escapeHtml(it.id) + '" data-ck="' + escapeHtml(it.costKey || '') + '" data-fb="' + prBase + '">🛒 Chốt Đơn (' + fmtGold(pr) + 'V)</button>' +
     '</div>';
-  AppUI.openModal('🏮 CHI TIẾT BẢO BỐI — ' + it.name, body, '#1e1b4b', '#fef08a', '<button type="button" class="btn v4-btn-thin btn-blue" data-act="openMarket">🏪 Toàn Bộ Chợ Đen</button>');
+  AppUI.openModal('🏮 CHI TIẾT BẢO BỐI — ' + it.name, body, '#1e1b4b', '#fef08a', '<button type="button" class="btn v4-btn-thin btn-blue" data-act="openMarketTab" data-tab="vip">👑 Xem VIP &amp; Đặc Quyền</button>');
 }
 
 function renderWbHallMarket_(p) {
-  var flt = V4WorldBClock.mktFilter || 'ALL', allItems = getAllWbMarketItems_();
-  var featured = allItems.filter(function (it) {
-    if (flt === 'STUDY') return /^(COMBO_SCHOLAR|GR_|FC_|ITM2)/.test(it.id);
-    if (flt === 'PVP') return /^SP_/.test(it.id);
-    return /^(COMBO_SCHOLAR|GR_SEAL|GR_SCISSOR|FC_MAGNET|ITM2|SP_KIM1|SP_KIM2|SP_THUY3)$/.test(it.id);
-  }).slice(0, 4);
-  var cards = featured.map(function (it) {
-    var pr = getRuleNum(it.costKey, 2000), ic = typeof s16ItemIconHtml === 'function' ? s16ItemIconHtml(it.id, '') : '✨';
-    return '<button type="button" class="wb-shelf-card" data-act="wbMktOpenItem" data-id="' + escapeHtml(it.id) + '">' + ic +
-      '<div style="font-size:12.5px;font-weight:800;color:#fef08a;line-height:1.25;">' + escapeHtml(it.name) + '</div>' +
-      '<span class="pill" style="background:#facc15;color:#111;font-size:11px;">💰 ' + fmtGold(pr) + 'V</span></button>';
+  var inv = (p && p.inventory) || {}, flt = V4WorldBClock.mktFilter || 'ALL', allItems = getAllWbMarketItems_();
+  var shown = allItems.filter(function (it) { return flt === 'ALL' ? true : it.grp === flt; });
+  var tabs = [
+    ['ALL', '✨ Tất Cả (' + allItems.length + ')'],
+    ['NGU_HANH', '☯️ 5 Bùa Ngũ Hành & Học Bá'],
+    ['STUDY', '⚖️ Học & Sổ Đen'],
+    ['PVP', '🛡️ Khiên & PvP'],
+    ['SOC', '🌿 Đồng Đội & 1v1']
+  ].map(function (t) {
+    return '<button type="button" class="btn v4-btn-thin ' + (flt === t[0] ? 'btn-yellow' : '') + '" style="' + (flt === t[0] ? '' : 'background:rgba(15,23,48,0.92);color:#e2e8f0;') + '" data-act="wbMktFilt" data-val="' + t[0] + '">' + t[1] + '</button>';
   }).join('');
-  return '<div class="wb-float-hud">' +
-      '<b style="font-size:15px;color:#fef08a;">🏮 CHỢ ĐEN HUYỀN BÍ — SĂN 5 BÙA NGŨ HÀNH &amp; BẢO BỐI</b>' +
-      '<div style="font-size:12px;color:#fde68a;margin-top:2px;">Bấm vào bất kỳ bảo bối hoặc nút danh mục bên dưới để mở popup chi tiết giữa trang!</div>' +
+  var tiles = shown.map(function (it) {
+    var pr = getRuleNum(it.costKey, it.fb || 2000), qty = parseInt(inv[it.id], 10) || 0;
+    var ic = typeof s16ItemIconHtml === 'function' ? s16ItemIconHtml(it.id, '') : '✨';
+    return '<button type="button" class="wb-mkt-tile' + (/^(COMBO_SCHOLAR|GR_SEAL|SP_DAIXA|PEACE_7D|SP_REFLECT7D)$/.test(it.id) ? ' is-gold' : '') + '" data-act="wbMktOpenItem" data-id="' + escapeHtml(it.id) + '">' + ic +
+      '<div style="font-size:11.5px;font-weight:800;color:#fef08a;line-height:1.25;">' + escapeHtml(it.name) + '</div>' +
+      '<div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;border-top:1px dashed rgba(250,204,21,0.3);padding-top:4px;"><b style="color:#facc15;">' + fmtGold(pr) + 'V</b>' + (qty ? ('<span style="color:#4ade80;">x' + qty + '</span>') : '<span style="color:#93c5fd;">Mua →</span>') + '</div></button>';
+  }).join('');
+
+  return '<div class="wb-float-hud" style="padding:6px 12px;">' +
+      '<b style="font-size:14.5px;color:#fef08a;">🏮 PHỐ CHỢ ĐEN HUYỀN BÍ — ĐẦY ĐỦ ' + allItems.length + ' BÙA &amp; BẢO BỐI</b>' +
     '</div>' +
-    '<div style="flex:1;"></div>' +
-    '<div class="wb-float-shelf">' + cards + '</div>' +
-    '<div class="wb-action-dock">' +
-      '<div class="wb-cta-row">' +
-        '<button type="button" class="btn wb-big-btn btn-yellow" data-act="openMarket">🏪 MỞ TOÀN BỘ CHỢ ĐEN (' + allItems.length + ' MÓN)</button>' +
-        '<button type="button" class="btn wb-big-btn btn-purple" data-act="openMarketTab" data-tab="vip">👑 ĐẶC QUYỀN VIP &amp; ĐẤU GIÁ</button>' +
+    '<div style="flex:1;min-height:90px;"></div>' +
+    '<div class="wb-mkt-frame">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+        '<div class="v4-hscroll">' + tabs + '</div>' +
+        '<div class="v4-hscroll"><button type="button" class="btn v4-btn-ico btn-purple" data-act="openMarketTab" data-tab="vip">👑 VIP</button><button type="button" class="btn v4-btn-ico btn-green" data-act="openGiftModal">🎁 Tặng</button></div>' +
       '</div>' +
-      '<div class="wb-pop-row">' +
-        '<button type="button" class="btn wb-pop-btn" data-act="wbMktFilt" data-val="ALL">✨ NỔI BẬT</button>' +
-        '<button type="button" class="btn wb-pop-btn" data-act="wbMktFilt" data-val="STUDY">📜 5 BÙA NGŨ HÀNH</button>' +
-        '<button type="button" class="btn wb-pop-btn" data-act="wbMktFilt" data-val="PVP">🛡️ BÙA PVP</button>' +
-        '<button type="button" class="btn wb-pop-btn" data-act="openGiftModal">🎁 TẶNG QUÀ BẠN</button>' +
-      '</div></div>';
+      '<div class="wb-mkt-scroll">' + tiles + '</div>' +
+    '</div>';
 }
 
-/* ==================== SẢNH 3: MẬT THẤT KHO BÁU & ĐÀI KHAI RƯƠNG (LỘ TRỌN VÒM RỒNG 2K + POPUP 30 Ô) ==================== */
+/* ==================== SẢNH 3: KHO BÁU HOÀNG GIA — ĐÀI RƯƠNG & 30 Ô MỞ RỘNG ==================== */
 function openWbVault30Modal_() {
   var p = AppState.profile || { gold: 0, inventory: {} }, pv = AppState.pvpState || {}, gold = p.gold || 0;
   var cSt = typeof getChestStateFE_ === 'function' ? getChestStateFE_(pv) : { daily: 0, quest: 0, vip2Bag: 0, vip3Bag: 0, tycoon: 0, keys: 0 };
@@ -17139,7 +17215,7 @@ function openWbVault30Modal_() {
       '<span class="pill" style="background:#f5f3ff;color:#5b21b6;">🗝️ Chìa khóa: x' + (cSt.keys || 0) + '</span></div>' +
     '<div class="wb-vault-30">' + slots30.join('') + '</div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:10px;">' + expCta +
-      '<button type="button" class="btn v4-btn-thin btn-purple" data-act="openBaloChests">🎁 Mở Đài Khai Rương Chi Tiết</button></div>';
+      '<button type="button" class="btn v4-btn-thin btn-purple" data-act="openBaloChests">🎁 Đài Khai Rương Chi Tiết</button></div>';
   AppUI.openModal('🎁 KHO 30 Ô RƯƠNG BÁU & MỞ RỘNG', body, '#7c2d12', '#fef08a', '<button type="button" class="btn v4-btn-thin btn-green" data-act="openFreeChestGuide">🎁 9 Cách Nhận Rương Free</button>');
 }
 
@@ -17160,11 +17236,10 @@ function renderWbHallBalo_(p, pv) {
       '<span class="pill" style="background:rgba(250,204,21,0.22);color:#fef08a;">Đang có: x' + ch.cnt + '</span></button>';
   }).join('');
 
-  return '<div class="wb-float-hud">' +
-      '<b style="font-size:15px;color:#fef08a;">🎒 MẬT THẤT KHO BÁU — HÀNH TRANG &amp; 30 Ô RƯƠNG</b>' +
-      '<div style="font-size:12px;color:#fde68a;margin-top:2px;">Hành trang: <b>' + ownedCnt + ' loại bùa</b> · Rương chờ mở: <b>' + totalChests + '</b> · Chìa khóa: <b>x' + (cSt.keys || 0) + '</b></div>' +
+  return '<div class="wb-float-hud" style="padding:6px 12px;">' +
+      '<b style="font-size:14.5px;color:#fef08a;">👑 KHO BÁU HOÀNG GIA — ' + totalChests + ' RƯƠNG BÁU &amp; ' + ownedCnt + ' LOẠI BÙA</b>' +
     '</div>' +
-    '<div style="flex:1;"></div>' +
+    '<div style="flex:1;min-height:110px;"></div>' +
     '<div class="wb-float-shelf">' + chests + '</div>' +
     '<div class="wb-action-dock">' +
       '<div class="wb-cta-row">' +
@@ -17174,7 +17249,7 @@ function renderWbHallBalo_(p, pv) {
       '<div class="wb-pop-row">' +
         '<button type="button" class="btn wb-pop-btn" data-act="openBaloChests">🗝️ ĐÀI KHAI RƯƠNG</button>' +
         '<button type="button" class="btn wb-pop-btn" data-act="expandChestBag">🔓 MỞ RỘNG KHO</button>' +
-        '<button type="button" class="btn wb-pop-btn" data-act="buyRoyalKey">🔑 MUA CHÌA KHÓA</button>' +
+        '<button type="button" class="btn wb-pop-btn" data-act="buyRoyalKey">🔑 CHÌA KHÓA (x' + (cSt.keys || 0) + ')</button>' +
         '<button type="button" class="btn wb-pop-btn" data-act="openFreeChestGuide">🎁 RƯƠNG MIỄN PHÍ</button>' +
       '</div></div>';
 }
@@ -17186,8 +17261,7 @@ function openWbBossTopPopup_() {
   var rows = topSrc.map(function (s, i) {
     return '<tr><td><b>#' + (i + 1) + '</b></td><td style="text-align:left;font-weight:800;">' + escapeHtml(s.name) + '</td><td style="color:#b45309;font-weight:900;">' + escapeHtml(s.val) + '</td></tr>';
   }).join('') || '<tr><td colspan="3">Chưa có dữ liệu bảng xếp hạng.</td></tr>';
-  var body = '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Hạng</th><th style="text-align:left;">Học Sinh</th><th>Thành Tích</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-  AppUI.openModal('🏆 TOP CÔNG THẦN PHÁ ẤN & PHÚ HÀO HOÀNG CUNG', body, '#7c2d12', '#fef08a', '<button type="button" class="btn v4-btn-thin btn-yellow" data-act="openLB">👑 Xem Đủ 4 BXH</button>');
+  AppUI.openModal('🏆 TOP CÔNG THẦN PHÁ ẤN & PHÚ HÀO', '<div class="tbl-wrap"><table class="s16-tbl"><thead><tr><th>Hạng</th><th style="text-align:left;">Học Sinh</th><th>Thành Tích</th></tr></thead><tbody>' + rows + '</tbody></table></div>', '#7c2d12', '#fef08a', '<button type="button" class="btn v4-btn-thin btn-yellow" data-act="openLB">👑 Xem Đủ 4 BXH</button>');
 }
 
 function wbBuildActiveHallHtml_(p, pv) {
@@ -17216,7 +17290,7 @@ function renderWorldBMidnightStageHtml_(p, pv, isPrev) {
   startWorldBClock_();
   var hall = V4WorldBClock.hall || 'boss', gold = (p && p.gold) || 0;
   var clockTxt = lim > 0 ? ('⏳ ' + fmtWbClock_(Math.max(0, lim * 60 - V4WorldBClock.secToday))) : ('⏱️ ' + fmtWbClock_(V4WorldBClock.secToday));
-  var tabs = [['boss', '🐉 Tụ Bảo Bồn', '🐉 Boss'], ['sanctuary', '🏛️ Thánh Điện', '🏛️ Vệ Sĩ'], ['market', '🏮 Chợ Đen', '🏮 Chợ Đen'], ['balo', '🎒 Kho Rương', '🎒 Túi Đồ']];
+  var tabs = [['boss', '🐉 Tụ Bảo Bồn', '🐉 Boss'], ['sanctuary', '🏛️ Thánh Điện', '🏛️ Vệ Sĩ'], ['market', '🏮 Chợ Đen', '🏮 Chợ Đen'], ['balo', '👑 Kho Báu', '👑 Kho Báu']];
 
   return '<div class="wb-palace-full">' +
     '<div class="wb-nav-top">' +
@@ -17241,8 +17315,13 @@ function renderWorldBPalaceScreen_(root) {
   wbSyncDragonEngine_();
 }
 
-function handleV4WorldBClick(act, el) {
-  if (act === 'wbSwitchHall') { V4WorldBClock.hall = el.getAttribute('data-hall') || 'boss'; wbPatchHallInPlace_(); return true; }
+async function handleV4WorldBClick(act, el) {
+  if (typeof handleV4SanctuaryStageClick === 'function' && (await handleV4SanctuaryStageClick(act, el))) return true;
+  if (act === 'wbSwitchHall') {
+    V4WorldBClock.hall = el.getAttribute('data-hall') || 'boss';
+    if (V4WorldBClock.hall === 'sanctuary' && typeof V4SancStageState !== 'undefined') V4SancStageState.descentKey++;
+    wbPatchHallInPlace_(); return true;
+  }
   if (act === 'wbMktFilt') { V4WorldBClock.mktFilter = el.getAttribute('data-val') || 'ALL'; wbPatchHallInPlace_(); return true; }
   if (act === 'wbMktOpenItem') { openWbMarketDetailModal_(el.getAttribute('data-id') || ''); return true; }
   if (act === 'wbBaloTab') { V4WorldBClock.baloMobTab = el.getAttribute('data-tab') || 'chests'; wbPatchHallInPlace_(); return true; }
@@ -17287,7 +17366,7 @@ document.addEventListener('click', async function (ev) {
   if (typeof handleVaultClick === 'function' && (await handleVaultClick(act, el))) return;
   if (typeof handleBetaBugClick === 'function' && (await handleBetaBugClick(act, el))) return;
   if (typeof handleMigrationClick === 'function' && (await handleMigrationClick(act, el))) return;
-  if (typeof handleV4RebootClick === 'function' && (await handleV4RebootClick(act, el))) return; if (typeof handleGrammarAcademyClick === 'function' && (await handleGrammarAcademyClick(act, el))) return; if (typeof handleV4TickerReviewClick === 'function' && (await handleV4TickerReviewClick(act, el))) return; if (typeof handleV4WorldAClick === 'function' && (await handleV4WorldAClick(act, el))) return; if (typeof handleV4ParentLogClick === 'function' && (await handleV4ParentLogClick(act, el))) return; if (typeof handleV4WorldBClick === 'function' && handleV4WorldBClick(act, el)) return; if (typeof handleAdminClick === 'function' && (await handleAdminClick(act, el))) return;
+  if (typeof handleV4RebootClick === 'function' && (await handleV4RebootClick(act, el))) return; if (typeof handleGrammarAcademyClick === 'function' && (await handleGrammarAcademyClick(act, el))) return; if (typeof handleV4TickerReviewClick === 'function' && (await handleV4TickerReviewClick(act, el))) return; if (typeof handleV4WorldAClick === 'function' && (await handleV4WorldAClick(act, el))) return; if (typeof handleV4ParentLogClick === 'function' && (await handleV4ParentLogClick(act, el))) return; if (typeof handleV4WorldBClick === 'function' && (await handleV4WorldBClick(act, el))) return; if (typeof handleAdminClick === 'function' && (await handleAdminClick(act, el))) return;
   var WRITE_ACTS = { buyBasic: 1, useBasic: 1, useBaloSpell: 1, castSpell: 1, sendShout: 1, execTargetSpell: 1, rescueFriend: 1, accDuel: 1, decDuel: 1, launchRain: 1, claimRain: 1, postSos: 1, buyLotto: 1, startAmnesty: 1, claimAmnesty: 1, sendMail: 1, delMem: 1, startRevenge: 1 };
   if (AppState.impersonating && AppState.impReadOnly && WRITE_ACTS[act]) { AppUI.toast('Đang khóa CHỈ ĐỌC để bảo vệ HS thật! Bấm nút [CHỈ ĐỌC] trên thanh vàng nếu muốn mở Test.'); return; }
 

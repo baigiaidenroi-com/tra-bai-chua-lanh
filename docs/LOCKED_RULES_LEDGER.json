@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.64 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.65 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.64\""
+            "\"clientVersion\": \"v3.65\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.64'"
+            "clientVersion: 'v3.65'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.64'"
+            "CLIENT_VERSION: 'v3.65'"
           ]
         },
         {
@@ -3195,6 +3195,58 @@
             "wb-big-btn",
             "wb-pop-btn",
             "width: min(92vw, 940px)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-074",
+      "category": "V4_BADASS_2K_DRAGON_FIRE_XIANXIA_SANCTUARY_FULL_MARKET_ROYAL_VAULT_V365",
+      "title": "Khoa v3.65: Than Long Vang 2K RGBA (dragon_head/body/tail.webp) bay 3D vong quanh & phun lua (spawnFireBreath_ + drawFlames_), Thanh Dien Tien Hiep 3D dap tu tren troi (wbXianxiaDescend + wbBeamFlash + wbShockwave) nhan vat khong nen to ro + bam nhan vat mo 5 Lv ngay tren dau (0 popup, js_v4_sanctuary_stage.js), Cho Den nen 2K rieng hien DU 100% bua/item & Kho Bau Hoang Gia 2K",
+      "added_in": "v3.65",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_v4_dragon_orbit.js",
+          "contains": [
+            "dragon_head.webp",
+            "dragon_body.webp",
+            "dragon_tail.webp",
+            "spawnFireBreath_",
+            "drawFlames_"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_sanctuary_stage.js",
+          "contains": [
+            "renderWbHallSanctuaryStage_",
+            "wbSancPickPet",
+            "wbSancToggleEvo",
+            "wbSancPickLv",
+            "wb-heaven-beam",
+            "wb-shockwave",
+            "wb-evo-float-bar"
+          ]
+        },
+        {
+          "file": "frontend/css_v4_world_b_palace.css",
+          "contains": [
+            "wbXianxiaDescend",
+            "wbBeamFlash",
+            "wbShockwave",
+            "wbGuardianFloat",
+            "wb-mkt-frame",
+            "wb-mkt-scroll"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_world_b.js",
+          "contains": [
+            "renderWbHallSanctuaryStage_",
+            "PEACE_1D",
+            "SP_DAIXA",
+            "SP_REFLECT7D",
+            "wb-mkt-frame"
           ]
         }
       ]
