@@ -7,7 +7,7 @@ set "STARTUP_VBS=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\S16_Stu
 set "LOCAL_VBS=%~dp0_run_silent_agent.vbs"
 
 echo ====================================================================
-echo   S16 v3.63 - DONG CO PC CHAY NGAM CHO CHROME ADMIN DASHBOARD
+echo   S16 v3.64 - DONG CO PC CHAY NGAM CHO CHROME ADMIN DASHBOARD
 echo   (Chay ngam 0 cua so den, ~30MB RAM, dieu khien 100%% trong Chrome!)
 echo ====================================================================
 echo   [1] Bat Dong Co Ngam NGAY BAY GIO ^& Tu Chay Moi Khi Mo May Windows

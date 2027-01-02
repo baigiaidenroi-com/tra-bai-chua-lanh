@@ -36,26 +36,26 @@
     {
       "id": "R-003",
       "category": "UI_V308",
-      "title": "Dong bo version v3.63 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
+      "title": "Dong bo version v3.64 (version.json, 00_Core_Hub.gs, js_core.js) va cache-buster ?v=308 tren js_pc_wings.js",
       "added_in": "v3.08",
       "type": "file_contains",
       "checks": [
         {
           "file": "version.json",
           "contains": [
-            "\"clientVersion\": \"v3.63\""
+            "\"clientVersion\": \"v3.64\""
           ]
         },
         {
           "file": "backend/00_Core_Hub.gs",
           "contains": [
-            "clientVersion: 'v3.63'"
+            "clientVersion: 'v3.64'"
           ]
         },
         {
           "file": "frontend/js_core.js",
           "contains": [
-            "CLIENT_VERSION: 'v3.63'"
+            "CLIENT_VERSION: 'v3.64'"
           ]
         },
         {
@@ -3152,6 +3152,49 @@
           "file": "frontend/js_grammar_academy.js",
           "contains": [
             "s16-gr-list"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R-073",
+      "category": "V4_OPEN_STAGE_PALACE_COILING_3D_DRAGON_CENTERED_POPUPS_V364",
+      "title": "Khoa v3.64: Sanh Dem Hoang Cung mo thoang 100% khong che hinh nen 2K, dong co Rong Vang 46 dot song bay uon luon 3D that vong truoc-ra-sau quanh Tu Bao Bon bang 2 lop Canvas tach chieu sau (js_v4_dragon_orbit.js: s16DrgBack + tbb_pot_hero + s16DrgFront), he nut to ro duoi san khau bam vao mo POPUP GIUA TRANG",
+      "added_in": "v3.64",
+      "type": "file_contains",
+      "checks": [
+        {
+          "file": "frontend/js_v4_dragon_orbit.js",
+          "contains": [
+            "V4DragonOrbit3D",
+            "s16DrgBack",
+            "s16DrgFront",
+            "buildSpine_",
+            "drawDragonHead_",
+            "drawSegment_"
+          ]
+        },
+        {
+          "file": "frontend/js_v4_world_b.js",
+          "contains": [
+            "s16DrgArena",
+            "s16DrgBack",
+            "s16DrgFront",
+            "V4DragonOrbit3D.start",
+            "wbOpenVault30Pop",
+            "wbOpenBossTopPop",
+            "wbOpenPetCombosPop"
+          ]
+        },
+        {
+          "file": "frontend/css_v4_world_b_palace.css",
+          "contains": [
+            "wb-drg-arena",
+            "wb-drg-back",
+            "wb-drg-front",
+            "wb-big-btn",
+            "wb-pop-btn",
+            "width: min(92vw, 940px)"
           ]
         }
       ]

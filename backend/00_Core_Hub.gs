@@ -1,8 +1,8 @@
 // FILE: 00_Core_Hub.gs | S16 V11.1-FINAL (COL_MAP, Mutex, Vault, SecLabels, Auth)
 var S16_META = {
   appName: 'TRẢ BÀI CHỮA LÀNH S16 (EdTech Master - Mr. Tiến)',
-  buildId: 'BLD-20270102-S16-v3.63',
-  clientVersion: 'v3.63',
+  buildId: 'BLD-20270102-S16-v3.64',
+  clientVersion: 'v3.64',
   tz: 'Asia/Ho_Chi_Minh',
   rootFolderName: 'app TRA BAI NEW 2k7',
   vaultFolderName: '04_DRIVE_JSON_VAULT',

@@ -577,6 +577,7 @@
   "frontend/js_ui_foundation.js",
   "frontend/js_ui_hk2.js",
   "frontend/js_ui_pha_b.js",
+  "frontend/js_v4_dragon_orbit.js",
   "frontend/js_v4_parent_and_logs.js",
   "frontend/js_v4_reboot_gd1.js",
   "frontend/js_v4_ticker_and_review.js",
@@ -706,6 +707,7 @@
   "tests/test_v361_fullscreen_modal_3d_fc_couplets_pure_world_b.py",
   "tests/test_v362_wow_palace_sticky_5lv_zero_lag.py",
   "tests/test_v363_thin_mobile_hidpi_3d_dragon_orbit.py",
+  "tests/test_v364_open_stage_coiling_dragon_centered_popups.py",
   "tests/uploader_runtime.py",
   "vercel.json",
   "version.json"
